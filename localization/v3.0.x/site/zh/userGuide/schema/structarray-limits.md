@@ -47,12 +47,12 @@ summary: >-
 <tr><td>子字段Schema</td><td>同一 StructArray 字段中的所有 Struct 元素共享一个预定义的 Struct Schema。</td></tr>
 <tr><td>嵌套子字段</td><td>从 Milvus 3.0.6 开始，Struct 可以包含单层嵌套的标量<code translate="no">ARRAY</code> 子字段。任何版本均不支持嵌套的<code translate="no">Struct</code> 、<code translate="no">ArrayOfStruct</code> 和 JSON 子字段。</td></tr>
 <tr><td>容量</td><td><code translate="no">max_capacity</code> 是必填字段，用于限制一个实体在 StructArray 字段中可存储的 Struct 元素数量。</td></tr>
-<tr><td>子字段更改</td><td>从 Milvus 3.0.6 开始，您可以向现有的 StructArray 字段添加一个允许为空的子字段，或从其中移除一个子字段。早期版本则需要先移除整个 StructArray 字段，然后重新添加。</td></tr>
+<tr><td>子字段更改</td><td>从 Milvus 3.0.6 开始，您可以向现有的 StructArray 字段添加一个允许为空的子字段，或从中移除一个子字段。早期版本则需要先移除整个 StructArray 字段，然后重新添加。</td></tr>
 <tr><td>子字段路径</td><td>请使用<code translate="no">structArray[subfield]</code> 路径（例如<code translate="no">chunks[emb]</code> ），用于索引、搜索目标、输出字段和过滤器。请勿使用<code translate="no">chunks.emb</code> 。</td></tr>
 <tr><td>插入形状</td><td>将 StructArray 字段作为对象数组插入。请勿在插入有效载荷中使用路径语法。</td></tr>
 <tr><td>向量索引</td><td>向量字段或向量子字段仅接受一个索引。请分别使用独立的向量子字段进行 EmbeddingList 搜索和元素级搜索。</td></tr>
 <tr><td>函数</td><td>StructArray 字段内的字段或子字段不支持字段函数。</td></tr>
-<tr><td>可为空字段</td><td>可为空的 StructArray 字段受版本限制。行级空值将应用于整个 StructArray 字段。从 Milvus 3.0.6 开始，子字段还可以允许单个 Struct 元素包含空值：对于标量或向量字段，使用 `<code translate="no">nullable=True</code> `；对于数组子字段，使用 `<code translate="no">element_nullable=True</code> `。Struct 元素本身不能为空。</td></tr>
+<tr><td>可为空字段</td><td>可为空的 StructArray 字段受版本限制。行级空值将应用于整个 StructArray 字段。从 Milvus 3.0.6 开始，子字段还可以允许单个 Struct 元素包含空值：对标量或向量字段使用 `<code translate="no">nullable=True</code> `，对数组子字段使用 `<code translate="no">element_nullable=True</code> `。Struct 元素本身不能为空。</td></tr>
 <tr><td>动态添加字段</td><td>向现有 Collection 添加 StructArray 字段受版本限制，且所添加的字段必须为可空。</td></tr>
 </tbody>
 </table>
@@ -107,7 +107,7 @@ summary: >-
     </button></h2><p>StructArray 子字段映射到物理数组风格的存储。下表列出了受支持和不受支持的物理类型：</p>
 <table>
 <thead>
-<tr><th>Struct子字段的物理类型</th><th>支持</th><th>备注</th></tr>
+<tr><th>Struct 子字段的物理类型</th><th>支持</th><th>备注</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">Array&lt;Bool&gt;</code></td><td>支持</td><td>将子字段定义为<code translate="no">DataType.BOOL</code> 。</td></tr>
@@ -158,7 +158,7 @@ summary: >-
 <tr><td>Struct 元素为空</td><td>Struct元素本身不能为空，例如<code translate="no">[null, {...}]</code> 。请将该元素的子字段值设置为空。</td></tr>
 <tr><td>省略的子字段</td><td>从 Milvus 3.0.6 开始，您可以从 Struct 元素中省略一个允许为空的子字段，Milvus 会为其存储 null 值。不允许为空的子字段必须出现在每个 Struct 元素中。在早期版本中，每个 Struct 元素都必须提供所有子字段。</td></tr>
 <tr><td>动态添加 StructArray 字段</td><td>受下文可用性声明的约束。</td></tr>
-<tr><td>动态添加的空值要求</td><td>添加到现有 Collection 中的 StructArray 字段必须为可空，因为现有实体对于该新字段尚无值。</td></tr>
+<tr><td>动态添加的空值要求</td><td>添加到现有 Collection 中 StructArray 字段必须为可空，因为现有实体对于该新字段尚无值。</td></tr>
 <tr><td>动态添加后的现有实体</td><td>现有实体对于已添加的 StructArray 字段将返回 `<code translate="no">null</code> `。</td></tr>
 <tr><td>动态添加子字段</td><td>Milvus 3.0.6及更高版本支持此功能。新增子字段必须使用<code translate="no">nullable=True</code> 创建；新增的<code translate="no">ARRAY</code> 子字段还会将内层数组中的空值标记为<code translate="no">element_nullable=True</code> 。现有实体在其每个Struct元素中的新子字段上返回null，而StructArray字段为null的实体仍保持null状态。</td></tr>
 </tbody>
@@ -188,7 +188,7 @@ summary: >-
 <tr><th>限制</th><th>详细信息</th></tr>
 </thead>
 <tbody>
-<tr><td>有效载荷形状</td><td>将 StructArray 字段作为 Struct 对象的数组进行插入，例如<code translate="no">chunks: [{&quot;text&quot;: &quot;...&quot;, &quot;emb&quot;: [...]}]</code> 。</td></tr>
+<tr><td>有效负载形状</td><td>将 StructArray 字段作为 Struct 对象的数组进行插入，例如<code translate="no">chunks: [{&quot;text&quot;: &quot;...&quot;, &quot;emb&quot;: [...]}]</code> 。</td></tr>
 <tr><td>子字段名称</td><td>在每个 Struct 对象内部，请使用子字段名称（例如<code translate="no">text</code> 和<code translate="no">emb</code> ），而不是路径（例如<code translate="no">chunks[text]</code> ）。</td></tr>
 <tr><td>Schema对齐</td><td>每个 Struct 元素必须符合 Struct Schema。从 Milvus 3.0.6 开始，Struct 元素中的可为空子字段可以省略，或将其设置为<code translate="no">null</code> 。</td></tr>
 <tr><td>容量</td><td>一个实体中的 Struct 元素数量不得超过<code translate="no">max_capacity</code> 。</td></tr>
@@ -223,6 +223,7 @@ summary: >-
 </table>
 <p>当需要同时使用这两种模式时，请使用单独的向量字段。例如，使用<code translate="no">chunks[emb_list_vector]</code> 进行 EmbeddingList 搜索，使用<code translate="no">chunks[emb]</code> 进行元素级搜索。</p>
 <p>StructArray 向量子字段计入 Collection 级限制<code translate="no">proxy.maxVectorFieldNum</code> 的向量字段数量，该限制默认值为 10。如果某个 StructArray 字段的向量子字段是 Collection 中唯一的向量字段，则该字段有效；当删除此类字段会导致 Collection 中没有向量字段时，系统将拒绝删除该字段。 请确保向量字段和向量子字段的总数在目标版本和服务层级的限制范围内。</p>
+<p>StructArray 字段也会计入 Collection 级别的字段限制<code translate="no">proxy.maxFieldNum</code> ，该限制的默认值为 256。每个 StructArray 字段计为 1 加其子字段的数量；Dynamic Field（<code translate="no">$meta</code> ）不计入其中。当您向现有 Collection 添加字段时，此限制同样适用。</p>
 <p>从 Milvus 3.0.6 开始，元素可为空的向量子字段仅支持使用常规向量指标进行元素级搜索。<code translate="no">MAX_SIM*</code> 指标、EmbeddingList 索引以及 EmbeddingList 搜索在元素可为空的向量子字段上将被拒绝，且<code translate="no">AUTOINDEX</code> 不会为其选择<code translate="no">MAX_SIM*</code> 指标。 空向量不参与搜索。标量索引不支持在允许元素为空的子字段或标量<code translate="no">ARRAY</code> 子字段上使用。</p>
 <p>有关受支持的索引类型和度量类型的矩阵，请参阅《<a href="/docs/zh/index-structarray-fields.md">StructArray 字段的索引》</a>。</p>
 <h2 id="Search-limits" class="common-anchor-header">搜索限制<button data-href="#Search-limits" class="anchor-icon" translate="no">
@@ -250,7 +251,7 @@ summary: >-
 <tr><td>基本元素级搜索</td><td>支持在采用常规向量度量作为索引的 StructArray 向量子字段上进行搜索。可返回匹配元素的偏移量。</td></tr>
 <tr><td>范围搜索</td><td>根据搜索模式以及目标版本对索引/度量的支持情况而定。关于元素级 StructArray 请求中混合搜索范围的行为，请查阅您的目标版本。</td></tr>
 <tr><td>分组搜索</td><td>元素级分组搜索可返回偏移量。针对元素级 StructArray 请求的混合搜索分组行为受版本限制。</td></tr>
-<tr><td>混合搜索</td><td>混合搜索请求仅在目标版本支持该搜索组合时，才可包含 StructArray 向量子场请求。每个请求仍遵循已建立索引的向量子场所属的度量家族。</td></tr>
+<tr><td>混合搜索</td><td>混合搜索请求仅在目标版本支持该搜索组合时，才可包含 StructArray 向量请求。每个请求仍遵循已建立索引的向量所属的度量家族。</td></tr>
 <tr><td>偏移量输出</td><td>元素级搜索结果支持偏移量。EmbeddingList 搜索返回实体级结果，且不使用元素偏移量作为主要结果单位。</td></tr>
 </tbody>
 </table>
@@ -307,11 +308,11 @@ summary: >-
 <tr><th>限制</th><th>详细信息</th></tr>
 </thead>
 <tbody>
-<tr><td>源文件格式</td><td>JSON、JSONL、CSV 和 Parquet 文件可以包含 StructArray 字段。NumPy 文件为每个顶级字段仅包含一个文件，且无法提供 StructArray 数据；对于包含 StructArray 字段的 Collection，请使用 JSON、CSV 或 Parquet 文件。有关文件形状的信息，请参阅<a href="/docs/zh/prepare-source-data.md#StructArray-fields-in-source-files">“准备源数据”</a>。</td></tr>
+<tr><td>源文件格式</td><td>JSON、JSONL、CSV 和 Parquet 文件可以包含 StructArray 字段。NumPy 文件按每个顶级字段存储一个文件，且无法提供 StructArray 数据；对于包含 StructArray 字段的 Collection，请使用 JSON、CSV 或 Parquet 文件。有关文件形状的信息，请参阅<a href="/docs/zh/prepare-source-data.md#StructArray-fields-in-source-files">“准备源数据”</a>。</td></tr>
 <tr><td>存储格式</td><td><code translate="no">ARRAY</code> 允许元素为空的子字段以及标量<code translate="no">ARRAY</code> 子字段需要使用Storage V2。对于使用这些子字段的Collection，Storage V1无法正常处理：创建Collection和插入数据时看似成功，但在刷新时数据会失败，这属于不受支持的状态。 当<code translate="no">common.storage.enableGrowingSourceFlush</code> 设置为<code translate="no">true</code> 时，Storage V3会拒绝使用元素可为空子字段或标量 子字段的请求。</td></tr>
 <tr><td>External Collections</td><td>外部 Collection 不支持元素可为空的子字段和标量<code translate="no">ARRAY</code> 子字段。</td></tr>
 <tr><td>备份和快照导入</td><td>对于包含元素可为空子字段或标量<code translate="no">ARRAY</code> 子字段的 Collection，将拒绝二进制日志导入（例如备份还原）和快照源导入。</td></tr>
-<tr><td>降级</td><td>包含元素可为空子字段或标量<code translate="no">ARRAY</code> 子字段的Collections无法在Milvus 3.0.6之前的版本上运行。在旧版本上重放写入前日志会导致系统崩溃。重新升级至Milvus 3.0.6或更高版本可恢复数据。</td></tr>
+<tr><td>降级</td><td>包含元素可为空子字段或标量<code translate="no">ARRAY</code> 子字段的Collection无法在Milvus 3.0.6之前的版本上运行。在旧版本上重放写入前日志会导致系统崩溃。重新升级至Milvus 3.0.6或更高版本可恢复数据。</td></tr>
 </tbody>
 </table>
 <h2 id="Related-pages" class="common-anchor-header">相关页面<button data-href="#Related-pages" class="anchor-icon" translate="no">
