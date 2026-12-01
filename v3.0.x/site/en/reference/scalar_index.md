@@ -28,7 +28,8 @@ Open an index guide for its supported filters, parameters, and creation steps:
 | [BITMAP](bitmap.md) | Fields with few distinct values, such as status codes. |
 | [STL_SORT](stl-sort.md) | Value lookups and range filters. |
 | [TRIE](trie.md) | Exact string lookups and prefix matching on `VARCHAR` fields. |
-| [NGRAM](ngram.md) | LIKE and eligible regex filters. |
+| [NGRAM](ngram.md) | LIKE and eligible regex filters on `VARCHAR` fields and JSON string paths. |
+| [FMINDEX](fmindex.md) | Exact anchored LIKE matching and eligible regex filters on `VARCHAR` fields (Milvus 3.0.7 or later). |
 | [RTREE](rtree.md) | Spatial filters on `GEOMETRY` fields. |
 
 Check the field compatibility table below and the selected index's filter support before creating an index.
@@ -54,7 +55,7 @@ Find your field's data type to see its supported explicit indexes. In array rows
 | `BOOL` | `INVERTED`, `BITMAP` | Scalar Boolean fields do not support `STL_SORT`. |
 | `INT8`, `INT16`, `INT32`, `INT64` | `INVERTED`, `BITMAP`, `STL_SORT` | `BITMAP` is unavailable on primary-key fields. |
 | `FLOAT`, `DOUBLE` | `INVERTED`, `STL_SORT` | Explicit `BITMAP` is unavailable. |
-| `VARCHAR` | `INVERTED`, `BITMAP`, `STL_SORT`, `TRIE`, `NGRAM` | `BITMAP` is unavailable on primary-key fields. See [index selection by filter](#String-pattern-indexes). |
+| `VARCHAR` | `INVERTED`, `BITMAP`, `STL_SORT`, `TRIE`, `NGRAM`, `FMINDEX` | `BITMAP` is unavailable on primary-key fields. `FMINDEX` requires Milvus 3.0.7 or later. See [index selection by filter](#String-pattern-indexes). |
 | `TIMESTAMPTZ` | `STL_SORT` | See [TIMESTAMPTZ Field](timestamptz-field.md). |
 | `GEOMETRY` | `RTREE` | See [RTREE](rtree.md). |
 | `ARRAY<BOOL>` | `INVERTED`, `BITMAP` | See [Array index support](array_data_type.md#Array-index-support). |
@@ -81,7 +82,7 @@ For a `VARCHAR` field, compare compatible indexes based on your filters:
 | --- | --- |
 | Exact string lookups and prefixes | [TRIE](trie.md#Queries-accelerated-by-TRIE), [STL_SORT](stl-sort.md#Queries-accelerated-by-STLSORT), or [INVERTED](inverted.md#Queries-accelerated-by-INVERTED). |
 | Few distinct string values | [BITMAP](bitmap.md#Queries-accelerated-by-BITMAP); patterns are evaluated against indexed values. |
-| LIKE or regex with suitable fixed literals | [NGRAM](ngram.md#Queries-accelerated-by-NGRAM) on `VARCHAR` fields or JSON string paths, subject to gram-length and recheck conditions. |
+| LIKE or regex with suitable fixed literals | [FMINDEX](fmindex.md#Queries-accelerated-by-FMINDEX) on `VARCHAR` fields (Milvus 3.0.7 or later; exact anchored `LIKE` without rechecking, candidate rechecking for general `LIKE` and regex), or [NGRAM](ngram.md#Queries-accelerated-by-NGRAM) on `VARCHAR` fields and JSON string paths (subject to gram-length and recheck conditions). |
 | Regex without usable fixed literals | The query can scan data or evaluate many indexed values; check the selected index's conditions. |
 
 Ranges on `VARCHAR` use string ordering, even when strings contain numbers. Index use depends on query planning, extractable literals, cardinality, and data distribution. See [Pattern Matching](pattern-matching.md#Accelerate-pattern-matching-with-indexes) for planning rules. For JSON string paths, check the path and cast requirements in [JSON Indexing](json-indexing.md).

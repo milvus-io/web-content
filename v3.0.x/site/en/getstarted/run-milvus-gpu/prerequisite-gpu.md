@@ -12,7 +12,7 @@ This page lists the hardware and software requirements to set up Milvus with GPU
 
 ## Compute capability
 
-The Milvus GPU image `milvusdb/milvus:v3.0.5-gpu` is built for GPU devices with compute capability 7.0, 7.5, 8.0, 8.6, 9.0, 10.0, or 12.0. Your GPU device must have one of these compute capabilities, or a later compute capability that can run code built for one of them, such as 8.9 or 12.1. For details, see [Binary Compatibility](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility) and [Family-Specific Features](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features).
+The Milvus GPU image `milvusdb/milvus:v3.0.7-gpu` is built for GPU devices with compute capability 7.0, 7.5, 8.0, 8.6, 9.0, 10.0, or 12.0. Your GPU device must have one of these compute capabilities, or a later compute capability that can run code built for one of them, such as 8.9 or 12.1. For details, see [Binary Compatibility](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility) and [Family-Specific Features](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features).
 
 To check whether your GPU device suffices the requirement, check [Your GPU Compute Capability](https://developer.nvidia.com/cuda-gpus) on the NVIDIA developer website.
 
@@ -20,7 +20,7 @@ To check whether your GPU device suffices the requirement, check [Your GPU Compu
 
 Your host must run one of the [Linux distributions supported by the NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html) and have the NVIDIA driver for your GPU device installed.
 
-The Milvus GPU image `milvusdb/milvus:v3.0.5-gpu` is based on CUDA 12.9 Update 1. Its `NVIDIA_REQUIRE_CUDA` setting requires `cuda>=12.9`, so the NVIDIA driver must support CUDA 12.9 or later. For CUDA 12.9 Update 1, NVIDIA lists driver version 575.57.08 or later on Linux x86_64. For the driver versions of each CUDA release, see the [CUDA Toolkit release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver).
+The Milvus GPU image `milvusdb/milvus:v3.0.7-gpu` is based on CUDA 12.9 Update 1. Its `NVIDIA_REQUIRE_CUDA` setting requires `cuda>=12.9`, so the NVIDIA driver must support CUDA 12.9 or later. For CUDA 12.9 Update 1, NVIDIA lists driver version 575.57.08 or later on Linux x86_64. For the driver versions of each CUDA release, see the [CUDA Toolkit release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver).
 
 The same setting also accepts drivers from the 535, 550, 560, 565, and 570 branches on some GPU brands, but not on GeForce or Titan GPUs. With these drivers, the image relies on [CUDA forward compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html), which NVIDIA supports only on NVIDIA Data Center GPUs, select NGC Server Ready SKUs of RTX cards, and Jetson boards. If the driver does not meet these requirements, the NVIDIA Container Toolkit reports an `unsatisfied condition` error and does not set up the GPU for the container.
 

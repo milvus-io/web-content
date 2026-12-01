@@ -21,7 +21,7 @@ GO (1.24.9 or later) is required.
 Install the Milvus GO SDK and dependencies via `go get`.
 
 ```bash
-$ go get github.com/milvus-io/milvus/client/v3@v3.0.0
+$ go get github.com/milvus-io/milvus/client/v3@v3.0.1
 ```
 
 ## What's next

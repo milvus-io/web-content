@@ -21,13 +21,13 @@ Choose one path: use Milvus Lite for a local example, or connect to a Milvus ser
 
 This guide uses Milvus Lite, an optional dependency of the PyMilvus Python SDK that runs locally. For a server deployment, see [Docker](install_standalone-docker.md) or [Kubernetes](install_cluster-milvusoperator.md).
 
-Use Python 3.10 or later on macOS, Linux, or Windows, with binary wheels available for Milvus Lite's dependencies such as `faiss-cpu` and `pyarrow`. The examples use PyMilvus 3.0.3 and Milvus Lite 3.2.2. Install both packages explicitly:
+Use Python 3.10 or later on macOS, Linux, or Windows, with binary wheels available for Milvus Lite's dependencies such as `faiss-cpu` and `pyarrow`. The examples use PyMilvus 3.0.4 and Milvus Lite 3.2.2. Install both packages explicitly:
 
 ```bash
-python3 -m pip install "pymilvus[milvus-lite]==3.0.3" "milvus-lite==3.2.2"
+python3 -m pip install "pymilvus[milvus-lite]==3.0.4" "milvus-lite==3.2.2"
 ```
 
-On Windows, pip skips the `milvus-lite` extra of PyMilvus 3.0.3; the command above names `milvus-lite` explicitly, so the local path works there as well. For SDK-only installation requirements, see [Install Milvus Python SDK](install-pymilvus.md).
+On Windows, pip skips the `milvus-lite` extra of PyMilvus 3.0.4; the command above names `milvus-lite` explicitly, so the local path works there as well. For SDK-only installation requirements, see [Install Milvus Python SDK](install-pymilvus.md).
 
 <div class="alert note">
 
@@ -37,10 +37,10 @@ On Windows, pip skips the `milvus-lite` extra of PyMilvus 3.0.3; the command abo
 
 ### Use an existing Milvus server
 
-If you have already installed Milvus with Docker or Kubernetes, or have a Zilliz Cloud endpoint, install only the SDK. PyMilvus 3.0.3 requires Python 3.9 or later; you do not need the local Lite dependency for this path:
+If you have already installed Milvus with Docker or Kubernetes, or have a Zilliz Cloud endpoint, install only the SDK. PyMilvus 3.0.4 requires Python 3.9 or later; you do not need the local Lite dependency for this path:
 
 ```bash
-python3 -m pip install "pymilvus==3.0.3"
+python3 -m pip install "pymilvus==3.0.4"
 ```
 
 Use the server connection block in the next section instead of opening a `.db` path. Confirm that the SDK version is compatible with your server; see [Release Notes](release_notes.md).
@@ -102,7 +102,7 @@ In this guide, we use vectors to perform semantic search on text. We need to gen
 First, install the model library. This package includes essential ML tools such as PyTorch. The package download may take some time if your local environment has never installed PyTorch.
 
 ```bash
-python3 -m pip install "pymilvus[model]==3.0.3"
+python3 -m pip install "pymilvus[model]==3.0.4"
 ```
 
 Generate vector embeddings with default model. Milvus expects data to be inserted organized as a list of dictionaries, where each dictionary represents a data record, termed as an entity.

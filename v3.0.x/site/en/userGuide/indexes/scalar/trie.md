@@ -31,7 +31,7 @@ A `TRIE` index can help evaluate the following conditions on a `VARCHAR` field. 
 
 For expression syntax, see [Basic Operators](basic-operators.md) and [Pattern Matching](pattern-matching.md).
 
-Range evaluation may visit multiple indexed strings. Suffix, substring, general `LIKE`, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare [NGRAM](ngram.md) using its pattern eligibility rules.
+Range evaluation may visit multiple indexed strings. Suffix, substring, general `LIKE`, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare [FMINDEX](fmindex.md) and [NGRAM](ngram.md) using their pattern eligibility rules.
 
 <a id="Best-practices"></a>
 

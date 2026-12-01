@@ -12,11 +12,11 @@ title: Upgrade Milvus Standalone with Docker Compose
 
 # Upgrade Milvus Standalone with Docker Compose
 
-This guide describes how to upgrade a Milvus 2.6.x standalone deployment to v3.0.5 with Docker Compose.
+This guide describes how to upgrade a Milvus 2.6.x standalone deployment to v3.0.7 with Docker Compose.
 
 <div class="alert note">
 
-This procedure was validated with the official Milvus 2.6.20 standalone Docker Compose configuration with an image-only change. Step 2 additionally adds the data directory ownership service from the v3.0.5 Compose configuration, which that validation did not cover.
+This procedure was validated with the official Milvus 2.6.20 standalone Docker Compose configuration with an image-only change. Step 2 additionally adds the data directory ownership service from the v3.0.7 Compose configuration, which that validation did not cover.
 
 </div>
 
@@ -27,16 +27,16 @@ This procedure was validated with the official Milvus 2.6.20 standalone Docker C
 - The Docker Compose file and configuration used for the existing deployment
 - A current backup of Milvus metadata and persistent data
 
-**Message Queue limitations**: When upgrading to Milvus v3.0.5, you must maintain your current message queue choice. Switching between different message queue systems during the upgrade is not supported. Support for changing message queue systems will be available in future versions.
+**Message Queue limitations**: When upgrading to Milvus v3.0.7, you must maintain your current message queue choice. Switching between different message queue systems during the upgrade is not supported. Support for changing message queue systems will be available in future versions.
 
 
 <div class="alert warning">
 
 Do not replace your current Compose file or change dependency versions as part of this procedure. Keep the existing etcd, object storage, message queue, volumes, and configuration. Update the Milvus image tag and add the data directory ownership service described in Step 2.
 
-If your Compose file uses `minio/minio:RELEASE.2024-12-18T13-15-44Z` and Docker cannot pull this image, change it to `milvusdb/minio:RELEASE.2024-12-18T13-15-44Z`, which the v3.0.5 Compose configuration uses. Keep the same release tag.
+If your Compose file uses `minio/minio:RELEASE.2024-12-18T13-15-44Z` and Docker cannot pull this image, change it to `milvusdb/minio:RELEASE.2024-12-18T13-15-44Z`, which the v3.0.7 Compose configuration uses. Keep the same release tag.
 
-This procedure does not validate a downgrade or rollback by changing the Milvus image back to 2.6.x. After v3.0.5 writes data, an image-only rollback can fail to read the updated state. If the upgrade fails, stop writes and use a recovery plan that restores the pre-upgrade metadata and persistent data backups. Validate the recovery plan in a non-production environment first.
+This procedure does not validate a downgrade or rollback by changing the Milvus image back to 2.6.x. After v3.0.7 writes data, an image-only rollback can fail to read the updated state. If the upgrade fails, stop writes and use a recovery plan that restores the pre-upgrade metadata and persistent data backups. Validate the recovery plan in a non-production environment first.
 
 </div>
 
@@ -63,7 +63,7 @@ In the existing Compose file, update the image of the `standalone` service, repl
 ```yaml
 services:
   milvus-volume-init:
-    image: milvusdb/milvus:v3.0.5
+    image: milvusdb/milvus:v3.0.7
     user: "0:0"
     network_mode: none
     read_only: true
@@ -85,7 +85,7 @@ services:
       - ${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus
 
   standalone:
-    image: milvusdb/milvus:v3.0.5
+    image: milvusdb/milvus:v3.0.7
     depends_on:
       milvus-volume-init:
         condition: service_completed_successfully
@@ -95,7 +95,7 @@ services:
         condition: service_started
 ```
 
-Milvus v3.0.5 images run Milvus as the non-root `milvus` user, while Milvus 2.6.x images do not set a user and run Milvus as `root`. The `milvus-volume-init` service comes from the v3.0.5 Compose configuration. It runs once as `root` before Milvus starts and changes the owner of `/var/lib/milvus` and its contents to the `milvus` user and group, so that Milvus can write to the files that the 2.6.x deployment created. It then writes a `.milvus-volume-owner-<uid>-<gid>` marker file to `/var/lib/milvus` and makes no changes on later runs while the marker file exists. If you later restore files owned by a different user into the data directory, remove the marker file so that the service runs again.
+Milvus v3.0.7 images run Milvus as the non-root `milvus` user, while Milvus 2.6.x images do not set a user and run Milvus as `root`. The `milvus-volume-init` service comes from the v3.0.7 Compose configuration. It runs once as `root` before Milvus starts and changes the owner of `/var/lib/milvus` and its contents to the `milvus` user and group, so that Milvus can write to the files that the 2.6.x deployment created. It then writes a `.milvus-volume-owner-<uid>-<gid>` marker file to `/var/lib/milvus` and makes no changes on later runs while the marker file exists. If you later restore files owned by a different user into the data directory, remove the marker file so that the service runs again.
 
 Pull the target image and recreate the Milvus container. Because the `standalone` service depends on `milvus-volume-init`, Docker Compose runs `milvus-volume-init` to completion before it starts the new Milvus container:
 
@@ -118,7 +118,7 @@ docker compose images standalone
 docker compose logs --tail 100 standalone
 ```
 
-Verify that the `standalone` service is healthy, its image is `milvusdb/milvus:v3.0.5`, and the existing collections remain queryable and searchable. Complete these checks before you enable any v3.0.5-specific feature.
+Verify that the `standalone` service is healthy, its image is `milvusdb/milvus:v3.0.7`, and the existing collections remain queryable and searchable. Complete these checks before you enable any v3.0.7-specific feature.
 
 <div class="alert note">
 

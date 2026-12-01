@@ -27,13 +27,13 @@ To install Milvus with GPU support using Docker Compose, follow these steps.
 
 ### 1. Download and configure the YAML file
 
-Download [`milvus-standalone-docker-compose-gpu.yaml`](https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml) and save it as docker-compose.yml manually, or with the following command.
+Download [`milvus-standalone-docker-compose-gpu.yaml`](https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml) and save it as docker-compose.yml manually, or with the following command.
 
 ```shell
-$ wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml
+$ wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml
 ```
 
-To check the download, compare the output of the following command with the `sha256` digest listed for `milvus-standalone-docker-compose-gpu.yaml` on the [release page](https://github.com/milvus-io/milvus/releases/tag/v3.0.5):
+To check the download, compare the output of the following command with the `sha256` digest listed for `milvus-standalone-docker-compose-gpu.yaml` on the [release page](https://github.com/milvus-io/milvus/releases/tag/v3.0.7):
 
 ```shell
 $ sha256sum docker-compose.yml
@@ -200,7 +200,7 @@ Having installed Milvus in Docker, you can:
   - [Single-Vector Search](single-vector-search.md)
   - [Hybrid Search](multi-vector-search.md)
 
-- [Upgrade Milvus Standalone with Docker Compose](upgrade_milvus_standalone-docker.md). That page shows the CPU image tag. For this GPU deployment, keep the `-gpu` suffix (`milvusdb/milvus:v3.0.5-gpu`) and keep your `deploy` and `user.yaml` settings.
+- [Upgrade Milvus Standalone with Docker Compose](upgrade_milvus_standalone-docker.md). That page shows the CPU image tag. For this GPU deployment, keep the `-gpu` suffix (`milvusdb/milvus:v3.0.7-gpu`) and keep your `deploy` and `user.yaml` settings.
 - [Scale a Milvus cluster](scaleout.md) on Kubernetes. That procedure uses Helm and does not apply to this Docker deployment.
 - Deploy your Milvu cluster on clouds:
   - [Amazon EKS](eks.md)

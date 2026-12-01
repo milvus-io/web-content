@@ -46,7 +46,7 @@ Without suitable literals, Milvus scans the data. `NGRAM` provides pattern looku
 
 ### Usage notes
 
-N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider [mmap](mmap.md) for large posting lists when memory is tight.
+N-gram decomposition is character-based, language-agnostic, and includes whitespace and punctuation. It preserves case. Wider gram ranges produce more grams and larger indexes; consider [mmap](mmap.md) for large posting lists when memory is tight. For `VARCHAR`-only workloads (Milvus 3.0.7 or later) where exact anchored `LIKE` matching without candidate rechecking matters, compare [FMINDEX](fmindex.md).
 
 <div class="alert note">
 

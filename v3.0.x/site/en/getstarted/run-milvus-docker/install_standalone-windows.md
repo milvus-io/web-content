@@ -32,7 +32,7 @@ The Docker OS type must be `linux`. The Compose examples use the `docker compose
 
 Choose one of the following terminals. Run the commands in a writable working directory; the script stores configuration files and the `volumes` directory there.
 
-The script is downloaded from the Milvus `master` branch. Its Docker image tag is defined in the script and can differ from v3.0.5. To deploy that exact release, use the versioned Docker Compose configuration below.
+The script is downloaded from the Milvus `master` branch. Its Docker image tag is defined in the script and can differ from v3.0.7. To deploy that exact release, use the versioned Docker Compose configuration below.
 
 ### From PowerShell
 
@@ -99,14 +99,14 @@ The Linux script runs Docker with `sudo`, publishes its ports without a host add
 
 ## Run Milvus with Docker Compose
 
-Use the configuration attached to release v3.0.5. Run only the command sequence for your terminal.
+Use the configuration attached to release v3.0.7. Run only the command sequence for your terminal.
 
 ### From PowerShell
 
 Download the configuration and print its SHA-256 hash:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml" -OutFile docker-compose.yaml
+Invoke-WebRequest -Uri "https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml" -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 ```
 
@@ -115,7 +115,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
 Download the configuration and print its SHA-256 hash:
 
 ```bat
-curl.exe -fL "https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml" -o docker-compose.yaml
+curl.exe -fL "https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml" -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 ```
 
@@ -124,13 +124,13 @@ certutil -hashfile docker-compose.yaml SHA256
 Open your WSL distribution, then download the configuration and print its SHA-256 hash:
 
 ```bash
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 sha256sum docker-compose.yaml
 ```
 
 ### Start Milvus
 
-Compare the hash with the `sha256` digest listed for `milvus-standalone-docker-compose.yaml` on the [v3.0.5 release page](https://github.com/milvus-io/milvus/releases/tag/v3.0.5). `Get-FileHash` prints the hash in uppercase letters and the release page lists it in lowercase, so ignore letter case when you compare. Then start Milvus and check the containers from the same terminal:
+Compare the hash with the `sha256` digest listed for `milvus-standalone-docker-compose.yaml` on the [v3.0.7 release page](https://github.com/milvus-io/milvus/releases/tag/v3.0.7). `Get-FileHash` prints the hash in uppercase letters and the release page lists it in lowercase, so ignore letter case when you compare. Then start Milvus and check the containers from the same terminal:
 
 ```shell
 docker compose up -d
