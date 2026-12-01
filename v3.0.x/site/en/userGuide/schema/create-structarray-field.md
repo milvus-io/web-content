@@ -610,6 +610,7 @@ curl --request POST \
   }'
 ```
 
+
 ## Add a scalar array subfield | Milvus 3.0.6
 
 Starting in Milvus 3.0.6, a Struct subfield can be a scalar `ARRAY`. Each Struct element then holds one inner array, such as a list of tags for each chunk. Define the subfield with `DataType.ARRAY`, a scalar `element_type`, and a `max_capacity` for the inner array.
@@ -648,6 +649,7 @@ The following example creates `tech_articles` with the complete schema that the 
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
+
 ```python
 from pymilvus import MilvusClient, DataType
 
@@ -1851,6 +1853,7 @@ Starting in Milvus 3.0.6, you can add a subfield to a StructArray field that alr
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
+
 ```python
 client.add_collection_field(
     collection_name="tech_articles",
@@ -2205,6 +2208,7 @@ curl --request POST \
   }'
 ```
 
+
 ### Drop a subfield from a StructArray field | Milvus 3.0.6
 
 Starting in Milvus 3.0.6, you can drop a subfield from an existing StructArray field by its path. Milvus removes the subfield, its data, and its index.
@@ -2215,6 +2219,7 @@ Starting in Milvus 3.0.6, you can drop a subfield from an existing StructArray f
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
+
 ```python
 client.drop_collection_field(
     collection_name="tech_articles",

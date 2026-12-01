@@ -657,6 +657,7 @@ Use `add_collection_field()` with the sub-field path as the field name to add a 
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
+
 ```python
 from pymilvus import DataType, MilvusClient
 
@@ -1478,6 +1479,7 @@ The following example assumes that `chunks` is a StructArray field in `my_collec
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
+
 ```python
 from pymilvus import MilvusClient
 
