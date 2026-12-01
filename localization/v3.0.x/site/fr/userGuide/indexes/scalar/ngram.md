@@ -106,9 +106,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La décomposition en N-grammes est basée sur les caractères, indépendante de la langue et inclut les espaces et la ponctuation. Elle respecte la casse. Des plages de grammes plus larges produisent davantage de grammes et des index plus volumineux ; envisagez l’utilisation <a href="/docs/fr/mmap.md">de mmap</a> pour les grandes listes de postage lorsque la mémoire est limitée.</p>
+    </button></h3><p>La décomposition en N-grammes est basée sur les caractères, indépendante de la langue, et inclut les espaces et la ponctuation. Elle respecte la casse. Des plages de grammes plus larges produisent davantage de grammes et des index plus volumineux ; envisagez l’utilisation <a href="/docs/fr/mmap.md">de mmap</a> pour les grandes listes de posting lorsque la mémoire est limitée. Pour les charges de travail utilisant exclusivement l’option « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 ou version ultérieure) où la correspondance exacte d’ <code translate="no">LIKE</code> s ancrées sans revérification des candidats est importante, comparez <a href="/docs/fr/fmindex.md">avec FMINDEX</a>.</p>
 <div class="alert note">
-<p>Les expressions régulières sans littéraux fixes, telles que <code translate="no">[a-z]+</code>, peuvent recourir au balayage. Les expressions insensibles à la casse avec <code translate="no">(?i)</code> peuvent également ignorer l’optimisation « <code translate="no">NGRAM</code> ». La vérification des candidats utilise l’expression RE2 complète, en conservant les résultats de correspondance de l’expression régulière.</p>
+<p>Les expressions régulières sans littéraux fixes, telles que « <code translate="no">[a-z]+</code> », peuvent recourir au balayage. Les expressions insensibles à la casse avec « <code translate="no">(?i)</code> » peuvent également ignorer l’optimisation « <code translate="no">NGRAM</code> ». La vérification des candidats utilise l’expression RE2 complète, en conservant les résultats de correspondance de l’expression régulière.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Considérations relatives à la mémoire<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -126,7 +126,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Pour obtenir une estimation approximative de la mémoire chargée, utilisez <code translate="no">S</code> octets, où <code translate="no">S</code> correspond à la taille de l’index construit avant compression de stockage. Obtenez <code translate="no">S</code> en effectuant la construction sur des données représentatives ; la taille du texte brut ne constitue pas un substitut. Les plages de grammes et la distribution des données affectent la taille de l’index construit.</p>
-<p>Ces estimations approximatives concernent la mémoire occupée par l’index chargé lorsque le mappage mémoire est désactivé. Calculez-les par segment, puis additionnez les valeurs pour l’ensemble des segments chargés et des répliques.</p>
+<p>Ces estimations approximatives couvrent la mémoire occupée par l’index chargé lorsque le mappage mémoire est désactivé. Calculez-les par segment, puis additionnez les valeurs pour l’ensemble des segments chargés et des répliques.</p>
 <div class="alert note">
 <blockquote>
 <p>Prévoyez de la mémoire supplémentaire pour les données de champ chargées, les index vectoriels, la surcharge liée aux collections et aux index, ainsi que les allocations temporaires. Validez ces estimations à l’aide de données et de requêtes représentatives ; les tableaux, le format JSON, les anciens formats d’index et le mappage mémoire nécessitent des mesures distinctes.</p>
@@ -384,7 +384,7 @@ curl --request POST \
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cette configuration génère des 2-grammes et des 3-grammes pour chaque chaîne de caractères de ` <code translate="no">text</code> ` et les stocke dans l'index inversé.</p>
+<p>Cette configuration génère des 2-grammes et des 3-grammes pour chaque chaîne de caractères de <code translate="no">text</code> et les stocke dans l'index inversé.</p>
 <h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">Exemple 2 : Création sur un chemin JSON<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -536,7 +536,7 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cela indexe <code translate="no">json_field[&quot;body&quot;]</code> en tant que valeur de type « <code translate="no">VARCHAR</code> » à l’aide de sous-chaînes de longueur comprise entre 2 et 4. Pour d’autres options de chemin, consultez la section « <a href="/docs/fr/json-indexing.md">Indexation JSON</a> ».</p>
+<p>Cela indexe <code translate="no">json_field[&quot;body&quot;]</code> en tant que valeur de type « <code translate="no">VARCHAR</code> » à l’aide de sous-chaînes de longueur comprise entre 2 et 4. Pour d’autres options de chemin, consultez la section <a href="/docs/fr/json-indexing.md">Indexation JSON</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">Supprimer un index<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -636,7 +636,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
 <ul>
 <li><p>Commencez par définir <code translate="no">min_gram=2</code> et <code translate="no">max_gram=3</code>.</p></li>
 <li><p>Définissez la valeur de « <code translate="no">min_gram</code> » sur le littéral le plus court que les utilisateurs sont susceptibles de saisir.</p></li>
-<li><p>Définissez <code translate="no">max_gram</code> à une valeur proche de la longueur typique des sous-chaînes significatives ; une valeur plus élevée pour <code translate="no">max_gram</code> améliore le filtrage mais augmente l'espace requis.</p></li>
+<li><p>Définissez <code translate="no">max_gram</code> à une valeur proche de la longueur typique des sous-chaînes significatives ; une valeur plus élevée pour <code translate="no">max_gram</code> améliore le filtrage mais augmente l'espace nécessaire.</p></li>
 </ul></li>
 <li><p><strong>Évitez les grammes à faible sélectivité</strong></p>
 <p>Les motifs très répétitifs (par exemple, <code translate="no">&quot;aaaaaa&quot;</code>) offrent un filtrage faible et peuvent n'apporter que des gains limités.</p></li>

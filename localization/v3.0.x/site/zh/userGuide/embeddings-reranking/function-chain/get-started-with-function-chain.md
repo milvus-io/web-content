@@ -1,10 +1,10 @@
 ---
 id: get-started-with-function-chain.md
-title: Function Chain 入门指南Compatible with Milvus 3.0.x
-summary: 构建并运行一个端到端的 L2 函数链，该函数链结合了向量相似度、新鲜度和流行度来重新排序搜索结果。
-beta: Milvus 3.0.x
+title: Function Chain 入门指南Compatible with Milvus 3.0.0+
+summary: 构建并运行一个端到端的 L2 函数链，该函数链结合了向量相似度、时效性和流行度，用于对搜索结果进行重新排序。
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Function Chain 入门指南<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Function Chain 入门指南<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,10 +38,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>开始之前，请准备以下环境：</p>
 <ul>
-<li>一个支持<strong>Milvus v3.0.0 或更高版本的</strong>运行中的 Milvus 实例（可通过<code translate="no">http://localhost:19530</code> 访问）。</li>
-<li>支持函数链的客户端 SDK（适用于 Python，<code translate="no">pymilvus</code> v3.0.1 或更高版本）：</li>
+<li>一个正在运行的 Milvus 实例（可通过<code translate="no">http://localhost:19530</code> 访问）。</li>
+<li>Milvus 客户端 SDK：</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">准备示例Collection<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -58,7 +58,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>连接到 Milvus 并创建一个名为<code translate="no">function_chain_quickstart</code> 的临时 Collection。若需保留同名现有 Collection，请将<code translate="no">collection_name</code> 重命名：</p>
+    </button></h2><p>连接到 Milvus 并创建一个名为<code translate="no">function_chain_quickstart</code> 的可丢弃 Collection。若需保留同名现有 Collection，请将<code translate="no">collection_name</code> 重命名：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -96,7 +96,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>插入五篇锚定于固定参考时间戳（<code translate="no">2026-01-01T00:00:00Z</code> ）的示例文章，以便每次运行时新鲜度评分和排名顺序均可重现。<code translate="no">published_at</code> 提供用于新鲜度计算的时间戳，而<code translate="no">popularity</code> 提供已归一化至<code translate="no">[0, 1]</code> 的预计算评分：</p>
+<p>插入五篇锚定于固定参考时间戳（<code translate="no">2026-01-01T00:00:00Z</code> ）的示例文章，以便每次运行时都能重现新鲜度评分和排序结果。<code translate="no">published_at</code> 提供用于计算新鲜度的时间戳，而<code translate="no">popularity</code> 提供已归一化至<code translate="no">[0, 1]</code> 的预计算评分：</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -154,7 +154,7 @@ client.load_collection(collection_name=collection_name)
 <p>确认所有五个实体均已插入：</p>
 <pre><code translate="no" class="language-plaintext">insert_count=5
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Run-a-baseline-search" class="common-anchor-header">运行基线搜索<button data-href="#Run-a-baseline-search" class="anchor-icon" translate="no">
+<h2 id="Run-a-baseline-search" class="common-anchor-header">运行基准搜索<button data-href="#Run-a-baseline-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -253,7 +253,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus 按顺序执行这些操作符：</p>
 <ol>
-<li>第一个<code translate="no">map</code> 计算<code translate="no">published_at</code> （以纪元微秒为单位）的指数衰减，并将结果写入中间变量<code translate="no">freshness</code> 。发布于<code translate="no">REFERENCE_TIME</code> 的文章将获得<code translate="no">1.0</code> ，且其评分每远离<code translate="no">REFERENCE_TIME</code> 30 天就会减半。</li>
+<li>第一个<code translate="no">map</code> 计算<code translate="no">published_at</code> （以纪元微秒为单位）的指数衰减，并将结果写入中间变量<code translate="no">freshness</code> 。发布在<code translate="no">REFERENCE_TIME</code> 上的文章将获得<code translate="no">1.0</code> ，且距离<code translate="no">REFERENCE_TIME</code> 每远 30 天，其得分就减半一次。</li>
 <li>第二个<code translate="no">map</code> 计算<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> ，并将结果写回<code translate="no">$score</code> 。更新<code translate="no">$score</code> 会更改评分，但不会重新排序候选项。</li>
 <li><code translate="no">sort</code> 按重写后的<code translate="no">$score</code> 降序对候选人进行排序，并使用<code translate="no">$id</code> 升序来打破平局。</li>
 <li><code translate="no">limit(3)</code> 保留前三个候选人的原有顺序。</li>
@@ -298,10 +298,10 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>该函数链会更新候选结果的得分、调整排序顺序，并将响应结果精简为三条：</p>
+    </button></h2><p>该函数链会更新候选结果的评分、调整排序顺序，并将响应结果精简为三个结果：</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Rank</th><th style="text-align:left">未使用函数链时</th><th style="text-align:left">得分</th><th style="text-align:left">使用函数链</th><th style="text-align:left">得分</th></tr>
+<tr><th style="text-align:left">Rank</th><th style="text-align:left">未使用函数链时</th><th style="text-align:left">得分</th><th style="text-align:left">使用函数链后</th><th style="text-align:left">得分</th></tr>
 </thead>
 <tbody>
 <tr><td style="text-align:left">1</td><td style="text-align:left">ID<code translate="no">101</code></td><td style="text-align:left">1.0000</td><td style="text-align:left">ID<code translate="no">102</code></td><td style="text-align:left">0.9865</td></tr>
@@ -360,6 +360,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>请查阅《<a href="/docs/zh/function-chain-reference.md">函数链参考指南</a>》，了解所有受支持的阶段（<code translate="no">L0_RERANK</code> 、<code translate="no">L1_RERANK</code> 、<code translate="no">L2_RERANK</code> ）、混合搜索（<code translate="no">merge</code> ）、内置表达式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）以及兼容性规则。</li>
+<li><a href="/docs/zh/rerank-hybrid-search-with-function-chain.md">在“带函数链的混合搜索（Rerank Hybrid Search with Function Chain</a>）”中融合多向量召回，并应用融合后重新排序。</li>
+<li><a href="/docs/zh/rerank-with-xgboost.md">在“使用 XGBoost 进行重新排序</a>”中，对 L0 层中的表格特征进行评分。</li>
+<li>在《在<a href="/docs/zh/choose-between-function-chain-and-rerank-functions.md">函数链与重新排序函数之间进行选择</a>》中比较各种方法，并转换现有的排序器。</li>
+<li>请查阅<a href="/docs/zh/function-chain-reference.md">“函数链参考”</a>以了解所有受支持的阶段（<code translate="no">L0_RERANK</code> 、<code translate="no">L1_RERANK</code> 、<code translate="no">L2_RERANK</code> ）、混合搜索（<code translate="no">merge</code> ）、内置表达式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）以及兼容性规则。</li>
 <li>请阅读《<a href="/docs/zh/function-chain-overview.md">函数链概述》</a>，以了解函数链如何在 QueryNodes 和 Proxy 之间运行。</li>
 </ul>

@@ -40,7 +40,7 @@ summary: Grafana で Milvus のメトリクスを可視化する方法につい�
       </svg>
     </button></h2><ul>
 <li><a href="/docs/ja/install_cluster-helm.md">K8s上にMilvusクラスタをインストール</a>済みであること<a href="/docs/ja/install_cluster-helm.md">。</a></li>
-<li>Grafana を使用してメトリクスを可視化する前に、<a href="/docs/ja/monitor.md">Prometheus を設定して</a>メトリクスの監視と<a href="/docs/ja/monitor.md">収集を行う</a>必要があります。設定が正常に完了すると、<code translate="no">http://localhost:3000</code> から Grafana にアクセスできます。また、Grafana のデフォルトの URL である<code translate="no">user:password</code> または<code translate="no">admin:admin</code> からも Grafana にアクセスできます。</li>
+<li>Grafana を使用してメトリクスを可視化する前に、<a href="/docs/ja/monitor.md">Prometheus を設定して</a>メトリクスの監視と<a href="/docs/ja/monitor.md">収集を行う</a>必要があります。設定が正常に完了すると、<code translate="no">http://localhost:3000</code> から Grafana にアクセスできます。また、Grafana のデフォルト URL である<code translate="no">user:password</code> または<code translate="no">admin:admin</code> からも Grafana にアクセスできます。</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Grafana を使用したメトリクスの可視化<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: Grafana で Milvus のメトリクスを可視化する方法につい�
         ></path>
       </svg>
     </button></h3><p>JSONファイルからMilvusダッシュボードをダウンロードしてインポートします。</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.5/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

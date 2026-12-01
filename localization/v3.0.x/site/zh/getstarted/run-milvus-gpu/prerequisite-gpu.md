@@ -36,7 +36,7 @@ title: 安装支持 GPU 的 Milvus 的要求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus GPU 镜像<code translate="no">milvusdb/milvus:v3.0.5-gpu</code> 专为计算能力为 7.0、7.5、8.0、8.6、9.0、10.0 或 12.0 的 GPU 设备构建。 您的 GPU 设备必须具备上述任一计算能力，或具备更高版本的计算能力（例如 8.9 或 12.1），且能够运行针对上述任一计算能力构建的代码。有关详细信息，请参阅《<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">二进制兼容性与</a> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">系列特定功能》</a>。</p>
+    </button></h2><p>Milvus GPU 镜像<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 专为计算能力为 7.0、7.5、8.0、8.6、9.0、10.0 或 12.0 的 GPU 设备构建。 您的 GPU 设备必须具备上述任一计算能力，或具备更高版本的计算能力（例如 8.9 或 12.1），且能够运行针对上述任一计算能力构建的代码。有关详细信息，请参阅《<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">二进制兼容性与</a> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">系列特定功能》</a>。</p>
 <p>要检查您的 GPU 设备是否满足此要求，请访问 NVIDIA 开发者网站查看《<a href="https://developer.nvidia.com/cuda-gpus">您的 GPU 计算能力》</a>。</p>
 <h2 id="NVIDIA-driver" class="common-anchor-header">NVIDIA 驱动程序<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,8 +54,8 @@ title: 安装支持 GPU 的 Milvus 的要求
         ></path>
       </svg>
     </button></h2><p>您的主机必须运行<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">NVIDIA Container Toolkit 支持的 Linux 发行版</a>之一，并已安装适用于您 GPU 设备的 NVIDIA 驱动程序。</p>
-<p>Milvus GPU镜像<code translate="no">milvusdb/milvus:v3.0.5-gpu</code> 基于CUDA 12.9 Update 1。其<code translate="no">NVIDIA_REQUIRE_CUDA</code> 设置要求<code translate="no">cuda&gt;=12.9</code> ，因此NVIDIA驱动程序必须支持CUDA 12.9或更高版本。 对于 CUDA 12.9 Update 1，NVIDIA 列出的 Linux x86_64 平台驱动程序版本为 575.57.08 或更高。有关各 CUDA 版本对应的驱动程序版本，请参阅<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA 工具包发布说明</a>。</p>
-<p>该设置在某些 GPU 品牌上也支持 535、550、560、565 和 570 分支的驱动程序，但不适用于 GeForce 或 Titan GPU。 使用这些驱动程序时，该镜像依赖于<a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA 前向兼容性</a>，而 NVIDIA 仅在 NVIDIA 数据中心 GPU、部分 RTX 显卡的 NGC Server Ready 型号以及 Jetson 开发板上支持此功能。如果驱动程序不符合这些要求，NVIDIA Container Toolkit 将报告<code translate="no">unsatisfied condition</code> 错误，并且不会为容器配置 GPU。</p>
+<p>Milvus GPU镜像<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 基于CUDA 12.9 Update 1。其<code translate="no">NVIDIA_REQUIRE_CUDA</code> 设置要求<code translate="no">cuda&gt;=12.9</code> ，因此NVIDIA驱动程序必须支持CUDA 12.9或更高版本。 对于 CUDA 12.9 Update 1，NVIDIA 列出的 Linux x86_64 平台驱动程序版本为 575.57.08 或更高。有关各 CUDA 版本对应的驱动程序版本，请参阅<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA 工具包发布说明</a>。</p>
+<p>该设置在某些 GPU 品牌上也支持来自 535、550、560、565 和 570 分支的驱动程序，但不适用于 GeForce 或 Titan GPU。 使用这些驱动程序时，该镜像依赖于<a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA 前向兼容性</a>，而 NVIDIA 仅在 NVIDIA 数据中心 GPU、部分 RTX 显卡的 NGC Server Ready 型号以及 Jetson 开发板上支持此功能。如果驱动程序不符合这些要求，NVIDIA 容器工具包将报告“<code translate="no">unsatisfied condition</code> ”错误，并且不会为容器配置 GPU。</p>
 <p>对于 Ubuntu 22.04 用户，可通过以下命令安装驱动程序：</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> apt install --no-install-recommends nvidia-headless-580 nvidia-utils-580</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -105,7 +105,7 @@ title: 安装支持 GPU 的 Milvus 的要求
 <p>建议在 Linux 平台上运行 Kubernetes 集群。</p>
 <ul>
 <li>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群次版本差异不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</li>
-<li>在本地运行 Kubernetes 集群时，需要使用 minikube。minikube 依赖于 Docker。请确保在使用 Helm 安装 Milvus 之前已安装 Docker。有关更多信息，请参阅<a href="https://docs.docker.com/get-docker">“获取 Docker”</a>。</li>
+<li>在本地运行 Kubernetes 集群时，需要使用 minikube。minikube 依赖于 Docker。请确保在使用 Helm 安装 Milvus 之前已安装 Docker。有关更多信息，请参阅《<a href="https://docs.docker.com/get-docker">获取 Docker</a>》。</li>
 </ul>
 <table>
 <thead>

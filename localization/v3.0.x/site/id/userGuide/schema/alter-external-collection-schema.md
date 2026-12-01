@@ -41,8 +41,9 @@ beta: Milvus 3.0.x
     </button></h2><ul>
 <li>Koleksi eksternal saat ini mendukung penambahan bidang setelah pembuatan. Perubahan skema lainnya, seperti menghapus bidang, mengganti nama bidang, mengubah tipe data bidang, mengubah dimensi vektor, atau memetakan ulang <code translate="no">external_field</code>, tidak didukung.</li>
 <li>Anda hanya dapat menambahkan bidang yang sudah ada di sumber data eksternal. Operasi ini memetakan bidang eksternal yang sudah ada ke bidang Milvus. Operasi ini tidak membuat bidang baru di sumber data eksternal atau mengisi ulang data sumber.</li>
-<li>Penambahan bidang <code translate="no">SPARSE_FLOAT_VECTOR</code> ke koleksi eksternal yang sudah ada tidak didukung.</li>
-<li>Menambahkan bidang StructArray ke koleksi eksternal yang sudah ada tidak didukung. Jika koleksi eksternal Anda memerlukan bidang StructArray, tentukan bidang tersebut dalam skema koleksi saat Anda membuat koleksi tersebut.</li>
+<li>Menambahkan bidang <code translate="no">SPARSE_FLOAT_VECTOR</code> ke koleksi eksternal yang sudah ada tidak didukung.</li>
+<li>Menambahkan bidang StructArray ke koleksi eksternal yang sudah ada hanya didukung pada koleksi yang menggunakan format <code translate="no">milvus-table</code>, mulai dari Milvus 3.0.7. Anda dapat menambahkan seluruh bidang StructArray atau menambahkan subbidang ke bidang StructArray yang sudah ada. Bidang tersebut harus sudah ada dalam skema snapshot sumber. Koleksi eksternal dalam format lain tidak mendukung penambahan bidang StructArray: tentukan bidang tersebut dalam skema koleksi saat Anda membuat koleksi. Untuk detailnya, lihat <a href="#Add-a-StructArray-field">Menambahkan bidang StructArray</a>.</li>
+<li>Untuk bidang StructArray yang sudah ada, penambahan subbidang mengikuti aturan yang sama seperti pada koleksi yang dikelola: gunakan jalur ` <code translate="no">structArray[subfield]</code> ` sebagai nama bidang, nyatakan subbidang tersebut sebagai nullable, dan petakan ke anak sumber dengan nama yang sama. Penggantian nama subbidang tidak didukung.</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">Menambahkan bidang<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -160,7 +161,11 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table. To add a</span>
+<span class="hljs-comment"># StructArray field to a milvus-table external collection, use</span>
+<span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
+<span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Dalam contoh ini, <code translate="no">score</code> adalah nama bidang di Milvus, sedangkan <code translate="no">external_field=&quot;score&quot;</code> memetakan bidang tersebut ke bidang <code translate="no">score</code> di sumber data eksternal. Tetapkan <code translate="no">nullable=True</code> karena bidang tersebut ditambahkan setelah koleksi telah dibuat.</p>
 <h3 id="Add-a-vector-field" class="common-anchor-header">Menambahkan bidang vektor<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
@@ -244,7 +249,8 @@ client.add_collection_field(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Jika Anda berencana menjalankan pencarian vektor pada bidang vektor yang ditambahkan, buatlah indeks untuk bidang tersebut sebelum menyegarkan koleksi eksternal.</p>
 <div class="multipleCode">
@@ -370,3 +376,62 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;product_embeddings&quot;
 }&#x27;</span> 
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>Jika koleksi eksternal telah dimuat, lepaskan dan muat ulang koleksi tersebut setelah proses penyegaran selesai agar bidang yang ditambahkan dapat dicari.</p>
+</div>
+<h2 id="Add-a-StructArray-field" class="common-anchor-header">Menambahkan bidang StructArray<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Dalam koleksi eksternal <code translate="no">milvus-table</code>, Anda dapat menambahkan bidang StructArray setelah pembuatan, mulai dari Milvus 3.0.7. Tersedia dua operasi:</p>
+<ul>
+<li><strong>Tambahkan bidang StructArray secara utuh</strong> dengan memetakan bidang tersebut ke bidang StructArray dalam skema snapshot sumber melalui <code translate="no">external_field</code>.</li>
+<li><strong>Menambahkan subbidang ke bidang StructArray yang sudah ada</strong> dengan menggunakan jalur ` <code translate="no">structArray[subfield]</code> ` sebagai nama bidang. Subbidang tersebut dipetakan ke anak bidang sumber dengan nama yang sama dan harus dapat bernilai null.</li>
+</ul>
+<p>Bidang yang Anda tambahkan harus sudah ada dalam skema snapshot sumber. Setelah bidang ditambahkan, segarkan koleksi eksternal, lalu lepaskan dan muat ulang, seperti yang dijelaskan di atas.</p>
+<p>Contoh berikut menambahkan bidang StructArray utuh bernama ` <code translate="no">extra</code> ` yang dipetakan ke bidang ` <code translate="no">extra</code> ` dalam snapshot sumber.</p>
+<div class="multipleCode">
+   <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/struct_fields/add&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;snapshot_external_collection&quot;,
+    &quot;schema&quot;: {
+        &quot;fieldName&quot;: &quot;extra&quot;,
+        &quot;dataType&quot;: &quot;Array&quot;,
+        &quot;elementDataType&quot;: &quot;Struct&quot;,
+        &quot;externalField&quot;: &quot;extra&quot;,
+        &quot;nullable&quot;: true,
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;weight&quot;, &quot;dataType&quot;: &quot;Array&quot;, &quot;elementDataType&quot;: &quot;Double&quot;, &quot;elementTypeParams&quot;: {&quot;max_capacity&quot;: &quot;8&quot;}}
+        ]
+    }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Contoh berikut menambahkan subbidang ` <code translate="no">tag</code> ` ke bidang ` <code translate="no">metadata</code> ` StructArray yang sudah ada.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>Untuk format <code translate="no">external_source</code> selain <code translate="no">milvus-table</code>, penambahan bidang atau subbidang StructArray ke koleksi eksternal yang sudah ada tidak didukung. Tentukan bidang StructArray dalam skema koleksi saat Anda membuat koleksi tersebut. Untuk detailnya, lihat <a href="/docs/id/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Menggunakan bidang StructArray dalam koleksi eksternal</a>.</p>

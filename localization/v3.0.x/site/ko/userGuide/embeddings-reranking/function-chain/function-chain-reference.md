@@ -1,10 +1,10 @@
 ---
 id: function-chain-reference.md
-title: 함수 체인 참조Compatible with Milvus 3.0.x
+title: 함수 체인 참조Compatible with Milvus 3.0.0+
 summary: '함수 체인의 단계, 연산자, 내장 표현식, 하이브리드 검색 병합 규칙 및 호환성 제한에 대한 참조 정보.'
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">함수 체인 참조<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">함수 체인 참조<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>함수 체인을 사용하여 검색 및 <a href="/docs/ko/multi-vector-search.md">하이브리드 검색</a> 후보의 통합, 점수 산정, 정렬 및 트리밍 방식을 사용자 정의할 수 있습니다. 이 참조 문서에서는 체인 구조, 연산자, 내장 표현식, 단계별 동작, 최소 버전 요구 사항 및 호환성 제한 사항을 설명합니다.</p>
-<p>실행 가능한 전체 단계별 안내를 보려면 <a href="/docs/ko/get-started-with-function-chain.md">‘함수 체인 시작하기’를</a> 참조하십시오. QueryNodes 및 프록시 전반의 실행 모델에 대해서는 <a href="/docs/ko/function-chain-overview.md">‘함수 체인 개요’를</a> 참조하십시오.</p>
+    </button></h1><p>함수 체인을 사용하여 검색 및 <a href="/docs/ko/multi-vector-search.md">하이브리드 검색</a> 후보의 융합, 점수 산정, 정렬 및 트리밍 방식을 사용자 정의할 수 있습니다. 이 참조 문서에서는 체인 구조, 연산자, 내장 표현식, 단계별 동작, 최소 버전 요구 사항 및 호환성 제한 사항을 설명합니다.</p>
+<p>실행 가능한 전체 단계별 안내를 보려면 <a href="/docs/ko/get-started-with-function-chain.md">‘함수 체인 시작하기’를</a> 참조하십시오. 작업별 가이드를 보려면 <a href="/docs/ko/rerank-hybrid-search-with-function-chain.md">‘함수 체인을 사용한 하이브리드 검색 재순위</a> 지정’, <a href="/docs/ko/rerank-with-xgboost.md">‘XGBoost를 사용한 재순위</a> 지정’ 및 <a href="/docs/ko/choose-between-function-chain-and-rerank-functions.md">‘함수 체인과 재순위 지정 함수 중 선택’을</a> 참조하십시오. QueryNodes 및 Proxy 전반의 실행 모델에 대해서는 <a href="/docs/ko/function-chain-overview.md">‘함수 체인 개요’를</a> 참조하십시오.</p>
 <h2 id="Version-requirements" class="common-anchor-header">버전 요구 사항<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,15 +36,15 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>기능 사용 가능 여부는 Milvus 서버 및 클라이언트 SDK 버전에 따라 다릅니다:</p>
+    </button></h2><p>기능별 최소 서버 버전:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">기능</th><th style="text-align:left">최소 서버 버전</th><th style="text-align:left">최소 Python SDK (<code translate="no">pymilvus</code>)</th></tr>
+<tr><th style="text-align:left">기능</th><th style="text-align:left">최소 서버 버전</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">일반 검색 <code translate="no">L0_RERANK</code> 및 <code translate="no">L2_RERANK</code>(다음 기능 포함) <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> 스테이지</td><td style="text-align:left">Milvus v3.0.1</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left">최상위 수준에서 하이브리드 검색 <code translate="no">merge</code> <code translate="no">L2_RERANK</code> 및 하위 검색별 <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.3</td></tr>
+<tr><td style="text-align:left">일반 검색 <code translate="no">L0_RERANK</code> 및 <code translate="no">L2_RERANK</code>(다음 포함) <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> stage</td><td style="text-align:left">Milvus v3.0.1</td></tr>
+<tr><td style="text-align:left">하이브리드 검색 <code translate="no">merge</code> 최상위 수준 <code translate="no">L2_RERANK</code> 및 하위 검색별 <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">함수 체인의 구조<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -63,7 +63,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>함수 체인은 실행 <strong>단계</strong>, 순차적으로 배열된 <strong>연산자</strong>, 그리고 <code translate="no">map</code> 연산자 내에서 평가되는 <strong>식의</strong> 세 가지 계층으로 구성됩니다.</p>
-<p>아래의 구조적 발췌문에서는 표현식 인수를 생략했습니다( <a href="#operators">‘연산자’</a> 및 <a href="#built-in-expressions">‘내장 표현식’</a> 항목에서 확인 가능):</p>
+<p>아래의 구조적 발췌문에서는 표현식 인수를 생략했습니다( <a href="#operators">‘연산자’</a> 및 <a href="#built-in-expressions">‘내장 표현식’</a> 섹션에서 다루고 있음):</p>
 <pre><code translate="no" class="language-python">article_chain = (
 <span class="highlighted-wrapper-line">    FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;article_ranking&quot;</span>)</span>
 <span class="highlighted-wrapper-line">    .<span class="hljs-built_in">map</span>(<span class="hljs-string">&quot;freshness&quot;</span>, fn.decay(...))  <span class="hljs-comment"># Derive a freshness score from published_at.</span></span>
@@ -155,13 +155,13 @@ results = client.hybrid_search(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">필수: <code translate="no">weights</code> (하위 검색당 <code translate="no">[0, 1]</code> 에 실수형 값 1개), 선택 사항: <code translate="no">norm_score</code> (PyMilvus에서는 <code translate="no">True</code> 로 기본 설정되며, 생략 시 서버에서는 <code translate="no">false</code> 로 설정됨)</td><td style="text-align:left">부분 검색 점수의 가중 선형 조합. <code translate="no">k</code> 는 허용되지 않습니다.</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">선택 사항인 <code translate="no">norm_score</code> (PyMilvus에서는 기본적으로 <code translate="no">True</code> 이며, 생략 시 서버에서는 <code translate="no">false</code> 로 설정됨)</td><td style="text-align:left">하위 검색 전반에 걸쳐 최대 점수를 유지합니다. ` <code translate="no">weights</code> ` 및 ` <code translate="no">k</code>`을 거부합니다.</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">선택 사항인 <code translate="no">norm_score</code> (PyMilvus에서는 기본값이 <code translate="no">True</code> 이며, 생략 시 서버에서는 <code translate="no">false</code> )</td><td style="text-align:left">하위 검색 결과의 점수를 합산합니다. <code translate="no">weights</code> 및 <code translate="no">k</code> 는 거부합니다.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">선택 사항인 <code translate="no">norm_score</code> (PyMilvus에서는 기본적으로 <code translate="no">True</code> 이며, 생략 시 서버에서는 <code translate="no">false</code> )</td><td style="text-align:left">후보와 일치하는 하위 검색 결과들의 점수를 평균화합니다. <code translate="no">weights</code> 및 <code translate="no">k</code> 는 거부합니다.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">선택 사항인 <code translate="no">norm_score</code> (PyMilvus에서는 기본값이 <code translate="no">True</code> 이며, 생략 시 서버에서는 <code translate="no">false</code> )</td><td style="text-align:left">후보와 일치하는 하위 검색 결과들의 점수를 평균화합니다. <code translate="no">weights</code> 및 <code translate="no">k</code> 는 거부합니다.</td></tr>
 </tbody>
 </table>
 <p><code translate="no">merge</code> 에 대한 제약 조건:</p>
 <ul>
 <li><code translate="no">hybrid_search()</code> 내 최상위 <code translate="no">L2_RERANK</code> 체인의 인덱스 <code translate="no">0</code> 에서만 유효합니다.</li>
-<li>일반적인 ` <code translate="no">search()</code> ` 및 ` <code translate="no">AnnSearchRequest.function_chains</code>` 내부에서는 거부됩니다.</li>
+<li>일반적인 <code translate="no">search()</code> 및 <code translate="no">AnnSearchRequest.function_chains</code> 내부에서는 거부됩니다.</li>
 <li><code translate="no">weights</code> 가 지정된 경우, 그 길이는 <code translate="no">AnnSearchRequest</code> 하위 검색의 개수와 일치해야 하며, 모든 가중치는 유한해야 하고 <code translate="no">[0, 1]</code> 범위 내에 있어야 합니다.</li>
 </ul>
 <h3 id="map" class="common-anchor-header"><code translate="no">map</code><button data-href="#map" class="anchor-icon" translate="no">
@@ -209,7 +209,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;$score&quot;</code></td><td style="text-align:left">후속 계산, 정렬 및 응답 채점을 위해 후보의 현재 <code translate="no">$score</code> 시스템 필드를 대체합니다.</td></tr>
 </tbody>
 </table>
-<p>시스템 필드 중 <code translate="no">$score</code> 만 쓰기 가능하며, <code translate="no">$id</code> 는 읽기 전용이며, <code translate="no">$</code> 접두사가 붙은 다른 시스템 이름에 대한 쓰기 시도는 거부됩니다.</p>
+<p>시스템 필드 중에서는 <code translate="no">$score</code> 만 쓰기 가능하며, <code translate="no">$id</code> 는 읽기 전용이며, <code translate="no">$</code> 접두사가 붙은 다른 시스템 이름에 대한 쓰기 시도는 거부됩니다.</p>
 <h3 id="sort" class="common-anchor-header"><code translate="no">sort</code><button data-href="#sort" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -286,7 +286,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">map(output, expr)</code> 에 표현식을 전달하고, <code translate="no">col(...)</code> 를 통해 컬렉션 입력 필드, 시스템 필드(<code translate="no">$id</code>, <code translate="no">$score</code>) 또는 이전 중간 변수를 참조할 수 있습니다.</p>
+    </button></h2><p><code translate="no">map(output, expr)</code> 에 표현식을 전달하고, <code translate="no">col(...)</code> 을 통해 컬렉션 입력 필드, 시스템 필드(<code translate="no">$id</code>, <code translate="no">$score</code>) 또는 이전 중간 변수를 참조할 수 있습니다.</p>
 <p>내장 표현식 요약:</p>
 <table>
 <thead>
@@ -378,7 +378,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">각 입력값에 ‘ <code translate="no">weights</code> ’에서 해당되는 가중치를 곱한 뒤, 그 곱의 합을 구합니다.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> <code translate="no">mode=&quot;weighted&quot;</code> (입력당 하나의 숫자 가중치가 일치하는 순서대로 지정됨) 모드에서는 필수이며, 다른 모든 모드에서는 거부됩니다. 가중치는 입력 범위를 정규화하지 않고 상대적 중요도를 나타냅니다. 거리 및 유사도 점수의 의미에 대해서는 <a href="/docs/ko/metric.md">'메트릭 유형'을</a> 참조하십시오.</p>
+<p><code translate="no">weights</code> <code translate="no">mode=&quot;weighted&quot;</code> (입력당 하나의 숫자 가중치가 일치하는 순서대로 지정됨) 모드에서는 필수이며, 다른 모든 모드에서는 거부됩니다. 가중치는 입력 범위를 정규화하지 않고 상대적 중요도를 나타냅니다. 거리 및 유사도 점수의 의미론에 대해서는 <a href="/docs/ko/metric.md">'메트릭 유형'을</a> 참조하십시오.</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -515,15 +515,15 @@ rounding_chain.<span class="hljs-built_in">map</span>(
     </button></h3><p>세 단계 모두 <code translate="no">fn.decay(...)</code>, <code translate="no">fn.num_combine(...)</code> 및 <code translate="no">fn.round_decimal(...)</code> 를 지원합니다. 이 매트릭스에는 연산자 및 단계별 표현식의 사용 가능 여부가 나열되어 있습니다:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">검색 유형</th><th style="text-align:left">스테이지</th><th style="text-align:left">지원되는 연산자</th><th style="text-align:left">스테이지별 표현식</th><th style="text-align:left">체인 후 정렬 및 페이지 분할</th></tr>
+<tr><th style="text-align:left">검색 유형</th><th style="text-align:left">단계</th><th style="text-align:left">지원되는 연산자</th><th style="text-align:left">스테이지별 표현식</th><th style="text-align:left">체인 후 정렬 및 페이지 분할</th></tr>
 </thead>
 <tbody>
 <tr><td style="text-align:left">일반 검색</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left"><code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC에 따른 자동 정렬.</td></tr>
 <tr><td style="text-align:left">일반 검색</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">모든 L1 연산 후 <code translate="no">$score</code> 내림차순(DESC), <code translate="no">$id</code> 오름차순(ASC)으로 자동 정렬.</td></tr>
 <tr><td style="text-align:left">일반 검색</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left"><code translate="no">sort</code> 또는 <code translate="no">limit</code> 에 의한 자동 정렬 없음.</td></tr>
 <tr><td style="text-align:left">하이브리드 검색 ( <code translate="no">AnnSearchRequest</code> 기준)</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">해당 하위 검색 내에서 ‘ <code translate="no">$score</code> DESC’ 순서로 자동 정렬되며, ‘ <code translate="no">$id</code> ASC’ 순서로 정렬됩니다.</td></tr>
-<tr><td style="text-align:left">혼합 검색 ( <code translate="no">AnnSearchRequest</code> 기준)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">해당 하위 검색 내에서 <code translate="no">$score</code> 내림차순, <code translate="no">$id</code> 오름차순으로 자동 정렬.</td></tr>
-<tr><td style="text-align:left">하이브리드 검색 (최상위 <code translate="no">hybrid_search</code>)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (먼저 지정해야 함), 그 다음 <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">사용자 연산 후 자동으로 <code translate="no">sort</code> 가 수행되지 않음; L2 <code translate="no">limit</code> 가 지정되지 않은 경우, 하이브리드 요청 <code translate="no">limit</code> 및 <code translate="no">offset</code> 을 적용합니다.</td></tr>
+<tr><td style="text-align:left">하이브리드 검색 ( <code translate="no">AnnSearchRequest</code> 기준)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">해당 하위 검색 내에서 <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC 순으로 자동 정렬됩니다.</td></tr>
+<tr><td style="text-align:left">하이브리드 검색 (최상위 <code translate="no">hybrid_search</code>)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (먼저 필수), 그 다음 <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">사용자 연산 후 자동으로 <code translate="no">sort</code> 가 수행되지 않음; L2 <code translate="no">limit</code> 가 지정되지 않은 경우, 하이브리드 요청 <code translate="no">limit</code> 및 <code translate="no">offset</code> 을 적용합니다.</td></tr>
 </tbody>
 </table>
 <h3 id="Execution-details-by-stage" class="common-anchor-header">단계별 실행 세부 정보<button data-href="#Execution-details-by-stage" class="anchor-icon" translate="no">
@@ -542,8 +542,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: 로컬 세그먼트 축소 전에 각 QueryNode 내부의 세그먼트별로 실행됩니다. Milvus는 L0 이후 각 세그먼트의 후보를 <code translate="no">$score</code> 내림차순(동점 시 <code translate="no">$id</code> 오름차순으로 결정)으로 자동 정렬하므로, <code translate="no">$score</code> 을 재작성하면 세그먼트 축소 후 살아남는 후보가 변경됩니다. <code translate="no">sort</code> 및 <code translate="no">limit</code> 은 L0 단계에서 거부됩니다.</li>
-<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: 로컬 세그먼트 축소 후, 후보를 상류로 반환하기 전에 각 QueryNode에서 실행됩니다. 사용자 정의 <code translate="no">sort</code> 및 <code translate="no">limit</code> 는 해당 QueryNode에서 로컬로 실행되며—L1의 <code translate="no">limit</code> 에 의해 제거된 후보는 상류 축소 단계나 L2에 도달할 수 없습니다—Milvus는 이후 <code translate="no">$score</code> (내림차순), <code translate="no">$id</code> (오름차순) 순서로 살아남은 후보를 정규화한 후 상류로 반환합니다.</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: 로컬 세그먼트 축소 전에 각 QueryNode 내부의 세그먼트별로 실행됩니다. Milvus는 L0 이후 각 세그먼트의 후보를 <code translate="no">$score</code> 내림차순(동점 시 <code translate="no">$id</code> 오름차순으로 결정)으로 자동 정렬하므로, <code translate="no">$score</code> 을 재작성하면 세그먼트 축소 후 살아남는 후보가 변경됩니다. <code translate="no">sort</code> 및 <code translate="no">limit</code> 는 L0 단계에서 거부됩니다.</li>
+<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: 로컬 세그먼트 축소 후, 후보를 상류로 반환하기 전에 각 QueryNode에서 실행됩니다. 사용자 정의 함수인 <code translate="no">sort</code> 및 <code translate="no">limit</code> 는 해당 QueryNode에서 로컬로 실행되며—L1의 <code translate="no">limit</code> 에 의해 제거된 후보는 상류 축소 단계나 L2에 도달할 수 없습니다—Milvus는 이후 <code translate="no">$score</code> (내림차순), <code translate="no">$id</code> (오름차순) 순으로 살아남은 후보를 정규화한 후 상류로 반환합니다.</li>
 <li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: 쿼리노드 간 축소(cross-QueryNode reduction) 후(하이브리드 검색의 경우 <code translate="no">merge</code> 이후) 프록시(Proxy)에서 실행됩니다. 일반 검색에서 Milvus는 암시적인 <code translate="no">sort</code> 또는 <code translate="no">limit</code> 를 추가하지 않습니다. <code translate="no">$score</code> 를 재작성한 후 명시적인 <code translate="no">sort</code> 를 추가하여, 재작성된 점수가 응답 순서를 결정하도록 합니다.</li>
 </ul>
 <p>중간 변수의 범위는 이를 생성한 체인에 엄격하게 제한됩니다. 이러한 변수는 단계 간(<code translate="no">L0 → L1 → L2</code>), 하이브리드 하위 검색 간, 또는 하위 검색에서 최상위 하이브리드 L2 체인으로 넘어가지 않습니다.</p>
@@ -572,8 +572,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left">레거시 <code translate="no">ranker</code> / <code translate="no">function_score</code> (하이브리드 검색)</td><td style="text-align:left"><strong>최상위 수준에서는 상호 배타적입니다.</strong> 최상위 수준의 <code translate="no">function_chains</code> 는 레거시 <code translate="no">ranker</code> 또는 <code translate="no">function_score</code> 와 결합할 수 없습니다<strong>.</strong> 하위 검색별 L0/L1 체인은 레거시 최상위 수준의 <code translate="no">ranker</code> 또는 최상위 수준의 L2 <code translate="no">function_chains</code> 와 공존할 수 있지만, 최상위 수준의 <code translate="no">function_score</code> 와는 공존할 수 없습니다.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ko/with-iterators.md">검색 이터레이터</a></td><td style="text-align:left"><strong>호환되지 않습니다.</strong> 함수 체인(Function Chain)은 검색 이터레이터(<code translate="no">SearchIteratorV2</code>)와 함께 사용할 수 없습니다.</td></tr>
 <tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>호환되지 않습니다.</strong> 요청에서 <code translate="no">order_by</code> 와 <code translate="no">function_chains</code> 를 동시에 지정할 수 없습니다.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/ko/search-aggregation.md">검색 집계</a></td><td style="text-align:left"><strong>L1과 호환되지 않습니다.</strong> <code translate="no">L1_RERANK</code> 체인은 <code translate="no">search_aggregation</code> 와 함께 사용할 수 없습니다.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/ko/grouping-search.md">그룹화 검색</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>지원됨.</strong> 일반 검색에서 L1 및 L2 체인은 <code translate="no">group_by_field</code> 을 허용합니다. 하이브리드 검색에서는 각 하위 검색에서 요청 수준의 <code translate="no">group_by_field</code> 이 실행되며, 최상위 L2 체인은 <code translate="no">merge</code> 이후의 최종 정렬 및 형상 조정을 담당합니다.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/ko/search-aggregation.md">검색 집계</a></td><td style="text-align:left"><strong>L1 호환되지 않음.</strong> <code translate="no">L1_RERANK</code> 체인은 <code translate="no">search_aggregation</code> 와 함께 사용할 수 없습니다.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/ko/grouping-search.md">그룹화 검색</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>지원됨.</strong> 일반 검색에서 L1 및 L2 체인은 <code translate="no">group_by_field</code> 을 허용합니다. 하이브리드 검색에서는 각 하위 검색에서 요청 수준의 <code translate="no">group_by_field</code> 이 실행되며, 최상위 L2 체인이 <code translate="no">merge</code> 이후의 최종 정렬 및 형상화를 담당합니다.</td></tr>
 <tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>독립적입니다.</strong> Milvus는 체인이 참조하는 컬렉션 필드를 응답에 추가하지 않고 자동으로 가져오며, <code translate="no">output_fields</code> 에 나열된 필드만 각 반환된 엔티티에 나타납니다. 입력 대 출력 투영 흐름에 대해서는 <a href="/docs/ko/function-chain-overview.md">‘함수 체인 개요’를</a> 참조하십시오.</td></tr>
 <tr><td style="text-align:left">시스템 필드</td><td style="text-align:left"><code translate="no">$id</code> 는 읽기 전용이며, <code translate="no">$score</code> 는 읽기 및 쓰기가 가능합니다. <code translate="no">$</code> 접두사가 붙은 다른 시스템 이름을 작성하면 거부됩니다.</td></tr>
 <tr><td style="text-align:left">단계의 카디널리티</td><td style="text-align:left">요청 내 각 스테이지당 체인은 최대 하나만 허용되며, 중복된 스테이지와 빈 체인(연산자 0개)은 거부됩니다.</td></tr>

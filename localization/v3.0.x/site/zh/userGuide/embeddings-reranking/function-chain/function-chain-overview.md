@@ -1,10 +1,10 @@
 ---
 id: function-chain-overview.md
-title: 函数链概述Compatible with Milvus 3.0.x
-summary: 了解 Function Chain 如何为搜索和混合搜索在 L0、L1 和 L2 层之间定义有序且考虑阶段的重新排序管道。
-beta: Milvus 3.0.x
+title: 函数链概述Compatible with Milvus 3.0.0+
+summary: 了解 Function Chain 如何为搜索和混合搜索在 L0、L1 和 L2 层之间定义有序且考虑阶段因素的重新排序管道。
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">函数链概述<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">函数链概述<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>函数链定义了一个基于 Milvus 搜索和<a href="/docs/zh/multi-vector-search.md">混合搜索</a>生成的候选结果、按请求顺序重新排序的管道。由于每项操作都可以使用同一链中先前生成的值，因此您可以明确地表达多步骤融合、评分、排序和候选结果筛选策略。</p>
+    </button></h1><p>函数链定义了一个基于 Milvus 搜索和<a href="/docs/zh/multi-vector-search.md">混合搜索</a>生成的候选结果、按请求顺序重新排序的管道。由于每项操作都可以使用同一链中先前生成的值，因此您可以明确地表达多步融合、评分、排序和候选结果筛选策略。</p>
 <h2 id="Why-function-chains-exist" class="common-anchor-header">函数链存在的意义<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -113,8 +113,8 @@ beta: Milvus 3.0.x
 <ol>
 <li><strong>推导<code translate="no">freshness</code></strong> ：第一个<code translate="no">map</code> 操作符对<code translate="no">published_at</code> 评估衰减表达式，并将时效性评分写入名为<code translate="no">freshness</code> 的中间变量。中间变量仅在请求执行期间存在。</li>
 <li><strong>重写<code translate="no">$score</code></strong> ：第二个<code translate="no">map</code> 操作符计算加权组合 (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>)，并将结果写回<code translate="no">$score</code> 。更新<code translate="no">$score</code> 会改变候选项的得分，但不会改变其排序或数量。</li>
-<li><strong>对候选人进行排序</strong>：<code translate="no">sort</code> 操作符根据重写的<code translate="no">$score</code> 结果以降序重新排列候选人，并使用<code translate="no">$id</code> 结果以升序作为确定性的并列排序规则。</li>
-<li><strong>保留前几名候选值</strong>：<code translate="no">limit(3)</code> 操作符保留前三个候选值及其顺序，并移除其余项。</li>
+<li><strong>对候选人进行排序</strong>：<code translate="no">sort</code> 操作符根据重写的<code translate="no">$score</code> 结果以降序重新排列候选人，并使用<code translate="no">$id</code> 的升序作为确定性的并列排序规则。</li>
+<li><strong>保留前几名候选人</strong>：<code translate="no">limit(3)</code> 操作符保留前三个候选人及其顺序，并移除其余候选人。</li>
 </ol>
 <div class="alert note">
 <blockquote>
@@ -122,7 +122,7 @@ beta: Milvus 3.0.x
 </blockquote>
 </div>
 <p>当搜索请求包含多个查询向量时，Milvus 会将该链独立应用于每个查询向量的候选项。</p>
-<h3 id="What-the-search-returns" class="common-anchor-header">搜索返回的内容<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
+<h3 id="What-the-search-returns" class="common-anchor-header">搜索返回的结果<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -207,6 +207,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>请按照<a href="/docs/zh/get-started-with-function-chain.md">《函数链入门指南》</a>构建并运行文章排名示例，体验端到端流程。</li>
-<li>请查阅<a href="/docs/zh/function-chain-reference.md">《函数链参考》</a>以了解所有受支持的阶段、操作符（<code translate="no">merge</code> 、<code translate="no">map</code> 、<code translate="no">sort</code> 、<code translate="no">limit</code> ）、内置表达式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）、最低版本要求以及兼容性规则。</li>
-<li>请参阅《<a href="/docs/zh/decay-ranker-overview.md">衰减排名器概述</a>》和《<a href="/docs/zh/model-ranker-overview.md">模型排名器概述</a>》中关于独立Rerankers的内容进行对比。</li>
+<li><a href="/docs/zh/rerank-hybrid-search-with-function-chain.md">在“使用函数链进行混合搜索重新排序</a>”中，融合并重新排序多向量查询。</li>
+<li>在<a href="/docs/zh/rerank-with-xgboost.md">Rerank 中使用 XGBoost</a> 对 QueryNode 上的表格特征进行评分。</li>
+<li>在《<a href="/docs/zh/choose-between-function-chain-and-rerank-functions.md">在函数链与 Rerank 函数之间进行选择</a>》中比较各种方法并转换现有的排序器。</li>
+<li>请查阅《<a href="/docs/zh/function-chain-reference.md">Function Chain 参考指南</a>》，了解所有受支持的阶段、操作符（<code translate="no">merge</code> 、<code translate="no">map</code> 、<code translate="no">sort</code> 、<code translate="no">limit</code> ）、内置表达式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）、最低版本要求以及兼容性规则。</li>
 </ul>

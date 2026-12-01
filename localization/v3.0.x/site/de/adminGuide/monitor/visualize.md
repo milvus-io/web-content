@@ -40,7 +40,7 @@ summary: 'Erfahren Sie, wie Sie Milvus-Metriken in Grafana visualisieren können
       </svg>
     </button></h2><ul>
 <li>Sie haben <a href="/docs/de/install_cluster-helm.md">einen Milvus-Cluster auf K8s installiert.</a></li>
-<li>Sie müssen <a href="/docs/de/monitor.md">Prometheus konfigurieren</a>, um Metriken zu überwachen und zu erfassen, bevor Sie Grafana zur Visualisierung der Metriken verwenden können. Wenn die Einrichtung erfolgreich war, können Sie auf Grafana unter <code translate="no">http://localhost:3000</code> zugreifen. Alternativ können Sie Grafana auch über die Standard-Grafana- <code translate="no">user:password</code> <code translate="no">admin:admin</code> aufrufen.</li>
+<li>Sie müssen <a href="/docs/de/monitor.md">Prometheus konfigurieren</a>, um Metriken zu überwachen und zu erfassen, bevor Sie Grafana zur Visualisierung der Metriken verwenden können. Wenn die Einrichtung erfolgreich war, können Sie auf Grafana unter <code translate="no">http://localhost:3000</code> zugreifen. Alternativ können Sie Grafana auch über die Standard- <code translate="no">user:password</code> -Adresse von Grafana unter <code translate="no">admin:admin</code> aufrufen.</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Metriken mit Grafana visualisieren<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: 'Erfahren Sie, wie Sie Milvus-Metriken in Grafana visualisieren können
         ></path>
       </svg>
     </button></h3><p>Laden Sie das Milvus-Dashboard aus der JSON-Datei herunter und importieren Sie es.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.5/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

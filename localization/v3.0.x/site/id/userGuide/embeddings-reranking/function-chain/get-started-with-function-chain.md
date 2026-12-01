@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Memulai dengan Function ChainCompatible with Milvus 3.0.x
+title: Memulai dengan Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Bangun dan jalankan Rantai Fungsi L2 end-to-end yang menggabungkan kesamaan
   vektor, tingkat kemutakhiran, dan popularitas untuk menyusun ulang peringkat
   hasil pencarian.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Memulai dengan Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Memulai dengan Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Sebelum memulai, siapkan lingkungan berikut:</p>
 <ul>
-<li>Instan Milvus yang aktif dan mendukung <strong>Milvus v3.0.0 atau yang lebih baru</strong> (dapat diakses di <code translate="no">http://localhost:19530</code>).</li>
-<li>SDK klien dengan dukungan Rantai Fungsi (untuk Python, <code translate="no">pymilvus</code> v3.0.1 atau yang lebih baru):</li>
+<li>Instan Milvus yang sedang berjalan (dapat diakses di <code translate="no">http://localhost:19530</code>).</li>
+<li>SDK klien Milvus:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Siapkan koleksi sampel<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -157,7 +157,7 @@ client.load_collection(collection_name=collection_name)
 <p>Pastikan kelima entitas tersebut telah dimasukkan:</p>
 <pre><code translate="no" class="language-plaintext">insert_count=5
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Run-a-baseline-search" class="common-anchor-header">Jalankan pencarian dasar<button data-href="#Run-a-baseline-search" class="anchor-icon" translate="no">
+<h2 id="Run-a-baseline-search" class="common-anchor-header">Jalankan pencarian baseline<button data-href="#Run-a-baseline-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -256,9 +256,9 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus menjalankan operator-operator ini secara berurutan:</p>
 <ol>
-<li><code translate="no">map</code> yang pertama menghitung penurunan eksponensial pada <code translate="no">published_at</code> (dalam mikrodetik epoch) dan menulis hasilnya ke variabel perantara <code translate="no">freshness</code>. Sebuah artikel yang diterbitkan di <code translate="no">REFERENCE_TIME</code> menerima nilai <code translate="no">1.0</code>, dan nilainya berkurang setengahnya setiap 30 hari sejak tanggal <code translate="no">REFERENCE_TIME</code>.</li>
+<li>Yang pertama, <code translate="no">map</code>, menghitung penurunan eksponensial pada <code translate="no">published_at</code> (dalam mikrodetik epoch) dan menulis hasilnya ke variabel perantara <code translate="no">freshness</code>. Sebuah artikel yang diterbitkan di <code translate="no">REFERENCE_TIME</code> menerima nilai <code translate="no">1.0</code>, dan nilainya berkurang setengahnya setiap 30 hari sejak tanggal <code translate="no">REFERENCE_TIME</code>.</li>
 <li><code translate="no">map</code> kedua menghitung <code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> dan menulis hasilnya kembali ke <code translate="no">$score</code>. Memperbarui <code translate="no">$score</code> mengubah skor tanpa mengubah urutan kandidat.</li>
-<li><code translate="no">sort</code> mengurutkan kandidat berdasarkan nilai yang telah disesuaikan ( <code translate="no">$score</code> ) secara menurun, menggunakan nilai <code translate="no">$id</code> secara meningkat untuk memecahkan kesamaan nilai.</li>
+<li><code translate="no">sort</code> mengurutkan kandidat berdasarkan nilai yang telah ditulis ulang ( <code translate="no">$score</code> ) secara menurun, menggunakan nilai <code translate="no">$id</code> secara meningkat untuk memecahkan kesamaan nilai.</li>
 <li><code translate="no">limit(3)</code> mempertahankan tiga kandidat pertama dalam urutan tersebut.</li>
 </ol>
 <p>Untuk semua opsi operator dan ekspresi, lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a>.</p>
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a> untuk semua tahap yang didukung (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), pencarian hibrida <code translate="no">merge</code>, ekspresi bawaan (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), dan aturan kompatibilitas.</li>
+<li>Gabungkan recall multi-vektor dan terapkan pengurutan ulang pasca-penggabungan dalam <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search dengan Function Chain</a>.</li>
+<li>Hitung skor fitur tabel pada L0 dalam <a href="/docs/id/rerank-with-xgboost.md">Rerank dengan XGBoost</a>.</li>
+<li>Bandingkan pendekatan dan konversikan pemeringkat yang ada dalam " <a href="/docs/id/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>".</li>
+<li>Lihat <a href="/docs/id/function-chain-reference.md">Referensi Function Chain</a> untuk semua tahap yang didukung (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), pencarian hibrida <code translate="no">merge</code>, ekspresi bawaan (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), dan aturan kompatibilitas.</li>
 <li>Baca <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a> untuk memahami bagaimana Rantai Fungsi berjalan di seluruh QueryNodes dan Proxy.</li>
 </ul>

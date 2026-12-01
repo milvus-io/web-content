@@ -168,7 +168,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs</code></p></td>
-     <td><p>إعدادات نظام الملفات الخارجي في بنية JSON محولة إلى سلسلة نصية.</p></td>
+     <td><p>إعدادات نظام الملفات الخارجية في بنية JSON محولة إلى سلسلة نصية.</p></td>
      <td><p>--</p></td>
    </tr>
 </table>
@@ -289,7 +289,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_iam</code></p></td>
-     <td><p>تحديد ما إذا كان سيتم استخدام AWS IAM أم لا.</p><p>اضبط هذا الخيار على <code translate="no">"true"</code>.</p></td>
+     <td><p>ما إذا كان سيتم استخدام AWS IAM أم لا.</p><p>اضبط هذا الخيار على <code translate="no">"true"</code>.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -574,6 +574,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>بالإضافة إلى الحقول ذات المستوى الأعلى، يمكن أن تتضمن المجموعة الخارجية حقول StructArray التي تُقرأ عناصرها من عمود Struct أو قائمة Structs في مصدر البيانات الخارجي. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل StructArray في مجموعة خارجية</a>.</li>
+<li>الحقل الديناميكي متاح فقط في المجموعات الخارجية التي تستخدم تنسيق « <code translate="no">milvus-table</code> »، حيث يتم توفير العمود المخفي « <code translate="no">$meta</code> » من خلال لقطة المصدر. يفشل تمكين الحقل الديناميكي في مجموعة خارجية بأي تنسيق آخر. لمزيد من التفاصيل، راجع <a href="/docs/ar/enable-dynamic-field.md">«تمكين الحقل الديناميكي</a>».</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">الخطوة 3: إنشاء مجموعة<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -938,5 +944,5 @@ jobID := refreshResult.JobID
         ></path>
       </svg>
     </button></h2><p>بمجرد تحديث المجموعة الخارجية، يمكنك تحميل المجموعة وإطلاقها وإجراء عمليات البحث عن التشابه والاستعلامات في المجموعة الخارجية كما تفعل في أي مجموعة مُدارة، باستثناء أن المجموعات الموجودة في قاعدة بيانات للحوسبة حسب الطلب يجب أن تكون مرفقة بمجموعة حسب الطلب لإجراء عمليات البحث والاستعلامات.</p>
-<p>قبل إجراء عمليات DQL، مثل البحث والاستعلام والحصول والبحث المختلط، تحتاج إلى إنشاء جلسة عمل لربط موارد الحوسبة الخاصة بمجموعة حسب الطلب.</p>
+<p>قبل إجراء عمليات DQL، مثل البحث والاستعلام والحصول والبحث المختلط، تحتاج إلى إنشاء جلسة عمل لربط موارد الحوسبة الخاصة بمجموعة عند الطلب.</p>
 <p>إذا احتوى مصدر البيانات الخارجي لاحقًا على حقل آخر تريد عرضه في Milvus، فقم بإضافة حقل إلى مخطط المجموعة الخارجية وقم بتحديث المجموعة الخارجية مرة أخرى. للحصول على التفاصيل، راجع <a href="/docs/ar/alter-external-collection-schema.md">«تعديل مخطط المجموعة الخارجية</a>».</p>

@@ -2,8 +2,8 @@
 id: scalar_index.md
 related_key: scalar_index
 summary: >-
-  Compare tipos de índices escalares, verifique a compatibilidade dos campos e
-  compreenda a seleção automática de índices.
+  Comparar tipos de índices escalares, verificar a compatibilidade dos campos e
+  compreender a seleção automática de índices.
 title: Índice escalar
 ---
 <h1 id="Scalar-Index" class="common-anchor-header">Índice escalar<button data-href="#Scalar-Index" class="anchor-icon" translate="no">
@@ -45,7 +45,7 @@ title: Índice escalar
     </button></h2><p><a id="Supported-predicates"></a>
 <a id="Comparisons-and-membership"></a>
 <a id="String-patterns"></a></p>
-<p>Abra um guia do índice para conhecer os filtros, parâmetros e passos de criação suportados:</p>
+<p>Abra um guia de índice para conhecer os filtros, parâmetros e passos de criação suportados:</p>
 <table>
 <thead>
 <tr><th>Tipo de índice</th><th>Utilizar para</th></tr>
@@ -55,11 +55,12 @@ title: Índice escalar
 <tr><td><a href="/docs/pt/bitmap.md">BITMAP</a></td><td>Campos com poucos valores distintos, tais como códigos de estado.</td></tr>
 <tr><td><a href="/docs/pt/stl-sort.md">STL_SORT</a></td><td>Pesquisas de valores e filtros de intervalo.</td></tr>
 <tr><td><a href="/docs/pt/trie.md">TRIE</a></td><td>Pesquisas exatas de cadeias de caracteres e correspondência de prefixos em campos « <code translate="no">VARCHAR</code> ».</td></tr>
-<tr><td><a href="/docs/pt/ngram.md">NGRAM</a></td><td>Filtros «LIKE» e de expressões regulares elegíveis.</td></tr>
+<tr><td><a href="/docs/pt/ngram.md">NGRAM</a></td><td>Filtros «LIKE» e de expressões regulares elegíveis em campos « <code translate="no">VARCHAR</code> » e percursos de cadeias de caracteres JSON.</td></tr>
+<tr><td><a href="/docs/pt/fmindex.md">FMINDEX</a></td><td>Correspondência exata «LIKE» ancorada e filtros de expressões regulares elegíveis em campos « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 ou posterior).</td></tr>
 <tr><td><a href="/docs/pt/rtree.md">RTREE</a></td><td>Filtros espaciais em campos « <code translate="no">GEOMETRY</code> ».</td></tr>
 </tbody>
 </table>
-<p>Consulte a tabela de compatibilidade de campos abaixo e a compatibilidade do índice selecionado com os filtros antes de criar um índice.</p>
+<p>Consulte a tabela de compatibilidade de campos abaixo e a compatibilidade com filtros do índice selecionado antes de criar um índice.</p>
 <p><details id="Filter-execution">
 <summary><strong>Como os filtros utilizam os índices</strong></summary></p>
 <p>Um índice serve apenas expressões elegíveis; outros filtros podem analisar os dados. Operações aritméticas e comparações entre campos não herdam a aceleração da pesquisa literal. Para combinações lógicas e testes de NULL, consulte <a href="/docs/pt/basic-operators.md">Operadores Básicos</a>.</p>
@@ -91,10 +92,10 @@ title: Índice escalar
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Os campos booleanos escalares não suportam <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> não está disponível em campos de chave primária.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>A opção « <code translate="no">BITMAP</code> » explícita não está disponível.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, ` <code translate="no">BITMAP</code>`, ` <code translate="no">STL_SORT</code>`, ` <code translate="no">TRIE</code>`, <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> não está disponível em campos de chave primária. Consulte <a href="#String-pattern-indexes">«Seleção de índice por filtro</a>».</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code>, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> não está disponível em campos de chave primária. O <code translate="no">FMINDEX</code> requer o Milvus 3.0.7 ou posterior. Consulte <a href="#String-pattern-indexes">a seleção de índice por filtro</a>.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>Consulte <a href="/docs/pt/timestamptz-field.md">o campo TIMESTAMPTZ</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>Consulte <a href="/docs/pt/rtree.md">RTREE</a>.</td></tr>
-<tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">Suporte a índices de matriz</a>.</td></tr>
+<tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a>».</td></tr>
 <tr><td><code translate="no">ARRAY&lt;INT8&gt;</code>, <code translate="no">ARRAY&lt;INT16&gt;</code>, <code translate="no">ARRAY&lt;INT32&gt;</code>, <code translate="no">ARRAY&lt;INT64&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a>».</td></tr>
 <tr><td><code translate="no">ARRAY&lt;FLOAT&gt;</code>, <code translate="no">ARRAY&lt;DOUBLE&gt;</code></td><td><code translate="no">INVERTED</code></td><td>Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a>».</td></tr>
 <tr><td><code translate="no">ARRAY&lt;VARCHAR&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a>».</td></tr>
@@ -105,12 +106,12 @@ title: Índice escalar
 </table>
 <div class="alert note">
 <blockquote>
-<p>Os índices escalares, incluindo os de tipo « <code translate="no">AUTOINDEX</code> », não suportam campos ARRAY recursivos nem matrizes com elementos nulos. Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a> para filtros de matriz comum» e <a href="/docs/pt/index-structarray-fields.md#Create-scalar-indexes">«Indexar campos StructArray»</a> para conhecer as regras dos subcampos.</p>
+<p>Os índices escalares, incluindo os de tipo « <code translate="no">AUTOINDEX</code> », não suportam campos ARRAY recursivos nem matrizes com elementos nulos. Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz</a> para filtros de matriz comum» e <a href="/docs/pt/index-structarray-fields.md#Create-scalar-indexes">«Indexação de campos StructArray»</a> para conhecer as regras dos subcampos.</p>
 </blockquote>
 </div>
 <p><details id="String-pattern-indexes">
 <summary><strong>Escolha um índice para filtros VARCHAR</strong></summary></p>
-<p>Para um campo « <code translate="no">VARCHAR</code> », compare índices compatíveis com base nos seus filtros:</p>
+<p>Para um campo ` <code translate="no">VARCHAR</code> `, compare índices compatíveis com base nos seus filtros:</p>
 <table>
 <thead>
 <tr><th>Necessidade de filtragem</th><th>Orientações e condições de indexação</th></tr>
@@ -118,11 +119,11 @@ title: Índice escalar
 <tbody>
 <tr><td>Pesquisas exatas de cadeias de caracteres e prefixos</td><td><a href="/docs/pt/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/pt/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a> ou <a href="/docs/pt/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Poucos valores de cadeia de caracteres distintos</td><td><a href="/docs/pt/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; os padrões são avaliados em relação aos valores indexados.</td></tr>
-<tr><td>LIKE ou expressões regulares com literais fixos adequados</td><td><a href="/docs/pt/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> em campos « <code translate="no">VARCHAR</code> » ou percursos de cadeias JSON, sujeito a condições de comprimento do gram e de verificação adicional.</td></tr>
+<tr><td>LIKE ou expressões regulares com literais fixos adequados</td><td><a href="/docs/pt/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> em campos « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 ou posterior; « <code translate="no">LIKE</code> » exato e ancorado sem verificação adicional, verificação adicional de candidatos para « <code translate="no">LIKE</code> » geral e expressões regulares), ou <a href="/docs/pt/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> em campos « <code translate="no">VARCHAR</code> » e caminhos de cadeias de caracteres JSON (sujeito a condições de comprimento do gram e de verificação adicional).</td></tr>
 <tr><td>Expressões regulares sem literais fixos utilizáveis</td><td>A consulta pode analisar dados ou avaliar muitos valores indexados; verifique as condições do índice selecionado.</td></tr>
 </tbody>
 </table>
-<p>Os intervalos em <code translate="no">VARCHAR</code> utilizam a ordenação de cadeias de caracteres, mesmo quando estas contêm números. A utilização do índice depende do planeamento da consulta, dos literais extraíveis, da cardinalidade e da distribuição dos dados. Consulte <a href="/docs/pt/pattern-matching.md#Accelerate-pattern-matching-with-indexes">«Correspondência de Padrões»</a> para conhecer as regras de planeamento. Para percursos de cadeias de caracteres JSON, verifique os requisitos relativos ao percurso e à conversão em <a href="/docs/pt/json-indexing.md">«Indexação JSON</a>».</p>
+<p>Os intervalos em <code translate="no">VARCHAR</code> utilizam a ordenação de cadeias de caracteres, mesmo quando estas contêm números. A utilização do índice depende do planeamento da consulta, dos literais extraíveis, da cardinalidade e da distribuição dos dados. Consulte <a href="/docs/pt/pattern-matching.md#Accelerate-pattern-matching-with-indexes">«Correspondência de Padrões»</a> para conhecer as regras de planeamento. Para caminhos de cadeias de caracteres JSON, verifique os requisitos relativos ao caminho e à conversão em <a href="/docs/pt/json-indexing.md">«Indexação JSON</a>».</p>
 <p></details></p>
 <p><a id="How-AUTOINDEX-selects"></a></p>
 <h2 id="AUTOINDEX-behavior" class="common-anchor-header">Comportamento de AUTOINDEX<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">
@@ -150,7 +151,7 @@ title: Índice escalar
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> para menos de 100 valores distintos; caso contrário, <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">ARRAY</code> com <code translate="no">element_type</code> definido como <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> ou <code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> para menos de 100 elementos distintos; caso contrário, <code translate="no">INVERTED</code>.</td></tr>
 <tr><td><code translate="no">JSON</code> caminhos convertidos para <code translate="no">BOOL</code>, <code translate="no">DOUBLE</code> ou <code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code> por predefinição na versão 3.0. A <a href="/docs/pt/json-indexing.md#Index-requirements">configuração opcional JSON</a> ativa a estratégia escalar de bitmap/ordenado acima.</td></tr>
-<tr><td><code translate="no">JSON</code> caminhos convertidos para <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code> ou <code translate="no">ARRAY_VARCHAR</code></td><td>Utilize « <code translate="no">INVERTED</code> » explícito; o mapeamento predefinido da versão 3.0.6 rejeita a seleção automática para estas conversões.</td></tr>
+<tr><td><code translate="no">JSON</code> caminhos convertidos para <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code> ou <code translate="no">ARRAY_VARCHAR</code></td><td>Utilize explicitamente <code translate="no">INVERTED</code>; o mapeamento predefinido da versão 3.0.6 rejeita a seleção automática para estas conversões.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td></tr>
 <tr><td><code translate="no">TEXT</code></td><td>Não suportado.</td></tr>

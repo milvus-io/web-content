@@ -80,7 +80,7 @@ title: Requisitos para executar o Milvus no Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>Consulte <a href="#Additional-disk-requirements">os requisitos adicionais de espaço em disco</a>.</td></tr>
 <tr><td>MinIO</td><td>LANÇAMENTO.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Incluído no Milvus (modo de serviço: <code translate="no">v0.1.46</code>+)</td><td>Fila de mensagens predefinida. Para implementações distribuídas, o Woodpecker pode ser executado como um <strong>serviço</strong> dedicado; fixe a sua versão com <code translate="no">--set woodpecker.image.tag</code>. Para o modo de serviço, recomendamos o Milvus 3.0.3 ou posterior com o Woodpecker <code translate="no">v0.1.46</code> ou posterior.</td></tr>
+<tr><td>Woodpecker</td><td>Incluído no Milvus (modo de serviço: <code translate="no">v0.1.49</code>+)</td><td>Fila de mensagens predefinida. Para implementações distribuídas, o Woodpecker pode ser executado como um <strong>serviço</strong> dedicado; fixe a sua versão com <code translate="no">--set woodpecker.image.tag</code>. Para o modo de serviço, recomendamos o Milvus 3.0.3 ou posterior com o Woodpecker <code translate="no">v0.1.49</code> ou posterior.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Opcional — apenas se mudar a fila de mensagens para o Pulsar; não é instalado por predefinição.</td></tr>
 </tbody>
 </table>

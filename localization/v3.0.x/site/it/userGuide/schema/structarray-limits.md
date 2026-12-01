@@ -5,8 +5,7 @@ summary: >-
   Il supporto per StructArray comprende la definizione dello schema,
   l'inserimento dei payload, l'indicizzazione, le modalità di ricerca e i filtri
   specifici di StructArray. Utilizza questa pagina come riferimento sui limiti
-  prima di fare affidamento sul comportamento di StructArray in ambiente di
-  produzione.
+  prima di fare affidamento sul comportamento di StructArray in produzione.
 ---
 <h1 id="StructArray-Limits" class="common-anchor-header">Limiti di StructArray<button data-href="#StructArray-Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -51,7 +50,7 @@ summary: >-
 <tr><td>Sottocampi annidati</td><td>A partire da Milvus 3.0.6, una Struct può contenere sottocampi scalari di tipo ` <code translate="no">ARRAY</code> ` con un unico livello di nidificazione. I sottocampi nidificati di tipo ` <code translate="no">Struct</code>`, ` <code translate="no">ArrayOfStruct</code>` e `JSON` non sono supportati in nessuna versione.</td></tr>
 <tr><td>Il campo "Capacity"</td><td><code translate="no">max_capacity</code> è obbligatorio e limita il numero di elementi Struct che un'entità può memorizzare nel campo StructArray.</td></tr>
 <tr><td>Modifiche ai sottocampi</td><td>A partire da Milvus 3.0.6, è possibile aggiungere un sottocampo con elementi nullabili a un campo StructArray esistente oppure rimuovere un sottocampo da esso. Le versioni precedenti richiedono la rimozione e la riaggiunta dell’intero campo StructArray.</td></tr>
-<tr><td>Percorso del sottocampo</td><td>Utilizzare percorsi <code translate="no">structArray[subfield]</code>, come ad esempio <code translate="no">chunks[emb]</code>, per indici, obiettivi di ricerca, campi di output e filtri. Non utilizzare <code translate="no">chunks.emb</code>.</td></tr>
+<tr><td>Percorso del sottocampo</td><td>Utilizzare percorsi di tipo <code translate="no">structArray[subfield]</code>, come ad esempio <code translate="no">chunks[emb]</code>, per indici, obiettivi di ricerca, campi di output e filtri. Non utilizzare <code translate="no">chunks.emb</code>.</td></tr>
 <tr><td>Inserimento della forma</td><td>Inserire un campo StructArray come array di oggetti. Non utilizzare la sintassi dei percorsi all’interno dei payload di inserimento.</td></tr>
 <tr><td>Indici vettoriali</td><td>Un campo vettoriale o un sottocampo vettoriale accetta un solo indice. Utilizzare sottocampi vettoriali separati per la ricerca EmbeddingList e la ricerca a livello di elemento.</td></tr>
 <tr><td>Funzioni</td><td>Le funzioni di campo non sono supportate per i campi o i sottocampi all'interno di un campo StructArray.</td></tr>
@@ -83,7 +82,7 @@ summary: >-
 <tr><td>Struct non è un tipo di campo di primo livello.</td><td>Creare un campo StructArray come <code translate="no">datatype=DataType.ARRAY</code> con <code translate="no">element_type=DataType.STRUCT</code> e un <code translate="no">struct_schema</code>.</td></tr>
 <tr><td>Tutti gli elementi condividono un unico schema.</td><td>Ogni elemento Struct in un campo StructArray segue lo stesso elenco di sottocampi e gli stessi tipi di dati dei sottocampi.</td></tr>
 <tr><td><code translate="no">max_capacity</code> è obbligatorio.</td><td>Il numero di elementi Struct in un’entità non deve superare l’ <code translate="no">max_capacity</code> e configurata per il campo StructArray.</td></tr>
-<tr><td>I sottocampi scalari di tipo " <code translate="no">ARRAY</code> " hanno un " <code translate="no">max_capacity</code>" per ciascun sottocampo.</td><td>Un sottocampo di tipo " <code translate="no">ARRAY</code> " scalare dichiara una " <code translate="no">max_capacity</code> " per il proprio array interno, e Milvus rifiuta un elemento Struct il cui array interno superi la capacità dichiarata di quel sottocampo. I valori non devono necessariamente corrispondere tra i vari sottocampi. Il valore deve essere maggiore di 0 e non deve superare " <code translate="no">proxy.maxArrayCapacity</code>", il cui valore predefinito è 4096.</td></tr>
+<tr><td>I sottocampi scalari di " <code translate="no">ARRAY</code> " hanno " <code translate="no">max_capacity</code>" per ogni sottocampo.</td><td>Un sottocampo di tipo " <code translate="no">ARRAY</code> " scalare dichiara una " <code translate="no">max_capacity</code> " per il proprio array interno, e Milvus rifiuta un elemento Struct il cui array interno superi la capacità dichiarata di quel sottocampo. I valori non devono necessariamente corrispondere tra i vari sottocampi. Il valore deve essere maggiore di 0 e non deve superare " <code translate="no">proxy.maxArrayCapacity</code>", il cui valore predefinito è 4096.</td></tr>
 <tr><td>I sottocampi possono subire modifiche a partire da Milvus 3.0.6.</td><td>Aggiungere un sottocampo con elemento nullabile oppure eliminare un sottocampo in base al suo percorso, ad esempio <code translate="no">chunks[lang]</code>. Non è possibile eliminare l’ultimo sottocampo di un campo StructArray, l’ultimo campo vettoriale della raccolta o un sottocampo utilizzato da una funzione. Nelle versioni precedenti, eliminare il campo StructArray e aggiungerlo nuovamente con lo schema aggiornato.</td></tr>
 <tr><td>Le Struct annidate non sono supportate.</td><td>Una Struct non può contenere sottocampi annidati di tipo <code translate="no">Struct</code>, <code translate="no">ArrayOfStruct</code> o JSON. A partire da Milvus 3.0.6, una Struct può contenere sottocampi scalari di tipo <code translate="no">ARRAY</code> con un unico livello di annidamento. Un sottocampo di tipo <code translate="no">ARRAY</code> non può contenere vettori.</td></tr>
 <tr><td>Le funzioni non sono supportate all’interno di StructArray.</td><td>Non definire funzioni di campo per i campi di StructArray o i loro sottocampi.</td></tr>
@@ -128,7 +127,7 @@ summary: >-
 <tr><td><code translate="no">Array&lt;Geometry&gt;</code></td><td>Non supportato</td><td>I sottocampi di geometria e le funzioni GIS non sono supportati nei campi StructArray.</td></tr>
 <tr><td><code translate="no">Array&lt;Text&gt;</code></td><td>Non supportato</td><td>I sottocampi di tipo testo non sono supportati nei campi StructArray.</td></tr>
 <tr><td><code translate="no">Array&lt;Timestamptz&gt;</code></td><td>Non supportato</td><td>I sottocampi timestamptz e le espressioni relative al tempo non sono supportati nei campi StructArray.</td></tr>
-<tr><td><code translate="no">Array&lt;Array&gt;</code></td><td>Supportato in Milvus 3.0.6 e versioni successive</td><td>Definire il sottocampo come <code translate="no">DataType.ARRAY</code> con un <code translate="no">element_type</code> e scalare e un <code translate="no">max_capacity</code> e per l'array interno. Ogni elemento Struct conterrà quindi un array interno. Impostare <code translate="no">nullable=True</code> sul sottocampo per consentire un array interno nullo e <code translate="no">element_nullable=True</code> per consentire valori nulli al suo interno.</td></tr>
+<tr><td><code translate="no">Array&lt;Array&gt;</code></td><td>Supportato in Milvus 3.0.6 e versioni successive</td><td>Definire il sottocampo come <code translate="no">DataType.ARRAY</code> con uno scalar <code translate="no">element_type</code> e un <code translate="no">max_capacity</code> per l'array interno. Ogni elemento Struct conterrà quindi un array interno. Impostare <code translate="no">nullable=True</code> sul sottocampo per consentire un array interno nullo e <code translate="no">element_nullable=True</code> per consentire valori nulli al suo interno.</td></tr>
 <tr><td><code translate="no">Array</code> di <code translate="no">Array</code> di <code translate="no">Array</code>, <code translate="no">Array</code> di vettori, <code translate="no">Struct</code>, oppure <code translate="no">ArrayOfStruct</code></td><td>Non supportato</td><td>Il nesting degli array all’interno di una Struct è limitato a un livello, l’array interno non può contenere vettori e i sottocampi annidati di tipo Struct o Array-of-Struct non sono supportati.</td></tr>
 </tbody>
 </table>
@@ -167,7 +166,8 @@ summary: >-
 </tbody>
 </table>
 <p>Milvus 3.0.0 e le versioni successive supportano campi StructArray nullabili, array vettoriali nullabili e l’aggiunta dinamica di campi StructArray sia nelle distribuzioni Standalone che in quelle Distributed. Le versioni precedenti di Milvus non supportano queste funzionalità.</p>
-<p>Milvus 3.0.6 e le versioni successive supportano inoltre valori null a livello di elemento, sottocampi scalari dell’ <code translate="no">ARRAY</code> e e l’aggiunta o l’eliminazione di sottocampi di un campo StructArray esistente. Queste funzionalità richiedono Storage V2 e non sono disponibili nelle collezioni esterne.</p>
+<p>Milvus 3.0.6 e le versioni successive supportano inoltre valori null a livello di elemento, sottocampi scalari di tipo ` <code translate="no">ARRAY</code> ` e l’aggiunta o l’eliminazione di sottocampi di un campo `StructArray` esistente. Queste funzionalità richiedono Storage V2.</p>
+<p>Le collezioni esterne supportano i campi StructArray a partire da Milvus 3.0.7: ogni campo StructArray viene mappato su una colonna sorgente di tipo Struct o elenco di Struct tramite <code translate="no">external_field</code>. All’interno di una collezione esterna, i sottocampi con elementi nullabili e scalari <code translate="no">ARRAY</code> sono supportati come sottocampi Struct, ma non sono ancora supportati come campi di primo livello. Per ulteriori dettagli, consultare <a href="/docs/it/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utilizzo di un campo StructArray in una collezione esterna</a>.</p>
 <p>In Zilliz Cloud, queste funzionalità sono disponibili sui cluster On-Demand che eseguono Milvus 3.0.0 o versioni successive. I cluster di servizio non le supportano.</p>
 <p>Per esempi di inserimento con campi StructArray nullabili, consultare <a href="/docs/it/insert-data-into-structarray-fields.md">Inserimento di dati nei campi StructArray</a>.</p>
 <h2 id="Insert-limits" class="common-anchor-header">Limiti di inserimento<button data-href="#Insert-limits" class="anchor-icon" translate="no">
@@ -185,7 +185,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>I payload di inserimento StructArray hanno i seguenti limiti:</p>
+    </button></h2><p>I payload di inserimento StructArray presentano i seguenti limiti:</p>
 <table>
 <thead>
 <tr><th>Limite</th><th>Dettagli</th></tr>
@@ -282,13 +282,13 @@ summary: >-
 <li><p>Non utilizzare sottocampi vettoriali come input per predicati scalari di tipo " <code translate="no">$[...]</code> ".</p></li>
 </ul>
 <ul>
-<li>La sintassi JSON path, le funzioni JSON, le funzioni di corrispondenza testuale, le funzioni geometriche/GIS e le espressioni Timestamptz non sono supportate per i predicati a livello di elemento di StructArray. A partire da Milvus 3.0.6, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> e <code translate="no">array_length</code> sono supportati su <code translate="no">$[subfield]</code> per i sottocampi scalari di <code translate="no">ARRAY</code>, mentre <code translate="no">$[subfield] is null</code> / <code translate="no">is not null</code> è supportato per ogni tipo di sottocampo.</li>
+<li>La sintassi JSON path, le funzioni JSON, le funzioni di corrispondenza testuale, le funzioni geometriche/GIS e le espressioni Timestamptz non sono supportate per i predicati a livello di elemento di StructArray. A partire da Milvus 3.0.6, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> e <code translate="no">array_length</code> sono supportati su <code translate="no">$[subfield]</code> per i sottocampi scalari <code translate="no">ARRAY</code>, mentre <code translate="no">$[subfield] is null</code> / <code translate="no">is not null</code> è supportato per ogni tipo di sottocampo.</li>
 </ul>
 <ul>
 <li>A partire da Milvus 3.0.6, un valore nullo di un sottocampo in un elemento Struct rende il predicato dell’elemento “unknown” anziché “false”. <code translate="no">element_filter</code> conserva solo gli elementi il cui predicato è “true”, mentre <code translate="no">MATCH_*</code> considera un elemento “unknown” come un’assenza. Per ulteriori dettagli, consultare <a href="/docs/it/struct-array-operators.md">Operatori StructArray</a>.</li>
 </ul>
 <ul>
-<li>È preferibile utilizzare confronti booleani espliciti come ` <code translate="no">$[has_code] == true</code> ` anziché semplici espressioni booleane.</li>
+<li>È preferibile utilizzare confronti booleani espliciti, come ` <code translate="no">$[has_code] == true</code> `, anziché semplici espressioni booleane.</li>
 </ul>
 <p><a id="Import-limits"></a></p>
 <h2 id="Import-and-storage-limits" class="common-anchor-header">Limiti di importazione e archiviazione<button data-href="#Import-and-storage-limits" class="anchor-icon" translate="no">
@@ -313,9 +313,9 @@ summary: >-
 <tbody>
 <tr><td>Formati dei file sorgente</td><td>I file JSON, JSONL, CSV e Parquet possono contenere campi StructArray. I file NumPy contengono un file per ogni campo di primo livello e non possono fornire dati StructArray; utilizzare file JSON, CSV o Parquet per le raccolte che presentano un campo StructArray. Per le forme dei file, consultare <a href="/docs/it/prepare-source-data.md#StructArray-fields-in-source-files">Preparazione dei dati di origine</a>.</td></tr>
 <tr><td>Formato di archiviazione</td><td>I sottocampi con elementi nullabili e i sottocampi scalari di tipo " <code translate="no">ARRAY</code> " richiedono Storage V2. Storage V1 non è accessibile per le collezioni che utilizzano questi sottocampi: la creazione della collezione e l'inserimento dei dati possono sembrare riusciti, ma i dati falliscono al momento del flush, il che non è uno stato supportato. Storage V3 con l’opzione « <code translate="no">common.storage.enableGrowingSourceFlush</code> » impostata su « <code translate="no">true</code> » rifiuta le richieste che utilizzano sottocampi con elementi nullabili o sottocampi scalari di tipo « <code translate="no">ARRAY</code> ».</td></tr>
-<tr><td>Collezioni esterne</td><td>I sottocampi con elementi nullabili e i sottocampi scalari <code translate="no">ARRAY</code> non sono supportati nelle collezioni esterne.</td></tr>
-<tr><td>Importazione da backup e snapshot</td><td>L'importazione da binlog, come il ripristino di un backup, e l'importazione da snapshot come origine vengono rifiutate per le raccolte che presentano sottocampi con elementi nullabili o sottocampi scalari <code translate="no">ARRAY</code>.</td></tr>
-<tr><td>Downgrade</td><td>Le collezioni che contengono sottocampi con elementi nullabili o sottocampi scalari di tipo " <code translate="no">ARRAY</code> " non possono essere eseguite su una versione precedente alla 3.0.6 di Milvus. La riproduzione del log di scrittura anticipata (write-ahead log) su una versione precedente causa un errore di panico. L'aggiornamento a Milvus 3.0.6 o versioni successive consente di recuperare i dati.</td></tr>
+<tr><td>Collezioni esterne</td><td>A partire da Milvus 3.0.7, le collezioni esterne supportano i campi StructArray mappati su una colonna di origine tramite <code translate="no">external_field</code>. I sottocampi con elementi nullabili e i sottocampi scalari <code translate="no">ARRAY</code> sono supportati come sottocampi Struct nelle collezioni esterne, ma rimangono non supportati come campi di primo livello nelle collezioni esterne.</td></tr>
+<tr><td>Importazione da backup e snapshot</td><td>L'importazione da binlog, come il ripristino di un backup, e l'importazione da snapshot di origine vengono rifiutate per le collezioni che presentano sottocampi con elementi nullabili o sottocampi scalari di tipo <code translate="no">ARRAY</code>.</td></tr>
+<tr><td>Downgrade</td><td>Le collezioni che presentano sottocampi con elementi nullabili o sottocampi scalari di tipo ` <code translate="no">ARRAY</code> ` non possono essere eseguite su una versione precedente a Milvus 3.0.6. La riproduzione del log di scrittura anticipata (write-ahead log) su una versione precedente genera un errore di panico. L'aggiornamento a Milvus 3.0.6 o versioni successive consente di recuperare i dati.</td></tr>
 </tbody>
 </table>
 <h2 id="Related-pages" class="common-anchor-header">Pagine correlate<button data-href="#Related-pages" class="anchor-icon" translate="no">

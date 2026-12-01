@@ -20,7 +20,7 @@ title: Обзор вариантов развертывания Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus поддерживает локальные прототипы и крупномасштабные сервисы векторного поиска. Выберите один из вариантов — Milvus Lite, Milvus Standalone или Milvus Distributed — исходя из ваших данных, нагрузки на чтение и запись, требований к доступности и операционной среды.</p>
+    </button></h1><p>Milvus поддерживает локальные прототипы и крупномасштабные сервисы векторного поиска. Выберите один из вариантов — Milvus Lite, Milvus Standalone или Milvus Distributed — исходя из объема данных, нагрузки на чтение и запись, требований к доступности и операционной среды.</p>
 <h2 id="Milvus-Lite" class="common-anchor-header">Milvus Lite<button data-href="#Milvus-Lite" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,7 +38,7 @@ title: Обзор вариантов развертывания Milvus
       </svg>
     </button></h2><p><a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> — это библиотека на языке Python, которую можно импортировать в ваши приложения. Являясь облегчённой версией Milvus, она идеально подходит для быстрого прототипирования в Jupyter Notebooks или запуска на интеллектуальных устройствах с ограниченными ресурсами. Milvus Lite поддерживает те же API, что и другие варианты развертывания Milvus. Клиентский код, взаимодействующий с Milvus Lite, также может работать с экземплярами Milvus в других режимах развертывания.</p>
 <p>Для локальных примеров используйте Python 3.10 или более позднюю версию и явно установите дополнительную зависимость Lite. В Windows pip пропускает дополнительный параметр <code translate="no">milvus-lite</code>, поэтому требуется явное указание названия пакета:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.3&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Используйте <code translate="no">MilvusClient(&quot;./demo.db&quot;)</code> для открытия локального хранилища. Milvus Lite 3.x создаёт каталог по этому пути; существующий файл базы данных Milvus Lite 2.x требует экспорта и миграции. См. <a href="/docs/ru/milvus_lite.md">раздел «Запуск Milvus Lite»</a> для ознакомления с требованиями к платформе и <a href="/docs/ru/quickstart.md">раздел «Быстрый старт»</a> для полного примера вставки и поиска.</p>
 <h2 id="Milvus-Standalone" class="common-anchor-header">Milvus Standalone<button data-href="#Milvus-Standalone" class="anchor-icon" translate="no">
@@ -56,7 +56,7 @@ title: Обзор вариантов развертывания Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Standalone — это развертывание сервера на одной машине. Все компоненты Milvus Standalone упакованы в один <a href="https://milvus.io/docs/install_standalone-docker.md">образ Docker</a>, что упрощает развертывание. Если у вас есть рабочая нагрузка в производственной среде, но вы предпочитаете не использовать Kubernetes, хорошим вариантом будет запуск Milvus Standalone на одной машине с достаточным объёмом памяти. По умолчанию Milvus Standalone использует <strong>Woodpecker</strong> (встроенный) в качестве очереди сообщений, поэтому нет необходимости в отдельном сервисе обмена сообщениями.</p>
+    </button></h2><p>Milvus Standalone — это развертывание сервера на одной машине. Все компоненты Milvus Standalone упакованы в один <a href="https://milvus.io/docs/install_standalone-docker.md">образ Docker</a>, что упрощает развертывание. Если у вас есть рабочая нагрузка в производственной среде, но вы предпочитаете не использовать Kubernetes, хорошим вариантом будет запуск Milvus Standalone на одном компьютере с достаточным объёмом памяти. По умолчанию Milvus Standalone использует <strong>Woodpecker</strong> (встроенный) в качестве очереди сообщений, поэтому нет необходимости в отдельном сервисе обмена сообщениями.</p>
 <h2 id="Milvus-Distributed" class="common-anchor-header">Milvus Distributed<button data-href="#Milvus-Distributed" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

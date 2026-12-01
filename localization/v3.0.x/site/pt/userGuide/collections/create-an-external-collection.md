@@ -236,7 +236,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.region</code></p></td>
-     <td><p>ID da região da nuvem</p></td>
+     <td><p>ID da região na nuvem</p></td>
      <td><p><code translate="no">us-west-2</code></p></td>
    </tr>
    <tr>
@@ -300,7 +300,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.region</code></p></td>
-     <td><p>ID da região na nuvem</p></td>
+     <td><p>ID da região da nuvem</p></td>
      <td><p><code translate="no">us-west-2</code></p></td>
    </tr>
    <tr>
@@ -355,7 +355,7 @@ schema := entity.NewSchema().
     </button></h3><p>Esta opção aplica-se quando a sua organização utiliza contas AWS diferentes para gerir o cluster do Milvus e o bucket que contém os ficheiros de dados de destino.</p>
 <p>Neste caso, o proprietário do bucket deve criar uma função IAM que</p>
 <ul>
-<li><p>associe a política <code translate="no">AmazonS3FullAccess</code> ou uma política mais detalhada para o acesso ao bucket.</p></li>
+<li><p>associe a política « <code translate="no">AmazonS3FullAccess</code> » ou uma política mais detalhada para o acesso ao bucket.</p></li>
 <li><p>Inclua uma « <code translate="no">sts:ExternalId</code> » definida pelo próprio no campo «Condition» da «Trust Policy» da função.</p></li>
 </ul>
 <p>Em seguida, o proprietário do bucket deve fornecer-lhe o ARN da função IAM e o ID externo para que possa chamar ` <code translate="no">sts:AssumeRole</code> ` com esses valores para assumir a função IAM.</p>
@@ -575,6 +575,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>Para além dos campos de nível superior, uma coleção externa pode incluir campos StructArray cujos elementos são lidos a partir de uma coluna Struct ou de uma lista de Structs na fonte de dados externa. Para mais detalhes, consulte <a href="/docs/pt/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utilizar um campo StructArray numa coleção externa</a>.</li>
+<li>O campo dinâmico está disponível apenas em coleções externas que utilizam o formato « <code translate="no">milvus-table</code> », em que a coluna oculta « <code translate="no">$meta</code> » é fornecida pelo instantâneo da fonte. A ativação do campo dinâmico numa coleção externa com qualquer outro formato falha. Para mais detalhes, consulte <a href="/docs/pt/enable-dynamic-field.md">«Ativar campo dinâmico</a>».</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Passo 3: Criar uma coleção<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -685,7 +691,7 @@ err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pode criar índices para os campos da coleção externa, tal como faz nas coleções geridas.</p>
+    </button></h2><p>Pode criar índices para os campos da coleção externa tal como faz nas coleções geridas.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -938,6 +944,6 @@ jobID := refreshResult.JobID
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Depois de atualizar a coleção externa, pode carregar e libertar a coleção e realizar pesquisas de similaridade e consultas na coleção externa, tal como faria em qualquer coleção gerida, com a exceção de que as coleções numa base de dados para computação a pedido têm de estar associadas a um cluster a pedido para pesquisas e consultas.</p>
+    </button></h2><p>Depois de atualizar a coleção externa, pode carregar e libertar a coleção e realizar pesquisas de similaridade e consultas na coleção externa, tal como faria em qualquer coleção gerida, com a exceção de que as coleções numa base de dados para computação sob demanda devem estar associadas a um cluster sob demanda para pesquisas e consultas.</p>
 <p>Antes de realizar operações DQL, tais como pesquisa, consulta, obtenção e pesquisa híbrida, é necessário criar uma sessão para associar os recursos de computação de um cluster sob demanda.</p>
 <p>Se, posteriormente, a fonte de dados externa contiver outro campo que pretenda expor no Milvus, adicione um campo ao esquema da coleção externa e atualize novamente a coleção externa. Para mais detalhes, consulte <a href="/docs/pt/alter-external-collection-schema.md">«Alterar o esquema da coleção externa</a>».</p>

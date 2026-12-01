@@ -60,7 +60,7 @@ summary: Découvrez comment configurer le stockage des messages avec Milvus Oper
 </ul></li>
 <li>Le stockage des messages ne peut pas être modifié pendant que le système Milvus est en cours d’exécution.</li>
 <li>Seules les versions 2.x ou 3.x de Kafka sont prises en charge.</li>
-<li><strong>Restrictions de mise à niveau</strong>: <strong>Restrictions relatives aux files d’attente de messages</strong>: lors de la mise à niveau vers Milvus v3.0.5, vous devez conserver votre choix actuel de file d’attente de messages. Le passage d’un système de file d’attente de messages à un autre pendant la mise à niveau n’est pas pris en charge. La prise en charge du changement de système de file d’attente de messages sera disponible dans les versions futures.</li>
+<li><strong>Restrictions de mise à niveau</strong>: <strong>Restrictions relatives aux files d’attente de messages</strong>: lors de la mise à niveau vers Milvus v3.0.7, vous devez conserver votre choix actuel de file d’attente de messages. Le passage d’un système de file d’attente de messages à un autre pendant la mise à niveau n’est pas pris en charge. La prise en charge du changement de système de file d’attente de messages sera disponible dans les versions futures.</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">Configurer RocksMQ<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -81,7 +81,7 @@ summary: Découvrez comment configurer le stockage des messages avec Milvus Oper
 <div class="alert note">
 <p>Actuellement, vous ne pouvez configurer RocksMQ comme stockage de messages pour Milvus en mode autonome qu’avec Milvus Operator.</p>
 </div>
-<h4 id="Example" class="common-anchor-header">Exemple</h4><p>L’exemple suivant configure un service RocksMQ.</p>
+<h4 id="Example" class="common-anchor-header">Exemple</h4><p>L'exemple suivant configure un service RocksMQ.</p>
 <pre><code translate="no" class="language-YAML"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>

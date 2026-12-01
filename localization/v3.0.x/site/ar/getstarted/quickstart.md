@@ -20,8 +20,8 @@ title: البدء السريع
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/quickstart.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>يمكن للمتجهات، وهي تنسيق البيانات الناتجة عن نماذج الشبكات العصبية، ترميز المعلومات بفعالية وتلعب دورًا محوريًا في تطبيقات الذكاء الاصطناعي مثل قاعدة المعرفة، والبحث الدلالي، والتوليد المعزز بالاسترجاع (RAG)، وغير ذلك.</p>
-<p>Milvus هي قاعدة بيانات متجهة مفتوحة المصدر تناسب تطبيقات الذكاء الاصطناعي من جميع الأحجام، بدءًا من تشغيل روبوت دردشة تجريبي في Jupyter Notebook وصولًا إلى إنشاء محرك بحث على نطاق الويب يخدم مليارات المستخدمين. في هذا الدليل، سنرشدك خطوة بخطوة إلى كيفية إعداد Milvus محليًّا في غضون دقائق واستخدام مكتبة عميل Python لإنشاء المتجهات وتخزينها والبحث فيها.</p>
+<p>يمكن للمتجهات، وهي تنسيق البيانات الناتجة عن نماذج الشبكات العصبية، ترميز المعلومات بفعالية وتلعب دورًا محوريًا في تطبيقات الذكاء الاصطناعي مثل قاعدة المعرفة، والبحث الدلالي، والتوليد المعزز بالاسترجاع (RAG)، وغيرها.</p>
+<p>Milvus هي قاعدة بيانات متجهة مفتوحة المصدر تناسب تطبيقات الذكاء الاصطناعي من جميع الأحجام، بدءًا من تشغيل روبوت دردشة تجريبي في Jupyter Notebook وصولًا إلى بناء نظام بحث على نطاق الويب يخدم مليارات المستخدمين. في هذا الدليل، سنرشدك خطوة بخطوة إلى كيفية إعداد Milvus محليًّا في غضون دقائق واستخدام مكتبة عميل Python لإنشاء المتجهات وتخزينها والبحث فيها.</p>
 <h2 id="Install-Milvus" class="common-anchor-header">تثبيت Milvus<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -54,10 +54,10 @@ title: البدء السريع
         ></path>
       </svg>
     </button></h3><p>يستخدم هذا الدليل Milvus Lite، وهو تابع اختياري لمجموعة أدوات تطوير البرامج (SDK) PyMilvus لـ Python التي تعمل محليًّا. لنشر الخادم، راجع <a href="/docs/ar/install_standalone-docker.md">Docker</a> أو <a href="/docs/ar/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
-<p>استخدم Python 3.10 أو إصدارًا أحدث على أنظمة macOS أو Linux أو Windows، مع توفر ملفات «wheel» الثنائية لتبعيات Milvus Lite مثل <code translate="no">faiss-cpu</code> و <code translate="no">pyarrow</code>. تستخدم الأمثلة PyMilvus 3.0.3 و Milvus Lite 3.2.2. قم بتثبيت الحزمتين بشكل صريح:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.3&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>استخدم Python 3.10 أو إصدارًا أحدث على أنظمة macOS أو Linux أو Windows، مع توفر ملفات «wheel» الثنائية لتبعيات Milvus Lite مثل <code translate="no">faiss-cpu</code> و <code translate="no">pyarrow</code>. تستخدم الأمثلة PyMilvus 3.0.4 و Milvus Lite 3.2.2. قم بتثبيت الحزمتين بشكل صريح:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>في نظام Windows، يتخطى pip المكون الإضافي <code translate="no">milvus-lite</code> الخاص بـ PyMilvus 3.0.3؛ ويحدد الأمر أعلاه <code translate="no">milvus-lite</code> بشكل صريح، لذا يعمل المسار المحلي هناك أيضًا. لمعرفة متطلبات التثبيت الخاصة بـ SDK فقط، راجع <a href="/docs/ar/install-pymilvus.md">تثبيت Milvus Python SDK</a>.</p>
+<p>في نظام Windows، يتخطى pip المكون الإضافي <code translate="no">milvus-lite</code> الخاص بـ PyMilvus 3.0.4؛ ويحدد الأمر أعلاه <code translate="no">milvus-lite</code> بشكل صريح، لذا يعمل المسار المحلي هناك أيضًا. لمعرفة متطلبات التثبيت الخاصة بـ SDK فقط، راجع <a href="/docs/ar/install-pymilvus.md">تثبيت Milvus Python SDK</a>.</p>
 <div class="alert note">
 <blockquote>
 <p>إذا كنت تستخدم Google Colab، فقد تحتاج إلى <strong>إعادة تشغيل بيئة التشغيل</strong> لتمكين التبعيات التي تم تثبيتها للتو. (انقر على قائمة «Runtime» في أعلى الشاشة، واختر «Restart session» من القائمة المنسدلة).</p>
@@ -78,8 +78,8 @@ title: البدء السريع
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>إذا كنت قد قمت بالفعل بتثبيت Milvus باستخدام Docker أو Kubernetes، أو لديك نقطة نهاية Zilliz Cloud، فقم بتثبيت SDK فقط. يتطلب PyMilvus 3.0.3 Python 3.9 أو إصدارًا أحدث؛ ولا تحتاج إلى التبعية المحلية Lite في هذا المسار:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.3&quot;</span>
+    </button></h3><p>إذا كنت قد قمت بالفعل بتثبيت Milvus باستخدام Docker أو Kubernetes، أو لديك نقطة نهاية Zilliz Cloud، فقم بتثبيت SDK فقط. يتطلب PyMilvus 3.0.4 Python 3.9 أو إصدارًا أحدث؛ ولا تحتاج إلى التبعية المحلية Lite في هذا المسار:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>استخدم كتلة اتصال الخادم في القسم التالي بدلاً من فتح مسار <code translate="no">.db</code>. تأكد من أن إصدار SDK متوافق مع خادمك؛ راجع <a href="/docs/ar/release_notes.md">ملاحظات الإصدار</a>.</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">إعداد قاعدة بيانات المتجهات<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -155,7 +155,7 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في Milvus، نحتاج إلى مجموعة لتخزين المتجهات والبيانات الوصفية المرتبطة بها. يمكنك التفكير فيها على أنها جدول في قواعد البيانات SQL التقليدية. عند إنشاء مجموعة، يمكنك تحديد معلمات المخطط والفهرس لتكوين مواصفات المتجهات مثل الأبعاد وأنواع الفهارس ومقاييس المسافة. هناك أيضًا مفاهيم معقدة لتحسين الفهرس من أجل أداء البحث عن المتجهات. في الوقت الحالي، دعونا نركز فقط على الأساسيات ونستخدم الإعدادات الافتراضية لكل ما هو ممكن. كحد أدنى، ما عليك سوى تعيين اسم المجموعة وأبعاد حقل المتجهات الخاص بالمجموعة.</p>
+    </button></h2><p>في Milvus، نحتاج إلى مجموعة لتخزين المتجهات والبيانات الوصفية المرتبطة بها. يمكنك التفكير فيها على أنها جدول في قواعد البيانات SQL التقليدية. عند إنشاء مجموعة، يمكنك تحديد معلمات المخطط والفهرس لتكوين مواصفات المتجهات مثل الأبعاد وأنواع الفهارس ومقاييس المسافة. هناك أيضًا مفاهيم معقدة لتحسين الفهرس من أجل أداء البحث عن المتجهات. في الوقت الحالي، دعنا نركز فقط على الأساسيات ونستخدم الإعدادات الافتراضية لكل ما يمكن. كحد أدنى، ما عليك سوى تعيين اسم المجموعة وأبعاد حقل المتجهات الخاص بالمجموعة.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">if</span> client.has_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>):
     client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>)
 client.create_collection(
@@ -202,7 +202,7 @@ client.create_collection(
         ></path>
       </svg>
     </button></h2><p>أولاً، قم بتثبيت مكتبة النماذج. تتضمن هذه الحزمة أدوات التعلم الآلي الأساسية مثل PyTorch. قد يستغرق تنزيل الحزمة بعض الوقت إذا لم يسبق تثبيت PyTorch في بيئتك المحلية.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>إنشاء تضمينات متجهة باستخدام النموذج الافتراضي. يتوقع Milvus إدخال البيانات منظمة في شكل قائمة من القواميس، حيث يمثل كل قاموس سجل بيانات، يُطلق عليه اسم «كيان».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
@@ -403,7 +403,7 @@ res = client.search(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no"><span class="hljs-keyword">data</span>: [<span class="hljs-string">&quot;[{&#x27;id&#x27;: 4, &#x27;distance&#x27;: 0.27030569314956665, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Computational synthesis with AI algorithms predicts molecular properties.&#x27;, &#x27;subject&#x27;: &#x27;biology&#x27;}}, {&#x27;id&#x27;: 3, &#x27;distance&#x27;: 0.16425910592079163, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Machine learning has been used for drug design.&#x27;, &#x27;subject&#x27;: &#x27;biology&#x27;}}]&quot;</span>] , extra_info: {<span class="hljs-string">&#x27;cost&#x27;</span>: <span class="hljs-number">0</span>}
 <button class="copy-code-btn"></button></code></pre>
-<p>بشكل افتراضي، لا يتم فهرسة الحقول القياسية. إذا كنت بحاجة إلى إجراء بحث مُصفى بالبيانات الوصفية في مجموعة بيانات كبيرة، فيمكنك التفكير في استخدام مخطط ثابت وكذلك تشغيل <a href="https://milvus.io/docs/scalar_index.md">الفهرس</a> لتحسين أداء البحث.</p>
+<p>بشكل افتراضي، لا يتم فهرسة الحقول السكالارية. إذا كنت بحاجة إلى إجراء بحث مُصفى بالبيانات الوصفية في مجموعة بيانات كبيرة، فيمكنك التفكير في استخدام مخطط ثابت وكذلك تشغيل <a href="https://milvus.io/docs/scalar_index.md">الفهرس</a> لتحسين أداء البحث.</p>
 <p>بالإضافة إلى البحث المتجه، يمكنك أيضًا إجراء أنواع أخرى من عمليات البحث:</p>
 <h3 id="Query" class="common-anchor-header">الاستعلام<button data-href="#Query" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -420,7 +420,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>الاستعلام (query()) هو عملية تسترد جميع الكيانات التي تطابق معيارًا ما، مثل <a href="https://milvus.io/docs/boolean.md">تعبير تصفية</a> أو مطابقة بعض المعرّفات.</p>
+    </button></h3><p>الاستعلام () هو عملية تسترد جميع الكيانات التي تطابق معيارًا ما، مثل <a href="https://milvus.io/docs/boolean.md">تعبير تصفية</a> أو مطابقة بعض المعرفات.</p>
 <p>على سبيل المثال، استرداد جميع الكيانات التي يحتوي حقلها القياسي على قيمة معينة:</p>
 <pre><code translate="no" class="language-python">res = client.query(
     collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>,

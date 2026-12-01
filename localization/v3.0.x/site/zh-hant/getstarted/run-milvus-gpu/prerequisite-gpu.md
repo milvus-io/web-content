@@ -36,7 +36,7 @@ title: 安裝支援 GPU 的 Milvus 的需求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus GPU 映像檔<code translate="no">milvusdb/milvus:v3.0.5-gpu</code> 專為運算能力為 7.0、7.5、8.0、8.6、9.0、10.0 或 12.0 的 GPU 裝置所建置。 您的 GPU 裝置必須具備上述任一運算能力，或具備更高版本的運算能力（例如 8.9 或 12.1），且能執行針對上述任一運算能力所編譯的程式碼。詳細資訊請參閱《<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">二進位相容性</a> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">與系列專屬功能》</a>。</p>
+    </button></h2><p>Milvus GPU 映像檔<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 專為具備運算能力 7.0、7.5、8.0、8.6、9.0、10.0 或 12.0 的 GPU 裝置所建置。 您的 GPU 裝置必須具備上述任一運算能力，或具備更高版本的運算能力（例如 8.9 或 12.1），且能執行針對上述任一運算能力所編譯的程式碼。詳細資訊請參閱《<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html#binary-compatibility">二進位相容性</a> <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html#family-specific-features">與系列專屬功能》</a>。</p>
 <p>若要確認您的 GPU 裝置是否符合此要求，請參閱 NVIDIA 開發者網站上的《<a href="https://developer.nvidia.com/cuda-gpus">您的 GPU 運算能力》</a>。</p>
 <h2 id="NVIDIA-driver" class="common-anchor-header">NVIDIA 驅動程式<button data-href="#NVIDIA-driver" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,8 +54,8 @@ title: 安裝支援 GPU 的 Milvus 的需求
         ></path>
       </svg>
     </button></h2><p>您的主機必須運行<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">NVIDIA Container Toolkit 所支援的</a>其中一個<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/supported-platforms.html">Linux 發行版</a>，並已安裝適用於您的 GPU 裝置的 NVIDIA 驅動程式。</p>
-<p>Milvus GPU 映像檔<code translate="no">milvusdb/milvus:v3.0.5-gpu</code> 基於 CUDA 12.9 Update 1。其 `<code translate="no">NVIDIA_REQUIRE_CUDA</code> ` 設定要求 `<code translate="no">cuda&gt;=12.9</code>`，因此 NVIDIA 驅動程式必須支援 CUDA 12.9 或更新版本。 針對 CUDA 12.9 Update 1，NVIDIA 列出 Linux x86_64 平台上的驅動程式版本為 575.57.08 或更新版本。有關各 CUDA 版本的驅動程式資訊，請參閱<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA 工具包的發行說明</a>。</p>
-<p>此設定在某些 GPU 品牌上亦可接受來自 535、550、560、565 及 570 分支的驅動程式，但不適用於 GeForce 或 Titan GPU。 使用這些驅動程式時，該映像檔仰賴<a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA 前向相容性</a>，而 NVIDIA 僅在 NVIDIA 資料中心 GPU、部分 RTX 顯示卡的 NGC Server Ready 型號，以及 Jetson 開發板上記支持此功能。若驅動程式不符合這些要求，NVIDIA Container Toolkit 將回報「<code translate="no">unsatisfied condition</code> 」錯誤，且不會為容器設定 GPU。</p>
+<p>Milvus GPU 映像檔<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> 基於 CUDA 12.9 Update 1。其 `<code translate="no">NVIDIA_REQUIRE_CUDA</code> ` 設定要求 `<code translate="no">cuda&gt;=12.9</code>`，因此 NVIDIA 驅動程式必須支援 CUDA 12.9 或更新版本。 針對 CUDA 12.9 Update 1，NVIDIA 列出 Linux x86_64 平台上的驅動程式版本為 575.57.08 或更新版本。有關各 CUDA 版本的驅動程式版本資訊，請參閱<a href="https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#cuda-driver">CUDA 工具包的發行說明</a>。</p>
+<p>此設定在某些 GPU 品牌上亦可接受來自 535、550、560、565 及 570 分支的驅動程式，但不適用於 GeForce 或 Titan GPU。 使用這些驅動程式時，該映像檔仰賴<a href="https://docs.nvidia.com/deploy/cuda-compatibility/forward-compatibility.html">CUDA 的向前相容性</a>，而 NVIDIA 僅在 NVIDIA 資料中心 GPU、部分 RTX 顯示卡的 NGC Server Ready 型號，以及 Jetson 開發板上支援此功能。若驅動程式不符合這些要求，NVIDIA Container Toolkit 將回報「<code translate="no">unsatisfied condition</code> 」錯誤，且不會為容器設定 GPU。</p>
 <p>對於 Ubuntu 22.04 使用者，您可以透過以下指令安裝驅動程式：</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> apt install --no-install-recommends nvidia-headless-580 nvidia-utils-580</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -85,7 +85,7 @@ title: 安裝支援 GPU 的 Milvus 的需求
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> systemctl restart docker</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker run --<span class="hljs-built_in">rm</span> --runtime=nvidia --gpus all ubuntu nvidia-smi</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>最後一個指令會在容器中執行 `<code translate="no">nvidia-smi</code> `，並輸出主機上 GPU 裝置的相關資訊。若您是在 Kubernetes 上安裝 Milvus，請參照本頁末尾的常見問題解答 (FAQ) 來準備您的 GPU 工作節點。</p>
+<p>最後一個命令會在容器中執行 `<code translate="no">nvidia-smi</code> `，並輸出主機上 GPU 裝置的相關資訊。若您是在 Kubernetes 上安裝 Milvus，請參照本頁末尾的常見問題解答 (FAQ) 來準備您的 GPU 工作節點。</p>
 <h2 id="Software-requirements" class="common-anchor-header">軟體需求<button data-href="#Software-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -101,7 +101,7 @@ title: 安裝支援 GPU 的 Milvus 的需求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>本節所述的系統需求以及下方的常見問題解答，適用於您使用 Helm 在 Kubernetes 上安裝支援 GPU 的 Milvus 時。</p>
+    </button></h2><p>本節所述的系統需求以及下方的常見問題解答，適用於您使用 Helm 在 Kubernetes 上安裝具備 GPU 支援的 Milvus 時。</p>
 <p>建議您在 Linux 平台上運行 Kubernetes 叢集。</p>
 <ul>
 <li>kubectl 是 Kubernetes 的命令列工具。請使用與您的叢集次版本差異不超過一級的 kubectl 版本。使用最新版本的 kubectl 有助於避免不可預見的問題。</li>
@@ -130,7 +130,7 @@ title: 安裝支援 GPU 的 Milvus 的需求
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">如何在本地端啟動 K8s 叢集以進行測試？<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
+    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">如何在本地端啟動 K8s 叢集以供測試？<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

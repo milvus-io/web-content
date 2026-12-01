@@ -1,12 +1,12 @@
 ---
 id: function-chain-overview.md
-title: Visão geral da cadeia de funçõesCompatible with Milvus 3.0.x
+title: Visão geral da cadeia de funçõesCompatible with Milvus 3.0.0+
 summary: >-
   Saiba como o Function Chain define pipelines de reclassificação ordenados e
   sensíveis às fases nos níveis L0, L1 e L2 para pesquisa e pesquisa híbrida.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Visão geral da cadeia de funções<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Visão geral da cadeia de funções<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -143,13 +143,13 @@ beta: Milvus 3.0.x
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" /> 
-   <span>Entradas da cadeia de funções versus projeção da resposta de pesquisa</span>
+   <span>Entradas da cadeia de funções versus projeção da saída da resposta de pesquisa</span>
   
  </span></p>
 <ul>
 <li><strong>As entradas de classificação são obtidas internamente</strong>: o Milvus lê <code translate="no">published_at</code> e <code translate="no">popularity</code> porque as expressões da cadeia fazem referência a elas, sem as adicionar à resposta.</li>
 <li><strong>As variáveis intermédias permanecem internas</strong>: valores como <code translate="no">freshness</code> existem apenas durante a execução da cadeia e nunca aparecem em <code translate="no">output_fields</code>.</li>
-<li><strong>Os campos de resposta continuam a ser controlados por <code translate="no">output_fields</code></strong>: cada resultado devolvido inclui o seu ID, a pontuação final e apenas os campos de recolha solicitados em <code translate="no">output_fields</code> (neste caso, <code translate="no">title</code>). Inclua <code translate="no">published_at</code> ou <code translate="no">popularity</code> em <code translate="no">output_fields</code> apenas se a sua aplicação precisar que estes sejam devolvidos.</li>
+<li><strong>Os campos de resposta continuam a ser controlados por <code translate="no">output_fields</code></strong>: cada resultado devolvido inclui o seu ID, pontuação final e apenas os campos de recolha solicitados em <code translate="no">output_fields</code> (neste caso, <code translate="no">title</code>). Inclua <code translate="no">published_at</code> ou <code translate="no">popularity</code> em <code translate="no">output_fields</code> apenas se a sua aplicação precisar que estes sejam devolvidos.</li>
 </ul>
 <h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">Escolha de uma fase: L0, L1 e L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -181,7 +181,7 @@ beta: Milvus 3.0.x
 </thead>
 <tbody>
 <tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Por segmento num QueryNode, antes de os resultados dos segmentos serem combinados</td><td style="text-align:left">Reavaliar os candidatos numa fase inicial para que sobrevivam à redução de segmentos, ou executar uma pontuação local no QueryNode, como <code translate="no">fn.xgboost(...)</code>.</td></tr>
-<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Por QueryNode, após a redução local de segmentos, antes de devolver os candidatos a montante</td><td style="text-align:left">Reordene ou reduza os candidatos localmente em cada QueryNode para diminuir o volume de dados enviados para a camada superior.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Por QueryNode, após a redução local de segmentos, antes de devolver os candidatos a montante</td><td style="text-align:left">Reordene ou reduza os candidatos localmente em cada QueryNode para diminuir o volume de dados enviados para a fase anterior.</td></tr>
 <tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">Globalmente no Proxy, após a combinação dos resultados de todos os QueryNodes</td><td style="text-align:left"><strong>Opção predefinida</strong> para a classificação final com múltiplos sinais, reclassificação com modelo externo (<code translate="no">fn.rerank_model(...)</code>) ou fusão de sub-pesquisas híbridas (<code translate="no">merge</code>).</td></tr>
 </tbody>
 </table>
@@ -208,7 +208,9 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li>Siga <a href="/docs/pt/get-started-with-function-chain.md">o guia «Introdução à Cadeia de Funções</a> » para criar e executar o exemplo de classificação de artigos do início ao fim.</li>
-<li>Consulte <a href="/docs/pt/function-chain-reference.md">a Referência da Cadeia de Funções</a> para conhecer todas as etapas suportadas, operadores (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), expressões integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), versões mínimas e regras de compatibilidade.</li>
-<li>Compare com os sistemas de reclassificação autónomos nas secções <a href="/docs/pt/decay-ranker-overview.md">«Visão geral do Decay Ranker</a> » e <a href="/docs/pt/model-ranker-overview.md">«Visão geral do Model Ranker</a>».</li>
+<li>Siga <a href="/docs/pt/get-started-with-function-chain.md">o guia «Introdução à Function Chain»</a> para criar e executar o exemplo de classificação de artigos do início ao fim.</li>
+<li>Combine e reclassifique consultas multivetoriais na <a href="/docs/pt/rerank-hybrid-search-with-function-chain.md">Pesquisa Híbrida de Reclassificação com a Cadeia de Funções</a>.</li>
+<li>Atribua pontuações a características tabulares no QueryNode no <a href="/docs/pt/rerank-with-xgboost.md">Rerank com o XGBoost</a>.</li>
+<li>Compare abordagens e converta classificadores existentes em <a href="/docs/pt/choose-between-function-chain-and-rerank-functions.md">«Escolher entre a Cadeia de Funções e as Funções de Rerank</a>».</li>
+<li>Consulte <a href="/docs/pt/function-chain-reference.md">a «Referência da Function Chain»</a> para conhecer todas as etapas suportadas, os operadores (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), as expressões integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), as versões mínimas e as regras de compatibilidade.</li>
 </ul>

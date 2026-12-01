@@ -55,14 +55,15 @@ title: Скалярный индекс
 <tr><td><a href="/docs/ru/bitmap.md">BITMAP</a></td><td>Поля с небольшим количеством различных значений, например коды статуса.</td></tr>
 <tr><td><a href="/docs/ru/stl-sort.md">STL_SORT</a></td><td>Поиск значений и фильтры диапазона.</td></tr>
 <tr><td><a href="/docs/ru/trie.md">TRIE</a></td><td>Точный поиск строк и сопоставление префиксов в полях типа « <code translate="no">VARCHAR</code> ».</td></tr>
-<tr><td><a href="/docs/ru/ngram.md">NGRAM</a></td><td>Фильтры LIKE и подходящие регулярные выражения.</td></tr>
+<tr><td><a href="/docs/ru/ngram.md">NGRAM</a></td><td>Фильтры LIKE и подходящие регулярные выражения для полей типа « <code translate="no">VARCHAR</code> » и строковых путей JSON.</td></tr>
+<tr><td><a href="/docs/ru/fmindex.md">FMINDEX</a></td><td>Точное привязанное сопоставление по типу LIKE и фильтры, поддерживающие регулярные выражения, для полей типа « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 или более поздней версии).</td></tr>
 <tr><td><a href="/docs/ru/rtree.md">RTREE</a></td><td>Пространственные фильтры для полей типа « <code translate="no">GEOMETRY</code> ».</td></tr>
 </tbody>
 </table>
 <p>Перед созданием индекса ознакомьтесь с приведенной ниже таблицей совместимости полей и проверьте, поддерживает ли выбранный индекс нужные фильтры.</p>
 <p><details id="Filter-execution">
 <summary><strong>Как фильтры используют индексы</strong></summary></p>
-<p>Индекс используется только для подходящих выражений; остальные фильтры могут сканировать данные. Арифметические операции и сравнения между полями не наследуют ускорение поиска по литералам. Информацию о логических комбинациях и проверках на NULL см. в разделе <a href="/docs/ru/basic-operators.md">«Основные операторы</a>».</p>
+<p>Индекс обслуживает только допустимые выражения; остальные фильтры могут сканировать данные. Арифметические операции и сравнения между полями не наследуют ускорение поиска по литералам. Информацию о логических комбинациях и проверках на NULL см. в разделе <a href="/docs/ru/basic-operators.md">«Основные операторы</a>».</p>
 <p></details></p>
 <p><a id="Choosing-a-scalar-index"></a></p>
 <h2 id="Supported-field-types" class="common-anchor-header">Поддерживаемые типы полей<button data-href="#Supported-field-types" class="anchor-icon" translate="no">
@@ -89,9 +90,9 @@ title: Скалярный индекс
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Скалярные поля типа «Булево значение» не поддерживают <code translate="no">STL_SORT</code>.</td></tr>
-<tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> недоступно для полей первичного ключа.</td></tr>
+<tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> недоступно для полей с первичным ключом.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>Явное использование <code translate="no">BITMAP</code> недопустимо.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> недоступно для полей первичного ключа. См. <a href="#String-pattern-indexes">выбор индекса по фильтру</a>.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code>, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> недоступно для полей первичного ключа. Использование функции ` <code translate="no">FMINDEX</code> ` требует Milvus версии 3.0.7 или более поздней. См. раздел <a href="#String-pattern-indexes">«Выбор индекса по фильтру</a>».</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>См. <a href="/docs/ru/timestamptz-field.md">поле TIMESTAMPTZ</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>См. <a href="/docs/ru/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>См. <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индекса массива</a>».</td></tr>
@@ -99,7 +100,7 @@ title: Скалярный индекс
 <tr><td><code translate="no">ARRAY&lt;FLOAT&gt;</code>, <code translate="no">ARRAY&lt;DOUBLE&gt;</code></td><td><code translate="no">INVERTED</code></td><td>См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массивов</a>».</td></tr>
 <tr><td><code translate="no">ARRAY&lt;VARCHAR&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массивов</a>».</td></tr>
 <tr><td><code translate="no">JSON</code></td><td>Зависит от индексированного пути и типа приведения.</td><td>Проверьте <a href="/docs/ru/json-indexing.md#Understand-cast-types">совместимость и требования к JSON-путям</a>.</td></tr>
-<tr><td>Невекторные подполя StructArray</td><td>Зависит от типа данных подполя.</td><td>Индексируйте подполя отдельно; подполя типа ` <code translate="no">BOOL</code> ` не могут использовать явное ` <code translate="no">STL_SORT</code>`. См. <a href="/docs/ru/index-structarray-fields.md#Create-scalar-indexes">правила для подполей</a>.</td></tr>
+<tr><td>Невекторные подполя StructArray</td><td>Зависит от типа данных подполя.</td><td>Индексируйте подполя отдельно; подполя типа « <code translate="no">BOOL</code> » не могут использовать явный оператор « <code translate="no">STL_SORT</code> ». См. <a href="/docs/ru/index-structarray-fields.md#Create-scalar-indexes">правила для подполей</a>.</td></tr>
 <tr><td><code translate="no">TEXT</code></td><td>Нет</td><td>Созданные пользователем скалярные индексы, включая <code translate="no">AUTOINDEX</code>, недоступны.</td></tr>
 </tbody>
 </table>
@@ -110,7 +111,7 @@ title: Скалярный индекс
 </div>
 <p><details id="String-pattern-indexes">
 <summary><strong>Выбор индекса для фильтров VARCHAR</strong></summary></p>
-<p>Для поля типа ` <code translate="no">VARCHAR</code> ` сравните совместимые индексы с учётом ваших фильтров:</p>
+<p>Для поля типа « <code translate="no">VARCHAR</code> » сравните совместимые индексы с учётом ваших фильтров:</p>
 <table>
 <thead>
 <tr><th>Требования к фильтрации</th><th>Рекомендации по индексам и условия</th></tr>
@@ -118,11 +119,11 @@ title: Скалярный индекс
 <tbody>
 <tr><td>Точный поиск строк и префиксов</td><td><a href="/docs/ru/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/ru/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a> или <a href="/docs/ru/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Небольшое количество различных строковых значений</td><td><a href="/docs/ru/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; шаблоны сравниваются с индексированными значениями.</td></tr>
-<tr><td>LIKE или регулярное выражение с подходящими фиксированными литералами</td><td><a href="/docs/ru/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> для полей типа « <code translate="no">VARCHAR</code> » или путей к строкам в формате JSON с учётом условий длины грамма и повторной проверки.</td></tr>
-<tr><td>Регулярное выражение без пригодных фиксированных литералов</td><td>Запрос может сканировать данные или оценивать множество индексированных значений; проверьте условия выбранного индекса.</td></tr>
+<tr><td>LIKE или регулярное выражение с подходящими фиксированными литералами</td><td><a href="/docs/ru/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> для полей типа « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 или более поздней версии; точное закреплённое сравнение « <code translate="no">LIKE</code> » без повторной проверки, повторная проверка кандидатов для общего сравнения « <code translate="no">LIKE</code> » и регулярных выражений) или <a href="/docs/ru/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> для полей типа « <code translate="no">VARCHAR</code> » и путей к строкам в формате JSON (с учётом условий длины граммы и повторной проверки).</td></tr>
+<tr><td>Регулярные выражения без пригодных фиксированных литералов</td><td>Запрос может сканировать данные или вычислять множество индексированных значений; проверьте условия выбранного индекса.</td></tr>
 </tbody>
 </table>
-<p>Диапазоны в индексах типа « <code translate="no">VARCHAR</code> » используют сортировку строк, даже если строки содержат числа. Использование индекса зависит от планирования запроса, извлекаемых литералов, кардинальности и распределения данных. Правила планирования см. в разделе <a href="/docs/ru/pattern-matching.md#Accelerate-pattern-matching-with-indexes">«Сопоставление шаблонов</a> ». Для строк-путей JSON проверьте требования к пути и приведению типов в разделе <a href="/docs/ru/json-indexing.md">«Индексирование JSON</a>».</p>
+<p>Диапазоны на <code translate="no">VARCHAR</code> используют сортировку строк, даже если строки содержат числа. Использование индекса зависит от планирования запроса, извлекаемых литералов, кардинальности и распределения данных. См. раздел <a href="/docs/ru/pattern-matching.md#Accelerate-pattern-matching-with-indexes">«Сопоставление шаблонов»</a> для ознакомления с правилами планирования. Для путей в виде JSON-строк проверьте требования к пути и приведению типов в разделе <a href="/docs/ru/json-indexing.md">«Индексирование JSON</a>».</p>
 <p></details></p>
 <p><a id="How-AUTOINDEX-selects"></a></p>
 <h2 id="AUTOINDEX-behavior" class="common-anchor-header">Поведение параметра AUTOINDEX<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">

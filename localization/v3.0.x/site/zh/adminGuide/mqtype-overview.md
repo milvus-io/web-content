@@ -48,7 +48,7 @@ summary: 概述 Milvus 支持的消息队列（mqType）选项，以及在独立
 <div class="alert note">
 <ul>
 <li><p>每个 Milvus 实例仅使用一个消息队列。</p></li>
-<li><p><strong>消息队列限制</strong>：升级至 Milvus v3.0.5 时，必须保留当前的消息队列选择。升级过程中不支持在不同的消息队列系统之间切换。未来版本将支持更改消息队列系统。</p></li>
+<li><p><strong>消息队列限制</strong>：升级至 Milvus v3.0.7 时，必须保留当前选择的消息队列。升级过程中不支持在不同的消息队列系统之间切换。未来版本将支持更改消息队列系统。</p></li>
 <li><p>若要更改正在运行的实例的消息队列，请参阅<a href="/docs/zh/switch-mq-type.md">“切换消息队列”</a>。“切换消息队列”功能仅在<strong>Milvus 3.0 及更高版本中</strong>提供——请先升级至 Milvus 3.0 或更高版本。</p></li>
 </ul>
 </div>

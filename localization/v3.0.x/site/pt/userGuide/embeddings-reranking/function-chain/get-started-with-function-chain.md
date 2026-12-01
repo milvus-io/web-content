@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Introdução à Function ChainCompatible with Milvus 3.0.x
+title: Introdução à Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Criar e executar uma cadeia de funções L2 de ponta a ponta que combine a
   semelhança vetorial, a atualidade e a popularidade para reordenar os
   resultados da pesquisa.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Introdução à Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Introdução à Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Antes de começar, prepare o seguinte ambiente:</p>
 <ul>
-<li>Uma instância do Milvus em execução compatível <strong>com a versão v3.0.0 ou posterior</strong> (acessível em <code translate="no">http://localhost:19530</code>).</li>
-<li>Um SDK de cliente com suporte à Cadeia de Funções (para Python, <code translate="no">pymilvus</code> v3.0.1 ou posterior):</li>
+<li>Uma instância do Milvus em funcionamento (acessível em <code translate="no">http://localhost:19530</code>).</li>
+<li>O SDK do cliente Milvus:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Prepare a coleção de amostras<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -61,7 +61,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ligue-se ao Milvus e prepare uma coleção descartável com o nome <code translate="no">function_chain_quickstart</code>. Renomeie <code translate="no">collection_name</code> se pretender preservar uma coleção existente com esse nome:</p>
+    </button></h2><p>Ligue-se ao Milvus e prepare uma coleção descartável denominada <code translate="no">function_chain_quickstart</code>. Renomeie- <code translate="no">collection_name</code> se pretender preservar uma coleção existente com esse nome:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -213,7 +213,7 @@ baseline = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Construa uma cadeia <a href="/docs/pt/function-chain-overview.md">de funções</a> <code translate="no">L2_RERANK</code> (para comparar L2 com L0 e L1, consulte <a href="/docs/pt/function-chain-overview.md">a Visão Geral da Cadeia de Funções</a>) que calcule uma pontuação de atualidade a partir de <code translate="no">published_at</code>, combine <code translate="no">$score</code>, <code translate="no">freshness</code> e <code translate="no">popularity</code>, ordene os candidatos pela versão reescrita de <code translate="no">$score</code> e retenha os três artigos principais:</p>
+    </button></h2><p>Construa uma cadeia <code translate="no">L2_RERANK</code> (para comparar L2 com L0 e L1, consulte <a href="/docs/pt/function-chain-overview.md">a Visão Geral da Cadeia de Funções</a>) que calcule uma pontuação de atualidade a partir de <code translate="no">published_at</code>, combine <code translate="no">$score</code>, <code translate="no">freshness</code> e <code translate="no">popularity</code>, ordene os candidatos pela versão reescrita de <code translate="no">$score</code> e retenha os três artigos principais:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Consulte <a href="/docs/pt/function-chain-reference.md">a Referência da Cadeia de Funções</a> para conhecer todas as etapas suportadas (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), a pesquisa híbrida <code translate="no">merge</code>, as expressões integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) e as regras de compatibilidade.</li>
+<li>Combine o recall multivectorial e aplique a reclassificação pós-fusão na <a href="/docs/pt/rerank-hybrid-search-with-function-chain.md">Pesquisa Híbrida Rerank com Cadeia de Funções</a>.</li>
+<li>Atribua pontuações às características tabulares no nível L0 na <a href="/docs/pt/rerank-with-xgboost.md">reclassificação com o XGBoost</a>.</li>
+<li>Compare abordagens e converta os classificadores existentes em <a href="/docs/pt/choose-between-function-chain-and-rerank-functions.md">«Escolher entre a Cadeia de Funções e as Funções de Rerank</a>».</li>
+<li>Consulte <a href="/docs/pt/function-chain-reference.md">a Referência da Cadeia de Funções</a> para todas as etapas suportadas (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), pesquisa híbrida <code translate="no">merge</code>, expressões integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) e regras de compatibilidade.</li>
 <li>Leia <a href="/docs/pt/function-chain-overview.md">a Visão geral da cadeia de funções</a> para compreender como a cadeia de funções funciona nos QueryNodes e no Proxy.</li>
 </ul>

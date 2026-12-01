@@ -39,7 +39,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus met en œuvre une architecture de snapshots basée sur des manifestes pour une capture, un stockage et une restauration efficaces des données à un instant donné, sans dupliquer les données vectorielles réelles. Cette architecture sépare la gestion des métadonnées du stockage physique des données, ce qui permet de créer des snapshots légers faisant référence à des fichiers de segments existants dans le stockage objet.</p>
+    </button></h2><p>Milvus met en œuvre une architecture de snapshots basée sur des manifestes pour une capture, un stockage et une restauration efficaces des données à un instant donné, sans duplication des données vectorielles proprement dites. Cette architecture sépare la gestion des métadonnées du stockage physique des données, ce qui permet de créer des snapshots légers faisant référence à des fichiers de segments existants dans le stockage objet.</p>
 <p>Lorsque vous créez un instantané pour une collection, Milvus collecte les éléments suivants :</p>
 <ul>
 <li><p><strong>Métadonnées du snapshot</strong></p>
@@ -103,10 +103,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Les instantanés deviennent immuables après leur création.</li>
-<li>Vous ne pouvez restaurer un instantané que dans une nouvelle collection au sein du même cluster que l’original.</li>
+<li>Un instantané ne peut être restauré que dans une nouvelle collection qui n’existe pas encore. Au sein d’un cluster, un instantané ne peut être restauré qu’à côté de son stockage source ; pour déplacer un instantané vers un autre stockage ou un autre cluster, exportez-le d’abord, puis restaurez le bundle exporté (voir <a href="/docs/fr/manage-snapshots.md">Gérer les instantanés</a>).</li>
 <li>Les collections restaurées conservent le même schéma, le même nombre de shards et le même nombre de partitions.</li>
-<li>Les données historiques restaurées peuvent entrer en conflit avec les politiques de durée de vie (TTL). Il est recommandé de désactiver la durée de vie ou d’ajuster ses paramètres avant de créer des instantanés.</li>
-<li>Pour utiliser un instantané comme source externe d’ <code translate="no">milvus-table</code>, celui-ci doit provenir d’une collection Milvus StorageV3 standard. Les instantanés de collections externes ne sont pas pris en charge comme sources d’ <code translate="no">milvus-table</code>.</li>
+<li>Les données historiques restaurées peuvent entrer en conflit avec les politiques de TTL. Il est recommandé de désactiver le TTL ou d’ajuster ses paramètres avant de créer des instantanés.</li>
+<li>Pour utiliser un instantané comme source externe d’ <code translate="no">milvus-table</code>, l’instantané source doit provenir d’une collection Milvus StorageV3 standard. Les instantanés de collections externes ne sont pas pris en charge comme sources d’ <code translate="no">milvus-table</code>.</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">Pour en savoir plus<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/fr/manage-snapshots.md">Gérer les instantanés</a> — créer, répertorier, décrire, épingler, restaurer et supprimer des instantanés.</li>
+<li><a href="/docs/fr/manage-snapshots.md">Gérer les instantanés</a> — créer, répertorier, décrire, épingler, restaurer, exporter et supprimer des instantanés.</li>
 <li><a href="/docs/fr/snapshot-use-cases.md">Cas d’utilisation des instantanés</a> — modèles et workflows courants.</li>
 <li><a href="/docs/fr/milvus_backup_overview.md">Sauvegarde Milvus</a> — sauvegarde et restauration à long terme entre clusters.</li>
 </ul>

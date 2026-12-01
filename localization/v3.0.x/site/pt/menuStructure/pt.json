@@ -223,7 +223,7 @@
             "children": []
           },
           {
-            "label": "Processamento de dados",
+            "label": "Tratamento de dados",
             "id": "data_processing.md",
             "order": 3,
             "children": []
@@ -389,7 +389,7 @@
             "children": []
           },
           {
-            "label": "Campo principal e identificação automática",
+            "label": "Campo principal e AutoID",
             "id": "primary-field.md",
             "order": 1,
             "children": []
@@ -655,7 +655,7 @@
                     "children": []
                   },
                   {
-                    "label": "Alfanumérico",
+                    "label": "Apenas alfanumérico",
                     "id": "alphanumonly-filter.md",
                     "order": 4,
                     "children": []
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1118,7 +1124,7 @@
                 "children": []
               },
               {
-                "label": "Filtragem e Modelagem",
+                "label": "Filtragem e criação de modelos",
                 "id": "filtering-templating.md",
                 "order": 3,
                 "children": []
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Reclassificação da pesquisa híbrida com cadeia de funções",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Reclassificar com o XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Escolha entre a cadeia de funções e a reordenação de funções",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Referência à cadeia de funções",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -2312,7 +2336,7 @@
                 "children": []
               },
               {
-                "label": "Conceder privilégios",
+                "label": "Conceder Privilégios",
                 "id": "grant_privileges.md",
                 "order": 3,
                 "children": []
@@ -2510,7 +2534,7 @@
             "children": []
           },
           {
-            "label": "Importação em massa na replicação do CDC",
+            "label": "Importação em massa na replicação CDC",
             "id": "bulk_import_in_cdc_replication.md",
             "order": 4,
             "children": []
@@ -3465,7 +3489,7 @@
             "children": []
           },
           {
-            "label": "Pesquisa por semelhança de áudio",
+            "label": "Pesquisa de semelhança de áudio",
             "id": "audio_similarity_search.md",
             "order": 8,
             "children": []

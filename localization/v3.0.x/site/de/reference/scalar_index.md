@@ -55,14 +55,15 @@ title: Skalarindex
 <tr><td><a href="/docs/de/bitmap.md">BITMAP</a></td><td>Felder mit wenigen unterschiedlichen Werten, wie z. B. Statuscodes.</td></tr>
 <tr><td><a href="/docs/de/stl-sort.md">STL_SORT</a></td><td>Wert-Nachschlagevorgänge und Bereichsfilter.</td></tr>
 <tr><td><a href="/docs/de/trie.md">TRIE</a></td><td>Exakte Zeichenfolgenabfragen und Präfixabgleich bei „ <code translate="no">VARCHAR</code> “-Feldern.</td></tr>
-<tr><td><a href="/docs/de/ngram.md">NGRAM</a></td><td>LIKE- und zulässige Regex-Filter.</td></tr>
+<tr><td><a href="/docs/de/ngram.md">NGRAM</a></td><td>LIKE- und zulässige Regex-Filter für „ <code translate="no">VARCHAR</code> “-Felder und JSON-Zeichenfolgenpfade.</td></tr>
+<tr><td><a href="/docs/de/fmindex.md">FMINDEX</a></td><td>Exakte verankerte „LIKE“-Übereinstimmungen und zulässige Regex-Filter für „ <code translate="no">VARCHAR</code> “-Felder (Milvus 3.0.7 oder höher).</td></tr>
 <tr><td><a href="/docs/de/rtree.md">RTREE</a></td><td>Räumliche Filter für „ <code translate="no">GEOMETRY</code> “-Felder.</td></tr>
 </tbody>
 </table>
-<p>Überprüfen Sie vor dem Erstellen eines Indexes die unten stehende Feldkompatibilitätstabelle und die Filterunterstützung des ausgewählten Indexes.</p>
+<p>Überprüfen Sie vor dem Erstellen eines Index die unten stehende Feldkompatibilitätstabelle und die Filterunterstützung des ausgewählten Index.</p>
 <p><details id="Filter-execution">
 <summary><strong>Wie Filter Indizes nutzen</strong></summary></p>
-<p>Ein Index wird nur für zulässige Ausdrücke verwendet; andere Filter können die Daten durchsuchen. Arithmetische Operationen und Vergleiche zwischen Feldern profitieren nicht von der Beschleunigung durch Literal-Lookup. Informationen zu logischen Kombinationen und NULL-Prüfungen finden Sie unter <a href="/docs/de/basic-operators.md">„Grundlegende Operatoren</a>“.</p>
+<p>Ein Index dient ausschließlich zur Auswertung zulässiger Ausdrücke; andere Filter können die Daten durchsuchen. Arithmetische Operationen und Vergleiche zwischen Feldern profitieren nicht von der Beschleunigung durch Literal-Lookup. Informationen zu logischen Kombinationen und NULL-Prüfungen finden Sie unter <a href="/docs/de/basic-operators.md">„Grundlegende Operatoren</a>“.</p>
 <p></details></p>
 <p><a id="Choosing-a-scalar-index"></a></p>
 <h2 id="Supported-field-types" class="common-anchor-header">Unterstützte Feldtypen<button data-href="#Supported-field-types" class="anchor-icon" translate="no">
@@ -90,8 +91,8 @@ title: Skalarindex
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Skalare Boolesche Felder unterstützen „ <code translate="no">STL_SORT</code> “ nicht.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, „ <code translate="no">BITMAP</code> “, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> ist für Primärschlüsselfelder nicht verfügbar.</td></tr>
-<tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>Ein explizites ` <code translate="no">BITMAP</code> ` ist nicht verfügbar.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, „ <code translate="no">BITMAP</code> “, „ <code translate="no">STL_SORT</code> “, „ <code translate="no">TRIE</code> “, <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> ist für Primärschlüsselfelder nicht verfügbar. Siehe <a href="#String-pattern-indexes">Indexauswahl nach Filter</a>.</td></tr>
+<tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>Eine explizite ` <code translate="no">BITMAP</code> ` ist nicht möglich.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, „ <code translate="no">BITMAP</code> “, „ <code translate="no">STL_SORT</code> “, „ <code translate="no">TRIE</code> “, „ <code translate="no">NGRAM</code> “, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> ist für Primärschlüsselfelder nicht verfügbar. „ <code translate="no">FMINDEX</code> “ erfordert Milvus 3.0.7 oder höher. Siehe <a href="#String-pattern-indexes">Indexauswahl nach Filter</a>.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>Siehe <a href="/docs/de/timestamptz-field.md">Feld „TIMESTAMPTZ</a>“.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>Siehe <a href="/docs/de/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Siehe <a href="/docs/de/array_data_type.md#Array-index-support">Unterstützung für Array-Indizes</a>.</td></tr>
@@ -105,7 +106,7 @@ title: Skalarindex
 </table>
 <div class="alert note">
 <blockquote>
-<p>Skalare Indizes, einschließlich „ <code translate="no">AUTOINDEX</code> “, unterstützen keine rekursiven ARRAY-Felder oder Arrays mit nullfähigen Elementen. Siehe <a href="/docs/de/array_data_type.md#Array-index-support">„Unterstützung von Array-Indizes</a> für Filter mit gewöhnlichen Arrays“ und <a href="/docs/de/index-structarray-fields.md#Create-scalar-indexes">„Indizierung von StructArray-Feldern“</a> für Regeln zu Unterfeldern.</p>
+<p>Skalare Indizes, einschließlich „ <code translate="no">AUTOINDEX</code> “, unterstützen keine rekursiven ARRAY-Felder oder Arrays mit nullfähigen Elementen. Siehe <a href="/docs/de/array_data_type.md#Array-index-support">„Unterstützung von Array-Indizes</a> für Filter mit gewöhnlichen Arrays“ und <a href="/docs/de/index-structarray-fields.md#Create-scalar-indexes">„Indizieren von StructArray-Feldern“</a> für Regeln zu Unterfeldern.</p>
 </blockquote>
 </div>
 <p><details id="String-pattern-indexes">
@@ -118,11 +119,11 @@ title: Skalarindex
 <tbody>
 <tr><td>Exakte Zeichenfolgenabfragen und Präfixe</td><td><a href="/docs/de/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/de/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a> oder <a href="/docs/de/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Wenige unterschiedliche Zeichenfolgenwerte</td><td><a href="/docs/de/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; Muster werden anhand der indizierten Werte ausgewertet.</td></tr>
-<tr><td>LIKE oder reguläre Ausdrücke mit geeigneten festen Literalen</td><td><a href="/docs/de/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> auf „ <code translate="no">VARCHAR</code> “-Feldern oder JSON-Zeichenfolgenpfaden, vorbehaltlich der Bedingungen für die Gram-Länge und die erneute Überprüfung.</td></tr>
-<tr><td>Regex ohne verwendbare feste Literale</td><td>Die Abfrage kann Daten durchsuchen oder viele indizierte Werte auswerten; prüfen Sie die Bedingungen des ausgewählten Index.</td></tr>
+<tr><td>LIKE oder reguläre Ausdrücke mit geeigneten festen Literalen</td><td><a href="/docs/de/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> auf „ <code translate="no">VARCHAR</code> “-Feldern (Milvus 3.0.7 oder höher; exakte verankerte „ <code translate="no">LIKE</code> “ ohne erneute Überprüfung, erneute Überprüfung von Kandidaten für allgemeine „ <code translate="no">LIKE</code> “ und reguläre Ausdrücke) oder <a href="/docs/de/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> auf „ <code translate="no">VARCHAR</code> “-Feldern und JSON-Zeichenfolgenpfaden (abhängig von Gram-Länge und Bedingungen für die erneute Überprüfung).</td></tr>
+<tr><td>Regex ohne verwendbare feste Literale</td><td>Die Abfrage kann Daten scannen oder viele indizierte Werte auswerten; prüfen Sie die Bedingungen des ausgewählten Index.</td></tr>
 </tbody>
 </table>
-<p>Bereiche auf „ <code translate="no">VARCHAR</code> “ verwenden die Zeichenfolgenreihenfolge, auch wenn die Zeichenfolgen Zahlen enthalten. Die Indexverwendung hängt von der Abfrageplanung, extrahierbaren Literalen, der Kardinalität und der Datenverteilung ab. Siehe <a href="/docs/de/pattern-matching.md#Accelerate-pattern-matching-with-indexes">„Musterabgleich“</a> für Planungsregeln. Für JSON-Zeichenfolgenpfade überprüfen Sie die Pfad- und Typumwandlungsanforderungen unter <a href="/docs/de/json-indexing.md">„JSON-Indizierung</a>“.</p>
+<p>Bereiche auf <code translate="no">VARCHAR</code> verwenden die Zeichenfolgenreihenfolge, auch wenn die Zeichenfolgen Zahlen enthalten. Die Indexverwendung hängt von der Abfrageplanung, extrahierbaren Literalen, der Kardinalität und der Datenverteilung ab. Siehe <a href="/docs/de/pattern-matching.md#Accelerate-pattern-matching-with-indexes">„Musterabgleich“</a> für Planungsregeln. Überprüfen Sie bei JSON-Zeichenfolgenpfaden die Pfad- und Typumwandlungsanforderungen unter <a href="/docs/de/json-indexing.md">„JSON-Indizierung</a>“.</p>
 <p></details></p>
 <p><a id="How-AUTOINDEX-selects"></a></p>
 <h2 id="AUTOINDEX-behavior" class="common-anchor-header">Verhalten von „AUTOINDEX“<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">

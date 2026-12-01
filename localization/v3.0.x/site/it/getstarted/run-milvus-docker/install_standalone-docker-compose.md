@@ -56,20 +56,20 @@ title: Eseguire Milvus con Docker Compose (Linux)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus fornisce un file di configurazione Docker Compose nel repository di Milvus. Scaricare la configurazione per la versione v3.0.5 utilizzando il comando <code translate="no">wget</code> riportato di seguito. Subito dopo il download, prima di modificare il file o avviare Milvus con <code translate="no">sudo docker compose up -d</code>, eseguire <code translate="no">sha256sum docker-compose.yaml</code> e confrontare il risultato con il digest <code translate="no">sha256</code> indicato per <code translate="no">milvus-standalone-docker-compose.yaml</code> nella <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">pagina di rilascio della versione v3.0.5</a>:</p>
+    </button></h2><p>Milvus fornisce un file di configurazione Docker Compose nel repository di Milvus. Scaricare la configurazione per la versione v3.0.7 utilizzando il comando <code translate="no">wget</code> riportato di seguito. Subito dopo il download, prima di modificare il file o avviare Milvus con <code translate="no">sudo docker compose up -d</code>, eseguire <code translate="no">sha256sum docker-compose.yaml</code> e confrontare il risultato con il digest <code translate="no">sha256</code> indicato per <code translate="no">milvus-standalone-docker-compose.yaml</code> nella <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">pagina di rilascio della versione v3.0.7</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Download the configuration file</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml</span>
 <span class="hljs-meta prompt_">
 # </span><span class="language-bash">Start Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><strong>Distribuzione predefinita (v3.0.5):</strong> <code translate="no">docker compose up -d</code> avvia tre container a esecuzione prolungata: <code translate="no">milvus-etcd</code> (metadati), <code translate="no">milvus-minio</code> (archiviazione a oggetti) e <code translate="no">milvus-standalone</code>. La coda dei messaggi è <strong>Woodpecker (integrata, con MinIO / archiviazione a oggetti come backend WAL)</strong>, quindi non è necessario alcun container separato per la coda dei messaggi.</p>
+<p><strong>Distribuzione predefinita (v3.0.7):</strong> <code translate="no">docker compose up -d</code> avvia tre container a esecuzione prolungata: <code translate="no">milvus-etcd</code> (metadati), <code translate="no">milvus-minio</code> (archiviazione a oggetti) e <code translate="no">milvus-standalone</code>. La coda dei messaggi è <strong>Woodpecker (integrata, con MinIO / archiviazione a oggetti come backend WAL)</strong>, quindi non è necessario alcun container separato per la coda dei messaggi.</p>
 <p>La configurazione esegue inoltre il servizio "one-shot" <code translate="no">milvus-volume-init</code> per preparare la proprietà della directory dei dati. Il servizio termina dopo aver completato tale attività.</p>
 <p><strong>Coda di messaggi predefinita in base alla versione:</strong></p>
 <ul>
 <li><strong>2.5.x</strong> — la coda dei messaggi predefinita è <strong>RocksMQ</strong>.</li>
-<li><strong>2.6.x e successive</strong> — la coda di messaggi predefinita è <strong>Woodpecker (integrata)</strong>.</li>
+<li><strong>2.6.x e successive</strong> — la coda dei messaggi predefinita è <strong>Woodpecker (integrata)</strong>.</li>
 </ul>
 <p>Utilizzare la configurazione allegata alla versione che si intende installare. Per una distribuzione esistente, seguire le istruzioni di aggiornamento invece di sostituire la configurazione con un file di nuova installazione.</p>
 <ul>
@@ -86,7 +86,7 @@ title: Eseguire Milvus con Docker Compose (Linux)
 <li>Il container <strong>milvus-standalone</strong> espone le porte <strong>19530</strong> e <strong>9091</strong> con le impostazioni predefinite e mappa i propri dati nella <strong>cartella volumes/milvus</strong> all’interno della directory corrente.</li>
 </ul></li>
 </ul>
-<p>Il servizio <code translate="no">standalone</code> imposta ` <code translate="no">security_opt: seccomp:unconfined</code>`, in modo che il container Milvus venga eseguito senza il profilo seccomp predefinito di Docker.</p>
+<p>Il servizio ` <code translate="no">standalone</code> ` imposta ` <code translate="no">security_opt: seccomp:unconfined</code>`, in modo che il container Milvus venga eseguito senza il profilo seccomp predefinito di Docker.</p>
 <div class="alert warning">
 <blockquote>
 <p>Il file di configurazione espone queste porte senza un indirizzo host. Docker espone una porta senza indirizzo host su tutti gli indirizzi host, pertanto anche altre macchine in grado di raggiungere questo host possono connettersi a Milvus e MinIO. MinIO utilizza la chiave di accesso e la chiave segreta <code translate="no">minioadmin</code>, impostate nel file di configurazione. Per limitare l’accesso a questo host, aggiungere <code translate="no">127.0.0.1:</code> alle voci <code translate="no">ports</code> dei servizi <code translate="no">minio</code> e <code translate="no">standalone</code> in <code translate="no">docker-compose.yaml</code>, ad esempio <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code>, ed eseguire nuovamente <code translate="no">sudo docker compose up -d</code>. Per utilizzare altre credenziali MinIO, modificare <code translate="no">MINIO_ACCESS_KEY</code> e <code translate="no">MINIO_SECRET_KEY</code> del servizio <code translate="no">minio</code> e impostare gli stessi valori in <code translate="no">minio.accessKeyID</code> e <code translate="no">minio.secretAccessKey</code> della configurazione di Milvus. Per richiedere credenziali per le connessioni a Milvus, consultare <a href="/docs/it/authenticate.md">Autenticazione dell’accesso utente</a>.</p>
@@ -128,7 +128,7 @@ proxy:
   healthCheckTimeout: 1000 # ms, the interval that to do component healthy check
 EOF
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>In <code translate="no">docker-compose.yaml</code>, aggiungere il file all’elenco <code translate="no">volumes</code> del servizio <code translate="no">standalone</code>. Mantenere invariate le altre impostazioni del servizio, quali <code translate="no">security_opt</code>, <code translate="no">healthcheck</code> e <code translate="no">depends_on</code>.</p>
+<li><p>In <code translate="no">docker-compose.yaml</code>, aggiungi il file all’elenco <code translate="no">volumes</code> del servizio <code translate="no">standalone</code>. Mantieni invariate le altre impostazioni del servizio, quali <code translate="no">security_opt</code>, <code translate="no">healthcheck</code> e <code translate="no">depends_on</code>.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">volumes:</span>
@@ -180,13 +180,13 @@ EOF
         ></path>
       </svg>
     </button></h2><p>Per una distribuzione autonoma di Milvus 2.6.x, seguire <a href="/docs/it/upgrade_milvus_standalone-docker.md">la guida Aggiornamento di Milvus Standalone con Docker Compose</a>. Eseguire il backup dei metadati e dei dati persistenti, preservare le dipendenze e la configurazione esistenti e verificare il percorso di aggiornamento da sorgente a destinazione documentato prima di modificare l’immagine di Milvus. Non sostituire il file Compose di una distribuzione precedente con la configurazione per la nuova installazione sopra indicata.</p>
-<p><strong>Limiti delle code di messaggi</strong>: durante l’aggiornamento a Milvus v3.0.5, è necessario mantenere la scelta attuale della coda di messaggi. Il passaggio tra diversi sistemi di code di messaggi durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di code di messaggi sarà disponibile nelle versioni future.</p>
+<p><strong>Limiti delle code di messaggi</strong>: durante l’aggiornamento a Milvus v3.0.7, è necessario mantenere la scelta attuale della coda di messaggi. Il passaggio tra diversi sistemi di code di messaggi durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di code di messaggi sarà disponibile nelle versioni future.</p>
 <p>Milvus 2.6.x e versioni successive utilizzano Woodpecker come impostazione predefinita, mentre le distribuzioni 2.5.x utilizzano <strong>RocksMQ</strong> come impostazione predefinita. Se la distribuzione che si sta aggiornando utilizza ancora RocksMQ, fissarla in <code translate="no">user.yaml</code> prima di modificare l’immagine di Milvus, in modo che l’istanza aggiornata mantenga la coda di messaggi esistente invece di avviare con la nuova impostazione predefinita:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># user.yaml — keep RocksMQ across the upgrade</span>
 <span class="hljs-attr">mq:</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">rocksmq</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Una volta che l’istanza aggiornata è in esecuzione sulla versione 3.0.5, è possibile passare da RocksMQ a Woodpecker utilizzando <a href="/docs/it/switch-mq-type.md">la funzione “Switch Message Queue”</a>, disponibile in Milvus 3.0 e versioni successive.</p>
+<p>Una volta che l’istanza aggiornata è in esecuzione sulla versione 3.0.7, è possibile passare da RocksMQ a Woodpecker utilizzando <a href="/docs/it/switch-mq-type.md">la funzione “Switch Message Queue”</a>, disponibile in Milvus 3.0 e versioni successive.</p>
 <h2 id="Optional-dependencies" class="common-anchor-header">Dipendenze opzionali<button data-href="#Optional-dependencies" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -209,7 +209,7 @@ EOF
 <li>Metadati: <a href="/docs/it/deploy_etcd.md">etcd</a></li>
 </ul>
 <div class="alert note">
-<p>Storage V3 è disabilitato per impostazione predefinita. Abilitalo prima di utilizzare le funzionalità che dipendono da esso. Per i requisiti e le considerazioni sulla compatibilità, consulta <a href="/docs/it/storage-v3.md">Storage V3</a>.</p>
+<p>Storage V3 è disabilitato per impostazione predefinita. Abilitalo prima di utilizzare le funzionalità che ne dipendono. Per i requisiti e le considerazioni sulla compatibilità, consulta <a href="/docs/it/storage-v3.md">Storage V3</a>.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">Prossimi passi<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -232,7 +232,7 @@ EOF
 <li><p>Imparare le operazioni di base di Milvus:</p>
 <ul>
 <li><a href="/docs/it/manage_databases.md">Gestire i database</a></li>
-<li><a href="/docs/it/manage-collections.md">Gestire le raccolte</a></li>
+<li><a href="/docs/it/manage-collections.md">Gestire le collezioni</a></li>
 <li><a href="/docs/it/manage-partitions.md">Gestire le partizioni</a></li>
 <li><a href="/docs/it/insert-update-delete.md">Inserimento, aggiornamento e cancellazione</a></li>
 <li><a href="/docs/it/single-vector-search.md">Ricerca su singolo vettore</a></li>

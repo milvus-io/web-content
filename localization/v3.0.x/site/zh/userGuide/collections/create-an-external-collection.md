@@ -2,7 +2,7 @@
 id: create-an-external-collection.md
 title: 创建外部CollectionCompatible with Milvus 3.0.x
 summary: >-
-  外部 Collection 是 Milvus 中的 Collection 类型之一，它可直接访问来自外部存储系统或数据库表（如 AWS S3 和
+  External Collection 是 Milvus 中的 Collection 类型之一，它可直接访问来自外部存储系统或数据库表（如 AWS S3 和
   Iceberg）的数据，而无需将数据复制到 Milvus 中。它作为数据湖之上的查询层，同时保持与 Milvus 查询接口的兼容性。
 beta: Milvus 3.0.x
 ---
@@ -21,7 +21,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>外部 Collection 是 Milvus 中的一种数据 Collection，它可直接访问来自外部存储系统或数据库表（如 AWS S3 和 Iceberg）的数据，而无需将数据复制到 Milvus 中。它作为数据湖之上的查询层，同时保持与 Milvus 查询接口的兼容性。</p>
+    </button></h1><p>外部 Collection 是 Milvus 中的一种数据 Collection，它可直接访问来自外部存储系统或数据库表（如 AWS S3 和 Iceberg）的数据，而无需将数据复制到 Milvus 中。它作为数据湖上的查询层，同时保持与 Milvus 查询接口的兼容性。</p>
 <div class="alert note">
 <p>此功能需要 Storage V3 支持。有关启用说明和兼容性注意事项，请参阅<a href="/docs/zh/storage-v3.md">Storage V3</a>。</p>
 </div>
@@ -202,7 +202,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>此选项适用于自托管的 MinIO，或您已拥有工作所需的 AK/SK 的场景。</p>
+    </button></h3><p>此选项适用于自托管的 MinIO，或您已拥有用于工作的 AK/SK 的场景。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -248,7 +248,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_virtual_host</code></p></td>
-     <td><p>是否使用虚拟托管访问您的存储桶。</p><p>有关详细信息，请参阅<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html">这篇文章</a>。</p></td>
+     <td><p>是否使用虚拟主机访问您的存储桶。</p><p>有关详细信息，请参阅<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html">这篇文章</a>。</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
 </table>
@@ -572,6 +572,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>除了顶级字段外，外部 Collection 还可以包含 StructArray 字段，其元素从外部数据源中的 Struct 或 Struct 列表列中读取。有关详细信息，请参阅<a href="/docs/zh/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部 Collection 中使用 StructArray 字段</a>。</li>
+<li>Dynamic Field仅适用于采用<code translate="no">milvus-table</code> 格式的外部Collection，其中隐藏的<code translate="no">$meta</code> 列由源快照提供。在采用其他格式的外部Collection中启用Dynamic Field将失败。有关详细信息，请参阅<a href="/docs/zh/enable-dynamic-field.md">《启用Dynamic Field》</a>。</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">步骤 3：创建 Collection<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -916,7 +922,7 @@ jobID := refreshResult.JobID
 <ul>
 <li><p>刷新操作会扫描数据文件的元数据，并据此生成清单文件。该过程通常需要 150-250 毫秒。</p></li>
 <li><p>清单文件记录了 Milvus 中的元数据与外部文件中行之间的映射关系。</p></li>
-<li><p>如果源数据发生更新，您需要手动再次调用刷新操作，以保持 Milvus 的数据同步。</p></li>
+<li><p>如果源数据有更新，您需要手动再次调用刷新操作，以保持 Milvus 的数据最新。</p></li>
 <li><p>如果刷新操作需要删除所有活跃元数据且不插入任何新数据，则该操作将被拒绝。</p></li>
 </ul>
 </div>

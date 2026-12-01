@@ -1,13 +1,13 @@
 ---
 id: function-chain-overview.md
-title: Gambaran Umum Rantai FungsiCompatible with Milvus 3.0.x
+title: Gambaran Umum Rantai FungsiCompatible with Milvus 3.0.0+
 summary: >-
   Pelajari bagaimana Function Chain mendefinisikan alur kerja (pipeline)
   pengurutan ulang yang terurut dan menyadari tahap (stage-aware) di seluruh L0,
   L1, dan L2 untuk pencarian dan pencarian hibrida.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Gambaran Umum Rantai Fungsi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Gambaran Umum Rantai Fungsi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -168,7 +168,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>Setiap <code translate="no">FunctionChain</code> mendeklarasikan tahap eksekusi (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, atau <code translate="no">L2_RERANK</code>). Di Milvus, pencarian dieksekusi secara bertahap di seluruh QueryNodes dan Proxy: setiap QueryNode mencari segmen yang dimuatnya dan menggabungkan hasilnya, sedangkan Proxy menggabungkan hasil dari semua QueryNode yang berpartisipasi sebelum mengembalikan respons.</p>
-<p>Diagram tersebut menunjukkan letak ketiga tahap tersebut dalam alur tersebut. QueryNode × N mewakili QueryNodes yang berpartisipasi, sedangkan Proxy merupakan komponen terpisah:</p>
+<p>Diagram ini menunjukkan letak ketiga tahap tersebut dalam alur tersebut. QueryNode × N mewakili QueryNodes yang berpartisipasi, sedangkan Proxy merupakan komponen terpisah:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" /> 
@@ -190,7 +190,7 @@ beta: Milvus 3.0.x
 <ul>
 <li><strong>Konfigurasikan hanya tahap yang Anda butuhkan</strong>: Sebagian besar alur kerja hanya memerlukan satu rantai <code translate="no">L2_RERANK</code>. Saat permintaan mencakup beberapa tahap, Milvus selalu menjalankannya dalam urutan <strong>L0 → L1 → L2</strong> terlepas dari urutan permintaan; variabel perantara tidak diteruskan antar tahap, dan tahap selanjutnya tidak dapat memulihkan kandidat yang telah dibuang sebelumnya.</li>
 <li><strong>L0 dan L1 melakukan penyortiran secara otomatis; L2 tidak</strong>: Setelah rantai L0 atau L1 selesai, Milvus secara otomatis mengurutkan kandidat yang tersisa berdasarkan nilai " <code translate="no">$score</code> " yang menurun (dengan " <code translate="no">$id</code> " yang meningkat sebagai penentu jika terjadi seri) untuk reduksi hulu. Di L2, penulisan ulang " <code translate="no">$score</code> " tidak akan mengubah urutan hasil kecuali Anda menambahkan " <code translate="no">sort</code>" secara eksplisit.</li>
-<li><strong>Pencarian biasa versus pencarian hibrida</strong>: Dalam pencarian biasa, L0, L1, dan L2 semuanya terikat pada satu permintaan pencarian. Dalam <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a>, setiap sub-pencarian dapat secara opsional menjalankan rantai L0 atau L1-nya sendiri sebelum fusi, sementara satu rantai L2 tingkat atas dimulai dengan <code translate="no">merge</code> untuk menggabungkan sub-pencarian dan menerapkan peringkat ulang akhir.</li>
+<li><strong>Pencarian biasa versus pencarian hibrida</strong>: Dalam pencarian biasa, L0, L1, dan L2 semuanya terikat pada satu permintaan pencarian. Dalam <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a>, setiap sub-pencarian dapat secara opsional menjalankan rantai L0 atau L1-nya sendiri sebelum fusi, sementara satu rantai L2 tingkat atas dimulai dengan <code translate="no">merge</code> untuk menggabungkan sub-pencarian dan menerapkan penataan ulang peringkat akhir.</li>
 </ul>
 <p>Rantai Fungsi tidak dapat digabungkan dalam permintaan yang sama dengan pengurut ulang warisan (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/id/with-iterators.md">iterator pencarian</a>, atau <code translate="no">order_by</code>. Untuk daftar operator yang diizinkan secara tepat, persyaratan versi, dan batasan kompatibilitas, lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a>.</p>
 <h2 id="Next-steps" class="common-anchor-header">Langkah Selanjutnya<button data-href="#Next-steps" class="anchor-icon" translate="no">
@@ -209,7 +209,9 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li>Ikuti <a href="/docs/id/get-started-with-function-chain.md">panduan Memulai dengan Function Chain</a> untuk membangun dan menjalankan contoh pemeringkatan artikel dari awal hingga akhir.</li>
-<li>Lihat <a href="/docs/id/function-chain-reference.md">Referensi Rantai Fungsi</a> untuk semua tahap yang didukung, operator (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), ekspresi bawaan (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), versi minimum, dan aturan kompatibilitas.</li>
-<li>Bandingkan dengan alat pemeringkat mandiri dalam <a href="/docs/id/decay-ranker-overview.md">Ikhtisar Decay Ranker</a> dan <a href="/docs/id/model-ranker-overview.md">Ikhtisar Model Ranker</a>.</li>
+<li>Ikuti <a href="/docs/id/get-started-with-function-chain.md">panduan Memulai dengan Function Chain</a> untuk membangun dan menjalankan contoh peringkat artikel dari awal hingga akhir.</li>
+<li>Gabungkan dan lakukan reranking kueri multi-vektor dalam <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search dengan Function Chain</a>.</li>
+<li>Hitung skor fitur tabel pada QueryNode di <a href="/docs/id/rerank-with-xgboost.md">Rerank menggunakan XGBoost</a>.</li>
+<li>Bandingkan pendekatan dan konversikan pemeringkat yang sudah ada di <a href="/docs/id/choose-between-function-chain-and-rerank-functions.md">Pilih Antara Function Chain dan Fungsi Rerank</a>.</li>
+<li>Lihat <a href="/docs/id/function-chain-reference.md">Referensi Function Chain</a> untuk mengetahui semua tahap yang didukung, operator (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), ekspresi bawaan (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), versi minimum, dan aturan kompatibilitas.</li>
 </ul>

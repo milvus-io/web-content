@@ -55,10 +55,10 @@ title: البدء السريع مع Attu - واجهة المستخدم على ا
     </button></h2><p>قبل البدء، قم بإعداد ما يلي:</p>
 <ul>
 <li>خادم Milvus قيد التشغيل يمكن لكل من Attu وبيئة Python الخاصة بك الوصول إليه. يستخدم هذا البرنامج التعليمي Milvus Standalone الموجود على <code translate="no">http://localhost:19530</code> ، وليس ملف Milvus Lite المحلي <code translate="no">.db</code>.</li>
-<li>إصدار Attu متوافق مع الخادم الخاص بك. يدعم Attu 3.0 Milvus 2.6.0 والإصدارات الأحدث، بما في ذلك Milvus 3.x؛ استخدم <a href="https://github.com/zilliztech/attu#compatibility">جدول التوافق</a> للخوادم الأقدم.</li>
+<li>إصدار من Attu متوافق مع الخادم الخاص بك. يدعم Attu 3.0 Milvus 2.6.0 والإصدارات الأحدث، بما في ذلك Milvus 3.x؛ استخدم <a href="https://github.com/zilliztech/attu#compatibility">جدول التوافق</a> للخوادم الأقدم.</li>
 <li>بيئة Python بها إصدار PyMilvus متوافق مع الخادم الخاص بك. راجع <a href="/docs/ar/install-pymilvus.md">«تثبيت Milvus Python SDK</a> » <a href="/docs/ar/release_notes.md">و«ملاحظات الإصدار</a>». بالنسبة لإصدار SDK المستخدم في فرع الوثائق هذا، قم بتثبيت التبعيات model extra و progress-bar:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>تستخدم خطوات إعداد البيانات أيضًا <code translate="no">wget</code> و <code translate="no">unzip</code>. تقوم وظيفة التضمين بتنزيل نموذجها عند الاستخدام الأول، لذا اسمح بالوصول عبر الشبكة إلى مضيف النموذج أو قم بإعداد ذاكرة التخزين المؤقت للنموذج مسبقًا. توضح لقطات الشاشة سير العمل؛ وقد تختلف التسميات والتخطيطات بين إصدارات Attu.</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. تثبيت تطبيق سطح المكتب<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -162,7 +162,7 @@ title: البدء السريع مع Attu - واجهة المستخدم على ا
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>نستخدم صفحات الأسئلة الشائعة من <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">أرشيف</a> ثابت <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">لوثائق Milvus 2.4.x</a> كنص نموذجي. الأرشيف عبارة عن مجموعة بيانات استرجاع، وليس إصدار الخادم أو SDK المراد تثبيته.</p>
+    </button></h3><p>نستخدم صفحات الأسئلة الشائعة من <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">أرشيف</a> ثابت <a href="https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip">لوثائق Milvus 2.4.x</a> كنص نموذجي. الأرشيف عبارة عن مجموعة بيانات للاسترجاع، وليس إصدار الخادم أو SDK المراد تثبيته.</p>
 <h4 id="Download-and-Extract-Data" class="common-anchor-header">تنزيل البيانات واستخراجها:</h4><pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus-docs/releases/download/v2.4.6-preview/milvus_docs_2.4.x_en.zip
 unzip -q milvus_docs_2.4.x_en.zip -d milvus_docs
 <button class="copy-code-btn"></button></code></pre>
@@ -328,7 +328,7 @@ client.insert(collection_name=collection_name, data=data)
     </button></h3><p>انتقل إلى علامة التبويب <strong>«البحث المتجهي» (Vector Search</strong> ) في Attu.</p>
 <ol>
 <li>انقر على زر " <strong>إنشاء بيانات عشوائية</strong> " لإنشاء استعلامات اختبارية.</li>
-<li>انقر على <strong>«Search»</strong> (بحث) لاسترداد النتائج بناءً على البيانات التي تم إنشاؤها.</li>
+<li>انقر على <strong>«Search»</strong> (البحث) لاسترداد النتائج بناءً على البيانات التي تم إنشاؤها.</li>
 </ol>
 <p>يتم عرض النتائج في جدول، يوضح المعرفات ودرجات التشابه والحقول الديناميكية لكل كيان مطابق. تختبر المتجهات العشوائية سير عمل البحث، وليس الصلة الدلالية. للحصول على استعلام نصي ذي مغزى، قم بترميزه باستخدام نفس دالة " <code translate="no">embedding_model.encode_queries()</code> " المستخدمة في هذه المجموعة، ثم ابحث باستخدام هذا المتجه. انظر <a href="/docs/ar/single-vector-search.md">"البحث باستخدام متجه واحد</a> " للاطلاع على مثال بلغة Python.</p>
 <p align="center">
@@ -395,6 +395,6 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يبسط Attu إدارة البيانات المتجهة المخزنة في Milvus وعرضها بصريًا. بدءًا من إدخال البيانات وصولًا إلى تنفيذ الاستعلامات والاستكشاف التفاعلي، يوفر Attu واجهة سهلة الاستخدام للتعامل مع مهام البحث المتجهة المعقدة. بفضل ميزات مثل دعم المخططات الديناميكية، وعروض البحث الرسومية، وفلاتر الاستعلام المرنة، يمكّن Attu المستخدمين من تحليل مجموعات البيانات الضخمة بفعالية.</p>
+    </button></h2><p>يبسط Attu إدارة البيانات المتجهة المخزنة في Milvus وعرضها بصريًا. بدءًا من إدخال البيانات وصولًا إلى تنفيذ الاستعلامات والاستكشاف التفاعلي، يوفر Attu واجهة سهلة الاستخدام للتعامل مع مهام البحث المتجهة المعقدة. وبفضل ميزات مثل دعم المخططات الديناميكية، وعروض البحث الرسومية، وفلاتر الاستعلام المرنة، يمكّن Attu المستخدمين من تحليل مجموعات البيانات الضخمة بفعالية.</p>
 <p>من خلال الاستفادة من أدوات الاستكشاف المرئي التي يوفرها Attu، يمكن للمستخدمين فهم بياناتهم بشكل أفضل، وتحديد العلاقات الخفية، واتخاذ قرارات تستند إلى البيانات. ابدأ اليوم في استكشاف مجموعات البيانات الخاصة بك باستخدام Attu وMilvus!</p>
 <hr>

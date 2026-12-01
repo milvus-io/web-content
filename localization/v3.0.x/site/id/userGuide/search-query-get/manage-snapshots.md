@@ -29,10 +29,13 @@ beta: Milvus 3.0.x
 <li><a href="#Pinunpin-snapshot-data">Menandai/menghapus penandaan data snapshot</a>,</li>
 <li><a href="#Restore-snapshot">Memulihkan snapshot</a>,</li>
 <li><a href="#Drop-snapshot">Hapus snapshot</a>,</li>
+<li><a href="#Export-a-snapshot">Ekspor snapshot</a>,</li>
+<li><a href="#Monitor-export-jobs">Memantau pekerjaan ekspor</a>,</li>
+<li><a href="#Restore-an-external-snapshot">Memulihkan snapshot eksternal</a>,</li>
 <li><a href="#List-restoration-jobs">Tampilkan daftar tugas pemulihan</a>, dan</li>
-<li><a href="#Get-restoration-state">Mendapatkan status pemulihan</a>.</li>
+<li><a href="#Get-restoration-state">Lihat status pemulihan</a>.</li>
 </ul>
-<h2 id="Create-snapshot" class="common-anchor-header">Membuat snapshot<button data-href="#Create-snapshot" class="anchor-icon" translate="no">
+<h2 id="Create-snapshot" class="common-anchor-header">Buat snapshot<button data-href="#Create-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -49,9 +52,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Sebelum membuat snapshot, Anda disarankan untuk menghentikan penulisan data ke koleksi tujuan dan memanggil ` <code translate="no">flush()</code> ` untuk menghindari kemungkinan kehilangan data.</p>
 <div class="alert note">
-<p>Memanggil ` <code translate="no">flush()</code> ` tidak wajib, tetapi sangat disarankan untuk menghindari kehilangan data. Jika Anda melewati langkah ini, snapshot hanya akan berisi data yang telah disimpan (flushed).</p>
+<p>Memanggil ` <code translate="no">flush()</code> ` tidak wajib, tetapi sangat disarankan untuk menghindari kehilangan data. Jika Anda melewatkan langkah ini, snapshot hanya akan berisi data yang telah di-flush.</p>
 </div>
 <p>Saat memberi nama snapshot, gunakan nama yang jelas dan deskriptif, seperti <code translate="no">&quot;daily_backup_20240101&quot;</code> atau <code translate="no">&quot;v2.1_production_release&quot;</code>, dan hindari istilah umum, seperti <code translate="no">&quot;backup1&quot;</code> dan <code translate="no">&quot;test&quot;</code>. Gunakan nama snapshot dengan bijak untuk membedakan snapshot di berbagai versi, lingkungan, dan tahap.</p>
+<p>Anda juga dapat menentukan nilai opsional ` <code translate="no">compactionProtectionSeconds</code> `: selama sekian detik setelah pembuatan, segmen yang dirujuk oleh snapshot tersebut dilindungi dari proses pemadatan, sehingga berkas-berkas yang mendasari snapshot tidak akan digabungkan oleh proses pemadatan latar belakang (berguna, misalnya, sebelum mengekspor snapshot). Nilai default ` <code translate="no">0</code> ` menonaktifkan perlindungan tersebut.</p>
 <p>Contoh kode di bawah ini mengasumsikan bahwa Anda sudah memiliki koleksi bernama <code translate="no">my_collection</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -74,7 +78,8 @@ client.flush(collection_name=<span class="hljs-string">&quot;my_collection&quot;
 client.create_snapshot(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>
+    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>,
+    compaction_protection_seconds=<span class="hljs-number">600</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -165,7 +170,8 @@ curl --request POST \
 -d <span class="hljs-string">&#x27;{
     &quot;collectionName&quot;: &quot;my_collection&quot;,
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
-    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;
+    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;,
+    &quot;compactionProtectionSeconds&quot;: 600
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="List-snapshots" class="common-anchor-header">Menampilkan daftar snapshot<button data-href="#List-snapshots" class="anchor-icon" translate="no">
@@ -183,7 +189,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda dapat menampilkan daftar nama snapshot yang ada.</p>
+    </button></h2><p>Anda dapat menampilkan daftar nama-nama snapshot dari suatu koleksi.</p>
+<p>Nama snapshot bersifat unik di dalam koleksinya masing-masing, dan beberapa koleksi mungkin menggunakan nama snapshot yang sama, sehingga nama koleksi selalu diperlukan, baik dalam panggilan SDK maupun permintaan RESTful API.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -191,7 +198,7 @@ curl --request POST \
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-comment"># List all snapshots for a collection</span>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># List snapshots of a collection</span>
 snapshots = client.list_snapshots(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
@@ -236,7 +243,8 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Describe-snapshot" class="common-anchor-header">Menampilkan deskripsi snapshot<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
+<p>Dalam respons API RESTful, titik akhir daftar juga mengembalikan array ` <code translate="no">snapshotSummaries</code> ` bersama dengan nama-nama snapshot. Setiap ringkasan berisi ` <code translate="no">name</code>`, ` <code translate="no">description</code>`, ` <code translate="no">createTs</code> ` (cap waktu hibrida), dan ` <code translate="no">createUtcTs</code> ` (milidetik Unix), yang diurutkan dari yang terbaru ke yang terlama, sehingga Anda dapat memeriksa metadata snapshot tanpa perlu mendeskripsikan setiap snapshot secara terpisah.</p>
+<h2 id="Describe-snapshot" class="common-anchor-header">Menjelaskan snapshot<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -261,10 +269,10 @@ curl --request POST \
 </div>
 <pre><code translate="no" class="language-python">snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot ID: <span class="hljs-subst">{snapshot_info.<span class="hljs-built_in">id</span>}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot: <span class="hljs-subst">{snapshot_info.name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Collection: <span class="hljs-subst">{snapshot_info.collection_name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Created: <span class="hljs-subst">{snapshot_info.create_ts}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Description: <span class="hljs-subst">{snapshot_info.description}</span>&quot;</span>)
@@ -315,6 +323,7 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>Rincian snapshot mencakup partisi yang dicakup oleh snapshot dan, setelah snapshot diekspor, lokasi penyimpanan objek dari metadata snapshot (dikembalikan sebagai <code translate="no">s3Location</code> dalam respons API RESTful).</p>
 <h2 id="Pinunpin-snapshot-data" class="common-anchor-header">Menandai/membatalkan penandaan data snapshot<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -330,7 +339,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Selama proses pemulihan, Anda dapat menandai snapshot untuk sementara melindungi data dasarnya dari pengumpulan sampah, dan membatalkan penandaan untuk melepaskan data tersebut.</p>
+    </button></h2><p>Selama proses pemulihan, Anda dapat mengunci snapshot untuk sementara melindungi data dasarnya dari pengumpulan sampah, dan membatalkan penguncian untuk melepaskan data tersebut.</p>
 <p>Anda juga dapat menetapkan durasi time-to-live (TTL) untuk operasi penandaan tersebut sehingga data yang ditandai akan dilepaskan saat durasi tersebut berakhir.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -521,7 +530,8 @@ curl --request POST \
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_snapshot(
-    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>
+    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.snapshot.request.DropSnapshotReq;
@@ -555,6 +565,207 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Export-a-snapshot" class="common-anchor-header">Ekspor snapshot<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Manifest snapshot berada di penyimpanan objek yang sama dengan koleksi sumber dan dihapus bersama dengan koleksi tersebut melalui proses garbage collection. Untuk menyimpan data snapshot lebih lama, Anda dapat mengekspor snapshot, beserta setiap file data yang dirujuknya, sebagai bundel mandiri ke jalur penyimpanan objek. Bundel yang diekspor</p>
+<ul>
+<li>bersifat portabel: Anda dapat memulihkannya di klaster yang sama nanti, atau memindahkan penyimpanan tersebut ke klaster lain dan memulihkannya di sana, dan</li>
+<li>tetap utuh meskipun snapshot atau koleksi sumber dihapus.</li>
+</ul>
+<p>Proses ekspor berjalan sebagai pekerjaan asinkron dan mengembalikan ID pekerjaan. Perhatikan bahwa snapshot dari koleksi eksternal tidak dapat diekspor.</p>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Deskripsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">collectionName</code></td><td>Nama koleksi yang menyimpan snapshot.</td></tr>
+<tr><td><code translate="no">snapshotName</code></td><td>Nama snapshot yang akan diekspor.</td></tr>
+<tr><td><code translate="no">targetS3Path</code></td><td>Jalur tujuan untuk bundel yang diekspor, relatif terhadap bucket tujuan, seperti <code translate="no">&quot;exported/my_collection/&quot;</code>. URI lengkap seperti <code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code> juga diterima, asalkan bucket tersebut sesuai dengan konfigurasi penyimpanan tujuan.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Opsional. String JSON yang berisi pengaturan <code translate="no">extfs</code> (penyedia cloud, wilayah, kredensial) untuk penyimpanan tujuan selain penyimpanan instance itu sendiri. Lewati parameter ini untuk mengekspor ke dalam penyimpanan objek instance.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose snapshot export yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">exportOpt := milvusclient.NewExportSnapshotOption(
+    <span class="hljs-string">&quot;backup_20240101&quot;</span>,           <span class="hljs-comment">// snapshot name</span>
+    <span class="hljs-string">&quot;my_collection&quot;</span>,             <span class="hljs-comment">// source collection holding the snapshot</span>
+    <span class="hljs-string">&quot;exported/my_collection/&quot;</span>,   <span class="hljs-comment">// target path for the exported bundle</span>
+)
+
+jobID, err := client.ExportSnapshot(context.Background(), exportOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
+    &quot;targetS3Path&quot;: &quot;exported/my_collection/&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Untuk detail mengenai pelacakan kemajuan ekspor, lihat <a href="#Monitor-export-jobs">Memantau pekerjaan ekspor</a>.</p>
+<h2 id="Monitor-export-jobs" class="common-anchor-header">Memantau pekerjaan ekspor<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Setelah Anda memiliki ID pekerjaan ekspor, Anda dapat menggunakannya untuk mengambil kemajuan dan hasil ekspor.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose export job monitoring yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">stateOpt := milvusclient.NewGetExportSnapshotStateOption(jobID)
+state, err := client.GetExportSnapshotState(context.Background(), stateOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Printf(<span class="hljs-string">&quot;State: %s, Progress: %d%%\n&quot;</span>, state.GetState().String(), state.GetProgress())
+<span class="hljs-keyword">if</span> state.GetState().String() == <span class="hljs-string">&quot;ExportSnapshotCompleted&quot;</span> {
+    fmt.Printf(<span class="hljs-string">&quot;Metadata URI: %s\n&quot;</span>, state.GetSnapshotMetadataUri())
+    fmt.Printf(<span class="hljs-string">&quot;Files copied: %d/%d, Bytes: %d\n&quot;</span>,
+        state.GetCopiedFiles(), state.GetTotalFiles(), state.GetTotalBytes())
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export/describe&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;jobId&quot;: &quot;12345&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Status ekspor akan berubah dari " <code translate="no">ExportSnapshotPending</code>", " <code translate="no">ExportSnapshotExecuting</code>", dan " <code translate="no">ExportSnapshotCompleted</code>", atau berakhir dengan " <code translate="no">ExportSnapshotFailed</code> " beserta alasan kegagalan. Setelah selesai, respons juga mencakup jumlah file yang disalin (<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code>), byte yang direferensikan (<code translate="no">totalBytes</code>), dan yang paling penting, <code translate="no">snapshotMetadataURI</code> dari file metadata snapshot yang diekspor, yang Anda perlukan untuk memulihkan bundel tersebut nanti.</p>
+<h2 id="Restore-an-external-snapshot" class="common-anchor-header">Memulihkan snapshot eksternal<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Anda dapat memulihkan snapshot dari bundel yang diekspor ke koleksi baru. Masukkan <code translate="no">snapshotMetadataURI</code> yang dilaporkan oleh pekerjaan ekspor yang telah selesai (lihat <a href="#Monitor-export-jobs">Memantau pekerjaan ekspor</a>). Operasi ini bersifat asinkron dan mengembalikan ID pekerjaan yang dapat Anda lacak menggunakan API status pemulihan yang sama seperti yang digunakan untuk pemulihan biasa.</p>
+<p>Karena bundel yang diekspor bersifat portabel, ini juga merupakan cara untuk pemulihan lintas kluster: ekspor snapshot di kluster sumber, pastikan penyimpanan yang diekspor dapat diakses dari kluster tujuan, dan pulihkan di sana.</p>
+<ul>
+<li>Jika URI metadata mengarah ke penyimpanan objek dari instance saat ini (bucket dan endpoint yang sama), Anda dapat mengabaikan ` <code translate="no">externalSpec</code>`.</li>
+<li>Jika tidak, masukkan <code translate="no">externalSpec</code> — string JSON dengan pengaturan <code translate="no">extfs</code> (penyedia cloud, wilayah, kredensial) yang menjelaskan penyimpanan eksternal yang menyimpan bundel tersebut.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Deskripsi</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">targetCollectionName</code></td><td>Nama koleksi baru tempat pemulihan akan dilakukan. Koleksi tersebut belum boleh ada.</td></tr>
+<tr><td><code translate="no">snapshotMetadataURI</code></td><td>URI berkas metadata snapshot yang diekspor, dari tugas ekspor yang telah selesai.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Opsional. String JSON yang berisi pengaturan <code translate="no">extfs</code> untuk penyimpanan eksternal yang menyimpan bundel tersebut. Abaikan parameter ini jika URI berada di penyimpanan instance itu sendiri.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose external snapshot restoration yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">restoreOpt := milvusclient.NewRestoreExternalSnapshotOption(
+    <span class="hljs-string">&quot;restored_collection&quot;</span>,                     <span class="hljs-comment">// target collection (must not exist)</span>
+    snapshotMetadataURI,                       <span class="hljs-comment">// from the completed export job</span>
+)
+
+jobID, err := client.RestoreExternalSnapshot(context.Background(), restoreOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/restore_external&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;targetCollectionName&quot;: &quot;restored_collection&quot;,
+    &quot;snapshotMetadataURI&quot;: &quot;&lt;snapshot_metadata_uri&gt;&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Untuk detail mengenai pemantauan kemajuan pekerjaan pemulihan, lihat <a href="#Get-restoration-state">Dapatkan status pemulihan</a>.</p>
 <h2 id="List-restoration-jobs" class="common-anchor-header">Daftar pekerjaan pemulihan<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -570,7 +781,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda dapat menggunakan API ini untuk mendapatkan daftar snapshot yang telah dibuat untuk koleksi target.</p>
+    </button></h2><p>Anda dapat menggunakan API ini untuk mendapatkan daftar pekerjaan pemulihan snapshot, termasuk pemulihan snapshot biasa dan eksternal. Saat Anda memasukkan nama koleksi, hanya pekerjaan yang menargetkan koleksi tersebut yang akan ditampilkan; sebaliknya, semua pekerjaan pemulihan akan ditampilkan.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

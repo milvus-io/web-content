@@ -3,7 +3,7 @@ id: ngram.md
 title: NGRAM
 summary: >-
   Utilize o NGRAM para filtros LIKE e expressões regulares elegíveis em campos
-  VARCHAR e percursos de cadeias de caracteres JSON.
+  VARCHAR e caminhos de cadeias de caracteres JSON.
 ---
 <h1 id="NGRAM" class="common-anchor-header">NGRAM<button data-href="#NGRAM" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -74,17 +74,17 @@ summary: >-
     </button></h3><p>A consulta deve ter como alvo o campo indexado ou o caminho JSON. Os exemplos ilustram cada padrão; a aceleração depende das condições na última coluna:</p>
 <table>
 <thead>
-<tr><th>Padrão</th><th>Expressão de exemplo</th><th>Condições de aceleração e comportamento</th></tr>
+<tr><th>Padrão</th><th>Expressão de exemplo</th><th>Condições e comportamento da aceleração</th></tr>
 </thead>
 <tbody>
 <tr><td>Literal de prefixo ou sufixo</td><td><code translate="no">text LIKE &quot;database%&quot;</code> ou <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Requer, pelo menos, caracteres « <code translate="no">min_gram</code> »; procura candidatos e, em seguida, verifica os valores originais.</td></tr>
-<tr><td>Literal de subcadeia</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Requer, pelo menos, <code translate="no">min_gram</code> caracteres. Devolve correspondências exatas dentro de <code translate="no">[min_gram, max_gram]</code>; literais mais longos geram candidatos para nova verificação.</td></tr>
+<tr><td>Literal de subcadeia</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Requer, pelo menos, <code translate="no">min_gram</code> caracteres. Devolve correspondências exatas dentro de <code translate="no">[min_gram, max_gram]</code>; literais mais longos produzem candidatos para nova verificação.</td></tr>
 <tr><td>LIKE geral</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>Encontra candidatos quando cada fragmento literal não vazio satisfaz <code translate="no">min_gram</code> e, em seguida, verifica os valores originais.</td></tr>
 <tr><td>Expressão regular</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Encontra candidatos quando é possível extrair literais adequados e, em seguida, verifica a expressão regular completa.</td></tr>
 </tbody>
 </table>
 <p>Para um caminho de cadeia JSON indexado, utilize o caminho na expressão, como <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code>. Consulte <a href="/docs/pt/pattern-matching.md#Common-LIKE-patterns">Correspondência de Padrões</a> para exemplos de LIKE e <a href="/docs/pt/pattern-matching.md#Common-regex-patterns">exemplos de expressões regulares</a>.</p>
-<p>Na ausência de literais adequados, o Milvus analisa os dados. <code translate="no">NGRAM</code> fornece pesquisa de padrões, não igualdade direta, pertença ou pesquisa de intervalos. Estas regras aplicam-se após <a href="/docs/pt/pattern-matching.md#Accelerate-pattern-matching-with-indexes">as simplificações do planeamento da consulta</a>.</p>
+<p>Na ausência de literais adequados, o Milvus analisa os dados. <code translate="no">NGRAM</code> fornece pesquisa de padrões, não igualdade direta, pertença ou pesquisa de intervalo. Estas regras aplicam-se após <a href="/docs/pt/pattern-matching.md#Accelerate-pattern-matching-with-indexes">as simplificações do planeamento da consulta</a>.</p>
 <div class="alert note">
 <blockquote>
 <p>Trata-se de capacidades do índice, não de limites às expressões de filtro válidas. Consulte <a href="/docs/pt/scalar_index.md#Filter-execution">«Índice escalar»</a> para restrições de pesquisa partilhadas. Para os testes « <code translate="no">AND</code> », « <code translate="no">OR</code> », « <code translate="no">NOT</code> » e «NULL» (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consulte <a href="/docs/pt/basic-operators.md">«Operadores básicos</a>».</p>
@@ -105,9 +105,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A decomposição em N-gramas é baseada em caracteres, independente da língua e inclui espaços em branco e pontuação. Preserva as maiúsculas e minúsculas. Intervalos de gramas mais amplos produzem mais gramas e índices maiores; considere <a href="/docs/pt/mmap.md">utilizar o mmap</a> para listas de postagem grandes quando a memória for limitada.</p>
+    </button></h3><p>A decomposição em N-gramas é baseada em caracteres, independente do idioma e inclui espaços em branco e pontuação. Mantém a distinção entre maiúsculas e minúsculas. Intervalos de gram mais amplos produzem mais grams e índices maiores; considere utilizar <a href="/docs/pt/mmap.md">o mmap</a> para listas de postagem grandes quando a memória for limitada. Para cargas de trabalho exclusivamente com « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 ou posterior), nas quais a correspondência exata ancorada <code translate="no">LIKE</code> sem verificação de candidatos é importante, compare <a href="/docs/pt/fmindex.md">com o FMINDEX</a>.</p>
 <div class="alert note">
-<p>Os padrões de expressões regulares sem literais fixos, como <code translate="no">[a-z]+</code>, podem recorrer à varredura. Padrões insensíveis a maiúsculas e minúsculas com <code translate="no">(?i)</code> também podem ignorar a otimização <code translate="no">NGRAM</code>. A verificação de candidatos utiliza o padrão RE2 completo, preservando os resultados de correspondência da expressão regular.</p>
+<p>Os padrões de expressões regulares sem literais fixos, como <code translate="no">[a-z]+</code>, podem recorrer à varredura. Padrões insensíveis a maiúsculas e minúsculas com <code translate="no">(?i)</code> também podem ignorar a otimização <code translate="no">NGRAM</code>. A verificação de candidatos utiliza o padrão RE2 completo, preservando os resultados da correspondência da expressão regular.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Considerações sobre a memória<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para uma estimativa aproximada da memória carregada, utilize <code translate="no">S</code> bytes, em que <code translate="no">S</code> é o tamanho do índice construído antes da compressão de armazenamento. Obtenha <code translate="no">S</code> através da construção com dados representativos; o tamanho do texto bruto não é um substituto. Os intervalos de gramas e a distribuição de dados afetam o tamanho do índice construído.</p>
+    </button></h3><p>Para uma estimativa aproximada da memória carregada, utilize <code translate="no">S</code> bytes, em que <code translate="no">S</code> é o tamanho do índice construído antes da compressão de armazenamento. Obtenha <code translate="no">S</code> através da construção com dados representativos; o tamanho do texto bruto não é um substituto. Os intervalos de gramas e a distribuição de dados afetam o tamanho construído.</p>
 <p>Estas estimativas aproximadas abrangem a memória do índice carregado com o mapeamento de memória desativado. Calcule-as por segmento e, em seguida, some os valores dos segmentos carregados e das réplicas.</p>
 <div class="alert note">
 <blockquote>
@@ -164,7 +164,7 @@ summary: >-
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index-2.png" alt="Build Ngram Index 2" class="doc-image" id="build-ngram-index-2" /> 
-   <span>Criar Índice de N-gram 2</span>
+   <span>Criar índice de n-gramas 2</span>
   
  </span></p>
 <p><strong>Fase 2: Acelerar as consultas</strong></p>
@@ -551,7 +551,7 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilize o método ` <code translate="no">drop_index()</code> ` para remover um índice existente de uma coleção.</p>
+    </button></h2><p>Utilize o método <code translate="no">drop_index()</code> para remover um índice existente de uma coleção.</p>
 <div class="alert note">
 <blockquote>
 <p>Para conhecer os requisitos de versão ao eliminar um índice escalar, consulte <a href="/docs/pt/scalar_index.md#Drop-index-compatibility">Índice escalar</a>.</p>
@@ -635,7 +635,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
 <ul>
 <li><p>Comece por <code translate="no">min_gram=2</code> e <code translate="no">max_gram=3</code>.</p></li>
 <li><p>Defina <code translate="no">min_gram</code> como o literal mais curto que espera que os utilizadores digitem.</p></li>
-<li><p>Defina <code translate="no">max_gram</code> próximo do comprimento típico de subcadeias significativas; um valor maior para <code translate="no">max_gram</code> melhora a filtragem, mas aumenta o espaço ocupado.</p></li>
+<li><p>Defina <code translate="no">max_gram</code> próximo do comprimento típico de subcadeias significativas; um valor maior de <code translate="no">max_gram</code> melhora a filtragem, mas aumenta o espaço ocupado.</p></li>
 </ul></li>
 <li><p><strong>Evite gramas de baixa seletividade</strong></p>
 <p>Padrões altamente repetitivos (por exemplo, <code translate="no">&quot;aaaaaa&quot;</code>) proporcionam uma filtragem fraca e podem resultar em ganhos limitados.</p></li>

@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Premiers pas avec Function ChainCompatible with Milvus 3.0.x
+title: Premiers pas avec Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Construire et exécuter une chaîne de fonctions L2 de bout en bout qui combine
   la similarité vectorielle, la fraîcheur et la popularité afin de reclasser les
   résultats de recherche.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Premiers pas avec Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Premiers pas avec Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Avant de commencer, préparez l’environnement suivant :</p>
 <ul>
-<li>Une instance Milvus en cours d’exécution prenant en charge <strong>Milvus v3.0.0 ou une version ultérieure</strong> (accessible à l’adresse <code translate="no">http://localhost:19530</code>).</li>
-<li>Un SDK client prenant en charge les chaînes de fonctions (pour Python, <code translate="no">pymilvus</code> v3.0.1 ou version ultérieure) :</li>
+<li>Une instance Milvus en cours d’exécution (accessible à l’adresse <code translate="no">http://localhost:19530</code>).</li>
+<li>Le SDK client Milvus :</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Préparez la collection d’exemples<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -99,7 +99,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Insérez cinq articles d’exemple ancrés à un horodatage de référence fixe (<code translate="no">2026-01-01T00:00:00Z</code>) afin que les scores de fraîcheur et l’ordre de classement soient reproductibles à chaque exécution. <code translate="no">published_at</code> fournit l’horodatage pour le calcul de la fraîcheur, et <code translate="no">popularity</code> fournit un score précalculé normalisé par rapport à <code translate="no">[0, 1]</code>:</p>
+<p>Insérez cinq articles d’exemple ancrés à un horodatage de référence fixe (<code translate="no">2026-01-01T00:00:00Z</code>) afin que les scores de fraîcheur et l’ordre de classement soient reproductibles à chaque exécution. <code translate="no">published_at</code> fournit l’horodatage pour le calcul de la fraîcheur, et <code translate="no">popularity</code> fournit un score précalculé et normalisé par rapport à <code translate="no">[0, 1]</code>:</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -264,7 +264,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <p>Pour toutes les options d’opérateurs et d’expressions, consultez <a href="/docs/fr/function-chain-reference.md">la Référence de la chaîne de fonctions</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Les pondérations expriment l’importance relative sans normaliser les entrées. Avant de combiner les signaux en production, vérifiez que chaque signal utilise la même direction et une échelle comparable — en particulier, il n’est pas garanti que les scores de <code translate="no">COSINE</code> se situent dans la plage de <code translate="no">[0, 1]</code>.</p>
+<p>Les pondérations expriment l’importance relative sans normaliser les entrées. Avant de combiner les signaux en production, vérifiez que chaque signal utilise le même sens et une échelle comparable — en particulier, il n’est pas garanti que les scores de <code translate="no">COSINE</code> se situent dans la plage de <code translate="no">[0, 1]</code>.</p>
 </blockquote>
 </div>
 <p>Transmettez <code translate="no">multisignal_chain</code> à la même requête de recherche via <code translate="no">function_chains</code>:</p>
@@ -281,7 +281,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>La recherche reclassée renvoie :</p>
+<p>La recherche réclassée renvoie :</p>
 <pre><code translate="no" class="language-plaintext">102 0.9865 Function chain quickstart
 103 0.8659 Ranking with multiple signals
 104 0.8137 Production vector search
@@ -323,7 +323,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;popularity&quot;</span> <span class="hljs-keyword">in</span> first_hit[<span class="hljs-string">&quot;entity&quot;</span>])
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;freshness&quot;</span> <span class="hljs-keyword">in</span> first_hit[<span class="hljs-string">&quot;entity&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>L’inspection confirme que ni les champs d’entrée de la chaîne ni sa variable intermédiaire n’apparaissent dans <code translate="no">entity</code>:</p>
+<p>L’inspection confirme que ni les champs d’entrée de la chaîne, ni sa variable intermédiaire n’apparaissent dans <code translate="no">entity</code>:</p>
 <pre><code translate="no" class="language-plaintext">102 0.9865 {&#x27;title&#x27;: &#x27;Function chain quickstart&#x27;}
 False
 False
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Consultez <a href="/docs/fr/function-chain-reference.md">la référence sur les chaînes de fonctions</a> pour connaître toutes les étapes prises en charge (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), la recherche hybride <code translate="no">merge</code>, les expressions intégrées (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) et les règles de compatibilité.</li>
+<li>Fusionnez le rappel multivectoriel et appliquez un reclassement post-fusion dans <a href="/docs/fr/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search avec Function Chain</a>.</li>
+<li>Évaluez les caractéristiques tabulaires au niveau L0 dans « <a href="/docs/fr/rerank-with-xgboost.md">Rerank with XGBoost</a> ».</li>
+<li>Comparez les approches et convertissez les classements existants dans « <a href="/docs/fr/choose-between-function-chain-and-rerank-functions.md">Choisir entre la chaîne de fonctions et les fonctions de reclassement</a> ».</li>
+<li>Consultez <a href="/docs/fr/function-chain-reference.md">la documentation de référence sur la chaîne de fonctions</a> pour connaître toutes les étapes prises en charge (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), la recherche hybride <code translate="no">merge</code>, les expressions intégrées (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) et les règles de compatibilité.</li>
 <li>Consultez <a href="/docs/fr/function-chain-overview.md">la section Présentation de la chaîne de fonctions</a> pour comprendre comment la chaîne de fonctions s'exécute à travers les nœuds de requête (QueryNodes) et le proxy.</li>
 </ul>

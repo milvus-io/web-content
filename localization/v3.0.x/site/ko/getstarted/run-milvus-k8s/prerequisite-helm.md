@@ -44,7 +44,7 @@ title: Kubernetes에서 Milvus를 실행하기 위한 요구 사항
 <tr><td>CPU</td><td><ul><li>인텔 2세대 코어 CPU 이상</li><li>Apple Silicon</li></ul></td><td><ul><li>단독: 4코어 이상</li><li>클러스터: 8코어 이상</li></ul></td><td></td></tr>
 <tr><td>CPU 명령어 세트</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>Milvus 내에서 벡터 유사도 검색 및 인덱스 생성을 수행하려면 CPU가 단일 명령어 다중 데이터(SIMD) 확장 세트를 지원해야 합니다. CPU가 나열된 SIMD 확장 중 적어도 하나를 지원하는지 확인하십시오. 자세한 내용은 <a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">AVX를 지원하는 CPU를</a> 참조하십시오.</td></tr>
 <tr><td>RAM</td><td><ul><li>단독 시스템: 8G</li><li>클러스터: 32G</li></ul></td><td><ul><li>단독 시스템: 16G</li><li>클러스터: 128G</li></ul></td><td>RAM 용량은 데이터 양에 따라 달라집니다.</td></tr>
-<tr><td>하드 드라이브</td><td>SATA 3.0 SSD 또는 클라우드 스토리지</td><td>NVMe SSD 이상</td><td>하드 드라이브의 용량은 데이터 양에 따라 다릅니다.</td></tr>
+<tr><td>하드 드라이브</td><td>SATA 3.0 SSD 또는 클라우드 스토리지</td><td>NVMe SSD 이상</td><td>하드 드라이브의 용량은 데이터 양에 따라 달라집니다.</td></tr>
 </tbody>
 </table>
 <h2 id="Software-requirements" class="common-anchor-header">소프트웨어 요구 사항<button data-href="#Software-requirements" class="anchor-icon" translate="no">
@@ -80,8 +80,8 @@ title: Kubernetes에서 Milvus를 실행하기 위한 요구 사항
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td><a href="#Additional-disk-requirements">추가 디스크 요구 사항을</a> 참조하십시오.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Milvus와 번들로 제공됨(서비스 모드: <code translate="no">v0.1.46</code> 이상)</td><td>기본 메시지 큐입니다. 분산 배포의 경우, Woodpecker는 <strong>전용 서비스로</strong> 실행될 수 있으며, <code translate="no">--set woodpecker.image.tag</code> 을 사용하여 버전을 고정할 수 있습니다. 서비스 모드의 경우, Milvus 3.0.3 이상과 Woodpecker <code translate="no">v0.1.46</code> 이상을 함께 사용하는 것을 권장합니다.</td></tr>
-<tr><td>Pulsar</td><td>2.8.2</td><td>선택 사항 — 메시지 큐를 Pulsar로 전환하는 경우에만 필요하며, 기본적으로 설치되어 있지 않습니다.</td></tr>
+<tr><td>Woodpecker</td><td>Milvus와 번들로 제공됨(서비스 모드: <code translate="no">v0.1.49</code> 이상)</td><td>기본 메시지 큐입니다. 분산 배포의 경우, Woodpecker는 <strong>전용 서비스로</strong> 실행될 수 있습니다. <code translate="no">--set woodpecker.image.tag</code> 을 사용하여 버전을 고정하십시오. 서비스 모드의 경우, Milvus 3.0.3 이상과 Woodpecker <code translate="no">v0.1.49</code> 이상을 사용하는 것을 권장합니다.</td></tr>
+<tr><td>Pulsar</td><td>2.8.2</td><td>선택 사항 — 메시지 큐를 Pulsar로 전환하는 경우에만 필요하며, 기본적으로 설치되지 않습니다.</td></tr>
 </tbody>
 </table>
 <h3 id="Additional-disk-requirements" class="common-anchor-header">추가 디스크 요구 사항<button data-href="#Additional-disk-requirements" class="anchor-icon" translate="no">
@@ -99,7 +99,7 @@ title: Kubernetes에서 Milvus를 실행하기 위한 요구 사항
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>디스크 성능은 etcd에 매우 중요합니다. 로컬 NVMe SSD를 사용하는 것을 강력히 권장합니다. 디스크 응답 속도가 느리면 클러스터 선거가 빈번하게 발생하여 결국 etcd 서비스 성능이 저하될 수 있습니다.</p>
+    </button></h3><p>디스크 성능은 etcd에 매우 중요합니다. 로컬 NVMe SSD를 사용하는 것을 적극 권장합니다. 디스크 응답 속도가 느리면 클러스터 선거가 빈번하게 발생하여 결국 etcd 서비스 성능이 저하될 수 있습니다.</p>
 <p>디스크가 요구 사항을 충족하는지 테스트하려면 <a href="https://github.com/axboe/fio">fio를</a> 사용하십시오.</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> test-data
 fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 --directory=test-data --size=2200m --bs=2300 --name=mytest
@@ -152,7 +152,7 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl cluster-info</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><code translate="no">kubectl</code> 을 통해 K8s 클러스터에 액세스할 수 있는지 확인하십시오. 로컬에 <code translate="no">kubectl</code> 를 설치하지 않은 경우, <a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">‘minikube 내에서 kubectl 사용하기’를</a> 참조하십시오.</p>
+<p><code translate="no">kubectl</code> 을 통해 K8s 클러스터에 액세스할 수 있는지 확인하십시오. 로컬에 <code translate="no">kubectl</code> 를 설치하지 않은 경우, <a href="https://minikube.sigs.k8s.io/docs/handbook/kubectl/">'minikube 내에서 kubectl 사용하기'를</a> 참조하십시오.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

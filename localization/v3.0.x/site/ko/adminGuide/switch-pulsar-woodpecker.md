@@ -70,7 +70,7 @@ summary: Helm 또는 Milvus Operator를 사용하여 Milvus 클러스터의 메�
 <p>전환이 성공하면 <code translate="no">[mqTypeValue=woodpecker]</code> 로깅됩니다.</p>
 <p><strong>4단계: (선택 사항) Pulsar를 중지하고 정리합니다.</strong> <strong>내장형</strong> Pulsar의 경우, Pulsar를 비활성화하고 Woodpecker를 활성화한 다음, Pulsar PVC를 삭제합니다:</p>
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.5 \
+  --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \
@@ -99,7 +99,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h3><p><strong>1단계: Milvus 인스턴스가 실행 중인지 확인합니다.</strong></p>
-<p><strong>2단계: 대상 Pulsar 연결을 구성하고 Milvus를 다시 시작합니다.</strong> 전환을 위해서는 Milvus가 이미 Pulsar 연결을 인식하고 있어야 하므로, <code translate="no">extraConfigFiles</code> 을 통해 <code translate="no">user.yaml</code> 에 내용을 작성하고 <code translate="no">helm upgrade</code> (포드를 롤링합니다)를 실행하여 적용하십시오. Switch MQ 기능을 사용하려면 <code translate="no">streaming.enabled=true</code> 가 필요합니다.</p>
+<p><strong>2단계: 대상 Pulsar 연결을 구성하고 Milvus를 다시 시작합니다.</strong> 전환을 위해서는 Milvus가 이미 Pulsar 연결을 인식하고 있어야 하므로, <code translate="no">extraConfigFiles</code> 을 통해 <code translate="no">user.yaml</code> 에 내용을 작성하고 <code translate="no">helm upgrade</code> (포드를 롤링)을 실행하여 적용합니다. Switch MQ 기능을 사용하려면 <code translate="no">streaming.enabled=true</code> 가 필요합니다.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># values.yaml</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -128,7 +128,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
 <p><strong>4단계: 전환이 완료되었는지 확인합니다.</strong></p>
 <pre><code translate="no" class="language-shell">kubectl logs &lt;mixcoord-pod&gt; | grep &quot;successfully updated mq.type configuration in etcd&quot;
 <button class="copy-code-btn"></button></code></pre>
-<p>전환이 성공하면 <code translate="no">[mqTypeValue=pulsar]</code> 로 기록됩니다.</p>
+<p>전환이 성공하면 <code translate="no">[mqTypeValue=pulsar]</code> 로깅됩니다.</p>
 <p><strong>5단계: (선택 사항) Woodpecker 데이터를 정리합니다.</strong> MinIO/S3( <code translate="no">&lt;rootPath&gt;/wp/...</code> 폴더 내, 일반적으로 <code translate="no">files/wp/...</code>)에 있는 Woodpecker 데이터와 etcd(<code translate="no">etcdctl get woodpecker --prefix</code>)에 있는 Woodpecker 메타데이터를 삭제합니다. 나중에 Woodpecker로 다시 전환할 계획이라면, 먼저 이 파일들을 정리하십시오.</p>
 <h2 id="With-Milvus-Operator" class="common-anchor-header">Milvus Operator 사용 시<button data-href="#With-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"

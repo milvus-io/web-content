@@ -1,12 +1,12 @@
 ---
 id: function-chain-overview.md
-title: 関数チェーンの概要Compatible with Milvus 3.0.x
+title: 関数チェーンの概要Compatible with Milvus 3.0.0+
 summary: >-
   Function
   Chainが、検索およびハイブリッド検索において、L0、L1、L2にわたる順序付きかつステージを意識した再ランク付けパイプラインをどのように定義しているかについて解説します。
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">関数チェーンの概要<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">関数チェーンの概要<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,7 +40,7 @@ beta: Milvus 3.0.x
     </button></h2><p>コンテンツ検索アプリケーションを例に考えてみましょう。ベクトル検索は記事のセマンティック類似度に基づいてランク付けを行いますが、類似度だけではランキングポリシー全体を反映することはほとんどありません。このアプリケーションでは、最新の記事や、読者に人気のあるコンテンツを優先する必要があるかもしれません。</p>
 <p>このランキングポリシーは単一の計算では成り立ちません。各ステップは、それ以前のステップで生成された値に依存しているからです。ファンクションチェーンは、この依存関係を順序付けられたパイプラインとしてモデル化します：</p>
 <ol>
-<li>各記事の公開日時を「最新性スコア」に変換する。</li>
+<li>各記事の公開日時を「新しさスコア」に変換する。</li>
 <li>ベクトル類似度、新しさ、正規化された人気度を組み合わせて、1つのランキングスコアを算出する。</li>
 <li>統合スコアに基づいて候補を並べ替える。</li>
 <li>上位の候補を保持する。</li>
@@ -115,8 +115,8 @@ beta: Milvus 3.0.x
 <ol>
 <li><strong> <code translate="no">freshness</code> の導出</strong>：最初の<code translate="no">map</code> オペレータは、<code translate="no">published_at</code> に対して減衰式を評価し、最新性スコアを<code translate="no">freshness</code> という名の中間変数に書き込みます。中間変数はリクエストの実行中にのみ存在します。</li>
 <li><strong> <code translate="no">$score</code> の書き換え</strong>：2番目の<code translate="no">map</code> 演算子は、重み付けされた組み合わせ（<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> ）を計算し、その結果を<code translate="no">$score</code> に書き戻します。<code translate="no">$score</code> を更新すると、候補の順序や個数を変更することなく、候補のスコアが変更されます。</li>
-<li><strong>候補の並べ替え</strong>：<code translate="no">sort</code> 演算子は、書き換えられた<code translate="no">$score</code> を降順で候補を並べ替え、<code translate="no">$id</code> を昇順で使用して、決定論的な同点処理を行います。</li>
-<li><strong>上位の候補を保持する</strong>：<code translate="no">limit(3)</code> オペレータは、上位3つの候補をその順序のまま保持し、残りを削除します。</li>
+<li><strong>候補のソート</strong>：<code translate="no">sort</code> 演算子は、書き換えられた<code translate="no">$score</code> を降順で並べ替え、<code translate="no">$id</code> を昇順で使用して、決定論的な同点処理を行います。</li>
+<li><strong>上位の候補を保持する</strong>：<code translate="no">limit(3)</code> 演算子は、上位3つの候補をその順序のまま保持し、残りを削除します。</li>
 </ol>
 <div class="alert note">
 <blockquote>
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
 </blockquote>
 </div>
 <p>検索リクエストに複数のクエリベクトルが含まれている場合、Milvusは各クエリベクトルの候補に対してチェーンを個別に適用します。</p>
-<h3 id="What-the-search-returns" class="common-anchor-header">検索の結果として返されるもの<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
+<h3 id="What-the-search-returns" class="common-anchor-header">検索の結果<button data-href="#What-the-search-returns" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -180,16 +180,16 @@ beta: Milvus 3.0.x
 <tr><th style="text-align:left">段階</th><th style="text-align:left">実行場所</th><th style="text-align:left">選択すべきタイミング</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">QueryNode上の各セグメントごとに、セグメント結果が結合される前</td><td style="text-align:left">候補を早期に再スコアリングしてセグメント削減を生き残らせるか、<code translate="no">fn.xgboost(...)</code> などの QueryNode ローカルでのスコアリングを実行する場合。</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">QueryNode上の各セグメントごとに、セグメント結果が結合される前</td><td style="text-align:left">候補を早期に再評価してセグメント削減を生き残らせるため、または<code translate="no">fn.xgboost(...)</code> などのQueryNodeローカルでのスコアリングを実行するため。</td></tr>
 <tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">各QueryNodeにおいて、ローカルでのセグメント削減後、候補を上流に返す前</td><td style="text-align:left">各QueryNodeで候補をローカルに並べ替えたり絞り込んだりして、上流に送信されるデータを削減します。</td></tr>
 <tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">すべてのQueryNodeからの結果が統合された後、Proxyでグローバルに</td><td style="text-align:left">最終的なマルチシグナルランキング、外部モデルによる再ランク付け (<code translate="no">fn.rerank_model(...)</code>)、またはハイブリッド検索のサブ検索の融合 (<code translate="no">merge</code>) を行う<strong>場合のデフォルトの選択肢です</strong>。</td></tr>
 </tbody>
 </table>
 <p>コード内でステージを割り当てる際は、以下の3つの実用的なルールを念頭に置いてください：</p>
 <ul>
-<li><strong>必要なステージのみを設定する</strong>：ほとんどのワークフローでは、<code translate="no">L2_RERANK</code> チェーンが1つあれば十分です。リクエストに複数のステージが含まれる場合、Milvusはリクエストの順序に関係なく、常に<strong>L0 → L1 → L2の</strong>順序で実行します。中間変数はステージ間で引き継がれず、後のステージでは以前に破棄された候補を復元することはできません。</li>
-<li><strong>L0とL1は自動的にソートされますが、L2はそうではありません</strong>：L0またはL1チェーンが終了した後、Milvusは上流の削減処理のために、残存する候補を<code translate="no">$score</code> の降順（同値の場合は<code translate="no">$id</code> の昇順で決着）で自動的に並べ替えます。L2では、明示的に<code translate="no">sort</code> を追加しない限り、<code translate="no">$score</code> の書き換えによって結果の順序は変更されません。</li>
-<li><strong>通常の検索とハイブリッド検索の比較</strong>：通常の検索では、L0、L1、およびL2はすべて単一の検索リクエストに紐付けられます。<a href="/docs/ja/multi-vector-search.md">ハイブリッド検索</a>では、各サブ検索は、融合の前にオプションで独自の L0 または L1 チェーンを実行できますが、1 つのトップレベルの L2 チェーンは<code translate="no">merge</code> から開始され、サブ検索を融合して最終的な再ランク付けを適用します。</li>
+<li><strong>必要なステージのみを設定する</strong>：ほとんどのワークフローでは、<code translate="no">L2_RERANK</code> チェーンが1つあれば十分です。リクエストに複数のステージが含まれる場合、Milvusはリクエストの順序に関係なく、常に<strong>L0 → L1 → L2の</strong>順序でそれらを実行します。中間変数はステージ間で引き継がれず、後のステージでは以前に破棄された候補を復元することはできません。</li>
+<li><strong>L0とL1は自動的にソートされますが、L2はそうではありません</strong>：L0またはL1チェーンが終了した後、Milvusは上流の削減処理のために、残存する候補を<code translate="no">$score</code> の降順（同値の場合は<code translate="no">$id</code> の昇順）で自動的に並べ替えます。L2では、明示的に<code translate="no">sort</code> を追加しない限り、<code translate="no">$score</code> の書き換えによって結果の順序は変更されません。</li>
+<li><strong>通常の検索とハイブリッド検索の比較</strong>：通常の検索では、L0、L1、およびL2はすべて単一の検索リクエストに紐付けられます。<a href="/docs/ja/multi-vector-search.md">ハイブリッド検索</a>では、各サブ検索は、融合前にオプションで独自の L0 または L1 チェーンを実行できますが、1 つのトップレベルの L2 チェーンは<code translate="no">merge</code> から開始され、サブ検索を融合して最終的な再ランク付けを適用します。</li>
 </ul>
 <p>Function Chain は、レガシーの再ランク付け機能（<code translate="no">ranker</code> /<code translate="no">function_score</code> ）、<a href="/docs/ja/with-iterators.md">検索イテレータ</a>、または<code translate="no">order_by</code> と同じリクエスト内で組み合わせることはできません。具体的な演算子の許可リスト、バージョン要件、および互換性の制限については、「<a href="/docs/ja/function-chain-reference.md">Function Chain リファレンス</a>」を参照してください。</p>
 <h2 id="Next-steps" class="common-anchor-header">次の手順<button data-href="#Next-steps" class="anchor-icon" translate="no">
@@ -208,7 +208,9 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/ja/get-started-with-function-chain.md">「Function Chain の始め方</a>」に従って、記事ランキングのサンプルを最初から最後まで構築・実行してください。</li>
-<li>サポートされているすべてのステージ、演算子（<code translate="no">merge</code> 、<code translate="no">map</code> 、<code translate="no">sort</code> 、<code translate="no">limit</code> ）、組み込み式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）、最小バージョン、および互換性ルールについては、<a href="/docs/ja/function-chain-reference.md">「Function Chain リファレンス</a>」を参照してください。</li>
-<li>「<a href="/docs/ja/decay-ranker-overview.md">Decay Rankerの概要</a>」および「<a href="/docs/ja/model-ranker-overview.md">Model Rankerの概要</a>」に記載されているスタンドアロンの再ランク付けツールと比較してください。</li>
+<li><a href="/docs/ja/get-started-with-function-chain.md">「Function Chain の入門</a>」の手順に従って、記事ランキングのサンプルを最初から最後まで構築・実行してください。</li>
+<li>「<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search</a>」で、<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">ファンクションチェーンを使用して</a>マルチベクトルクエリを融合および再ランク付けします。</li>
+<li><a href="/docs/ja/rerank-with-xgboost.md">Rerank</a> において、<a href="/docs/ja/rerank-with-xgboost.md">XGBoost を使用して</a> QueryNode 上の表形式の特徴量にスコアを付けます。</li>
+<li>「<a href="/docs/ja/choose-between-function-chain-and-rerank-functions.md">Function Chain と Rerank 関数の選択</a>」で、各アプローチを比較し、既存のランカーを変換してください。</li>
+<li>サポートされているすべてのステージ、演算子（<code translate="no">merge</code> 、<code translate="no">map</code> 、<code translate="no">sort</code> 、<code translate="no">limit</code> ）、組み込み式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）、最小バージョン、および互換性ルールについては、『<a href="/docs/ja/function-chain-reference.md">Function Chain リファレンス</a>』を参照してください。</li>
 </ul>

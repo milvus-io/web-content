@@ -82,13 +82,13 @@ summary: >-
 </tbody>
 </table>
 <p>Informationen zur Ausdruckssyntax finden Sie unter <a href="/docs/de/basic-operators.md">„Grundlegende Operatoren</a> und <a href="/docs/de/pattern-matching.md">Musterabgleich</a>“.</p>
-<p>Bei der Auswertung von Bereichen können mehrere indizierte Zeichenfolgen durchlaufen werden. Suffix-, Teilzeichenfolgen-, allgemeine „ <code translate="no">LIKE</code> “- und Regex-Muster können ebenfalls anhand der indizierten Zeichenfolgen ausgewertet werden, erfordern jedoch möglicherweise das Durchlaufen vieler verschiedener Werte. Vergleichen Sie bei Teilzeichenfolgen- oder Regex-Workloads <a href="/docs/de/ngram.md">NGRAM</a> anhand seiner Regeln zur Musterzulässigkeit.</p>
+<p>Bei der Auswertung von Bereichen können mehrere indizierte Zeichenfolgen durchlaufen werden. Suffix-, Teilzeichenfolgen-, allgemeine „ <code translate="no">LIKE</code> “- und Regex-Muster können ebenfalls anhand der indizierten Zeichenfolgen ausgewertet werden, erfordern jedoch möglicherweise das Durchlaufen vieler verschiedener Werte. Vergleichen Sie bei Teilzeichenfolgen- oder Regex-Workloads <a href="/docs/de/fmindex.md">FMINDEX</a> und <a href="/docs/de/ngram.md">NGRAM</a> anhand ihrer Regeln zur Musterzulässigkeit.</p>
 <p><a id="Best-practices"></a></p>
-<p>Vergleichen Sie die Abfragelatenz mit repräsentativen Zeichenfolgenlängen, Präfixen und Ergebnisanzahlen.</p>
+<p>Vergleichen Sie die Abfragelatenz anhand repräsentativer Zeichenfolgenlängen, Präfixe und Ergebnisanzahlen.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>Hierbei handelt es sich um Indexfunktionen, nicht um Einschränkungen für gültige Filterausdrücke. Informationen zu Einschränkungen bei der gemeinsamen Suche finden Sie unter <a href="/docs/de/scalar_index.md#Filter-execution">„Skalarer Index</a> “. Informationen zu den Tests „ <code translate="no">AND</code> “, „ <code translate="no">OR</code> “, „ <code translate="no">NOT</code> “ und „NULL“ (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>) finden Sie unter <a href="/docs/de/basic-operators.md">„Grundlegende Operatoren</a>“.</p>
+<p>Dies sind Indexfunktionen, keine Einschränkungen für gültige Filterausdrücke. Informationen zu Einschränkungen bei der gemeinsamen Suche finden Sie unter <a href="/docs/de/scalar_index.md#Filter-execution">„Skalarer Index</a> “. Informationen zu den Tests „ <code translate="no">AND</code> “, „ <code translate="no">OR</code> “, „ <code translate="no">NOT</code> “ und „NULL“ (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>) finden Sie unter <a href="/docs/de/basic-operators.md">„Grundlegende Operatoren</a>“.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -111,7 +111,7 @@ summary: >-
 <summary><strong>Den Suchvorgang im Präfixbaum anzeigen</strong></summary></p>
 <p>Während der Indexerstellung fügt Milvus Zeichenfolgen in einen Präfixbaum ein und speichert diesen dauerhaft. Zeichen werden entlang der Kanten gespeichert, gemeinsame Präfixe werden nur einmal gespeichert, und jeder Endknoten vermerkt die Entitäts-IDs, die zu dieser Zeichenfolge gehören.</p>
 <p>Zur Gleichheitsprüfung wird der Baum bis zum Endknoten der exakten Zeichenkette durchlaufen. Bei einem Präfix wird der Präfixknoten gesucht und die IDs aus dessen Teilbaum gesammelt. Der Abfrage-Executor erhält die übereinstimmenden Entitäts-IDs.</p>
-<p>Das Durchlaufen zum Zeichenfolgen- oder Präfixknoten hängt von der Musterlänge ab; die Rückgabe von Übereinstimmungen erfordert zudem das Sammeln der zugehörigen Entitäts-IDs.</p>
+<p>Ob zum Zeichenfolgen- oder Präfixknoten durchlaufen wird, hängt von der Musterlänge ab; für die Rückgabe von Übereinstimmungen müssen zudem die zugehörigen Entitäts-IDs gesammelt werden.</p>
 <p></details></p>
 <h2 id="Create-a-TRIE-index" class="common-anchor-header">Erstellen Sie einen TRIE-Index<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
       <svg translate="no"

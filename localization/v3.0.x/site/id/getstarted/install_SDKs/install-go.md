@@ -54,7 +54,7 @@ title: Menginstal Milvus Go SDK
         ></path>
       </svg>
     </button></h2><p>Instal Milvus GO SDK beserta dependensinya melalui <code translate="no">go get</code>.</p>
-<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.0
+<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.1
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Whats-next" class="common-anchor-header">Langkah Selanjutnya<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -814,7 +814,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "شرح المؤشر",
+            "label": "شرح الفهرس",
             "id": "index-explained.md",
             "order": 0,
             "children": []
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1371,7 +1377,7 @@
                 "children": []
               },
               {
-                "label": "مصنف RRF",
+                "label": "مُصنِّف RRF",
                 "id": "rrf-ranker.md",
                 "order": 1,
                 "children": []
@@ -1433,7 +1439,7 @@
                     "children": []
                   },
                   {
-                    "label": "مُصنِّف vLLM",
+                    "label": "مُصنِّف نماذج اللغة الكبيرة (vLLM)",
                     "id": "vllm-ranker.md",
                     "order": 1,
                     "children": []
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "إعادة ترتيب البحث الهجين باستخدام سلسلة الدوال",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "إعادة الترتيب باستخدام XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "اختر بين «سلسلة الدوال» و«إعادة ترتيب الدوال»",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "مرجع سلسلة الوظائف",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -2167,7 +2191,7 @@
             "children": []
           },
           {
-            "label": "ترقية Milvus المستقل",
+            "label": "ترقية إصدار Milvus المستقل",
             "id": "upgrade_milvus_standalone-operator.md",
             "order": 1,
             "children": []
@@ -2652,7 +2676,7 @@
                 "children": []
               },
               {
-                "label": "ميسترال آي آي",
+                "label": "ميسترال أي آي",
                 "id": "embed-with-mistral-ai.md",
                 "order": 10,
                 "children": []
@@ -3511,7 +3535,7 @@
         "children": []
       },
       {
-        "label": "الأسئلة الشائعة المتعلقة بالعمليات",
+        "label": "الأسئلة الشائعة المتعلقة بالتشغيل",
         "id": "operational_faq.md",
         "order": 2,
         "children": []

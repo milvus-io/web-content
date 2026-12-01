@@ -103,9 +103,9 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>N-gramの分解は文字単位で行われ、言語に依存せず、空白や句読点も含まれます。大文字と小文字は区別されます。グラムの範囲を広くすると、生成されるグラムの数が増え、インデックスも大きくなります。メモリが限られている場合は、大規模なポスティングリストに対して<a href="/docs/ja/mmap.md">mmapの使用</a>を検討してください。</p>
+    </button></h3><p>N-gramの分解は文字単位で行われ、言語に依存せず、空白や句読点も含まれます。大文字と小文字の区別は保持されます。 グラムの範囲を広くすると、生成されるグラムの数が増え、インデックスも大きくなります。メモリが逼迫している場合は、大規模なポスティングリストに対して<a href="/docs/ja/mmap.md">mmap の使用</a>を検討してください。候補の再チェックを行わない、アンカー付き<code translate="no">LIKE</code> の厳密なマッチングが重要な、<code translate="no">VARCHAR</code> のみのワークロード（Milvus 3.0.7 以降）については、<a href="/docs/ja/fmindex.md">FMINDEX</a> と比較してください。</p>
 <div class="alert note">
-<p><code translate="no">[a-z]+</code> のような固定リテラルを含まない正規表現パターンは、スキャン処理に切り替わる場合があります。<code translate="no">(?i)</code> を含む大文字小文字を区別しないパターンも、<code translate="no">NGRAM</code> による最適化をスキップする可能性があります。候補の検証には完全な RE2 パターンが使用され、正規表現のマッチ結果が保持されます。</p>
+<p><code translate="no">[a-z]+</code> のように固定リテラルを含まない正規表現パターンは、スキャン処理に切り替わる場合があります。<code translate="no">(?i)</code> を含む大文字小文字を区別しないパターンも、<code translate="no">NGRAM</code> による最適化をスキップする可能性があります。候補の検証では、RE2 パターン全体が使用され、正規表現のマッチ結果が保持されます。</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">メモリに関する考慮事項<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -172,7 +172,7 @@ summary: VARCHAR フィールドおよび JSON 文字列パスに対しては、
 <li><code translate="no">min_gram ≤ L ≤ max_gram</code> の場合、そのリテラルを 1 グラムの単位として検索します。</li>
 <li><code translate="no">L &gt; max_gram</code> の場合、リテラルを<code translate="no">max_gram</code> の長さのグラムに、重複するように分割する。</li>
 </ul>
-<p>グラムのエンティティリストを交差させて候補を特定し、再確認が必要な場合は元のフィルタを適用します。<code translate="no">[min_gram, max_gram]</code> 内の単純な部分文字列リテラルは、再確認なしで完全一致を返します:</p>
+<p>グラムのエンティティリストを交差させて候補を特定し、再確認が必要な場合は元のフィルタを適用する。<code translate="no">[min_gram, max_gram]</code> 内の単純な部分文字列リテラルは、再確認なしで完全一致を返す：</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/accelerate-queries.png" alt="Accelerate Queries" class="doc-image" id="accelerate-queries" /> 

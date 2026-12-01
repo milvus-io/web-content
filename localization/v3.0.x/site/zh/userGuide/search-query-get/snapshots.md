@@ -60,7 +60,7 @@ beta: Milvus 3.0.x
         ├── {segment_id_2}.avro
         └── ...
 <button class="copy-code-btn"></button></code></pre>
-<p>创建快照通常只需几毫秒，而恢复快照则根据数据量不同，可能需要几秒到几分钟不等。</p>
+<p>创建快照通常只需几毫秒，而恢复快照则根据数据量不同，需要几秒到几分钟不等。</p>
 <h2 id="Storage-impacts-and-considerations" class="common-anchor-header">对存储的影响及注意事项<button data-href="#Storage-impacts-and-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -101,10 +101,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>快照在创建后即成为不可变的。</li>
-<li>您只能将快照还原到与原始快照位于同一集群中的新Collection中。</li>
-<li>恢复后的 Collections 将保留相同的 Schema、分片数和分区数。</li>
+<li>快照只能还原到尚未存在的新 Collection 中。在集群内，快照只能还原到其源存储旁边；要将快照移动到其他存储或另一个集群，请先将其导出，然后还原导出的捆绑包（请参阅<a href="/docs/zh/manage-snapshots.md">“管理快照”</a>）。</li>
+<li>恢复后的Collection将保留相同的Schema、分片数和分区数。</li>
 <li>恢复的历史数据可能会与 TTL 策略发生冲突。建议您在创建快照之前禁用 TTL 或调整 TTL 设置。</li>
-<li>若要将快照用作<code translate="no">milvus-table</code> 的外部数据源，该源快照必须来自常规的StorageV3 Milvus Collection。外部Collection的快照不支持作为<code translate="no">milvus-table</code> 数据源。</li>
+<li>若要将快照用作<code translate="no">milvus-table</code> 的外部数据源，源快照必须来自常规的StorageV3 Milvus Collection。外部Collection的快照不支持作为<code translate="no">milvus-table</code> 的数据源。</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">进一步阅读<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -122,7 +122,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/zh/manage-snapshots.md">管理快照</a>— 创建、列出、描述、固定、还原和删除快照。</li>
+<li><a href="/docs/zh/manage-snapshots.md">管理快照</a>— 创建、列出、描述、固定、还原、导出和删除快照。</li>
 <li><a href="/docs/zh/snapshot-use-cases.md">快照用例</a>— 常见模式和工作流。</li>
 <li><a href="/docs/zh/milvus_backup_overview.md">Milvus 备份</a>— 跨集群的长期备份与恢复。</li>
 </ul>

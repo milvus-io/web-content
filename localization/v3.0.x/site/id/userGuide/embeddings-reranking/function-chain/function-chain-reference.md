@@ -1,12 +1,12 @@
 ---
 id: function-chain-reference.md
-title: Referensi Rantai FungsiCompatible with Milvus 3.0.x
+title: Referensi Rantai FungsiCompatible with Milvus 3.0.0+
 summary: >-
   Referensi mengenai tahapan Rantai Fungsi, operator, ekspresi bawaan, aturan
   penggabungan pencarian hibrida, dan batasan kompatibilitas.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">Referensi Rantai Fungsi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">Referensi Rantai Fungsi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,8 +21,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Gunakan Rantai Fungsi untuk menyesuaikan cara kandidat pencarian dan <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a> digabungkan, diberi skor, diurutkan, dan dipangkas. Referensi ini mendokumentasikan struktur rantai, operator, ekspresi bawaan, perilaku khusus tahap, persyaratan versi minimum, dan batasan kompatibilitas.</p>
-<p>Untuk panduan langkah demi langkah yang lengkap dan dapat dijalankan, lihat <a href="/docs/id/get-started-with-function-chain.md">Memulai dengan Rantai Fungsi</a>. Untuk model eksekusi di seluruh QueryNodes dan Proxy, lihat <a href="/docs/id/function-chain-overview.md">Gambaran Umum Rantai Fungsi</a>.</p>
+    </button></h1><p>Gunakan Rantai Fungsi untuk menyesuaikan cara kandidat pencarian dan <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a> digabungkan, diberi skor, diurutkan, dan dipangkas. Referensi ini mendokumentasikan struktur rantai, operator, ekspresi bawaan, perilaku spesifik tahap, persyaratan versi minimum, dan batasan kompatibilitas.</p>
+<p>Untuk panduan langkah demi langkah yang lengkap dan dapat dijalankan, lihat <a href="/docs/id/get-started-with-function-chain.md">Memulai dengan Rantai Fungsi</a>. Untuk panduan yang berorientasi pada tugas, lihat <a href="/docs/id/rerank-hybrid-search-with-function-chain.md">Menyusun Ulang Peringkat Pencarian Hibrida dengan Rantai Fungsi</a>, <a href="/docs/id/rerank-with-xgboost.md">Menyusun Ulang Peringkat dengan XGBoost</a>, dan <a href="/docs/id/choose-between-function-chain-and-rerank-functions.md">Memilih Antara Rantai Fungsi dan Fungsi Penyusunan Ulang Peringkat</a>. Untuk model eksekusi di seluruh QueryNodes dan Proxy, lihat <a href="/docs/id/function-chain-overview.md">Gambaran Umum Rantai Fungsi</a>.</p>
 <h2 id="Version-requirements" class="common-anchor-header">Persyaratan versi<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,15 +38,15 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ketersediaan fitur bergantung pada versi server Milvus dan SDK klien:</p>
+    </button></h2><p>Versi server minimum berdasarkan kemampuan:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Kemampuan</th><th style="text-align:left">Versi server minimum</th><th style="text-align:left">Versi minimum SDK Python (<code translate="no">pymilvus</code>)</th></tr>
+<tr><th style="text-align:left">Kemampuan</th><th style="text-align:left">Versi server minimum</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">Pencarian biasa <code translate="no">L0_RERANK</code> dan <code translate="no">L2_RERANK</code>, termasuk <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> tahap</td><td style="text-align:left">Milvus v3.0.1</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left">Pencarian hibrida <code translate="no">merge</code> di tingkat atas <code translate="no">L2_RERANK</code> dan per-sub-pencarian <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.3</td></tr>
+<tr><td style="text-align:left">Pencarian biasa <code translate="no">L0_RERANK</code> dan <code translate="no">L2_RERANK</code>, termasuk <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> tahap</td><td style="text-align:left">Milvus v3.0.1</td></tr>
+<tr><td style="text-align:left">Pencarian hibrida <code translate="no">merge</code> di tingkat atas <code translate="no">L2_RERANK</code> dan per-sub-pencarian <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">Anatomi rantai fungsi<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -64,7 +64,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Rantai fungsi terdiri dari tiga lapisan: <strong>tahap</strong> eksekusi, urutan <strong>operator</strong> yang teratur, dan <strong>ekspresi yang</strong> dievaluasi di dalam operator <code translate="no">map</code>.</p>
+    </button></h2><p>Rantai fungsi terdiri dari tiga lapisan: <strong>tahap</strong> eksekusi, urutan <strong>operator</strong> yang terurut, dan <strong>ekspresi yang</strong> dievaluasi di dalam operator <code translate="no">map</code>.</p>
 <p>Cuplikan struktur di bawah ini mengabaikan argumen ekspresi (diisi di bagian <a href="#operators">Operator</a> dan <a href="#built-in-expressions">Ekspresi bawaan</a>):</p>
 <pre><code translate="no" class="language-python">article_chain = (
 <span class="highlighted-wrapper-line">    FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;article_ranking&quot;</span>)</span>
@@ -122,7 +122,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h3><p>Gunakan ` <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> ` sebagai operator penggabungan <strong>pertama dan satu-satunya</strong> dalam rantai ` <code translate="no">L2_RERANK</code> ` tingkat atas untuk <a href="/docs/id/multi-vector-search.md">pencarian hibrida</a>. ` <code translate="no">merge</code> ` menggabungkan himpunan kandidat dari semua sub-pencarian ` <code translate="no">AnnSearchRequest</code> `, menghilangkan duplikat hasil berdasarkan identitas kandidat, menghitung ` <code translate="no">$score</code>` yang digabungkan awal, dan meneruskan satu himpunan kandidat terpadu ke operator ` <code translate="no">map</code>`, ` <code translate="no">sort</code>`, dan ` <code translate="no">limit</code> ` berikutnya.</p>
-<p>Cuplikan struktur di bawah ini menunjukkan rantai L2 hibrida tingkat atas yang dimulai dengan <code translate="no">merge</code>, bersama dengan rantai <code translate="no">L0_RERANK</code> opsional per-pencarian-sub pada <code translate="no">AnnSearchRequest</code>:</p>
+<p>Cuplikan struktur di bawah ini menunjukkan rantai L2 hibrida tingkat atas yang dimulai dengan <code translate="no">merge</code>, bersama dengan rantai <code translate="no">L0_RERANK</code> opsional per-sub-pencarian pada <code translate="no">AnnSearchRequest</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -244,7 +244,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">Kunci sekunder opsional (nama bidang atau <code translate="no">col(...)</code>) digunakan saat nilai utama sama. Selalu mengurutkan secara naik.</td></tr>
 </tbody>
 </table>
-<p>Pilih " <code translate="no">desc</code> " berdasarkan apakah nilai yang lebih tinggi atau lebih rendah yang lebih baik—lihat <a href="/docs/id/metric.md">"Metric Types</a> " untuk skor pencarian vektor asli, atau sesuaikan polaritas skor yang telah ditulis ulang setelah " <code translate="no">map</code>". " <code translate="no">sort</code> " menerima referensi bidang daripada ekspresi perhitungan; hitung nilai turunan terlebih dahulu dalam " <code translate="no">map</code> " yang mendahului.</p>
+<p>Pilih " <code translate="no">desc</code> " berdasarkan apakah nilai yang lebih tinggi atau lebih rendah lebih baik—lihat <a href="/docs/id/metric.md">"Metric Types</a> " untuk skor pencarian vektor asli, atau sesuaikan polaritas skor yang telah diubah setelah " <code translate="no">map</code>". " <code translate="no">sort</code> " menerima referensi bidang daripada ekspresi perhitungan; hitung nilai turunan terlebih dahulu dalam " <code translate="no">map</code> " yang mendahului.</p>
 <h3 id="limit" class="common-anchor-header"><code translate="no">limit</code><button data-href="#limit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -403,7 +403,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <span class="highlighted-wrapper-line">    expr=fn.round_decimal(col(<span class="hljs-string">&quot;$score&quot;</span>), decimal=<span class="hljs-number">3</span>),</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">decimal</code> harus berupa bilangan bulat dari <code translate="no">0</code> hingga <code translate="no">6</code>. Pembulatan mengubah skor numerik itu sendiri; jika pembulatan menyebabkan skor seri, serahkan <code translate="no">tie_break_col</code> ke fungsi <code translate="no">sort</code> berikutnya.</p>
+<p><code translate="no">decimal</code> harus berupa bilangan bulat dari <code translate="no">0</code> hingga <code translate="no">6</code>. Pembulatan mengubah skor numerik itu sendiri; jika pembulatan menyebabkan skor seri, serahkan <code translate="no">tie_break_col</code> ke <code translate="no">sort</code> berikutnya.</p>
 <h3 id="fnrerankmodel" class="common-anchor-header"><code translate="no">fn.rerank_model</code><button data-href="#fnrerankmodel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -461,7 +461,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> mengevaluasi model UBJ XGBoost yang terdaftar di QueryNode (<strong>L0</strong>) dan menghasilkan skor prediksi <code translate="no">FLOAT</code>. Daftarkan terlebih dahulu berkas model UBJ menggunakan <a href="/docs/id/manage-file-resources.md">Manage File Resources</a>.</p>
+    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> mengevaluasi model UBJ XGBoost yang terdaftar di QueryNode (<strong>L0</strong>) dan menghasilkan skor prediksi <code translate="no">FLOAT</code>. Daftarkan berkas model UBJ terlebih dahulu menggunakan <a href="/docs/id/manage-file-resources.md">Manage File Resources</a>.</p>
 <pre><code translate="no" class="language-python">xgb_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_rerank&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
 <span class="highlighted-comment-line">    fn.xgboost(</span>
@@ -477,7 +477,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><th style="text-align:left">Parameter</th><th style="text-align:left">Diperlukan</th><th style="text-align:left">Batasan dan perilaku</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">Ya</td><td style="text-align:left">Satu atau lebih input fitur numerik posisional <code translate="no">col(...)</code> yang sesuai dengan jumlah dan urutan fitur model UBJ yang telah dilatih. Argumen literal tidak didukung.</td></tr>
+<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">Ya</td><td style="text-align:left">Satu atau lebih masukan fitur numerik posisional <code translate="no">col(...)</code> yang sesuai dengan jumlah dan urutan fitur model UBJ yang telah dilatih. Argumen literal tidak didukung.</td></tr>
 <tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">Ya</td><td style="text-align:left">Nama sumber daya berkas terdaftar yang tidak kosong yang mengarah ke model UBJ XGBoost.</td></tr>
 <tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">Tidak</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (menerapkan transformasi tujuan model yang didukung seperti sigmoid untuk <code translate="no">binary:logistic</code>, default) atau <code translate="no">&quot;raw&quot;</code> (mengembalikan margin pohon mentah).</td></tr>
 </tbody>
@@ -498,7 +498,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Tahap yang dinyatakan mengontrol operator dan ekspresi mana yang diizinkan, cakupan kandidat mana yang dilihat oleh rantai, dan apakah Milvus menerapkan operasi trailing otomatis. Untuk panduan konseptual dalam memilih antara L0, L1, dan L2, lihat <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a>.</p>
+    </button></h2><p>Tahap yang dinyatakan mengontrol operator dan ekspresi mana yang diizinkan, cakupan kandidat mana yang dilihat rantai, dan apakah Milvus menerapkan operasi trailing otomatis. Untuk panduan konseptual dalam memilih antara L0, L1, dan L2, lihat <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a>.</p>
 <h3 id="Stage-capability-matrix" class="common-anchor-header">Matriks kemampuan tahap<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -574,10 +574,10 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">ranker</code> / <code translate="no">function_score</code> versi lama (pencarian hibrida)</td><td style="text-align:left"><strong>Saling eksklusif di tingkat atas.</strong> <code translate="no">function_chains</code> tingkat atas tidak dapat digabungkan dengan <code translate="no">ranker</code> atau <code translate="no">function_score</code> warisan. Rantai L0/L1 per-sub-pencarian dapat berdampingan dengan <code translate="no">ranker</code> tingkat atas warisan atau <code translate="no">function_chains</code> tingkat atas L2, tetapi tidak dengan <code translate="no">function_score</code> tingkat atas.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/id/with-iterators.md">Iterator pencarian</a></td><td style="text-align:left"><strong>Tidak kompatibel.</strong> Rantai Fungsi tidak dapat digunakan bersama iterator pencarian (<code translate="no">SearchIteratorV2</code>).</td></tr>
 <tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>Tidak kompatibel.</strong> Permintaan tidak dapat menentukan baik <code translate="no">order_by</code> maupun <code translate="no">function_chains</code> secara bersamaan.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/id/search-aggregation.md">Agregasi pencarian</a></td><td style="text-align:left"><strong>L1 tidak kompatibel.</strong> Rantai <code translate="no">L1_RERANK</code> tidak dapat digunakan bersama <code translate="no">search_aggregation</code>.</td></tr>
-<tr><td style="text-align:left"><a href="/docs/id/grouping-search.md">Pencarian berkelompok</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>Didukung.</strong> Dalam pencarian biasa, rantai L1 dan L2 menerima <code translate="no">group_by_field</code>. Dalam pencarian hibrida, <code translate="no">group_by_field</code> tingkat permintaan dijalankan di setiap sub-pencarian, sementara rantai L2 tingkat atas mengendalikan urutan akhir dan pembentukan hasil setelah <code translate="no">merge</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>Independen.</strong> Milvus secara otomatis mengambil bidang koleksi yang dirujuk oleh rantai tanpa menambahkannya ke respons; hanya bidang yang tercantum di <code translate="no">output_fields</code> yang muncul di setiap entitas yang dikembalikan. Lihat <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a> untuk alur proyeksi input versus output.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/id/search-aggregation.md">Agregasi pencarian</a></td><td style="text-align:left"><strong>L1 tidak kompatibel.</strong> Rantai <code translate="no">L1_RERANK</code> tidak dapat digunakan bersama dengan <code translate="no">search_aggregation</code>.</td></tr>
+<tr><td style="text-align:left"><a href="/docs/id/grouping-search.md">Pencarian berkelompok</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>Didukung.</strong> Dalam pencarian biasa, rantai L1 dan L2 menerima <code translate="no">group_by_field</code>. Dalam pencarian hibrida, <code translate="no">group_by_field</code> tingkat permintaan dijalankan di setiap sub-pencarian, sementara rantai L2 tingkat atas mengendalikan urutan akhir dan pembentukan setelah <code translate="no">merge</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>Independen.</strong> Milvus secara otomatis mengambil bidang koleksi yang dirujuk oleh rantai tanpa menambahkannya ke respons; hanya bidang yang tercantum dalam <code translate="no">output_fields</code> yang muncul di setiap entitas yang dikembalikan. Lihat <a href="/docs/id/function-chain-overview.md">Ikhtisar Rantai Fungsi</a> untuk alur proyeksi input versus output.</td></tr>
 <tr><td style="text-align:left">Bidang sistem</td><td style="text-align:left"><code translate="no">$id</code> bersifat read-only; <code translate="no">$score</code> dapat dibaca dan ditulis. Penulisan nama sistem lain yang diawali dengan <code translate="no">$</code> akan ditolak.</td></tr>
-<tr><td style="text-align:left">Kardinalitas tahap</td><td style="text-align:left">Paling banyak satu rantai per tahap dalam sebuah permintaan; tahap duplikat dan rantai kosong (operator nol) akan ditolak.</td></tr>
+<tr><td style="text-align:left">Kardinalitas tahap</td><td style="text-align:left">Paling banyak satu rantai per tahap dalam sebuah permintaan; tahap yang duplikat dan rantai kosong (operator nol) akan ditolak.</td></tr>
 </tbody>
 </table>

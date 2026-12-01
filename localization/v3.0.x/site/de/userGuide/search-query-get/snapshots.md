@@ -103,7 +103,7 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Snapshots sind nach ihrer Erstellung unveränderlich.</li>
-<li>Sie können einen Snapshot nur in einer neuen Sammlung innerhalb desselben Clusters wie das Original wiederherstellen.</li>
+<li>Ein Snapshot kann nur in eine neue Sammlung wiederhergestellt werden, die noch nicht existiert. Innerhalb eines Clusters wird ein Snapshot nur neben seinem Quellspeicher wiederhergestellt; um einen Snapshot in einen anderen Speicher oder einen anderen Cluster zu verschieben, exportieren Sie ihn zunächst und stellen Sie das exportierte Bundle wieder her (siehe <a href="/docs/de/manage-snapshots.md">„Snapshots verwalten“</a>).</li>
 <li>Wiederhergestellte Sammlungen behalten dasselbe Schema, dieselbe Anzahl an Shards und dieselbe Partitionsanzahl bei.</li>
 <li>Wiederhergestellte historische Daten können mit TTL-Richtlinien in Konflikt stehen. Es wird empfohlen, TTL zu deaktivieren oder die TTL-Einstellungen anzupassen, bevor Sie Snapshots erstellen.</li>
 <li>Um einen Snapshot als externe Quelle für „ <code translate="no">milvus-table</code> “ zu verwenden, muss der Quell-Snapshot aus einer normalen StorageV3-Milvus-Sammlung stammen. Snapshots externer Sammlungen werden nicht als „ <code translate="no">milvus-table</code> “-Quellen unterstützt.</li>
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/de/manage-snapshots.md">Snapshots verwalten</a> – Snapshots erstellen, auflisten, beschreiben, anheften, wiederherstellen und löschen.</li>
+<li><a href="/docs/de/manage-snapshots.md">Snapshots verwalten</a> – Snapshots erstellen, auflisten, beschreiben, anheften, wiederherstellen, exportieren und löschen.</li>
 <li><a href="/docs/de/snapshot-use-cases.md">Anwendungsfälle für Snapshots</a> – gängige Muster und Arbeitsabläufe.</li>
 <li><a href="/docs/de/milvus_backup_overview.md">Milvus-Sicherung</a> – Langzeitsicherung und -wiederherstellung über Cluster hinweg.</li>
 </ul>

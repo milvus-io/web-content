@@ -29,6 +29,9 @@ beta: Milvus 3.0.x
 <li><a href="#Pinunpin-snapshot-data">Pin/unpin snapshot data</a>,</li>
 <li><a href="#Restore-snapshot">Restore a snapshot</a>,</li>
 <li><a href="#Drop-snapshot">Drop a snapshot</a>,</li>
+<li><a href="#Export-a-snapshot">Export a snapshot</a>,</li>
+<li><a href="#Monitor-export-jobs">Monitor export jobs</a>,</li>
+<li><a href="#Restore-an-external-snapshot">Restore an external snapshot</a>,</li>
 <li><a href="#List-restoration-jobs">List restoration jobs</a>, and</li>
 <li><a href="#Get-restoration-state">Get restoration state</a>.</li>
 </ul>
@@ -52,6 +55,7 @@ beta: Milvus 3.0.x
 <p>Calling <code translate="no">flush()</code> is not mandatory but highly recommended to avoid data loss. If you skip this, the snapshot contains only the data that has already been flushed.</p>
 </div>
 <p>When naming a snapshot, use clear, descriptive names, such as <code translate="no">&quot;daily_backup_20240101&quot;</code> or <code translate="no">&quot;v2.1_production_release&quot;</code> and avoid generic terms, such as <code translate="no">&quot;backup1&quot;</code> and <code translate="no">&quot;test&quot;</code>. Use snapshot names wisely to distinguish snapshots across versions, environments, and stages.</p>
+<p>You can also pass an optional <code translate="no">compactionProtectionSeconds</code> value: for that many seconds after creation, the segments referenced by the snapshot are protected from compaction, so the files backing the snapshot are not merged away by background compaction (useful, for example, before exporting the snapshot). The default <code translate="no">0</code> disables the protection.</p>
 <p>The code examples below assume that you already have a collection named <code translate="no">my_collection</code>.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -74,7 +78,8 @@ client.flush(collection_name=<span class="hljs-string">&quot;my_collection&quot;
 client.create_snapshot(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>
+    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>,
+    compaction_protection_seconds=<span class="hljs-number">600</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -165,7 +170,8 @@ curl --request POST \
 -d <span class="hljs-string">&#x27;{
     &quot;collectionName&quot;: &quot;my_collection&quot;,
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
-    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;
+    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;,
+    &quot;compactionProtectionSeconds&quot;: 600
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="List-snapshots" class="common-anchor-header">List snapshots<button data-href="#List-snapshots" class="anchor-icon" translate="no">
@@ -183,7 +189,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>You can list the names of existing snapshots.</p>
+    </button></h2><p>You can list the names of the snapshots of a collection.</p>
+<p>Snapshot names are unique within their collections, and multiple collections may use the same snapshot name, so the collection name is always required, both in SDK calls and RESTful API requests.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
@@ -191,7 +198,7 @@ curl --request POST \
     <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-comment"># List all snapshots for a collection</span>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># List snapshots of a collection</span>
 snapshots = client.list_snapshots(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
@@ -236,6 +243,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>In RESTful API responses, the list endpoint also returns a <code translate="no">snapshotSummaries</code> array alongside the snapshot names. Each summary carries the snapshot <code translate="no">name</code>, <code translate="no">description</code>, <code translate="no">createTs</code> (a hybrid timestamp), and <code translate="no">createUtcTs</code> (Unix milliseconds), ordered most recent first, so you can inspect snapshot metadata without describing each snapshot individually.</p>
 <h2 id="Describe-snapshot" class="common-anchor-header">Describe snapshot<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -261,10 +269,10 @@ curl --request POST \
 </div>
 <pre><code translate="no" class="language-python">snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot ID: <span class="hljs-subst">{snapshot_info.<span class="hljs-built_in">id</span>}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot: <span class="hljs-subst">{snapshot_info.name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Collection: <span class="hljs-subst">{snapshot_info.collection_name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Created: <span class="hljs-subst">{snapshot_info.create_ts}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Description: <span class="hljs-subst">{snapshot_info.description}</span>&quot;</span>)
@@ -315,6 +323,7 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>The snapshot details include the partitions covered by the snapshot and, once the snapshot has been exported, the object-storage location of the snapshot metadata (returned as <code translate="no">s3Location</code> in the RESTful API response).</p>
 <h2 id="Pinunpin-snapshot-data" class="common-anchor-header">Pin/unpin snapshot data<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -521,7 +530,8 @@ curl --request POST \
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_snapshot(
-    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>
+    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.snapshot.request.DropSnapshotReq;
@@ -555,6 +565,207 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Export-a-snapshot" class="common-anchor-header">Export a snapshot<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>A snapshot manifest lives in the same object storage as the source collection and is garbage-collected together with the collection. To keep snapshot data beyond that, you can export a snapshot, together with every data file it references, as a self-contained bundle to an object-storage path. The exported bundle</p>
+<ul>
+<li>is portable: you can restore it on the same cluster later, or transfer the storage to another cluster and restore it there, and</li>
+<li>survives the source snapshot or collection being dropped.</li>
+</ul>
+<p>The export runs as an asynchronous job and returns a job ID. Note that snapshots of external collections cannot be exported.</p>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">collectionName</code></td><td>Name of the collection that holds the snapshot.</td></tr>
+<tr><td><code translate="no">snapshotName</code></td><td>Name of the snapshot to export.</td></tr>
+<tr><td><code translate="no">targetS3Path</code></td><td>Target path for the exported bundle, relative to the target bucket, such as <code translate="no">&quot;exported/my_collection/&quot;</code>. A full URI such as <code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code> is also accepted, provided the bucket matches the target storage configuration.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Optional. A JSON string with <code translate="no">extfs</code> settings (cloud provider, region, credentials) for a target storage other than the instance’s own. Omit it to export within the instance’s object storage.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose snapshot export yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">exportOpt := milvusclient.NewExportSnapshotOption(
+    <span class="hljs-string">&quot;backup_20240101&quot;</span>,           <span class="hljs-comment">// snapshot name</span>
+    <span class="hljs-string">&quot;my_collection&quot;</span>,             <span class="hljs-comment">// source collection holding the snapshot</span>
+    <span class="hljs-string">&quot;exported/my_collection/&quot;</span>,   <span class="hljs-comment">// target path for the exported bundle</span>
+)
+
+jobID, err := client.ExportSnapshot(context.Background(), exportOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
+    &quot;targetS3Path&quot;: &quot;exported/my_collection/&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>For details on tracking the export progress, refer to <a href="#Monitor-export-jobs">Monitor export jobs</a>.</p>
+<h2 id="Monitor-export-jobs" class="common-anchor-header">Monitor export jobs<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Once you have an export job ID, you can use it to retrieve the export progress and result.</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose export job monitoring yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">stateOpt := milvusclient.NewGetExportSnapshotStateOption(jobID)
+state, err := client.GetExportSnapshotState(context.Background(), stateOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Printf(<span class="hljs-string">&quot;State: %s, Progress: %d%%\n&quot;</span>, state.GetState().String(), state.GetProgress())
+<span class="hljs-keyword">if</span> state.GetState().String() == <span class="hljs-string">&quot;ExportSnapshotCompleted&quot;</span> {
+    fmt.Printf(<span class="hljs-string">&quot;Metadata URI: %s\n&quot;</span>, state.GetSnapshotMetadataUri())
+    fmt.Printf(<span class="hljs-string">&quot;Files copied: %d/%d, Bytes: %d\n&quot;</span>,
+        state.GetCopiedFiles(), state.GetTotalFiles(), state.GetTotalBytes())
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export/describe&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;jobId&quot;: &quot;12345&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>The export state moves through <code translate="no">ExportSnapshotPending</code>, <code translate="no">ExportSnapshotExecuting</code>, and <code translate="no">ExportSnapshotCompleted</code>, or ends with <code translate="no">ExportSnapshotFailed</code> and a failure reason. Once completed, the response also includes the number of copied files (<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code>), the referenced bytes (<code translate="no">totalBytes</code>), and, most importantly, the <code translate="no">snapshotMetadataURI</code> of the exported snapshot metadata file, which you need to restore the bundle later.</p>
+<h2 id="Restore-an-external-snapshot" class="common-anchor-header">Restore an external snapshot<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>You can restore a snapshot from an exported bundle to a new collection. Pass the <code translate="no">snapshotMetadataURI</code> reported by the completed export job (see <a href="#Monitor-export-jobs">Monitor export jobs</a>). This operation is asynchronous and returns a job ID that you can track with the same restoration-state APIs used for ordinary restores.</p>
+<p>Because an exported bundle is portable, this is also the path for cross-cluster recovery: export the snapshot on the source cluster, make the exported storage reachable from the target cluster, and restore it there.</p>
+<ul>
+<li>If the metadata URI points to the object storage of the current instance (same bucket and endpoint), you can omit <code translate="no">externalSpec</code>.</li>
+<li>Otherwise, pass <code translate="no">externalSpec</code> — a JSON string with <code translate="no">extfs</code> settings (cloud provider, region, credentials) describing the external storage that holds the bundle.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">targetCollectionName</code></td><td>Name of the new collection to restore into. It must not exist.</td></tr>
+<tr><td><code translate="no">snapshotMetadataURI</code></td><td>URI of the exported snapshot metadata file, from the completed export job.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Optional. A JSON string with <code translate="no">extfs</code> settings for the external storage that holds the bundle. Omit it when the URI is on the instance’s own storage.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose external snapshot restoration yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">restoreOpt := milvusclient.NewRestoreExternalSnapshotOption(
+    <span class="hljs-string">&quot;restored_collection&quot;</span>,                     <span class="hljs-comment">// target collection (must not exist)</span>
+    snapshotMetadataURI,                       <span class="hljs-comment">// from the completed export job</span>
+)
+
+jobID, err := client.RestoreExternalSnapshot(context.Background(), restoreOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/restore_external&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;targetCollectionName&quot;: &quot;restored_collection&quot;,
+    &quot;snapshotMetadataURI&quot;: &quot;&lt;snapshot_metadata_uri&gt;&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>For details on monitoring the progress of the restoration job, refer to <a href="#Get-restoration-state">Get restoration state</a>.</p>
 <h2 id="List-restoration-jobs" class="common-anchor-header">List restoration jobs<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -570,7 +781,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>You can use this API to get a list of snapshots already created for the target collection.</p>
+    </button></h2><p>You can use this API to get a list of snapshot restoration jobs, including both ordinary and external snapshot restores. When you pass a collection name, only jobs whose target is that collection are returned; otherwise all restoration jobs are listed.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>

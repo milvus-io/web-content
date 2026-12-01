@@ -1,9 +1,7 @@
 ---
 id: fmindex.md
 title: FMINDEX
-summary: >-
-  FMINDEX 索引是針對 VARCHAR 欄位的精確位元組級子字串索引。它能處理帶錨點的 LIKE
-  查詢（包括前綴、中綴和後綴比對），且無需重新檢查候選結果，因此非常適合用於長文本的子字串搜尋。
+summary: 使用 FMINDEX 可對 VARCHAR 欄位進行精確的錨點 LIKE 比對，並加速正規表達式篩選。
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,15 +18,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus 中的<code translate="no">FMINDEX</code> 索引是針對<code translate="no">VARCHAR</code> 欄位的精確位元組級子字串索引。它可處理帶有前綴、中綴或後綴匹配的錨定<code translate="no">LIKE</code> 查詢，並在無需重新檢查候選結果的情況下，直接返回精確匹配結果。</p>
-<p><code translate="no">FMINDEX</code> 若您經常執行子字串篩選，例如：</p>
-<ul>
-<li><p><code translate="no">title LIKE &quot;vector%&quot;</code> (前綴)</p></li>
-<li><p><code translate="no">title LIKE &quot;%database&quot;</code> (後綴)</p></li>
-<li><p><code translate="no">title LIKE &quot;%vector database%&quot;</code> (中綴 / 子字串)</p></li>
-</ul>
-<p>與<code translate="no">NGRAM</code> 不同，後者會先縮小候選結果範圍再進行重新檢查，而<code translate="no">FMINDEX</code> 則能直接從索引中解析錨定前綴、後綴和插入模式。</p>
-<h2 id="Supported-data-types" class="common-anchor-header">支援的資料類型<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> 是專為<code translate="no">VARCHAR</code> 欄位設計的精確位元組級子字串索引，適用於 Milvus 3.0.7 或更新版本。它能直接從索引中回應錨點式<code translate="no">LIKE</code> 查詢（前綴、後綴及中綴），無需重新檢查候選結果，並能產生候選資料列以加速一般<code translate="no">LIKE</code> 及符合資格的 RE2 正規表達式篩選器。</p>
+<p>請使用 `<code translate="no">FMINDEX</code> ` 對 `<code translate="no">VARCHAR</code> ` 欄位進行子字串和正規表達式篩選，例如 `<code translate="no">title LIKE &quot;vector%&quot;</code>`、`<code translate="no">title LIKE &quot;%database&quot;</code>`、`<code translate="no">title LIKE &quot;%vector database%&quot;</code>` 或 `<code translate="no">message =~ &quot;error.*timeout&quot;</code>`。有關語法，請參閱<a href="/docs/zh-hant/pattern-matching.md">「模式匹配」</a>。</p>
+<h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -43,11 +35,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><ul>
-<li><code translate="no">VARCHAR</code> 欄位。詳細資訊請參閱「<a href="/docs/zh-hant/string.md">字串欄位</a>」。</li>
-</ul>
-<p><code translate="no">FMINDEX</code> 僅在<code translate="no">VARCHAR</code> 欄位上受支援。它不支援<code translate="no">JSON</code> 欄位，也不支援鑄造為<code translate="no">VARCHAR</code> 的<code translate="no">JSON</code> 路徑。</p>
-<h2 id="How-it-works" class="common-anchor-header">運作原理<button data-href="#How-it-works" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">支援的資料類型<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,13 +50,93 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> 這是一種全文 FM 索引，其結構由串接的欄位值經 Burrows-Wheeler 變換 (BWT) 後所建構的壓縮結構組成，並搭配用於秩查詢的採樣後綴陣列和小波樹。 此佈局支援<em>向後搜尋</em>：給定一個模式，Milvus 會從該模式的最後一個字元向其第一個字元遍歷，以找出其文字中包含該模式的實體的精確範圍。</p>
-<p>在查詢時，Milvus 會利用此索引來：</p>
+    </button></h3><p>僅支援<a href="/docs/zh-hant/string.md">VARCHAR 欄位</a>。<code translate="no">FMINDEX</code> 不支援<code translate="no">JSON</code> 欄位、JSON 路徑、<code translate="no">ARRAY</code> 欄位、<code translate="no">TEXT</code> 欄位，或 StructArray 子欄位。</p>
+<p>建立<code translate="no">FMINDEX</code> 索引需使用 Milvus 3.0.7 或更新版本（標量索引引擎版本 5）。從較早版本進行滾動升級期間，在所有 QueryNodes 皆支援標量索引引擎版本 5 之前，系統將拒絕建立<code translate="no">FMINDEX</code> 。</p>
+<p><a id="Queries-accelerated-by-FMINDEX"></a></p>
+<p><a id="Supported-filters"></a></p>
+<h3 id="Filter-acceleration" class="common-anchor-header">篩選加速<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>查詢必須針對已建立索引的 `<code translate="no">VARCHAR</code> ` 欄位。以下範例說明各種模式；加速效果取決於最後一欄的條件：</p>
+<table>
+<thead>
+<tr><th>模式</th><th>範例表達式</th><th>加速條件與行為</th></tr>
+</thead>
+<tbody>
+<tr><td>前綴字面值</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>直接從索引中返回精確匹配結果，無需重新檢查候選結果，但須受成本限制的約束。</td></tr>
+<tr><td>後綴文字</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>直接從索引中返回精確匹配結果，且不進行候選項重新檢查，但須受成本限制的約束。</td></tr>
+<tr><td>子字串／中綴字面量</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>直接從索引中返回完全匹配結果，且不進行候選項重新檢查，但須受成本限制的約束。</td></tr>
+<tr><td>一般 LIKE</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> 或<code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>從封閉區段上的選擇性字面量片段生成候選列，然後驗證原始值。</td></tr>
+<tr><td>正規表達式</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>從 RE2 模式中擷取必須區分大小寫的字面量原子（2–64 位元組），在封閉區段上產生候選資料列，並使用 RE2 驗證每個候選資料列。</td></tr>
+</tbody>
+</table>
+<p><code translate="no">FMINDEX</code> 屬於模式索引，不會加速等值 (<code translate="no">==</code>,<code translate="no">!=</code>)、成員 (<code translate="no">in</code>,<code translate="no">not in</code>) 或範圍 (<code translate="no">&lt;</code>,<code translate="no">&lt;=</code>,<code translate="no">&gt;</code>,<code translate="no">&gt;=</code>) 篩選器。這些表達式將回退至掃描或其他索引。這些規則適用於<a href="/docs/zh-hant/pattern-matching.md#Accelerate-pattern-matching-with-indexes">查詢規劃簡化</a>之後。</p>
+<div class="alert note">
+<blockquote>
+<p>這些是索引功能，並非對有效篩選表達式的限制。有關共用查詢約束，請參閱<a href="/docs/zh-hant/scalar_index.md#Filter-execution">「標量索引」</a>。關於<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及 NULL 測試（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），請參閱「<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>」。</p>
+</blockquote>
+</div>
+<h3 id="Usage-notes" class="common-anchor-header">使用說明<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>基於成本的備用機制：</strong>在枚舉匹配結果之前，Milvus 會先統計索引中的出現次數，並檢查成本限制（<code translate="no">queryNode.fmindexCostRatio</code> ，預設值為<code translate="no">0.001</code> ）。對於命中率極高的模式，若枚舉出現次數的成本高於掃描原始位元組，Milvus 會自動切換為掃描模式，同時返回完全相同的結果。</li>
+<li><strong>正規表達式適用性：</strong>正規表達式候選加速功能必須使用 2 至 64 位元的區分大小寫字面量原子。若模式中缺乏可用的字面量——例如<code translate="no">[a-z]+</code> 、不區分大小寫的<code translate="no">(?i)</code> 、匹配空字串的模式，或是<code translate="no">OR</code> 中的選擇支，其中任何分支缺少 2 位元組的字面量——則會回退至掃描。 候選項驗證會使用完整的 RE2 模式，並保留精確的 RE2 語義。</li>
+<li><strong>位元組級別的比對：</strong> <code translate="no">FMINDEX</code> 針對原始 UTF-8 位元組進行操作，並保留大小寫區別。</li>
+<li><strong>記憶體映射：</strong> <code translate="no">FMINDEX</code> 支援<a href="/docs/zh-hant/mmap.md">mmap</a>，以在載入大型索引時減少駐留堆疊的使用量。</li>
+<li><strong>不可變性：</strong> <code translate="no">fm_sa_sample_rate</code> 和<code translate="no">fm_block_bytes</code> 無法就地修改；需重建索引才能調整它們。</li>
+<li><strong>FMINDEX 與 NGRAM 的選擇：若</strong> <code translate="no">VARCHAR</code> 的子字串與正規表達式工作負載中，需進行精確的錨點<code translate="no">LIKE</code> （無需重新檢查或提取可變長度字面量），請使用<code translate="no">FMINDEX</code> ；若需為 JSON 字串路徑建立索引，則請使用<a href="/docs/zh-hant/ngram.md">NGRAM</a>。</li>
+<li><strong>SDK 支援：</strong>支援 Python（<code translate="no">pymilvus</code> ）、Java（v3.0.13 或更新版本）、Go（<code translate="no">client/v3.0.1</code> 或更新版本）、C++（v3.0.5 或更新版本）、Node.js（v3.0.11 或更新版本）以及 RESTful API。</li>
+</ul>
+<p><a id="How-it-works"></a></p>
+<h3 id="How-FMINDEX-works" class="common-anchor-header">FMINDEX 的運作原理<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><details>
+<summary><strong>檢視建置與查詢流程</strong></summary></p>
+<p><code translate="no">FMINDEX</code> 是一種由串接的欄位值經 Burrows-Wheeler 轉換（BWT）所建構的壓縮全文索引，並搭配一個採樣後綴陣列與一個排序目錄。 此佈局支援<em>向後搜尋</em>：給定一個位元組模式，Milvus 會從該模式的最後一個位元組向其第一個位元組遍歷，以<code translate="no">O(|pattern|)</code> 時間計算出現次數，然後才決定是否枚舉匹配結果。</p>
+<p>在查詢時，Milvus 會以以下方式使用該索引：</p>
 <ol>
-<li><p><strong>定位</strong>從<code translate="no">LIKE</code> 模式中提取的錨定字面量之<strong>匹配結果</strong>。</p></li>
-<li><p>針對前綴、後綴及中綴字面量，<strong>直接返回確切的實體 ID</strong>，無需重新檢查原始值。</p></li>
+<li><strong>錨定<code translate="no">LIKE</code> （前綴、後綴、中綴）：</strong>首先計算出現次數。若模式通過成本檢查，Milvus 會直接從索引中定位匹配的實體 ID，無需重新檢查候選項。</li>
+<li><strong>一般<code translate="no">LIKE</code> 與RE2正規表達式（<code translate="no">=~</code> ）：</strong>從模式中提取必備的字面量原子，估算每個區段的定位成本，在需要時從索引中枚舉候選實體ID，並將每個候選項與原始<code translate="no">VARCHAR</code> 值進行驗證。</li>
 </ol>
-<p>對於包含多個非相鄰字面量（一般<code translate="no">LIKE</code> ）或複雜正規表達式的模式，<code translate="no">FMINDEX</code> 可能會產生候選結果，隨後 Milvus 會將其與原始值進行比對驗證。</p>
+<p></details></p>
 <h2 id="Create-an-FMINDEX-index" class="common-anchor-header">建立 FMINDEX 索引<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -84,17 +152,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以在<code translate="no">VARCHAR</code> 欄位上建立<code translate="no">FMINDEX</code> 索引。這兩項建置參數皆為可選；若未設定，則採用伺服器的預設值。</p>
+    </button></h2><p>在<code translate="no">VARCHAR</code> 欄位上建立<code translate="no">FMINDEX</code> 索引。兩項建置參數皆為可選；若省略，將使用伺服器預設值：</p>
 <table>
 <thead>
-<tr><th>參數</th><th>說明</th><th>允許的值</th><th>預設值</th></tr>
+<tr><th>參數</th><th>說明</th><th>允許的值</th><th>預設</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>後綴陣列的採樣率。此參數會在索引大小與定位延遲之間取得平衡；不影響僅計數的查詢。</td><td>4 至 256 之間的整數</td><td>8</td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>按位元組計算的排名目錄區塊粒度。較大的區塊可縮小駐留目錄的大小。</td><td>8、16、32、64 或 128</td><td>64</td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>後綴陣列的採樣率。較低的數值可改善定位延遲，但會導致索引較大；較高的數值則可縮小索引大小。此設定不影響僅計數的檢查。</td><td>4 至 256 之間的整數</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>以位元組為單位的排名目錄區塊粒度。較大的區塊會縮小駐留目錄的大小。</td><td>2 的冪，範圍為 8 至 128（<code translate="no">8</code> 、<code translate="no">16</code> 、<code translate="no">32</code> 、<code translate="no">64</code> 或<code translate="no">128</code> ）</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>以下範例展示如何在<code translate="no">VARCHAR</code> 欄位上建立<code translate="no">FMINDEX</code> 索引：</p>
+<p>以下範例是在<code translate="no">VARCHAR</code> 欄位上建立<code translate="no">FMINDEX</code> 索引：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -226,8 +294,8 @@ curl --request POST \
         {
             &quot;fieldName&quot;: &quot;text&quot;,
             &quot;indexName&quot;: &quot;fmindex_index&quot;,
+            &quot;indexType&quot;: &quot;FMINDEX&quot;,
             &quot;params&quot;: {
-                &quot;index_type&quot;: &quot;FMINDEX&quot;,
                 &quot;fm_sa_sample_rate&quot;: 8,
                 &quot;fm_block_bytes&quot;: 64
             }
@@ -240,40 +308,6 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Queries-accelerated-by-FMINDEX" class="common-anchor-header">由 FMINDEX 加速的查詢<button data-href="#Queries-accelerated-by-FMINDEX" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> 可加速對<code translate="no">VARCHAR</code> 欄位的以下篩選模式。錨定前綴、後綴及中綴字面量會從索引中精確解析；一般<code translate="no">LIKE</code> 及正規表達式模式則會產生候選結果，由Milvus與原始值進行比對驗證。</p>
-<ul>
-<li><p><strong>前綴匹配</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;vector%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>後綴匹配</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%database&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>中綴／子字串匹配</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%vector database%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>一般 LIKE（候選結果）</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;a%b_c&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>正規表達式 (候選項)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text =~ &quot;error.*timeout&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-</ul>
-<p>有關篩選表達式語法的更多資訊，請參閱「<a href="/docs/zh-hant/pattern-matching.md">模式比對</a>」。</p>
 <h2 id="Drop-an-index" class="common-anchor-header">刪除索引<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -289,12 +323,11 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>請使用 `<code translate="no">drop_index()</code> ` 方法從集合中移除現有的索引。</p>
+    </button></h2><p>使用<code translate="no">drop_index()</code> 方法從集合中移除現有索引。</p>
 <div class="alert note">
-<ul>
-<li><p>在<strong>v2.6.3</strong>或更早版本中，您必須先釋放集合，才能刪除標量索引。</p></li>
-<li><p>自<strong>v2.6.4</strong>或更新版本起，當標量索引不再需要時，可直接刪除該索引，無需先釋放集合。</p></li>
-</ul>
+<blockquote>
+<p>有關刪除標量索引的發佈要求，請參閱《<a href="/docs/zh-hant/scalar_index.md#Drop-index-compatibility">標量索引》</a>。</p>
+</blockquote>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -391,46 +424,3 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Usage-notes" class="common-anchor-header">使用說明<button data-href="#Usage-notes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p><strong>欄位類型：</strong>僅適用於<code translate="no">VARCHAR</code> 欄位。有關資料類型的更多資訊，請參閱「<a href="/docs/zh-hant/string.md">字串欄位</a>」。</p></li>
-<li><p><strong>版本相容性：</strong> <code translate="no">FMINDEX</code> 需要標量索引引擎版本 5 或更新。</p></li>
-<li><p><strong>SDK 可用性：</strong>Rust v2 SDK 目前尚未包含<code translate="no">FMINDEX</code> 索引類型。</p></li>
-<li><p><strong>精確匹配：</strong>帶錨點的前綴、後綴及中綴<code translate="no">LIKE</code> 字面量會返回精確匹配結果，且無需重新檢查候選項。</p></li>
-<li><p><strong>候選項：</strong>一般<code translate="no">LIKE</code> 與正規表達式模式可能會產生候選項，Milvus會將其與原始值進行比對驗證。當模式提供的篩選效果有限，或解析成本過高時，Milvus可能會改為掃描該欄位。</p></li>
-<li><p><strong>不可變性：</strong> <code translate="no">fm_sa_sample_rate</code> 和<code translate="no">fm_block_bytes</code> 無法就地修改——需重建索引才能調整它們。</p></li>
-</ul>
-<h2 id="Best-practices" class="common-anchor-header">最佳實務<button data-href="#Best-practices" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p>針對長串的<code translate="no">VARCHAR</code> 欄位進行精確子字串搜尋時，請使用<code translate="no">FMINDEX</code> ，特別是在<code translate="no">NGRAM</code> 候選結果重新檢查的開銷較高時。</p></li>
-<li><p>對於大多數工作負載，請將<code translate="no">fm_block_bytes</code> 維持在預設值 64；當記憶體不足時，可增加此數值以縮小駐留目錄。</p></li>
-<li><p>降低<code translate="no">fm_sa_sample_rate</code> 可改善 locate 的延遲，但代價是索引會變大；當查詢多為僅計數時，可提高此值以縮小索引大小。</p></li>
-</ul>

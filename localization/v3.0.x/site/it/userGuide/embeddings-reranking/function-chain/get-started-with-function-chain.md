@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Introduzione a Function ChainCompatible with Milvus 3.0.x
+title: Introduzione a Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Creare ed eseguire una catena di funzioni L2 end-to-end che combini la
-  similarità vettoriale, l'attualità e la popolarità per riorganizzare i
+  somiglianza vettoriale, l'attualità e la popolarità per riorganizzare i
   risultati di ricerca.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Introduzione a Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Introduzione a Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,7 +22,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Supponiamo di voler realizzare un sistema di ricerca di articoli che privilegi quelli recenti e popolari, oltre alla rilevanza semantica. La ricerca vettoriale fornisce i candidati iniziali e i punteggi di similarità, mentre la raccolta memorizza anche la data di pubblicazione di ciascun articolo in <code translate="no">published_at</code> e un punteggio di popolarità precalcolato (in cui un valore più alto indica maggiore popolarità) in <code translate="no">popularity</code>.</p>
+    </button></h1><p>Supponiamo di voler realizzare un sistema di ricerca di articoli che privilegi quelli recenti e popolari, oltre alla rilevanza semantica. La ricerca vettoriale fornisce i candidati iniziali e i punteggi di similarità, mentre la collezione memorizza anche la data di pubblicazione di ciascun articolo in <code translate="no">published_at</code> e un punteggio di popolarità precalcolato (in cui un valore più alto indica maggiore popolarità) in <code translate="no">popularity</code>.</p>
 <p>In questo tutorial creerete una raccolta di cinque articoli, eseguirete una ricerca vettoriale di riferimento per osservare il puro ordinamento in base alla somiglianza, quindi applicherete una Function Chain L2 che ricava l’attualità da <code translate="no">published_at</code>, combina attualità e popolarità con la somiglianza vettoriale e restituisce i primi tre articoli riordinati.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Prima di iniziare, preparare il seguente ambiente:</p>
 <ul>
-<li>Un’istanza Milvus in esecuzione che supporti <strong>Milvus v3.0.0 o versioni successive</strong> (accessibile all’indirizzo <code translate="no">http://localhost:19530</code>).</li>
-<li>Un SDK client con supporto per le catene di funzioni (per Python, <code translate="no">pymilvus</code> v3.0.1 o successive):</li>
+<li>Un'istanza Milvus in esecuzione (accessibile all'indirizzo <code translate="no">http://localhost:19530</code>).</li>
+<li>L'SDK client di Milvus:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Preparare la raccolta di esempio<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -99,7 +99,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Inserire cinque articoli di esempio ancorati a un timestamp di riferimento fisso (<code translate="no">2026-01-01T00:00:00Z</code>) in modo che i punteggi di freschezza e l’ordine di classificazione siano riproducibili ad ogni esecuzione. <code translate="no">published_at</code> fornisce il timestamp per il calcolo della freschezza, mentre <code translate="no">popularity</code> fornisce un punteggio precalcolato normalizzato rispetto a <code translate="no">[0, 1]</code>:</p>
+<p>Inserite cinque articoli di esempio ancorati a un timestamp di riferimento fisso (<code translate="no">2026-01-01T00:00:00Z</code>) in modo che i punteggi di freschezza e l’ordine di classificazione siano riproducibili ad ogni esecuzione. <code translate="no">published_at</code> fornisce il timestamp per il calcolo della freschezza, mentre <code translate="no">popularity</code> fornisce un punteggio precalcolato normalizzato rispetto a <code translate="no">[0, 1]</code>:</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -213,7 +213,7 @@ baseline = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Costruisci una catena di <code translate="no">L2_RERANK</code> (per confrontare L2 con L0 e L1, vedi <a href="/docs/it/function-chain-overview.md">Panoramica sulla catena di funzioni</a>) che calcoli un punteggio di freschezza da <code translate="no">published_at</code>, combini <code translate="no">$score</code>, <code translate="no">freshness</code> e <code translate="no">popularity</code>, ordini i candidati in base alla riscrittura di <code translate="no">$score</code> e conservi i primi tre articoli:</p>
+    </button></h2><p>Costruisci una catena <code translate="no">L2_RERANK</code> (per confrontare L2 con L0 e L1, vedi <a href="/docs/it/function-chain-overview.md">Panoramica sulla catena di funzioni</a>) che calcoli un punteggio di freschezza da <code translate="no">published_at</code>, combini <code translate="no">$score</code>, <code translate="no">freshness</code> e <code translate="no">popularity</code>, ordini i candidati in base alla riscrittura <code translate="no">$score</code> e conservi i primi tre articoli:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -256,7 +256,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus esegue questi operatori in ordine:</p>
 <ol>
-<li>Il primo <code translate="no">map</code> calcola il decadimento esponenziale su <code translate="no">published_at</code> (in microsecondi di epoca) e scrive il risultato nella variabile intermedia <code translate="no">freshness</code>. Un articolo pubblicato su <code translate="no">REFERENCE_TIME</code> riceve <code translate="no">1.0</code>, e il punteggio si dimezza ogni 30 giorni di allontanamento da <code translate="no">REFERENCE_TIME</code>.</li>
+<li>Il primo <code translate="no">map</code> calcola il decadimento esponenziale su <code translate="no">published_at</code> (in microsecondi per epoca) e scrive il risultato nella variabile intermedia <code translate="no">freshness</code>. Un articolo pubblicato su <code translate="no">REFERENCE_TIME</code> riceve <code translate="no">1.0</code>, e il punteggio si dimezza ogni 30 giorni di distanza da <code translate="no">REFERENCE_TIME</code>.</li>
 <li>Il secondo <code translate="no">map</code> calcola <code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> e riscrive il risultato in <code translate="no">$score</code>. L’aggiornamento di <code translate="no">$score</code> modifica i punteggi senza riordinare i candidati.</li>
 <li><code translate="no">sort</code> ordina i candidati in base al valore di ` <code translate="no">$score</code> ` riscritto in ordine decrescente, utilizzando ` <code translate="no">$id</code> ` in ordine crescente per risolvere i casi di parità.</li>
 <li><code translate="no">limit(3)</code> mantiene i primi tre candidati in quell’ordine.</li>
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Consultare <a href="/docs/it/function-chain-reference.md">il Riferimento alla catena di funzioni</a> per tutte le fasi supportate (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), la ricerca ibrida <code translate="no">merge</code>, le espressioni integrate (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) e le regole di compatibilità.</li>
+<li>Unire il recall multivettoriale e applicare il riordino post-fusione in <a href="/docs/it/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search con Function Chain</a>.</li>
+<li>Valutare le caratteristiche tabulari a livello L0 in " <a href="/docs/it/rerank-with-xgboost.md">Rerank with XGBoost</a>".</li>
+<li>Confronta gli approcci e converti i sistemi di classificazione esistenti in " <a href="/docs/it/choose-between-function-chain-and-rerank-functions.md">Scegli tra Function Chain e Rerank Functions</a>".</li>
+<li>Consulta <a href="/docs/it/function-chain-reference.md">la Guida di riferimento di Function Chain</a> per tutte le fasi supportate (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), la ricerca ibrida <code translate="no">merge</code>, le espressioni integrate (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) e le regole di compatibilità.</li>
 <li>Leggi <a href="/docs/it/function-chain-overview.md">la panoramica sulla catena di funzioni</a> per comprendere come la catena di funzioni si esegue tra i QueryNode e il proxy.</li>
 </ul>

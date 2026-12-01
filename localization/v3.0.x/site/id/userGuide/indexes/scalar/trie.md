@@ -82,13 +82,13 @@ summary: >-
 </tbody>
 </table>
 <p>Untuk sintaks ekspresi, lihat <a href="/docs/id/basic-operators.md">Operator Dasar</a> dan <a href="/docs/id/pattern-matching.md">Pencocokan Pola</a>.</p>
-<p>Evaluasi rentang mungkin melibatkan beberapa string yang diindeks. Pola sufiks, substring, <code translate="no">LIKE</code> umum, dan regex juga dapat dievaluasi terhadap string yang diindeks, tetapi mungkin memerlukan pengecekan terhadap banyak nilai yang berbeda. Untuk beban kerja substring atau regex, bandingkan <a href="/docs/id/ngram.md">NGRAM</a> menggunakan aturan kelayakan polanya.</p>
+<p>Evaluasi rentang mungkin melibatkan beberapa string yang diindeks. Pola sufiks, substring, <code translate="no">LIKE</code> umum, dan regex juga dapat dievaluasi terhadap string yang diindeks, tetapi mungkin memerlukan pengecekan terhadap banyak nilai yang berbeda. Untuk beban kerja substring atau regex, bandingkan <a href="/docs/id/fmindex.md">FMINDEX</a> dan <a href="/docs/id/ngram.md">NGRAM</a> berdasarkan aturan kelayakan pola masing-masing.</p>
 <p><a id="Best-practices"></a></p>
 <p>Bandingkan latensi kueri dengan panjang string, prefiks, dan jumlah hasil yang representatif.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>Ini adalah kemampuan indeks, bukan batasan pada ekspresi filter yang valid. Lihat <a href="/docs/id/scalar_index.md#Filter-execution">Indeks Skalar</a> untuk batasan pencarian bersama. Untuk pengujian <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, dan NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), lihat <a href="/docs/id/basic-operators.md">Operator Dasar</a>.</p>
+<p>Ini adalah kemampuan indeks, bukan batasan pada ekspresi filter yang valid. Lihat <a href="/docs/id/scalar_index.md#Filter-execution">Indeks Skalar</a> untuk batasan pencarian bersama. Untuk <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, dan pengujian NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), lihat <a href="/docs/id/basic-operators.md">Operator Dasar</a>.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>

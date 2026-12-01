@@ -1,12 +1,12 @@
 ---
 id: create-an-external-collection.md
-title: 建立外部資料集Compatible with Milvus 3.0.x
+title: 建立外部集合Compatible with Milvus 3.0.x
 summary: >-
   外部資料集是 Milvus 中的資料集類型之一，可直接從外部儲存系統或資料庫表（例如 AWS S3 和 Iceberg）存取資料，而無需將資料複製到
-  Milvus 中。它作為資料湖上的查詢層運作，同時維持與 Milvus 查詢介面的相容性。
+  Milvus 中。它作為資料湖上的查詢層，同時維持與 Milvus 查詢介面的相容性。
 beta: Milvus 3.0.x
 ---
-<h1 id="Create-an-External-Collection" class="common-anchor-header">建立外部資料集<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Create-an-External-Collection" class="anchor-icon" translate="no">
+<h1 id="Create-an-External-Collection" class="common-anchor-header">建立外部集合<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Create-an-External-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,7 +21,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>外部集合是 Milvus 中的資料集合類型之一，可直接存取來自外部儲存系統或資料庫表（例如 AWS S3 和 Iceberg）的資料，而無需將資料複製至 Milvus。它作為資料湖上的查詢層，同時維持與 Milvus 查詢介面的相容性。</p>
+    </button></h1><p>外部集合是 Milvus 中的資料集合類型之一，可直接存取來自外部儲存系統或資料庫表（例如 AWS S3 和 Iceberg）的資料，而無需將資料複製至 Milvus。它作為資料湖上的查詢層運作，同時維持與 Milvus 查詢介面的相容性。</p>
 <div class="alert note">
 <p>此功能需要 Storage V3 版本。有關啟用說明及相容性考量，請參閱<a href="/docs/zh-hant/storage-v3.md">Storage V3</a>。</p>
 </div>
@@ -41,7 +41,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>在典型的 AI 資料管線中，使用者可能已將資料以 Parquet 或其他格式儲存於其儲存系統（例如 AWS S3）中。為了讓 Milvus 能使用這些外部儲存的資料，使用者通常需要透過萃取-轉換-載入（ETL）管線，將資料匯入 Milvus 自身的儲存系統中。</p>
-<p>這種「將資料帶入 Milvus」的工作流程會產生難以同步的冗餘資料，並增加工程團隊為確保資料一致性而需承擔的維護負擔。</p>
+<p>這種「將資料帶入 Milvus」的工作流程會產生難以同步的冗餘資料，並增加工程維護負擔，以確保資料的一致性。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-data-to-compute.png" alt="Bring data to compute workflow" class="doc-image" id="bring-data-to-compute-workflow" /> 
@@ -55,7 +55,7 @@ beta: Milvus 3.0.x
    </span>「<span class="img-wrapper"> <span>將運算帶到資料」工作流程</span>
   
  </span></p>
-<p>外部集合一旦建立，即可直接存取您的資料，並將其保留在您原始儲存的位置。在後台，Milvus 會建立清單檔案，用以記錄 Milvus 元資料與外部資料檔案中各列之間的對應關係。清單檔案準備就緒後，您便能如同在任何受管集合中一樣，於外部集合中建立索引。</p>
+<p>外部集合一旦建立，即可直接存取您的資料，並將其保留在您原始儲存的位置。在後台，Milvus 會建立清單檔案，用以記錄 Milvus 元資料與外部資料檔案中各列之間的對應關係。當清單檔案準備就緒後，您便能如同在任何受管集合中一樣，於外部集合中建立索引。</p>
 <p>當您的資料發生變更時，只需手動觸發不到一秒的刷新操作，即可更新元資料，確保 Milvus 始終保持最新狀態。</p>
 <h2 id="Step-1-Create-schema" class="common-anchor-header">步驟 1：建立資料結構<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -326,7 +326,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>此選項適用於將外部資料儲存於 Milvus 儲存桶的情況，此時可直接使用<code translate="no">milvus.yaml</code> 中指定的 MinIO 全局設定來存取資料。</p>
+    </button></h3><p>此選項適用於您將外部資料儲存於 Milvus 儲存桶的情況，此時可直接使用<code translate="no">milvus.yaml</code> 中指定的 MinIO 全局設定來存取資料。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -350,7 +350,7 @@ schema := entity.NewSchema().
         ></path>
       </svg>
     </button></h3><p>當您的組織使用不同的 AWS 帳戶來管理 Milvus 叢集以及存放目標資料檔案的儲存桶時，此選項適用。</p>
-<p>在此情況下，儲存桶擁有者應建立一個 IAM 角色，該角色</p>
+<p>在此情況下，儲存桶擁有者應建立一個 IAM 角色，該角色需</p>
 <ul>
 <li><p>將<code translate="no">AmazonS3FullAccess</code> 或更細粒度的儲存桶存取政策附加至該角色。</p></li>
 <li><p>在該角色的「信任政策」的「條件」欄位中，包含一個自定義的<code translate="no">sts:ExternalId</code> 。</p></li>
@@ -572,6 +572,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>除了頂層欄位外，外部集合還可包含 StructArray 欄位，其元素會從外部資料來源中的 Struct 或 Struct 清單欄位中讀取。詳細資訊請參閱《<a href="/docs/zh-hant/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部集合中使用 StructArray 欄位</a>》。</li>
+<li>動態欄位僅適用於採用<code translate="no">milvus-table</code> 格式的外部集合，其中隱藏的<code translate="no">$meta</code> 欄位由來源快照提供。若在採用其他格式的外部集合中啟用動態欄位，將導致操作失敗。詳細資訊請參閱《<a href="/docs/zh-hant/enable-dynamic-field.md">啟用動態欄位</a>》。</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">步驟 3：建立集合<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -911,7 +917,7 @@ jobID := refreshResult.JobID
     \&quot;externalSpec\&quot;: \&quot;{\\\&quot;format\\\&quot;: \\\&quot;parquet\\\&quot;}\&quot;
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>刷新操作是異步的，因此您需要設定一個迴圈來監控其進度。</p>
+<p>刷新操作屬非同步處理，因此您需要設定一個迴圈來監控其進度。</p>
 <div class="alert note">
 <ul>
 <li><p>刷新操作會掃描資料檔案的元資料，並據此產生清單檔案。此過程通常需時 150 至 250 毫秒。</p></li>

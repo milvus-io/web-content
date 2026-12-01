@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1247,7 +1253,7 @@
             "children": []
           },
           {
-            "label": "Utilizar la clave de partición",
+            "label": "Utilizar clave de partición",
             "id": "use-partition-key.md",
             "order": 16,
             "children": []
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Reordenación de la búsqueda híbrida con cadena de funciones",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Reordenar con XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Elige entre la cadena de funciones y las funciones de reordenación",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Referencia de la cadena de funciones",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -1513,7 +1537,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Utilizar mmap",
+            "label": "Utiliza mmap",
             "id": "mmap.md",
             "order": 0,
             "children": []
@@ -2498,7 +2522,7 @@
             "children": []
           },
           {
-            "label": "Transición",
+            "label": "Cambio",
             "id": "cdc_switchover.md",
             "order": 2,
             "children": []

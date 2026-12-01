@@ -44,7 +44,7 @@ title: Executar o Milvus no Docker (Windows)
     </button></h2><ul>
 <li><a href="https://docs.docker.com/desktop/setup/install/windows-install/">Instale o Docker Desktop</a> e cumpra os requisitos do Windows e de hardware.</li>
 <li><a href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Instale o Subsistema do Windows para Linux 2 (WSL 2)</a>.</li>
-<li>Inicie o Docker Desktop, ative a opção <strong>«Utilizar o motor baseado no WSL 2</strong>» e selecione «contentores Linux». Para comandos executados dentro de uma distribuição WSL, ative também essa distribuição em <strong>«Definições»</strong> &gt; <strong>«Recursos»</strong> &gt; <strong>«Integração WSL</strong>». Consulte <a href="https://docs.docker.com/desktop/features/wsl/">Backend WSL 2 do Docker Desktop</a>.</li>
+<li>Inicie o Docker Desktop, ative a opção <strong>«Utilizar o motor baseado no WSL 2</strong>» e selecione «Contentores Linux». Para comandos executados dentro de uma distribuição WSL, ative também essa distribuição em <strong>«Definições»</strong> &gt; <strong>«Recursos»</strong> &gt; <strong>«Integração WSL</strong>». Consulte <a href="https://docs.docker.com/desktop/features/wsl/">Backend WSL 2 do Docker Desktop</a>.</li>
 </ul>
 <p>Execute as seguintes verificações no PowerShell ou no Prompt de Comando do Windows antes de descarregar os ficheiros do Milvus:</p>
 <pre><code translate="no" class="language-powershell">wsl --version
@@ -68,7 +68,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>Escolha um dos seguintes terminais. Execute os comandos num diretório de trabalho gravável; o script armazena os ficheiros de configuração e o diretório <code translate="no">volumes</code> nesse local.</p>
-<p>O script é descarregado a partir do ramo « <code translate="no">master</code> » do Milvus. A etiqueta da imagem do Docker está definida no script e pode diferir da v3.0.5. Para implementar essa versão exata, utilize a configuração do Docker Compose com versão especificada abaixo.</p>
+<p>O script é descarregado a partir do ramo « <code translate="no">master</code> » do Milvus. A etiqueta da imagem do Docker está definida no script e pode diferir da v3.0.7. Para implementar essa versão exata, utilize a configuração do Docker Compose com versão especificada abaixo.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">A partir do PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -89,7 +89,7 @@ docker compose version
 .\standalone.bat start
 </code></pre>
 <p>O PowerShell requer o prefixo « <code translate="no">.\</code> » para executar um script a partir do diretório de trabalho.</p>
-<h3 id="From-Windows-Command-Prompt" class="common-anchor-header">A partir do Prompt de Comandos do Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
+<h3 id="From-Windows-Command-Prompt" class="common-anchor-header">A partir do Prompt de Comando do Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -104,7 +104,7 @@ docker compose version
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilize <code translate="no">curl.exe</code> para descarregar o script; <code translate="no">Invoke-WebRequest</code> é um comando do PowerShell e não funciona no Prompt de Comandos:</p>
+    </button></h3><p>Utilize « <code translate="no">curl.exe</code> » para descarregar o script; « <code translate="no">Invoke-WebRequest</code> » é um comando do PowerShell e não funciona no Prompt de Comandos:</p>
 <pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.bat&quot; -o standalone.bat
 standalone.bat start
 </code></pre>
@@ -118,14 +118,14 @@ standalone.bat start
 <p>O comando ` <code translate="no">start</code> ` apresenta a mensagem « <code translate="no">Wait for Milvus Starting...</code> » e, em seguida, verifica uma vez por segundo até que ` <code translate="no">docker ps</code> ` indique que o contentor está em bom estado. Esta verificação não tem limite de tempo. Se o comando não responder, verifique os registos do contentor a partir de outro terminal com ` <code translate="no">docker logs milvus-standalone</code>`. O script inicia o contentor com ` <code translate="no">--security-opt seccomp:unconfined</code>`, pelo que o contentor é executado sem o perfil seccomp predefinido do Docker.</p>
 <div class="alert warning">
 <blockquote>
-<p>O script publica as portas <strong>19530</strong>, <strong>9091</strong> e <strong>2379</strong> sem um endereço de anfitrião, e o ficheiro ` <strong>embedEtcd.yaml`</strong> configura o etcd para escutar em <code translate="no">http://0.0.0.0:2379</code>. Por predefinição, o Docker Desktop publica essas portas em todas as interfaces de rede, pelo que outros computadores que consigam aceder a este computador também se podem ligar ao Milvus e ao etcd. Para limitar o acesso a este computador, edite as opções « <code translate="no">-p</code> » em « <code translate="no">standalone.bat</code> » antes do primeiro « <code translate="no">start</code> », por exemplo, « <code translate="no">-p 127.0.0.1:19530:19530</code> », e remova « <code translate="no">-p 2379:2379</code> » se não se ligar ao etcd a partir do exterior do contentor. Se já existir um contentor <code translate="no">milvus-standalone</code>, o comando <code translate="no">start</code> irá reiniciá-lo com as suas opções originais. Para associar as portas publicadas ao localhost por predefinição, consulte <a href="https://docs.docker.com/desktop/features/networking/">«Rede no Docker Desktop</a>».</p>
+<p>O script publica as portas <strong>19530</strong>, <strong>9091</strong> e <strong>2379</strong> sem um endereço de anfitrião, e o ficheiro ` <strong>embedEtcd.yaml`</strong> configura o etcd para escutar em <code translate="no">http://0.0.0.0:2379</code>. Por predefinição, o Docker Desktop publica essas portas em todas as interfaces de rede, pelo que outros computadores que consigam aceder a este computador também se podem ligar ao Milvus e ao etcd. Para limitar o acesso a este computador, edite as opções « <code translate="no">-p</code> » em « <code translate="no">standalone.bat</code> » antes do primeiro « <code translate="no">start</code> », por exemplo, « <code translate="no">-p 127.0.0.1:19530:19530</code> », e remova « <code translate="no">-p 2379:2379</code> » se não se ligar ao etcd a partir do exterior do contentor. Se já existir um contentor <code translate="no">milvus-standalone</code>, o comando <code translate="no">start</code> reinicia-o com as suas opções originais. Para associar as portas publicadas ao localhost por predefinição, consulte <a href="https://docs.docker.com/desktop/features/networking/">«Rede no Docker Desktop</a>».</p>
 </blockquote>
 </div>
 <p>Verifique o estado da imagem e do contentor em qualquer um dos terminais:</p>
 <pre><code translate="no" class="language-powershell">docker inspect --format &quot;{{.Config.Image}}&quot; milvus-standalone
 docker ps --filter name=milvus-standalone
 </code></pre>
-<p>Para parar o Milvus a partir do PowerShell, execute « <code translate="no">.\standalone.bat stop</code> »; a partir do Prompt de Comando, execute « <code translate="no">standalone.bat stop</code> ». Execute « <code translate="no">stop</code> » antes de « <code translate="no">delete</code> »: após a confirmação, o comando « <code translate="no">delete</code> » tenta remover o contentor e, em seguida, elimina a pasta <strong>«volumes»</strong>, <strong>o ficheiro «embedEtcd.yaml»</strong> e <strong>o ficheiro «user.yaml»</strong>, mesmo que o contentor ainda esteja a funcionar e não tenha sido removido. Faça uma cópia de segurança dos dados antes de utilizar esta opção.</p>
+<p>Para parar o Milvus a partir do PowerShell, execute « <code translate="no">.\standalone.bat stop</code> »; a partir do Prompt de Comando, execute « <code translate="no">standalone.bat stop</code> ». Execute « <code translate="no">stop</code> » antes de « <code translate="no">delete</code> »: após a confirmação, o comando « <code translate="no">delete</code> » tenta remover o contentor e, em seguida, elimina a pasta <strong>«volumes»</strong>, <strong>o ficheiro «embedEtcd.yaml»</strong> e <strong>o ficheiro «user.yaml»</strong>, mesmo que o contentor ainda esteja em execução e não tenha sido removido. Faça uma cópia de segurança dos dados antes de utilizar esta opção.</p>
 <h3 id="From-WSL-2" class="common-anchor-header">A partir do WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -165,7 +165,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilize a configuração anexada à versão v3.0.5. Execute apenas a sequência de comandos adequada ao seu terminal.</p>
+    </button></h2><p>Utilize a configuração anexada à versão v3.0.7. Execute apenas a sequência de comandos adequada ao seu terminal.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">A partir do PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,10 +182,10 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>Descarregue a configuração e imprima o seu hash SHA-256:</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
-<h3 id="From-Windows-Command-Prompt" class="common-anchor-header">A partir do Prompt de Comando do Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
+<h3 id="From-Windows-Command-Prompt" class="common-anchor-header">A partir do Prompt de Comandos do Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -200,8 +200,8 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Descarregue a configuração e imprima o seu hash SHA-256:</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+    </button></h3><p>Descarregue a configuração e exiba o seu hash SHA-256:</p>
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">No WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -220,7 +220,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>Abra a sua distribuição WSL, depois descarregue a configuração e imprima o seu hash SHA-256:</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">Inicie o Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -238,7 +238,7 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Compare o hash com o resumo « <code translate="no">sha256</code> » indicado para « <code translate="no">milvus-standalone-docker-compose.yaml</code> » na <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">página de lançamento da versão 3.0.5</a>. O comando « <code translate="no">Get-FileHash</code> » apresenta o hash em maiúsculas e a página de lançamento apresenta-o em minúsculas; por isso, ignore as maiúsculas e minúsculas ao comparar. Em seguida, inicie o Milvus e verifique os contentores a partir do mesmo terminal:</p>
+    </button></h3><p>Compare o hash com o resumo « <code translate="no">sha256</code> » indicado para « <code translate="no">milvus-standalone-docker-compose.yaml</code> » na <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">página de lançamento da versão 3.0.7</a>. O comando « <code translate="no">Get-FileHash</code> » apresenta o hash em maiúsculas e a página de lançamento apresenta-o em minúsculas; por isso, ignore as maiúsculas e minúsculas ao comparar. Em seguida, inicie o Milvus e verifique os contentores a partir do mesmo terminal:</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>

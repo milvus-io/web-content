@@ -25,7 +25,7 @@ title: Milvus in Docker ausführen (Windows)
     </button></h1><blockquote>
 <p>Standardmäßig verwendet diese Bereitstellung <strong>Woodpecker</strong> (lokales Dateisystem) als Nachrichtenwarteschlange, sodass kein externer Nachrichtenwarteschlangendienst erforderlich ist. Siehe <a href="/docs/de/woodpecker.md">Woodpecker</a>.</p>
 </blockquote>
-<p>Auf dieser Seite wird gezeigt, wie man Milvus unter Windows mit Docker Desktop, dem WSL-2-Backend und Linux-Containern ausführt.</p>
+<p>Auf dieser Seite wird gezeigt, wie Sie Milvus unter Windows mit Docker Desktop, dem WSL-2-Backend und Linux-Containern ausführen.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Voraussetzungen<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -68,7 +68,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>Wählen Sie eines der folgenden Terminals aus. Führen Sie die Befehle in einem beschreibbaren Arbeitsverzeichnis aus; das Skript speichert dort Konfigurationsdateien und das Verzeichnis „ <code translate="no">volumes</code> “.</p>
-<p>Das Skript wird aus dem Milvus-Zweig „ <code translate="no">master</code> “ heruntergeladen. Sein Docker-Image-Tag ist im Skript definiert und kann von v3.0.5 abweichen. Um genau diese Version bereitzustellen, verwenden Sie die unten stehende versionierte Docker-Compose-Konfiguration.</p>
+<p>Das Skript wird aus dem Milvus-Zweig „ <code translate="no">master</code> “ heruntergeladen. Sein Docker-Image-Tag ist im Skript definiert und kann von v3.0.7 abweichen. Um genau diese Version bereitzustellen, verwenden Sie die unten stehende versionierte Docker-Compose-Konfiguration.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Über PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -118,7 +118,7 @@ standalone.bat start
 <p>Der Befehl „ <code translate="no">start</code> “ gibt „ <code translate="no">Wait for Milvus Starting...</code> “ aus und führt anschließend einmal pro Sekunde eine Überprüfung durch, bis „ <code translate="no">docker ps</code> “ den Container als „healthy“ meldet. Diese Überprüfung ist zeitlich unbegrenzt. Wenn der Befehl keine Rückmeldung liefert, überprüfen Sie die Container-Protokolle von einem anderen Terminal aus mit „ <code translate="no">docker logs milvus-standalone</code> “. Das Skript startet den Container mit „ <code translate="no">--security-opt seccomp:unconfined</code> “, sodass der Container ohne das standardmäßige Docker-Seccomp-Profil läuft.</p>
 <div class="alert warning">
 <blockquote>
-<p>Das Skript veröffentlicht die Ports <strong>19530</strong>, <strong>9091</strong> und <strong>2379</strong> ohne Host-Adresse, und <strong>„embedEtcd.yaml“</strong> konfiguriert etcd so, dass es auf <code translate="no">http://0.0.0.0:2379</code> lauscht. Standardmäßig veröffentlicht Docker Desktop solche Ports auf allen Netzwerkschnittstellen, sodass andere Rechner, die diesen Computer erreichen können, ebenfalls eine Verbindung zu Milvus und etcd herstellen können. Um den Zugriff auf diesen Computer einzuschränken, bearbeiten Sie die Optionen unter „ <code translate="no">-p</code> “ in der Datei „ <code translate="no">standalone.bat</code> “ vor dem ersten „ <code translate="no">start</code> “, beispielsweise „ <code translate="no">-p 127.0.0.1:19530:19530</code> “, und entfernen Sie „ <code translate="no">-p 2379:2379</code> “, wenn Sie keine Verbindung zu etcd von außerhalb des Containers herstellen. Falls bereits ein „ <code translate="no">milvus-standalone</code> “-Container vorhanden ist, startet „ <code translate="no">start</code> “ diesen erneut mit den ursprünglichen Optionen. Informationen dazu, wie veröffentlichte Ports standardmäßig an „localhost“ gebunden werden, finden Sie unter <a href="https://docs.docker.com/desktop/features/networking/">„Netzwerk auf Docker Desktop</a>“.</p>
+<p>Das Skript veröffentlicht die Ports <strong>19530</strong>, <strong>9091</strong> und <strong>2379</strong> ohne Host-Adresse, und <strong>„embedEtcd.yaml“</strong> konfiguriert etcd so, dass es auf <code translate="no">http://0.0.0.0:2379</code> lauscht. Standardmäßig veröffentlicht Docker Desktop solche Ports auf allen Netzwerkschnittstellen, sodass andere Rechner, die diesen Computer erreichen können, ebenfalls eine Verbindung zu Milvus und etcd herstellen können. Um den Zugriff auf diesen Computer einzuschränken, bearbeiten Sie die Optionen unter „ <code translate="no">-p</code> “ in der Datei „ <code translate="no">standalone.bat</code> “ vor dem ersten „ <code translate="no">start</code> “, z. B. „ <code translate="no">-p 127.0.0.1:19530:19530</code> “, und entfernen Sie „ <code translate="no">-p 2379:2379</code> “, wenn Sie keine Verbindung zu etcd von außerhalb des Containers herstellen. Falls bereits ein „ <code translate="no">milvus-standalone</code> “-Container vorhanden ist, startet „ <code translate="no">start</code> “ diesen erneut mit den ursprünglichen Optionen. Informationen dazu, wie veröffentlichte Ports standardmäßig an „localhost“ gebunden werden, finden Sie unter <a href="https://docs.docker.com/desktop/features/networking/">„Netzwerk auf Docker Desktop</a>“.</p>
 </blockquote>
 </div>
 <p>Überprüfen Sie den Status des Images und des Containers in einem der beiden Terminals:</p>
@@ -165,7 +165,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Verwenden Sie die der Version v3.0.5 beigefügte Konfiguration. Führen Sie nur die für Ihr Terminal zutreffende Befehlsfolge aus.</p>
+    </button></h2><p>Verwenden Sie die der Version v3.0.7 beigefügte Konfiguration. Führen Sie nur die für Ihr Terminal zutreffende Befehlsfolge aus.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Über PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>Laden Sie die Konfiguration herunter und geben Sie deren SHA-256-Hash aus:</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
 <h3 id="From-Windows-Command-Prompt" class="common-anchor-header">Über die Windows-Eingabeaufforderung<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
@@ -201,7 +201,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
         ></path>
       </svg>
     </button></h3><p>Laden Sie die Konfiguration herunter und geben Sie deren SHA-256-Hash aus:</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">In WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -220,7 +220,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>Öffnen Sie Ihre WSL-Distribution, laden Sie dann die Konfiguration herunter und geben Sie den SHA-256-Hash aus:</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">Starten Sie Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -238,7 +238,7 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Vergleichen Sie den Hash mit dem Digest „ <code translate="no">sha256</code> “, der auf der <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">Release-Seite</a> für <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">Version 3.0.5</a> unter <code translate="no">milvus-standalone-docker-compose.yaml</code> aufgeführt ist. Der Befehl „ <code translate="no">Get-FileHash</code> “ gibt den Hash in Großbuchstaben aus, während er auf der Release-Seite in Kleinbuchstaben aufgeführt ist; ignorieren Sie daher bei dem Vergleich die Groß-/Kleinschreibung. Starten Sie anschließend Milvus und überprüfen Sie die Container über dasselbe Terminal:</p>
+    </button></h3><p>Vergleichen Sie den Hash mit dem Digest „ <code translate="no">sha256</code> “, der auf der <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">Release-Seite</a> für <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">Version 3.0.7</a> unter <code translate="no">milvus-standalone-docker-compose.yaml</code> aufgeführt ist. Der Befehl „ <code translate="no">Get-FileHash</code> “ gibt den Hash in Großbuchstaben aus, während er auf der Release-Seite in Kleinbuchstaben aufgeführt ist; ignorieren Sie daher bei dem Vergleich die Groß- und Kleinschreibung. Starten Sie anschließend Milvus und überprüfen Sie die Container über dasselbe Terminal:</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>
@@ -388,7 +388,7 @@ wsl --update
 </ul></li>
 <li><p>Entdecken Sie <a href="/docs/de/milvus-webui.md">Milvus WebUI</a>, eine intuitive Weboberfläche für die Überwachung und Verwaltung von Milvus.</p></li>
 <li><p>Entdecken Sie <a href="/docs/de/milvus_backup_overview.md">Milvus Backup</a>, ein Open-Source-Tool für Milvus-Datensicherungen.</p></li>
-<li><p>Entdecken Sie <a href="/docs/de/birdwatcher_overview.md">Birdwatcher</a>, ein Open-Source-Tool zur Fehlerbehebung in Milvus und für dynamische Konfigurationsaktualisierungen.</p></li>
+<li><p>Entdecken Sie <a href="/docs/de/birdwatcher_overview.md">Birdwatcher</a>, ein Open-Source-Tool für die Fehlerbehebung in Milvus und dynamische Konfigurationsaktualisierungen.</p></li>
 <li><p>Entdecken Sie <a href="https://github.com/zilliztech/attu">Attu</a>, ein Open-Source-GUI-Tool für die intuitive Verwaltung von Milvus.</p></li>
 <li><p><a href="/docs/de/monitor.md">Überwachen Sie Milvus mit Prometheus</a>.</p></li>
 </ul>

@@ -53,16 +53,17 @@ title: الفهرس القياسي
 <tbody>
 <tr><td><a href="/docs/ar/inverted.md">INVERTED</a></td><td>مرشحات المساواة والعضوية والنطاق.</td></tr>
 <tr><td><a href="/docs/ar/bitmap.md">BITMAP</a></td><td>الحقول التي تحتوي على عدد قليل من القيم المتميزة، مثل رموز الحالة.</td></tr>
-<tr><td><a href="/docs/ar/stl-sort.md">STL_SORT</a></td><td>عمليات البحث عن القيم وفلاتر النطاق.</td></tr>
-<tr><td><a href="/docs/ar/trie.md">TRIE</a></td><td>عمليات البحث الدقيق عن السلاسل ومطابقة البادئات في الحقول ذات النوع " <code translate="no">VARCHAR</code> ".</td></tr>
-<tr><td><a href="/docs/ar/ngram.md">NGRAM</a></td><td>مرشحات LIKE والتعبيرات النمطية المؤهلة.</td></tr>
+<tr><td><a href="/docs/ar/stl-sort.md">STL_SORT</a></td><td>البحث عن القيم وفلاتر النطاق.</td></tr>
+<tr><td><a href="/docs/ar/trie.md">TRIE</a></td><td>عمليات البحث الدقيق عن السلاسل ومطابقة البادئات في حقول <code translate="no">VARCHAR</code>.</td></tr>
+<tr><td><a href="/docs/ar/ngram.md">NGRAM</a></td><td>مرشحات LIKE والتعبيرات النمطية المؤهلة في حقول <code translate="no">VARCHAR</code> ومسارات سلاسل JSON.</td></tr>
+<tr><td><a href="/docs/ar/fmindex.md">FMINDEX</a></td><td>مطابقة LIKE المثبتة بدقة وفلاتر التعبيرات النمطية المؤهلة في حقول <code translate="no">VARCHAR</code> (Milvus 3.0.7 أو أحدث).</td></tr>
 <tr><td><a href="/docs/ar/rtree.md">RTREE</a></td><td>مرشحات مكانية على حقول <code translate="no">GEOMETRY</code>.</td></tr>
 </tbody>
 </table>
-<p>تحقق من جدول توافق الحقول أدناه ودعم المرشحات في الفهرس المحدد قبل إنشاء الفهرس.</p>
+<p>تحقق من جدول توافق الحقول أدناه ودعم المرشحات للفهرس المحدد قبل إنشاء الفهرس.</p>
 <p><details id="Filter-execution">
 <summary><strong>كيف تستخدم المرشحات الفهارس</strong></summary></p>
-<p>يخدم الفهرس التعبيرات المؤهلة فقط؛ بينما يمكن للمرشحات الأخرى مسح البيانات. لا ترث العمليات الحسابية والمقارنات بين الحقول تسريع البحث عن القيم الحرفية. بالنسبة للتركيبات المنطقية واختبارات NULL، راجع " <a href="/docs/ar/basic-operators.md">المشغلات الأساسية</a>".</p>
+<p>يقدم الفهرس التعبيرات المؤهلة فقط؛ بينما يمكن للمرشحات الأخرى مسح البيانات. لا ترث العمليات الحسابية والمقارنات بين الحقول تسريع البحث عن القيم الحرفية. بالنسبة للتركيبات المنطقية واختبارات NULL، راجع " <a href="/docs/ar/basic-operators.md">المشغلات الأساسية</a>".</p>
 <p></details></p>
 <p><a id="Choosing-a-scalar-index"></a></p>
 <h2 id="Supported-field-types" class="common-anchor-header">أنواع الحقول المدعومة<button data-href="#Supported-field-types" class="anchor-icon" translate="no">
@@ -82,7 +83,7 @@ title: الفهرس القياسي
       </svg>
     </button></h2><p><a id="Array-JSON-and-spatial-predicates"></a>
 <a id="JSON-field-indexing"></a></p>
-<p>ابحث عن نوع بيانات الحقل لمعرفة الفهارس الصريحة المدعومة له. في صفوف المصفوفات، تعني عبارة " <code translate="no">ARRAY&lt;T&gt;</code> " (تحديد الحقل) ما يلي: <code translate="no">ARRAY</code> مع <code translate="no">element_type=T</code>:</p>
+<p>ابحث عن نوع بيانات الحقل الخاص بك لمعرفة الفهارس الصريحة المدعومة له. في صفوف المصفوفات، تعني عبارة " <code translate="no">ARRAY&lt;T&gt;</code> " (تحديد الحقول) ما يلي: <code translate="no">ARRAY</code> مع <code translate="no">element_type=T</code>:</p>
 <table>
 <thead>
 <tr><th>نوع الحقل</th><th>أنواع الفهارس الصريحة</th><th>الشروط</th></tr>
@@ -91,7 +92,7 @@ title: الفهرس القياسي
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>، <code translate="no">BITMAP</code></td><td>لا تدعم الحقول المنطقية ذات القيم العددية <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>، <code translate="no">INT16</code> ، <code translate="no">INT32</code> ، <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>، <code translate="no">BITMAP</code> ، <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> غير متاح في حقول المفتاح الأساسي.</td></tr>
 <tr><td><code translate="no">FLOAT</code>، <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>، <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> الصريح غير متاح.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>، <code translate="no">BITMAP</code> ، <code translate="no">STL_SORT</code> ، <code translate="no">TRIE</code> ، <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> غير متاح في حقول المفتاح الأساسي. انظر <a href="#String-pattern-indexes">اختيار الفهرس حسب المرشح</a>.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>، <code translate="no">BITMAP</code> ، <code translate="no">STL_SORT</code> ، <code translate="no">TRIE</code> ، <code translate="no">NGRAM</code> ، <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> غير متاح في حقول المفتاح الأساسي. يتطلب <code translate="no">FMINDEX</code> إصدار Milvus 3.0.7 أو أحدث. انظر <a href="#String-pattern-indexes">اختيار الفهرس حسب المرشح</a>.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>انظر <a href="/docs/ar/timestamptz-field.md">حقل TIMESTAMPTZ</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>انظر <a href="/docs/ar/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>، <code translate="no">BITMAP</code></td><td>انظر <a href="/docs/ar/array_data_type.md#Array-index-support">دعم فهرس المصفوفة</a>.</td></tr>
@@ -118,11 +119,11 @@ title: الفهرس القياسي
 <tbody>
 <tr><td>عمليات البحث عن سلاسل نصية مطابقة تمامًا والبادئات</td><td><a href="/docs/ar/trie.md#Queries-accelerated-by-TRIE">TRIE</a> أو <a href="/docs/ar/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a> أو <a href="/docs/ar/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>عدد قليل من قيم السلاسل المتميزة</td><td><a href="/docs/ar/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>؛ يتم تقييم الأنماط مقابل القيم المفهرسة.</td></tr>
-<tr><td>LIKE أو regex مع قيم ثابتة مناسبة</td><td><a href="/docs/ar/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> على حقول <code translate="no">VARCHAR</code> أو مسارات سلاسل JSON، مع مراعاة شروط طول الجرام وإعادة الفحص.</td></tr>
-<tr><td>Regex بدون قيم ثابتة قابلة للاستخدام</td><td>يمكن للاستعلام مسح البيانات أو تقييم العديد من القيم المفهرسة؛ تحقق من شروط الفهرس المحدد.</td></tr>
+<tr><td>LIKE أو تعبير عادي (regex) مع قيم ثابتة مناسبة</td><td><a href="/docs/ar/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> على حقول <code translate="no">VARCHAR</code> (Milvus 3.0.7 أو أحدث؛ البحث الدقيق المثبت <code translate="no">LIKE</code> دون إعادة التحقق، وإعادة التحقق من المرشحين للبحث العام <code translate="no">LIKE</code> والتعبيرات النمطية)، أو <a href="/docs/ar/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> على حقول <code translate="no">VARCHAR</code> ومسارات سلاسل JSON (رهناً بطول الجرام وشروط إعادة التحقق).</td></tr>
+<tr><td>التعبيرات النمطية (regex) بدون قيم ثابتة قابلة للاستخدام</td><td>يمكن للاستعلام مسح البيانات أو تقييم العديد من القيم المفهرسة؛ تحقق من شروط الفهرس المحدد.</td></tr>
 </tbody>
 </table>
-<p>تستخدم النطاقات في <code translate="no">VARCHAR</code> ترتيب السلاسل، حتى عندما تحتوي السلاسل على أرقام. يعتمد استخدام الفهرس على تخطيط الاستعلام، والقيم الثابتة القابلة للاستخراج، والعددية، وتوزيع البيانات. راجع <a href="/docs/ar/pattern-matching.md#Accelerate-pattern-matching-with-indexes">مطابقة الأنماط</a> للاطلاع على قواعد التخطيط. بالنسبة لمسارات سلاسل JSON، تحقق من متطلبات المسار والتحويل في <a href="/docs/ar/json-indexing.md">فهرسة JSON</a>.</p>
+<p>تستخدم النطاقات على <code translate="no">VARCHAR</code> ترتيب السلاسل، حتى عندما تحتوي السلاسل على أرقام. يعتمد استخدام الفهرس على تخطيط الاستعلام، والقيم الثابتة القابلة للاستخراج، والعددية، وتوزيع البيانات. راجع <a href="/docs/ar/pattern-matching.md#Accelerate-pattern-matching-with-indexes">مطابقة الأنماط</a> للاطلاع على قواعد التخطيط. بالنسبة لمسارات سلاسل JSON، تحقق من متطلبات المسار والتحويل في <a href="/docs/ar/json-indexing.md">فهرسة JSON</a>.</p>
 <p></details></p>
 <p><a id="How-AUTOINDEX-selects"></a></p>
 <h2 id="AUTOINDEX-behavior" class="common-anchor-header">سلوك AUTOINDEX<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">
@@ -166,7 +167,7 @@ title: الفهرس القياسي
 <summary><strong>تفاصيل الاختيار</strong></summary></p>
 <ul>
 <li><strong>التخطيطات الداخلية:</strong> يمكن لـ <code translate="no">AUTOINDEX</code> اختيار تخطيطات غير متوفرة كخيارات صريحة، مثل فهرسة الصور النقطية لـ <code translate="no">FLOAT</code> و <code translate="no">DOUBLE</code>. تُسمى الاستراتيجية القائمة على الكاردينالية داخليًا بـ <code translate="no">HYBRID</code> ؛ ولا يمكنك تحديدها مباشرةً. يحدد الفهرس المحدد المرشحات التي يمكنها استخدامه.</li>
-<li><strong>عتبة الكاردينالية:</strong> <a id="Cardinality-threshold"></a>اضبط <code translate="no">bitmap_cardinality_limit</code> (النطاق: 1–1000) لتجاوز العتبة الافتراضية. تستخدم القيم الأقل من هذه العتبة تخطيط الصورة النقطية؛ أما عند هذه العتبة أو أعلى منها، فيُطبق تخطيط الكاردينالية العالية لنوع البيانات. تتجاوز عمليات الإنشاء الصريحة <code translate="no">INVERTED</code> و <code translate="no">STL_SORT</code> و <code translate="no">BITMAP</code> عملية الاختيار القائمة على الكاردينالية وتتجاهل هذه العتبة.</li>
+<li><strong>عتبة الكاردينالية:</strong> <a id="Cardinality-threshold"></a>اضبط <code translate="no">bitmap_cardinality_limit</code> (النطاق: 1–1000) لتجاوز العتبة الافتراضية. تستخدم القيم الأقل من هذه العتبة تخطيط الصورة النقطية؛ أما عند هذه العتبة أو أعلى منها، فيُطبق تخطيط الكاردينالية العالية لنوع البيانات. تتجاوز عمليات الإنشاء الصريحة لـ <code translate="no">INVERTED</code> و <code translate="no">STL_SORT</code> و <code translate="no">BITMAP</code> الاختيار القائم على الكاردينالية وتتجاهل هذه العتبة.</li>
 <li><strong>تجاوزات المسؤول:</strong> قم بتغيير تعيينات الأنواع من خلال <code translate="no">scalarAutoIndex.params.build</code>. لا يزال <code translate="no">scalarAutoIndex.enable=false</code> (الافتراضي) يسمح بـ <code translate="no">AUTOINDEX</code> الصريح؛ كما يطبق <code translate="no">true</code> الاختيار التلقائي على الطلبات اليدوية الصالحة.</li>
 </ul>
 <p></details></p>
@@ -191,7 +192,7 @@ title: الفهرس القياسي
 <ul>
 <li><strong>إنشاء فهرس:</strong> استخدم <a href="#Index-types">دليل الفهرس</a> للاطلاع على المعلمات وأمثلة الإنشاء.</li>
 <li><strong>تخطيط الموارد:</strong> راجع إرشادات الذاكرة الخاصة بـ <a href="/docs/ar/stl-sort.md#Memory-considerations">STL_SORT</a> أو <a href="/docs/ar/bitmap.md#Memory-considerations">BITMAP</a> أو <a href="/docs/ar/inverted.md#Memory-considerations">INVERTED</a> أو <a href="/docs/ar/ngram.md#Memory-considerations">NGRAM</a>. قارن استخدام الذاكرة ووقت الإنشاء وزمن استجابة الاستعلام باستخدام بيانات وفلاتر تمثيلية.</li>
-<li><strong>تكوين البحث النصي:</strong> تغطي " <a href="/docs/ar/keyword-match.md">مطابقة النص</a> " و" <a href="/docs/ar/full-text-search.md">البحث النصي الكامل</a> " تحليل النص وBM25 و <code translate="no">TEXT_MATCH</code> و <code translate="no">PHRASE_MATCH</code>. لا يتيح الفهرس القياسي <code translate="no">INVERTED</code> هذه الآليات.</li>
+<li><strong>تكوين البحث النصي:</strong> تغطي " <a href="/docs/ar/keyword-match.md">مطابقة النص</a> " و" <a href="/docs/ar/full-text-search.md">البحث النصي الكامل</a> " تحليل النص وBM25 و <code translate="no">TEXT_MATCH</code> و <code translate="no">PHRASE_MATCH</code>. لا يتيح فهرس <code translate="no">INVERTED</code> القياسي هذه الآليات.</li>
 </ul>
 <p><details id="Drop-index-compatibility">
 <summary><strong>إزالة الفهارس القياسية في الإصدارات القديمة من Milvus</strong></summary></p>

@@ -36,7 +36,7 @@ title: Eseguire Milvus Lite in locale
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Lite è un backend locale leggero per <a href="https://github.com/milvus-io/pymilvus">l'SDK Python di Milvus</a>. Installarlo con l'extra opzionale " <code translate="no">milvus-lite</code> "; l'installazione del solo " <code translate="no">pymilvus</code> " non installa questo backend nella versione dell'SDK utilizzata di seguito.</p>
+    </button></h2><p>Milvus Lite è un backend locale leggero per <a href="https://github.com/milvus-io/pymilvus">l’SDK Python di Milvus</a>. Installatelo con l’extra opzionale “ <code translate="no">milvus-lite</code> ”; l’installazione del solo “ <code translate="no">pymilvus</code> ” non installa questo backend nella versione dell’SDK utilizzata di seguito.</p>
 <p>Milvus Lite è adatto allo sviluppo locale e a carichi di lavoro su piccola scala in ambienti quali:</p>
 <ul>
 <li>Jupyter Notebook o Google Colab</li>
@@ -59,13 +59,13 @@ title: Eseguire Milvus Lite in locale
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Questa guida utilizza PyMilvus <strong>3.0.3</strong> e Milvus Lite <strong>3.2.2</strong>. Preparare il seguente ambiente:</p>
+    </button></h2><p>Questa guida utilizza PyMilvus <strong>3.0.4</strong> e Milvus Lite <strong>3.2.2</strong>. Preparare il seguente ambiente:</p>
 <ul>
 <li>Python 3.10 o versioni successive. Il backend Lite locale richiede una versione minima di Python superiore rispetto al client PyMilvus remoto.</li>
 <li>macOS, Linux o Windows, con wheel compatibili per le dipendenze quali <code translate="no">faiss-cpu</code> e <code translate="no">pyarrow</code>. Milvus Lite 3.2.2 è un pacchetto interamente in Python, pertanto sono il sistema operativo e l’architettura a dover soddisfare tali dipendenze, piuttosto che il pacchetto Lite stesso.</li>
 <li>Una directory locale scrivibile per l’archiviazione del database.</li>
 </ul>
-<p>Su Windows, pip ignora l’extra <code translate="no">milvus-lite</code> di PyMilvus 3.0.3 a causa del suo marcatore di piattaforma, quindi <code translate="no">milvus-lite</code> deve essere specificato esplicitamente. Il comando di installazione riportato di seguito lo fa già. Per altre combinazioni di pacchetti e piattaforme, consultare i <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">requisiti di rilascio di Milvus Lite</a>.</p>
+<p>Su Windows, pip ignora l’extra <code translate="no">milvus-lite</code> di PyMilvus 3.0.4 a causa del suo marcatore di piattaforma, quindi <code translate="no">milvus-lite</code> deve essere specificato esplicitamente. Il comando di installazione riportato di seguito lo fa già. Per altre combinazioni di pacchetti e piattaforme, consultare i <a href="https://github.com/milvus-io/milvus-lite/blob/v3.2.2/README.md#requirements">requisiti di rilascio di Milvus Lite</a>.</p>
 <h2 id="Set-up-Milvus-Lite" class="common-anchor-header">Configurazione di Milvus Lite<button data-href="#Set-up-Milvus-Lite" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -84,9 +84,9 @@ title: Eseguire Milvus Lite in locale
     </button></h2><p>Creare un ambiente Python isolato e installare entrambi i pacchetti:</p>
 <pre><code translate="no" class="language-bash">python3 -m venv .venv
 <span class="hljs-built_in">source</span> .venv/bin/activate
-python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.3&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+python -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Metti tra virgolette l’espressione degli extra in modo che le shell come zsh non interpretino le parentesi. Su Windows PowerShell, attiva l’ambiente con ` <code translate="no">.venv\Scripts\Activate.ps1</code> ` invece che con ` <code translate="no">source .venv/bin/activate</code>`. Le versioni esplicite mantengono l’SDK e il backend locale allineati con questa guida.</p>
+<p>Metti tra virgolette l'espressione degli extra in modo che le shell come zsh non interpretino le parentesi. Su Windows PowerShell, attiva l'ambiente con <code translate="no">.venv\Scripts\Activate.ps1</code> invece che con <code translate="no">source .venv/bin/activate</code>. Le versioni esplicite mantengono l'SDK e il backend locale allineati con questa guida.</p>
 <div class="alert note">
 <blockquote>
 <p>Milvus Lite 3.x utilizza un motore di archiviazione diverso rispetto al pacchetto originale 2.x. Non è in grado di aprire direttamente un file <code translate="no">.db</code> esistente della versione 2.x. Conservare il database originale e un ambiente in grado di aprirlo, esportare i dati in tale ambiente e importarli in un nuovo database. L’installazione di un nuovo pacchetto non comporta la migrazione del vecchio formato di archiviazione. Vedere <a href="#Migrating-data-from-Milvus-Lite">Migrazione dei dati da Milvus Lite</a>.</p>
@@ -180,7 +180,7 @@ res = client.delete(collection_name=<span class="hljs-string">&quot;demo_collect
 <span class="hljs-built_in">print</span>(res)
 client.close()
 <button class="copy-code-btn"></button></code></pre>
-<p>Per un'applicazione che genera embedding da testo, prosegui con <a href="/docs/it/quickstart.md">la Guida rapida</a>. Puoi anche esplorare gli <a href="https://github.com/milvus-io/bootcamp">esempi del Milvus Bootcamp</a> relativi a RAG, ricerca di immagini e integrazioni con framework.</p>
+<p>Per un'applicazione che genera embedding dal testo, prosegui con <a href="/docs/it/quickstart.md">la Guida rapida</a>. Puoi anche esplorare gli <a href="https://github.com/milvus-io/bootcamp">esempi del Milvus Bootcamp</a> relativi a RAG, ricerca di immagini e integrazioni con framework.</p>
 <h2 id="Supported-features-and-limits" class="common-anchor-header">Funzionalità supportate e limiti<button data-href="#Supported-features-and-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -238,7 +238,7 @@ client.close()
       </svg>
     </button></h2><p>Utilizzare <code translate="no">milvus-lite dump</code> per esportare una raccolta come file JSON di Milvus BulkWriter. Questi file possono essere importati in una distribuzione Milvus self-hosted o su Zilliz Cloud.</p>
 <p>Installare le dipendenze del Bulk Writer dell’SDK nell’ambiente che apre il database di origine:</p>
-<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.3&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install <span class="hljs-string">&quot;pymilvus[bulk_writer]==3.0.4&quot;</span>
 milvus-lite dump -h
 <button class="copy-code-btn"></button></code></pre>
 <p>Chiudere l’applicazione Python che gestisce il database locale prima di eseguire il comando in un altro processo. Esportare la collezione dall’esempio precedente:</p>

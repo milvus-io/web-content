@@ -40,7 +40,7 @@ summary: Pelajari cara menampilkan metrik Milvus di Grafana.
       </svg>
     </button></h2><ul>
 <li>Anda telah <a href="/docs/id/install_cluster-helm.md">menginstal kluster Milvus di K8s.</a></li>
-<li>Anda perlu <a href="/docs/id/monitor.md">mengonfigurasi Prometheus</a> untuk memantau dan mengumpulkan metrik sebelum menggunakan Grafana untuk memvisualisasikan metrik tersebut. Jika pengaturan berhasil, Anda dapat mengakses Grafana di <code translate="no">http://localhost:3000</code>. Atau, Anda juga dapat mengakses Grafana menggunakan alamat Grafana default <code translate="no">user:password</code> atau <code translate="no">admin:admin</code>.</li>
+<li>Anda perlu <a href="/docs/id/monitor.md">mengonfigurasi Prometheus</a> untuk memantau dan mengumpulkan metrik sebelum menggunakan Grafana untuk memvisualisasikan metrik tersebut. Jika pengaturan berhasil, Anda dapat mengakses Grafana di <code translate="no">http://localhost:3000</code>. Atau, Anda juga dapat mengakses Grafana menggunakan URL default Grafana <code translate="no">user:password</code> atau <code translate="no">admin:admin</code>.</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Menampilkan metrik menggunakan Grafana<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: Pelajari cara menampilkan metrik Milvus di Grafana.
         ></path>
       </svg>
     </button></h3><p>Unduh dan impor dasbor Milvus dari berkas JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.5/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

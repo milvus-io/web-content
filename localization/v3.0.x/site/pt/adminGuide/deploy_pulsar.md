@@ -21,10 +21,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>O Milvus utiliza uma fila de mensagens para gerir registos de alterações recentes, emitir registos de fluxo e disponibilizar subscrições de registos. A partir da versão 3.0.x do Milvus, o Woodpecker é a fila de mensagens predefinida recomendada; este tópico explica como configurar o Pulsar ou o Kafka com o Docker Compose ou o Helm.</p>
+    </button></h1><p>O Milvus utiliza uma fila de mensagens para gerir registos de alterações recentes, emitir registos de fluxo e disponibilizar subscrições de registos. A partir da versão 3.0.x do Milvus, o Woodpecker é a fila de mensagens recomendada por predefinição; este tópico explica como configurar o Pulsar ou o Kafka com o Docker Compose ou o Helm.</p>
 <p>Pode configurar o Pulsar com <a href="https://docs.docker.com/get-started/overview/">o Docker Compose</a> ou no K8s e configurar o Kafka no K8s.</p>
 <div class="alert note">
-<p><strong>Limitações da fila de mensagens</strong>: Ao atualizar para o Milvus v3.0.5, deve manter a sua escolha atual de fila de mensagens. A mudança entre diferentes sistemas de filas de mensagens durante a atualização não é suportada. O suporte à alteração de sistemas de filas de mensagens estará disponível em versões futuras.</p>
+<p><strong>Limitações da fila de mensagens</strong>: Ao atualizar para o Milvus v3.0.7, deve manter a sua escolha atual de fila de mensagens. A mudança entre diferentes sistemas de filas de mensagens durante a atualização não é suportada. O suporte à alteração de sistemas de filas de mensagens estará disponível em versões futuras.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Configurar o Pulsar com o Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -273,7 +273,7 @@ helm repo update
       securityProtocol: SASL_SSL    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>Após configurar as secções anteriores e guardar o ficheiro « <code translate="no">values.yaml</code> », execute o comando seguinte para instalar o Milvus utilizando as configurações do Kafka.</li>
+<li>Após configurar as secções anteriores e guardar o ficheiro « <code translate="no">values.yaml</code> », execute o comando seguinte para instalar o Milvus com as configurações do Kafka.</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; zilliztech/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>

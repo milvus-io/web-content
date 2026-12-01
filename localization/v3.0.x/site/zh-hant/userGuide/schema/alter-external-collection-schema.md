@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>建立外部集合後，外部資料來源往往會隨時間演變。例如，一個已儲存嵌入向量的湖屋資料表，日後可能會新增一個標量欄位（例如分數、類別或時間戳記），而您可能希望在查詢結果中返回該欄位，或將其用於篩選條件。</p>
-<p>與其重新建立外部集合或將來源資料複製到 Milvus，不如新增一個 Milvus 欄位，使其對應至外部資料來源中的現有欄位。新增欄位後，請刷新外部集合，以便在查詢和搜尋中使用新欄位。</p>
+    </button></h1><p>建立外部集合後，外部資料來源往往會隨時間演變。例如，一個已儲存嵌入向量的湖屋資料表，日後可能會新增一個標量欄位（例如分數、類別或時間戳記），而您可能希望在查詢結果中回傳該欄位，或將其用於篩選條件。</p>
+<p>與其重新建立外部集合或將來源資料複製到 Milvus，不如新增一個 Milvus 欄位，使其對應至外部資料來源中的現有欄位。新增欄位後，請刷新外部集合，以便在查詢和搜尋中使用該新欄位。</p>
 <h2 id="Limits" class="common-anchor-header">限制<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,7 +40,8 @@ beta: Milvus 3.0.x
 <li>外部集合目前支援在建立後新增欄位。其他模式變更，例如刪除欄位、重新命名欄位、變更欄位資料類型、變更向量維度，或重新映射<code translate="no">external_field</code> ，均不被支援。</li>
 <li>您只能新增在外部資料來源中已存在的欄位。此操作會將現有的外部欄位映射至 Milvus 欄位，並不會在外部資料來源中建立新欄位，也不會回填來源資料。</li>
 <li>不支援將<code translate="no">SPARSE_FLOAT_VECTOR</code> 欄位新增至現有的外部集合。</li>
-<li>不支援將 StructArray 欄位新增至現有的外部集合。若您的外部集合需要 StructArray 欄位，請在建立集合時於集合架構中定義該欄位。</li>
+<li>自 Milvus 3.0.7 起，僅支援將 StructArray 欄位新增至採用<code translate="no">milvus-table</code> 格式的現有外部集合中。您可以新增整個 StructArray 欄位，或將子欄位新增至現有的 StructArray 欄位中。 該欄位必須已存在於來源快照模式中。其他格式的外部集合不支援新增 StructArray 欄位：請在建立集合時於集合模式中定義它們。詳細資訊請參閱「<a href="#Add-a-StructArray-field">新增 StructArray 欄位</a>」。</li>
+<li>對於現有的 StructArray 欄位，新增子欄位的規則與受管集合相同：請使用<code translate="no">structArray[subfield]</code> 路徑作為欄位名稱，將子欄位宣告為可為空，並將其映射至同名的來源子元素。不支援重新命名子欄位。</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">新增欄位<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -57,7 +58,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在將欄位新增至外部集合之前，請先確認該欄位已存在於外部資料來源中。接著呼叫 `<code translate="no">add_collection_field()</code> ` 方法，並將 `<code translate="no">external_field</code> ` 設定為外部資料來源中的欄位名稱，以在 Milvus 中公開該欄位。將 `<code translate="no">data_type</code> ` 設定為與外部資料來源中該欄位相符的 Milvus 資料型別。例如，若映射的欄位儲存雙精度數值，請使用 `<code translate="no">DataType.DOUBLE</code>`。</p>
+    </button></h2><p>在將欄位新增至外部集合之前，請先確認該欄位已存在於外部資料來源中。接著呼叫 `<code translate="no">add_collection_field()</code> `，並將 `<code translate="no">external_field</code> ` 設定為外部資料來源中的欄位名稱，以在 Milvus 中公開該欄位。將 `<code translate="no">data_type</code> ` 設定為與外部資料來源中該欄位相符的 Milvus 資料型別。例如，若映射的欄位儲存雙精度數值，請使用 `<code translate="no">DataType.DOUBLE</code>`。</p>
 <p>與受管集合不同，新增欄位的值會在您刷新外部集合後，從外部資料來源讀取。</p>
 <h3 id="Add-a-scalar-field" class="common-anchor-header">新增標量欄位<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -158,7 +159,11 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table. To add a</span>
+<span class="hljs-comment"># StructArray field to a milvus-table external collection, use</span>
+<span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
+<span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>在此範例中，<code translate="no">score</code> 是 Milvus 的欄位名稱，而<code translate="no">external_field=&quot;score&quot;</code> 將其映射至外部資料來源中的<code translate="no">score</code> 欄位。由於該欄位是在資料集建立完成後才新增的，因此需設定<code translate="no">nullable=True</code> 。</p>
 <h3 id="Add-a-vector-field" class="common-anchor-header">新增向量欄位<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
@@ -242,7 +247,8 @@ client.add_collection_field(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>若您計劃對已新增的向量欄位執行向量搜尋，請在重新整理外部集合之前，先為該欄位建立索引。</p>
 <div class="multipleCode">
@@ -368,3 +374,62 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;product_embeddings&quot;
 }&#x27;</span> 
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>若已載入外部集合，請在重新整理完成後釋放並重新載入該集合，以便新增的欄位可供查詢。</p>
+</div>
+<h2 id="Add-a-StructArray-field" class="common-anchor-header">新增 StructArray 欄位<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>在<code translate="no">milvus-table</code> 外部集合中，自 Milvus 3.0.7 起，您可以在建立後新增 StructArray 欄位。可用的操作有兩項：</p>
+<ul>
+<li>透過 `<code translate="no">external_field</code>` 將其映射至來源快照模式中的 StructArray 欄位，<strong>以新增整個 StructArray 欄位</strong>。</li>
+<li><strong>將</strong> <code translate="no">structArray[subfield]</code> 路徑用作欄位名稱，以此方式<strong>向現有的 StructArray 欄位新增子欄位</strong>。該子欄位將映射至來源中同名的子欄位，且必須為可為空的欄位。</li>
+</ul>
+<p>您要新增的欄位必須已存在於來源快照架構中。新增欄位後，請依照上述說明，重新整理外部集合，並釋放及重新載入該集合。</p>
+<p>以下範例新增了一個名為<code translate="no">extra</code> 的完整 StructArray 欄位，該欄位對應至來源快照中的<code translate="no">extra</code> 欄位。</p>
+<div class="multipleCode">
+   <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/struct_fields/add&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;snapshot_external_collection&quot;,
+    &quot;schema&quot;: {
+        &quot;fieldName&quot;: &quot;extra&quot;,
+        &quot;dataType&quot;: &quot;Array&quot;,
+        &quot;elementDataType&quot;: &quot;Struct&quot;,
+        &quot;externalField&quot;: &quot;extra&quot;,
+        &quot;nullable&quot;: true,
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;weight&quot;, &quot;dataType&quot;: &quot;Array&quot;, &quot;elementDataType&quot;: &quot;Double&quot;, &quot;elementTypeParams&quot;: {&quot;max_capacity&quot;: &quot;8&quot;}}
+        ]
+    }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>以下範例是在現有的<code translate="no">metadata</code> StructArray 欄位中，新增一個名為<code translate="no">tag</code> 的子欄位。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>對於<code translate="no">milvus-table</code> 以外的<code translate="no">external_source</code> 格式，不支援將 StructArray 欄位或子欄位新增至現有的外部集合。請在建立集合時，於集合架構中定義 StructArray 欄位。詳細資訊請參閱《<a href="/docs/zh-hant/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">在外部集合中使用 StructArray 欄位</a>》。</p>

@@ -1,7 +1,7 @@
 ---
 id: switch-pulsar-woodpecker.md
 title: 在 Pulsar 和 Woodpecker 之间切换
-summary: 使用 Helm 或 Milvus Operator，将 Milvus 集群的消息队列在 Pulsar 和 Woodpecker 之间切换。
+summary: 使用 Helm 或 Milvus Operator，将 Milvus 集群的消息队列在 Pulsar 和 Woodpecker 之间进行切换。
 ---
 <h1 id="Switch-between-Pulsar-and-Woodpecker" class="common-anchor-header">在 Pulsar 和 Woodpecker 之间切换<button data-href="#Switch-between-Pulsar-and-Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -68,9 +68,9 @@ summary: 使用 Helm 或 Milvus Operator，将 Milvus 集群的消息队列在 P
 <pre><code translate="no" class="language-shell">kubectl logs &lt;mixcoord-pod&gt; | grep &quot;successfully updated mq.type configuration in etcd&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>切换成功时会记录<code translate="no">[mqTypeValue=woodpecker]</code> 。</p>
-<p><strong>步骤 4：（可选）停止 Pulsar 并进行清理。</strong>对于<strong>内置</strong>Pulsar，请禁用 Pulsar 并启用 Woodpecker，然后删除 Pulsar 的 PVC：</p>
+<p><strong>步骤 4：（可选）停止 Pulsar 并进行清理。</strong>对于<strong>内置</strong>Pulsar，请禁用 Pulsar 并启用 Woodpecker，然后删除 Pulsar PVC：</p>
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.5 \
+  --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \
@@ -145,7 +145,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Switch-from-Pulsar-to-Woodpecker-Milvus-Operator" class="common-anchor-header">从 Pulsar 切换到 Woodpecker（Milvus Operator）<button data-href="#Switch-from-Pulsar-to-Woodpecker-Milvus-Operator" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Switch-from-Pulsar-to-Woodpecker-Milvus-Operator" class="common-anchor-header">从 Pulsar 切换至 Woodpecker（Milvus Operator）<button data-href="#Switch-from-Pulsar-to-Woodpecker-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -262,9 +262,9 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
 <tr><th>源 MQ</th><th>目标 MQ</th><th>Helm</th><th>Milvus Operator</th></tr>
 </thead>
 <tbody>
-<tr><td>内置 Pulsar</td><td>Woodpecker（MinIO）</td><td><strong>已支持</strong></td><td><strong>受支持</strong></td></tr>
-<tr><td>外部 Pulsar</td><td>Woodpecker（MinIO）</td><td><strong>已支持</strong></td><td><strong>已支持</strong></td></tr>
-<tr><td>Woodpecker (MinIO)</td><td>外部 Pulsar</td><td><strong>已支持</strong></td><td><strong>已支持</strong></td></tr>
+<tr><td>内置 Pulsar</td><td>Woodpecker (MinIO)</td><td><strong>已支持</strong></td><td><strong>受支持</strong></td></tr>
+<tr><td>外部 Pulsar</td><td>Woodpecker (MinIO)</td><td><strong>已支持</strong></td><td><strong>已支持</strong></td></tr>
+<tr><td>Woodpecker（MinIO）</td><td>外部 Pulsar</td><td><strong>已支持</strong></td><td><strong>已支持</strong></td></tr>
 <tr><td>Pulsar</td><td>Woodpecker（本地）</td><td><strong>支持但不推荐</strong>（所有 pod 都需要共享文件系统）</td><td><strong>不支持</strong></td></tr>
 </tbody>
 </table>

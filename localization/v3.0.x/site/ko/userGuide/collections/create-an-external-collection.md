@@ -41,7 +41,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>일반적인 AI 데이터 파이프라인에서 사용자는 이미 AWS S3와 같은 스토리지 시스템에 데이터를 Parquet 또는 기타 형식으로 저장해 놓은 경우가 많습니다. Milvus가 이러한 외부 저장 데이터를 활용할 수 있도록 하려면, 사용자는 일반적으로 ETL(Extract-Transform-Load) 파이프라인을 사용하여 해당 데이터를 Milvus 자체 스토리지로 가져와야 합니다.</p>
+    </button></h2><p>일반적인 AI 데이터 파이프라인에서 사용자는 이미 AWS S3와 같은 스토리지 시스템에 데이터를 Parquet 또는 기타 형식으로 저장해 둔 경우가 많습니다. Milvus가 이러한 외부 저장 데이터를 활용할 수 있도록 하려면, 사용자는 일반적으로 ETL(Extract-Transform-Load) 파이프라인을 사용하여 해당 데이터를 Milvus 자체 스토리지로 가져와야 합니다.</p>
 <p>이러한 ‘데이터를 Milvus로 가져오기’ 워크플로는 동기화하기 어려운 중복 데이터를 생성하며, 데이터 일관성을 보장하기 위한 엔지니어링 유지 관리 부담을 가중시킵니다.</p>
 <p><span class="img-wrapper">
   
@@ -53,7 +53,7 @@ beta: Milvus 3.0.x
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/external-collection-bring-compute-to-data.png" alt="Bring compute to data workflow" class="doc-image" id="bring-compute-to-data-workflow" /> 
-   <span>'데이터로 컴퓨팅을 가져오는' 워크플로우</span>
+   <span>‘데이터로 컴퓨팅을 가져오는’ 워크플로우</span>
   
  </span></p>
 <p>외부 컬렉션을 생성하면 해당 컬렉션이 데이터에 직접 액세스할 수 있으며, 데이터는 사용자가 저장한 위치 그대로 유지됩니다. 백그라운드에서 Milvus는 Milvus 메타데이터와 외부 데이터 파일의 행 간의 매핑을 기록하는 매니페스트 파일을 생성합니다. 매니페스트 파일이 준비되면, 관리형 컬렉션에서와 마찬가지로 외부 컬렉션에 인덱스를 생성할 수 있습니다.</p>
@@ -173,7 +173,7 @@ schema := entity.NewSchema().
 </table>
 <p><details summary="Iceberg table example"></p>
 <p>AWS S3에 있는 Iceberg 테이블의 경우, 다음 ` <code translate="no">external_spec</code> `는 IAM 인증을 사용합니다. Milvus 배포 환경은 이미 메타데이터 JSON 및 해당 메타데이터가 참조하는 매니페스트 및 데이터 파일에 대한 액세스 권한을 가지고 있어야 합니다.</p>
-<p><code translate="no">external_source</code> 을 <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 과 같은 메타데이터 파일로 설정하십시오. <code translate="no">snapshot_id</code> 을 해당 파일의 기존 스냅샷 ID로 대체하고, <code translate="no">extfs</code> 을 사용 중인 스토리지 환경에 맞게 조정하십시오.</p>
+<p><code translate="no">external_source</code> 를 <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> 와 같은 메타데이터 파일로 설정하십시오. <code translate="no">snapshot_id</code> 를 해당 파일의 기존 스냅샷 ID로 대체하고, <code translate="no">extfs</code> 를 사용 중인 스토리지 환경에 맞게 조정하십시오.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;473984310232959286&quot;</span><span class="hljs-punctuation">,</span>
@@ -573,6 +573,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>최상위 필드 외에도, 외부 컬렉션에는 외부 데이터 소스의 Struct 또는 Struct 목록 열에서 요소를 읽어오는 StructArray 필드를 포함할 수 있습니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">'외부 컬렉션에서 StructArray 필드 사용하기'를</a> 참조하십시오.</li>
+<li>동적 필드는 ` <code translate="no">milvus-table</code> ` 형식을 사용하는 외부 컬렉션에서만 사용할 수 있으며, 이 경우 숨겨진 ` <code translate="no">$meta</code> ` 열은 소스 스냅샷에서 제공됩니다. 다른 형식을 사용하는 외부 컬렉션에서 동적 필드를 활성화하면 실패합니다. 자세한 내용은 <a href="/docs/ko/enable-dynamic-field.md">‘동적 필드 활성화’를</a> 참조하십시오.</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">3단계: 컬렉션 생성<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -588,7 +594,7 @@ schema = schema.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>스키마에 모든 필드를 추가한 후, 외부 컬렉션을 생성할 수 있습니다.</p>
+    </button></h2><p>스키마에 모든 필드를 추가한 후 외부 컬렉션을 생성할 수 있습니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

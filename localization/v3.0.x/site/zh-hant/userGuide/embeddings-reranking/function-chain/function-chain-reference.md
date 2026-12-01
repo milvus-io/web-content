@@ -1,10 +1,10 @@
 ---
 id: function-chain-reference.md
-title: 函式鏈參考手冊Compatible with Milvus 3.0.x
+title: 函式鏈參考手冊Compatible with Milvus 3.0.0+
 summary: 有關函數鏈各階段、運算子、內建表達式、混合搜尋合併規則及相容性限制的參考資料。
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">函式鏈參考手冊<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">函式鏈參考手冊<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,9 +19,9 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>使用「函式鏈」來自訂搜尋<a href="/docs/zh-hant/multi-vector-search.md">與混合搜尋候選項</a>的融合、評分、排序及篩選方式。本參考文件記載了鏈結構、運算子、內建表達式、各階段的特定行為、最低版本要求以及相容性限制。</p>
-<p>如需完整的可執行操作指南，請參閱<a href="/docs/zh-hant/get-started-with-function-chain.md">《函式鏈入門》</a>。關於 QueryNodes 與 Proxy 之間的執行模型，請參閱<a href="/docs/zh-hant/function-chain-overview.md">《函式鏈概述》</a>。</p>
-<h2 id="Version-requirements" class="common-anchor-header">版本要求<button data-href="#Version-requirements" class="anchor-icon" translate="no">
+    </button></h1><p>使用「函數鏈」來自訂搜尋<a href="/docs/zh-hant/multi-vector-search.md">與混合搜尋候選項</a>的融合、評分、排序及篩選方式。本參考文件記載了鏈結構、運算子、內建表達式、各階段的特定行為、最低版本要求以及相容性限制。</p>
+<p>如需完整的可執行操作指南，<a href="/docs/zh-hant/get-started-with-function-chain.md">請參閱《函數鏈入門》</a>。如需以任務為導向的指南，請參閱<a href="/docs/zh-hant/rerank-hybrid-search-with-function-chain.md">《使用函數鏈重新排序混合搜尋</a>》、<a href="/docs/zh-hant/rerank-with-xgboost.md">《使用 XGBoost 重新排序</a>》以及《<a href="/docs/zh-hant/choose-between-function-chain-and-rerank-functions.md">在函數鏈與重新排序函數之間進行選擇</a>》。關於 QueryNodes 與 Proxy 之間的執行模型，請參閱《<a href="/docs/zh-hant/function-chain-overview.md">函數鏈概述》</a>。</p>
+<h2 id="Version-requirements" class="common-anchor-header">版本需求<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,15 +36,15 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>功能的可用性取決於 Milvus 伺服器與客戶端 SDK 的版本：</p>
+    </button></h2><p>依功能區分的最低伺服器版本：</p>
 <table>
 <thead>
-<tr><th style="text-align:left">功能</th><th style="text-align:left">最低伺服器版本</th><th style="text-align:left">最低 Python SDK 版本（<code translate="no">pymilvus</code> ）</th></tr>
+<tr><th style="text-align:left">功能</th><th style="text-align:left">最低伺服器版本</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">一般搜尋<code translate="no">L0_RERANK</code> 及<code translate="no">L2_RERANK</code> ，包含<code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> 測試階段</td><td style="text-align:left">Milvus v3.0.1</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left">頂層的混合搜尋<code translate="no">merge</code> <code translate="no">L2_RERANK</code> 以及各子搜尋<code translate="no">L0_RERANK</code> /<code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.3</td></tr>
+<tr><td style="text-align:left">一般搜尋<code translate="no">L0_RERANK</code> 及<code translate="no">L2_RERANK</code> ，包含<code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> 測試階段</td><td style="text-align:left">Milvus v3.0.1</td></tr>
+<tr><td style="text-align:left">混合搜尋<code translate="no">merge</code> （位於頂層<code translate="no">L2_RERANK</code> 及各子搜尋<code translate="no">L0_RERANK</code> /）<code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">函式鏈的結構解析<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -63,7 +63,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>函式鏈由三個層級組成：執行<strong>階段</strong>、有序的<strong>運算子</strong>序列，以及在<code translate="no">map</code> 運算子內部求值的<strong>表達式</strong>。</p>
-<p>以下結構摘錄省略了表達式參數（詳見「<a href="#operators">運算子</a>」與「<a href="#built-in-expressions">內建表達式</a>」章節）：</p>
+<p>以下結構摘錄省略了表達式參數（詳見「<a href="#operators">運算子</a>」與「<a href="#built-in-expressions">內建表達式</a>」部分）：</p>
 <pre><code translate="no" class="language-python">article_chain = (
 <span class="highlighted-wrapper-line">    FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;article_ranking&quot;</span>)</span>
 <span class="highlighted-wrapper-line">    .<span class="hljs-built_in">map</span>(<span class="hljs-string">&quot;freshness&quot;</span>, fn.decay(...))  <span class="hljs-comment"># Derive a freshness score from published_at.</span></span>
@@ -155,12 +155,12 @@ results = client.hybrid_search(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">必填<code translate="no">weights</code> （每個子搜尋在<code translate="no">[0, 1]</code> 中包含一個浮點數），可選<code translate="no">norm_score</code> （在 PyMilvus 中預設為<code translate="no">True</code> ；若未指定，伺服器端則為<code translate="no">false</code> ）</td><td style="text-align:left">子搜尋分數的加權線性組合。會拒絕<code translate="no">k</code> 。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">可選參數<code translate="no">norm_score</code> （在 PyMilvus 中預設為<code translate="no">True</code> ；若未指定，伺服器端預設為<code translate="no">false</code> ）</td><td style="text-align:left">保留各子搜尋中的最高分數。會拒絕<code translate="no">weights</code> 及<code translate="no">k</code> 。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">可選參數<code translate="no">norm_score</code> （在 PyMilvus 中預設為<code translate="no">True</code> ；若未指定，伺服器端預設為<code translate="no">false</code> ）</td><td style="text-align:left">將各子搜尋的分數相加。會拒絕<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">可選參數<code translate="no">norm_score</code> （在 PyMilvus 中預設為<code translate="no">True</code> ；若未指定，伺服器上預設為<code translate="no">false</code> ）</td><td style="text-align:left">對與候選結果匹配的子搜尋結果計算平均分數。將排除<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">可選參數<code translate="no">norm_score</code> （在 PyMilvus 中預設為<code translate="no">True</code> ；若未指定，伺服器端預設為<code translate="no">false</code> ）</td><td style="text-align:left">對與候選結果匹配的子搜尋結果計算平均分數。會拒絕<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">merge</code> 的限制條件：</p>
 <ul>
-<li>僅在<code translate="no">hybrid_search()</code> 中，位於頂層<code translate="no">L2_RERANK</code> 鏈的索引<code translate="no">0</code> 處有效。</li>
+<li>僅在<code translate="no">hybrid_search()</code> 中，位於頂層<code translate="no">L2_RERANK</code> 鏈的<code translate="no">0</code> 索引處有效。</li>
 <li>在一般<code translate="no">search()</code> 以及<code translate="no">AnnSearchRequest.function_chains</code> 內部會被拒絕。</li>
 <li>當指定<code translate="no">weights</code> 時，其長度必須與<code translate="no">AnnSearchRequest</code> 的子搜尋次數相符，且每個權重必須為有限值並位於<code translate="no">[0, 1]</code> 範圍內。</li>
 </ul>
@@ -225,7 +225,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">sort(by, desc=True, tie_break_col=None)</code> 針對每個查詢向量獨立重新排序候選項，同時不會修改分數或移除候選項。</p>
+    </button></h3><p><code translate="no">sort(by, desc=True, tie_break_col=None)</code> 針對每個查詢向量獨立重新排序候選項，且不會修改分數或移除候選項。</p>
 <pre><code translate="no" class="language-python">article_chain.sort(
 <span class="highlighted-wrapper-line">    by=col(<span class="hljs-string">&quot;$score&quot;</span>),</span>
     desc=<span class="hljs-literal">True</span>,
@@ -238,11 +238,11 @@ article_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">主要排序鍵，可以是欄位名稱，或是指向現有集合欄位、系統欄位或中間變數的<code translate="no">col(...)</code> 參考。</td></tr>
-<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">主要排序方向：<code translate="no">True</code> （預設）將較大的值排在前面；<code translate="no">False</code> 將較小的值排在前面。</td></tr>
+<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">主要排序方向：<code translate="no">True</code> （預設）將較大的值放在前面；<code translate="no">False</code> 將較小的值放在前面。</td></tr>
 <tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">可選的次要排序鍵（欄位名稱或<code translate="no">col(...)</code> ），用於主排序鍵值相等時。始終按升序排序。</td></tr>
 </tbody>
 </table>
-<p>請根據較高或較低值何者更佳來選擇<code translate="no">desc</code> —— 請參閱<a href="/docs/zh-hant/metric.md">「指標類型</a>」以了解原始向量搜尋分數，或配合<code translate="no">map</code> 之後您重新撰寫的分數極性。<code translate="no">sort</code> 接受欄位參照而非計算表達式；請先在之前的<code translate="no">map</code> 中計算衍生值。</p>
+<p>請根據較高或較低值何者更佳來選擇<code translate="no">desc</code> ——請參閱<a href="/docs/zh-hant/metric.md">「指標類型</a>」以了解原始向量搜尋分數，或配合<code translate="no">map</code> 後您重新撰寫的分數之極性。<code translate="no">sort</code> 接受欄位參照而非計算表達式；請先在之前的<code translate="no">map</code> 中計算衍生值。</p>
 <h3 id="limit" class="common-anchor-header"><code translate="no">limit</code><button data-href="#limit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -270,7 +270,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">在保留結果前需跳過的領先候選項數量。必須為非負整數。預設值為<code translate="no">0</code> 。</td></tr>
 </tbody>
 </table>
-<p>在篩選最高排名候選項時，將 `<code translate="no">sort</code> ` 置於 `<code translate="no">limit</code> ` 之前。<code translate="no">limit</code> 為上限：若 `<code translate="no">offset</code>` 後剩餘的候選項數量少於此數值，Milvus 僅保留現有候選項，且不會檢索額外實體。</p>
+<p>在篩選最高排名候選項時，將 `<code translate="no">sort</code> ` 置於 `<code translate="no">limit</code> ` 之前。`<code translate="no">limit</code> ` 為上限：若執行 `<code translate="no">offset</code>` 後剩餘的候選項數量少於此數值，Milvus 僅保留現有候選項，且不會檢索額外的實體。</p>
 <h2 id="Built-in-expressions" class="common-anchor-header">內建表達式<button data-href="#Built-in-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -378,7 +378,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">將每個輸入值乘以其在「<code translate="no">weights</code> 」中的對應權重，並將各積相加。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> 此功能僅在「<code translate="no">mode=&quot;weighted&quot;</code> 」模式下（每個輸入值對應一個數值權重，且權重順序與輸入值相符）才為必選，在其他所有模式下則被拒用。權重用以表達相對重要性，而不會對輸入範圍進行歸一化——有關距離與相似度分數的語義，請參閱「<a href="/docs/zh-hant/metric.md">度量類型」</a>。</p>
+<p><code translate="no">weights</code> 此功能僅在「<code translate="no">mode=&quot;weighted&quot;</code> 」模式下（每個輸入值對應一個數值權重，且權重順序與輸入值相符）為必選項目，在其他所有模式下則被拒收。權重用以表達相對重要性，而不會對輸入範圍進行歸一化——有關距離與相似度分數的語義，請參閱「<a href="/docs/zh-hant/metric.md">度量類型」</a>。</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -394,7 +394,7 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> 將<code translate="no">FLOAT</code> （32 位元浮點數）輸入欄位四捨五入至<code translate="no">decimal</code> 位小數，並輸出<code translate="no">FLOAT</code> 數值。不接受<code translate="no">DOUBLE</code> 及整數輸入。NULL 值仍維持為 NULL。</p>
+    </button></h3><p><code translate="no">fn.round_decimal(value, *, decimal)</code> 將<code translate="no">FLOAT</code> （32 位元浮點數）輸入欄位四捨五入至<code translate="no">decimal</code> 位小數，並輸出<code translate="no">FLOAT</code> 值。不接受<code translate="no">DOUBLE</code> 及整數輸入。NULL 值仍保持為 NULL。</p>
 <pre><code translate="no" class="language-python">rounding_chain = FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;rounded_scores&quot;</span>)
 rounding_chain.<span class="hljs-built_in">map</span>(
     output=<span class="hljs-string">&quot;$score&quot;</span>,
@@ -441,7 +441,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tbody>
 <tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">是</td><td style="text-align:left"><code translate="no">col(...)</code> 引用一個<code translate="no">VARCHAR</code> 文字欄位。</td></tr>
 <tr><td style="text-align:left"><code translate="no">queries</code></td><td style="text-align:left">是</td><td style="text-align:left">由非空查詢字串組成的非空清單。該清單的長度必須與搜尋請求中的查詢向量（<code translate="no">nq</code> ）數量相符。</td></tr>
-<tr><td style="text-align:left"><code translate="no">provider</code> 以及提供者選項</td><td style="text-align:left">是</td><td style="text-align:left">轉發至已配置提供者（<code translate="no">vllm</code> 、<code translate="no">tei</code> 、<code translate="no">siliconflow</code> 、<code translate="no">cohere</code> 、<code translate="no">voyageai</code> 、<code translate="no">ali</code> 或<code translate="no">huggingface</code> ）的外部重新排序提供者參數。有關提供者選項及憑證，請參閱《<a href="/docs/zh-hant/model-ranker-overview.md">模型排名器概覽》</a>。</td></tr>
+<tr><td style="text-align:left"><code translate="no">provider</code> 以及提供者選項</td><td style="text-align:left">是</td><td style="text-align:left">轉發至已配置提供者的外部重新排序提供者參數（<code translate="no">vllm</code> 、<code translate="no">tei</code> 、<code translate="no">siliconflow</code> 、<code translate="no">cohere</code> 、<code translate="no">voyageai</code> 、<code translate="no">ali</code> 或<code translate="no">huggingface</code> ）。有關提供者選項和憑證，請參閱《<a href="/docs/zh-hant/model-ranker-overview.md">模型排序器概述》</a>。</td></tr>
 </tbody>
 </table>
 <h3 id="fnxgboost" class="common-anchor-header"><code translate="no">fn.xgboost</code><button data-href="#fnxgboost" class="anchor-icon" translate="no">
@@ -475,9 +475,9 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><th style="text-align:left">參數</th><th style="text-align:left">必填</th><th style="text-align:left">限制與行為</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">是</td><td style="text-align:left">一個或多個位置型<code translate="no">col(...)</code> 數值特徵輸入，其數量與順序須與已訓練的UBJ模型之特徵數量及順序相符。不支援字面量參數。</td></tr>
+<tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">是</td><td style="text-align:left">一個或多個位置型<code translate="no">col(...)</code> 數值特徵輸入，其數量與順序須與已訓練的UBJ模型特徵相符。不支援字面值參數。</td></tr>
 <tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">是</td><td style="text-align:left">指向 UBJ XGBoost 模型的已註冊檔案資源之非空名稱。</td></tr>
-<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">否</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> （套用受支援的模型目標轉換，例如<code translate="no">binary:logistic</code> 的 sigmoid，預設值）或<code translate="no">&quot;raw&quot;</code> （返回原始樹邊界）。</td></tr>
+<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">否</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> （套用受支援的模型目標轉換，例如<code translate="no">binary:logistic</code> 的 sigmoid，此為預設值）或<code translate="no">&quot;raw&quot;</code> （返回原始樹邊界）。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">fn.xgboost</code> 由於 Proxy 不會同步檔案資源，因此此功能在 L2 層級不可用。</p>
@@ -496,7 +496,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>所宣告的階段會控制允許哪些運算子與表達式、鏈能看到哪些候選作用域，以及 Milvus 是否會套用自動尾隨運算。關於如何在 L0、L1 和 L2 之間進行選擇的概念性指引，請參閱《<a href="/docs/zh-hant/function-chain-overview.md">函數鏈概述》</a>。</p>
+    </button></h2><p>宣告的階段會控制允許哪些運算子與表達式、鏈能看到哪些候選作用域，以及 Milvus 是否會套用自動尾隨運算。關於如何在 L0、L1 和 L2 之間進行選擇的概念性指引，請參閱《<a href="/docs/zh-hant/function-chain-overview.md">函數鏈概覽》</a>。</p>
 <h3 id="Stage-capability-matrix" class="common-anchor-header">階段功能對照表<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -519,7 +519,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left">一般搜尋</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">依<code translate="no">$score</code> DESC、<code translate="no">$id</code> ASC 自動排序。</td></tr>
-<tr><td style="text-align:left">一般搜尋</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>,<code translate="no">sort</code>,<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">在所有 L1 運算完成後，依<code translate="no">$score</code> DESC、<code translate="no">$id</code> ASC 自動排序。</td></tr>
+<tr><td style="text-align:left">一般搜尋</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>,<code translate="no">sort</code>,<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">在所有 L1 運算完成後，依<code translate="no">$score</code> 降序、<code translate="no">$id</code> 升序自動排序。</td></tr>
 <tr><td style="text-align:left">普通搜尋</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>,<code translate="no">sort</code>,<code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">不進行自動<code translate="no">sort</code> 或<code translate="no">limit</code> 排序。</td></tr>
 <tr><td style="text-align:left">混合搜尋（依<code translate="no">AnnSearchRequest</code> ）</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">在該子搜尋中，依<code translate="no">$score</code> DESC自動排序，並依<code translate="no">$id</code> ASC排序。</td></tr>
 <tr><td style="text-align:left">混合搜尋（依據<code translate="no">AnnSearchRequest</code> ）</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>，<code translate="no">sort</code> ，<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">在該子搜尋中，自動依<code translate="no">$score</code> 降序（DESC）及<code translate="no">$id</code> 升序（ASC）排序。</td></tr>
@@ -542,11 +542,11 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: 在每個 QueryNode 內針對各區段執行，且在進行本地區段縮減之前執行。由於 Milvus 會在 L0 階段後，自動將各區段的候選項依<code translate="no">$score</code> 降序排序（若出現平手則以<code translate="no">$id</code> 升序破局），因此重寫<code translate="no">$score</code> 會改變哪些候選項能通過區段縮減。<code translate="no">sort</code> 和<code translate="no">limit</code> 會在 L0 階段被拒絕。</li>
-<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>：在每個 QueryNode 上執行，時間點位於本地區段縮減之後、將候選項回傳上游之前。使用者自訂的<code translate="no">sort</code> 和<code translate="no">limit</code> 會在該 QueryNode 上本地執行——被 L1<code translate="no">limit</code> 移除的候選項無法進入上游縮減或 L2——隨後 Milvus 會透過<code translate="no">$score</code> 降序及<code translate="no">$id</code> 升序對存活的候選項進行正規化，然後將其回傳上游。</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: 在每個 QueryNode 內針對各區段執行，時間點位於本地區段縮減之前。由於 Milvus 會在 L0 階段後，自動將各區段的候選項依<code translate="no">$score</code> 降序排序（若出現並列則以<code translate="no">$id</code> 升序破局），因此重寫<code translate="no">$score</code> 會改變哪些候選項能通過區段縮減。<code translate="no">sort</code> 和<code translate="no">limit</code> 會在 L0 階段被拒絕。</li>
+<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>：在每個 QueryNode 上執行，時間點位於本地區段縮減之後、將候選結果回傳上游之前。使用者定義的<code translate="no">sort</code> 和<code translate="no">limit</code> 會在該 QueryNode 上本地執行——被 L1<code translate="no">limit</code> 移除的候選結果無法進入上游縮減或 L2——隨後 Milvus 會透過<code translate="no">$score</code> 降序及<code translate="no">$id</code> 升序對存活的候選結果進行正規化，然後將其回傳上游。</li>
 <li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>：在跨 QueryNode 縮減後（以及在混合搜尋中執行<code translate="no">merge</code> 之後）於 Proxy 中執行。在一般搜尋中，Milvus 不會附加隱含的<code translate="no">sort</code> 或<code translate="no">limit</code> ；請在重寫<code translate="no">$score</code> 後添加顯式的<code translate="no">sort</code> ，以便重寫後的分數決定回應順序。</li>
 </ul>
-<p>中間變數的作用域嚴格限於其所屬的鏈。它們不會跨越階段（<code translate="no">L0 → L1 → L2</code> ）、跨越混合子搜尋，也不會從子搜尋傳入頂層的混合 L2 鏈。</p>
+<p>中間變數的作用域嚴格限於其所屬的鏈。它們不會跨越各階段（<code translate="no">L0 → L1 → L2</code> ）、跨越混合子搜尋，也不會從子搜尋傳遞至頂層的混合 L2 鏈。</p>
 <h2 id="Compatibility-and-limits" class="common-anchor-header">相容性與限制<button data-href="#Compatibility-and-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

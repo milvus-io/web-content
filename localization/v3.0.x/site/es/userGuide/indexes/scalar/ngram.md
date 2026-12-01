@@ -105,7 +105,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La descomposición en N-gramas se basa en caracteres, es independiente del idioma e incluye espacios en blanco y signos de puntuación. Conserva las mayúsculas y minúsculas. Los rangos de gram más amplios producen más gram y índices más grandes; considera <a href="/docs/es/mmap.md">el uso de mmap</a> para listas de posting grandes cuando la memoria sea escasa.</p>
+    </button></h3><p>La descomposición en N-gramas se basa en caracteres, es independiente del idioma e incluye espacios en blanco y signos de puntuación. Mantiene las mayúsculas y minúsculas. Los rangos de gramas más amplios producen más gramas e índices más grandes; considera el uso de <a href="/docs/es/mmap.md">mmap</a> para listas de posting grandes cuando la memoria sea escasa. Para cargas de trabajo que utilicen exclusivamente « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 o posterior), en las que sea importante la coincidencia exacta de « <code translate="no">LIKE</code> » anclados sin necesidad de volver a comprobar los candidatos, compara <a href="/docs/es/fmindex.md">con FMINDEX</a>.</p>
 <div class="alert note">
 <p>Los patrones de expresiones regulares sin literales fijos, como <code translate="no">[a-z]+</code>, pueden recurrir al escaneo. Los patrones que no distinguen entre mayúsculas y minúsculas con <code translate="no">(?i)</code> también pueden omitir la optimización de <code translate="no">NGRAM</code>. La verificación de candidatos utiliza el patrón RE2 completo, conservando los resultados de coincidencia de la expresión regular.</p>
 </div>
@@ -125,10 +125,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Para obtener una estimación aproximada de la memoria cargada, utilice <code translate="no">S</code> bytes, donde <code translate="no">S</code> es el tamaño del índice creado antes de la compresión de almacenamiento. Obtenga <code translate="no">S</code> creando el índice a partir de datos representativos; el tamaño del texto sin procesar no es un sustituto válido. Los rangos de gramas y la distribución de los datos afectan al tamaño del índice creado.</p>
-<p>Estas estimaciones aproximadas abarcan la memoria del índice cargado con el mapeo de memoria desactivado. Cálcalas por segmento y, a continuación, suma los valores de los segmentos cargados y las réplicas.</p>
+<p>Estas estimaciones aproximadas abarcan la memoria del índice cargado con el mapeo de memoria desactivado. Cálcalas por segmento y, a continuación, súmalas entre los segmentos cargados y las réplicas.</p>
 <div class="alert note">
 <blockquote>
-<p>Prevé memoria adicional para los datos de los campos cargados, los índices vectoriales, la sobrecarga de las colecciones y los índices, y las asignaciones temporales. Valida los resultados con datos y consultas representativos; las matrices, el formato JSON, los formatos de índice más antiguos y el mapeo de memoria requieren mediciones independientes.</p>
+<p>Prevé memoria adicional para los datos de los campos cargados, los índices vectoriales, la sobrecarga de las colecciones y los índices, y las asignaciones temporales. Valida los resultados con datos y consultas representativos; las matrices, el formato JSON, los formatos de índice más antiguos y el mapeo de memoria requieren mediciones por separado.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -197,7 +197,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puedes crear un índice NGRAM en un campo <code translate="no">VARCHAR</code> o en una ruta específica dentro de un campo <code translate="no">JSON</code>. Especifica tanto <code translate="no">min_gram</code> como <code translate="no">max_gram</code> como números enteros positivos, con <code translate="no">min_gram &lt;= max_gram</code>.</p>
+    </button></h2><p>Puedes crear un índice NGRAM en un campo <code translate="no">VARCHAR</code> o en una ruta específica dentro de un campo <code translate="no">JSON</code>. Especifica tanto <code translate="no">min_gram</code> como <code translate="no">max_gram</code> como enteros positivos, con <code translate="no">min_gram &lt;= max_gram</code>.</p>
 <p>Los parámetros controlan las secuencias de caracteres indexadas. Reconstruye el índice para modificarlas:</p>
 <table>
 <thead>

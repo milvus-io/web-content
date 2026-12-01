@@ -356,7 +356,7 @@ schema := entity.NewSchema().
 <p>En este caso, el propietario del depósito debe crear un rol de IAM que</p>
 <ul>
 <li><p>asigne <code translate="no">AmazonS3FullAccess</code> o una política más detallada para el acceso al depósito.</p></li>
-<li><p>Incluya una política « <code translate="no">sts:ExternalId</code> » definida por el propio usuario en el campo «Condición» de la política de confianza del rol.</p></li>
+<li><p>Incluya una « <code translate="no">sts:ExternalId</code> » definida por el propio usuario en el campo «Condición» de la política de confianza del rol.</p></li>
 </ul>
 <p>A continuación, el propietario del bucket deberá facilitarte el ARN del rol de IAM y el ID externo para que puedas llamar a <code translate="no">sts:AssumeRole</code> con esos valores y asumir el rol de IAM.</p>
 <p>A continuación se muestra un ejemplo de política de permisos que debe adjuntarse al rol de IAM con los permisos permitidos. Puede adaptarla a sus necesidades.</p>
@@ -425,7 +425,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.cloud_provider</code></p></td>
-     <td><p>ID del proveedor de nube</p></td>
+     <td><p>ID del proveedor de la nube</p></td>
      <td><p><code translate="no">aws</code></p></td>
    </tr>
    <tr>
@@ -575,6 +575,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>Además de los campos de nivel superior, una colección externa puede incluir campos StructArray cuyos elementos se leen de una columna Struct o de una lista de Structs en la fuente de datos externa. Para obtener más información, consulta <a href="/docs/es/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">«Utilizar un campo StructArray en una colección externa</a>».</li>
+<li>El campo dinámico solo está disponible en colecciones externas que utilicen el formato « <code translate="no">milvus-table</code> », en el que la columna oculta « <code translate="no">$meta</code> » la proporciona la instantánea de origen. La activación del campo dinámico en una colección externa con cualquier otro formato fallará. Para obtener más información, consulta <a href="/docs/es/enable-dynamic-field.md">«Habilitar el campo dinámico</a>».</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Paso 3: Crear una colección<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -590,7 +596,7 @@ schema = schema.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Tras añadir todos los campos al esquema, puedes crear la colección externa.</p>
+    </button></h2><p>Una vez añadidos todos los campos al esquema, puede crear la colección externa.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -685,7 +691,7 @@ err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puedes crear índices para los campos de la colección externa tal y como se hace en las colecciones gestionadas.</p>
+    </button></h2><p>Puede crear índices para los campos de las colecciones externas tal y como se hace en las colecciones gestionadas.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -938,6 +944,6 @@ jobID := refreshResult.JobID
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una vez que hayas actualizado la colección externa, puedes cargarla y liberarla, así como realizar búsquedas de similitud y consultas en la colección externa tal y como lo harías en cualquier colección gestionada, salvo que las colecciones de una base de datos para computación bajo demanda deben estar asociadas a un clúster bajo demanda para poder realizar búsquedas y consultas.</p>
+    </button></h2><p>Una vez que haya actualizado la colección externa, puede cargarla y liberarla, así como realizar búsquedas de similitud y consultas en la colección externa tal y como lo haría en cualquier colección gestionada, con la salvedad de que las colecciones de una base de datos para computación bajo demanda deben estar asociadas a un clúster bajo demanda para poder realizar búsquedas y consultas.</p>
 <p>Antes de realizar operaciones DQL, como búsquedas, consultas, recuperaciones y búsquedas híbridas, debe crear una sesión para asociar los recursos de computación de un clúster bajo demanda.</p>
 <p>Si posteriormente la fuente de datos externa contiene otro campo que desee exponer en Milvus, añada un campo al esquema de la colección externa y actualice de nuevo la colección externa. Para obtener más información, consulte <a href="/docs/es/alter-external-collection-schema.md">«Modificar el esquema de una colección externa</a>».</p>

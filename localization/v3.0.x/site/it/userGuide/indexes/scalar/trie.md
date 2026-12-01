@@ -3,7 +3,7 @@ id: trie.md
 title: TRIE
 summary: >-
   Utilizza TRIE per velocizzare le ricerche esatte di stringhe e i filtri per
-  prefissi sui campi VARCHAR.
+  prefisso sui campi VARCHAR.
 ---
 <h1 id="TRIE" class="common-anchor-header">TRIE<button data-href="#TRIE" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -82,7 +82,7 @@ summary: >-
 </tbody>
 </table>
 <p>Per la sintassi delle espressioni, consultare <a href="/docs/it/basic-operators.md">Operatori di base</a> e <a href="/docs/it/pattern-matching.md">corrispondenza dei pattern</a>.</p>
-<p>La valutazione dell'intervallo può interessare più stringhe indicizzate. Anche i modelli di suffisso, sottostringa, <code translate="no">LIKE</code> generale e regex possono essere valutati rispetto alle stringhe indicizzate, ma potrebbero richiedere l'analisi di molti valori distinti. Per i carichi di lavoro relativi a sottostringhe o regex, confrontare <a href="/docs/it/ngram.md">NGRAM</a> utilizzando le sue regole di idoneità dei modelli.</p>
+<p>La valutazione dell'intervallo può interessare più stringhe indicizzate. Anche i modelli di suffisso, sottostringa, <code translate="no">LIKE</code> generale e regex possono essere valutati rispetto alle stringhe indicizzate, ma potrebbero richiedere l'analisi di molti valori distinti. Per i carichi di lavoro relativi a sottostringhe o regex, confrontare <a href="/docs/it/fmindex.md">FMINDEX</a> e <a href="/docs/it/ngram.md">NGRAM</a> utilizzando le rispettive regole di idoneità dei modelli.</p>
 <p><a id="Best-practices"></a></p>
 <p>Confrontare la latenza delle query con lunghezze di stringa, prefissi e conteggi dei risultati rappresentativi.</p>
 <p><a id="Usage-notes"></a></p>
@@ -109,7 +109,7 @@ summary: >-
       </svg>
     </button></h3><p><details>
 <summary><strong>Visualizza il processo di ricerca nell’albero dei prefissi</strong></summary></p>
-<p>Durante la creazione dell’indice, Milvus inserisce le stringhe in un albero dei prefissi e lo salva in modo permanente. I caratteri vengono memorizzati lungo i bordi, i prefissi condivisi vengono memorizzati una sola volta e ogni nodo terminale registra gli ID delle entità associati a quella stringa.</p>
+<p>Durante la creazione dell’indice, Milvus inserisce le stringhe in un albero dei prefissi e lo salva in modo permanente. I caratteri vengono memorizzati lungo gli archi, i prefissi condivisi vengono memorizzati una sola volta e ogni nodo terminale registra gli ID delle entità associati a quella stringa.</p>
 <p>Per verificare l’uguaglianza, si percorre l’albero fino al nodo terminale della stringa esatta. Per un prefisso, si individua il nodo del prefisso e si raccolgono gli ID dal suo sottoalbero. L’esecutore della query riceve gli ID delle entità corrispondenti.</p>
 <p>La percorrenza fino al nodo della stringa o del prefisso dipende dalla lunghezza del pattern; il ritorno delle corrispondenze richiede inoltre la raccolta degli ID delle entità associate.</p>
 <p></details></p>

@@ -67,7 +67,7 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TRIE</code> 索引可協助評估<code translate="no">VARCHAR</code> 欄位上的以下條件。以下表達式僅供參考：</p>
+    </button></h3><p><code translate="no">TRIE</code> 索引可協助評估<code translate="no">VARCHAR</code> 欄位上的以下條件。以下表達式僅供示例：</p>
 <table>
 <thead>
 <tr><th>可使用此索引的篩選條件</th><th>範例表達式</th></tr>
@@ -80,9 +80,9 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
 </tbody>
 </table>
 <p>有關表達式語法，請參閱《<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>與<a href="/docs/zh-hant/pattern-matching.md">模式匹配</a>》。</p>
-<p>範圍評估可能會遍歷多個索引字串。後綴、子字串、一般<code translate="no">LIKE</code> 以及正規表達式模式亦可針對索引字串進行評估，但這些操作可能需要遍歷許多不同的值。對於子字串或正規表達式工作負載，請根據其模式適用性規則比較<a href="/docs/zh-hant/ngram.md">NGRAM</a>。</p>
+<p>範圍評估可能會遍歷多個索引字串。後綴、子字串、一般<code translate="no">LIKE</code> 以及正規表達式模式亦可針對索引字串進行評估，但這些操作可能需要遍歷許多不同的值。對於子字串或正規表達式工作負載，請根據其模式適用性規則比較<a href="/docs/zh-hant/fmindex.md">FMINDEX</a>與<a href="/docs/zh-hant/ngram.md">NGRAM</a>。</p>
 <p><a id="Best-practices"></a></p>
-<p>請以具代表性的字串長度、前綴及結果計數來比較查詢延遲。</p>
+<p>請根據具代表性的字串長度、前綴及結果計數，比較查詢延遲。</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
@@ -107,9 +107,9 @@ summary: 使用 TRIE 來加速 VARCHAR 欄位上的精確字串查詢與前綴�
       </svg>
     </button></h3><p><details>
 <summary><strong>檢視前綴樹的查詢流程</strong></summary></p>
-<p>在建立索引時，Milvus 會將字串插入前綴樹並將其儲存。字元沿邊緣儲存，共用前綴僅儲存一次，而每個終端節點則記錄與該字串對應的實體 ID。</p>
-<p>若進行等值比對，則遍歷樹結構至該字串的終端節點；若為前綴比對，則尋找前綴節點並從其子樹中收集 ID。查詢執行器會接收匹配的實體 ID。</p>
-<p>是否遍歷至字串或前綴節點取決於模式長度；返回匹配結果時，亦需收集相關的實體 ID。</p>
+<p>在建立索引時，Milvus 會將字串插入前綴樹並將其儲存下來。字元沿著邊儲存，共用前綴僅儲存一次，而每個終端節點則記錄與該字串相關的實體 ID。</p>
+<p>若進行等值比對，則遍歷樹結構至該字串的終端節點；若為前綴比對，則尋找前綴節點並從其子樹中收集 ID。查詢執行器將接收匹配的實體 ID。</p>
+<p>是否遍歷至字串或前綴節點取決於模式長度；返回匹配結果時，還需收集相關的實體 ID。</p>
 <p></details></p>
 <h2 id="Create-a-TRIE-index" class="common-anchor-header">建立 TRIE 索引<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">
       <svg translate="no"

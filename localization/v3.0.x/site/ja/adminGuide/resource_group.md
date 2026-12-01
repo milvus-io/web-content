@@ -35,7 +35,7 @@ title: リソースグループの管理
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>リソースグループには、Milvusクラスタ内のクエリノードの一部またはすべてを含めることができます。 リソースグループ間のクエリノードの割り当て方法は、ご自身の環境に最も適した方法に基づいて決定します。たとえば、複数のコレクションが存在するシナリオでは、各リソースグループに適切な数のクエリノードを割り当て、コレクションを異なるリソースグループにロードすることで、各コレクション内の操作が他のコレクションの操作から物理的に独立するようにすることができます。</p>
+    </button></h2><p>リソースグループには、Milvusクラスタ内のクエリノードの一部またはすべてを含めることができます。 リソースグループ間のクエリノードの割り当て方法は、ご自身の環境に最も適した方法に基づいて決定します。たとえば、複数のコレクションが存在するシナリオでは、各リソースグループに適切な数のクエリノードを割り当て、コレクションを異なるリソースグループにロードすることで、各コレクション内の操作を他のコレクションの操作から物理的に独立させることができます。</p>
 <p>なお、Milvus インスタンスは起動時にすべてのクエリノードを格納するためのデフォルトのリソースグループを維持しており、その名前は<strong>__default_resource_group</strong> となっています。</p>
 <p>バージョン 2.4.1 以降、Milvus は宣言型リソースグループ API を提供しており、旧リソースグループ API は非推奨となっています。新しい宣言型 API により、ユーザーは冪等性を実現し、クラウドネイティブ環境での二次開発をより容易に行うことができます。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">リソースグループの概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
@@ -71,7 +71,7 @@ title: リソースグループの管理
 <p>ただし、以下の場合は例外となります：</p>
 <ul>
 <li>Milvusクラスタ内のクエリノード数が不足している場合、すなわち<code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> の場合、常に十分なクエリノードを持たないリソースグループが存在することになります。</li>
-<li>Milvusクラスタ内のクエリノード数が過剰な場合、すなわち<code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code> の場合、冗長なクエリノードは常に<strong>最初に__default_resource_groupに</strong>配置されます。</li>
+<li>Milvusクラスタ内のクエリノード数が過剰な場合、すなわち<code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code> の場合、冗長なクエリノードは常にまず<strong>__default_resource_groupに</strong>配置されます。</li>
 </ul>
 <p>もちろん、クラスタ内のクエリノード数が変化した場合、Milvusは最終的な条件を満たすよう継続的に調整を試みます。したがって、まずリソースグループの設定変更を適用し、その後でクエリノードのスケーリングを実行することができます。</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">宣言型APIを使用したリソースグループの管理<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
@@ -90,11 +90,11 @@ title: リソースグループの管理
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>このページにあるすべてのコードサンプルは PyMilvus 3.0.3 に基づいています。実行する前に、PyMilvus を最新バージョンにアップグレードしてください。</p>
+<p>このページにあるすべてのコードサンプルは PyMilvus 3.0.4 に基づいています。実行する前に、PyMilvus を最新バージョンにアップグレードしてください。</p>
 </div>
 <ol>
 <li><p>リソースグループを作成します。</p>
-<p>リソースグループを作成するには、Milvusインスタンスに接続した後、以下のコマンドを実行します。以下のスニペットでは、<code translate="no">default</code> が Milvus 接続のエイリアスであると仮定しています。</p>
+<p>リソースグループを作成するには、Milvusインスタンスに接続した後、以下のコマンドを実行します。以下のスニペットでは、<code translate="no">default</code> がMilvus接続のエイリアスであることを前提としています。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> pymilvus
 
 <span class="hljs-comment"># A resource group name should be a string of 1 to 255 characters, starting with a letter or an underscore (_) and containing only numbers, letters, and underscores (_).</span>
@@ -113,7 +113,7 @@ node_num = <span class="hljs-number">0</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>リソースグループの一覧を表示します。</p>
 <p>リソースグループを作成すると、リソースグループの一覧に表示されます。</p>
-<p>Milvusインスタンス内のリソースグループの一覧を表示するには、次のように操作します。</p>
+<p>Milvus インスタンス内のリソースグループの一覧を表示するには、次のように操作します。</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group list: <span class="hljs-subst">{rgs}</span>&quot;</span>)
 
@@ -231,7 +231,7 @@ except Exception:
         ></path>
       </svg>
     </button></h2><p>現在、Milvusはクラウドネイティブ環境において、独自にスケールインおよびスケールアウトを行うことはできません。しかし、<strong>Declarative Resource Group APIを</strong>コンテナオーケストレーションと組み合わせて使用することで、MilvusはQueryNodesのリソース分離と管理を容易に実現できます。
-以下に、クラウド環境におけるQueryNodesの管理に関するベストプラクティスを示します：</p>
+以下は、クラウド環境でQueryNodesを管理するためのベストプラクティスです：</p>
 <ol>
 <li><p>デフォルトでは、Milvusは<strong>__default_resource_group</strong>を作成します。このリソースグループは削除できず、すべてのコレクションのデフォルトのロード用リソースグループとしても機能し、冗長なQueryNodeは常にこのリソースグループに割り当てられます。 したがって、未使用のQueryNodeリソースを格納するための保留中のリソースグループを作成することで、QueryNodeリソースが<strong>__default_resource_group</strong>によって占有されるのを防ぐことができます。</p>
 <p>さらに、<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> という制約を厳格に適用することで、クラスター内でのQueryNodeの割り当てを正確に制御できます。現在、クラスター内にQueryNodeが1つしか存在しないと仮定して、クラスターを初期化してみましょう。

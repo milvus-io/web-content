@@ -76,10 +76,10 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بالتنزيل <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> وحفظه باسم docker-compose.yml يدويًّا، أو باستخدام الأمر التالي.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>قم بالتنزيل <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> وحفظه باسم docker-compose.yml يدويًّا، أو باستخدام الأمر التالي.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للتحقق من التنزيل، قارن ناتج الأمر التالي مع ملخص <code translate="no">sha256</code> المدرج لـ <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> في <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">صفحة الإصدار</a>:</p>
+<p>للتحقق من التنزيل، قارن ناتج الأمر التالي مع ملخص <code translate="no">sha256</code> المدرج لـ <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> في <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">صفحة الإصدار</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>يمكنك تغيير أجهزة GPU المخصصة لـ Milvus في قسم <code translate="no">deploy</code> الخاص بخدمة <code translate="no">standalone</code> في ملف YAML على النحو التالي:</p>
@@ -240,7 +240,7 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
 <li><a href="/docs/ar/single-vector-search.md">البحث أحادي المتجه</a></li>
 <li><a href="/docs/ar/multi-vector-search.md">البحث المختلط</a></li>
 </ul></li>
-<li><p><a href="/docs/ar/upgrade_milvus_standalone-docker.md">قم بترقية Milvus Standalone باستخدام Docker Compose</a>. تعرض تلك الصفحة علامة صورة وحدة المعالجة المركزية (CPU). بالنسبة لنشر وحدة معالجة الرسومات (GPU) هذا، احتفظ باللاحقة <code translate="no">-gpu</code> (<code translate="no">milvusdb/milvus:v3.0.5-gpu</code>) واحتفظ بإعدادات <code translate="no">deploy</code> و <code translate="no">user.yaml</code>.</p></li>
+<li><p><a href="/docs/ar/upgrade_milvus_standalone-docker.md">قم بترقية Milvus Standalone باستخدام Docker Compose</a>. تعرض تلك الصفحة علامة صورة وحدة المعالجة المركزية (CPU). بالنسبة لنشر وحدة معالجة الرسومات (GPU) هذا، احتفظ باللاحقة <code translate="no">-gpu</code> (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) واحتفظ بإعدادات <code translate="no">deploy</code> و <code translate="no">user.yaml</code>.</p></li>
 <li><p><a href="/docs/ar/scaleout.md">قم بتوسيع نطاق مجموعة Milvus</a> على Kubernetes. يستخدم هذا الإجراء Helm ولا ينطبق على عملية النشر هذه باستخدام Docker.</p></li>
 <li><p>نشر مجموعة Milvus الخاصة بك على السحابة:</p>
 <ul>

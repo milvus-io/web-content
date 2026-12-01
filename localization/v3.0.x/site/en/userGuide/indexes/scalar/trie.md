@@ -82,7 +82,7 @@ summary: >-
 </tbody>
 </table>
 <p>For expression syntax, see <a href="/docs/basic-operators.md">Basic Operators</a> and <a href="/docs/pattern-matching.md">Pattern Matching</a>.</p>
-<p>Range evaluation may visit multiple indexed strings. Suffix, substring, general <code translate="no">LIKE</code>, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare <a href="/docs/ngram.md">NGRAM</a> using its pattern eligibility rules.</p>
+<p>Range evaluation may visit multiple indexed strings. Suffix, substring, general <code translate="no">LIKE</code>, and regex patterns can also be evaluated against the indexed strings, but they may require visiting many distinct values. For substring or regex workloads, compare <a href="/docs/fmindex.md">FMINDEX</a> and <a href="/docs/ngram.md">NGRAM</a> using their pattern eligibility rules.</p>
 <p><a id="Best-practices"></a></p>
 <p>Compare query latency with representative string lengths, prefixes, and result counts.</p>
 <p><a id="Usage-notes"></a></p>

@@ -82,7 +82,7 @@ summary: VARCHAR 필드 및 JSON 문자열 경로에 대해 LIKE 및 적용 가�
 </tbody>
 </table>
 <p>인덱싱된 JSON 문자열 경로의 경우, <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code> 와 같이 표현식 내에서 해당 경로를 사용합니다. LIKE 예제 및 <a href="/docs/ko/pattern-matching.md#Common-regex-patterns">정규식 예제는</a> <a href="/docs/ko/pattern-matching.md#Common-LIKE-patterns">‘패턴 매칭’을</a> 참조하십시오.</p>
-<p>적합한 리터럴이 없는 경우, Milvus는 데이터를 스캔합니다. <code translate="no">NGRAM</code> 는 직접적인 등가, 멤버십 또는 범위 조회가 아닌 패턴 조회를 제공합니다. 이러한 규칙은 <a href="/docs/ko/pattern-matching.md#Accelerate-pattern-matching-with-indexes">쿼리 계획 단순화</a> 후에 적용됩니다.</p>
+<p>적합한 리터럴이 없는 경우, Milvus는 데이터를 스캔합니다. <code translate="no">NGRAM</code> 는 직접적인 등가, 멤버십 또는 범위 조회가 아닌 패턴 조회를 제공합니다. 이러한 규칙은 <a href="/docs/ko/pattern-matching.md#Accelerate-pattern-matching-with-indexes">쿼리 계획 단순화</a> 이후에 적용됩니다.</p>
 <div class="alert note">
 <blockquote>
 <p>이는 인덱스 기능일 뿐, 유효한 필터 표현식에 대한 제한 사항은 아닙니다. 공유 조회 제약 조건에 대해서는 <a href="/docs/ko/scalar_index.md#Filter-execution">‘스칼라 인덱스’를</a> 참조하십시오. <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> 및 NULL 테스트(<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>)에 대해서는 <a href="/docs/ko/basic-operators.md">‘기본 연산자’를</a> 참조하십시오.</p>
@@ -103,9 +103,9 @@ summary: VARCHAR 필드 및 JSON 문자열 경로에 대해 LIKE 및 적용 가�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>N-그램 분해는 문자 단위이며, 언어에 구애받지 않고 공백 및 구두점을 포함합니다. 대소문자를 구분합니다. 그램 범위가 넓을수록 더 많은 그램이 생성되고 인덱스 크기도 커집니다. 메모리가 부족한 경우 대규모 포스팅 리스트에는 <a href="/docs/ko/mmap.md">mmap을</a> 고려하십시오.</p>
+    </button></h3><p>N-그램 분해는 문자 단위이며, 언어에 구애받지 않고 공백 및 구두점을 포함합니다. 대소문자를 구분합니다. 그램 범위가 넓을수록 더 많은 그램이 생성되고 인덱스 크기도 커집니다. 메모리가 부족한 경우, 대규모 포스팅 리스트에는 <a href="/docs/ko/mmap.md">mmap을</a> 고려해 보십시오. 후보 재확인 없이 정확한 앵커 <code translate="no">LIKE</code> 매칭이 중요한 <code translate="no">VARCHAR</code> 전용 워크로드(Milvus 3.0.7 이상)의 경우, <a href="/docs/ko/fmindex.md">FMINDEX를</a> 비교해 보십시오.</p>
 <div class="alert note">
-<p><code translate="no">[a-z]+</code> 와 같이 고정 리터럴이 없는 정규 표현식 패턴은 스캐닝으로 대체될 수 있습니다. <code translate="no">(?i)</code> 와 같은 대소문자를 구분하지 않는 패턴도 <code translate="no">NGRAM</code> 최적화를 건너뛸 수 있습니다. 후보 검증은 전체 RE2 패턴을 사용하여 정규 표현식의 일치 결과를 보존합니다.</p>
+<p><code translate="no">[a-z]+</code> 와 같이 고정 리터럴이 없는 정규 표현식 패턴은 스캔 방식으로 대체될 수 있습니다. <code translate="no">(?i)</code> 가 포함된 대소문자 구분 없는 패턴도 <code translate="no">NGRAM</code> 최적화를 건너뛸 수 있습니다. 후보 검증은 전체 RE2 패턴을 사용하여 정규 표현식의 일치 결과를 유지합니다.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">메모리 고려 사항<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -126,7 +126,7 @@ summary: VARCHAR 필드 및 JSON 문자열 경로에 대해 LIKE 및 적용 가�
 <p>이러한 대략적인 추정치는 메모리 매핑이 비활성화된 상태에서 로드된 인덱스의 메모리 사용량을 다룹니다. 세그먼트별로 계산한 후, 로드된 세그먼트와 복제본 전체에 걸쳐 합산하십시오.</p>
 <div class="alert note">
 <blockquote>
-<p>로드된 필드 데이터, 벡터 인덱스, 컬렉션 및 인덱스 오버헤드, 임시 할당을 위해 추가 메모리를 확보하십시오. 대표적인 데이터와 쿼리를 사용하여 검증하십시오. 배열, JSON, 구형 인덱스 형식 및 메모리 매핑의 경우 별도의 측정이 필요합니다.</p>
+<p>로드된 필드 데이터, 벡터 인덱스, 컬렉션 및 인덱스 오버헤드, 임시 할당을 위해 추가 메모리를 확보하십시오. 대표적인 데이터와 쿼리를 사용하여 검증하십시오. 배열, JSON, 구형 인덱스 형식 및 메모리 매핑은 별도의 측정이 필요합니다.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -151,7 +151,7 @@ summary: VARCHAR 필드 및 JSON 문자열 경로에 대해 LIKE 및 적용 가�
 <summary><strong>구축 및 쿼리 프로세스 살펴보기</strong></summary></p>
 <p>n-그램은 서로 겹치는 문자 시퀀스입니다. <code translate="no">n=3</code> 을 사용하면, <code translate="no">&quot;Milvus&quot;</code> 은 <code translate="no">&quot;Mil&quot;</code>, <code translate="no">&quot;ilv&quot;</code>, <code translate="no">&quot;lvu&quot;</code>, <code translate="no">&quot;vus&quot;</code> 을 생성합니다.</p>
 <p><strong>1단계: 인덱스 구축</strong></p>
-<p>각 문자열에 대해, <code translate="no">min_gram</code> 부터 <code translate="no">max_gram</code> 까지(양쪽 끝 포함) 모든 길이의 그램을 생성합니다. <code translate="no">min_gram=2</code> 과 <code translate="no">max_gram=3</code> 의 경우, <code translate="no">&quot;AI database&quot;</code> 은 <code translate="no">AI</code>, <code translate="no">I_</code>, <code translate="no">_d</code>, <code translate="no">da</code> 과 같은 2-그램과 <code translate="no">AI_</code>, <code translate="no">I_d</code>, <code translate="no">_da</code>, <code translate="no">dat</code> 과 같은 3-그램을 생성합니다. 여기서 <code translate="no">_</code> 은 공백을 나타냅니다:</p>
+<p>각 문자열에 대해, <code translate="no">min_gram</code> 부터 <code translate="no">max_gram</code> 까지(양쪽 끝 포함) 모든 길이의 그램을 생성합니다. <code translate="no">min_gram=2</code> 와 <code translate="no">max_gram=3</code> 의 경우, <code translate="no">&quot;AI database&quot;</code> 는 <code translate="no">AI</code>, <code translate="no">I_</code>, <code translate="no">_d</code>, <code translate="no">da</code> 와 같은 2-그램과 <code translate="no">AI_</code>, <code translate="no">I_d</code>, <code translate="no">_da</code>, <code translate="no">dat</code> 와 같은 3-그램을 생성합니다. 여기서 <code translate="no">_</code> 는 공백을 나타냅니다:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" /> 
@@ -381,7 +381,7 @@ curl --request POST \
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>이 구성은 <code translate="no">text</code> 에 있는 각 문자열에 대해 2-그램과 3-그램을 생성하고, 이를 인버티드 인덱스에 저장합니다.</p>
+<p>이 구성은 <code translate="no">text</code> 에 있는 각 문자열에 대해 2-그램과 3-그램을 생성하고, 이를 역색인에 저장합니다.</p>
 <h3 id="Example-2-Create-on-a-JSON-path" class="common-anchor-header">예제 2: JSON 경로 기반 생성<button data-href="#Example-2-Create-on-a-JSON-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

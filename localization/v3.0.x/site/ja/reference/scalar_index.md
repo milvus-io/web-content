@@ -1,7 +1,7 @@
 ---
 id: scalar_index.md
 related_key: scalar_index
-summary: スカラーインデックスの型を比較し、フィールドの互換性を確認し、自動インデックス選択の仕組みを理解します。
+summary: スカラーインデックスの型を比較し、フィールドの互換性を確認し、自動インデックス選択について理解する。
 title: スカラーインデックス
 ---
 <h1 id="Scalar-Index" class="common-anchor-header">スカラーインデックス<button data-href="#Scalar-Index" class="anchor-icon" translate="no">
@@ -22,7 +22,7 @@ title: スカラーインデックス
     </button></h1><p>スカラーインデックスを使用すると、非ベクトル<a href="/docs/ja/boolean.md">フィールドのフィルタリングを</a>高速化できます。この概要を参照して、インデックスの選択、フィールドの互換性の確認、および自動選択の仕組みについて理解してください。</p>
 <p>頻繁に使用されるフィールドや、フィルタ処理に時間がかかるフィールドには、インデックスの作成を検討してください。インデックス作成リクエストに含める各フィールドについて、次の 2 つのオプションのいずれかを選択します。</p>
 <ul>
-<li><strong>インデックス・タイプを指定する：</strong>フィールドのデータ型およびフィルターと互換性のあるものを選択します。</li>
+<li><strong>インデックス・タイプを指定する：</strong>フィールドのデータ型およびフィルタと互換性のあるものを選択します。</li>
 <li><strong> <code translate="no">AUTOINDEX</code> を使用する：</strong> <code translate="no">index_type</code> を<code translate="no">AUTOINDEX</code> に設定し、Milvusにタイプを選定させます。「<a href="#AUTOINDEX-behavior">AUTOINDEXの動作</a>」を参照してください。</li>
 </ul>
 <h2 id="Index-types" class="common-anchor-header">インデックス・タイプ<button data-href="#Index-types" class="anchor-icon" translate="no">
@@ -53,14 +53,15 @@ title: スカラーインデックス
 <tr><td><a href="/docs/ja/bitmap.md">BITMAP</a></td><td>ステータスコードなど、異なる値が少ないフィールド。</td></tr>
 <tr><td><a href="/docs/ja/stl-sort.md">STL_SORT</a></td><td>値の検索および範囲フィルタ。</td></tr>
 <tr><td><a href="/docs/ja/trie.md">TRIE</a></td><td><code translate="no">VARCHAR</code> フィールドでの文字列の完全検索および接頭辞マッチング。</td></tr>
-<tr><td><a href="/docs/ja/ngram.md">NGRAM</a></td><td>LIKE および適用可能な正規表現フィルタ。</td></tr>
+<tr><td><a href="/docs/ja/ngram.md">NGRAM</a></td><td><code translate="no">VARCHAR</code> フィールドおよびJSON文字列パスに対するLIKEおよび対応する正規表現によるフィルタリング。</td></tr>
+<tr><td><a href="/docs/ja/fmindex.md">FMINDEX</a></td><td><code translate="no">VARCHAR</code> フィールドに対する完全なアンカー付きLIKEマッチングおよび適格な正規表現フィルター（Milvus 3.0.7以降）。</td></tr>
 <tr><td><a href="/docs/ja/rtree.md">RTREE</a></td><td><code translate="no">GEOMETRY</code> フィールドに対する空間フィルタ。</td></tr>
 </tbody>
 </table>
-<p>インデックスを作成する前に、以下のフィールド互換性表と、選択したインデックスのフィルタ対応状況を確認してください。</p>
+<p>インデックスを作成する前に、以下のフィールド互換性表および選択したインデックスのフィルタ対応状況を確認してください。</p>
 <p><details id="Filter-execution">
 <summary><strong>フィルタによるインデックスの使用方法</strong></summary></p>
-<p>インデックスは、条件を満たす式に対してのみ機能します。その他のフィルターはデータをスキャンします。算術演算やフィールド間の比較では、リテラル検索の高速化は継承されません。論理演算や NULL チェックについては、「<a href="/docs/ja/basic-operators.md">基本演算子</a>」を参照してください。</p>
+<p>インデックスは、条件を満たす式に対してのみ機能します。その他のフィルターはデータをスキャンします。フィールド間の算術演算および比較演算では、リテラル検索の高速化は継承されません。論理演算および NULL テストについては、「<a href="/docs/ja/basic-operators.md">基本演算子</a>」を参照してください。</p>
 <p></details></p>
 <p><a id="Choosing-a-scalar-index"></a></p>
 <h2 id="Supported-field-types" class="common-anchor-header">サポートされているフィールド型<button data-href="#Supported-field-types" class="anchor-icon" translate="no">
@@ -89,7 +90,7 @@ title: スカラーインデックス
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code></td><td>スカラーブール型フィールドは `<code translate="no">STL_SORT</code>` をサポートしていません。</td></tr>
 <tr><td><code translate="no">INT8</code>,<code translate="no">INT16</code>,<code translate="no">INT32</code>,<code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code>,<code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> は主キーフィールドでは使用できません。</td></tr>
 <tr><td><code translate="no">FLOAT</code>,<code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>,<code translate="no">STL_SORT</code></td><td>明示的な<code translate="no">BITMAP</code> は利用できません。</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, `<code translate="no">BITMAP</code>`、`<code translate="no">STL_SORT</code>`、`<code translate="no">TRIE</code>`、<code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> は主キーフィールドでは使用できません。<a href="#String-pattern-indexes">フィルタによるインデックス選択を</a>参照してください。</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code>,<code translate="no">STL_SORT</code>,<code translate="no">TRIE</code>,<code translate="no">NGRAM</code>,<code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> は主キーフィールドでは使用できません。<code translate="no">FMINDEX</code> を使用するには、Milvus 3.0.7 以降が必要です。<a href="#String-pattern-indexes">フィルタによるインデックス選択を</a>参照してください。</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>「<a href="/docs/ja/timestamptz-field.md">TIMESTAMPTZ フィールド</a>」を参照してください。</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td><a href="/docs/ja/rtree.md">RTREEを</a>参照してください。</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code></td><td>「<a href="/docs/ja/array_data_type.md#Array-index-support">配列インデックスのサポート」</a>を参照してください。</td></tr>
@@ -103,7 +104,7 @@ title: スカラーインデックス
 </table>
 <div class="alert note">
 <blockquote>
-<p><code translate="no">AUTOINDEX</code> を含むスカラーインデックスは、再帰的な ARRAY フィールドや、NULL 許容要素を持つ配列をサポートしていません。通常の配列フィルターに対する配列インデックスのサポートおよびサブフィールドのルールについては、<a href="/docs/ja/array_data_type.md#Array-index-support">「配列フィルターに対する配列インデックスのサポート」</a>および「<a href="/docs/ja/index-structarray-fields.md#Create-scalar-indexes">StructArray フィールドのインデックス</a>」を参照してください。</p>
+<p><code translate="no">AUTOINDEX</code> を含むスカラーインデックスは、再帰的な ARRAY フィールドや、NULL 許容要素を持つ配列をサポートしていません。通常の配列フィルターに対する<a href="/docs/ja/array_data_type.md#Array-index-support">配列インデックスのサポートおよび</a>サブフィールドのルールについては、<a href="/docs/ja/array_data_type.md#Array-index-support">「配列インデックスのサポート」</a>および「<a href="/docs/ja/index-structarray-fields.md#Create-scalar-indexes">StructArray フィールドのインデックス</a>」を参照してください。</p>
 </blockquote>
 </div>
 <p><details id="String-pattern-indexes">
@@ -114,16 +115,16 @@ title: スカラーインデックス
 <tr><th>フィルタリングの要件</th><th>インデックスガイドと条件</th></tr>
 </thead>
 <tbody>
-<tr><td>文字列の完全一致および接頭辞検索</td><td><a href="/docs/ja/trie.md#Queries-accelerated-by-TRIE">TRIE</a>、<a href="/docs/ja/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a>、または<a href="/docs/ja/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>。</td></tr>
+<tr><td>文字列の完全一致検索および接頭辞検索</td><td><a href="/docs/ja/trie.md#Queries-accelerated-by-TRIE">TRIE</a>、<a href="/docs/ja/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a>、または<a href="/docs/ja/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>。</td></tr>
 <tr><td>異なる文字列値が少数の場合</td><td><a href="/docs/ja/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; パターンは、インデックス付き値に対して評価されます。</td></tr>
-<tr><td>LIKE または、適切な固定リテラルを含む正規表現</td><td><code translate="no">VARCHAR</code> フィールドまたは JSON 文字列パスに対する<a href="/docs/ja/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a>。ただし、グラムの長さおよび再チェックの条件に従います。</td></tr>
-<tr><td>使用可能な固定リテラルを含まない正規表現</td><td>クエリはデータをスキャンするか、多数のインデックス付き値を評価する可能性があります。選択したインデックスの条件を確認してください。</td></tr>
+<tr><td>LIKE または、適切な固定リテラルを含む正規表現</td><td><code translate="no">VARCHAR</code> フィールドでの<a href="/docs/ja/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a>（Milvus 3.0.7 以降。再チェックなしの完全アンカー付き<code translate="no">LIKE</code> 、一般的な<code translate="no">LIKE</code> および正規表現の候補再チェック）、または<code translate="no">VARCHAR</code> フィールドおよび JSON 文字列パスでの<a href="/docs/ja/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a>（グラム長および再チェックの条件に従う）。</td></tr>
+<tr><td>使用可能な固定リテラルを含まない正規表現</td><td>クエリはデータをスキャンしたり、多くのインデックス付き値を評価したりする可能性があります。選択したインデックスの条件を確認してください。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">VARCHAR</code> に対する範囲指定では、文字列に数字が含まれている場合でも、文字列の順序が使用されます。インデックスの使用は、クエリのプランニング、抽出可能なリテラル、カーディナリティ、およびデータの分布によって異なります。プランニングのルールについては、<a href="/docs/ja/pattern-matching.md#Accelerate-pattern-matching-with-indexes">「パターンマッチング」</a>を参照してください。JSON 文字列パスについては、「<a href="/docs/ja/json-indexing.md">JSON インデックス</a>」のパスおよびキャストの要件を確認してください。</p>
+<p><code translate="no">VARCHAR</code> での範囲指定は、文字列に数字が含まれている場合でも文字列の順序に従います。インデックスの使用は、クエリプラン、抽出可能なリテラル、カーディナリティ、およびデータの分布によって異なります。プランニングのルールについては、<a href="/docs/ja/pattern-matching.md#Accelerate-pattern-matching-with-indexes">「パターンマッチング」</a>を参照してください。JSON 文字列パスの場合は、「<a href="/docs/ja/json-indexing.md">JSON インデックス</a>」のパスおよびキャストの要件を確認してください。</p>
 <p></details></p>
 <p><a id="How-AUTOINDEX-selects"></a></p>
-<h2 id="AUTOINDEX-behavior" class="common-anchor-header">AUTOINDEXの動作<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">
+<h2 id="AUTOINDEX-behavior" class="common-anchor-header">AUTOINDEX の動作<button data-href="#AUTOINDEX-behavior" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,10 +146,10 @@ title: スカラーインデックス
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code>,<code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">BITMAP</code></td></tr>
-<tr><td><code translate="no">INT8</code>,<code translate="no">INT16</code>,<code translate="no">INT32</code>,<code translate="no">INT64</code>,<code translate="no">FLOAT</code>,<code translate="no">DOUBLE</code>,<code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> 異なる値が100未満の場合；それ以外の場合は<code translate="no">STL_SORT</code> 。</td></tr>
+<tr><td><code translate="no">INT8</code>,<code translate="no">INT16</code>,<code translate="no">INT32</code>,<code translate="no">INT64</code>,<code translate="no">FLOAT</code>,<code translate="no">DOUBLE</code>,<code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> 異なる値が100個未満の場合；それ以外の場合は<code translate="no">STL_SORT</code> 。</td></tr>
 <tr><td><code translate="no">ARRAY</code> <code translate="no">element_type</code> は、 、 、 、 、 、 、または<code translate="no">INT8</code> <code translate="no">INT16</code> <code translate="no">INT32</code> <code translate="no">INT64</code> <code translate="no">FLOAT</code> <code translate="no">DOUBLE</code> <code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> 異なる要素が100個未満の場合。それ以外の場合は<code translate="no">INVERTED</code> 。</td></tr>
 <tr><td><code translate="no">JSON</code> パスは、<code translate="no">BOOL</code> 、<code translate="no">DOUBLE</code> 、または<code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code> 3.0 ではデフォルトで `xml-ph-0000@deepl.internal` に変換されます。<a href="/docs/ja/json-indexing.md#Index-requirements">JSON オプトイン設定</a>を有効にすると、上記のスカラービットマップ／ソート済み戦略が有効になります。</td></tr>
-<tr><td><code translate="no">JSON</code> <code translate="no">ARRAY_BOOL</code> 、 、または<code translate="no">ARRAY_DOUBLE</code> <code translate="no">ARRAY_VARCHAR</code></td><td>明示的に `<code translate="no">INVERTED</code>` を使用してください。デフォルトの 3.0.6 マッピングでは、これらのキャストに対する自動選択は拒否されます。</td></tr>
+<tr><td><code translate="no">JSON</code> <code translate="no">ARRAY_BOOL</code> 、 、または<code translate="no">ARRAY_DOUBLE</code> <code translate="no">ARRAY_VARCHAR</code></td><td>明示的に `<code translate="no">INVERTED</code>` を使用してください。3.0.6 のデフォルトのマッピングでは、これらのキャストに対する自動選択は拒否されます。</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td></tr>
 <tr><td><code translate="no">TEXT</code></td><td>サポートされていません。</td></tr>
@@ -188,7 +189,7 @@ title: スカラーインデックス
 <p>次のタスクに適したガイドを選択してください：</p>
 <ul>
 <li><strong>インデックスの作成：</strong>パラメータや作成例については、<a href="#Index-types">インデックスガイド</a>を参照してください。</li>
-<li><strong>リソースの計画：</strong> <a href="/docs/ja/stl-sort.md#Memory-considerations">STL_SORT</a>、<a href="/docs/ja/bitmap.md#Memory-considerations">BITMAP</a>、<a href="/docs/ja/inverted.md#Memory-considerations">INVERTED</a>、<a href="/docs/ja/ngram.md#Memory-considerations">またはNGRAM</a>に関するメモリのガイダンスを参照してください。代表的なデータとフィルターを用いて、メモリ使用量、構築時間、クエリのレイテンシを比較してください。</li>
+<li><strong>リソースの計画：</strong> <a href="/docs/ja/stl-sort.md#Memory-considerations">STL_SORT</a>、<a href="/docs/ja/bitmap.md#Memory-considerations">BITMAP</a>、<a href="/docs/ja/inverted.md#Memory-considerations">INVERTED</a>、<a href="/docs/ja/ngram.md#Memory-considerations">またはNGRAM</a>に関するメモリのガイダンスを参照してください。代表的なデータやフィルターを用いて、メモリ使用量、構築時間、クエリのレイテンシを比較してください。</li>
 <li><strong>テキスト検索の設定：</strong> <a href="/docs/ja/keyword-match.md">「Text Match」</a>および「<a href="/docs/ja/full-text-search.md">Full Text Search</a>」では、テキスト分析、BM25、<code translate="no">TEXT_MATCH</code> 、および<code translate="no">PHRASE_MATCH</code> について解説しています。スカラーの<code translate="no">INVERTED</code> インデックスでは、これらのメカニズムは有効になりません。</li>
 </ul>
 <p><details id="Drop-index-compatibility">

@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Начало работы с Function ChainCompatible with Milvus 3.0.x
+title: Начало работы с Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Создайте и запустите сквозную цепочку функций уровня 2, которая объединяет
   показатели векторного сходства, актуальности и популярности для
   переранжирования результатов поиска.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Начало работы с Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Начало работы с Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,7 +22,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Предположим, вы создаете систему поиска статей, которая должна отдавать предпочтение недавним и популярным статьям наряду с семантической релевантностью. Векторный поиск предоставляет первоначальные кандидаты и оценки схожести, а коллекция также хранит время публикации каждой статьи в <code translate="no">published_at</code> и заранее вычисленный показатель популярности (чем выше, тем лучше) в <code translate="no">popularity</code>.</p>
+    </button></h1><p>Предположим, вы создаете систему поиска статей, которая должна отдавать предпочтение свежим и популярным статьям наряду с семантической релевантностью. Векторный поиск предоставляет первоначальные кандидаты и оценки схожести, а коллекция также хранит время публикации каждой статьи в <code translate="no">published_at</code> и заранее вычисленный показатель популярности (чем выше, тем лучше) в <code translate="no">popularity</code>.</p>
 <p>В этом руководстве вы создадите коллекцию из пяти статей, запустите базовый векторный поиск, чтобы понаблюдать за ранжированием исключительно по сходству, а затем примените цепочку функций L2, которая определяет актуальность на основе <code translate="no">published_at</code>, объединяет актуальность и популярность с векторным сходством и возвращает три лучшие статьи с новым ранжированием.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Необходимые условия<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Перед началом подготовьте следующую среду:</p>
 <ul>
-<li>Рабочий экземпляр Milvus, поддерживающий версию <strong>Milvus v3.0.0 или более позднюю</strong> (доступен по адресу <code translate="no">http://localhost:19530</code>).</li>
-<li>Клиентский SDK с поддержкой цепочек функций (для Python, <code translate="no">pymilvus</code> версии 3.0.1 или более поздней):</li>
+<li>Работающий экземпляр Milvus (доступен по адресу <code translate="no">http://localhost:19530</code>).</li>
+<li>Клиентский SDK Milvus:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Подготовьте коллекцию примеров<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -99,7 +99,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Вставьте пять образцов статей, привязанных к фиксированной эталонной временной метке (<code translate="no">2026-01-01T00:00:00Z</code>), чтобы показатели актуальности и порядок ранжирования были воспроизводимы при каждом запуске. <code translate="no">published_at</code> предоставляет временную метку для расчета актуальности, а <code translate="no">popularity</code> — заранее вычисленный балл, нормированный по <code translate="no">[0, 1]</code>:</p>
+<p>Вставьте пять примеров статей, привязанных к фиксированной эталонной временной метке (<code translate="no">2026-01-01T00:00:00Z</code>), чтобы показатели актуальности и порядок ранжирования были воспроизводимы при каждом запуске. <code translate="no">published_at</code> предоставляет временную метку для расчета актуальности, а <code translate="no">popularity</code> — заранее вычисленный балл, нормированный по <code translate="no">[0, 1]</code>:</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -264,7 +264,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <p>Все параметры операторов и выражений см. в <a href="/docs/ru/function-chain-reference.md">Справочнике по цепочкам функций</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Веса выражают относительную значимость без нормализации входных данных. Перед объединением сигналов в производственной среде убедитесь, что каждый сигнал использует одно и то же направление и сопоставимую шкалу — в частности, не гарантируется, что оценки <code translate="no">COSINE</code> будут находиться в диапазоне <code translate="no">[0, 1]</code>.</p>
+<p>Веса выражают относительную важность без нормализации входных данных. Перед объединением сигналов в производственной среде убедитесь, что каждый сигнал использует одно и то же направление и сопоставимую шкалу — в частности, не гарантируется, что оценки <code translate="no">COSINE</code> будут находиться в диапазоне <code translate="no">[0, 1]</code>.</p>
 </blockquote>
 </div>
 <p>Передайте <code translate="no">multisignal_chain</code> в тот же запрос на поиск через <code translate="no">function_chains</code>:</p>
@@ -344,7 +344,7 @@ False
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Удалите набор образцов после завершения учебного пособия:</p>
+    </button></h2><p>Удалите набор образцов после завершения учебного курса:</p>
 <pre><code translate="no" class="language-python">client.drop_collection(collection_name)
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Next-steps" class="common-anchor-header">Следующие шаги<button data-href="#Next-steps" class="anchor-icon" translate="no">
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Ознакомьтесь <a href="/docs/ru/function-chain-reference.md">со справочником по цепочке функций</a>, чтобы узнать обо всех поддерживаемых этапах (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), гибридном поиске <code translate="no">merge</code>, встроенных выражениях (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) и правилах совместимости.</li>
+<li>Объедините многовекторный реколл и примените переранжирование после объединения в <a href="/docs/ru/rerank-hybrid-search-with-function-chain.md">гибридном поиске Rerank с цепочкой функций</a>.</li>
+<li>Оцените табличные признаки на уровне L0 в разделе <a href="/docs/ru/rerank-with-xgboost.md">«Rerank with XGBoost</a>».</li>
+<li>Сравните подходы и преобразуйте существующие алгоритмы ранжирования в разделах <a href="/docs/ru/choose-between-function-chain-and-rerank-functions.md">«Выбор между цепочкой функций и функциями Rerank</a>».</li>
+<li>Ознакомьтесь со <a href="/docs/ru/function-chain-reference.md">справочником по цепочке функций (Function Chain Reference)</a> для всех поддерживаемых этапов (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), гибридного поиска ( <code translate="no">merge</code>), встроенных выражений (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) и правил совместимости.</li>
 <li>Ознакомьтесь с <a href="/docs/ru/function-chain-overview.md">разделом «Обзор цепочки функций»</a>, чтобы понять, как цепочка функций работает в QueryNodes и Proxy.</li>
 </ul>

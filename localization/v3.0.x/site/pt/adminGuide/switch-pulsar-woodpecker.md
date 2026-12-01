@@ -58,7 +58,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><strong>Passo 1: Verifique se a instância do Milvus está a funcionar.</strong> Certifique-se de que o seu cluster do Milvus está a funcionar corretamente — por exemplo, criando uma coleção de teste, inserindo dados e executando uma consulta.</p>
-<p><strong>Passo 2: Execute a mudança de MQ.</strong> Exponha a interface de gestão do MixCoord e, em seguida, chame a API de mudança:</p>
+<p><strong>Passo 2: Execute a mudança de MQ.</strong> Abra a interface de gestão do MixCoord e, em seguida, chame a API de mudança:</p>
 <pre><code translate="no" class="language-shell">kubectl port-forward --address 0.0.0.0 service/my-release-milvus-mixcoord 29091:9091
 <button class="copy-code-btn"></button></code></pre>
 <p>Noutro terminal:</p>
@@ -72,7 +72,7 @@ summary: >-
 <p>Uma mudança bem-sucedida regista « <code translate="no">[mqTypeValue=woodpecker]</code> ».</p>
 <p><strong>Passo 4: (Opcional) Parar o Pulsar e limpar.</strong> Para o Pulsar <strong>integrado</strong>, desative o Pulsar e ative o Woodpecker; em seguida, elimine os PVCs do Pulsar:</p>
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.5 \
+  --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \
@@ -239,7 +239,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;target_wal_name&quot;: &quot;pulsar&quot;}&#x27;
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Passo 4: Verifique se a mudança está concluída.</strong></p>
+<p><strong>Passo 4: Verifique se a transição está concluída.</strong></p>
 <pre><code translate="no" class="language-shell">kubectl logs &lt;mixcoord-pod&gt; | grep &quot;successfully updated mq.type configuration in etcd&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>Uma transição bem-sucedida regista « <code translate="no">[mqTypeValue=pulsar]</code> ».</p>

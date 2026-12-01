@@ -90,7 +90,7 @@ title: Mengelola Grup Sumber Daya
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Semua contoh kode di halaman ini menggunakan PyMilvus 3.0.3. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
+<p>Semua contoh kode di halaman ini menggunakan PyMilvus 3.0.4. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
 </div>
 <ol>
 <li><p>Buat grup sumber daya.</p>
@@ -182,7 +182,7 @@ partition = <span class="hljs-string">&quot;Novels&quot;</span>
 milvus_client.load_partitions(collection, [partition], replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Perhatikan bahwa <code translate="no">_resource_groups</code> adalah parameter opsional, dan jika tidak ditentukan, Milvus akan memuat replika ke node kueri di grup sumber daya default.</p>
-<p>Agar Milvus memuat setiap replika koleksi ke dalam grup sumber daya yang terpisah, pastikan jumlah grup sumber daya sama dengan jumlah replika.</p></li>
+<p>Agar Milvus memuat setiap replika koleksi di grup sumber daya terpisah, pastikan jumlah grup sumber daya sama dengan jumlah replika.</p></li>
 <li><p>Memindahkan replika antar grup sumber daya.</p>
 <p>Milvus menggunakan <a href="/docs/id/replica.md">replika</a> untuk mencapai penyeimbangan beban di antara <a href="/docs/id/glossary.md#Segment">segmen-segmen</a> yang tersebar di beberapa node kueri. Anda dapat memindahkan replika tertentu dari suatu koleksi dari satu grup sumber daya ke grup sumber daya lainnya sebagai berikut:</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
@@ -234,7 +234,7 @@ except Exception:
 Berikut adalah praktik terbaik untuk mengelola QueryNodes di lingkungan cloud:</p>
 <ol>
 <li><p>Secara default, Milvus membuat <strong>__default_resource_group</strong>. Grup sumber daya ini tidak dapat dihapus dan juga berfungsi sebagai grup sumber daya pemuatan default untuk semua koleksi, serta QueryNodes redundan selalu ditugaskan ke dalamnya. Oleh karena itu, kita dapat membuat grup sumber daya "pending" untuk menampung sumber daya QueryNode yang tidak terpakai, sehingga mencegah sumber daya QueryNode tersebut diduduki oleh grup <strong> sumber daya __default_resource_group</strong>.</p>
-<p>Selain itu, jika kita menerapkan batasan <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> secara ketat, kita dapat mengontrol penugasan QueryNodes di kluster dengan tepat. Mari kita asumsikan saat ini hanya ada satu QueryNode di kluster dan inisialisasi kluster tersebut.
+<p>Selain itu, jika kita menerapkan batasan ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>` secara ketat, kita dapat mengontrol penugasan QueryNodes di kluster dengan tepat. Mari kita asumsikan saat ini hanya ada satu QueryNode di kluster dan inisialisasi kluster tersebut.
 Berikut adalah contoh konfigurasi:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -299,7 +299,7 @@ scale_to(<span class="hljs-number">5</span>)
 <span class="hljs-comment"># rg1 has 3 nodes, rg2 has 1 node, __default_resource_group has 1 node.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Penyusutan skala kluster</p>
-<p>Demikian pula, kita dapat menetapkan aturan penyusutan yang memprioritaskan pemilihan QueryNodes dari grup sumber daya <strong>__pending_nodes</strong>. Informasi ini dapat diperoleh melalui API <code translate="no">describe_resource_group</code>. Mencapai tujuan penyusutan grup sumber daya yang ditentukan.</p>
+<p>Demikian pula, kita dapat menetapkan aturan penyusutan yang memprioritaskan pemilihan QueryNodes dari grup sumber daya <strong>__pending_nodes</strong>. Informasi ini dapat diperoleh melalui API <code translate="no">describe_resource_group</code>. Mencapai tujuan penyusutan grup sumber daya tertentu.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 from 3 nodes into 2 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(
@@ -349,7 +349,7 @@ scale_to(<span class="hljs-number">4</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Untuk menerapkan instance Milvus multi-tenant, baca bagian berikut:</p>
+    </button></h1><p>Untuk menerapkan instance Milvus multi-tenant, baca yang berikut ini:</p>
 <ul>
 <li><a href="/docs/id/rbac.md">Aktifkan RBAC</a></li>
 <li><a href="/docs/id/users_and_roles.md">Pengguna dan peran</a></li>

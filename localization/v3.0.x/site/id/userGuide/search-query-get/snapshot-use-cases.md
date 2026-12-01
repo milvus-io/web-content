@@ -37,7 +37,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Snapshot adalah citra data yang diambil pada titik waktu tertentu dan dapat diakses dengan cepat, cocok untuk rollback cepat atau pengujian (berdurasi beberapa hari hingga beberapa minggu). Di sisi lain, cadangan adalah salinan lengkap yang disimpan secara terpisah untuk pemulihan bencana jangka panjang (berdurasi beberapa minggu hingga beberapa tahun) serta untuk perlindungan yang lebih baik terhadap kegagalan total sistem penyimpanan.</p>
+    </button></h2><p>Snapshot adalah gambar data pada titik waktu tertentu yang cepat, cocok untuk rollback cepat atau pengujian (berdurasi beberapa hari hingga beberapa minggu). Sementara itu, cadangan adalah salinan lengkap yang disimpan secara terpisah untuk pemulihan bencana jangka panjang (berdurasi beberapa minggu hingga beberapa tahun) dan untuk perlindungan yang lebih baik terhadap kegagalan penyimpanan total.</p>
 <p>Tabel berikut membandingkan snapshot dan cadangan.</p>
 <table>
    <tr>
@@ -66,8 +66,25 @@ beta: Milvus 3.0.x
      <td><p>Dampak minimal</p></td>
    </tr>
 </table>
-<p>Membuat snapshot biasanya memakan waktu milidetik, sedangkan memulihkannya membutuhkan waktu beberapa detik hingga menit, tergantung pada volume data.</p>
-<p>Untuk detail lebih lanjut mengenai batasan, pembatasan, dan dampak sistem dari snapshot, lihat <a href="/docs/id/snapshots.md">Snapshot</a>.</p>
+<p>Pembuatan snapshot biasanya memakan waktu milidetik, sedangkan pemulihannya memakan waktu beberapa detik hingga menit, tergantung pada volume data.</p>
+<p>Untuk detail lebih lanjut mengenai batas, pembatasan, dan dampak sistem dari snapshot, lihat <a href="/docs/id/snapshots.md">Snapshot</a>.</p>
+<h2 id="Cross-cluster-snapshot-transfer" class="common-anchor-header">Transfer snapshot antar-kluster<button data-href="#Cross-cluster-snapshot-transfer" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Manifest snapshot berada di penyimpanan objek yang sama dengan koleksi asalnya dan tidak dapat dibaca langsung oleh kluster lain. Untuk memindahkan data snapshot antar kluster, ekspor terlebih dahulu: proses ekspor menyalin snapshot, beserta setiap file yang dirujuknya, ke dalam bundel mandiri di bawah jalur penyimpanan objek. Setelah penyimpanan yang diekspor dapat diakses dari kluster tujuan, pulihkan bundel tersebut di sana menggunakan URI metadatanya untuk membuat ulang koleksi tersebut.</p>
+<p>Untuk API ekspor dan pemulihan eksternal, lihat <a href="/docs/id/manage-snapshots.md">Kelola Snapshot</a>.</p>
 <h2 id="Data-processing-with-external-collections" class="common-anchor-header">Pemrosesan data dengan koleksi eksternal<button data-href="#Data-processing-with-external-collections" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -83,8 +100,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Snapshot dapat menyediakan sumber data yang stabil dan pada titik waktu tertentu untuk beban kerja analitik atau validasi. Untuk snapshot Milvus, gunakan format koleksi eksternal <code translate="no">milvus-table</code> alih-alih membaca file snapshot secara langsung sebagai input Spark generik. Snapshot Milvus menyimpan metadata koleksi, manifest segmen, log penghapusan, dan statistik kunci utama, sehingga Milvus memerlukan metadata JSON snapshot dan pembaca <code translate="no">milvus-table</code> untuk mempertahankan skema yang benar serta semantik penghapusan.</p>
-<p>Alur kerja ini membuat koleksi eksternal yang dapat diquery berdasarkan data snapshot. Data kolom utama tetap direferensikan dari sumber snapshot, dan proses penyegaran memetakan manifest StorageV3 sumber ke segmen eksternal tujuan.</p>
+    </button></h2><p>Snapshot dapat menyediakan sumber data yang stabil dan pada titik waktu tertentu untuk beban kerja analitik atau validasi. Untuk snapshot Milvus, gunakan format koleksi eksternal " <code translate="no">milvus-table</code> " alih-alih membaca file snapshot secara langsung sebagai input Spark generik. Snapshot Milvus menyimpan metadata koleksi, manifest segmen, log penghapusan, dan statistik kunci utama, sehingga Milvus memerlukan JSON metadata snapshot dan pembaca <code translate="no">milvus-table</code> untuk mempertahankan skema yang benar serta semantik penghapusan.</p>
+<p>Alur kerja ini membuat koleksi eksternal yang dapat diquery berdasarkan data snapshot. Data kolom utama tetap direferensikan dari sumber snapshot, dan penyegaran memetakan manifest StorageV3 sumber ke segmen eksternal tujuan.</p>
 <h3 id="Step-1-Get-the-snapshot-metadata-path" class="common-anchor-header">Langkah 1: Dapatkan jalur metadata snapshot<button data-href="#Step-1-Get-the-snapshot-metadata-path" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -110,8 +127,7 @@ client = MilvusClient(
 
 snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;analytics_snapshot_20260321&quot;</span>,
-    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
 external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs-subst">{snapshot_info.s3_location}</span>&quot;</span>
@@ -132,6 +148,13 @@ external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs
         ></path>
       </svg>
     </button></h3><p>Buat koleksi eksternal yang skemanya sesuai dengan koleksi sumber snapshot. Atur ` <code translate="no">external_spec.format</code> ` menjadi ` <code translate="no">&quot;milvus-table&quot;</code>`, dan atur ` <code translate="no">external_field</code> ` setiap bidang data target ke nama bidang sumber yang sesuai.</p>
+<div class="alert note">
+<p>Mulai dari Milvus 3.0.7, skema eksternal juga dapat mencakup bidang StructArray dan bidang dinamis:</p>
+<ul>
+<li>Sebuah bidang StructArray dipetakan ke Struct snapshot sumber melalui <code translate="no">external_field</code>-nya. Definisi induk harus sesuai dengan skema snapshot sumber, sedangkan subbidang yang dipilih dapat berupa subset dari anak-anak sumber. Untuk detailnya, lihat <a href="/docs/id/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Menggunakan bidang StructArray dalam koleksi eksternal</a>.</li>
+<li>Aktifkan bidang dinamis pada koleksi eksternal jika snapshot sumber juga mengaktifkannya. Milvus secara otomatis memetakan kolom dinamis tersembunyi dari snapshot, dan Anda tidak perlu mendeklarasikan bidang ` <code translate="no">$meta</code> ` sendiri.</li>
+</ul>
+</div>
 <pre><code translate="no" class="language-python">schema = client.create_schema(
     external_source=external_source,
     external_spec=<span class="hljs-string">&quot;&quot;&quot;{

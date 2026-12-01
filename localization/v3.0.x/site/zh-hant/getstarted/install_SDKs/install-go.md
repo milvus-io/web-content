@@ -54,7 +54,7 @@ title: 安裝 Milvus Go SDK
         ></path>
       </svg>
     </button></h2><p>請透過<code translate="no">go get</code> 安裝 Milvus Go SDK 及其依賴項。</p>
-<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.0
+<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.1
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Whats-next" class="common-anchor-header">接下來該做什麼<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

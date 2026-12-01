@@ -575,7 +575,13 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Step-3-Create-a-collection" class="common-anchor-header">Шаг 3: Создание коллекции<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
+<div class="alert note">
+<ul>
+<li>Помимо полей верхнего уровня внешняя коллекция может содержать поля StructArray, элементы которых считываются из столбца Struct или списка Structs во внешнем источнике данных. Подробнее см. в разделе <a href="/docs/ru/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">«Использование поля StructArray во внешней коллекции</a>».</li>
+<li>Динамическое поле доступно только во внешних коллекциях, использующих формат « <code translate="no">milvus-table</code> », где скрытый столбец « <code translate="no">$meta</code> » предоставляется из моментального снимка источника. Включение динамического поля во внешней коллекции с любым другим форматом завершится сбоем. Подробности см. в разделе <a href="/docs/ru/enable-dynamic-field.md">«Включение динамического поля</a>».</li>
+</ul>
+</div>
+<h2 id="Step-3-Create-a-collection" class="common-anchor-header">Шаг 3. Создание коллекции<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -670,7 +676,7 @@ err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span 
     \&quot;schema\&quot;: <span class="hljs-variable">$schema</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Step-4-Create-indexes" class="common-anchor-header">Шаг 4: Создание индексов<button data-href="#Step-4-Create-indexes" class="anchor-icon" translate="no">
+<h2 id="Step-4-Create-indexes" class="common-anchor-header">Шаг 4. Создание индексов<button data-href="#Step-4-Create-indexes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

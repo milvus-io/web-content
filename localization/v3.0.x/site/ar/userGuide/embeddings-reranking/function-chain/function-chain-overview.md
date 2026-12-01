@@ -1,12 +1,12 @@
 ---
 id: function-chain-overview.md
-title: نظرة عامة على سلسلة الوظائفCompatible with Milvus 3.0.x
+title: نظرة عامة على سلسلة الوظائفCompatible with Milvus 3.0.0+
 summary: >-
   تعرف على كيفية قيام «Function Chain» بتحديد مسارات إعادة الترتيب المنظمة
   والمراعية للمراحل عبر المستويات L0 وL1 وL2 للبحث والبحث الهجين.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">نظرة عامة على سلسلة الوظائف<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">نظرة عامة على سلسلة الوظائف<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -114,13 +114,13 @@ beta: Milvus 3.0.x
 <p>تعالج السلسلة المرشحات بالترتيب:</p>
 <ol>
 <li><strong>استنباط <code translate="no">freshness</code></strong>: يقوم المشغل الأول <code translate="no">map</code> بتقييم تعبير التناقص على <code translate="no">published_at</code> وكتابة درجة الحداثة إلى متغير وسيط يُسمى <code translate="no">freshness</code>. المتغيرات الوسيطة موجودة فقط أثناء تنفيذ الطلب.</li>
-<li><strong>إعادة كتابة <code translate="no">$score</code></strong>: يقوم المشغل الثاني <code translate="no">map</code> بحساب تركيبة مرجحة (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>) ويكتب النتيجة مرة أخرى إلى <code translate="no">$score</code>. يؤدي تحديث <code translate="no">$score</code> إلى تغيير درجات المرشحين دون تغيير ترتيبهم أو عددهم.</li>
+<li><strong>إعادة كتابة <code translate="no">$score</code></strong>: يقوم المشغل الثاني <code translate="no">map</code> بحساب تركيبة مرجحة (<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code>) وكتابة النتيجة مرة أخرى إلى <code translate="no">$score</code>. يؤدي تحديث <code translate="no">$score</code> إلى تغيير درجات المرشحين دون تغيير ترتيبهم أو عددهم.</li>
 <li><strong>فرز المرشحين</strong>: يعيد عامل <code translate="no">sort</code> ترتيب المرشحين حسب <code translate="no">$score</code> المعاد كتابته بترتيب تنازلي، ويستخدم <code translate="no">$id</code> بترتيب تصاعدي كمعيار حاسم في حالة التعادل.</li>
 <li><strong>الاحتفاظ بأفضل المرشحين</strong>: يحتفظ عامل " <code translate="no">limit(3)</code> " بالمرشحين الثلاثة الأوائل بهذا الترتيب ويزيل الباقي.</li>
 </ol>
 <div class="alert note">
 <blockquote>
-<p><strong>تحقق من اتجاه الإشارة ومقياسها قبل دمج المدخلات.</strong> يطبق الدمج المرجح الأوزان الخاصة بك مباشرةً على قيم المدخلات الأولية دون تطبيعها. قبل دمج <code translate="no">$score</code> مع الإشارات التجارية، تحقق من أن كل إشارة تشير إلى نفس الاتجاه وتمتد على نطاق قابل للمقارنة — على سبيل المثال، لا يُضمن أن تقع درجات <code translate="no">COSINE</code> ضمن نطاق <code translate="no">[0, 1]</code> لكل مجموعة بيانات. راجع <a href="/docs/ar/metric.md">أنواع المقاييس</a> لمعرفة دلالات درجات المسافة والتشابه.</p>
+<p><strong>تحقق من اتجاه الإشارة ومقياسها قبل دمج المدخلات.</strong> يطبق الدمج المرجح الأوزان الخاصة بك مباشرةً على قيم المدخلات الأولية دون تطبيعها. قبل دمج <code translate="no">$score</code> مع إشارات الأعمال، تحقق من أن كل إشارة تشير إلى نفس الاتجاه وتمتد على نطاق قابل للمقارنة — على سبيل المثال، لا يُضمن أن تقع درجات <code translate="no">COSINE</code> ضمن <code translate="no">[0, 1]</code> لكل مجموعة بيانات. راجع <a href="/docs/ar/metric.md">أنواع المقاييس</a> لمعرفة دلالات درجات المسافة والتشابه.</p>
 </blockquote>
 </div>
 <p>عندما يحتوي طلب البحث على متجهات استعلام متعددة، يطبق Milvus السلسلة بشكل مستقل على المرشحين لكل متجه استعلام.</p>
@@ -151,7 +151,7 @@ beta: Milvus 3.0.x
 <li><strong>تظل المتغيرات الوسيطة داخلية</strong>: لا توجد قيم مثل <code translate="no">freshness</code> إلا أثناء تنفيذ السلسلة ولا تظهر أبدًا في <code translate="no">output_fields</code>.</li>
 <li><strong>تظل حقول الاستجابة خاضعة لسيطرة <code translate="no">output_fields</code></strong>: تتضمن كل نتيجة مُرجعة معرّفها ودرجتها النهائية وحقول المجموعة المطلوبة في <code translate="no">output_fields</code> فقط (هنا، <code translate="no">title</code>). قم بتضمين <code translate="no">published_at</code> أو <code translate="no">popularity</code> في <code translate="no">output_fields</code> فقط إذا كانت تطبيقك بحاجة إلى إرجاعها.</li>
 </ul>
-<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">اختيار المرحلة: L0 و L1 و L2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
+<h2 id="Choosing-a-stage-L0-L1-and-L2" class="common-anchor-header">اختيار المرحلة: L0 وL1 وL2<button data-href="#Choosing-a-stage-L0-L1-and-L2" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -171,7 +171,7 @@ beta: Milvus 3.0.x
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/function-chain-stages.png" alt="Function Chain execution stages across QueryNodes and Proxy" class="doc-image" id="function-chain-execution-stages-across-querynodes-and-proxy" /> 
-   <span>مراحل تنفيذ سلسلة الوظائف عبر عقد الاستعلام (QueryNodes) وProxy</span>
+   <span>مراحل تنفيذ سلسلة الوظائف عبر عقد الاستعلام (QueryNodes) والوكيل (Proxy)</span>
   
  </span></p>
 <p>اختر المرحلة التي تتوافق مع نطاق المرشحين والقدرات التي تتطلبها سياسة التصنيف الخاصة بك:</p>
@@ -209,6 +209,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>اتبع <a href="/docs/ar/get-started-with-function-chain.md">دليل «البدء في استخدام سلسلة الوظائف»</a> لإنشاء وتشغيل مثال ترتيب المقالات من البداية إلى النهاية.</li>
-<li>راجع <a href="/docs/ar/function-chain-reference.md">مرجع سلسلة الوظائف</a> للاطلاع على جميع المراحل المدعومة، والمشغلات (<code translate="no">merge</code> ، <code translate="no">map</code> ، <code translate="no">sort</code> ، <code translate="no">limit</code>)، والتعبيرات المدمجة (<code translate="no">decay</code> ، <code translate="no">num_combine</code> ، <code translate="no">round_decimal</code> ، <code translate="no">rerank_model</code> ، <code translate="no">xgboost</code>)، والإصدارات الدنيا، وقواعد التوافق.</li>
-<li>قارن ذلك مع أدوات إعادة الترتيب المستقلة في <a href="/docs/ar/decay-ranker-overview.md">«نظرة عامة على Decay Ranker</a> » <a href="/docs/ar/model-ranker-overview.md">و«نظرة عامة على Model Ranker</a>».</li>
+<li>ادمج الاستعلامات متعددة المتجهات وأعد ترتيبها في <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">البحث الهجين لإعادة الترتيب باستخدام سلسلة الوظائف</a>.</li>
+<li>قم بتقييم السمات الجدولية على QueryNode في <a href="/docs/ar/rerank-with-xgboost.md">Rerank باستخدام XGBoost</a>.</li>
+<li>قارن بين الأساليب وقم بتحويل أدوات الترتيب الحالية في <a href="/docs/ar/choose-between-function-chain-and-rerank-functions.md">«الاختيار بين سلسلة الوظائف ووظائف إعادة الترتيب</a>».</li>
+<li>راجع <a href="/docs/ar/function-chain-reference.md">مرجع Function Chain</a> للاطلاع على جميع المراحل المدعومة، والمشغلات (<code translate="no">merge</code> ، <code translate="no">map</code> ، <code translate="no">sort</code> ، <code translate="no">limit</code>)، والتعبيرات المدمجة (<code translate="no">decay</code> ، <code translate="no">num_combine</code> ، <code translate="no">round_decimal</code> ، <code translate="no">rerank_model</code> ، <code translate="no">xgboost</code>)، والإصدارات الدنيا، وقواعد التوافق.</li>
 </ul>

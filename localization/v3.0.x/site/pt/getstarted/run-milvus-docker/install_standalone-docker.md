@@ -66,7 +66,7 @@ title: Executar o Milvus no Docker (Linux)
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">bash standalone_embed.sh start</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>O script é descarregado a partir do ramo « <code translate="no">master</code> » do Milvus. A etiqueta da imagem do Docker está definida no script e pode diferir da v3.0.5. Para instalar essa versão específica, utilize a configuração com versão indicada em <a href="/docs/pt/install_standalone-docker-compose.md">«Executar o Milvus com o Docker Compose</a>».</p>
+<p>O script é descarregado a partir do ramo « <code translate="no">master</code> » do Milvus. A etiqueta da imagem do Docker está definida no script e pode diferir da v3.0.7. Para instalar essa versão específica, utilize a configuração com versão indicada em <a href="/docs/pt/install_standalone-docker-compose.md">«Executar o Milvus com o Docker Compose</a>».</p>
 <p>Esta implementação do Docker executa <strong>o Woodpecker</strong> com o <strong>sistema de ficheiros local</strong> como backend WAL, pelo que não é necessário qualquer serviço externo de fila de mensagens. Consulte <a href="/docs/pt/woodpecker.md">Woodpecker</a>.</p>
 <p>Se pretender utilizar <a href="/docs/pt/milvus_backup_overview.md">o Backup</a> no modo de implementação autónoma, recomenda-se a utilização do método de implementação <a href="/docs/pt/install_standalone-docker-compose.md">Docker Compose</a>.</p>
 <p>Se tiver alguma dificuldade ao descarregar a imagem, contacte-nos através do endereço <a href="mailto:community@zilliz.com">community@zilliz.com</a> com detalhes sobre o problema e iremos prestar-lhe o apoio necessário.</p>
@@ -78,13 +78,13 @@ title: Executar o Milvus no Docker (Linux)
 <li>Para alterar a configuração predefinida do Milvus, adicione as suas definições ao ficheiro <strong>user.yaml</strong> na pasta atual e, em seguida, reinicie o serviço.</li>
 <li>O volume de dados do Milvus está mapeado para <strong>volumes/milvus</strong> na pasta atual.</li>
 </ul>
-<p>O comando ` <code translate="no">start</code> ` exibe ` <code translate="no">Wait for Milvus Starting...</code> ` e, em seguida, verifica uma vez por segundo até que ` <code translate="no">docker ps</code> ` indique que o contentor está em bom estado. Esta verificação não tem limite de tempo. Se o comando não responder, verifique os registos do contentor a partir de outro terminal:</p>
+<p>O comando ` <code translate="no">start</code> ` exibe ` <code translate="no">Wait for Milvus Starting...</code> ` e, em seguida, verifica uma vez por segundo até que ` <code translate="no">docker ps</code> ` indique que o contentor está em bom estado. Esta verificação não tem limite de tempo. Se o comando não retornar, verifique os registos do contentor a partir de outro terminal:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">sudo</span> docker logs milvus-standalone
 <button class="copy-code-btn"></button></code></pre>
 <p>O script executa os seus comandos ` <code translate="no">docker</code> ` com ` <code translate="no">sudo</code>`. Cada ` <code translate="no">start</code> ` executa primeiro um contentor de curta duração a partir da imagem do Milvus como ` <code translate="no">root</code>`, o qual altera recursivamente o proprietário de <strong>`volumes/milvus</strong> ` para o utilizador ` <code translate="no">milvus</code> ` da imagem, a menos que um ficheiro marcador ` <code translate="no">.milvus-volume-owner-*</code> ` nessa pasta indique que isso já foi feito. O script inicia o contentor do Milvus com ` <code translate="no">--security-opt seccomp:unconfined</code>`, para que o contentor seja executado sem o perfil seccomp predefinido do Docker.</p>
 <div class="alert warning">
 <blockquote>
-<p>O script publica as portas <strong>19530</strong>, <strong>9091</strong> e <strong>2379</strong> sem um endereço de anfitrião, e o ficheiro ` <strong>embedEtcd.yaml</strong> ` configura o etcd para escutar em <code translate="no">http://0.0.0.0:2379</code>. O Docker publica uma porta sem endereço de anfitrião em todos os endereços de anfitrião, pelo que outras máquinas que consigam aceder a este anfitrião também se podem ligar ao Milvus e ao etcd. Para limitar o acesso a este anfitrião, edite as opções « <code translate="no">-p</code> » em <code translate="no">standalone_embed.sh</code> antes do primeiro « <code translate="no">start</code> », por exemplo, <code translate="no">-p 127.0.0.1:19530:19530</code>, e remova « <code translate="no">-p 2379:2379</code> » se não se ligar ao etcd a partir do exterior do contentor. Se já existir um contentor <code translate="no">milvus-standalone</code>, o comando <code translate="no">start</code> reinicia-o com as suas opções originais. Para exigir credenciais para as ligações ao Milvus, consulte <a href="/docs/pt/authenticate.md">«Autenticar o acesso do utilizador</a>».</p>
+<p>O script publica as portas <strong>19530</strong>, <strong>9091</strong> e <strong>2379</strong> sem um endereço de anfitrião, e o ficheiro ` <strong>embedEtcd.yaml`</strong> configura o etcd para escutar em <code translate="no">http://0.0.0.0:2379</code>. O Docker publica uma porta sem endereço de anfitrião em todos os endereços de anfitrião, pelo que outras máquinas que consigam aceder a este anfitrião também se podem ligar ao Milvus e ao etcd. Para limitar o acesso a este anfitrião, edite as opções « <code translate="no">-p</code> » em <code translate="no">standalone_embed.sh</code> antes do primeiro « <code translate="no">start</code> », por exemplo, <code translate="no">-p 127.0.0.1:19530:19530</code>, e remova « <code translate="no">-p 2379:2379</code> » se não se ligar ao etcd a partir do exterior do contentor. Se já existir um contentor <code translate="no">milvus-standalone</code>, o comando <code translate="no">start</code> reinicia-o com as suas opções originais. Para exigir credenciais para as ligações ao Milvus, consulte <a href="/docs/pt/authenticate.md">«Autenticar o acesso do utilizador</a>».</p>
 </blockquote>
 </div>
 <p>Verifique a imagem atual e o estado de integridade:</p>
@@ -134,7 +134,7 @@ EOF
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>O comando <code translate="no">upgrade</code> do script descarrega o script a partir de <code translate="no">master</code> e recria o contentor utilizando a imagem selecionada por esse script. Não valida um caminho de versão de origem para destino suportado e pode recriar ficheiros de configuração gerados. Não considere isto como uma garantia de que uma implementação antiga arbitrária possa ser atualizada com segurança para a v3.0.5.</p>
+    </button></h2><p>O comando <code translate="no">upgrade</code> do script descarrega o script a partir de <code translate="no">master</code> e recria o contentor utilizando a imagem selecionada por esse script. Não valida um caminho de versão de origem para destino suportado e pode recriar ficheiros de configuração gerados. Não considere isto como uma garantia de que uma implementação antiga arbitrária possa ser atualizada com segurança para a v3.0.7.</p>
 <p>Antes de uma atualização, faça uma cópia de segurança dos metadados, dos dados persistentes, de <code translate="no">embedEtcd.yaml</code> e de <code translate="no">user.yaml</code>. Verifique a versão de destino, a fila de mensagens e a compatibilidade de armazenamento, e valide a recuperação num ambiente que não seja de produção. Para implementações geridas com o Docker Compose, siga <a href="/docs/pt/upgrade_milvus_standalone-docker.md">as instruções em «Atualizar o Milvus Standalone com o Docker Compose»</a>; não aplique esse procedimento diretamente a um contentor gerido por script.</p>
 <h2 id="Stop-and-delete-Milvus" class="common-anchor-header">Parar e eliminar o Milvus<button data-href="#Stop-and-delete-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -211,13 +211,13 @@ EOF
 </ul></li>
 <li><p>Consulte as considerações relativas à atualização nesta página antes de alterar a versão do Milvus.</p></li>
 <li><p><a href="/docs/pt/scaleout.md">Dimensionar um cluster Milvus</a> no Kubernetes. Esse procedimento utiliza o Helm e não se aplica a esta implementação do Docker.</p></li>
-<li><p>Implemente o seu cluster Milvus em nuvens:</p>
+<li><p>Implemente o seu cluster Milvus nas nuvens:</p>
 <ul>
 <li><a href="/docs/pt/eks.md">Amazon EKS</a></li>
 <li><a href="/docs/pt/gcp.md">Google Cloud</a></li>
 <li><a href="/docs/pt/azure.md">Microsoft Azure</a></li>
 </ul></li>
-<li><p>Explore <a href="/docs/pt/milvus-webui.md">o Milvus WebUI</a>, uma interface web intuitiva para a monitorização e gestão do Milvus.</p></li>
+<li><p>Explore <a href="/docs/pt/milvus-webui.md">a Milvus WebUI</a>, uma interface web intuitiva para a monitorização e gestão do Milvus.</p></li>
 <li><p>Explore <a href="/docs/pt/milvus_backup_overview.md">o Milvus Backup</a>, uma ferramenta de código aberto para cópias de segurança dos dados do Milvus.</p></li>
 <li><p>Explore <a href="/docs/pt/birdwatcher_overview.md">o Birdwatcher</a>, uma ferramenta de código aberto para depuração do Milvus e atualizações dinâmicas de configuração.</p></li>
 <li><p>Explore <a href="https://github.com/zilliztech/attu">o Attu</a>, uma ferramenta GUI de código aberto para a gestão intuitiva do Milvus.</p></li>

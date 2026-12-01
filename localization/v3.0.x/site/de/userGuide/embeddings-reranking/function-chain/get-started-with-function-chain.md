@@ -1,13 +1,13 @@
 ---
 id: get-started-with-function-chain.md
-title: Erste Schritte mit Function ChainCompatible with Milvus 3.0.x
+title: Erste Schritte mit Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   Erstellen und betreiben Sie eine durchgängige L2-Funktionskette, die
   Vektorähnlichkeit, Aktualität und Beliebtheit kombiniert, um Suchergebnisse
   neu zu ordnen.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Erste Schritte mit Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Erste Schritte mit Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -41,10 +41,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Bereiten Sie vor dem Start die folgende Umgebung vor:</p>
 <ul>
-<li>Eine laufende Milvus-Instanz, die <strong>Milvus v3.0.0 oder höher</strong> unterstützt (zugänglich unter <code translate="no">http://localhost:19530</code>).</li>
-<li>Ein Client-SDK mit Unterstützung für Funktionsketten (für Python, <code translate="no">pymilvus</code> v3.0.1 oder höher):</li>
+<li>Eine laufende Milvus-Instanz (zugänglich unter <code translate="no">http://localhost:19530</code>).</li>
+<li>Das Milvus-Client-SDK:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Bereiten Sie die Beispielsammlung vor<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -61,7 +61,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Stellen Sie eine Verbindung zu Milvus her und richten Sie eine temporäre Sammlung mit dem Namen „ <code translate="no">function_chain_quickstart</code> “ ein. Benennen Sie „ <code translate="no">collection_name</code> “ um, falls Sie eine bereits vorhandene Sammlung mit diesem Namen beibehalten möchten:</p>
+    </button></h2><p>Stellen Sie eine Verbindung zu Milvus her und erstellen Sie eine temporäre Sammlung mit dem Namen „ <code translate="no">function_chain_quickstart</code> “. Benennen Sie „ <code translate="no">collection_name</code> “ um, falls Sie eine bereits vorhandene Sammlung mit diesem Namen beibehalten möchten:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -99,7 +99,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Fügen Sie fünf Beispielartikel ein, die an einen festen Referenzzeitstempel (`<code translate="no">2026-01-01T00:00:00Z</code>`) gebunden sind, damit die Aktualitätswerte und die Rangfolge bei jedem Durchlauf reproduzierbar sind. ` <code translate="no">published_at</code> ` liefert den Zeitstempel für die Aktualitätsberechnung, und ` <code translate="no">popularity</code> ` liefert einen vorberechneten Wert, der auf ` <code translate="no">[0, 1]</code>` normiert ist:</p>
+<p>Fügen Sie fünf Beispielartikel ein, die an einen festen Referenzzeitstempel (<code translate="no">2026-01-01T00:00:00Z</code>) gebunden sind, damit die Aktualitätswerte und die Rangfolge bei jedem Durchlauf reproduzierbar sind. <code translate="no">published_at</code> liefert den Zeitstempel für die Aktualitätsberechnung, und <code translate="no">popularity</code> liefert einen vorberechneten Wert, der auf <code translate="no">[0, 1]</code> normiert ist:</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -213,7 +213,7 @@ baseline = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Erstellen Sie eine „ <code translate="no">L2_RERANK</code> “-Kette (zum Vergleich von L2 mit L0 und L1 siehe <a href="/docs/de/function-chain-overview.md">„Function Chain Overview“</a>), die einen Frische-Score aus <code translate="no">published_at</code> berechnet, <code translate="no">$score</code>, <code translate="no">freshness</code> und <code translate="no">popularity</code> kombiniert, die Kandidaten nach dem umgeschriebenen <code translate="no">$score</code> sortiert und die drei besten Artikel beibehält:</p>
+    </button></h2><p>Erstellen Sie eine „ <code translate="no">L2_RERANK</code> “-Kette (zum Vergleich von L2 mit L0 und L1 siehe <a href="/docs/de/function-chain-overview.md">„Function Chain Overview“</a>), die einen Frische-Score aus <code translate="no">published_at</code> berechnet, <code translate="no">$score</code>, <code translate="no">freshness</code> und <code translate="no">popularity</code> kombiniert, Kandidaten nach dem umgeschriebenen <code translate="no">$score</code> sortiert und die drei besten Artikel beibehält:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -256,7 +256,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus führt diese Operatoren der Reihe nach aus:</p>
 <ol>
-<li>Der erste Operator <code translate="no">map</code> berechnet den exponentiellen Abklingvorgang für <code translate="no">published_at</code> (in Epochen-Mikrosekunden) und schreibt das Ergebnis in die Zwischenvariable <code translate="no">freshness</code>. Ein unter <code translate="no">REFERENCE_TIME</code> veröffentlichter Artikel erhält den Wert <code translate="no">1.0</code>, und die Punktzahl halbiert sich alle 30 Tage, je weiter er von <code translate="no">REFERENCE_TIME</code> entfernt ist.</li>
+<li>Der erste Operator „ <code translate="no">map</code> “ berechnet den exponentiellen Abklingvorgang für „ <code translate="no">published_at</code> “ (in Epochen-Mikrosekunden) und schreibt das Ergebnis in die Zwischenvariable „ <code translate="no">freshness</code> “. Ein unter „ <code translate="no">REFERENCE_TIME</code> “ veröffentlichter Artikel erhält den Wert „ <code translate="no">1.0</code> “, und die Punktzahl halbiert sich alle 30 Tage, je weiter er von „ <code translate="no">REFERENCE_TIME</code> “ entfernt ist.</li>
 <li>Der zweite <code translate="no">map</code> berechnet <code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> und schreibt das Ergebnis zurück in <code translate="no">$score</code>. Durch die Aktualisierung von <code translate="no">$score</code> werden die Punktzahlen geändert, ohne dass die Kandidaten neu sortiert werden.</li>
 <li><code translate="no">sort</code> sortiert die Kandidaten nach dem umgeschriebenen „ <code translate="no">$score</code> “ in absteigender Reihenfolge und verwendet „ <code translate="no">$id</code> “ in aufsteigender Reihenfolge, um Gleichstände aufzulösen.</li>
 <li><code translate="no">limit(3)</code> Behält die ersten drei Kandidaten in dieser Reihenfolge bei.</li>
@@ -363,6 +363,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>Lesen Sie <a href="/docs/de/function-chain-reference.md">die „Function Chain“-Referenz</a>, um sich über alle unterstützten Stufen (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), die hybride Suche <code translate="no">merge</code>, integrierte Ausdrücke (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) und Kompatibilitätsregeln zu informieren.</li>
+<li>Kombinieren Sie den Multi-Vektor-Recall und wenden Sie nach der Fusion eine Neureihung in <a href="/docs/de/rerank-hybrid-search-with-function-chain.md">„Rerank Hybrid Search with Function Chain“</a> an.</li>
+<li>Bewerten Sie tabellarische Merkmale auf L0 in <a href="/docs/de/rerank-with-xgboost.md">„Rerank with XGBoost</a>“.</li>
+<li>Vergleichen Sie die Ansätze und konvertieren Sie vorhandene Ranker in <a href="/docs/de/choose-between-function-chain-and-rerank-functions.md">„Choose Between Function Chain and Rerank Functions</a>“.</li>
+<li>Lesen Sie <a href="/docs/de/function-chain-reference.md">die „Function Chain“-Referenz</a> zu allen unterstützten Phasen (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), zur hybriden Suche <code translate="no">merge</code>, zu integrierten Ausdrücken (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>) und zu Kompatibilitätsregeln.</li>
 <li>Lesen Sie <a href="/docs/de/function-chain-overview.md">die Übersicht über die Funktionskette</a>, um zu verstehen, wie die Funktionskette über QueryNodes und Proxy hinweg abläuft.</li>
 </ul>

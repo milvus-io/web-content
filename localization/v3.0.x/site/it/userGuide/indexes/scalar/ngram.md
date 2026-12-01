@@ -77,14 +77,14 @@ summary: >-
 <tr><th>Modello</th><th>Espressione di esempio</th><th>Condizioni di accelerazione e comportamento</th></tr>
 </thead>
 <tbody>
-<tr><td>Letterale prefisso o suffisso</td><td><code translate="no">text LIKE &quot;database%&quot;</code> oppure <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Richiede almeno <code translate="no">min_gram</code> caratteri; individua i candidati, quindi verifica i valori originali.</td></tr>
+<tr><td>Letterale prefisso o suffisso</td><td><code translate="no">text LIKE &quot;database%&quot;</code> oppure <code translate="no">text LIKE &quot;%database&quot;</code></td><td>Richiede almeno <code translate="no">min_gram</code> i caratteri; individua i candidati, quindi verifica i valori originali.</td></tr>
 <tr><td>Letterale di sottostringa</td><td><code translate="no">text LIKE &quot;%database%&quot;</code></td><td>Richiede almeno <code translate="no">min_gram</code> caratteri. Restituisce corrispondenze esatte all'interno di <code translate="no">[min_gram, max_gram]</code>; i letterali più lunghi producono candidati da ricontrollare.</td></tr>
 <tr><td>LIKE generale</td><td><code translate="no">text LIKE &quot;%st%um%&quot;</code></td><td>Trova i candidati quando ogni frammento letterale non vuoto soddisfa <code translate="no">min_gram</code>, quindi verifica i valori originali.</td></tr>
 <tr><td>Espressione regolare</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Trova i candidati quando è possibile estrarre letterali idonei, quindi verifica l’espressione regolare completa.</td></tr>
 </tbody>
 </table>
 <p>Per un percorso di stringa JSON indicizzato, utilizzare il percorso nell’espressione, ad esempio <code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code>. Vedere <a href="/docs/it/pattern-matching.md#Common-LIKE-patterns">Corrispondenza dei pattern</a> per esempi di LIKE ed <a href="/docs/it/pattern-matching.md#Common-regex-patterns">esempi di espressioni regolari</a>.</p>
-<p>In assenza di letterali idonei, Milvus esegue la scansione dei dati. <code translate="no">NGRAM</code> fornisce la ricerca per pattern, non la ricerca diretta per uguaglianza, appartenenza o intervallo. Queste regole si applicano dopo <a href="/docs/it/pattern-matching.md#Accelerate-pattern-matching-with-indexes">le semplificazioni nella pianificazione della query</a>.</p>
+<p>In assenza di letterali idonei, Milvus esegue la scansione dei dati. <code translate="no">NGRAM</code> fornisce la ricerca per pattern, non la ricerca diretta di uguaglianza, appartenenza o intervallo. Queste regole si applicano dopo <a href="/docs/it/pattern-matching.md#Accelerate-pattern-matching-with-indexes">le semplificazioni della pianificazione della query</a>.</p>
 <div class="alert note">
 <blockquote>
 <p>Si tratta di funzionalità dell’indice, non di limiti alle espressioni di filtro valide. Vedere <a href="/docs/it/scalar_index.md#Filter-execution">Indice scalare</a> per i vincoli di ricerca condivisi. Per i test <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> e NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), vedere <a href="/docs/it/basic-operators.md">Operatori di base</a>.</p>
@@ -105,9 +105,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La scomposizione in N-gram è basata sui caratteri, indipendente dalla lingua e include spazi bianchi e punteggiatura. Mantiene le maiuscole e le minuscole. Intervalli di gram più ampi producono più gram e indici più grandi; considerare l’uso di <a href="/docs/it/mmap.md">mmap</a> per elenchi di posting di grandi dimensioni quando la memoria è limitata.</p>
+    </button></h3><p>La scomposizione in N-gram è basata sui caratteri, indipendente dalla lingua e include spazi e punteggiatura. Mantiene le maiuscole e le minuscole. Intervalli di gram più ampi producono un numero maggiore di gram e indici più grandi; si consiglia di utilizzare <a href="/docs/it/mmap.md">mmap</a> per elenchi di posting di grandi dimensioni quando la memoria è limitata. Per carichi di lavoro che utilizzano esclusivamente <code translate="no">VARCHAR</code>(Milvus 3.0.7 o versioni successive) in cui è importante la corrispondenza esatta con <code translate="no">LIKE</code> ancorati senza ricontrollo dei candidati, confrontare <a href="/docs/it/fmindex.md">con FMINDEX</a>.</p>
 <div class="alert note">
-<p>I pattern Regex senza letterali fissi, come <code translate="no">[a-z]+</code>, possono ricorrere alla scansione. Anche i pattern che non distinguono tra maiuscole e minuscole con <code translate="no">(?i)</code> possono saltare l’ottimizzazione <code translate="no">NGRAM</code>. La verifica dei candidati utilizza il pattern RE2 completo, preservando i risultati della corrispondenza dell’espressione regolare.</p>
+<p>I pattern regex senza letterali fissi, come <code translate="no">[a-z]+</code>, possono ricorrere alla scansione. Anche i pattern che non distinguono tra maiuscole e minuscole con <code translate="no">(?i)</code> possono saltare l’ottimizzazione <code translate="no">NGRAM</code>. La verifica dei candidati utilizza il pattern RE2 completo, preservando i risultati della corrispondenza della regex.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Considerazioni sulla memoria<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -198,7 +198,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>È possibile creare un indice NGRAM su un campo <code translate="no">VARCHAR</code> o su un percorso specifico all’interno di un campo <code translate="no">JSON</code>. Specificare sia <code translate="no">min_gram</code> che <code translate="no">max_gram</code> come numeri interi positivi, con <code translate="no">min_gram &lt;= max_gram</code>.</p>
-<p>I parametri controllano le sequenze di caratteri indicizzate. Per modificarli, è necessario ricostruire l’indice:</p>
+<p>I parametri controllano le sequenze di caratteri indicizzate. Per modificarle, è necessario ricostruire l’indice:</p>
 <table>
 <thead>
 <tr><th>Parametro</th><th>Significato</th></tr>
@@ -535,7 +535,7 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Questo indicizza <code translate="no">json_field[&quot;body&quot;]</code> come valore <code translate="no">VARCHAR</code> utilizzando sottostringhe di lunghezza compresa tra 2 e 4. Per altre opzioni relative al percorso, consultare <a href="/docs/it/json-indexing.md">Indicizzazione JSON</a>.</p>
+<p>Questo indicizza <code translate="no">json_field[&quot;body&quot;]</code> come valore <code translate="no">VARCHAR</code> utilizzando sottostringhe di lunghezza compresa tra 2 e 4. Per altre opzioni relative ai percorsi, consultare <a href="/docs/it/json-indexing.md">Indicizzazione JSON</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">Eliminare un indice<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -4,9 +4,9 @@ title: Get Started with Function Chain
 summary: >-
   Build and run an end-to-end L2 Function Chain that combines vector similarity,
   freshness, and popularity to rerank search results.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Get Started with Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">Get Started with Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,10 +40,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Before starting, prepare the following environment:</p>
 <ul>
-<li>A running Milvus instance supporting <strong>Milvus v3.0.0 or later</strong> (accessible at <code translate="no">http://localhost:19530</code>).</li>
-<li>A client SDK with Function Chain support (for Python, <code translate="no">pymilvus</code> v3.0.1 or later):</li>
+<li>A running Milvus instance (accessible at <code translate="no">http://localhost:19530</code>).</li>
+<li>The Milvus client SDK:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">Prepare the sample collection<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -362,6 +362,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
+<li>Fuse multi-vector recall and apply post-fusion reranking in <a href="/docs/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Score tabular features at L0 in <a href="/docs/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert existing rankers in <a href="/docs/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
 <li>Consult <a href="/docs/function-chain-reference.md">Function Chain Reference</a> for all supported stages (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code>, <code translate="no">L2_RERANK</code>), hybrid search <code translate="no">merge</code>, built-in expressions (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), and compatibility rules.</li>
 <li>Read <a href="/docs/function-chain-overview.md">Function Chain Overview</a> to understand how Function Chain runs across QueryNodes and Proxy.</li>
 </ul>

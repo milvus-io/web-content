@@ -1,13 +1,13 @@
 ---
 id: function-chain-overview.md
-title: Présentation de la chaîne de fonctionsCompatible with Milvus 3.0.x
+title: Présentation de la chaîne de fonctionsCompatible with Milvus 3.0.0+
 summary: >-
   Découvrez comment Function Chain définit des pipelines de reclassement
   ordonnés et tenant compte des étapes sur les niveaux L0, L1 et L2 pour la
   recherche classique et la recherche hybride.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Présentation de la chaîne de fonctions<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Présentation de la chaîne de fonctions<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,7 +22,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>La chaîne de fonctions définit un pipeline ordonné de reclassement par requête, appliqué aux candidats générés par la recherche Milvus et <a href="/docs/fr/multi-vector-search.md">la recherche hybride</a>. Chaque opération pouvant utiliser des valeurs produites précédemment dans la même chaîne, vous pouvez définir explicitement des politiques de fusion en plusieurs étapes, de notation, de classement et de filtrage des candidats.</p>
+    </button></h1><p>La chaîne de fonctions définit un pipeline ordonné de reclassement par requête, appliqué aux candidats générés par la recherche Milvus et <a href="/docs/fr/multi-vector-search.md">la recherche hybride</a>. Chaque opération pouvant utiliser des valeurs produites précédemment dans la même chaîne, vous pouvez définir explicitement des politiques de fusion, de notation, de classement et de filtrage des candidats en plusieurs étapes.</p>
 <h2 id="Why-function-chains-exist" class="common-anchor-header">Pourquoi les chaînes de fonctions existent-elles ?<button data-href="#Why-function-chains-exist" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -62,7 +62,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><p>Une chaîne de fonctions traite les candidats de recherche à travers une séquence ordonnée <strong>d’opérateurs</strong>— des étapes individuelles qui transforment l’ensemble des candidats, telles que le calcul de valeurs (<code translate="no">map</code>), le réordonnancement des résultats (<code translate="no">sort</code>), le filtrage des résultats (<code translate="no">limit</code>) ou la fusion de sous-recherches hybrides (<code translate="no">merge</code>). L’exemple de recherche d’articles ci-dessous suit une chaîne unique depuis ses entrées, en passant par chaque opérateur, jusqu’à la réponse finale de la recherche.</p>
-<h3 id="Inputs" class="common-anchor-header">Données d’entrée<button data-href="#Inputs" class="anchor-icon" translate="no">
+<h3 id="Inputs" class="common-anchor-header">Entrées<button data-href="#Inputs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -210,6 +210,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Suivez <a href="/docs/fr/get-started-with-function-chain.md">le guide « Premiers pas avec Function Chain</a> » pour créer et exécuter l’exemple de classement d’articles de bout en bout.</li>
-<li>Consultez <a href="/docs/fr/function-chain-reference.md">la « Référence de la chaîne de fonctions</a> » pour connaître toutes les étapes prises en charge, les opérateurs (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), les expressions intégrées (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), les versions minimales et les règles de compatibilité.</li>
-<li>Comparez-les avec les systèmes de reclassement autonomes présentés dans les sections « <a href="/docs/fr/decay-ranker-overview.md">Présentation de Decay Ranker</a> » et « <a href="/docs/fr/model-ranker-overview.md">Présentation de Model Ranker</a> ».</li>
+<li>Combinez et reclassez des requêtes à vecteurs multiples dans <a href="/docs/fr/rerank-hybrid-search-with-function-chain.md">la recherche hybride Rerank avec la chaîne de fonctions</a>.</li>
+<li>Évaluez les caractéristiques tabulaires sur QueryNode dans <a href="/docs/fr/rerank-with-xgboost.md">Rerank avec XGBoost</a>.</li>
+<li>Comparez les approches et convertissez les classements existants dans « <a href="/docs/fr/choose-between-function-chain-and-rerank-functions.md">Choisir entre la chaîne de fonctions et les fonctions Rerank</a> ».</li>
+<li>Consultez <a href="/docs/fr/function-chain-reference.md">la « Référence Function Chain</a> » pour connaître toutes les étapes prises en charge, les opérateurs (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), les expressions intégrées (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), les versions minimales requises et les règles de compatibilité.</li>
 </ul>

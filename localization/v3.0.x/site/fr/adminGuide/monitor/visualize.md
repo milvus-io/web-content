@@ -73,7 +73,7 @@ summary: Découvrez comment visualiser les métriques Milvus dans Grafana.
         ></path>
       </svg>
     </button></h3><p>Téléchargez et importez le tableau de bord Milvus à partir du fichier JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.5/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

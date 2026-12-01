@@ -66,7 +66,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>請選擇以下其中一個終端機。請在可寫入的工作目錄中執行命令；該腳本會將配置檔案及<code translate="no">volumes</code> 目錄儲存於此處。</p>
-<p>此腳本從 Milvus 的<code translate="no">master</code> 分支下載。其 Docker 映像標籤在腳本中已定義，可能與 v3.0.5 不同。若要部署該特定版本，請使用下方的帶有版本標記的 Docker Compose 配置。</p>
+<p>此腳本從 Milvus 的<code translate="no">master</code> 分支下載。其 Docker 映像標籤在腳本中已定義，可能與 v3.0.7 不同。若要部署該特定版本，請使用下方的帶有版本標記的 Docker Compose 配置。</p>
 <h3 id="From-PowerShell" class="common-anchor-header">透過 PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,7 +82,7 @@ docker compose version
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下載腳本，然後啟動 Milvus：</p>
+    </button></h3><p>下載腳本後，啟動 Milvus：</p>
 <pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.bat&quot; -OutFile standalone.bat
 .\standalone.bat start
 </code></pre>
@@ -102,7 +102,7 @@ docker compose version
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>請使用 `<code translate="no">curl.exe</code> ` 指令下載腳本；`<code translate="no">Invoke-WebRequest</code> ` 為 PowerShell 指令，無法在命令提示字元中執行：</p>
+    </button></h3><p>請使用 `<code translate="no">curl.exe</code> ` 指令下載腳本；請注意，`<code translate="no">Invoke-WebRequest</code> ` 為 PowerShell 指令，無法在命令提示字元中執行：</p>
 <pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.bat&quot; -o standalone.bat
 standalone.bat start
 </code></pre>
@@ -116,7 +116,7 @@ standalone.bat start
 <p><code translate="no">start</code> 指令會輸出「<code translate="no">Wait for Milvus Starting...</code> 」，隨後每秒檢查一次，直到<code translate="no">docker ps</code> 回報該容器狀態為正常為止。此檢查無時間限制。若指令未返回結果，請透過另一終端機使用<code translate="no">docker logs milvus-standalone</code> 檢查容器日誌。此腳本會以<code translate="no">--security-opt seccomp:unconfined</code> 啟動容器，因此容器將不採用預設的 Docker seccomp 設定檔運行。</p>
 <div class="alert warning">
 <blockquote>
-<p>該腳本會不指定主機位址地公開<strong>19530</strong>、<strong>9091</strong> 和<strong>2379</strong>這三個埠，而<strong>`embedEtcd.yaml</strong>` 則將 etcd 設定為監聽<code translate="no">http://0.0.0.0:2379</code> 。 預設情況下，Docker Desktop 會將此類埠號發佈至所有網路介面，因此能夠連線至這台電腦的其他機器也能連線至 Milvus 和 etcd。若要限制對這台電腦的存取權限，請在<code translate="no">standalone.bat</code> 檔案中，於第一個<code translate="no">start</code> （例如<code translate="no">-p 127.0.0.1:19530:19530</code> ）之前編輯<code translate="no">-p</code> 選項，並在您無需從容器外部連線至 etcd 的情況下，移除<code translate="no">-p 2379:2379</code> 。 若已存在<code translate="no">milvus-standalone</code> 容器，執行<code translate="no">start</code> 將以原始參數重新啟動該容器。若要預設將已發佈的埠綁定至 localhost，請參閱<a href="https://docs.docker.com/desktop/features/networking/">《Docker Desktop 網路設定》</a>。</p>
+<p>該腳本會不指定主機位址地公開<strong>19530</strong>、<strong>9091</strong> 和<strong>2379</strong>這三個埠，而<strong>`embedEtcd.yaml</strong>` 則將 etcd 設定為監聽<code translate="no">http://0.0.0.0:2379</code> 。 預設情況下，Docker Desktop 會將此類埠號發佈至所有網路介面，因此能夠連線至這台電腦的其他機器也能連線至 Milvus 和 etcd。若要限制對這台電腦的存取權限，請在<code translate="no">standalone.bat</code> 檔案中，於第一個 `<code translate="no">start</code>` 之前（例如 `<code translate="no">-p 127.0.0.1:19530:19530</code>`）編輯 `<code translate="no">-p</code> ` 選項，並在您無需從容器外部連線至 etcd 的情況下，移除 `<code translate="no">-p 2379:2379</code> `。 若已存在<code translate="no">milvus-standalone</code> 容器，執行<code translate="no">start</code> 將以原始參數重新啟動該容器。若要預設將已發佈的埠綁定至 localhost，請參閱<a href="https://docs.docker.com/desktop/features/networking/">《Docker Desktop 網路設定》</a>。</p>
 </blockquote>
 </div>
 <p>請在任一終端機中檢查映像檔與容器的狀態：</p>
@@ -163,7 +163,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>請使用 v3.0.5 版本隨附的配置。僅執行適用於您終端機的命令序列。</p>
+    </button></h2><p>請使用 v3.0.7 版本隨附的配置檔。僅執行適用於您終端機的指令序列。</p>
 <h3 id="From-PowerShell" class="common-anchor-header">透過 PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,7 +180,7 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>下載配置檔並輸出其 SHA-256 雜湊值：</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
 <h3 id="From-Windows-Command-Prompt" class="common-anchor-header">透過 Windows 命令提示字元<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
@@ -199,7 +199,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
         ></path>
       </svg>
     </button></h3><p>下載配置檔並輸出其 SHA-256 雜湊值：</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">透過 WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -218,7 +218,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>開啟您的 WSL 發行版，然後下載設定檔並輸出其 SHA-256 雜湊值：</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">啟動 Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -236,7 +236,7 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>將該雜湊值與<a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">v3.0.5 發行頁面中</a> <code translate="no">milvus-standalone-docker-compose.yaml</code> 所列的<code translate="no">sha256</code> 摘要進行比對。<code translate="no">Get-FileHash</code> 會以大寫字母輸出雜湊值，而發行頁面則以小寫字母列出，因此比對時請忽略大小寫差異。接著在同一終端機中啟動 Milvus 並檢查容器：</p>
+    </button></h3><p>將該雜湊值與<a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">v3.0.7 發行頁面中</a> <code translate="no">milvus-standalone-docker-compose.yaml</code> 所列的<code translate="no">sha256</code> 摘要進行比對。<code translate="no">Get-FileHash</code> 會以大寫字母輸出雜湊值，而發行頁面則以小寫字母列出，因此比對時請忽略大小寫差異。接著在同一終端機中啟動 Milvus 並檢查容器：</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>
@@ -279,11 +279,11 @@ docker compose ps
 <pre><code translate="no" class="language-powershell">wsl --version
 wsl --update
 </code></pre></li>
-<li><p>在 Docker Desktop 中啟用<strong>「使用基於 WSL 2 的引擎</strong>」。若 Docker 選單提供「<strong>切換至 Linux 容器</strong>」選項，請點選該選項。請勿為排除 Milvus Linux 映像檔的疑難排解而切換至 Windows 容器。</p></li>
+<li><p>在 Docker Desktop 中啟用<strong>「使用基於 WSL 2 的引擎」</strong>。若 Docker 選單提供「<strong>切換至 Linux 容器</strong>」選項，請點選該選項。請勿為排除 Milvus Linux 映像檔的故障而切換至 Windows 容器。</p></li>
 <li><p>在您用於安裝的終端機中執行以下檢查：</p>
 <pre><code translate="no" class="language-powershell">docker info --format &quot;{{.OSType}}&quot;
 </code></pre>
-<p>執行結果必須為 `<code translate="no">linux</code>`。若無法連線至守護程式，請依照<a href="https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/">Docker Desktop 疑難排解指南操作，</a>再重新執行 Milvus 腳本。僅執行 `<code translate="no">com.docker.service</code> ` 並不能確保 WSL 2 Linux 引擎正在運行。</p></li>
+<p>執行結果必須為 `<code translate="no">linux</code>`。若無法連線至守護程式，請依照<a href="https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/">Docker Desktop 疑難排解指南操作，</a>再重新執行 Milvus 指令碼。僅執行 `<code translate="no">com.docker.service</code> ` 並不能確保 WSL 2 Linux 引擎正在運行。</p></li>
 </ol>
 <h3 id="How-can-I-deal-with-WSL-related-issues-while-deploying-Milvus" class="common-anchor-header">部署 Milvus 時，如何處理與 WSL 相關的問題？<button data-href="#How-can-I-deal-with-WSL-related-issues-while-deploying-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -363,7 +363,7 @@ wsl --update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Docker 中安裝 Milvus 後，請依照<a href="/docs/zh-hant/quickstart.md">《快速入門》</a>中的<strong>「使用現有 Milvus 伺服器路徑</strong>」步驟，並將 SDK 連線至<code translate="no">http://localhost:19530</code> 。此伺服器路徑無需 Milvus Lite；本地端的<code translate="no">.db</code> 連線區塊會啟動獨立的本地資料庫，而非使用此容器。</p>
+    </button></h2><p>在 Docker 中安裝 Milvus 後，請依照<a href="/docs/zh-hant/quickstart.md">《快速入門》</a>中的<strong>「使用現有 Milvus 伺服器路徑</strong>」步驟，將 SDK 連線至<code translate="no">http://localhost:19530</code> 。此伺服器路徑無需 Milvus Lite；本地的<code translate="no">.db</code> 連線區塊會啟動獨立的本地資料庫，而非使用此容器。</p>
 <p>您也可以：</p>
 <ul>
 <li><p>查閱<a href="/docs/zh-hant/quickstart.md">《快速入門》</a>以了解 Milvus 的功能。</p></li>
@@ -376,7 +376,7 @@ wsl --update
 <li><a href="/docs/zh-hant/single-vector-search.md">單向量搜尋</a></li>
 <li><a href="/docs/zh-hant/multi-vector-search.md">混合搜尋</a></li>
 </ul></li>
-<li><p>若採用 Compose 部署方式，請參閱《<a href="/docs/zh-hant/upgrade_milvus_standalone-docker.md">使用 Docker Compose 升級 Milvus 獨立執行版本</a>》；升級前請先在您的環境中驗證此程序是否適用。</p></li>
+<li><p>若採用 Compose 部署方式，請參閱《<a href="/docs/zh-hant/upgrade_milvus_standalone-docker.md">使用 Docker Compose 升級 Milvus 獨立執行環境</a>》；升級前請先在您的環境中驗證此程序是否適用。</p></li>
 <li><p>在 Kubernetes<a href="/docs/zh-hant/scaleout.md">上擴展 Milvus 叢集</a>。該程序使用 Helm，不適用於此 Docker 部署。</p></li>
 <li><p>在雲端平台上部署您的 Milvus 叢集：</p>
 <ul>

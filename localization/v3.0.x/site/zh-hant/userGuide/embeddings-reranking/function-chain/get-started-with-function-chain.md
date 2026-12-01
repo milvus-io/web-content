@@ -1,10 +1,10 @@
 ---
 id: get-started-with-function-chain.md
-title: 開始使用 Function ChainCompatible with Milvus 3.0.x
+title: 開始使用 Function ChainCompatible with Milvus 3.0.0+
 summary: 建置並執行一個端到端的 L2 函數鏈，該函數鏈結合向量相似度、新鮮度及熱門度來重新排序搜尋結果。
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">開始使用 Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">開始使用 Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>假設您正在建置一個文章搜尋系統，該系統除了要考量語義相關性外，還應優先顯示最新且熱門的文章。向量搜尋會提供初步候選結果及相似度分數，而資料庫中亦儲存了每篇文章的發布時間（位於<code translate="no">published_at</code> ），以及預先計算好的、數值越高代表越熱門的熱門度分數（位於<code translate="no">popularity</code> ）。</p>
-<p>在本教學中，您將建立一個包含五篇文章的集合，執行基準向量搜尋以觀察純相似度排序，接著應用 L2 函數鏈：該函數鏈從<code translate="no">published_at</code> 推導新鮮度，將新鮮度與熱門度結合向量相似度，並回傳重新排序後的前三篇文章。</p>
+    </button></h1><p>假設您正在建置一個文章搜尋系統，該系統除了要考量語義相關性外，還應優先顯示最新且熱門的文章。向量搜尋會提供初步候選結果及相似度分數，而資料庫中亦儲存了每篇文章的發布時間（位於<code translate="no">published_at</code> ），以及預先計算的、數值越高代表越熱門的熱門度分數（位於<code translate="no">popularity</code> ）。</p>
+<p>在本教學中，您將建立一個包含五篇文章的集合，執行基準向量搜尋以觀察純相似度排序，接著應用 L2 函數鏈：該函數鏈從<code translate="no">published_at</code> 推導新鮮度，將新鮮度與熱門度結合向量相似度，並返回重新排序後的前三篇文章。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先決條件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,10 +38,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>開始之前，請準備以下環境：</p>
 <ul>
-<li>一個支援<strong>Milvus v3.0.0 或更新版本的</strong>運作中 Milvus 實例（可透過<code translate="no">http://localhost:19530</code> 存取）。</li>
-<li>支援函式鏈的客戶端 SDK（Python 版，<code translate="no">pymilvus</code> v3.0.1 或更新版本）：</li>
+<li>一個正在運行的 Milvus 實例（可透過<code translate="no">http://localhost:19530</code> 存取）。</li>
+<li>Milvus 客戶端 SDK：</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">準備範例資料集<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -58,7 +58,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>連線至 Milvus，並建立一個名為<code translate="no">function_chain_quickstart</code> 的一次性集合。若要保留現有同名集合，請將<code translate="no">collection_name</code> 重新命名：</p>
+    </button></h2><p>連線至 Milvus 並建立一個名為<code translate="no">function_chain_quickstart</code> 的一次性集合。若要保留現有同名集合，請將<code translate="no">collection_name</code> 重新命名：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datetime <span class="hljs-keyword">import</span> datetime, timedelta, timezone
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
@@ -96,7 +96,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>插入五篇錨定於固定參考時間戳（<code translate="no">2026-01-01T00:00:00Z</code> ）的樣本文章，以便每次執行時都能重現新鮮度分數和排名順序。<code translate="no">published_at</code> 提供用於計算新鮮度的時間戳，而<code translate="no">popularity</code> 則提供已預先計算並歸一化至<code translate="no">[0, 1]</code> 的分數：</p>
+<p>插入五篇以固定參考時間戳（<code translate="no">2026-01-01T00:00:00Z</code> ）為錨點的範例文章，以便在每次執行時都能重現新鮮度分數和排序結果。<code translate="no">published_at</code> 提供用於計算新鮮度的時間戳，而<code translate="no">popularity</code> 則提供已預先計算並歸一化至<code translate="no">[0, 1]</code> 的分數：</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -194,7 +194,7 @@ baseline = client.search(
 104 0.8000 Production vector search
 105 0.6000 Schema design patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>ID<code translate="no">101</code> 排名第一，因為其嵌入向量與查詢向量完全吻合——儘管該文章已發布 60 天且熱門度分數較低（<code translate="no">0.20</code> ），而 ID<code translate="no">102</code> 的相似度幾乎相同（<code translate="no">0.9950</code> ），發布時間為<code translate="no">REFERENCE_TIME</code> ，且熱門度遠高於前者（<code translate="no">0.90</code> ）。</p>
+<p>ID<code translate="no">101</code> 排名第一，因為其嵌入向量與查詢向量完全匹配——儘管該文章已發布 60 天且人氣分數較低（<code translate="no">0.20</code> ），而 ID<code translate="no">102</code> 的相似度幾乎相同（<code translate="no">0.9950</code> ），發布時間為<code translate="no">REFERENCE_TIME</code> ，且人氣遠高於前者（<code translate="no">0.90</code> ）。</p>
 <h2 id="Define-and-run-the-L2-function-chain" class="common-anchor-header">定義並執行 L2 函式鏈<button data-href="#Define-and-run-the-L2-function-chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -210,7 +210,7 @@ baseline = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>建立一個<code translate="no">L2_RERANK</code> <a href="/docs/zh-hant/function-chain-overview.md">函式</a>鏈（欲比較 L2 與 L0 及 L1，請參閱<a href="/docs/zh-hant/function-chain-overview.md">《函式鏈概覽》</a>），該鏈會根據<code translate="no">published_at</code> 計算新鮮度分數，整合<code translate="no">$score</code> 、<code translate="no">freshness</code> 及<code translate="no">popularity</code> 的結果，依據重寫後的<code translate="no">$score</code> 對候選文章進行排序，並保留排名前三的文章：</p>
+    </button></h2><p>建立一個<code translate="no">L2_RERANK</code> <a href="/docs/zh-hant/function-chain-overview.md">函式</a>鏈（欲比較 L2 與 L0 及 L1，請參閱<a href="/docs/zh-hant/function-chain-overview.md">《函式鏈概覽》</a>），該鏈會根據<code translate="no">published_at</code> 計算新鮮度分數，整合<code translate="no">$score</code> 、<code translate="no">freshness</code> 及<code translate="no">popularity</code> ，並依據重寫後的<code translate="no">$score</code> 對候選文章進行排序，最終保留排名前三的文章：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -253,15 +253,15 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus 會依序執行這些運算子：</p>
 <ol>
-<li>第一個<code translate="no">map</code> 會針對<code translate="no">published_at</code> （以時代微秒為單位）計算指數衰減，並將結果寫入中間變數<code translate="no">freshness</code> 。發表於<code translate="no">REFERENCE_TIME</code> 的文章會獲得<code translate="no">1.0</code> ，且距離<code translate="no">REFERENCE_TIME</code> 每 30 天，其分數便會減半。</li>
+<li>第一個<code translate="no">map</code> 會對<code translate="no">published_at</code> （以時代微秒為單位）進行指數衰減運算，並將結果寫入中間變數<code translate="no">freshness</code> 。發表於<code translate="no">REFERENCE_TIME</code> 的文章會獲得<code translate="no">1.0</code> ，且其分數會隨著距離<code translate="no">REFERENCE_TIME</code> 每 30 天而減半。</li>
 <li>第二個<code translate="no">map</code> 會計算<code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> ，並將結果寫回<code translate="no">$score</code> 。更新<code translate="no">$score</code> 會變更分數，但不會重新排序候選項目。</li>
-<li><code translate="no">sort</code> 依重新編寫的<code translate="no">$score</code> 降序排列候選人，並使用<code translate="no">$id</code> 升序來打破平手狀況。</li>
+<li><code translate="no">sort</code> 依重新編寫的<code translate="no">$score</code> 降序排列候選人，並使用<code translate="no">$id</code> 升序來打破並列。</li>
 <li><code translate="no">limit(3)</code> 保留前三位候選人的原有順序。</li>
 </ol>
 <p>有關所有運算子與運算式選項，請參閱《<a href="/docs/zh-hant/function-chain-reference.md">函數鏈參考</a>》。</p>
 <div class="alert note">
 <blockquote>
-<p>權重用以表達相對重要性，而不會對輸入進行歸一化。在生產環境中合併訊號之前，請確認每個訊號使用相同的方向和可比的尺度——特別是，<code translate="no">COSINE</code> 的分數不保證落在<code translate="no">[0, 1]</code> 範圍內。</p>
+<p>權重用以表達相對重要性，而不會對輸入進行歸一化。在生產環境中合併訊號之前，請確認每個訊號使用相同的方向和可比的量級——特別是，<code translate="no">COSINE</code> 的分數不保證落在<code translate="no">[0, 1]</code> 範圍內。</p>
 </blockquote>
 </div>
 <p>透過<code translate="no">function_chains</code> 將<code translate="no">multisignal_chain</code> 傳遞至相同的搜尋請求：</p>
@@ -360,6 +360,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
-<li>請參閱<a href="/docs/zh-hant/function-chain-reference.md">《函式鏈參考手冊》</a>，了解所有受支援的階段（<code translate="no">L0_RERANK</code> 、<code translate="no">L1_RERANK</code> 、<code translate="no">L2_RERANK</code> ）、混合搜尋<code translate="no">merge</code> 、內建運算式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）以及相容性規則。</li>
+<li>在「<a href="/docs/zh-hant/rerank-hybrid-search-with-function-chain.md">帶函數鏈的 Rerank 混合搜尋</a>」中，融合多向量召回並應用融合後重新排序。</li>
+<li>在「<a href="/docs/zh-hant/rerank-with-xgboost.md">使用 XGBoost 重新排序</a>」中，對 L0 層的表格型特徵進行評分。</li>
+<li>在《<a href="/docs/zh-hant/choose-between-function-chain-and-rerank-functions.md">選擇函數鏈與重新排序函數</a>》中比較各種方法，並轉換現有的排序器。</li>
+<li>請參閱《<a href="/docs/zh-hant/function-chain-reference.md">函數鏈參考手冊</a>》，了解所有受支援的階段（<code translate="no">L0_RERANK</code> 、<code translate="no">L1_RERANK</code> 、<code translate="no">L2_RERANK</code> ）、混合搜尋<code translate="no">merge</code> 、內建表達式（<code translate="no">decay</code> 、<code translate="no">num_combine</code> 、<code translate="no">round_decimal</code> 、<code translate="no">rerank_model</code> 、<code translate="no">xgboost</code> ）以及相容性規則。</li>
 <li>請閱讀《<a href="/docs/zh-hant/function-chain-overview.md">函式鏈概述》</a>，以了解函式鏈如何在 QueryNodes 和 Proxy 之間運作。</li>
 </ul>

@@ -28,7 +28,10 @@ beta: Milvus 3.0.x
 <li><a href="#Describe-snapshot">وصف اللقطة</a>،</li>
 <li><a href="#Pinunpin-snapshot-data">تثبيت/إلغاء تثبيت بيانات اللقطة</a>،</li>
 <li><a href="#Restore-snapshot">استعادة لقطة</a>،</li>
-<li><a href="#Drop-snapshot">إلغاء لقطة</a>،</li>
+<li><a href="#Drop-snapshot">إزالة لقطة</a>،</li>
+<li><a href="#Export-a-snapshot">تصدير لقطة</a>،</li>
+<li><a href="#Monitor-export-jobs">مراقبة مهام التصدير</a>،</li>
+<li><a href="#Restore-an-external-snapshot">استعادة لقطة خارجية</a>،</li>
 <li><a href="#List-restoration-jobs">سرد مهام الاستعادة</a>، و</li>
 <li><a href="#Get-restoration-state">الحصول على حالة الاستعادة</a>.</li>
 </ul>
@@ -52,6 +55,7 @@ beta: Milvus 3.0.x
 <p>استدعاء <code translate="no">flush()</code> ليس إلزاميًا ولكنه موصى به بشدة لتجنب فقدان البيانات. إذا تخطيت هذه الخطوة، فستحتوي اللقطة فقط على البيانات التي تم مسحها بالفعل.</p>
 </div>
 <p>عند تسمية لقطة، استخدم أسماء واضحة ووصفية، مثل <code translate="no">&quot;daily_backup_20240101&quot;</code> أو <code translate="no">&quot;v2.1_production_release&quot;</code> وتجنب المصطلحات العامة، مثل <code translate="no">&quot;backup1&quot;</code> و <code translate="no">&quot;test&quot;</code>. استخدم أسماء اللقطات بحكمة لتمييز اللقطات عبر الإصدارات والبيئات والمراحل.</p>
+<p>يمكنك أيضًا تمرير قيمة اختيارية لـ <code translate="no">compactionProtectionSeconds</code>: فخلال هذا العدد من الثواني بعد الإنشاء، تكون المقاطع التي تشير إليها اللقطة محمية من عملية الضغط، وبالتالي لا يتم دمج الملفات التي تدعم اللقطة بواسطة عملية الضغط في الخلفية (وهذا مفيد، على سبيل المثال، قبل تصدير اللقطة). القيمة الافتراضية <code translate="no">0</code> تعطل الحماية.</p>
 <p>تفترض أمثلة الكود أدناه أن لديك بالفعل مجموعة باسم <code translate="no">my_collection</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -74,7 +78,8 @@ client.flush(collection_name=<span class="hljs-string">&quot;my_collection&quot;
 client.create_snapshot(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>
+    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>,
+    compaction_protection_seconds=<span class="hljs-number">600</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -165,7 +170,8 @@ curl --request POST \
 -d <span class="hljs-string">&#x27;{
     &quot;collectionName&quot;: &quot;my_collection&quot;,
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
-    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;
+    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;,
+    &quot;compactionProtectionSeconds&quot;: 600
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="List-snapshots" class="common-anchor-header">سرد اللقطات<button data-href="#List-snapshots" class="anchor-icon" translate="no">
@@ -183,7 +189,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك سرد أسماء اللقطات الموجودة.</p>
+    </button></h2><p>يمكنك سرد أسماء اللقطات الخاصة بمجموعة ما.</p>
+<p>تكون أسماء اللقطات فريدة داخل مجموعاتها، وقد تستخدم مجموعات متعددة نفس اسم اللقطة، لذا فإن اسم المجموعة مطلوب دائمًا، سواء في استدعاءات SDK أو طلبات واجهة برمجة التطبيقات RESTful.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -191,7 +198,7 @@ curl --request POST \
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-comment"># List all snapshots for a collection</span>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># List snapshots of a collection</span>
 snapshots = client.list_snapshots(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
@@ -236,6 +243,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>في استجابات واجهة برمجة التطبيقات RESTful، تعرض نقطة نهاية القائمة أيضًا مصفوفة " <code translate="no">snapshotSummaries</code> " إلى جانب أسماء اللقطات. يحتوي كل ملخص على " <code translate="no">name</code>" و" <code translate="no">description</code>" و" <code translate="no">createTs</code> " (طابع زمني مختلط) و" <code translate="no">createUtcTs</code> " (بالمللي ثانية في نظام Unix) للقطعة، مرتبة من الأحدث إلى الأقدم، بحيث يمكنك فحص بيانات تعريف اللقطات دون الحاجة إلى وصف كل لقطة على حدة.</p>
 <h2 id="Describe-snapshot" class="common-anchor-header">وصف اللقطة<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -251,20 +259,20 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك الحصول على معلومات تفصيلية عن لقطة معينة.</p>
+    </button></h2><p>يمكنك الحصول على معلومات تفصيلية حول لقطة معينة.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a>
- <a href="#java">   جافا</a>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot ID: <span class="hljs-subst">{snapshot_info.<span class="hljs-built_in">id</span>}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot: <span class="hljs-subst">{snapshot_info.name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Collection: <span class="hljs-subst">{snapshot_info.collection_name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Created: <span class="hljs-subst">{snapshot_info.create_ts}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Description: <span class="hljs-subst">{snapshot_info.description}</span>&quot;</span>)
@@ -315,6 +323,7 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>تتضمن تفاصيل اللقطة الأقسام التي تغطيها اللقطة، وبمجرد تصدير اللقطة، موقع تخزين الكائنات لبيانات تعريف اللقطة (يتم إرجاعها على شكل <code translate="no">s3Location</code> في استجابة واجهة برمجة التطبيقات RESTful).</p>
 <h2 id="Pinunpin-snapshot-data" class="common-anchor-header">تثبيت/إلغاء تثبيت بيانات اللقطة<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -333,8 +342,8 @@ curl --request POST \
     </button></h2><p>أثناء الاستعادة، يمكنك تثبيت لقطة لحماية البيانات الأساسية فيها مؤقتًا من عملية جمع القمامة، وإلغاء تثبيتها لتحرير البيانات.</p>
 <p>يمكنك أيضًا تعيين مدة صلاحية (TTL) لعملية التثبيت بحيث يتم تحرير البيانات المثبتة عند انتهاء المدة.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a>
- <a href="#java">   جافا</a>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
@@ -521,7 +530,8 @@ curl --request POST \
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_snapshot(
-    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>
+    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.snapshot.request.DropSnapshotReq;
@@ -555,6 +565,207 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Export-a-snapshot" class="common-anchor-header">تصدير لقطة<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>يوجد بيان اللقطة في نفس مخزن الكائنات الذي توجد فيه المجموعة المصدرية، ويتم التخلص منه مع المجموعة. للاحتفاظ ببيانات اللقطة لفترة أطول، يمكنك تصدير اللقطة، مع كل ملف بيانات تشير إليه، كحزمة مستقلة إلى مسار تخزين الكائنات. الحزمة المصدرة</p>
+<ul>
+<li>قابلة للنقل: يمكنك استعادتها لاحقًا على نفس المجموعة، أو نقل التخزين إلى مجموعة أخرى واستعادتها هناك، و</li>
+<li>تظل سليمة حتى في حالة حذف اللقطة أو المجموعة المصدر.</li>
+</ul>
+<p>يتم تنفيذ عملية التصدير كمهمة غير متزامنة وتُرجع معرّف المهمة. لاحظ أنه لا يمكن تصدير اللقطات الخاصة بالمجموعات الخارجية.</p>
+<table>
+<thead>
+<tr><th>المعلمة</th><th>الوصف</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">collectionName</code></td><td>اسم المجموعة التي تحتوي على اللقطة.</td></tr>
+<tr><td><code translate="no">snapshotName</code></td><td>اسم اللقطة المراد تصديرها.</td></tr>
+<tr><td><code translate="no">targetS3Path</code></td><td>المسار الهدف للحزمة المصدرة، بالنسبة إلى الحاوية الهدف، مثل <code translate="no">&quot;exported/my_collection/&quot;</code>. يُقبل أيضًا عنوان URI الكامل مثل <code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code> ، بشرط أن تتطابق الحاوية مع تكوين التخزين الهدف.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>اختياري. سلسلة JSON تحتوي على إعدادات <code translate="no">extfs</code> (مزود الخدمة السحابية، المنطقة، بيانات الاعتماد) لمخزن مستهدف بخلاف مخزن المثيل نفسه. يمكن حذفها للتصدير داخل مخزن الكائنات الخاص بالمثيل.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose snapshot export yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">exportOpt := milvusclient.NewExportSnapshotOption(
+    <span class="hljs-string">&quot;backup_20240101&quot;</span>,           <span class="hljs-comment">// snapshot name</span>
+    <span class="hljs-string">&quot;my_collection&quot;</span>,             <span class="hljs-comment">// source collection holding the snapshot</span>
+    <span class="hljs-string">&quot;exported/my_collection/&quot;</span>,   <span class="hljs-comment">// target path for the exported bundle</span>
+)
+
+jobID, err := client.ExportSnapshot(context.Background(), exportOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
+    &quot;targetS3Path&quot;: &quot;exported/my_collection/&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>للحصول على تفاصيل حول تتبع تقدم عملية التصدير، راجع <a href="#Monitor-export-jobs">مراقبة مهام التصدير</a>.</p>
+<h2 id="Monitor-export-jobs" class="common-anchor-header">مراقبة مهام التصدير<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>بمجرد حصولك على معرّف مهمة التصدير، يمكنك استخدامه لاسترداد تقدم عملية التصدير ونتائجها.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose export job monitoring yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">stateOpt := milvusclient.NewGetExportSnapshotStateOption(jobID)
+state, err := client.GetExportSnapshotState(context.Background(), stateOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Printf(<span class="hljs-string">&quot;State: %s, Progress: %d%%\n&quot;</span>, state.GetState().String(), state.GetProgress())
+<span class="hljs-keyword">if</span> state.GetState().String() == <span class="hljs-string">&quot;ExportSnapshotCompleted&quot;</span> {
+    fmt.Printf(<span class="hljs-string">&quot;Metadata URI: %s\n&quot;</span>, state.GetSnapshotMetadataUri())
+    fmt.Printf(<span class="hljs-string">&quot;Files copied: %d/%d, Bytes: %d\n&quot;</span>,
+        state.GetCopiedFiles(), state.GetTotalFiles(), state.GetTotalBytes())
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export/describe&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;jobId&quot;: &quot;12345&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>تتحرك حالة التصدير عبر " <code translate="no">ExportSnapshotPending</code>" و" <code translate="no">ExportSnapshotExecuting</code>" و" <code translate="no">ExportSnapshotCompleted</code>"، أو تنتهي بـ" <code translate="no">ExportSnapshotFailed</code> " مع سبب الفشل. بمجرد اكتمال العملية، تتضمن الاستجابة أيضًا عدد الملفات المنسوخة (<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code>)، والبايتات المشار إليها (<code translate="no">totalBytes</code>)، والأهم من ذلك، عنوان URL لملف بيانات تعريف اللقطة المصدرة ( <code translate="no">snapshotMetadataURI</code> )، الذي ستحتاجه لاستعادة الحزمة لاحقًا.</p>
+<h2 id="Restore-an-external-snapshot" class="common-anchor-header">استعادة لقطة خارجية<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>يمكنك استعادة لقطة من حزمة مُصدَّرة إلى مجموعة جديدة. قم بتمرير معرّف المهمة ( <code translate="no">snapshotMetadataURI</code> ) الذي أبلغت عنه مهمة التصدير المكتملة (انظر <a href="#Monitor-export-jobs">مراقبة مهام التصدير</a>). هذه العملية غير متزامنة وتُرجع معرّف مهمة يمكنك تتبعه باستخدام نفس واجهات برمجة التطبيقات الخاصة بحالة الاستعادة (restoration-state APIs) المستخدمة في عمليات الاستعادة العادية.</p>
+<p>نظرًا لأن الحزمة المصدرة قابلة للنقل، فإن هذا هو أيضًا المسار للاستعادة عبر المجموعات: قم بتصدير اللقطة على المجموعة المصدر، واجعل التخزين المصدر متاحًا من المجموعة الهدف، ثم قم باستعادتها هناك.</p>
+<ul>
+<li>إذا كان عنوان URI للبيانات الوصفية يشير إلى تخزين الكائنات للمثيل الحالي (نفس الحاوية ونقطة النهاية)، فيمكنك تجاهل <code translate="no">externalSpec</code>.</li>
+<li>وإلا، فقم بتمرير <code translate="no">externalSpec</code> — وهي سلسلة JSON تحتوي على إعدادات <code translate="no">extfs</code> (مزود الخدمة السحابية، والمنطقة، وبيانات الاعتماد) التي تصف التخزين الخارجي الذي يحتوي على الحزمة.</li>
+</ul>
+<table>
+<thead>
+<tr><th>المعلمة</th><th>الوصف</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">targetCollectionName</code></td><td>اسم المجموعة الجديدة التي سيتم الاستعادة إليها. يجب ألا تكون موجودة.</td></tr>
+<tr><td><code translate="no">snapshotMetadataURI</code></td><td>URI لملف بيانات تعريف اللقطة المصدرة، من مهمة التصدير المكتملة.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>اختياري. سلسلة JSON تحتوي على إعدادات <code translate="no">extfs</code> الخاصة بمساحة التخزين الخارجية التي تحتوي على الحزمة. قم بحذفها عندما يكون عنوان URI موجودًا في مساحة التخزين الخاصة بالمثيل نفسه.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose external snapshot restoration yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">restoreOpt := milvusclient.NewRestoreExternalSnapshotOption(
+    <span class="hljs-string">&quot;restored_collection&quot;</span>,                     <span class="hljs-comment">// target collection (must not exist)</span>
+    snapshotMetadataURI,                       <span class="hljs-comment">// from the completed export job</span>
+)
+
+jobID, err := client.RestoreExternalSnapshot(context.Background(), restoreOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/restore_external&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;targetCollectionName&quot;: &quot;restored_collection&quot;,
+    &quot;snapshotMetadataURI&quot;: &quot;&lt;snapshot_metadata_uri&gt;&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>للحصول على تفاصيل حول مراقبة تقدم مهمة الاستعادة، راجع <a href="#Get-restoration-state">الحصول</a> على <a href="#Get-restoration-state">حالة الاستعادة</a>.</p>
 <h2 id="List-restoration-jobs" class="common-anchor-header">سرد مهام الاستعادة<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -570,10 +781,10 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك استخدام واجهة برمجة التطبيقات (API) هذه للحصول على قائمة باللقطات التي تم إنشاؤها بالفعل للمجموعة المستهدفة.</p>
+    </button></h2><p>يمكنك استخدام واجهة برمجة التطبيقات (API) هذه للحصول على قائمة بمهام استعادة اللقطات، بما في ذلك عمليات استعادة اللقطات العادية والخارجية. عند تمرير اسم مجموعة، يتم إرجاع المهام التي تستهدف تلك المجموعة فقط؛ وإلا يتم سرد جميع مهام الاستعادة.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a>
- <a href="#java">   جافا</a>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
@@ -682,7 +893,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بمجرد حصولك على معرّف مهمة الاستعادة، يمكنك استخدامه لاسترجاع تقدم عملية الاستعادة.</p>
+    </button></h2><p>بمجرد حصولك على معرّف مهمة الاستعادة، يمكنك استخدامه لاسترداد تقدم عملية الاستعادة.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

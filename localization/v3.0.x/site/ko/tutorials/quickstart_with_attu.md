@@ -54,9 +54,9 @@ title: Attu(Milvus의 웹 UI) 빠른 시작
 <ul>
 <li>Attu와 Python 환경 모두에서 접근할 수 있는 실행 중인 Milvus 서버. 이 튜토리얼에서는 <code translate="no">http://localhost:19530</code> 의 Milvus Standalone을 사용하며, 로컬 Milvus Lite <code translate="no">.db</code> 파일은 사용하지 않습니다.</li>
 <li>사용 중인 서버와 호환되는 Attu 릴리스. Attu 3.0은 Milvus 2.6.0 이상(Milvus 3.x 포함)을 지원합니다. 구형 서버의 경우 <a href="https://github.com/zilliztech/attu#compatibility">호환성 표를</a> 참조하십시오.</li>
-<li>사용 중인 서버와 호환되는 PyMilvus 버전이 설치된 Python 환경. <a href="/docs/ko/install-pymilvus.md">‘Milvus Python SDK 설치’</a> 및 <a href="/docs/ko/release_notes.md">‘릴리스 노트’를</a> 참조하십시오. 이 문서 브랜치에서 사용되는 SDK 버전의 경우, model extra 및 progress-bar 종속성을 설치하십시오:</li>
+<li>사용 중인 서버와 호환되는 PyMilvus 버전이 설치된 Python 환경이 필요합니다. <a href="/docs/ko/install-pymilvus.md">‘Milvus Python SDK 설치’</a> 및 <a href="/docs/ko/release_notes.md">‘릴리스 노트’를</a> 참조하십시오. 이 문서 브랜치에서 사용되는 SDK 버전의 경우, model extra 및 progress-bar 종속성을 설치하십시오:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>데이터 준비 단계에서는 <code translate="no">wget</code> 및 <code translate="no">unzip</code> 도 사용합니다. embedding 함수는 첫 사용 시 모델을 다운로드하므로, 모델 호스트에 대한 네트워크 액세스를 허용하거나 모델 캐시를 미리 준비해 두십시오. 스크린샷은 워크플로를 보여줍니다. 레이블과 레이아웃은 Attu 릴리스에 따라 다를 수 있습니다.</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. 데스크톱 애플리케이션 설치<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -124,7 +124,7 @@ title: Attu(Milvus의 웹 UI) 빠른 시작
 <li>'연결(Connect)'을 클릭하여 데이터베이스에 액세스하세요.</li>
 </ol>
 <blockquote>
-<p><a href="https://zilliz.com/cloud">Zilliz Cloud</a>의 완전 관리형 Milvus에 연결할 수도 있습니다. ‘ <code translate="no">Milvus Address</code> ’과 ‘ <code translate="no">token</code> ’을 Zilliz Cloud 인스턴스의 <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">공개 엔드포인트와 API 키로</a> 설정하기만 하면 됩니다.</p>
+<p><a href="https://zilliz.com/cloud">Zilliz Cloud</a>의 완전 관리형 Milvus에 연결할 수도 있습니다. ‘ <code translate="no">Milvus Address</code> ’와 ‘ <code translate="no">token</code> ’를 Zilliz Cloud 인스턴스의 <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">공개 엔드포인트와 API 키로</a> 설정하기만 하면 됩니다.</p>
 </blockquote>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_login_page.png" alt="Attu Login Page" width="80%">

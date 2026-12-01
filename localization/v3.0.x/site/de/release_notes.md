@@ -1,9 +1,9 @@
 ---
 id: release_notes.md
 summary: Milvus-Versionshinweise
-title: Versionshinweise
+title: Release Notes
 ---
-<h1 id="Release-Notes" class="common-anchor-header">Versionshinweise<button data-href="#Release-Notes" class="anchor-icon" translate="no">
+<h1 id="Release-Notes" class="common-anchor-header">Release Notes<button data-href="#Release-Notes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,7 +18,242 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Erfahren Sie, was es Neues bei Milvus gibt! Auf dieser Seite finden Sie eine Übersicht über neue Funktionen, Verbesserungen, bekannte Probleme und Fehlerbehebungen in den einzelnen Versionen. Wir empfehlen Ihnen, diese Seite regelmäßig zu besuchen, um sich über Aktualisierungen zu informieren.</p>
+    </button></h1><p>Find out what’s new in Milvus! This page summarizes new features, improvements, known issues, and bug fixes in each release. We suggest that you regularly visit this page to learn about updates.</p>
+<h2 id="v307" class="common-anchor-header">v3.0.7<button data-href="#v307" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Release date: November 30, 2026</p>
+<table>
+<thead>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
+</thead>
+<tbody>
+<tr><td>3.0.7</td><td>3.0.4</td><td>3.0.11</td><td>3.0.13</td><td>3.0.1</td></tr>
+</tbody>
+</table>
+<p>We are excited to announce the release of Milvus v3.0.7! This release adds optional Base64 output for float vectors in REST v2, FMINDEX-accelerated regex filtering, SVS by default on Linux x86-64, and Struct and dynamic fields in external tables, along with resource-aware DataNode scheduling, pipelined index building, Import V3 by default, and faster replica failover. Several defaults and Proxy metric names have changed, so review the Improvements section before upgrading.</p>
+<h3 id="Features" class="common-anchor-header">Features<button data-href="#Features" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Added opt-in Base64 encoding for FLOAT_VECTOR fields in REST v2 responses via the <code translate="no">Accept-Type-Float-Vector-Encoding: base64</code> header; numeric arrays remain the default (<a href="https://github.com/milvus-io/milvus/pull/55361">#55361</a>)</li>
+<li>Accelerated regex filtering on VARCHAR fields with an FMINDEX by using the index to generate candidate rows before RE2 verification (<a href="https://github.com/milvus-io/milvus/pull/55608">#55608</a>, <a href="https://github.com/milvus-io/milvus/pull/55609">#55609</a>, <a href="https://github.com/milvus-io/milvus/pull/55646">#55646</a>, <a href="https://github.com/milvus-io/milvus/pull/55647">#55647</a>, <a href="https://github.com/milvus-io/milvus/pull/55676">#55676</a>)</li>
+<li>Enabled SVS (Scalable Vector Search) by default in Linux x86-64 builds and packaged its runtime library with Milvus (<a href="https://github.com/milvus-io/milvus/pull/55720">#55720</a>)</li>
+<li>Added support for Struct and dynamic fields in external tables, including expanding Arrow Struct and <code translate="no">List&lt;Struct&gt;</code> columns into selectable child fields (<a href="https://github.com/milvus-io/milvus/pull/55975">#55975</a>)</li>
+</ul>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Changed DataNode task scheduling to place tasks by estimated CPU and memory instead of fixed scalar slots, so workers with free memory are no longer left idle (<a href="https://github.com/milvus-io/milvus/pull/52982">#52982</a>)</li>
+<li>Added a client-side catch-up reader so consumers holding a position from the previous WAL backend can resume after an MQ switch by replaying the old WAL read-only (<a href="https://github.com/milvus-io/milvus/pull/54814">#54814</a>)</li>
+<li>Reduced memory copies during binlog import by filtering rows before appending them to field data (<a href="https://github.com/milvus-io/milvus/pull/54897">#54897</a>)</li>
+<li>Enabled concurrent object-storage reads by default when DataNode downloads raw data for index builds, and changed the default <code translate="no">common.arrow.ioThreadPoolCoefficient</code> from 0 to 1 (one Arrow IO thread per core, affecting all roles) (<a href="https://github.com/milvus-io/milvus/pull/55285">#55285</a>)</li>
+<li>Reduced write and read unavailability after a StreamingNode process crash by removing its session immediately when the supervisor detects the exit, instead of waiting for the etcd lease to expire (<a href="https://github.com/milvus-io/milvus/pull/55345">#55345</a>, <a href="https://github.com/milvus-io/milvus/pull/55351">#55351</a>, <a href="https://github.com/milvus-io/milvus/pull/55354">#55354</a>)</li>
+<li>Added per-thread-pool CPU usage metrics (user/system) and corresponding Grafana dashboard panels (<a href="https://github.com/milvus-io/milvus/pull/55387">#55387</a>)</li>
+<li>Lowered the default <code translate="no">grpc.client.keepAliveTimeout</code> from 20s to 2s, so requests to a node that loses power or network now fail fast and fail over to other replicas instead of waiting for the full deadline (<a href="https://github.com/milvus-io/milvus/pull/55401">#55401</a>)</li>
+<li>Reduced heap object count and GC overhead when importing Parquet files with string sub-fields in struct arrays (<a href="https://github.com/milvus-io/milvus/pull/55440">#55440</a>)</li>
+<li>Stopped loading unused primary key statistics for sealed segments on QueryNode workers, reducing memory usage and loading work (<a href="https://github.com/milvus-io/milvus/pull/55444">#55444</a>)</li>
+<li>Raised the default Bounded consistency staleness (<code translate="no">common.gracefulTime</code>) from 5s to 60s so that Bounded reads keep succeeding on healthy replicas when a WAL stalls (<a href="https://github.com/milvus-io/milvus/pull/55469">#55469</a>, <a href="https://github.com/milvus-io/milvus/pull/55481">#55481</a>)</li>
+<li>Added support for importing from snapshots that contain StorageV2 segments or a mix of StorageV2 and StorageV3 segments (<a href="https://github.com/milvus-io/milvus/pull/55499">#55499</a>)</li>
+<li>Pipelined index building across data preparation, build, and upload stages under a shared execution-memory budget, and added GPU build support with CUDA 13.2 (off by default); <code translate="no">dataCoord.slot.indexTaskSlotUsage</code> is deprecated and no longer affects vector index tasks (<a href="https://github.com/milvus-io/milvus/pull/55503">#55503</a>)</li>
+<li>Parallelized output field materialization for search and query, backed by a new SEARCH_FANOUT thread pool whose size can be configured at startup and updated at runtime (<a href="https://github.com/milvus-io/milvus/pull/55504">#55504</a>)</li>
+<li>Improved element-level filter performance by passing parent-row candidates and null rejection down to element predicates, including MATCH expressions (<a href="https://github.com/milvus-io/milvus/pull/55543">#55543</a>)</li>
+<li>Added a resource group (<code translate="no">rg</code>) label to the proxy request count, search vector count, and latency metrics, replacing the <code translate="no">milvus_proxy_resource_group_*</code> metric families; dashboards and alerts that use the removed names must be migrated (<a href="https://github.com/milvus-io/milvus/pull/55572">#55572</a>)</li>
+<li>Prevented concurrent segment loads on QueryNode from blocking each other while waiting for native resources (<a href="https://github.com/milvus-io/milvus/pull/55621">#55621</a>)</li>
+<li>Reduced GROUP BY overhead by no longer copying keys such as long VARCHAR values when hashing and comparing them (<a href="https://github.com/milvus-io/milvus/pull/55713">#55713</a>, <a href="https://github.com/milvus-io/milvus/pull/55819">#55819</a>)</li>
+<li>Upgraded Woodpecker to v0.1.49, reducing WAL latency spikes and fixing a replay stall that could make Strong searches fail after a collection was released and reloaded (<a href="https://github.com/milvus-io/milvus/pull/55722">#55722</a>)</li>
+<li>Simplified validation for bulk import from external storage, accepted S3 object keys containing colons, and reused one read-only source storage client per import task (<a href="https://github.com/milvus-io/milvus/pull/55751">#55751</a>)</li>
+<li>Added support for projecting a subset of source columns and adding mapped nullable fields online in <code translate="no">milvus-table</code> external collections; target-defined function output fields are now rejected on these collections (<a href="https://github.com/milvus-io/milvus/pull/55836">#55836</a>)</li>
+<li>Upgraded milvus-storage to release writer input buffers independently and to renew Azure SAS credentials for long-lived Iceberg readers (<a href="https://github.com/milvus-io/milvus/pull/55826">#55826</a>)</li>
+<li>Enforced validation for <code translate="no">preserve_field_ids</code> in CreateCollection and stopped persisting it or returning it from DescribeCollection and snapshots (<a href="https://github.com/milvus-io/milvus/pull/55837">#55837</a>)</li>
+<li>Enabled Import V3 by default once all DataNodes, StreamingNodes and DataCoords reach 3.0.7 (<code translate="no">dataCoord.import.enableImportV3: auto</code>); Import V3 cannot be disabled after it activates (<a href="https://github.com/milvus-io/milvus/pull/55968">#55968</a>, <a href="https://github.com/milvus-io/milvus/pull/55969">#55969</a>)</li>
+<li>Aligned the console metadata HTTP handlers (<code translate="no">listCollection</code>, <code translate="no">listDatabase</code>, <code translate="no">describeDatabase</code>) with regular Proxy RPC paths: they now pass the authenticated caller’s identity to downstream calls, and <code translate="no">describeDatabase</code> returns HTTP 403 when a non-admin caller lacks privileges on the target database (<a href="https://github.com/milvus-io/milvus/pull/56130">#56130</a>)</li>
+</ul>
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Fixed an issue where aggregation queries could return 0 instead of the correct MIN/MAX/SUM (or NULL) when some partial results were empty, and GROUP BY aggregations could fail with a row-count mismatch error (<a href="https://github.com/milvus-io/milvus/pull/54895">#54895</a>)</li>
+<li>Fixed a QueryNode crash when an iterative-filter search combined two or more LIKE or regex conditions with AND, and fixed crashes or hangs when segment loading or index file writing failed midway (<a href="https://github.com/milvus-io/milvus/pull/55153">#55153</a>)</li>
+<li>Fixed an issue where changing the replica number or resource groups could stall channel handoffs or leave stale cleanup tasks blocking other QueryNodes; LoadBalance now rejects read-only destination nodes (<a href="https://github.com/milvus-io/milvus/pull/54454">#54454</a>)</li>
+<li>Fixed an issue where searches using FunctionChain to rewrite <code translate="no">$score</code> returned altered scores or wrong ordering after reduction, grouping, element collapse, or hybrid search fusion; with <code translate="no">norm_score=true</code>, rewritten scores are now normalized using <code translate="no">0.5 + atan(score)/π</code> (<a href="https://github.com/milvus-io/milvus/pull/55342">#55342</a>)</li>
+<li>Fixed an issue where MixCoord could grow to thousands of OS threads and several GB of memory under concurrent manifest writes; added <code translate="no">common.storage.manifestFFIConcurrency</code> (default 128) to cap concurrent manifest I/O per process (<a href="https://github.com/milvus-io/milvus/pull/55365">#55365</a>)</li>
+<li>Fixed an issue where NumPy imports with an invalid schema were rejected synchronously without a job ID, unlike other import formats; they now create an import job that fails during preimport (<a href="https://github.com/milvus-io/milvus/pull/55414">#55414</a>)</li>
+<li>Fixed an issue where valid empty arrays in nullable ARRAY fields were imported as NULL during Parquet bulk import (<a href="https://github.com/milvus-io/milvus/pull/55423">#55423</a>)</li>
+<li>Fixed an issue where search and query requests timed out instead of failing over to another replica when a QueryNode worker was evicted but its session was still visible (<a href="https://github.com/milvus-io/milvus/pull/55429">#55429</a>)</li>
+<li>Fixed an issue where a collection could get stuck loading after a schema-change DDL was replayed during recovery (<a href="https://github.com/milvus-io/milvus/pull/55445">#55445</a>)</li>
+<li>Fixed an issue where Lance external tables ignored the selected snapshot ID and could read data from a different table version (<a href="https://github.com/milvus-io/milvus/pull/55498">#55498</a>)</li>
+<li>Fixed an issue where segment loading could stall after a batch load task was rejected, because its reserved memory budget was never released (<a href="https://github.com/milvus-io/milvus/pull/55514">#55514</a>)</li>
+<li>Fixed an issue where requests to the coordinator recovered slowly after a coordinator switchover, waiting out retry backoff even when a connection to the new coordinator was already available (<a href="https://github.com/milvus-io/milvus/pull/55560">#55560</a>, <a href="https://github.com/milvus-io/milvus/pull/55561">#55561</a>)</li>
+<li>Fixed an issue where snapshot import accepted source data that was incompatible with the target collection schema, such as a different vector type or dimension, mismatched nullability, or a smaller VarChar max_length (<a href="https://github.com/milvus-io/milvus/pull/55591">#55591</a>)</li>
+<li>Fixed an issue where enabling mmap on STL_SORT or TRIE scalar indexes could be rejected, and their mmap-backed data was counted as resident memory when checking resources before loading (<a href="https://github.com/milvus-io/milvus/pull/55741">#55741</a>)</li>
+<li>Fixed an issue where a failed external collection refresh could be reported as finished with stale results, or lose its failure state and reason (<a href="https://github.com/milvus-io/milvus/pull/55758">#55758</a>)</li>
+<li>Fixed an issue where RestoreSnapshot could fail for collections whose struct fields had sub-fields added after creation (<a href="https://github.com/milvus-io/milvus/pull/55761">#55761</a>)</li>
+<li>Fixed an issue where deleted entities could still be returned by searches and queries, or deleted-row counts were wrong, when deletes were replayed out of order during load or recovery (<a href="https://github.com/milvus-io/milvus/pull/55899">#55899</a>)</li>
+<li>Fixed an issue where WAL messages not yet processed could be dropped when a streaming consumer reconnected, leaving downstream consumers with missing data (<a href="https://github.com/milvus-io/milvus/pull/55824">#55824</a>)</li>
+<li>Fixed an issue where segments allocated around a schema change (such as adding a field) could be created with the previous schema version (<a href="https://github.com/milvus-io/milvus/pull/55823">#55823</a>)</li>
+<li>Fixed an issue where replicas added by a load-config change were not promoted per resource group and Proxy kept routing with stale shard leaders, delaying when the new replicas began serving queries (<a href="https://github.com/milvus-io/milvus/pull/55844">#55844</a>)</li>
+<li>Fixed excessive Proxy memory usage from filter expression parsing by releasing parser references and bounding the expression parse cache by total and per-entry size (<a href="https://github.com/milvus-io/milvus/pull/55846">#55846</a>)</li>
+<li>Fixed an issue where WAL recovery could write a growing segment that uses an unknown, newer storage format with the legacy writer; unknown storage versions are now rejected during recovery (<a href="https://github.com/milvus-io/milvus/pull/55888">#55888</a>)</li>
+<li>Fixed crashes when loading PQ-based indexes (such as HNSW_PQ) or searching IVF_RABITQ under concurrent workloads by defaulting OPENBLAS_NUM_THREADS to 1 in runtime images (<a href="https://github.com/milvus-io/milvus/pull/55914">#55914</a>)</li>
+<li>Fixed an issue where load-time index settings were overridden by build-time parameters, which prevented GPU_CAGRA indexes from loading on CPU-only QueryNodes (<a href="https://github.com/milvus-io/milvus/pull/55980">#55980</a>)</li>
+<li>Fixed an issue where external table specs with case-variant or duplicate keys were interpreted differently during validation and during segment loading or index building; specs that set the same key twice are now rejected (<a href="https://github.com/milvus-io/milvus/pull/56052">#56052</a>)</li>
+<li>Fixed an issue where external tables on Alibaba Cloud OSS and Tencent COS that use explicit Talon Broker endpoints with non-IAM target roles ignored the configured Talon read mode, and where manifest prewarming failed for external tables on Alibaba Cloud, Tencent Cloud, and GCP (<a href="https://github.com/milvus-io/milvus/pull/56071">#56071</a>, <a href="https://github.com/milvus-io/milvus/pull/56119">#56119</a>)</li>
+</ul>
+<h2 id="v306" class="common-anchor-header">v3.0.6<button data-href="#v306" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Release date: November 11, 2026</p>
+<table>
+<thead>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
+</thead>
+<tbody>
+<tr><td>3.0.6</td><td>3.0.3</td><td>3.0.6</td><td>3.0.12</td><td>3.0.0</td></tr>
+</tbody>
+</table>
+<p>Milvus 3.0.6 fixes queries that could miss rows, including primary-key lookups on sorted segments and filters that compare two fields on growing segments, along with several issues in rolling upgrades from 2.6 to 3.0. It also adds element-level nulls in Array fields and adding or dropping Struct sub-fields, and reduces import and segment loading overhead.</p>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Improved garbage collection safety so that a failed channel metadata lookup no longer lets dropped segments bypass checkpoint protection (<a href="https://github.com/milvus-io/milvus/pull/54031">#54031</a>)</li>
+<li>Made sealed indexes that support lazy loading honor the configured cache warmup policy instead of always warming up synchronously (<a href="https://github.com/milvus-io/milvus/pull/54771">#54771</a>)</li>
+<li>Reduced memory allocations in DataCoord compaction candidate scanning and compaction logging (<a href="https://github.com/milvus-io/milvus/pull/54888">#54888</a>)</li>
+<li>Added <code translate="no">proxy.exprParseCache.enabled</code> and <code translate="no">proxy.exprParseCache.maxEntries</code> configurations to control the expression parser cache (<a href="https://github.com/milvus-io/milvus/pull/54901">#54901</a>)</li>
+<li>Improved segment loading resource estimation by splitting resident, private and shared overhead per batch, and upgraded Knowhere, milvus-common and milvus-storage (<a href="https://github.com/milvus-io/milvus/pull/54904">#54904</a>)</li>
+<li>Improved RBAC policy listing performance by replacing per-grantee metadata reads with a single bulk scan (<a href="https://github.com/milvus-io/milvus/pull/54908">#54908</a>)</li>
+<li>Cleaned up DataCoord cache entries, metrics and channel state left behind by dropped collections (<a href="https://github.com/milvus-io/milvus/pull/54917">#54917</a>)</li>
+<li>Added support for element-level nulls in Array fields, nested Array fields, and adding or dropping sub-fields of Struct fields (<a href="https://github.com/milvus-io/milvus/pull/54975">#54975</a>)</li>
+<li>Added lightweight snapshot summaries to ListSnapshots (REST <code translate="no">snapshotSummaries</code>, Go SDK <code translate="no">ListSnapshotSummaries</code>), so listing snapshots no longer requires a DescribeSnapshot call per snapshot (<a href="https://github.com/milvus-io/milvus/pull/54981">#54981</a>)</li>
+<li>Added Broker IAM and AssumeRole credential support for external tables via <code translate="no">credential_endpoint</code>, limited to endpoints allowed by <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> (<a href="https://github.com/milvus-io/milvus/pull/54990">#54990</a>)</li>
+<li>Improved Search and Query on cold or evicted data by running the field and index loads they trigger at high priority, so these loads no longer queue behind low-priority background loading (<a href="https://github.com/milvus-io/milvus/pull/55026">#55026</a>)</li>
+<li>Removed the deprecated duplicate metrics <code translate="no">milvus_proxy_collection_sq_latency</code> and <code translate="no">milvus_proxy_collection_mutation_latency</code>; dashboards and alerts should use <code translate="no">milvus_proxy_sq_latency</code> and <code translate="no">milvus_proxy_mutation_latency</code>, which have the same labels and buckets (<a href="https://github.com/milvus-io/milvus/pull/55036">#55036</a>)</li>
+<li>Reduced binlog import overhead by tracking the memory size of variable-width fields incrementally instead of rescanning them (<a href="https://github.com/milvus-io/milvus/pull/55055">#55055</a>)</li>
+<li>Optimized row routing during import by copying data column by column instead of building per-row maps, reducing CPU and memory overhead for Import V2 and Import V3 resharding (<a href="https://github.com/milvus-io/milvus/pull/55076">#55076</a>)</li>
+<li>Reduced BM25 IDF statistics lock contention on QueryNode delegators by moving growing-segment cleanup out of the lock and parallelizing statistics merge and subtraction (<a href="https://github.com/milvus-io/milvus/pull/55127">#55127</a>)</li>
+<li>Restricted the AWS credentials used for object storage access to environment credentials and IRSA, so a failed IRSA refresh no longer falls back to the EC2 node role and leaves S3 requests failing with AccessDenied; deployments that rely on EC2 instance-profile credentials must now set <code translate="no">AWS_EC2_METADATA_ENABLE=true</code> (<a href="https://github.com/milvus-io/milvus/pull/55155">#55155</a>)</li>
+<li>Preserved the original storage error code when uploading inverted, RTree, text match, or JSON key stats index files fails, so index and stats build tasks can retry transient storage errors and fail fast on permanent ones (<a href="https://github.com/milvus-io/milvus/pull/55169">#55169</a>)</li>
+<li>Reduced repeated Parquet footer reads when loading StorageV2 data in multiple batches by sharing parsed footers across the batches of one load operation (<a href="https://github.com/milvus-io/milvus/pull/55215">#55215</a>, <a href="https://github.com/milvus-io/milvus/pull/55233">#55233</a>)</li>
+<li>Improved task slot estimation for index build and JSON/text index stats tasks by sizing them on the indexed fields only, especially for external collections (<a href="https://github.com/milvus-io/milvus/pull/55283">#55283</a>)</li>
+<li>Added support for describing collections by ID in BatchDescribeCollection (<a href="https://github.com/milvus-io/milvus/pull/55303">#55303</a>)</li>
+</ul>
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Fixed an issue where rows deleted in the source table remained visible in a milvus-table external collection after refresh until the collection was reloaded (<a href="https://github.com/milvus-io/milvus/pull/54724">#54724</a>, <a href="https://github.com/milvus-io/milvus/pull/54737">#54737</a>)</li>
+<li>Fixed an issue where <code translate="no">count(*)</code> queries failed with “internal count result should only have one column” during a rolling upgrade from 2.6 to 3.0 or a rollback (<a href="https://github.com/milvus-io/milvus/pull/54846">#54846</a>)</li>
+<li>Fixed an issue where searching with a query vector of the wrong dimension was reported as a system error instead of a dimension mismatch input error (<a href="https://github.com/milvus-io/milvus/pull/54856">#54856</a>)</li>
+<li>Fixed JSON index builds failing on rows with empty stored JSON, and rejected writes containing invalid JSON values instead of storing them (<a href="https://github.com/milvus-io/milvus/pull/54879">#54879</a>)</li>
+<li>Fixed an issue where a late import result could revive segments of a collection that had already been dropped (<a href="https://github.com/milvus-io/milvus/pull/54902">#54902</a>)</li>
+<li>Fixed an issue where quota and rate-limiting rules, such as denying writes on WAL lag, were not applied to collections that had not yet reported node metrics (<a href="https://github.com/milvus-io/milvus/pull/54909">#54909</a>)</li>
+<li>Fixed an issue where disk index builds on nullable vector or embedding-list fields reported success even when supporting files failed to upload, leaving an incomplete index that was never rebuilt (<a href="https://github.com/milvus-io/milvus/pull/54922">#54922</a>, <a href="https://github.com/milvus-io/milvus/pull/54982">#54982</a>)</li>
+<li>Fixed an issue where JSON path indexes were ignored for filters on segments with JSON stats, making JSON filters fall back to much slower full-segment scans (<a href="https://github.com/milvus-io/milvus/pull/55007">#55007</a>)</li>
+<li>Fixed an issue where primary-key lookups (<code translate="no">pk == x</code>, <code translate="no">pk in [...]</code>) could miss rows on sorted segments, and searches could fail with ErrInconsistentRequery (2200) under upsert workloads (<a href="https://github.com/milvus-io/milvus/pull/55008">#55008</a>)</li>
+<li>Fixed an issue where queries and searches that output an ArrayOfVector field from sealed segments (the default output path for external collections) returned vectors without an element type, causing the Go SDK to fail with <code translate="no">unsupported vector array element type None</code> (<a href="https://github.com/milvus-io/milvus/pull/55015">#55015</a>)</li>
+<li>Fixed an issue where filters combining <code translate="no">IS NULL</code> or <code translate="no">IS NOT NULL</code> on a non-nullable field with other conditions could produce a result of the wrong length for the last batch, and reduced wasted work in nested AND/OR and GIS filters (<a href="https://github.com/milvus-io/milvus/pull/55060">#55060</a>)</li>
+<li>Fixed an issue where searches on collections with a collection or entity TTL could fail with <code translate="no">ErrInconsistentRequery</code> (2200) when a returned row expired between the search and its requery (<a href="https://github.com/milvus-io/milvus/pull/55072">#55072</a>)</li>
+<li>Fixed an issue where import jobs started before a rolling upgrade from 2.6 stayed at Importing 99% indefinitely after upgrading to 3.0 (<a href="https://github.com/milvus-io/milvus/pull/55087">#55087</a>)</li>
+<li>Fixed an issue where client-canceled requests caused the Proxy to mark a healthy delegator as unavailable and route subsequent requests away from it (<a href="https://github.com/milvus-io/milvus/pull/55096">#55096</a>)</li>
+<li>Fixed incorrect grouping in searches and hybrid searches that group results by multiple fields (<a href="https://github.com/milvus-io/milvus/pull/55098">#55098</a>)</li>
+<li>Fixed an issue where the proxy request count metric counted some requests twice, for example reporting a failed REST DescribeCollection request as both a success and a failure (<a href="https://github.com/milvus-io/milvus/pull/55143">#55143</a>)</li>
+<li>Fixed an issue where restoring a snapshot could lose a segment index’s actual type when it differed from the collection’s index definition, leaving restored collections unable to load (<a href="https://github.com/milvus-io/milvus/pull/55200">#55200</a>)</li>
+<li>Fixed an issue where query, count, and search on growing segments could miss matching rows when a filter compared two fields and an earlier batch of rows had been skipped by other conditions (<a href="https://github.com/milvus-io/milvus/pull/55201">#55201</a>)</li>
+<li>Fixed an issue where Import V3 reported NumPy or Parquet imports as Completed with zero rows instead of failing when the input did not match the collection schema, for example when no file was named after a required field (<a href="https://github.com/milvus-io/milvus/pull/55203">#55203</a>)</li>
+<li>Fixed an issue where DataNode memory was not released after import buckets spilled to disk, which could keep memory usage high during large imports (<a href="https://github.com/milvus-io/milvus/pull/55240">#55240</a>)</li>
+<li>Fixed an issue where a newly created collection could record a schema version in coordinator metadata that differed from the one in the WAL (<a href="https://github.com/milvus-io/milvus/pull/55277">#55277</a>)</li>
+<li>Fixed an issue where indexes uploaded via streamed writes reported a memory size of zero in index statistics (<a href="https://github.com/milvus-io/milvus/pull/55281">#55281</a>)</li>
+<li>Fixed an issue where RESTful v2 hybrid search returned error code 1805 instead of an empty result when no sub-request matched any rows (<a href="https://github.com/milvus-io/milvus/pull/55286">#55286</a>)</li>
+<li>Fixed an issue where fields added to a loaded collection were fetched lazily from object storage during queries on Storage V3, slowing queries even when sync warmup was configured (<a href="https://github.com/milvus-io/milvus/pull/55306">#55306</a>)</li>
+<li>Fixed an issue where the multi-target balancer could move more segments than intended while earlier balance tasks were still in progress, causing unnecessary segment migrations (<a href="https://github.com/milvus-io/milvus/pull/55312">#55312</a>)</li>
+<li>Fixed an issue where importing large amounts of TEXT data could cause DataNode to run out of memory (<a href="https://github.com/milvus-io/milvus/pull/55325">#55325</a>)</li>
+</ul>
 <h2 id="v305" class="common-anchor-header">v3.0.5<button data-href="#v305" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -34,17 +269,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 30. Oktober 2026</p>
+    </button></h2><p>Release date: October 30, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.5</td><td>3.0.2</td><td>3.0.6</td><td>3.0.12</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Wir freuen uns, die Veröffentlichung von Milvus v3.0.5 bekannt zu geben! Diese Version führt in QueryCoord einen ressourcengruppenbezogenen Laststatus ein und reduziert den Speicherverbrauch in mehreren Pfaden. Außerdem behebt sie Stabilitätsprobleme im Zusammenhang mit Koordinator-Neustarts, rollierenden Upgrades und vorübergehenden etcd-Fehlern.</p>
-<h3 id="Improvements" class="common-anchor-header">Verbesserungen<button data-href="#Improvements" class="anchor-icon" translate="no">
+<p>We are excited to announce the release of Milvus v3.0.5! This release adds resource-group-aware load status in QueryCoord, reduces memory use in several paths. It also fixes stability issues around coordinator restarts, rolling upgrades and transient etcd errors.</p>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -60,18 +295,18 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>In QueryCoord wurden die Auslastungsprozentsätze pro Ressourcengruppe sowie die Bereitschaft der Shard-Leader hinzugefügt; außerdem wurde jeder Shard-Leader mit der Ressourcengruppe seiner Replik gekennzeichnet, sodass Abfragen innerhalb einer einzelnen Ressourcengruppe weitergeleitet werden können (<a href="https://github.com/milvus-io/milvus/pull/52500">#52500</a>, <a href="https://github.com/milvus-io/milvus/pull/52711">#52711</a>)</li>
-<li>Reduzierung des Kopieraufwands bei Tantivy-Term-Abfragen ohne Bewertung durch direkte Übernahme dekodierter Posting-Blöcke (<a href="https://github.com/milvus-io/milvus/pull/54469">#54469</a>)</li>
-<li>Knowhere wurde auf Version 3.0.17 aktualisiert und die Zuordnung von nullfähigen Vektor-Offsets wurde hinter die Knowhere-APIs verlagert (<a href="https://github.com/milvus-io/milvus/pull/54473">#54473</a>)</li>
-<li>Reduzierung der Speicherzuweisungen bei der Kodierung von gebündelten RESTful-Abfrage- und Suchantworten durch Wiederverwendung von Kodierungspuffern pro Anfrage (<a href="https://github.com/milvus-io/milvus/pull/54540">#54540</a>)</li>
-<li>Verbesserung der Leistung des Textanalysators durch Wiederverwendung kompilierter regulärer Ausdrücke und filterbezogener Such-Caches in den Analysatorfiltern (<a href="https://github.com/milvus-io/milvus/pull/54570">#54570</a>)</li>
-<li>Einen optionalen zweistufigen Mix-Kompaktierungsplaner hinzugefügt (<code translate="no">dataCoord.compaction.twoTierCompaction</code>, standardmäßig deaktiviert), um die Schreibverstärkung bei der Kompaktierung zu reduzieren (<a href="https://github.com/milvus-io/milvus/pull/54589">#54589</a>)</li>
-<li>Reduzierung des Speicherbedarfs des Zeitstempel-Indexes beim Laden kleiner versiegelter Segmente (<a href="https://github.com/milvus-io/milvus/pull/54659">#54659</a>)</li>
-<li>Das fehlende Label „ <code translate="no">status=&quot;fail&quot;</code> “ wurde zur Metrik „ <code translate="no">internal_storage_op_count</code> “ für fehlgeschlagene „ <code translate="no">get</code> “-Operationen hinzugefügt; die alte, unbeschriftete Reihe wird beendet und die neue Reihe beginnt bei Null (<a href="https://github.com/milvus-io/milvus/pull/54637">#54637</a>)</li>
-<li>Bindestriche in Namen von Ressourcengruppen nach dem ersten Zeichen sind nun zulässig, entsprechend den Namenskonventionen für Partitionen (<a href="https://github.com/milvus-io/milvus/pull/54679">#54679</a>)</li>
-<li>Reduzierung der Speicherzuweisungen beim Mergesort-Verfahren bei der Komprimierung durch Wiederverwendung von Ausgabespalten über Datensätze hinweg (<a href="https://github.com/milvus-io/milvus/pull/54718">#54718</a>)</li>
+<li>Added per-resource-group load percentage and shard-leader readiness in QueryCoord, and tagged each shard leader with its replica’s resource group, so queries can be routed within a single resource group (<a href="https://github.com/milvus-io/milvus/pull/52500">#52500</a>, <a href="https://github.com/milvus-io/milvus/pull/52711">#52711</a>)</li>
+<li>Reduced copying in unscored Tantivy term queries by borrowing decoded postings blocks directly (<a href="https://github.com/milvus-io/milvus/pull/54469">#54469</a>)</li>
+<li>Upgraded Knowhere to v3.0.17 and moved nullable vector offset mapping behind Knowhere APIs (<a href="https://github.com/milvus-io/milvus/pull/54473">#54473</a>)</li>
+<li>Reduced memory allocations when encoding batched RESTful query and search responses by reusing per-request encoding buffers (<a href="https://github.com/milvus-io/milvus/pull/54540">#54540</a>)</li>
+<li>Improved text analyzer performance by reusing compiled regexes and per-filter search caches in analyzer filters (<a href="https://github.com/milvus-io/milvus/pull/54570">#54570</a>)</li>
+<li>Added an opt-in two-tier mix compaction planner (<code translate="no">dataCoord.compaction.twoTierCompaction</code>, default off) to reduce compaction write amplification (<a href="https://github.com/milvus-io/milvus/pull/54589">#54589</a>)</li>
+<li>Reduced timestamp index memory usage when loading small sealed segments (<a href="https://github.com/milvus-io/milvus/pull/54659">#54659</a>)</li>
+<li>Added the missing <code translate="no">status=&quot;fail&quot;</code> label to the <code translate="no">internal_storage_op_count</code> metric for failed <code translate="no">get</code> operations; the old unlabeled series stops and the new series starts from zero (<a href="https://github.com/milvus-io/milvus/pull/54637">#54637</a>)</li>
+<li>Allowed hyphens in resource group names after the first character, matching the naming rules for partitions (<a href="https://github.com/milvus-io/milvus/pull/54679">#54679</a>)</li>
+<li>Reduced memory allocations in compaction merge sort by reusing output columns across records (<a href="https://github.com/milvus-io/milvus/pull/54718">#54718</a>)</li>
 </ul>
-<h3 id="Bug-fixes" class="common-anchor-header">Fehlerbehebungen<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -87,22 +322,22 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Es wurde ein Problem behoben, bei dem Sammlungen mit Feldern vom Typ „struct array“ beim ersten Suchvorgang oder nach dem Leeren des Caches das erzwungene Laden von Rohvektoren der Einbettungsliste verursachen konnten, was den Speicherverbrauch und die Abfragelatenz erhöhte (<a href="https://github.com/milvus-io/milvus/pull/54167">#54167</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Upserts in CMEK-fähigen Sammlungen den Löschteil (Primärschlüssel und Zeitstempel) unverschlüsselt in das WAL schrieben (<a href="https://github.com/milvus-io/milvus/pull/54478">#54478</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem „ <code translate="no">ST_DWITHIN</code> “-Filter bei Segmenten mit einem RTREE-Index weniger Zeilen zurückgaben als bei nicht indizierten Segmenten; leere Geometrien stimmen nun mit „ <code translate="no">ST_DWITHIN</code> “ überein, entsprechend PostGIS (<a href="https://github.com/milvus-io/milvus/pull/54611">#54611</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Schreibvorgänge in Storage-V3-Segmenten nach einem Neustart des Koordinators ins Stocken geraten konnten, da der nächste Flush ein Spaltenlayout verwendete, das mit dem festgeschriebenen Manifest in Konflikt stand (<a href="https://github.com/milvus-io/milvus/pull/54652">#54652</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem „QueryNode“ während der Wiedergabe verschlüsselter WAL-Nachrichten aus einer gelöschten Datenbank, die sich einen physischen Kanal mit anderen Sammlungen teilte, in eine Panik geraten konnte (<a href="https://github.com/milvus-io/milvus/pull/54640">#54640</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem partielle Upserts bei Sammlungen mit nullfähigen Struktur-Array-Feldern fehlschlugen, wenn das Feld weggelassen wurde und der Batch neue Primärschlüssel enthielt (<a href="https://github.com/milvus-io/milvus/pull/54619">#54619</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Indexstatus fälschlicherweise als „Failed“ gemeldet wurde, wenn eine Partition gelöscht wurde, während der Indexstatus abgefragt wurde (<a href="https://github.com/milvus-io/milvus/pull/54670">#54670</a>)</li>
-<li>Ein Datenkonflikt wurde behoben, der bei der gleichzeitigen Serialisierung von Synchronisierungsaufgaben-Statistiken und der Ausführung der Aufgaben auftrat (<a href="https://github.com/milvus-io/milvus/pull/54610">#54610</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die Angabe einer nicht ganzzahligen „max_length“ für ein Feld einen Rohparsing-Fehler anstelle eines Fehlers wegen eines ungültigen Parameters mit Nennung des Feldes zurückgab (<a href="https://github.com/milvus-io/milvus/pull/54694">#54694</a>)</li>
-<li>Es wurde ein Panikfehler behoben, der beim Beenden von MixCoord während rollierender Upgrades auftrat, einen Core-Dump verursachte und dazu führte, dass der alte Pod mehrere Minuten lang im Status „Terminating“ hängen blieb (<a href="https://github.com/milvus-io/milvus/pull/54732">#54732</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Milvus Backup die von FlushAll zurückgegebenen Flush-Positionen nicht replizieren konnte (<a href="https://github.com/milvus-io/milvus/pull/54745">#54745</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem MixCoord und andere Komponenten bei vorübergehenden etcd-Fehlern wie Leader-Wechseln abstürzten, was den Scale-Down-Vorgang blockieren konnte; sie versuchen es nun erneut und überwachen die Situation so lange, bis sich etcd erholt hat (<a href="https://github.com/milvus-io/milvus/pull/54754">#54754</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das gleichzeitige Beenden aller Abfrageknoten eines Clusters bis zum Ablauf des Timeouts für das ordnungsgemäße Beenden (standardmäßig 30 Minuten) zum Hängenbleiben führen konnte; „ <code translate="no">queryNode.standaloneMigrateDataTimeout</code> “ wurde in „ <code translate="no">queryNode.migrateDataTimeout</code> “ umbenannt, wobei der alte Schlüssel weiterhin funktioniert (<a href="https://github.com/milvus-io/milvus/pull/54813">#54813</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Abfrageknoten nach einem Wechsel der Nachrichtenwarteschlange (z. B. von Pulsar zu Woodpecker) möglicherweise weiterhin von einer inkompatiblen Position aus eine Verbindung herstellten und den Datenkonsum einstellten (<a href="https://github.com/milvus-io/milvus/pull/54811">#54811</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Felder, die nach kontextbezogenen Schlüsselwörtern wie „ <code translate="no">iso</code> “ oder „ <code translate="no">interval</code> “ benannt waren, zwar erstellt, aber nicht in Filterausdrücken verwendet werden konnten; „ <code translate="no">LIKE</code> “, „ <code translate="no">AND</code> “, „ <code translate="no">OR</code> “, „ <code translate="no">NOT</code> “ und „ <code translate="no">IN</code> “ werden nun beim Erstellen einer Sammlung oder Hinzufügen eines Feldes unabhängig von der Groß-/Kleinschreibung als Feldnamen abgelehnt (<a href="https://github.com/milvus-io/milvus/pull/54770">#54770</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Koordinator abstürzen konnte, wenn eine Verbindung zu einem Client während einer „SuspendNode“-Anfrage unterbrochen wurde, während ein etcd-Schreibvorgang erneut versucht wurde (<a href="https://github.com/milvus-io/milvus/pull/54802">#54802</a>)</li>
+<li>Fixed an issue where collections with struct array fields could force-load raw embedding-list vectors on first search or after cache eviction, increasing memory usage and query latency (<a href="https://github.com/milvus-io/milvus/pull/54167">#54167</a>)</li>
+<li>Fixed an issue where upserts on CMEK-enabled collections wrote the delete part (primary keys and timestamps) to the WAL without encryption (<a href="https://github.com/milvus-io/milvus/pull/54478">#54478</a>)</li>
+<li>Fixed an issue where <code translate="no">ST_DWITHIN</code> filters returned fewer rows on segments with an RTREE index than on unindexed segments; empty geometries no longer match <code translate="no">ST_DWITHIN</code>, consistent with PostGIS (<a href="https://github.com/milvus-io/milvus/pull/54611">#54611</a>)</li>
+<li>Fixed an issue where writes to Storage V3 segments could stall after a coordinator restart because the next flush used a column layout that conflicted with the committed manifest (<a href="https://github.com/milvus-io/milvus/pull/54652">#54652</a>)</li>
+<li>Fixed an issue where QueryNode could panic while replaying encrypted WAL messages from a dropped database that shared a physical channel with other collections (<a href="https://github.com/milvus-io/milvus/pull/54640">#54640</a>)</li>
+<li>Fixed an issue where partial upserts failed on collections with nullable struct array fields when the field was omitted and the batch contained new primary keys (<a href="https://github.com/milvus-io/milvus/pull/54619">#54619</a>)</li>
+<li>Fixed an issue where index state was incorrectly reported as Failed when a partition was dropped while the index state was being queried (<a href="https://github.com/milvus-io/milvus/pull/54670">#54670</a>)</li>
+<li>Fixed a data race when serializing sync task statistics concurrently with task execution (<a href="https://github.com/milvus-io/milvus/pull/54610">#54610</a>)</li>
+<li>Fixed an issue where specifying a non-integer max_length for a field returned a raw parsing error instead of an invalid-parameter error naming the field (<a href="https://github.com/milvus-io/milvus/pull/54694">#54694</a>)</li>
+<li>Fixed a panic when stopping MixCoord during rolling upgrades that caused a core dump and left the old pod stuck in Terminating for several minutes (<a href="https://github.com/milvus-io/milvus/pull/54732">#54732</a>)</li>
+<li>Fixed an issue where Milvus Backup could not replicate the flush positions returned by FlushAll (<a href="https://github.com/milvus-io/milvus/pull/54745">#54745</a>)</li>
+<li>Fixed an issue where MixCoord and other components crashed on transient etcd errors such as leader changes, which could stall scale-down; they now retry and re-watch until etcd recovers (<a href="https://github.com/milvus-io/milvus/pull/54754">#54754</a>)</li>
+<li>Fixed an issue where stopping all query nodes of a cluster at the same time could hang for up to the graceful stop timeout (30 minutes by default); renamed <code translate="no">queryNode.standaloneMigrateDataTimeout</code> to <code translate="no">queryNode.migrateDataTimeout</code>, and the old key still works (<a href="https://github.com/milvus-io/milvus/pull/54813">#54813</a>)</li>
+<li>Fixed an issue where, after switching the message queue (for example from Pulsar to Woodpecker), query nodes could keep reconnecting from an incompatible position and stop consuming data (<a href="https://github.com/milvus-io/milvus/pull/54811">#54811</a>)</li>
+<li>Fixed an issue where fields named after contextual keywords such as <code translate="no">iso</code> or <code translate="no">interval</code> could be created but not used in filter expressions; <code translate="no">LIKE</code>, <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> and <code translate="no">IN</code> are now rejected as field names in any casing when creating a collection or adding a field (<a href="https://github.com/milvus-io/milvus/pull/54770">#54770</a>)</li>
+<li>Fixed an issue where the coordinator could crash when a client disconnected during a SuspendNode request while an etcd write was being retried (<a href="https://github.com/milvus-io/milvus/pull/54802">#54802</a>)</li>
 </ul>
 <h2 id="v304" class="common-anchor-header">v3.0.4<button data-href="#v304" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -119,17 +354,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 26. Oktober 2026</p>
+    </button></h2><p>Release date: October 26, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.4</td><td>3.0.2</td><td>3.0.6</td><td>3.0.10</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Wir freuen uns, die Veröffentlichung von Milvus v3.0.4 bekannt zu geben! Diese Version beschleunigt den Massenimport, die Komprimierung sowie die gefilterte und gruppierte Suche, fügt das verzögerte Laden von Spaltengruppen für Storage V3 hinzu und behebt Abstürze beim Import, beim Laden von Sammlungen und bei Schreibvorgängen mit Teilaktualisierungen sowie mehrere Probleme mit der Zugriffskontrolle und CVEs.</p>
-<h3 id="Improvements" class="common-anchor-header">Verbesserungen<button data-href="#Improvements" class="anchor-icon" translate="no">
+<p>We are excited to announce the release of Milvus v3.0.4! This release speeds up bulk import, compaction, and filtered and grouped search, adds lazy column-group loading for Storage V3, and fixes hangs in import, collection loading, and partial-update writes, along with several access control issues and CVEs.</p>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,31 +380,31 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Verbesserung des Lesedurchsatzs bei der Sortierkomprimierung durch paralleles Lesen von Eingabe-Chunks und vorausschauendes Vorladen von Byte-Bereichen (<a href="https://github.com/milvus-io/milvus/pull/53437">#53437</a>)</li>
-<li>Unterstützung für vorberechnete spärliche Vektoren in externen Sammlungen hinzugefügt, die auf Parquet-, Lance- und Vortex-Dateien basieren (<a href="https://github.com/milvus-io/milvus/pull/53894">#53894</a>)</li>
-<li>Proxy-DML-Aufgaben wurden in ein eigenes Paket umgestaltet, um die Aufgabenbereiche voneinander zu trennen (<a href="https://github.com/milvus-io/milvus/pull/54064">#54064</a>)</li>
-<li>Es wurde sichergestellt, dass alle Ausgabefelder einer Suche in versiegelten Segmenten aus demselben Segment-Snapshot gefüllt werden wie die Suche selbst (<a href="https://github.com/milvus-io/milvus/pull/54074">#54074</a>)</li>
-<li>Die Option „ <code translate="no">queryNode.segcore.tieredStorage.lazyColumnGroupEnabled</code> “ (standardmäßig deaktiviert) wurde hinzugefügt, um das Laden von Storage-V3-Spaltengruppen bis zum ersten Zugriff aufzuschieben und so die Segmentladezeit und den Speicherverbrauch zu reduzieren (<a href="https://github.com/milvus-io/milvus/pull/54169">#54169</a>)</li>
-<li>„ <code translate="no">autoIndex.params.sparse.ip.build</code> “ und „ <code translate="no">autoIndex.params.sparse.bm25.build</code> “ wurden hinzugefügt, um die Parameter für die Erstellung eines spärlichen AutoIndex separat für IP- und BM25-Metriken zu konfigurieren, wobei auf „ <code translate="no">autoIndex.params.sparse.build</code> “ zurückgegriffen wird (<a href="https://github.com/milvus-io/milvus/pull/54212">#54212</a>)</li>
-<li>Die Latenz bei Zustandsprüfungen in Clustern mit umfangreichen Segment-Metadaten wurde reduziert, indem während „CheckHealth“ keine DataCoord-Selbstmetriken mehr erfasst werden (<a href="https://github.com/milvus-io/milvus/pull/54214">#54214</a>)</li>
-<li>Verbesserung der Leistung bei der Planung von DataCoord-Importen für Cluster mit vielen Importaufträgen durch Indizierung der Importaufgaben nach Job-ID (<a href="https://github.com/milvus-io/milvus/pull/54202">#54202</a>)</li>
-<li>Reduzierung der Abfragen der Objektspeicherliste während der Garbage Collection durch einmaliges Scannen veralteter JSON-Statistik-Präfixe pro GC-Zyklus statt einmal pro Segment (<a href="https://github.com/milvus-io/milvus/pull/54207">#54207</a>)</li>
-<li>Verbesserung der Leistung des „ <code translate="no">ARRAY_LENGTH</code> “-Filters bei versiegelten Segmenten durch das Auslesen von Längen aus vorhandenen Array-Chunk-Offsets, wodurch die QPS bei einer Kunden-Filter-Workload von 102 auf 270 gesteigert wurde (<a href="https://github.com/milvus-io/milvus/pull/54321">#54321</a>)</li>
-<li>grpc-go wurde auf Version 1.84.0 aktualisiert, sodass der Proxy Rohanforderungspuffer unmittelbar nach der Dekodierung freigibt, wodurch bis zur vollen Anforderungsgröße (61,5 MB bei nq=10000, 1536-dim-Suche) an Heap-Speicher pro laufender großer Suche eingespart wird (<a href="https://github.com/milvus-io/milvus/pull/54271">#54271</a>)</li>
-<li>Eine versteckte Option „ <code translate="no">streaming.partialUpdate.enableCAS</code> “ (standardmäßig aktiviert) wurde hinzugefügt, um „Compare-and-Swap“-Prüfungen für partielle Aktualisierungen auf dem StreamingNode zu deaktivieren, wodurch der Schutz vor gleichzeitigen veralteten Aktualisierungen gegen einen geringeren Schreib-Overhead eingetauscht wird (<a href="https://github.com/milvus-io/milvus/pull/54249">#54249</a>)</li>
-<li>Eine irreführende Warnung „status is nil“, die der Proxy bei jeder erfolgreichen Abfrage protokollierte, wurde entfernt (<a href="https://github.com/milvus-io/milvus/pull/54247">#54247</a>)</li>
-<li>Reduzierung der Speicherzuweisungen beim Dekodieren von RESTful-V2-Einfüge- und Upsert-Anfragen sowie Einstellung der Protokollierung vollständiger Anforderungsnutzdaten bei Konvertierungsfehlern (<a href="https://github.com/milvus-io/milvus/pull/54403">#54403</a>)</li>
-<li>Der Massenimport wurde überarbeitet, um nach dem Vorimport exakte ID-Bereiche pro Datei zuzuweisen, sodass Importanfragen sofort zurückgegeben werden, ohne dass die Dateigröße im Voraus ermittelt werden muss; außerdem wurde das Aufbrauchen der Log-IDs bei Schreibwiederholungsversuchen während des Imports behoben (<a href="https://github.com/milvus-io/milvus/pull/54416">#54416</a>)</li>
-<li>Startkonfigurationsoptionen hinzugefügt, um den vorläufigen Indexalgorithmus für IP- und BM25-Sparse-Vektorfelder zu überschreiben (<a href="https://github.com/milvus-io/milvus/pull/54441">#54441</a>)</li>
-<li>Go wurde auf 1.26.9 und „golang.org/x/net“ auf v0.60.0 aktualisiert, um die Sicherheitslücken CVE-2026-78667, CVE-2026-97031 und CVE-2026-78669 (<a href="https://github.com/milvus-io/milvus/pull/54451">#54451</a>)</li>
-<li>Verbesserung der Suche nach Gruppierungen anhand typisierter JSON-Pfade in versiegelten Segmenten durch Auslesen von VARCHAR-, BOOL- und Integer-Gruppenschlüsseln aus JSON-Shredding-Statistiken anstelle der Analyse von Roh-JSON (<a href="https://github.com/milvus-io/milvus/pull/54456">#54456</a>)</li>
-<li>OpenTelemetry wurde auf 1.45.0 und cilium/ebpf auf 0.22.0 aktualisiert, und Aktualisierung von curl, tar, zlib und glibc in den Laufzeit-Images zur Behebung von CVE-2026-81870 und CVE-2026-10722 (<a href="https://github.com/milvus-io/milvus/pull/54461">#54461</a>)</li>
-<li>Reduzierung redundanter Abfrage-Term-Konvertierungen für indizierte ARRAY_CONTAINS-Filter durch Konvertierung von Termen nur bei Cache-Fehlern (<a href="https://github.com/milvus-io/milvus/pull/54459">#54459</a>, <a href="https://github.com/milvus-io/milvus/pull/54465">#54465</a>)</li>
-<li>Der Importdurchsatz wurde verbessert, indem Importaufgaben kontinuierlich eingeplant werden, anstatt auf den Abschluss jedes einzelnen Batches zu warten (<a href="https://github.com/milvus-io/milvus/pull/54471">#54471</a>)</li>
-<li>Unterstützung für clusterlokale „Flush“- und „FlushAll“-Befehle sowohl auf Primär- als auch auf Sekundärclustern in CDC-Replikationskonfigurationen hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/54502">#54502</a>)</li>
-<li>Isolierung der Fan-Out-Arbeit bei der Suche (PK-Füllung, Abstandsverfeinerung und Materialisierung von Ausgabefeldern) in einen dedizierten Thread-Pool, sodass Suchvorgänge nicht mehr hinter dem Laden von Feldern und Indizes in die Warteschlange geraten (<a href="https://github.com/milvus-io/milvus/pull/54524">#54524</a>)</li>
+<li>Improved sort compaction read throughput by reading input chunks in parallel and prefetching byte ranges eagerly (<a href="https://github.com/milvus-io/milvus/pull/53437">#53437</a>)</li>
+<li>Added support for precomputed sparse vectors in external collections backed by Parquet, Lance, and Vortex files (<a href="https://github.com/milvus-io/milvus/pull/53894">#53894</a>)</li>
+<li>Refactored Proxy DML tasks into a dedicated package to separate task responsibilities (<a href="https://github.com/milvus-io/milvus/pull/54064">#54064</a>)</li>
+<li>Ensured all output fields of a search on sealed segments are filled from the same segment snapshot as the search itself (<a href="https://github.com/milvus-io/milvus/pull/54074">#54074</a>)</li>
+<li>Added the <code translate="no">queryNode.segcore.tieredStorage.lazyColumnGroupEnabled</code> option (disabled by default) to defer loading Storage V3 column groups until first access, reducing segment load time and memory usage (<a href="https://github.com/milvus-io/milvus/pull/54169">#54169</a>)</li>
+<li>Added <code translate="no">autoIndex.params.sparse.ip.build</code> and <code translate="no">autoIndex.params.sparse.bm25.build</code> to configure sparse AutoIndex build parameters separately for IP and BM25 metrics, falling back to <code translate="no">autoIndex.params.sparse.build</code> (<a href="https://github.com/milvus-io/milvus/pull/54212">#54212</a>)</li>
+<li>Reduced health check latency on clusters with large segment metadata by no longer collecting DataCoord self metrics during CheckHealth (<a href="https://github.com/milvus-io/milvus/pull/54214">#54214</a>)</li>
+<li>Improved DataCoord import scheduling performance for clusters with many import jobs by indexing import tasks by job ID (<a href="https://github.com/milvus-io/milvus/pull/54202">#54202</a>)</li>
+<li>Reduced object storage list requests during garbage collection by scanning obsolete JSON stats prefixes once per GC cycle instead of once per segment (<a href="https://github.com/milvus-io/milvus/pull/54207">#54207</a>)</li>
+<li>Improved <code translate="no">ARRAY_LENGTH</code> filter performance on sealed segments by reading lengths from existing array chunk offsets, raising QPS from 102 to 270 on a customer filter workload (<a href="https://github.com/milvus-io/milvus/pull/54321">#54321</a>)</li>
+<li>Upgraded grpc-go to v1.84.0 so Proxy releases raw request buffers right after decoding, saving up to the full request size (61.5 MB for an nq=10000, 1536-dim search) of heap per in-flight large search (<a href="https://github.com/milvus-io/milvus/pull/54271">#54271</a>)</li>
+<li>Added a hidden <code translate="no">streaming.partialUpdate.enableCAS</code> option (enabled by default) to turn off compare-and-swap checks for partial updates on StreamingNode, trading protection against concurrent stale updates for lower write overhead (<a href="https://github.com/milvus-io/milvus/pull/54249">#54249</a>)</li>
+<li>Removed a spurious “status is nil” warning that Proxy logged on every successful query (<a href="https://github.com/milvus-io/milvus/pull/54247">#54247</a>)</li>
+<li>Reduced memory allocations when decoding RESTful V2 insert and upsert requests, and stopped logging full request payloads on conversion failures (<a href="https://github.com/milvus-io/milvus/pull/54403">#54403</a>)</li>
+<li>Reworked bulk import to assign exact per-file ID ranges after preimport, so import requests return immediately without sizing files up front, and fixed log ID exhaustion during import write retries (<a href="https://github.com/milvus-io/milvus/pull/54416">#54416</a>)</li>
+<li>Added startup configuration options to override the interim index algorithm for IP and BM25 sparse vector fields (<a href="https://github.com/milvus-io/milvus/pull/54441">#54441</a>)</li>
+<li>Upgraded Go to 1.26.9 and golang.org/x/net to v0.60.0 to address CVE-2026-78667, CVE-2026-97031, and CVE-2026-78669 (<a href="https://github.com/milvus-io/milvus/pull/54451">#54451</a>)</li>
+<li>Improved search group-by on typed JSON paths in sealed segments by reading VARCHAR, BOOL, and integer group keys from JSON shredding stats instead of parsing raw JSON (<a href="https://github.com/milvus-io/milvus/pull/54456">#54456</a>)</li>
+<li>Upgraded OpenTelemetry to 1.45.0 and cilium/ebpf to 0.22.0, and updated curl, tar, zlib, and glibc in runtime images to address CVE-2026-81870 and CVE-2026-10722 (<a href="https://github.com/milvus-io/milvus/pull/54461">#54461</a>)</li>
+<li>Reduced redundant query-term conversion for indexed ARRAY_CONTAINS filters by converting terms only on cache miss (<a href="https://github.com/milvus-io/milvus/pull/54459">#54459</a>, <a href="https://github.com/milvus-io/milvus/pull/54465">#54465</a>)</li>
+<li>Improved import throughput by scheduling import tasks continuously instead of waiting for each batch to finish (<a href="https://github.com/milvus-io/milvus/pull/54471">#54471</a>)</li>
+<li>Added support for cluster-local Flush and FlushAll on both primary and secondary clusters in CDC replication setups (<a href="https://github.com/milvus-io/milvus/pull/54502">#54502</a>)</li>
+<li>Isolated search fan-out work (PK filling, distance refinement, and output field materialization) into a dedicated thread pool so that searches no longer queue behind field and index loading (<a href="https://github.com/milvus-io/milvus/pull/54524">#54524</a>)</li>
 </ul>
-<h3 id="Bug-fixes" class="common-anchor-header">Fehlerbehebungen<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -185,30 +420,30 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Es wurde ein Problem behoben, bei dem ein vorübergehender etcd-Lesefehler während des Starts dazu führen konnte, dass der Zeitstempel-Zuweiser Zeitstempel vergab, die älter waren als zuvor zugewiesene (<a href="https://github.com/milvus-io/milvus/pull/51762">#51762</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Import-Jobs endlos hängen bleiben und den Checkpoint eines pChannels blockieren konnten, was zuvor eine manuelle etcd-Reparatur und einen Neustart des StreamingNode erforderte (<a href="https://github.com/milvus-io/milvus/pull/54111">#54111</a>)</li>
-<li>Es wurde ein Panic des Go-SDK behoben, der beim Einfügen von Zeilen in Sammlungen mit „Timestamptz“- oder „Geometry“-Feldern auftrat (<a href="https://github.com/milvus-io/milvus/pull/54131">#54131</a>)</li>
-<li>Hohe Schreiblatenz und Schreibrückstände auf einem Shard bei der Ausführung von Teilaktualisierungen wurden behoben, bei denen jeder Commit einer Teilaktualisierung alle anderen Schreibvorgänge auf demselben vChannel blockierte; Teilaktualisierungen blockieren nun nur noch Schreibvorgänge, die dieselben Primärschlüssel betreffen (<a href="https://github.com/milvus-io/milvus/pull/54215">#54215</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das Laden von Sammlungen unbegrenzt hängen bleiben konnte, wenn eine Segmentlade- oder Channel-Watch-Anfrage ins Stocken geriet; QueryCoord erzwingt nun „ <code translate="no">queryCoord.channelTaskTimeout</code> “ (Standard: 2 Minuten) und „ <code translate="no">queryCoord.segmentTaskTimeout</code> “ (Standard: 5 Minuten) pro Aufgabenschritt; erhöhen Sie daher das Segment-Timeout, wenn das Laden einzelner Segmente länger dauert (<a href="https://github.com/milvus-io/milvus/pull/54217">#54217</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem langsame L0-Kompaktierungs-Manifest-Commits auf Storage V3 Flush- und Segmentinfo-Anfragen in DataCoord blockieren konnten (<a href="https://github.com/milvus-io/milvus/pull/54186">#54186</a>)</li>
-<li>Ein potenzieller Absturz beim Zugriff auf AWS S3-Speicher wurde behoben, der dadurch verursacht wurde, dass native Bibliotheken separate Kopien der AWS-Laufzeitumgebung bündelten (<a href="https://github.com/milvus-io/milvus/pull/54192">#54192</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das Laden von Segmenten mit niedriger Priorität (z. B. während einer Skalierung nach unten oder beim Ausbalancieren) Rohfelddaten mit hoher Priorität lud, was zu Konflikten mit anderen Ladevorgängen führte und die Suchlatenz erhöhte (<a href="https://github.com/milvus-io/milvus/pull/54335">#54335</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das Laden von gepackten Skalarindizes (STL_SORT, MARISA) in Storage V3 mehr Speicher als vorgesehen beanspruchte und bei dem Ladefehler laufende Downloads nicht umgehend stoppten (<a href="https://github.com/milvus-io/milvus/pull/54359">#54359</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem GROUP BY-Aggregationsabfragen mit ORDER BY und LIMIT unvollständige oder falsche Aggregatwerte zurückgeben konnten, wenn Ergebnisse über Segmente und Knoten hinweg zusammengeführt wurden (<a href="https://github.com/milvus-io/milvus/pull/54393">#54393</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem bei aktivierter Autorisierung Nicht-Root-Benutzer auf APIs zur Verwaltung der Client-Telemetrie zugreifen konnten; für diese APIs ist nun der Root-Benutzer erforderlich (<a href="https://github.com/milvus-io/milvus/pull/54408">#54408</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Benutzer Details zu Importaufträgen für Sammlungen einsehen konnten, für die sie keine Importberechtigung hatten, indem sie eine andere Datenbank oder einen historischen Sammlungsnamen angaben (<a href="https://github.com/milvus-io/milvus/pull/54449">#54449</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Anfragen, die auf das Laden eines QueryNode-Segments warteten, unbegrenzt hängen bleiben konnten, sodass weder der Abschluss des Ladevorgangs noch dessen Abbruch erfolgte (<a href="https://github.com/milvus-io/milvus/pull/54452">#54452</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Suchaggregations <code translate="no">top_hits</code> en bei L2- und Hamming-Metriken die am wenigsten ähnlichen Ergebnisse anstelle der ähnlichsten zurückgeben konnten, wenn Buckets gekürzt wurden (<a href="https://github.com/milvus-io/milvus/pull/54458">#54458</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die Hybrid-Suche mit „group-by“ fehlschlagen konnte, wenn Ausgabefelder von mehreren Shards zurückgegeben wurden (<a href="https://github.com/milvus-io/milvus/pull/54457">#54457</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem partielle Upserts, bei denen ein nullfähiges oder ein Feld mit Standardwert vom Typ „TIMESTAMPTZ“ ausgelassen wurde, fehlschlagen oder gültige Anfragen ablehnen konnten, wenn neue Primärschlüssel vorhanden waren (<a href="https://github.com/milvus-io/milvus/pull/54460">#54460</a>, <a href="https://github.com/milvus-io/milvus/pull/54464">#54464</a>)</li>
-<li>Ein Speicherleck bei der Berechnung von MinHash-Signaturen auf Wortebene wurde behoben (<a href="https://github.com/milvus-io/milvus/pull/54463">#54463</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die RESTful-v2-Suche explizite „group-by“-Parameter wie einen nicht-positiven „ <code translate="no">groupSize</code> “ oder „ <code translate="no">strictGroupSize</code> “ stillschweigend ignorierte; ungültige Werte werden nun abgelehnt, anstatt auf Standardwerte zurückzugreifen (<a href="https://github.com/milvus-io/milvus/pull/54466">#54466</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Abfragen mit starker Konsistenz auch dann auf den nächsten periodischen Zeit-Tick warten konnten, wenn vorherige Schreibvorgänge bereits angewendet worden waren (<a href="https://github.com/milvus-io/milvus/pull/54501">#54501</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Kanal-Checkpoint bei inaktiven Sammlungen mit TEXT-Feldern nicht weiterfortschritt, nachdem eingefügte Daten persistiert worden waren, während sich das Segment noch im „Growing“-Zustand befand (<a href="https://github.com/milvus-io/milvus/pull/54538">#54538</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem von einer Milvus-Version geschriebene Snapshot-Manifeste in einer anderen Version möglicherweise nicht dekodiert werden konnten; Snapshot-Manifeste sind nun selbstbeschreibende Avro-Dateien (<a href="https://github.com/milvus-io/milvus/pull/54549">#54549</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die Abfrage der Replikationskonfiguration auf einem Cluster ohne konfigurierte Replikation blockiert blieb, bis die Anfrage abgelaufen war, und es wurde erreicht, dass Replikationsströme zurücktreten, wenn der Sekundärknoten jede Nachricht ablehnt (<a href="https://github.com/milvus-io/milvus/pull/54555">#54555</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Partitionen, die nach einem „LoadCollection“-Vorgang auf einem CDC-Sekundärcluster erstellt wurden, nicht geladen wurden, was dazu führte, dass Abfragen auf dem Sekundärserver die entsprechenden Daten verfehlten (<a href="https://github.com/milvus-io/milvus/pull/54561">#54561</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem erfolgreiche „Upserts“ den gemeldeten Wert in den Proxy-Metriken doppelt zählten, wodurch die gemeldete Menge zu hoch angegeben wurde (<a href="https://github.com/milvus-io/milvus/pull/54605">#54605</a>)</li>
+<li>Fixed an issue where a transient etcd read failure during startup could make the timestamp allocator issue timestamps older than previously allocated ones (<a href="https://github.com/milvus-io/milvus/pull/51762">#51762</a>)</li>
+<li>Fixed an issue where import jobs could hang forever and block a pchannel’s checkpoint, which previously required manual etcd repair and a StreamingNode restart (<a href="https://github.com/milvus-io/milvus/pull/54111">#54111</a>)</li>
+<li>Fixed a Go SDK panic when inserting rows into collections with Timestamptz or Geometry fields (<a href="https://github.com/milvus-io/milvus/pull/54131">#54131</a>)</li>
+<li>Fixed high write latency and write backlogs on a shard when partial updates were running, where each partial-update commit blocked all other writes on the same vchannel; partial updates now only block writes that touch the same primary keys (<a href="https://github.com/milvus-io/milvus/pull/54215">#54215</a>)</li>
+<li>Fixed an issue where collection loading could hang indefinitely when a segment load or channel watch request got stuck; QueryCoord now enforces <code translate="no">queryCoord.channelTaskTimeout</code> (default 2 min) and <code translate="no">queryCoord.segmentTaskTimeout</code> (default 5 min) per task step, so increase the segment timeout if individual segment loads take longer (<a href="https://github.com/milvus-io/milvus/pull/54217">#54217</a>)</li>
+<li>Fixed an issue where slow L0 compaction manifest commits on Storage V3 could stall flush and segment info requests in DataCoord (<a href="https://github.com/milvus-io/milvus/pull/54186">#54186</a>)</li>
+<li>Fixed a potential crash when accessing AWS S3 storage, caused by native libraries bundling separate copies of the AWS runtime (<a href="https://github.com/milvus-io/milvus/pull/54192">#54192</a>)</li>
+<li>Fixed an issue where low-priority segment loads (for example, during scale-down or balancing) loaded raw field data at high priority, competing with other loads and increasing search latency (<a href="https://github.com/milvus-io/milvus/pull/54335">#54335</a>)</li>
+<li>Fixed an issue where loading StorageV3 packed scalar indexes (STL_SORT, MARISA) could use more memory than budgeted, and where load failures did not stop in-flight downloads promptly (<a href="https://github.com/milvus-io/milvus/pull/54359">#54359</a>)</li>
+<li>Fixed an issue where GROUP BY aggregation queries with ORDER BY and LIMIT could return incomplete or incorrect aggregate values when results were merged across segments and nodes (<a href="https://github.com/milvus-io/milvus/pull/54393">#54393</a>)</li>
+<li>Fixed an issue where, with authorization enabled, non-root users could access client telemetry administration APIs; these APIs now require the root user (<a href="https://github.com/milvus-io/milvus/pull/54408">#54408</a>)</li>
+<li>Fixed an issue where users could view import job details for collections they lacked Import permission on by specifying a different database or a historical collection name (<a href="https://github.com/milvus-io/milvus/pull/54449">#54449</a>)</li>
+<li>Fixed an issue where requests waiting on a QueryNode segment load could hang indefinitely, missing both load completion and cancellation (<a href="https://github.com/milvus-io/milvus/pull/54452">#54452</a>)</li>
+<li>Fixed an issue where search aggregation <code translate="no">top_hits</code> could return the least similar results instead of the most similar ones for L2 and Hamming metrics when buckets were truncated (<a href="https://github.com/milvus-io/milvus/pull/54458">#54458</a>)</li>
+<li>Fixed an issue where hybrid search with group-by could fail when output fields were returned from multiple shards (<a href="https://github.com/milvus-io/milvus/pull/54457">#54457</a>)</li>
+<li>Fixed an issue where partial upserts that omitted a nullable or default-valued TIMESTAMPTZ field could fail or reject valid requests when new primary keys were present (<a href="https://github.com/milvus-io/milvus/pull/54460">#54460</a>, <a href="https://github.com/milvus-io/milvus/pull/54464">#54464</a>)</li>
+<li>Fixed a memory leak when computing word-level MinHash signatures (<a href="https://github.com/milvus-io/milvus/pull/54463">#54463</a>)</li>
+<li>Fixed an issue where RESTful v2 search silently ignored explicit group-by parameters such as a non-positive <code translate="no">groupSize</code> or <code translate="no">strictGroupSize</code>; invalid values are now rejected instead of falling back to defaults (<a href="https://github.com/milvus-io/milvus/pull/54466">#54466</a>)</li>
+<li>Fixed an issue where Strong-consistency queries could wait for the next periodic time tick even after preceding writes had already been applied (<a href="https://github.com/milvus-io/milvus/pull/54501">#54501</a>)</li>
+<li>Fixed an issue where the channel checkpoint stopped advancing for idle collections with TEXT fields after inserted data had been persisted while the segment remained Growing (<a href="https://github.com/milvus-io/milvus/pull/54538">#54538</a>)</li>
+<li>Fixed an issue where snapshot manifests written by one Milvus version could fail to decode in another version; snapshot manifests are now self-describing Avro files (<a href="https://github.com/milvus-io/milvus/pull/54549">#54549</a>)</li>
+<li>Fixed an issue where querying the replicate configuration on a cluster without replication configured blocked until the request timed out, and made replicate streams back off when the secondary rejects every message (<a href="https://github.com/milvus-io/milvus/pull/54555">#54555</a>)</li>
+<li>Fixed an issue where partitions created after LoadCollection on a CDC secondary cluster were not loaded, causing queries on the secondary to miss their data (<a href="https://github.com/milvus-io/milvus/pull/54561">#54561</a>)</li>
+<li>Fixed an issue where successful upserts counted the reported value twice in proxy metrics, overstating the reported amount (<a href="https://github.com/milvus-io/milvus/pull/54605">#54605</a>)</li>
 </ul>
 <h2 id="v303" class="common-anchor-header">v3.0.3<button data-href="#v303" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -225,17 +460,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 14. Oktober 2026</p>
+    </button></h2><p>Release date: October 14, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.3</td><td>3.0.2</td><td>3.0.6</td><td>3.0.10</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Wir freuen uns, die Veröffentlichung von Milvus v3.0.3 bekannt zu geben! Diese Version bietet „Function Chain“ für die Hybrid-Suche, partielle Aktualisierungen auf Elementebene für Array-, Struct- und JSON-Felder sowie „ <code translate="no">IS NULL</code> “-Filterung für nullfähige Vektorfelder, zusammen mit Sicherheitsverbesserungen und einer Vielzahl von Stabilitätskorrekturen; beachten Sie die kompatibilitätsbrechenden Änderungen an den veralteten V1-REST-Routen im Metrik-Port, bei den Binlog-Importberechtigungen und im Standard-Zugriffsmodus für Pulsar-Producer.</p>
-<h3 id="Features" class="common-anchor-header">Funktionen<button data-href="#Features" class="anchor-icon" translate="no">
+<p>We are excited to announce the release of Milvus v3.0.3! This release brings Function Chain to Hybrid Search, element-level partial updates for Array, Struct, and JSON fields, and <code translate="no">IS NULL</code> filtering on nullable vector fields, along with security hardening and a broad set of stability fixes; note the breaking changes to legacy V1 REST routes on the metrics port, binlog import privileges, and the default Pulsar producer access mode.</p>
+<h3 id="Features" class="common-anchor-header">Features<button data-href="#Features" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -251,12 +486,12 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Unterstützung für „Function Chain“ in der Hybrid-Suche hinzugefügt, wodurch eine L2-Kette auf oberster Ebene, die mit „ <code translate="no">merge</code> “ beginnt, die Fusion und Neureihenfolge definiert und jede Teilsuche vor der Fusion ihre eigene L0/L1-Kette ausführen kann (<a href="https://github.com/milvus-io/milvus/pull/53541">#53541</a>)</li>
-<li>Unterstützung für das Ersetzen einzelner Array-Elemente, Struct-Array-Elemente oder deren Unterfelder sowie JSON-Pfade bei Teilaktualisierungen hinzugefügt; verfügbar im Go-SDK und in REST v2 (<a href="https://github.com/milvus-io/milvus/pull/53746">#53746</a>)</li>
-<li>Unterstützung für dynamische Felder in Funktionsketten bei der Suche und der hybriden Suche hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/54011">#54011</a>)</li>
-<li>Unterstützung für Filterausdrücke vom Typ „ <code translate="no">IS NULL</code> “ und „ <code translate="no">IS NOT NULL</code> “ für nullfähige Vektorfelder hinzugefügt, mit gebündelten Gültigkeitsprüfungen für eine effiziente Auswertung (<a href="https://github.com/milvus-io/milvus/pull/54020">#54020</a>)</li>
+<li>Added Function Chain support to Hybrid Search, letting a top-level L2 chain starting with <code translate="no">merge</code> define fusion and reranking and letting each sub-search run its own L0/L1 chain before fusion (<a href="https://github.com/milvus-io/milvus/pull/53541">#53541</a>)</li>
+<li>Added support for replacing individual Array elements, Struct array elements or their sub-fields, and JSON paths in partial updates, available in the Go SDK and REST v2 (<a href="https://github.com/milvus-io/milvus/pull/53746">#53746</a>)</li>
+<li>Added dynamic field support to function chains in search and hybrid search (<a href="https://github.com/milvus-io/milvus/pull/54011">#54011</a>)</li>
+<li>Added support for <code translate="no">IS NULL</code> and <code translate="no">IS NOT NULL</code> filter expressions on nullable vector fields, with batched validity checks for efficient evaluation (<a href="https://github.com/milvus-io/milvus/pull/54020">#54020</a>)</li>
 </ul>
-<h3 id="Improvements" class="common-anchor-header">Verbesserungen<button data-href="#Improvements" class="anchor-icon" translate="no">
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,21 +507,21 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Optionale Root-Authentifizierung für Verwaltungs-Endpunkte am Metrik-Port hinzugefügt (<code translate="no">common.security.adminAuthEnabled</code>, standardmäßig deaktiviert) sowie Schwärzung von Anmeldedaten und anderen sensiblen Werten in Konfigurations-Dumps, HTTP-Antworten und Protokollen (<a href="https://github.com/milvus-io/milvus/pull/53499">#53499</a>)</li>
-<li>Die Primärschlüssel bestehender Entitäten werden bei einem vollständigen „Upsert“ in AutoID-Sammlungen beibehalten, wobei neue IDs nur den Schlüsseln zugewiesen werden, die nicht gefunden werden; für solche „Upserts“ muss die Sammlung nun geladen sein (<a href="https://github.com/milvus-io/milvus/pull/53511">#53511</a>)</li>
-<li>Die gRPC-Komprimierungsalgorithmen „snappy“ und „s2“ wurden hinzugefügt, der zstd-Codec wurde konfigurierbar gemacht und die gRPC-Dekomprimierung wurde gegen übergroße Zuweisungen abgesichert (<a href="https://github.com/milvus-io/milvus/pull/53598">#53598</a>)</li>
-<li>Importpfade, die auf die internen Speicherverzeichnisse von Milvus verweisen, wurden blockiert, und für Binlog- (<code translate="no">backup=true</code>) sowie L0-Importe wurde das neue Recht „ <code translate="no">ImportBinlog</code> “ auf Cluster-Ebene erforderlich; dies führt dazu, dass Nicht-Admin-Rollen, die nur über das Recht „ <code translate="no">Import</code> “ auf Sammlungsebene verfügen, nicht mehr funktionieren, bis ihnen das Recht „ <code translate="no">ImportBinlog</code> “ gewährt wird (<a href="https://github.com/milvus-io/milvus/pull/53680">#53680</a>)</li>
-<li>Optimierte Bitset-Schreibvorgänge für Tantivy-gestützte Indexabfragen, wodurch das Schreiben zusammenhängender Dokument-IDs in Mikrobenchmarks etwa 7-mal schneller erfolgt (<a href="https://github.com/milvus-io/milvus/pull/53700">#53700</a>)</li>
-<li>Reduzierung redundanter Payload- und Metadatenkopien im C++-Abfrageausführungspfad (<a href="https://github.com/milvus-io/milvus/pull/53756">#53756</a>)</li>
-<li>Das Laden von JSON-Statistiken für versiegelte Segmente wird bei deaktiviertem Warmup bis zur ersten Nutzung aufgeschoben, sodass Segmente, deren JSON-Statistiken nie abgefragt werden, keine Ladekosten mehr verursachen (<a href="https://github.com/milvus-io/milvus/pull/53888">#53888</a>)</li>
-<li>Hinzufügung einer optionalen QueryCoord-Vorabprüfung, die den Speicher- und lokalen Festplattenbedarf vor dem Laden von Sammlungen oder Partitionen schätzt, mit Bedarfsmetriken pro Ressourcengruppe (<a href="https://github.com/milvus-io/milvus/pull/53905">#53905</a>)</li>
-<li>Reduzierung des Overheads pro Chunk in Filterausdrücken und bei der „Group-by“-Suche auf versiegelten Segmenten durch das Lesen von Daten über den an die Anfrage gebundenen Spalten-Snapshot (<a href="https://github.com/milvus-io/milvus/pull/53984">#53984</a>)</li>
-<li>Beschleunigte RPC-Protobuf-Dekodierung mit dem „fastPB“-Dekodierer für Such-, Abfrage-, Einfüge- und „Upsert“-Pfade; standardmäßig aktiviert und über <code translate="no">common.enableFastPB</code> steuerbar (<a href="https://github.com/milvus-io/milvus/pull/53995">#53995</a>, <a href="https://github.com/milvus-io/milvus/pull/54003">#54003</a>)</li>
-<li>Entfernung der veralteten REST-Routen von <code translate="no">/api/v1/*</code> ohne Unterstrich (einschließlich <code translate="no">/api/v1/health</code>) aus dem Metrics-Port und Hinzufügung von <code translate="no">proxy.http.enableV1</code> zur Deaktivierung der verbleibenden V1-APIs; dies ist eine kompatibilitätsbrechende Änderung, daher sollten Clients auf die V2-REST-API oder ein gRPC-SDK migrieren und <code translate="no">/healthz</code> oder <code translate="no">/livez</code> für Zustandsprüfungen verwenden (<a href="https://github.com/milvus-io/milvus/pull/54028">#54028</a>)</li>
-<li>Der Stemmer des Analysators wurde unabhängig von Tantivy fixiert, sodass integrierte und benutzerdefinierte Analysatoren bei Tantivy-Upgrades weiterhin dieselben gestemmten Token für bestehende Textindizes erzeugen (<a href="https://github.com/milvus-io/milvus/pull/54097">#54097</a>)</li>
-<li>Die Verzögerung bei der Bereitstellung abgeschlossener asynchroner Segcore-Ergebnisse unter hoher Ausführerslast wurde reduziert, sodass fertige Ergebnisse früher freigegeben werden, anstatt hinter in der Warteschlange stehenden Aufgaben zu warten (<a href="https://github.com/milvus-io/milvus/pull/54127">#54127</a>)</li>
+<li>Added optional root authentication for management endpoints on the metrics port (<code translate="no">common.security.adminAuthEnabled</code>, disabled by default) and redacted credentials and other sensitive values from configuration dumps, HTTP responses and logs (<a href="https://github.com/milvus-io/milvus/pull/53499">#53499</a>)</li>
+<li>Preserved the primary keys of existing entities in full upsert on AutoID collections, assigning new IDs only to keys that are not found; such upserts now require the collection to be loaded (<a href="https://github.com/milvus-io/milvus/pull/53511">#53511</a>)</li>
+<li>Added snappy and s2 gRPC compression algorithms, made the zstd codec configurable, and hardened gRPC decompression against oversized allocations (<a href="https://github.com/milvus-io/milvus/pull/53598">#53598</a>)</li>
+<li>Blocked import paths that point into Milvus’s internal storage directories and required the new cluster-level <code translate="no">ImportBinlog</code> privilege for binlog (<code translate="no">backup=true</code>) and L0 imports; this breaks non-admin roles that have only the collection-level <code translate="no">Import</code> privilege until they are granted <code translate="no">ImportBinlog</code> (<a href="https://github.com/milvus-io/milvus/pull/53680">#53680</a>)</li>
+<li>Optimized bitset writes for Tantivy-backed index lookups, making writes of contiguous doc IDs about 7x faster in microbenchmarks (<a href="https://github.com/milvus-io/milvus/pull/53700">#53700</a>)</li>
+<li>Reduced redundant payload and metadata copies in the C++ query execution path (<a href="https://github.com/milvus-io/milvus/pull/53756">#53756</a>)</li>
+<li>Deferred loading of JSON stats for sealed segments until first use when warmup is disabled, so segments whose JSON stats are never queried no longer pay the load cost (<a href="https://github.com/milvus-io/milvus/pull/53888">#53888</a>)</li>
+<li>Added an optional QueryCoord precheck that estimates memory and local disk demand before loading collections or partitions, with per-resource-group demand metrics (<a href="https://github.com/milvus-io/milvus/pull/53905">#53905</a>)</li>
+<li>Reduced per-chunk overhead in filter expressions and group-by search on sealed segments by reading data through the request-pinned column snapshot (<a href="https://github.com/milvus-io/milvus/pull/53984">#53984</a>)</li>
+<li>Accelerated RPC protobuf decoding with the fastPB decoder for search, query, insert, and upsert paths, enabled by default and controllable via <code translate="no">common.enableFastPB</code> (<a href="https://github.com/milvus-io/milvus/pull/53995">#53995</a>, <a href="https://github.com/milvus-io/milvus/pull/54003">#54003</a>)</li>
+<li>Removed the legacy non-underscore <code translate="no">/api/v1/*</code> REST routes (including <code translate="no">/api/v1/health</code>) from the metrics port and added <code translate="no">proxy.http.enableV1</code> to disable the remaining V1 APIs; this is a breaking change, so clients should migrate to the V2 REST API or a gRPC SDK and use <code translate="no">/healthz</code> or <code translate="no">/livez</code> for health probes (<a href="https://github.com/milvus-io/milvus/pull/54028">#54028</a>)</li>
+<li>Pinned the analyzer stemmer independently of Tantivy so built-in and custom analyzers keep producing the same stemmed tokens for existing text indexes across Tantivy upgrades (<a href="https://github.com/milvus-io/milvus/pull/54097">#54097</a>)</li>
+<li>Reduced the delay in delivering completed asynchronous segcore results under heavy executor load, so finished results are released sooner instead of waiting behind queued work (<a href="https://github.com/milvus-io/milvus/pull/54127">#54127</a>)</li>
 </ul>
-<h3 id="Bug-fixes" class="common-anchor-header">Fehlerbehebungen<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -302,28 +537,28 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Es wurde ein Problem behoben, bei dem ein zweiphasiger Import-Job mit einem „ <code translate="no">timeout</code> “, der während des Commits abgelaufen war, fehlschlug und zurückgesetzt wurde, wodurch Daten entfernt wurden, die für Abfragen bereits sichtbar waren, und bei dem das Löschen eines Import-Jobs dessen laufende Aufgaben auf DataNodes nicht stoppte (<a href="https://github.com/milvus-io/milvus/pull/53481">#53481</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem ein StreamingNode bei Verwendung von Pulsar als WAL weiterhin in einen Kanal schreiben konnte, nachdem ein anderer Knoten diesen übernommen hatte, was zum Verlust von festgeschriebenen Zeilen führte; der Standard- <code translate="no">pulsar.producerAccessMode</code> ist nun <code translate="no">exclusive</code>, wofür Pulsar 2.8.0 oder höher erforderlich ist (<a href="https://github.com/milvus-io/milvus/pull/53539">#53539</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Milvus im Standalone-Betrieb, das mit Docker Compose oder <code translate="no">standalone_embed.sh</code> bereitgestellt wurde, sowohl bei Neuinstallationen als auch bei Upgrades möglicherweise nicht in die von root verwalteten, per Bind-Mount eingebundenen Datenverzeichnisse schreiben konnte (<a href="https://github.com/milvus-io/milvus/pull/53564">#53564</a>, <a href="https://github.com/milvus-io/milvus/pull/53615">#53615</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Suchvorgänge in wachsenden Segmenten mit einem Zwischenindex zeitweise mit „Reduce“-Fehlern fehlschlugen, während gleichzeitig Daten eingefügt wurden (<a href="https://github.com/milvus-io/milvus/pull/53574">#53574</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem ein „StreamingNode“ möglicherweise den falschen „Woodpecker“-Modus verwendete, wenn „ <code translate="no">AlterWAL</code> “ unmittelbar nach der Aktualisierung der „Woodpecker“-Speicherkonfiguration ausgeführt wurde, was dazu führte, dass die WAL-Wiederherstellung nach dem nächsten Neustart hängen blieb (<a href="https://github.com/milvus-io/milvus/pull/53584">#53584</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Einfügungen in Sammlungen mit Geometriefeldern unter anhaltender GIS-Abfrageauslastung ins Stocken geraten konnten, wenn der Geometrie-Cache aktiviert war (<a href="https://github.com/milvus-io/milvus/pull/53609">#53609</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Milvus beim Herunterfahren hängen bleiben oder bei Protokollierungsaufrufen blockieren konnte, wenn die Protokollausgabe ins Stocken geriet (<a href="https://github.com/milvus-io/milvus/pull/53625">#53625</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die Aktualisierung einer externen Sammlung aus einer ungültigen Milvus-Snapshot-Quelle oder aus Snapshot-Metadaten, die fehlerhaft waren oder eine nicht unterstützte Version verwendeten, nicht sofort fehlschlug und bis zum Ablauf der Zeitüberschreitung in der Warteschlange verbleiben konnte (<a href="https://github.com/milvus-io/milvus/pull/53695">#53695</a>, <a href="https://github.com/milvus-io/milvus/pull/54034">#54034</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem LIKE-Abfragen, die NUL-Zeichen in ngram-indizierten Feldern enthielten, den QueryNode zum Absturz bringen oder falsche Treffer zurückgeben konnten (<a href="https://github.com/milvus-io/milvus/pull/53711">#53711</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Endpunkt für den Zustandscheck einen Knoten als bereit meldete, bevor alle seine Komponenten die Registrierung abgeschlossen hatten (<a href="https://github.com/milvus-io/milvus/pull/53735">#53735</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das Laden einer Sammlung als abgeschlossen gemeldet wurde, während wiederhergestellte Segmente, die nur über ein festgeschriebenes V3-Manifest verfügten, übersprungen wurden, wodurch deren Daten in den Abfrageergebnissen fehlten (<a href="https://github.com/milvus-io/milvus/pull/53782">#53782</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem bucketübergreifende Snapshot-Kopien großer Objekte (ca. 2 GB) auf OSS zu einer Zeitüberschreitung führen konnten; Objekte, die die neue konfigurierbare „ <code translate="no">minio.multipartCopyThreshold</code> “ (Standard: 1 GiB) überschreiten, werden nun mit serverseitiger Multipart-Kopie kopiert (<a href="https://github.com/milvus-io/milvus/pull/53789">#53789</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Snapshot-Operationen (Erstellen, Löschen, Fixieren, Entfixieren, Exportieren und Wiederherstellen) durch DDL-Ratenbegrenzungen der Sammlung und DDL-Force-Deny gedrosselt oder abgelehnt werden konnten (<a href="https://github.com/milvus-io/milvus/pull/53791">#53791</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Parquet-Import für nullfähige „Timestamptz“-Felder bei Null-Zeilen den Wert NULL anstelle des Standardwerts des Feldes speicherte (<a href="https://github.com/milvus-io/milvus/pull/53808">#53808</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem modellbasierte Reranker den falschen Dokumenten Scores zuweisen konnten, wenn der Rerank-Dienst Ergebnisse in einer anderen Reihenfolge zurückgab, was zu falsch sortierten Suchergebnissen führte (<a href="https://github.com/milvus-io/milvus/pull/53813">#53813</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Such- und Abfrageanfragen nach der Umverteilung eines Kanals auf einen anderen QueryNode über einen längeren Zeitraum mit dem Fehler „ <code translate="no">collection not loaded</code> “ fehlschlagen konnten (<a href="https://github.com/milvus-io/milvus/pull/53814">#53814</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem die Gruppensuche mit strenger Gruppengröße Gruppen mit weniger als <code translate="no">group_size</code> Ergebnissen zurückgeben konnte, selbst wenn genügend übereinstimmende Entitäten vorhanden waren (<a href="https://github.com/milvus-io/milvus/pull/53899">#53899</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Benutzer über „DescribeCollection“ Metadaten von Sammlungen einsehen konnten, auf die sie keinen Zugriff hatten, und die RPCs „segment-info“ und „replica“ ohne die erforderlichen Berechtigungen aufrufen konnten (<a href="https://github.com/milvus-io/milvus/pull/54033">#54033</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem „ <code translate="no">phrase_match</code> “ Dokumente, die einen wiederholten Suchbegriff enthielten, nur einmal als Treffer zurückgeben konnte; außerdem wurde die Leistung bei der Phrasenübereinstimmung durch ein Upgrade von Tantivy verbessert (<a href="https://github.com/milvus-io/milvus/pull/54030">#54030</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem ein fehlerhafter Sparse-Vektor in einer „Search“- oder „HybridSearch“-Anfrage einen Heap-Schreibvorgang außerhalb des zulässigen Bereichs im Abfrageknoten verursachen konnte; solche Anfragen werden nun mit „ <code translate="no">ParameterInvalid</code> “ abgelehnt (<a href="https://github.com/milvus-io/milvus/pull/54035">#54035</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Fortschritt der Indexerstellung bereits festgeschriebene Importdaten übersehen oder den Status „Finished“ melden konnte, obwohl geleerte Segmente noch auf ihre Sortierung und Indizierung warteten (<a href="https://github.com/milvus-io/milvus/pull/54037">#54037</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem RESTful-Einfüge- und -Upsert-Aufrufe zwar erfolgreich zurückkehrten, JSON-Zeichenfolgen jedoch ohne Anführungszeichen gespeichert oder numerische Werte stillschweigend umgeschrieben wurden; solche Eingaben werden nun beibehalten oder abgelehnt, eine Option „ <code translate="no">compatibilityMode</code> “ stellt die bisherige Konvertierung wieder her, und zuvor geschriebene Zeilen werden nicht korrigiert (<a href="https://github.com/milvus-io/milvus/pull/54072">#54072</a>)</li>
+<li>Fixed an issue where a two-phase import job with a <code translate="no">timeout</code> that expired during commit was failed and rolled back, removing data that was already visible to queries, and where dropping an import job did not stop its running tasks on DataNodes (<a href="https://github.com/milvus-io/milvus/pull/53481">#53481</a>)</li>
+<li>Fixed an issue where, with Pulsar as the WAL, a StreamingNode could keep writing to a channel after another node took it over, causing committed rows to be lost; the default <code translate="no">pulsar.producerAccessMode</code> is now <code translate="no">exclusive</code>, which requires Pulsar 2.8.0 or later (<a href="https://github.com/milvus-io/milvus/pull/53539">#53539</a>)</li>
+<li>Fixed an issue where Milvus standalone deployed with Docker Compose or <code translate="no">standalone_embed.sh</code> could fail to write to bind-mounted data directories owned by root, on both fresh installs and upgrades (<a href="https://github.com/milvus-io/milvus/pull/53564">#53564</a>, <a href="https://github.com/milvus-io/milvus/pull/53615">#53615</a>)</li>
+<li>Fixed an issue where searches on growing segments with an interim index could intermittently fail with reduce errors while data was being inserted concurrently (<a href="https://github.com/milvus-io/milvus/pull/53574">#53574</a>)</li>
+<li>Fixed an issue where a StreamingNode could use the wrong Woodpecker mode when <code translate="no">AlterWAL</code> ran right after the Woodpecker storage config was updated, which caused WAL recovery to hang after the next restart (<a href="https://github.com/milvus-io/milvus/pull/53584">#53584</a>)</li>
+<li>Fixed an issue where inserts into collections with geometry fields could stall under sustained GIS query load when the geometry cache was enabled (<a href="https://github.com/milvus-io/milvus/pull/53609">#53609</a>)</li>
+<li>Fixed an issue where Milvus could hang during shutdown or block on logging calls when the log output was stuck (<a href="https://github.com/milvus-io/milvus/pull/53625">#53625</a>)</li>
+<li>Fixed an issue where refreshing an external collection from an invalid Milvus snapshot source, or from snapshot metadata that was malformed or used an unsupported version, did not fail promptly and could stay pending until timeout (<a href="https://github.com/milvus-io/milvus/pull/53695">#53695</a>, <a href="https://github.com/milvus-io/milvus/pull/54034">#54034</a>)</li>
+<li>Fixed an issue where LIKE queries containing NUL characters on ngram-indexed fields could crash the QueryNode or return incorrect matches (<a href="https://github.com/milvus-io/milvus/pull/53711">#53711</a>)</li>
+<li>Fixed an issue where the health check endpoint reported a node as ready before all of its components had finished registering (<a href="https://github.com/milvus-io/milvus/pull/53735">#53735</a>)</li>
+<li>Fixed an issue where loading a collection could report completion while skipping recovered segments that had only a committed V3 manifest, leaving their data missing from query results (<a href="https://github.com/milvus-io/milvus/pull/53782">#53782</a>)</li>
+<li>Fixed an issue where cross-bucket snapshot copies of large objects (around 2 GB) could time out on OSS; objects above the new configurable <code translate="no">minio.multipartCopyThreshold</code> (default 1 GiB) are now copied with server-side multipart copy (<a href="https://github.com/milvus-io/milvus/pull/53789">#53789</a>)</li>
+<li>Fixed an issue where snapshot operations (create, drop, pin, unpin, export, and restore) could be throttled or rejected by collection DDL rate limits and DDL force-deny (<a href="https://github.com/milvus-io/milvus/pull/53791">#53791</a>)</li>
+<li>Fixed an issue where Parquet import stored NULL instead of the field’s default value for null rows in nullable Timestamptz fields (<a href="https://github.com/milvus-io/milvus/pull/53808">#53808</a>)</li>
+<li>Fixed an issue where model-based rerankers could assign scores to the wrong documents when the rerank service returned results in a different order, producing incorrectly ranked search results (<a href="https://github.com/milvus-io/milvus/pull/53813">#53813</a>)</li>
+<li>Fixed an issue where search and query requests could fail with <code translate="no">collection not loaded</code> for an extended period after a channel was rebalanced to another QueryNode (<a href="https://github.com/milvus-io/milvus/pull/53814">#53814</a>)</li>
+<li>Fixed an issue where grouping search with strict group size could return groups with fewer than <code translate="no">group_size</code> results even when enough matching entities existed (<a href="https://github.com/milvus-io/milvus/pull/53899">#53899</a>)</li>
+<li>Fixed an issue where users could view metadata of collections they had no access to through DescribeCollection, and could call segment-info and replica RPCs without the required privileges (<a href="https://github.com/milvus-io/milvus/pull/54033">#54033</a>)</li>
+<li>Fixed an issue where <code translate="no">phrase_match</code> could match documents containing a repeated query term only once, and improved phrase-match performance by upgrading Tantivy (<a href="https://github.com/milvus-io/milvus/pull/54030">#54030</a>)</li>
+<li>Fixed an issue where a malformed sparse vector in a Search or HybridSearch request could cause a heap out-of-bounds write in the query node; such requests are now rejected with <code translate="no">ParameterInvalid</code> (<a href="https://github.com/milvus-io/milvus/pull/54035">#54035</a>)</li>
+<li>Fixed an issue where index build progress could miss committed import data or report Finished while flushed segments were still waiting to be sorted and indexed (<a href="https://github.com/milvus-io/milvus/pull/54037">#54037</a>)</li>
+<li>Fixed an issue where RESTful insert and upsert returned success but stored JSON strings without quotes or silently rewrote numeric values; such inputs are now preserved or rejected, a <code translate="no">compatibilityMode</code> option restores the legacy conversion, and previously written rows are not repaired (<a href="https://github.com/milvus-io/milvus/pull/54072">#54072</a>)</li>
 </ul>
 <h2 id="v302" class="common-anchor-header">v3.0.2<button data-href="#v302" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -340,17 +575,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 20. September 2026</p>
+    </button></h2><p>Release date: September 20, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.2</td><td>3.0.2</td><td>3.0.6</td><td>3.0.10</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Wir freuen uns, die Veröffentlichung von Milvus v3.0.2 bekannt zu geben! Diese Version konzentriert sich auf die Such- und Abfrageleistung – durch die Beseitigung von Hot-Path-Konflikten bei der gefilterten Suche, bei „Group-by“-Abfragen und beim Indexaufbau – sowie auf eine verbesserte Unterstützung für externe Sammlungen und Storage V2 und eine Vielzahl von Stabilitätskorrekturen in den Bereichen Streaming, Komprimierung und Indexverwaltung.</p>
-<h3 id="Improvements" class="common-anchor-header">Verbesserungen<button data-href="#Improvements" class="anchor-icon" translate="no">
+<p>We are excited to announce the release of Milvus v3.0.2! This release focuses on search and query performance — removing hot-path contention in filtered search, group-by, and index building — along with stronger external collection and Storage V2 support, and a broad set of stability fixes across streaming, compaction, and index management.</p>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -366,24 +601,24 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Optimierte ARRAY-Filterung durch Zusammenführung verketteter „contains“-Prädikate zu einem einzigen Ausdruck „ <code translate="no">ContainsAny</code> “ / „<code translate="no">ContainsAll</code> “ im Abfrageplaner (<a href="https://github.com/milvus-io/milvus/pull/52365">#52365</a>)</li>
-<li>Unterstützung für benutzerdefinierte S3-kompatible Endpunkte in externen Sammlungen über die Option „ <code translate="no">extfs.endpoint_url</code> “ hinzugefügt, mit Validierung unsicherer oder widersprüchlicher Endpunkteinstellungen (<a href="https://github.com/milvus-io/milvus/pull/52814">#52814</a>)</li>
-<li>Vereinheitlichung der Bloom- und Roaring-Mitgliedschaftsfilter hinter einem einzigen „ <code translate="no">membership_match</code> “-Ausdruck, mit entsprechender Go-Client-Unterstützung für die Erstellung und Abfrage beider Filtertypen (<a href="https://github.com/milvus-io/milvus/pull/53019">#53019</a>)</li>
-<li>Reduzierung der Schreibverstärkung beim Tantivy-basierten Indexaufbau, wodurch die Festplatten-E/A für Textabgleich-, NGRAM- und JSON-Schlüsselstatistik-Indizes gesenkt wird (<a href="https://github.com/milvus-io/milvus/pull/53057">#53057</a>)</li>
-<li>Zugriffskontrolle für RESTful-v2-DQL-Endpunkte hinzugefügt, die bei voller Proxy-Abfragewarteschlange vor der Dekodierung der Anfrage einen HTTP-429-Fehler mit „ <code translate="no">Retry-After</code> “ zurückgibt (<a href="https://github.com/milvus-io/milvus/pull/53111">#53111</a>)</li>
-<li>Reduzierung eines atomaren Refcount-Hotspots im Auswertungspfad für skalare Filter, der etwa 48 % der CPU-Zeit auf den Blattknoten bei der Suche ausmachte, wodurch der Durchsatz bei der gefilterten Suche verbessert wurde (<a href="https://github.com/milvus-io/milvus/pull/53167">#53167</a>)</li>
-<li>Die Skalierbarkeit des Speicher-Thread-Pools wurde verbessert, indem die selbst entwickelte Implementierung durch „ <code translate="no">folly::CPUThreadPoolExecutor</code> “ ersetzt und die elastische Skalierung der Worker wiederhergestellt wurde (<a href="https://github.com/milvus-io/milvus/pull/53184">#53184</a>)</li>
-<li>Verbesserung des Abgleichs von REST-Zugriffsprotokollen, sodass Formatierer mit dem geparsten URL-Pfad abgeglichen werden und konfigurierte Methoden nun auch für Anfragen mit Abfrageparametern gelten (<a href="https://github.com/milvus-io/milvus/pull/53147">#53147</a>)</li>
-<li>Unterstützung für idempotente Broadcasts hinzugefügt, sodass bei wiederholten Anfragen keine doppelten Aufgaben mehr erstellt werden; „ <code translate="no">BulkImport</code> “ ist der erste Anwender dieser Funktion (<a href="https://github.com/milvus-io/milvus/pull/53228">#53228</a>)</li>
-<li>Konfigurierbare Satztrennzeichen für den Lindera-Tokenizer hinzugefügt, sodass Einträge im Benutzerwörterbuch, die Satzzeichen enthalten, als ein einziges Token abgeglichen werden können (<a href="https://github.com/milvus-io/milvus/pull/53287">#53287</a>)</li>
-<li>Ein Cluster-Versions-Gate wurde hinzugefügt, das die „Write-Before“-Funktionsmaterialisierung erst dann automatisch aktiviert, wenn alle Knoten das Upgrade abgeschlossen haben, wodurch Inkonsistenzen durch gemischte Versionen bei rollierenden Upgrades vermieden werden (<a href="https://github.com/milvus-io/milvus/pull/53261">#53261</a>)</li>
-<li>Woodpecker wurde auf v0.1.42 aktualisiert, wodurch Fehler bei der WAL-Wiederherstellung auf finalisierten leeren Segmenten behoben und die Stabilität sowie die Metriken des Append-Pfads verbessert wurden (<a href="https://github.com/milvus-io/milvus/pull/53295">#53295</a>)</li>
-<li>Reduzierung des Overheads durch atomare Operationen und Referenzzählungen pro Chunk im Such- und Abfrage-Hot-Path durch einmaliges Fixieren eines Snapshots eines versiegelten Segments pro Anfrage (<a href="https://github.com/milvus-io/milvus/pull/53301">#53301</a>)</li>
-<li>Die Latenz bei Teilaktualisierungen wurde verbessert, indem TimeTick-Wartezeiten durch Snapshot-basierte optimistische Sperren ersetzt wurden; außerdem wurde die AutoID-Verarbeitung verfeinert, sodass bestehende Primärschlüssel erhalten bleiben und zurückgegebene IDs die Eingabereihenfolge beibehalten (<a href="https://github.com/milvus-io/milvus/pull/53337">#53337</a>)</li>
-<li>Reduzierung der redundanten Erstellung von Zeilenansichten beim Gruppieren von Suchergebnissen nach VARCHAR- oder JSON-Feldern auf versiegelten Segmenten, wodurch der Overhead bei der „Group-by“-Suche gesenkt wird (<a href="https://github.com/milvus-io/milvus/pull/53500">#53500</a>)</li>
-<li>Hinzufügung einer Compliance-API, die die Konvergenz der Lastkonfiguration global und pro Ressourcengruppe meldet, einschließlich der Betriebsbereitschaft von Replikaten, der Abfragesichtbarkeit, der verbleibenden Ressourcen und der WAL-Platzierung (<a href="https://github.com/milvus-io/milvus/pull/53517">#53517</a>)</li>
+<li>Optimized ARRAY filtering by merging chained contains predicates into a single <code translate="no">ContainsAny</code>/<code translate="no">ContainsAll</code> expression in the query planner (<a href="https://github.com/milvus-io/milvus/pull/52365">#52365</a>)</li>
+<li>Added support for custom S3-compatible endpoints in external collections via the <code translate="no">extfs.endpoint_url</code> option, with validation of unsafe or conflicting endpoint settings (<a href="https://github.com/milvus-io/milvus/pull/52814">#52814</a>)</li>
+<li>Unified Bloom and Roaring membership filters behind a single <code translate="no">membership_match</code> expression, with matching Go client support for building and querying both filter types (<a href="https://github.com/milvus-io/milvus/pull/53019">#53019</a>)</li>
+<li>Reduced write amplification during Tantivy-based index building, lowering disk I/O for text match, NGRAM, and JSON key stats indexes (<a href="https://github.com/milvus-io/milvus/pull/53057">#53057</a>)</li>
+<li>Added admission control on RESTful v2 DQL endpoints that returns HTTP 429 with <code translate="no">Retry-After</code> before request decoding when the proxy query queue is full (<a href="https://github.com/milvus-io/milvus/pull/53111">#53111</a>)</li>
+<li>Reduced an atomic refcount hotspot in the scalar filter evaluation path that accounted for ~48% of leaf CPU time in search, improving filtered search throughput (<a href="https://github.com/milvus-io/milvus/pull/53167">#53167</a>)</li>
+<li>Improved storage thread pool scalability by replacing the hand-rolled implementation with <code translate="no">folly::CPUThreadPoolExecutor</code> and restoring elastic worker scaling (<a href="https://github.com/milvus-io/milvus/pull/53184">#53184</a>)</li>
+<li>Improved REST access log matching so formatters are matched against the parsed URL path, and configured methods now apply to requests carrying query parameters (<a href="https://github.com/milvus-io/milvus/pull/53147">#53147</a>)</li>
+<li>Added idempotent broadcast support so retried requests no longer create duplicate tasks, with <code translate="no">BulkImport</code> as the first adopter (<a href="https://github.com/milvus-io/milvus/pull/53228">#53228</a>)</li>
+<li>Added configurable sentence split characters for the Lindera tokenizer, allowing user dictionary entries containing punctuation to match as a single token (<a href="https://github.com/milvus-io/milvus/pull/53287">#53287</a>)</li>
+<li>Added a cluster-version gate that automatically enables write-before function materialization only after all nodes finish upgrading, avoiding mixed-version inconsistency during rolling upgrades (<a href="https://github.com/milvus-io/milvus/pull/53261">#53261</a>)</li>
+<li>Upgraded Woodpecker to v0.1.42, fixing WAL recovery failures on finalized empty segments and improving append-path stability and metrics (<a href="https://github.com/milvus-io/milvus/pull/53295">#53295</a>)</li>
+<li>Reduced per-chunk atomic and reference-count overhead in the search and query hot path by pinning a sealed segment snapshot once per request (<a href="https://github.com/milvus-io/milvus/pull/53301">#53301</a>)</li>
+<li>Improved partial update latency by replacing TimeTick waits with snapshot-based optimistic locking, and refined AutoID handling so existing primary keys are preserved and returned IDs keep the input order (<a href="https://github.com/milvus-io/milvus/pull/53337">#53337</a>)</li>
+<li>Reduced redundant row-view construction when grouping search results by VARCHAR or JSON fields on sealed segments, lowering group-by search overhead (<a href="https://github.com/milvus-io/milvus/pull/53500">#53500</a>)</li>
+<li>Added a compliance API that reports load configuration convergence globally and per resource group, covering replica serviceability, query visibility, residual resources and WAL placement (<a href="https://github.com/milvus-io/milvus/pull/53517">#53517</a>)</li>
 </ul>
-<h3 id="Bug-fixes" class="common-anchor-header">Fehlerbehebungen<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -399,33 +634,33 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Es wurde ein Problem behoben, bei dem Abfragen nach dem Löschen und erneuten Hinzufügen eines Feldes in einem Struktur-Array falsche Ergebnisse zurückgeben konnten (<a href="https://github.com/milvus-io/milvus/pull/52921">#52921</a>)</li>
-<li>Behebung von SASL/SCRAM-SHA-256-Authentifizierungsfehlern bei der Verbindung zu Apache Kafka 4.x-Brokern durch ein Upgrade von librdkafka auf 2.6.1 (<a href="https://github.com/milvus-io/milvus/pull/53086">#53086</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem alle Kanäle einer Replik einem einzigen Abfrageknoten zugewiesen wurden, was zu wiederholten „Out-of-Memory“-Abbrüchen führte und die Replik nicht mehr betriebsbereit machte (<a href="https://github.com/milvus-io/milvus/pull/53094">#53094</a>)</li>
-<li>Wiederholtes WAL-Fencing behoben, das bei anhaltender Dateneingabe alle paar Minuten Schreibvorgänge auf einem PChannel für 45–60 Sekunden blockierte (<a href="https://github.com/milvus-io/milvus/pull/53118">#53118</a>)</li>
-<li>Es wurde behoben, dass bei der Storage-V2-Kompaktierung gültige physische Gruppenpfade entfernt wurden, was zu einer Fehlausrichtung gepackter Spaltenindizes in kompaktierten Segmenten führen konnte (<a href="https://github.com/milvus-io/milvus/pull/53202">#53202</a>)</li>
-<li>Es wurde behoben, dass in Kompaktierungsprotokollen Verschlüsselungsschlüssel für Sammlungen und Anmeldedaten für den Objektspeicher ausgegeben wurden (<a href="https://github.com/milvus-io/milvus/pull/53226">#53226</a>)</li>
-<li>Es wurde behoben, dass veraltete Offset-Aliase von Struktur-Arrays nach dem erneuten Öffnen eines versiegelten Segments falsche Daten anzeigen konnten (<a href="https://github.com/milvus-io/milvus/pull/53154">#53154</a>)</li>
-<li>Es wurde behoben, dass die Synchronisierung von Dateiressourcen ausgeführt wurde, bevor Ressourcen hinzugefügt wurden, was beim Start oder bei der Registrierung eines Knotens zum Löschen knotenlokaler Dateien führen konnte (<a href="https://github.com/milvus-io/milvus/pull/53170">#53170</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem ein unvollständiger Binlog-Chunk stillschweigend als vollständig gelesen behandelt werden konnte, was das Risiko von Datenverlusten in Abfrage- und Komprimierungsergebnissen barg (<a href="https://github.com/milvus-io/milvus/pull/53263">#53263</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Speicherplatz gelöschter Segmente für Sammlungen ohne aktiven Index nie zurückgewonnen wurde (<a href="https://github.com/milvus-io/milvus/pull/53252">#53252</a>)</li>
-<li>Es wurde eine ungenaue Ressourcenschätzung beim Laden spärlicher Vektorindizes behoben, die zu einer fehlerhaften Verarbeitung von Rohdaten und wiederholten Warnungen auf dem QueryNode führen konnte (<a href="https://github.com/milvus-io/milvus/pull/53249">#53249</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem ein eingefrorener Streaming-Knoten außerhalb der primären Ressourcengruppe während der Neuverteilung unerwartet wieder freigegeben werden konnte (<a href="https://github.com/milvus-io/milvus/pull/53229">#53229</a>)</li>
-<li>Es wurde ein Fehler bei der Verbindung zu Google Cloud Storage behoben, bei dem die GCP-Anmeldedaten (IAM und HMAC) vor der Vorabprüfung durch den Chunk-Manager nicht registriert waren (<a href="https://github.com/milvus-io/milvus/pull/53288">#53288</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem C++-Protokolle unerwartet in das Verzeichnis „ <code translate="no">/tmp</code> “ geschrieben wurden, anstatt an die einheitliche Protokollausgabe weitergeleitet zu werden (<a href="https://github.com/milvus-io/milvus/pull/53293">#53293</a>)</li>
-<li>Es wurde behoben, dass Backfill-Commits mit einem HTTP-500-Fehler fehlschlugen, wenn sich ein Spark-Ergebnis über mehrere Partitionen erstreckte (<a href="https://github.com/milvus-io/milvus/pull/53346">#53346</a>)</li>
-<li>Ein Speicherleck im DataNode wurde behoben, bei dem eine abgebrochene Indexerstellungs- oder Analyseaufgabe den nativen Speicher des bereits erstellten Objekts nie freigab (<a href="https://github.com/milvus-io/milvus/pull/53348">#53348</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem der Binlog-Import fehlschlug, wenn für ein nullfähiges Vektorfeld keine Binlog-Dateien vorhanden waren (<a href="https://github.com/milvus-io/milvus/pull/53363">#53363</a>)</li>
-<li>Es wurden unvollständige oder fehlerhafte Ausgabefelder behoben, wenn Such- und Abfrageanfragen Daten aus externen Tabellen auslasen (<a href="https://github.com/milvus-io/milvus/pull/53372">#53372</a>, <a href="https://github.com/milvus-io/milvus/pull/53385">#53385</a>)</li>
-<li>Es wurden doppelte Zeilen mit spärlichen Vektoren und Partitions-IDs in REST-Anfragen sowie Probleme mit Speicherzuordnung und -bereinigung behoben, die zu Abstürzen oder Speicherlecks führen konnten, wenn Abfragen vorzeitig beendet wurden (<a href="https://github.com/milvus-io/milvus/pull/53402">#53402</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem eine Komprimierung, die den Abschluss ohne Ergebnis-Payload meldete, DataCoord zum Absturz bringen oder dazu führen konnte, dass die Komprimierungsaufgabe hängen blieb, anstatt ordnungsgemäß wiederholt zu werden (<a href="https://github.com/milvus-io/milvus/pull/53443">#53443</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Eigenschaften externer Datendateien beim Erstellen von Segmentmanifesten verloren gingen, was dazu führte, dass externe Sammlungen die Metadaten der Quelldateien verloren (<a href="https://github.com/milvus-io/milvus/pull/53444">#53444</a>)</li>
-<li>Ein Absturz von „QueryNode“ wurde behoben, der bei der Verarbeitung von „ <code translate="no">count(*)</code> “-Anfragen auf Debug-Protokoll-Ebene auftreten konnte, insbesondere während rollierender Upgrades (<a href="https://github.com/milvus-io/milvus/pull/53474">#53474</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Aufgaben zur Index- und Statistikerstellung weiterhin Worker-Ressourcen beanspruchten, nachdem ihr Segment, Index oder ihre Sammlung entfernt worden war, und die Bereinigung verwaister Indexdateien wurde verbessert (<a href="https://github.com/milvus-io/milvus/pull/53515">#53515</a>)</li>
-<li>Die Verarbeitung lokaler Speicherpfade wurde korrigiert, sodass von verschiedenen Komponenten geschriebene Daten nun immer dort abgelegt werden, wo Leser und die Garbage Collection sie erwarten; dies beinhaltet ein automatisches Upgrade für bestehende lokale Bereitstellungen (<a href="https://github.com/milvus-io/milvus/pull/53530">#53530</a>)</li>
-<li>Es wurde behoben, dass Indexerstellungsaufgaben endlos Wiederholungsversuche durchführten, wenn ein Segment fehlerhafte JSON-Dokumente enthielt; solche Erstellungen schlagen nun schnell fehl, anstatt Worker-Ressourcen auf unbestimmte Zeit zu beanspruchen (<a href="https://github.com/milvus-io/milvus/pull/53531">#53531</a>)</li>
-<li>Es wurde ein Problem bei gleichzeitigen Snapshot-Wiederherstellungen behoben, die auf dieselbe Sammlung abzielten: Wiederherstellungen werden nun serialisiert, und eine Wiederherstellung auf ein bereits vorhandenes Ziel wird mit einer eindeutigen Fehlermeldung „bereits in der Datenbank vorhanden“ abgelehnt, anstatt zu Ressourcenkonflikten oder -lecks zu führen (<a href="https://github.com/milvus-io/milvus/pull/53586">#53586</a>)</li>
-<li>Es wurde behoben, dass binäre Verschlüsselungsschlüssel über Speicherschnittstellen hinweg beschädigt wurden und Cursor in den projizierten „Storage V2 Packed Readers“ falsch ausgerichtet waren, indem „milvus-storage“ aktualisiert wurde (<a href="https://github.com/milvus-io/milvus/pull/53569">#53569</a>)</li>
+<li>Fixed an issue where queries could return incorrect results after a struct array field was dropped and re-added (<a href="https://github.com/milvus-io/milvus/pull/52921">#52921</a>)</li>
+<li>Fixed SASL/SCRAM-SHA-256 authentication failures when connecting to Apache Kafka 4.x brokers by upgrading librdkafka to 2.6.1 (<a href="https://github.com/milvus-io/milvus/pull/53086">#53086</a>)</li>
+<li>Fixed an issue where all channels of a replica were assigned to a single query node, causing repeated out-of-memory kills and leaving the replica unserviceable (<a href="https://github.com/milvus-io/milvus/pull/53094">#53094</a>)</li>
+<li>Fixed repeated WAL fencing that stalled writes on a PChannel for 45-60 seconds every few minutes under sustained ingest (<a href="https://github.com/milvus-io/milvus/pull/53118">#53118</a>)</li>
+<li>Fixed Storage V2 compaction dropping valid physical group paths, which could misalign packed column indexes in compacted segments (<a href="https://github.com/milvus-io/milvus/pull/53202">#53202</a>)</li>
+<li>Fixed compaction logs printing collection encryption keys and object storage credentials (<a href="https://github.com/milvus-io/milvus/pull/53226">#53226</a>)</li>
+<li>Fixed stale struct array offset aliases that could surface incorrect data after a sealed segment was reopened (<a href="https://github.com/milvus-io/milvus/pull/53154">#53154</a>)</li>
+<li>Fixed file resource synchronization running before any resource was added, which could clear node-local files on startup or node registration (<a href="https://github.com/milvus-io/milvus/pull/53170">#53170</a>)</li>
+<li>Fixed an issue where an incomplete binlog chunk could be silently treated as fully read, risking missing data in query and compaction results (<a href="https://github.com/milvus-io/milvus/pull/53263">#53263</a>)</li>
+<li>Fixed an issue where storage of dropped segments was never reclaimed for collections without any active index (<a href="https://github.com/milvus-io/milvus/pull/53252">#53252</a>)</li>
+<li>Fixed inaccurate resource estimation when loading sparse vector indexes, which could lead to incorrect raw-data handling and repeated warnings on QueryNode (<a href="https://github.com/milvus-io/milvus/pull/53249">#53249</a>)</li>
+<li>Fixed an issue where a frozen streaming node outside the primary resource group could be unfrozen unexpectedly during rebalancing (<a href="https://github.com/milvus-io/milvus/pull/53229">#53229</a>)</li>
+<li>Fixed a failure to connect to Google Cloud Storage where GCP credentials (IAM and HMAC) were not registered before the chunk manager pre-check (<a href="https://github.com/milvus-io/milvus/pull/53288">#53288</a>)</li>
+<li>Fixed an issue where C++ logs were unexpectedly written to the <code translate="no">/tmp</code> directory instead of being forwarded to the unified log output (<a href="https://github.com/milvus-io/milvus/pull/53293">#53293</a>)</li>
+<li>Fixed backfill commits failing with an HTTP 500 error when a Spark result spanned multiple partitions (<a href="https://github.com/milvus-io/milvus/pull/53346">#53346</a>)</li>
+<li>Fixed a memory leak in DataNode where a canceled index-build or analyze task never released the native memory of the object it had already built (<a href="https://github.com/milvus-io/milvus/pull/53348">#53348</a>)</li>
+<li>Fixed an issue where binlog import failed when a nullable vector field had no binlog files (<a href="https://github.com/milvus-io/milvus/pull/53363">#53363</a>)</li>
+<li>Fixed incomplete or incorrect output fields when search and query requests read external table data (<a href="https://github.com/milvus-io/milvus/pull/53372">#53372</a>, <a href="https://github.com/milvus-io/milvus/pull/53385">#53385</a>)</li>
+<li>Fixed duplicated sparse-vector rows and partition IDs in REST requests, plus memory ownership and cleanup issues that could cause crashes or leaks when queries exited early (<a href="https://github.com/milvus-io/milvus/pull/53402">#53402</a>)</li>
+<li>Fixed an issue where a compaction reporting completion without a result payload could crash DataCoord or leave the compaction task stuck instead of being cleanly retried (<a href="https://github.com/milvus-io/milvus/pull/53443">#53443</a>)</li>
+<li>Fixed an issue where properties of external data files were dropped when building segment manifests, causing external collections to lose source file metadata (<a href="https://github.com/milvus-io/milvus/pull/53444">#53444</a>)</li>
+<li>Fixed a QueryNode crash that could occur when handling <code translate="no">count(*)</code> requests at debug log level, notably during rolling upgrades (<a href="https://github.com/milvus-io/milvus/pull/53474">#53474</a>)</li>
+<li>Fixed an issue where index and stats build tasks kept consuming worker resources after their segment, index, or collection had been dropped, and improved cleanup of orphaned index files (<a href="https://github.com/milvus-io/milvus/pull/53515">#53515</a>)</li>
+<li>Fixed local storage path handling so that data written by different components always lands where readers and garbage collection expect it, with automatic upgrade for existing local deployments (<a href="https://github.com/milvus-io/milvus/pull/53530">#53530</a>)</li>
+<li>Fixed index build tasks retrying forever when a segment contained malformed JSON documents; such builds now fail fast instead of consuming worker resources indefinitely (<a href="https://github.com/milvus-io/milvus/pull/53531">#53531</a>)</li>
+<li>Fixed concurrent snapshot restores targeting the same collection: restores are now serialized and a restore to an existing target is rejected with a clear “already exists in database” error instead of racing or leaking resources (<a href="https://github.com/milvus-io/milvus/pull/53586">#53586</a>)</li>
+<li>Fixed binary encryption keys being corrupted across storage interfaces and misaligned cursors in projected Storage V2 packed readers by upgrading milvus-storage (<a href="https://github.com/milvus-io/milvus/pull/53569">#53569</a>)</li>
 </ul>
 <h2 id="v301" class="common-anchor-header">v3.0.1<button data-href="#v301" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -442,17 +677,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 9. September 2026</p>
+    </button></h2><p>Release date: September 9, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.1</td><td>3.0.1</td><td>3.0.5</td><td>3.0.9</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Wir freuen uns, die Veröffentlichung von Milvus v3.0.1 bekannt zu geben! Diese Version bietet nun Snapshot-Verwaltung nach REST v2, erweiterte Funktionen zur Neugewichtung sowie Unterstützung für TEXT-Felder im Go-Client und in der RESTful-API, neben Leistungsverbesserungen und Fehlerbehebungen für Storage V3, Datenkonsistenz und Sicherheit.</p>
-<h3 id="Features-improvements" class="common-anchor-header">Verbesserungen der Funktionen<button data-href="#Features-improvements" class="anchor-icon" translate="no">
+<p>We are excited to announce the release of Milvus v3.0.1! This release adds REST v2 snapshot management, expanded reranking capabilities, and TEXT field support in the Go client and RESTful API, alongside performance improvements and fixes for Storage V3, data consistency, and security.</p>
+<h3 id="Features-improvements" class="common-anchor-header">Features improvements<button data-href="#Features-improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -468,15 +703,15 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>REST-v2-APIs für die native Snapshot-Verwaltung auf Collection-Ebene und die asynchrone Wiederherstellung hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/52118">#52118</a>, <a href="https://github.com/milvus-io/milvus/pull/52172">#52172</a>)</li>
-<li>Ein konfigurierbarer Schwellenwert für die Anzahl der Ergebnisse wurde hinzugefügt, um die Auswahl des „Take“-Ausgabepfads für Such- und Abfragevorgänge zu steuern (<a href="https://github.com/milvus-io/milvus/pull/52437">#52437</a>)</li>
-<li>Unterstützung für TEXT-Felder im Go-Client und in der RESTful-API hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/52450">#52450</a>)</li>
-<li>Konfigurierbare anfängliche und maximale Lese-IOPS-Raten für externe Tabellen hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/52503">#52503</a>)</li>
-<li>Eine Opt-in-Einstellung für Aktualisierungsaufträge externer Sammlungen wurde hinzugefügt, damit diese warten, bis alle Segmente indiziert sind, bevor der Abschluss gemeldet wird, ohne die Datenveröffentlichung zu verzögern (<a href="https://github.com/milvus-io/milvus/pull/52712">#52712</a>)</li>
-<li>Unterstützung für L1-Neurangierung in Suchfunktionsketten hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/52745">#52745</a>)</li>
-<li>Gewichtetes RRF-Reranking mit optionalen Gewichten pro ANN-Anfrage für FunctionScore, REST, die alte Hybrid-Suche und den Go-Client hinzugefügt (<a href="https://github.com/milvus-io/milvus/pull/52891">#52891</a>, <a href="https://github.com/milvus-io/milvus/pull/52926">#52926</a>)</li>
+<li>Added REST v2 APIs for collection-scoped native snapshot management and asynchronous restoration (<a href="https://github.com/milvus-io/milvus/pull/52118">#52118</a>, <a href="https://github.com/milvus-io/milvus/pull/52172">#52172</a>)</li>
+<li>Added a configurable result-count threshold to control Take output path selection for search and query operations (<a href="https://github.com/milvus-io/milvus/pull/52437">#52437</a>)</li>
+<li>Added TEXT field support to the Go client and RESTful API (<a href="https://github.com/milvus-io/milvus/pull/52450">#52450</a>)</li>
+<li>Added configurable initial and maximum read IOPS rates for External Tables (<a href="https://github.com/milvus-io/milvus/pull/52503">#52503</a>)</li>
+<li>Added an opt-in setting for external collection refresh jobs to wait until all segments are indexed before reporting completion, without delaying data publication (<a href="https://github.com/milvus-io/milvus/pull/52712">#52712</a>)</li>
+<li>Added L1 reranking support to search function chains (<a href="https://github.com/milvus-io/milvus/pull/52745">#52745</a>)</li>
+<li>Added weighted RRF reranking with optional per-ANN-request weights across FunctionScore, REST, legacy hybrid search, and the Go client (<a href="https://github.com/milvus-io/milvus/pull/52891">#52891</a>, <a href="https://github.com/milvus-io/milvus/pull/52926">#52926</a>)</li>
 </ul>
-<h3 id="Stability-improvements" class="common-anchor-header">Stabilitätsverbesserungen<button data-href="#Stability-improvements" class="anchor-icon" translate="no">
+<h3 id="Stability-improvements" class="common-anchor-header">Stability improvements<button data-href="#Stability-improvements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -492,50 +727,50 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Verbesserte Speichersicherheit in Geometrie-RTree-Indizes und -Caches sowie bei der Behandlung von nicht parsbaren WKB- und leeren Geometrie-Abfragen (<a href="https://github.com/milvus-io/milvus/pull/51312">#51312</a>)</li>
-<li>Verbesserte Speicherverwaltung durch Wiederherstellung der prozessweiten Zuweisung von temporärem Speicher und Korrektur der Speicherschätzungen für das gleichzeitige Laden von Storage V2/V3-Feldern und skalaren V3-Indizes (<a href="https://github.com/milvus-io/milvus/pull/51405">#51405</a>)</li>
-<li>Reduzierung von Download-Engpässen und Speicherverbrauch beim Erstellen von Indizes für externe Sammlungen durch Parallelisierung von Lesevorgängen und das Streamen von Rohvektordaten auf die Festplatte (<a href="https://github.com/milvus-io/milvus/pull/51651">#51651</a>)</li>
-<li>Verbesserter Woodpecker-Durchsatz für Workloads mit kleinen Batches und hoher Parallelität durch Batch-Verarbeitung von Client-Anhängen und Bereitstellung von Synchronisationseinstellungen (<a href="https://github.com/milvus-io/milvus/pull/51810">#51810</a>)</li>
-<li>Verbesserte Konsistenz bei der Eigentümerschaft und Lebensdauer von Datensatzlesern, der Behandlung leerer Blobs sowie der Meldung von Lesefehlern über Speicher- und Komprimierungspfade hinweg (<a href="https://github.com/milvus-io/milvus/pull/51891">#51891</a>)</li>
-<li>Verbesserte Effizienz der Hash-Probe-Gruppierung durch eine vierfach verschachtelte Pipeline und Schutzmaßnahmen gegen Kollisionen und Rehash-Grenzen (<a href="https://github.com/milvus-io/milvus/pull/51977">#51977</a>)</li>
-<li>Reduzierter Overhead bei der Einfügungsverarbeitung durch Überspringen der WAL-Einfügungs-Body-Analyse für Sammlungen ohne BM25- oder MinHash-Ausgabefelder (<a href="https://github.com/milvus-io/milvus/pull/51986">#51986</a>)</li>
-<li>Verbesserte Berichterstattung über Speicherausfälle und die Behandlung von Wiederholungsversuchen durch Beibehaltung der Klassifizierung von vorübergehenden und permanenten Fehlern über alle Ausführungsebenen hinweg (<a href="https://github.com/milvus-io/milvus/pull/51990">#51990</a>)</li>
-<li>Verbesserte Leistung bei räumlichen Abfragen durch standardmäßige Aktivierung der GIS-Aufteilung in grobe und feine Abfragen sowie der Prädikatsfusion innerhalb derselben Spalte (<a href="https://github.com/milvus-io/milvus/pull/52008">#52008</a>)</li>
-<li>Verbesserte Planung von Aufgaben zur Textindizierung und JSON-Shredding durch eine gemeinsame, auf dem Backlog basierende Zulassungskontrolle und abwechselnde Übermittlungspriorität (<a href="https://github.com/milvus-io/milvus/pull/52010">#52010</a>)</li>
-<li>mmap-Unterstützung für Offset-Zuordnungen versiegelter Segmente hinzugefügt, mit dedizierten Ladeoptionen und Erfassung der Festplattenressourcen (<a href="https://github.com/milvus-io/milvus/pull/52035">#52035</a>)</li>
-<li>Optimiertes Laden von Storage-V2-Daten durch bedarfsgesteuerte Schätzung des Speicherbedarfs pro Spalten-Chunk (<a href="https://github.com/milvus-io/milvus/pull/52037">#52037</a>)</li>
-<li>Unterstützung für serverseitiges „AutoIndex“ für Indizes hinzugefügt, die an Ausgabefelder neuer Funktionen gebunden sind, wodurch „add_function_field“-Anfragen Indexparameter weglassen oder „AUTOINDEX“ angeben können (<a href="https://github.com/milvus-io/milvus/pull/52109">#52109</a>)</li>
-<li>Reduzierung der Datenmengen in QueryNode-Verteilungsberichten durch inkrementelle Berichterstellung mit Fallback auf Vollberichte sowie Reduzierung der Speicherzuweisungen während der Metrik-Erfassung (<a href="https://github.com/milvus-io/milvus/pull/52111">#52111</a>, <a href="https://github.com/milvus-io/milvus/pull/52119">#52119</a>)</li>
-<li>Verbesserung der Passwort-Hash-Sicherheit durch Erhöhung des bcrypt-Werts von 4 auf 10; für die Aktualisierung bestehender Hashes ist eine Rotation der Anmeldedaten erforderlich (<a href="https://github.com/milvus-io/milvus/pull/52145">#52145</a>)</li>
-<li>Reduzierung redundanter Dekodierungen bei Parquet-Importen durch das Lesen nur der erforderlichen Blattspalten für Unterfelder von Struktur-Arrays (<a href="https://github.com/milvus-io/milvus/pull/52224">#52224</a>)</li>
-<li>Verbesserte „Force-Merge“-Gruppierung durch mehrstufige, größenbasierte Planung und Verwerfung der veralteten Schwellenwerteinstellung für die Planung (<a href="https://github.com/milvus-io/milvus/pull/52242">#52242</a>)</li>
-<li>cgosymbolizer wurde aktualisiert, um zu verhindern, dass Milvus-Prozesse, die als PID 1 laufen, nach nativen Fehlern hängen bleiben (<a href="https://github.com/milvus-io/milvus/pull/52299">#52299</a>)</li>
-<li>Verbesserte Validierung der Zeilenanzahl für Eingaben zur semantischen Hervorhebung (<a href="https://github.com/milvus-io/milvus/pull/52409">#52409</a>)</li>
-<li>Verbesserte Steuerung von Import-Wiederholungsversuchen mit konfigurierbarem Backoff für Schreibversuche (<a href="https://github.com/milvus-io/milvus/pull/52414">#52414</a>, <a href="https://github.com/milvus-io/milvus/pull/52415">#52415</a>, <a href="https://github.com/milvus-io/milvus/pull/52427">#52427</a>)</li>
-<li>Verbesserung der Lebenszyklusverwaltung von Analyseaufgaben durch Rückgewinnung veralteter Statistikversionen und Persistenz von Endzuständen (<a href="https://github.com/milvus-io/milvus/pull/52416">#52416</a>, <a href="https://github.com/milvus-io/milvus/pull/52417">#52417</a>)</li>
-<li>Verbesserte Koordination des Segment-Lebenszyklus durch Abwarten der Segmentfreigabe nach Zeitüberschreitungen bei Sperren (<a href="https://github.com/milvus-io/milvus/pull/52422">#52422</a>)</li>
-<li>Verbesserte Speichersortierung für die Datenverdichtung mit einer k-Wege-Zusammenführung (<a href="https://github.com/milvus-io/milvus/pull/52429">#52429</a>)</li>
-<li>Reduzierte Erweiterung des Gültigkeitspuffers für nullfähige Felder durch Beibehaltung gepackter Masken bei Chunk-Zugriff, Ausdrucksauswertung und JSON-Statistiken (<a href="https://github.com/milvus-io/milvus/pull/52451">#52451</a>)</li>
-<li>Verbesserter Schutz sensibler Anmeldedaten, API-Schlüssel, RBAC-Passwort-Hashes und Details zu externen Erfassungsquellen durch Verhinderung ihrer Offenlegung in Protokollen oder Fehlermeldungen (<a href="https://github.com/milvus-io/milvus/pull/52487">#52487</a>, <a href="https://github.com/milvus-io/milvus/pull/52664">#52664</a>, <a href="https://github.com/milvus-io/milvus/pull/52710">#52710</a>)</li>
-<li>Verbesserte Parallelitätskontrolle bei Teilaktualisierungen durch optimistische CAS-Validierung und sichere Wiederholungsversuche bei zulässigen Konflikten (<a href="https://github.com/milvus-io/milvus/pull/52495">#52495</a>)</li>
-<li>Verbesserte Stabilität von Lese-Snapshots wachsender Segmente und Verwaltung der Lebensdauer von Schema-Snapshots (<a href="https://github.com/milvus-io/milvus/pull/52572">#52572</a>)</li>
-<li>Reduzierung redundanter Scans von Autorisierungsmetadaten während Backups (<a href="https://github.com/milvus-io/milvus/pull/52612">#52612</a>)</li>
-<li>Verbesserte Zuordnung von nullfähigen Vektor-IDs durch Verlagerung in die Indexebene, Vereinheitlichung der Behandlung logischer IDs und Unterstützung von mmap-gestützten Zuordnungen für versiegelte Indizes (<a href="https://github.com/milvus-io/milvus/pull/52657">#52657</a>)</li>
-<li>Verbesserte Synchronisation zwischen der Sonic-JIT-Kompilierung und dem Laden von Go-Plugins in CPU- und GPU-Builds (<a href="https://github.com/milvus-io/milvus/pull/52738">#52738</a>)</li>
-<li>Verbesserte Auflösung des Proxy-Schreibpfadkanals über den Metadaten-Cache, wodurch redundante Koordinator-RPCs vermieden und die Fehlerklassifizierung verbessert wurden (<a href="https://github.com/milvus-io/milvus/pull/52739">#52739</a>)</li>
-<li>Reduzierung der Berechnungszeit für den Recall von ca. 3,08 Sekunden auf 18,5 Millisekunden bei topk=100000 im gemeldeten Benchmark (<a href="https://github.com/milvus-io/milvus/pull/52763">#52763</a>)</li>
-<li>Optimierte Filterung von Feldern mit Null-Möglichkeit durch Wiederverwendung von Gültigkeits-Bitmaps, Reduzierung redundanter Null-Offset-Speicherung und Beschleunigung von Bitset-Kopien (<a href="https://github.com/milvus-io/milvus/pull/52801">#52801</a>, <a href="https://github.com/milvus-io/milvus/pull/52823">#52823</a>, <a href="https://github.com/milvus-io/milvus/pull/52825">#52825</a>)</li>
-<li>Verbesserung hybrider Skalarindizes für verschachtelte Struktur-Unterfelder durch Verwendung von STL_SORT, wenn die Anzahl unterschiedlicher Elemente die Kardinalitätsgrenze der Bitmap erreicht (<a href="https://github.com/milvus-io/milvus/pull/52849">#52849</a>)</li>
-<li>Verbesserung der Effizienz der Segment-ID-Filterung im Metadaten-Cache (<a href="https://github.com/milvus-io/milvus/pull/52855">#52855</a>)</li>
-<li>Reduzierung der Speicherzuweisungen in Hash-Hilfsfunktionen (<a href="https://github.com/milvus-io/milvus/pull/52857">#52857</a>)</li>
-<li>Optimierte Sortierung von zusammengeführten Rerank-Ergebnissen durch Eliminierung von Map-Lookups pro Vergleich (<a href="https://github.com/milvus-io/milvus/pull/52885">#52885</a>)</li>
-<li>Verbesserte Speichersicherheit bei der Verarbeitung von JSON-Standardwerten und nicht mit NUL terminierten String-Ansichten (<a href="https://github.com/milvus-io/milvus/pull/52906">#52906</a>)</li>
-<li>Verbesserung der C++-Build-Zeiten durch scoped Unity-Kompilierung, verbessertes Compiler-Caching und Reduzierung redundanter Kompilierungsarbeit (<a href="https://github.com/milvus-io/milvus/pull/52995">#52995</a>)</li>
-<li>Verbesserte Abdeckung und Aktualität der Dateisystem-Metriken durch das Sammeln von Metriken aus zwischengespeicherten Dateisystemen zum Zeitpunkt des Scrapings unter Beibehaltung bestehender Metriknamen und -bezeichnungen (<a href="https://github.com/milvus-io/milvus/pull/53026">#53026</a>)</li>
-<li>Hinzufügung einer aktualisierbaren Einstellung „growingBuildThreadRate“ zur Konfiguration der Threads pro Zwischenindex-Erstellung für wachsende Segmente unter Beibehaltung der standardmäßigen Single-Thread-Ausführung (<a href="https://github.com/milvus-io/milvus/pull/53033">#53033</a>)</li>
-<li>Unterstützung für das Zurückschreiben von mmap-Felddaten in Version 3.0 durch einen Backport hinzugefügt, mit der standardmäßig deaktivierten Option `queryNode.mmap.writeback` (<a href="https://github.com/milvus-io/milvus/pull/53079">#53079</a>)</li>
+<li>Improved memory safety in geometry RTree indexes and caches, and handling of unparseable WKB and empty-geometry queries (<a href="https://github.com/milvus-io/milvus/pull/51312">#51312</a>)</li>
+<li>Improved memory management by restoring process-wide transient-memory budgeting and correcting memory estimates for concurrent Storage V2/V3 field loading and scalar V3 index loading (<a href="https://github.com/milvus-io/milvus/pull/51405">#51405</a>)</li>
+<li>Reduced download bottlenecks and memory usage during external-collection index builds by parallelizing reads and streaming raw vector data to disk (<a href="https://github.com/milvus-io/milvus/pull/51651">#51651</a>)</li>
+<li>Improved Woodpecker throughput for small-batch, high-concurrency workloads by batching client appends and exposing synchronization settings (<a href="https://github.com/milvus-io/milvus/pull/51810">#51810</a>)</li>
+<li>Improved record-reader ownership and lifetime consistency, empty-blob handling, and read-error reporting across storage and compaction paths (<a href="https://github.com/milvus-io/milvus/pull/51891">#51891</a>)</li>
+<li>Improved grouping hash-probe efficiency with a four-way interleaved pipeline and safeguards for collisions and rehash boundaries (<a href="https://github.com/milvus-io/milvus/pull/51977">#51977</a>)</li>
+<li>Reduced insert processing overhead by skipping WAL insert-body parsing for collections without BM25 or MinHash output fields (<a href="https://github.com/milvus-io/milvus/pull/51986">#51986</a>)</li>
+<li>Improved storage failure reporting and retry handling by preserving transient and permanent error classifications across execution layers (<a href="https://github.com/milvus-io/milvus/pull/51990">#51990</a>)</li>
+<li>Improved spatial query performance by enabling GIS coarse/refine splitting and same-column predicate fusion by default (<a href="https://github.com/milvus-io/milvus/pull/52008">#52008</a>)</li>
+<li>Improved text-indexing and JSON-shredding task scheduling with shared backlog-based admission control and alternating submission priority (<a href="https://github.com/milvus-io/milvus/pull/52010">#52010</a>)</li>
+<li>Added mmap support for sealed segment offset mappings, with dedicated loading options and disk resource accounting (<a href="https://github.com/milvus-io/milvus/pull/52035">#52035</a>)</li>
+<li>Optimized Storage V2 data loading by running per-column chunk memory estimation on demand (<a href="https://github.com/milvus-io/milvus/pull/52037">#52037</a>)</li>
+<li>Added server-side AutoIndex support for indexes bound to new function output fields, allowing add_function_field requests to omit index parameters or specify AUTOINDEX (<a href="https://github.com/milvus-io/milvus/pull/52109">#52109</a>)</li>
+<li>Reduced QueryNode distribution report payloads through incremental reporting with full-report fallback, and reduced memory allocations during metrics collection (<a href="https://github.com/milvus-io/milvus/pull/52111">#52111</a>, <a href="https://github.com/milvus-io/milvus/pull/52119">#52119</a>)</li>
+<li>Improved password hashing strength by increasing the bcrypt cost from 4 to 10, with credential rotation required to upgrade existing hashes (<a href="https://github.com/milvus-io/milvus/pull/52145">#52145</a>)</li>
+<li>Reduced redundant decoding during Parquet imports by reading only the required leaf columns for struct array subfields (<a href="https://github.com/milvus-io/milvus/pull/52224">#52224</a>)</li>
+<li>Improved force-merge grouping with multi-round size-based planning and deprecated the legacy planning threshold setting (<a href="https://github.com/milvus-io/milvus/pull/52242">#52242</a>)</li>
+<li>Upgraded cgosymbolizer to prevent Milvus processes running as PID 1 from hanging after native faults (<a href="https://github.com/milvus-io/milvus/pull/52299">#52299</a>)</li>
+<li>Improved row-count validation for semantic highlighting inputs (<a href="https://github.com/milvus-io/milvus/pull/52409">#52409</a>)</li>
+<li>Improved import retry control with configurable backoff for write retries (<a href="https://github.com/milvus-io/milvus/pull/52414">#52414</a>, <a href="https://github.com/milvus-io/milvus/pull/52415">#52415</a>, <a href="https://github.com/milvus-io/milvus/pull/52427">#52427</a>)</li>
+<li>Improved analysis task lifecycle management by reclaiming stale statistics versions and persisting terminal states (<a href="https://github.com/milvus-io/milvus/pull/52416">#52416</a>, <a href="https://github.com/milvus-io/milvus/pull/52417">#52417</a>)</li>
+<li>Improved segment lifecycle coordination by waiting for segment release after lock timeouts (<a href="https://github.com/milvus-io/milvus/pull/52422">#52422</a>)</li>
+<li>Improved storage sorting for data compaction with a k-way merge (<a href="https://github.com/milvus-io/milvus/pull/52429">#52429</a>)</li>
+<li>Reduced nullable-field validity buffer expansion by preserving packed masks across chunk access, expression evaluation, and JSON statistics (<a href="https://github.com/milvus-io/milvus/pull/52451">#52451</a>)</li>
+<li>Improved protection of sensitive credentials, API keys, RBAC password hashes, and external collection source details by preventing their exposure in logs or error messages (<a href="https://github.com/milvus-io/milvus/pull/52487">#52487</a>, <a href="https://github.com/milvus-io/milvus/pull/52664">#52664</a>, <a href="https://github.com/milvus-io/milvus/pull/52710">#52710</a>)</li>
+<li>Improved partial-update concurrency control with optimistic CAS validation and safe retries for eligible conflicts (<a href="https://github.com/milvus-io/milvus/pull/52495">#52495</a>)</li>
+<li>Improved growing segment read snapshot stability and schema snapshot lifetime management (<a href="https://github.com/milvus-io/milvus/pull/52572">#52572</a>)</li>
+<li>Reduced redundant scans of authorization metadata during backups (<a href="https://github.com/milvus-io/milvus/pull/52612">#52612</a>)</li>
+<li>Improved nullable vector ID mapping by moving it into the index layer, unifying logical ID handling and supporting mmap-backed mappings for sealed indexes (<a href="https://github.com/milvus-io/milvus/pull/52657">#52657</a>)</li>
+<li>Improved synchronization between Sonic JIT compilation and Go plugin loading in CPU and GPU builds (<a href="https://github.com/milvus-io/milvus/pull/52738">#52738</a>)</li>
+<li>Improved Proxy write-path channel resolution through the metadata cache, eliminating redundant coordinator RPCs and improving error classification (<a href="https://github.com/milvus-io/milvus/pull/52739">#52739</a>)</li>
+<li>Reduced recall calculation time from approximately 3.08 seconds to 18.5 milliseconds at topk=100000 in the reported benchmark (<a href="https://github.com/milvus-io/milvus/pull/52763">#52763</a>)</li>
+<li>Optimized nullable-field filtering by reusing validity bitmaps, reducing redundant null-offset storage, and accelerating bitset copies (<a href="https://github.com/milvus-io/milvus/pull/52801">#52801</a>, <a href="https://github.com/milvus-io/milvus/pull/52823">#52823</a>, <a href="https://github.com/milvus-io/milvus/pull/52825">#52825</a>)</li>
+<li>Improved hybrid scalar indexes on nested struct subfields by using STL_SORT when distinct element counts reach the bitmap cardinality limit (<a href="https://github.com/milvus-io/milvus/pull/52849">#52849</a>)</li>
+<li>Improved the efficiency of segment ID filtering in the metadata cache (<a href="https://github.com/milvus-io/milvus/pull/52855">#52855</a>)</li>
+<li>Reduced memory allocations in hash helper functions (<a href="https://github.com/milvus-io/milvus/pull/52857">#52857</a>)</li>
+<li>Optimized sorting of merged rerank results by eliminating per-comparison map lookups (<a href="https://github.com/milvus-io/milvus/pull/52885">#52885</a>)</li>
+<li>Improved memory safety when handling JSON default values and non-NUL-terminated string views (<a href="https://github.com/milvus-io/milvus/pull/52906">#52906</a>)</li>
+<li>Improved C++ build times with scoped unity compilation, improved compiler caching, and reduced redundant compilation work (<a href="https://github.com/milvus-io/milvus/pull/52995">#52995</a>)</li>
+<li>Improved filesystem metrics coverage and freshness by collecting metrics from cached filesystems at scrape time while preserving existing metric names and labels (<a href="https://github.com/milvus-io/milvus/pull/53026">#53026</a>)</li>
+<li>Added a refreshable growingBuildThreadRate setting to configure threads per growing segment interim index build while retaining the single-threaded default (<a href="https://github.com/milvus-io/milvus/pull/53033">#53033</a>)</li>
+<li>Added mmap field-data writeback support to 3.0 through a backport, with the disabled-by-default queryNode.mmap.writeback option (<a href="https://github.com/milvus-io/milvus/pull/53079">#53079</a>)</li>
 </ul>
-<h3 id="Bug-fixes" class="common-anchor-header">Fehlerbehebungen<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -551,54 +786,54 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li>Behebung falscher Ergebnisse und inkonsistenter Prädikatvalidierung bei JSON-, ARRAY- und TIMESTAMPTZ-Abfragen, einschließlich Prädikaten mit gemischten Typen, Vergleichen großer Zahlen und Filterung über mehrere Batches hinweg (<a href="https://github.com/milvus-io/milvus/pull/51775">#51775</a>)</li>
-<li>Behebung von inkonsistenten aktualisierten Daten bei parallelen Aktualisierungen externer Sammlungen, wenn sich die Quelldateien eines Segments über mehrere Aufgaben erstreckten (<a href="https://github.com/milvus-io/milvus/pull/51893">#51893</a>)</li>
-<li>Es wurde behoben, dass MATCH-Ausdrücke Prädikate akzeptierten, die nicht auf Elementebene wirkten (<a href="https://github.com/milvus-io/milvus/pull/51940">#51940</a>)</li>
-<li>Es wurde behoben, dass Suchvorgänge ohne Treffer mit einem Fehler wegen eines nicht unterstützten ID-Typs fehlschlugen (<a href="https://github.com/milvus-io/milvus/pull/51999">#51999</a>)</li>
-<li>Es wurde behoben, dass sich der eigenständige Milvus beim Herunterfahren aufhängte, indem ein konfigurierbares Migrations-Timeout mit einem Standardwert von 10 Sekunden hinzugefügt wurde (<a href="https://github.com/milvus-io/milvus/pull/52027">#52027</a>)</li>
-<li>Es wurde behoben, dass Einbettungsanfragen für externe Tabellen die falsche Cluster-Identität verwendeten, wenn DataNode-Worker von mehreren Serving-Clustern gemeinsam genutzt wurden (<a href="https://github.com/milvus-io/milvus/pull/52042">#52042</a>)</li>
-<li>Es wurde ein Problem behoben, das die Aktualisierung von `integration_id` und `model_deployment_id` für TextEmbedding-Funktionen verhinderte (<a href="https://github.com/milvus-io/milvus/pull/52081">#52081</a>)</li>
-<li>Es wurde behoben, dass in HTTP-JSON-Antworten der explizite Status „ok=false“ für fehlgeschlagene Backfill-Segmente fehlte (<a href="https://github.com/milvus-io/milvus/pull/52082">#52082</a>)</li>
-<li>Es wurde behoben, dass MinIO-Objekt-Uploads mit dem HTTP-Fehler 400 „XAmzContentChecksumMismatch“ fehlschlugen, wenn sie nach Transport- oder Low-Speed-Timeouts erneut versucht wurden (<a href="https://github.com/milvus-io/milvus/pull/52128">#52128</a>, <a href="https://github.com/milvus-io/milvus/pull/52194">#52194</a>)</li>
-<li>Behebung eines Problems, bei dem der Segmentausgleich zwischen QueryNodes ins Stocken geriet, wenn der Streaming-Dienst aktiviert war (<a href="https://github.com/milvus-io/milvus/pull/52147">#52147</a>, <a href="https://github.com/milvus-io/milvus/pull/52169">#52169</a>)</li>
-<li>Behebung eines stillen Datenverlusts während der Mix-Kompaktierung, wenn aufbewahrte Datensätze nicht wiederhergestellt werden konnten (<a href="https://github.com/milvus-io/milvus/pull/52200">#52200</a>)</li>
-<li>Es wurde behoben, dass bei der Wiederherstellung von Snapshots die Sammlungseinstellungen verloren gingen und unerwartet auf „Starke Konsistenz“ zurückgesetzt wurden (<a href="https://github.com/milvus-io/milvus/pull/52206">#52206</a>)</li>
-<li>Es wurde behoben, dass beim Löschen per Streaming neu geladene, versiegelte Segmente fehlten, wodurch gelöschte Daten weiterhin abfragbar blieben (<a href="https://github.com/milvus-io/milvus/pull/52218">#52218</a>)</li>
-<li>Es wurde behoben, dass verschachtelte Indizes für leere Daten nicht korrekt erstellt wurden (<a href="https://github.com/milvus-io/milvus/pull/52247">#52247</a>)</li>
-<li>Es wurde ein Deadlock behoben, der beim Wechsel zum Streaming-Dienst auftrat und dazu führte, dass Operationen unbegrenzt warteten (<a href="https://github.com/milvus-io/milvus/pull/52292">#52292</a>)</li>
-<li>Es wurde behoben, dass bei der Komprimierung und beim Wiederaufbau von Datensätzen falsche Standardwerte für Geometrieangaben verwendet wurden und bei Parquet-Importen falsche Null-Markierungen für standardmäßig gefüllte Geometriewerte auftraten (<a href="https://github.com/milvus-io/milvus/pull/52350">#52350</a>)</li>
-<li>Es wurde behoben, dass gültige V3-Segmente während der Komprimierung und Wiederherstellung nach einem Neustart von DataCoord abgelehnt wurden (<a href="https://github.com/milvus-io/milvus/pull/52383">#52383</a>, <a href="https://github.com/milvus-io/milvus/pull/52389">#52389</a>, <a href="https://github.com/milvus-io/milvus/pull/52390">#52390</a>, <a href="https://github.com/milvus-io/milvus/pull/52391">#52391</a>, <a href="https://github.com/milvus-io/milvus/pull/52392">#52392</a>, <a href="https://github.com/milvus-io/milvus/pull/52393">#52393</a>)</li>
-<li>Fehler beim Laden von Segmenten mit einem Fehler wegen fehlender Versionsmetadaten bei der Verwendung von hybriden Skalarindizes für VARCHAR-Array-Unterfelder in Strukturen behoben (<a href="https://github.com/milvus-io/milvus/pull/52385">#52385</a>)</li>
-<li>Es wurde behoben, dass externe Spalten nicht aktualisiert wurden, wenn ein aktualisiertes Manifest erneut geöffnet wurde (<a href="https://github.com/milvus-io/milvus/pull/52397">#52397</a>)</li>
-<li>Die fehlerhafte Zeitzonenbehandlung bei Suchvorgängen mit zeitabhängigen Bedingungen wurde behoben (<a href="https://github.com/milvus-io/milvus/pull/52407">#52407</a>)</li>
-<li>Die fehlerhafte Verarbeitung von „ArrayOfVector“-Eingaben in Suchanfragen wurde behoben (<a href="https://github.com/milvus-io/milvus/pull/52408">#52408</a>)</li>
-<li>Es wurde behoben, dass bei Einfügungen Zeilen, die die unterstützte Größenbeschränkung überschritten, nicht abgelehnt wurden (<a href="https://github.com/milvus-io/milvus/pull/52426">#52426</a>)</li>
-<li>Es wurde behoben, dass Zwischenindizes die konfigurierte Zielindexversion ignorierten (<a href="https://github.com/milvus-io/milvus/pull/52449">#52449</a>)</li>
-<li>Es wurde behoben, dass Abfragen mit „order_by“ keine dichten Vektor-Ausgabefelder zurückgaben (<a href="https://github.com/milvus-io/milvus/pull/52504">#52504</a>, <a href="https://github.com/milvus-io/milvus/pull/52606">#52606</a>)</li>
-<li>Es wurde behoben, dass widerrufene Berechtigungen auch nach dem Entfernen aus einer Berechtigungsgruppe weiterhin wirksam blieben (<a href="https://github.com/milvus-io/milvus/pull/52554">#52554</a>)</li>
-<li>Es wurde behoben, dass nach einem Neustart von DataCoord die Anzahl der Binlog-Dateien und die Speicherformatbezeichnungen für Storage-V3-Segmente falsch waren (<a href="https://github.com/milvus-io/milvus/pull/52571">#52571</a>, <a href="https://github.com/milvus-io/milvus/pull/52578">#52578</a>)</li>
-<li>Es wurde behoben, dass die Wiederherstellung externer Snapshots aufgrund unzuverlässiger Worker-Versionsprüfungen oder wiederholter Versuche mit nicht unterstützten Workern bis zum Timeout ins Stocken geriet (<a href="https://github.com/milvus-io/milvus/pull/52639">#52639</a>)</li>
-<li>Es wurde ein Fehler behoben, bei dem das Laden von Segmenten für HYBRID-Indizes in Subfeldern von Struktur-Arrays mit älteren STLSORT-Dateien aus Version 3.0.0 fehlschlug, ohne dass eine Neuindizierung erforderlich war (<a href="https://github.com/milvus-io/milvus/pull/52643">#52643</a>)</li>
-<li>Abstürze bei der Verarbeitung von Arrow-C-Datenpuffern mit der Länge Null wurden behoben (<a href="https://github.com/milvus-io/milvus/pull/52652">#52652</a>)</li>
-<li>Es wurde eine fehlerhafte Fehlerbehandlung beim Laden oder erneuten Öffnen von Storage-V3-Segmenten nach Manifestfehlern behoben, wobei der bestehende Segmentzustand für sichere Wiederholungsversuche beibehalten wird (<a href="https://github.com/milvus-io/milvus/pull/52678">#52678</a>)</li>
-<li>Abfragefehler behoben, die auftraten, wenn ARRAY-Elementfilter auf vollständige Batches mit NULL- oder leeren Arrays stießen, bevor spätere Elemente auftraten (<a href="https://github.com/milvus-io/milvus/pull/52720">#52720</a>)</li>
-<li>Behebung des Problems, dass Backfill-Jobs veraltete Einbettungen festschrieben, nachdem sich das Sammlungsschema geändert hatte (<a href="https://github.com/milvus-io/milvus/pull/52789">#52789</a>)</li>
-<li>Es wurde behoben, dass fehlende Felder in Storage V3-Datensätzen als NULL statt als ihre deklarierten Standardwerte zurückgegeben wurden (<a href="https://github.com/milvus-io/milvus/pull/52790">#52790</a>, <a href="https://github.com/milvus-io/milvus/pull/52807">#52807</a>, <a href="https://github.com/milvus-io/milvus/pull/52888">#52888</a>)</li>
-<li>Es wurden serverseitige Kopierfehler behoben, die die Wiederherstellung von Storage V3-Snapshots auf GCS mit IAM-/OAuth-Anmeldedaten verhinderten, einschließlich Kopien von Objekten, die größer als 5 GiB waren (<a href="https://github.com/milvus-io/milvus/pull/52792">#52792</a>)</li>
-<li>Behebung eines nicht authentifizierten Zugriffs über gRPC-Streaming-Aufrufe am externen Proxy-Port (<a href="https://github.com/milvus-io/milvus/pull/52854">#52854</a>)</li>
-<li>Es wurde behoben, dass Daten nach einer Cluster-Kompaktierung ihre ursprünglichen Commit-Zeitstempel verloren (<a href="https://github.com/milvus-io/milvus/pull/52859">#52859</a>)</li>
-<li>Abstürze von Streaming-Knoten behoben, die durch wiederholte Flush-Fehler nach dem Hinzufügen eines TEXT-Feldes zu Sammlungen mit bestehenden Storage V2-Segmenten verursacht wurden (<a href="https://github.com/milvus-io/milvus/pull/52897">#52897</a>)</li>
-<li>Behebung eines Problems, bei dem abgelaufene Zeilen in Storage-V3-Segmenten keine TTL-Feld-basierte Komprimierung auslösten und so lange gespeichert blieben, bis eine andere Komprimierungsbedingung erfüllt war (<a href="https://github.com/milvus-io/milvus/pull/52931">#52931</a>)</li>
-<li>Behebung des Problems, dass automatisch generierte Primärschlüssel zwischen Quell- und Zielsammlungen bei CDC-replizierten Importen inkonsistent waren (<a href="https://github.com/milvus-io/milvus/pull/52941">#52941</a>)</li>
-<li>Es wurde behoben, dass gleichzeitige Schreibvorgänge während der WAL-Backend-Migration verloren gingen (<a href="https://github.com/milvus-io/milvus/pull/52947">#52947</a>, <a href="https://github.com/milvus-io/milvus/pull/52951">#52951</a>, <a href="https://github.com/milvus-io/milvus/pull/52955">#52955</a>)</li>
-<li>Es wurde behoben, dass neu erstellte oder komprimierte verschachtelte HYBRID-Indizes mit Daten hoher Kardinalität nach einem Rollback auf eine ältere Version unlesbar wurden (<a href="https://github.com/milvus-io/milvus/pull/52959">#52959</a>)</li>
-<li>Die Behandlung von Null-Elementen in externen dichten Vektorzeilen wurde korrigiert, indem vollständig null-gefüllte, nullfähige Zeilen akzeptiert und eine konfigurierbare Behandlung von teilweise null-gefüllten Zeilen hinzugefügt wurde (<a href="https://github.com/milvus-io/milvus/pull/52968">#52968</a>)</li>
-<li>Es wurde ein Fehler behoben, bei dem die Zeilenanzahl in V3-Segmenten falsch war und es nach einem Failover des Streaming-Knotens wiederholt zu Fehlern bei der Sortierkomprimierung kam (<a href="https://github.com/milvus-io/milvus/pull/52970">#52970</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Abfragen, die Bereichsbedingungen mit „OR“ kombinierten, Datensätze an der inklusiven unteren Grenze ausließen (<a href="https://github.com/milvus-io/milvus/pull/52998">#52998</a>)</li>
-<li>Behebung eines Problems, bei dem Suchvorgänge nach Primärschlüssel die angeforderte ID-Reihenfolge nicht beibehielten (<a href="https://github.com/milvus-io/milvus/pull/52999">#52999</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem das Hinzufügen eines TEXT-Feldes nach der Aktivierung von Storage V3 das Laden bestehender wachsender Segmente von Storage V2 verhinderte und dadurch Flush-, Sortier- und Indexvorgänge unterbrach (<a href="https://github.com/milvus-io/milvus/pull/53002">#53002</a>)</li>
-<li>Es wurde ein Problem behoben, bei dem Snapshots nicht festgeschriebene Storage-V3-Segmente enthielten, was dazu führte, dass Wiederherstellungen als erfolgreich gemeldet wurden, obwohl die wiederhergestellten Segmente nicht geladen werden konnten (<a href="https://github.com/milvus-io/milvus/pull/53022">#53022</a>, <a href="https://github.com/milvus-io/milvus/pull/53039">#53039</a>)</li>
-<li>Es wurde behoben, dass Storage-V3-Textindizes nicht geladen wurden, wenn ihre Dateien in verschachtelten Aufgaben- oder Versionsverzeichnissen gespeichert waren (<a href="https://github.com/milvus-io/milvus/pull/53062">#53062</a>)</li>
+<li>Fixed incorrect results and inconsistent predicate validation in JSON, ARRAY, and TIMESTAMPTZ queries, including mixed-type predicates, large-number comparisons, and filtering across multiple batches (<a href="https://github.com/milvus-io/milvus/pull/51775">#51775</a>)</li>
+<li>Fixed inconsistent refreshed data during parallel external collection refreshes when a segment’s source files spanned multiple tasks (<a href="https://github.com/milvus-io/milvus/pull/51893">#51893</a>)</li>
+<li>Fixed MATCH expressions accepting predicates that did not operate at the element level (<a href="https://github.com/milvus-io/milvus/pull/51940">#51940</a>)</li>
+<li>Fixed searches with no matches failing with an unsupported ID type error (<a href="https://github.com/milvus-io/milvus/pull/51999">#51999</a>)</li>
+<li>Fixed standalone Milvus hanging during shutdown by adding a configurable migration timeout with a 10-second default (<a href="https://github.com/milvus-io/milvus/pull/52027">#52027</a>)</li>
+<li>Fixed external-table embedding requests using the wrong cluster identity when DataNode workers were shared across serving clusters (<a href="https://github.com/milvus-io/milvus/pull/52042">#52042</a>)</li>
+<li>Fixed an issue that prevented updating integration_id and model_deployment_id for TextEmbedding functions (<a href="https://github.com/milvus-io/milvus/pull/52081">#52081</a>)</li>
+<li>Fixed HTTP JSON responses omitting the explicit ok=false status for failed backfill segments (<a href="https://github.com/milvus-io/milvus/pull/52082">#52082</a>)</li>
+<li>Fixed MinIO object uploads failing with HTTP 400 XAmzContentChecksumMismatch when retried after transport or low-speed timeouts (<a href="https://github.com/milvus-io/milvus/pull/52128">#52128</a>, <a href="https://github.com/milvus-io/milvus/pull/52194">#52194</a>)</li>
+<li>Fixed segment balancing between QueryNodes stalling when Streaming Service was enabled (<a href="https://github.com/milvus-io/milvus/pull/52147">#52147</a>, <a href="https://github.com/milvus-io/milvus/pull/52169">#52169</a>)</li>
+<li>Fixed silent data loss during mix compaction when retained records could not be rebuilt (<a href="https://github.com/milvus-io/milvus/pull/52200">#52200</a>)</li>
+<li>Fixed snapshot restores losing collection settings and unexpectedly defaulting to Strong consistency (<a href="https://github.com/milvus-io/milvus/pull/52206">#52206</a>)</li>
+<li>Fixed streaming deletes missing newly loaded sealed segments, allowing deleted data to remain queryable (<a href="https://github.com/milvus-io/milvus/pull/52218">#52218</a>)</li>
+<li>Fixed nested indexes not being built correctly for empty data (<a href="https://github.com/milvus-io/milvus/pull/52247">#52247</a>)</li>
+<li>Fixed deadlocks when switching to the streaming service that left operations waiting indefinitely (<a href="https://github.com/milvus-io/milvus/pull/52292">#52292</a>)</li>
+<li>Fixed incorrect geometry default values during compaction and record rebuilds, and incorrect null markings for default-filled geometry values in Parquet imports (<a href="https://github.com/milvus-io/milvus/pull/52350">#52350</a>)</li>
+<li>Fixed valid V3 segments being rejected during compaction and recovery after a DataCoord restart (<a href="https://github.com/milvus-io/milvus/pull/52383">#52383</a>, <a href="https://github.com/milvus-io/milvus/pull/52389">#52389</a>, <a href="https://github.com/milvus-io/milvus/pull/52390">#52390</a>, <a href="https://github.com/milvus-io/milvus/pull/52391">#52391</a>, <a href="https://github.com/milvus-io/milvus/pull/52392">#52392</a>, <a href="https://github.com/milvus-io/milvus/pull/52393">#52393</a>)</li>
+<li>Fixed segment loading failures with a missing version metadata error when using hybrid scalar indexes on VARCHAR array sub-fields in structs (<a href="https://github.com/milvus-io/milvus/pull/52385">#52385</a>)</li>
+<li>Fixed external columns failing to refresh when an updated manifest was reopened (<a href="https://github.com/milvus-io/milvus/pull/52397">#52397</a>)</li>
+<li>Fixed incorrect timezone handling in searches with time-dependent conditions (<a href="https://github.com/milvus-io/milvus/pull/52407">#52407</a>)</li>
+<li>Fixed incorrect handling of ArrayOfVector inputs in search requests (<a href="https://github.com/milvus-io/milvus/pull/52408">#52408</a>)</li>
+<li>Fixed inserts failing to reject rows exceeding the supported size limit (<a href="https://github.com/milvus-io/milvus/pull/52426">#52426</a>)</li>
+<li>Fixed interim indexes ignoring the configured target index version (<a href="https://github.com/milvus-io/milvus/pull/52449">#52449</a>)</li>
+<li>Fixed queries using order_by failing to return dense vector output fields (<a href="https://github.com/milvus-io/milvus/pull/52504">#52504</a>, <a href="https://github.com/milvus-io/milvus/pull/52606">#52606</a>)</li>
+<li>Fixed revoked privileges remaining effective after being removed from a privilege group (<a href="https://github.com/milvus-io/milvus/pull/52554">#52554</a>)</li>
+<li>Fixed incorrect binlog file counts and storage format labels for Storage V3 segments after DataCoord restarts (<a href="https://github.com/milvus-io/milvus/pull/52571">#52571</a>, <a href="https://github.com/milvus-io/milvus/pull/52578">#52578</a>)</li>
+<li>Fixed external snapshot restores stalling due to unreliable worker version checks or repeatedly retrying unsupported workers until timeout (<a href="https://github.com/milvus-io/milvus/pull/52639">#52639</a>)</li>
+<li>Fixed segment loading failures for HYBRID indexes on struct-array subfields with legacy STLSORT files from 3.0.0, without requiring reindexing (<a href="https://github.com/milvus-io/milvus/pull/52643">#52643</a>)</li>
+<li>Fixed crashes when processing zero-length Arrow C Data buffers (<a href="https://github.com/milvus-io/milvus/pull/52652">#52652</a>)</li>
+<li>Fixed incorrect failure handling when loading or reopening Storage V3 segments after manifest errors, preserving existing segment state for safe retries (<a href="https://github.com/milvus-io/milvus/pull/52678">#52678</a>)</li>
+<li>Fixed query failures when ARRAY element filters encountered full batches of NULL or empty arrays before later elements (<a href="https://github.com/milvus-io/milvus/pull/52720">#52720</a>)</li>
+<li>Fixed backfill jobs committing stale embeddings after the collection schema changed (<a href="https://github.com/milvus-io/milvus/pull/52789">#52789</a>)</li>
+<li>Fixed absent fields in Storage V3 records being returned as NULL instead of their declared default values (<a href="https://github.com/milvus-io/milvus/pull/52790">#52790</a>, <a href="https://github.com/milvus-io/milvus/pull/52807">#52807</a>, <a href="https://github.com/milvus-io/milvus/pull/52888">#52888</a>)</li>
+<li>Fixed server-side copy failures that prevented Storage V3 snapshot restores on GCS with IAM/OAuth credentials, including copies of objects larger than 5 GiB (<a href="https://github.com/milvus-io/milvus/pull/52792">#52792</a>)</li>
+<li>Fixed unauthenticated access through streaming gRPC calls on the external proxy port (<a href="https://github.com/milvus-io/milvus/pull/52854">#52854</a>)</li>
+<li>Fixed data losing its original commit timestamps after clustering compaction (<a href="https://github.com/milvus-io/milvus/pull/52859">#52859</a>)</li>
+<li>Fixed streaming node crashes caused by repeated flush failures after adding a TEXT field to collections with existing Storage V2 segments (<a href="https://github.com/milvus-io/milvus/pull/52897">#52897</a>)</li>
+<li>Fixed expired rows in Storage V3 segments failing to trigger TTL-field-based compaction and remaining stored until another compaction condition was met (<a href="https://github.com/milvus-io/milvus/pull/52931">#52931</a>)</li>
+<li>Fixed inconsistent auto-generated primary keys between source and target collections during CDC-replicated imports (<a href="https://github.com/milvus-io/milvus/pull/52941">#52941</a>)</li>
+<li>Fixed concurrent writes being lost during WAL backend migration (<a href="https://github.com/milvus-io/milvus/pull/52947">#52947</a>, <a href="https://github.com/milvus-io/milvus/pull/52951">#52951</a>, <a href="https://github.com/milvus-io/milvus/pull/52955">#52955</a>)</li>
+<li>Fixed rebuilt or compacted nested HYBRID indexes with high-cardinality data becoming unreadable after rollback to an older version (<a href="https://github.com/milvus-io/milvus/pull/52959">#52959</a>)</li>
+<li>Fixed handling of null elements in external dense vector rows by accepting all-null nullable rows and adding configurable handling of partially null rows (<a href="https://github.com/milvus-io/milvus/pull/52968">#52968</a>)</li>
+<li>Fixed incorrect V3 segment row counts and repeated sort compaction failures following streaming node failover (<a href="https://github.com/milvus-io/milvus/pull/52970">#52970</a>)</li>
+<li>Fixed queries combining range conditions with OR omitting records at an inclusive lower bound (<a href="https://github.com/milvus-io/milvus/pull/52998">#52998</a>)</li>
+<li>Fixed searches by primary key failing to preserve the requested ID order (<a href="https://github.com/milvus-io/milvus/pull/52999">#52999</a>)</li>
+<li>Fixed an issue where adding a TEXT field after enabling Storage V3 prevented existing Storage V2 growing segments from loading, disrupting flush, sort, and index operations (<a href="https://github.com/milvus-io/milvus/pull/53002">#53002</a>)</li>
+<li>Fixed snapshots including uncommitted Storage V3 segments, causing restores to report success while restored segments could not be loaded (<a href="https://github.com/milvus-io/milvus/pull/53022">#53022</a>, <a href="https://github.com/milvus-io/milvus/pull/53039">#53039</a>)</li>
+<li>Fixed Storage V3 text indexes failing to load when their files were stored in nested task or version directories (<a href="https://github.com/milvus-io/milvus/pull/53062">#53062</a>)</li>
 </ul>
 <h2 id="v300" class="common-anchor-header">v3.0.0<button data-href="#v300" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -615,20 +850,20 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 29. Juli 2026</p>
+    </button></h2><p>Release date: July 29, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th><th>Java-SDK-Version</th><th>Go-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0.0</td><td>3.0.1</td><td>3.0.3</td><td>3.0.5</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Milvus 3.0.0 ist offiziell veröffentlicht! Aufbauend auf der in <a href="https://milvus.io/docs/release_notes.md#v30-beta">der 3.0-Beta-Version</a> eingeführten Lake-Native-Architektur vollendet diese Version das, was die Beta-Version begonnen hat: „External Collection“ deckt weitere Lakehouse-Workflows ab; das Schema unterstützt das Online-Hinzufügen, -Nachfüllen und -Löschen; der Sparse-Index wurde auf Basis von SINDI neu aufgebaut; „StructArray“ und die facettierte Suche runden die Abruf-Engine ab; „FAISS-Passthrough“ und „TEXT“ erweitern die Auswahl an Indizes und Modalitäten; und „Woodpecker“ läuft als eigenständiger Dienst.</p>
-<p>Sehen Sie sich das folgende Video an, um mehr über Milvus 3.0 zu erfahren, und nehmen Sie an der AMA mit den Kernentwicklern teil:</p>
+<p>Milvus 3.0.0 is officially released! Building on the lake-native architecture introduced in <a href="https://milvus.io/docs/release_notes.md#v30-beta">3.0-beta</a>, this release completes what the beta started: External Collection covers more lakehouse workflows; schema supports online add / backfill / drop; the sparse index is rebuilt around SINDI; StructArray and faceted search round out the retrieval engine; FAISS passthrough, and TEXT extend index and modality choices; and Woodpecker runs as a standalone service.</p>
+<p>Watch the video below to learn more about Milvus 3.0 and AMA with core maintainers:</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/SAm4YfrO1ok?si=87HTPnuH_xJtZda0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p>Wenn Sie neu in der 3.0-Reihe sind, fasst der Abschnitt „Core 3.0-Funktionen im Rückblick“ unten die in der 3.0-Beta eingeführten Funktionen zusammen; die vollständigen Beschreibungen finden Sie in <a href="https://milvus.io/docs/release_notes.md#v30-beta">den Versionshinweisen zur 3.0-Beta</a>.</p>
-<h3 id="Whats-new-in-300-since-30-beta" class="common-anchor-header">Neuerungen in 3.0.0 (seit 3.0-Beta)<button data-href="#Whats-new-in-300-since-30-beta" class="anchor-icon" translate="no">
+<p>If you are new to the 3.0 line, the Core 3.0 features recall section below summarizes the capabilities introduced in 3.0-beta; the <a href="https://milvus.io/docs/release_notes.md#v30-beta">3.0-beta release notes</a> have the full write-ups.</p>
+<h3 id="Whats-new-in-300-since-30-beta" class="common-anchor-header">What’s new in 3.0.0 (since 3.0-beta)<button data-href="#Whats-new-in-300-since-30-beta" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -643,23 +878,23 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="External-Collection-more-complete-lakehouse-workflows" class="common-anchor-header">Externe Sammlung: umfassendere Lakehouse-Workflows</h4><p>Mit der 3.0-Beta-Version wurde „External Collection“ eingeführt: Sie können Lake-Dateien an Ort und Stelle referenzieren, Indizes erstellen und diese durchsuchen, ohne Daten in Milvus zu kopieren. Diese Version erweitert diese Funktion hin zu vollständigen Lakehouse-Abfrage-Workflows. Externe Felder können nun als Eingabe für Funktionsausgabefelder dienen, wie z. B. BM25-Sparse-Vektoren, MinHash-Signaturen und Text-Embeddings, sodass Text- und modellbasierte Suchfelder innerhalb von Milvus erstellt werden, ohne die Quelltabelle zu kopieren. Die Aktualisierung unterstützt zudem eine additive Schemaentwicklung: Wenn die externe Tabelle neue Spalten erhält, passt Milvus die betroffenen Segmente an, anstatt die Sammlung neu aufzubauen.</p>
-<p>Diese Version fügt außerdem ein externes Format namens „ <code translate="no">milvus-table</code> “ hinzu, das Milvus-Snapshot-Metadaten und Storage-V3-Manifeste als externe Quelle behandelt, sodass ein Sammlungs-Snapshot selbst als externe Tabelle bereitgestellt werden kann – Batch- und Servingsysteme erhalten eine gemeinsame, durch Manifeste gestützte Ansicht derselben Daten.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/create-an-external-collection.md">„Externe Sammlung</a> und <a href="/docs/de/snapshots.md">Snapshots</a> <a href="/docs/de/create-an-external-collection.md">erstellen</a> “.</p>
-<h4 id="Flexible-schema-add-backfill-and-drop-columns-online" class="common-anchor-header">Flexibles Schema: Spalten online hinzufügen, nachträglich einfügen und entfernen</h4><p>Schemas bleiben in der Produktion nicht statisch – eingebettete Modelle werden ersetzt, Features durchlaufen Iterationen, Felder werden veraltet – und dies bedeutete früher einen vollständigen Neuaufbau der Sammlung mit Ausfallzeiten oder doppelten Schreibvorgängen. Version 3.0.0 schließt diese Lücke: Spalten können hinzugefügt, nachträglich gefüllt und entfernt werden, während der Betrieb weiterläuft.</p>
-<p>Das Nachfüllen funktioniert in beide Richtungen. Das externe Nachfüllen verarbeitet Werte, die außerhalb von Milvus berechnet wurden: Fügen Sie eine Spalte hinzu, erstellen Sie einen Snapshot der Sammlung als konsistenten Ausgangspunkt, führen Sie den Job offline aus, schreiben Sie die Werte zurück, und Milvus indiziert die neue Spalte inkrementell – ein Upgrade des Einbettungsmodells über Hunderte Millionen Zeilen hinweg wird so zu einem Hot-Path ohne Ausfallzeiten. Das interne Backfill deckt vom Kernel abgeleitete Werte ab: Fügen Sie einer bestehenden Sammlung eine BM25- oder MinHash-Funktion hinzu, und deren Ausgabefeld wird automatisch anhand der vorhandenen Daten berechnet.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/add-fields-to-an-existing-collection.md">„Felder zu einer bestehenden Sammlung hinzufügen</a>“.</p>
-<h4 id="Sparse-index-overhaul-SINDI-Block-Max-WAND-and-Block-Max-MaxScore" class="common-anchor-header">Überarbeitung des Sparse-Index: SINDI, Block-Max WAND und Block-Max MaxScore</h4><p>Milvus 3.0 verbessert den Sparse-Vektor-Index in allen Bereichen. Es führt neue Suchalgorithmen ein – <a href="https://arxiv.org/abs/2509.08395">SINDI</a>, Block-Max WAND und Block-Max MaxScore – sowie Inverted-List-Komprimierung, konfigurierbare Quantisierung und die Auswahl von Suchalgorithmen je nach Workload. Das Laden über mmap, die Serialisierung und die BM25-Bewertung wurden ebenfalls optimiert, wodurch der Speicherbedarf des Indexes und der Overhead beim Laden für die groß angelegte Suche nach spärlichen Vektoren und Volltextsuche reduziert werden. In internen Benchmarks ist der komprimierte BM25-Index bei vergleichbarer Recall-Rate etwa dreimal kleiner als der 2.6-Sparse-Index, und SINDI erreicht bei trainierten spärlichen Einbettungen bis zu etwa das Zehnfache der QPS von MaxScore. Sobald die neue Indexversion aktiviert ist (siehe Hinweise zu Kompatibilität und Verhalten), ist SINDI die Standardeinstellung für die spärliche IP-Suche und MaxScore die Standardeinstellung für BM25.</p>
-<h4 id="StructArray-coverage" class="common-anchor-header">StructArray-Unterstützung</h4><p>StructArray unterstützt nun Nullwerte, Bitmap-Indizes, das dynamische Hinzufügen von Feldern zu aktiven Sammlungen sowie die teilweise Aktualisierung von Struct-Feldern durch „Upsert“, ergänzt durch entsprechende Unterstützung für REST und Massenimport.</p>
-<p>Die Suche auf Elementebene bietet nun eine hybride Suche über Vektor-Unterfelder hinweg mit konfigurierbarer Zusammenfassung pro Entität (Varianten „max“, „sum“, „avg“ und „top-k“) sowie Bereichssuche und Gruppierung innerhalb dieser Suche. Die verschachtelte Filterung umfasst die Prädikate „ <code translate="no">element_filter</code> “, die Quantoren „ <code translate="no">MATCH_ANY</code> “, „ <code translate="no">MATCH_ALL</code> “, „ <code translate="no">MATCH_LEAST</code> “, „ <code translate="no">MATCH_MOST</code> “ und „ <code translate="no">MATCH_EXACT</code> “, den positionellen Zugriff auf Unterfelder wie „ <code translate="no">tags[0][name]</code> “ sowie „ <code translate="no">array_length()</code> “ für die Struct-Spalte.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/array-of-structs.md">„StructArray</a> “ und <a href="/docs/de/struct-array-operators.md">„StructArray-Operatoren</a>“.</p>
-<h4 id="Search-Aggregation-and-faceted-search" class="common-anchor-header">Suchaggregation und facettierte Suche</h4><p>Die Abfrageaggregation aus der Beta-Version berechnet exakte Statistiken über gefilterte Daten; 3.0.0 fügt die Facettierung im Suchpfad hinzu. Geben Sie zum Zeitpunkt der Suche ein Facettenfeld an, und Milvus gibt die wichtigsten Facettenwerte zurück, die jeweils durch das am besten passende Element im ANN-Ranking repräsentiert und mit Aggregaten wie COUNT und AVG – die Seitenleiste für die facettierte Suche (Marke, Preisklasse, Attribute) in einer einzigen Abfrage, anstatt clientseitig zu viele Daten abzurufen und zu zählen.</p>
-<h4 id="Function-Chain-reranking" class="common-anchor-header">Neubewertung über die Function Chain</h4><p>Das Reranking lässt sich nun über die Function-Chain-API zusammenstellen, die eine geordnete, typisierte Pipeline als Teil einer einzigen Suchanfrage ausführt. Eine Kette kann eine frühzeitige L0-Neubewertung auf dem „QueryNode“ mit einer L2-Neubewertung nach der Reduktion auf dem „Proxy“ kombinieren und unterstützt dabei die Transformation und Kombination von Bewertungen, modellbasierte Neubewertung, Sortierung und das Ausdünnen von Kandidaten ohne clientseitige Koordination. Diese Version fügt außerdem eine native XGBoost-Bewertung für das L0-Reranking hinzu, die auf als „FileResources“ registrierten UBJ-Modellen basiert, sowie Hugging Face-Inferenz-Provider für serververwaltete Text-Embeddings und das Reranking anhand von Satzähnlichkeit.</p>
-<h4 id="TEXT-long-text-fields" class="common-anchor-header">TEXT-Felder für Langtexte</h4><p>TEXT-Felder machen Langtexte zu einer vollwertigen Datenklasse, wobei speicherseitige Längenbeschränkungen entfallen: Sie unterstützen „ <code translate="no">text_match</code> “, „ <code translate="no">phrase_match</code> “ und „BM25“. Werte unter 64 KB bleiben inline; größere Werte werden in LOB-Dateien auf Partitionsebene im Vortex-Format gespeichert, wobei die Spalte nur „ <code translate="no">(file_id, offset)</code> “-Referenzen enthält. LOB-Dateien werden segmentübergreifend gemeinsam genutzt, sodass bei der Komprimierung Referenzen verschoben werden, anstatt Text neu zu schreiben. Für RAG bedeutet dies, dass Vektoren und Quelltext in einem einzigen I/O-Vorgang aus demselben Speicher abgerufen werden – es muss kein externer Blob-Speicher betrieben werden.</p>
-<h4 id="FAISS-index-passthrough" class="common-anchor-header">FAISS-Index-Passthrough</h4><p>Ein neuer „ <code translate="no">FAISS</code> “-Indextyp akzeptiert beliebige Faiss-Index-Factory-Zeichenfolgen über den Parameter „ <code translate="no">faiss_index_name</code> “ – <code translate="no">IVF64,Flat</code>, <code translate="no">HNSW16,Flat</code>, <code translate="no">OPQ16,IVF64,PQ16x4</code> – wobei Suchparameter weitergeleitet werden, sodass Faiss-Rezepte direkt in Milvus reproduziert werden können.</p>
-<h4 id="Vortex-and-Lance-format-support" class="common-anchor-header">Unterstützung für die Formate Vortex und Lance</h4><p>Die Speicherschicht wird um zwei offene spaltenorientierte Formate erweitert: Vortex als internes Format der nächsten Generation – adaptive Kodierungen (Dictionary, RLE, Bit-Packing, float-spezifische Komprimierung), Zero-Copy-Dekomprimierung, optimiert für gemischte Vektor- und Skalar-Workloads – sowie Lance neben Parquet für den Austausch innerhalb eines offenen Ökosystems. Vortex soll zum standardmäßigen internen Format werden, wobei Filter-Pushdown und eine lokale Variante auf der Roadmap stehen.</p>
-<h4 id="Woodpecker-standalone-deployment" class="common-anchor-header">Standalone-Bereitstellung von Woodpecker</h4><p>Woodpecker, das WAL im Kern des Streaming-Schreibpfads, kann nun als eigenständiger Dienst bereitgestellt werden, anstatt in andere Knoten eingebettet zu sein – mit unabhängiger Skalierung, Fehlerisolierung und Beobachtbarkeit wie jeder andere Microservice. Dies ist vor allem für große Cluster und Workloads mit hohem Schreibaufkommen von Bedeutung.</p>
-<h3 id="Core-30-features-recall" class="common-anchor-header">Zusammenfassung der wichtigsten Funktionen von 3.0<button data-href="#Core-30-features-recall" class="anchor-icon" translate="no">
+    </button></h3><h4 id="External-Collection-more-complete-lakehouse-workflows" class="common-anchor-header">External Collection: more complete lakehouse workflows</h4><p>3.0-beta introduced External Collection: reference lake files in place, build indexes, and search them without copying data into Milvus. This release extends it toward complete lakehouse retrieval workflows. External fields can now feed function output fields such as BM25 sparse vectors, MinHash signatures, and text embeddings, so text and model-derived retrieval fields are built inside Milvus without copying the source table. Refresh also supports additive schema evolution: when the external table gains new columns, Milvus patches the affected segments instead of rebuilding the collection.</p>
+<p>This release also adds a <code translate="no">milvus-table</code> external format that treats Milvus Snapshot metadata and Storage V3 manifests as an external source, so a collection snapshot can itself be served as an external table — batch and serving systems get a shared, manifest-backed view of the same data.</p>
+<p>For more information, refer to <a href="/docs/de/create-an-external-collection.md">Create an External Collection</a> and <a href="/docs/de/snapshots.md">Snapshots</a>.</p>
+<h4 id="Flexible-schema-add-backfill-and-drop-columns-online" class="common-anchor-header">Flexible schema: add, backfill, and drop columns online</h4><p>Schemas do not stay static in production — embedding models get replaced, features iterate, fields get deprecated — and these used to mean full-collection rebuilds with downtime or double-writes. 3.0.0 closes the loop: columns can be added, filled, and dropped while serving continues.</p>
+<p>Backfill works in both directions. External backfill handles values computed outside Milvus: add a column, snapshot the collection as a consistent starting point, run the job offline, write the values back, and Milvus indexes the new column incrementally — an embedding-model upgrade across hundreds of millions of rows becomes a hot path with no downtime. Inner backfill covers kernel-derived values: attach a BM25 or MinHash function to an existing collection and its output field is computed over existing data automatically.</p>
+<p>For more information, refer to <a href="/docs/de/add-fields-to-an-existing-collection.md">Add Fields to an Existing Collection</a>.</p>
+<h4 id="Sparse-index-overhaul-SINDI-Block-Max-WAND-and-Block-Max-MaxScore" class="common-anchor-header">Sparse index overhaul: SINDI, Block-Max WAND, and Block-Max MaxScore</h4><p>Milvus 3.0 upgrades the sparse vector index across the board. It introduces new search algorithms — <a href="https://arxiv.org/abs/2509.08395">SINDI</a>, Block-Max WAND, and Block-Max MaxScore — along with inverted-list compression, configurable quantization, and per-workload search-algorithm selection. mmap loading, serialization, and BM25 scoring are also optimized, cutting index storage and loading overhead for large-scale sparse vector and full-text search. In internal benchmarks, the compressed BM25 index is roughly 3x smaller than the 2.6 sparse index at comparable recall, and SINDI reaches up to about 10x the QPS of MaxScore on learned sparse embeddings. Once the new index version is enabled (see Compatibility and behavior notes), SINDI is the default for sparse IP search, and MaxScore is the default for BM25.</p>
+<h4 id="StructArray-coverage" class="common-anchor-header">StructArray coverage</h4><p>StructArray now supports null values, bitmap indexes, dynamic field addition on live collections, and partial update of struct fields through upsert, with REST and bulk-import coverage to match.</p>
+<p>Element-level search adds hybrid search across vector sub-fields with configurable per-entity collapse (max / sum / avg / top-k variants), plus range search and group-by within it. Nested filtering covers <code translate="no">element_filter</code> predicates, the <code translate="no">MATCH_ANY</code> / <code translate="no">MATCH_ALL</code> / <code translate="no">MATCH_LEAST</code> / <code translate="no">MATCH_MOST</code> / <code translate="no">MATCH_EXACT</code> quantifiers, positional sub-field access such as <code translate="no">tags[0][name]</code>, and <code translate="no">array_length()</code> on the struct column.</p>
+<p>For more information, refer to <a href="/docs/de/array-of-structs.md">StructArray</a> and <a href="/docs/de/struct-array-operators.md">StructArray Operators</a>.</p>
+<h4 id="Search-Aggregation-and-faceted-search" class="common-anchor-header">Search Aggregation and faceted search</h4><p>Query Aggregation from the beta computes exact statistics over filtered data; 3.0.0 adds faceting on the search path. Specify a facet field at search time and Milvus returns the top facet values, each represented by its best-matching member in ANN ranking and annotated with aggregates such as COUNT and AVG — the faceted-search sidebar (brand, price range, attributes) in one request, instead of over-fetching and counting client-side.</p>
+<h4 id="Function-Chain-reranking" class="common-anchor-header">Function Chain reranking</h4><p>Reranking is now composable through the Function Chain API, which executes an ordered, typed pipeline as part of a single search request. A chain can combine early L0 rescoring on QueryNode with L2 post-reduction reranking on Proxy, supporting score transformation and combination, model-based reranking, sorting, and candidate trimming without client-side orchestration. This release also adds native XGBoost scoring for L0 reranking using UBJ models registered as FileResources, along with Hugging Face Inference Providers for server-managed text embedding and sentence-similarity reranking.</p>
+<h4 id="TEXT-long-text-fields" class="common-anchor-header">TEXT long-text fields</h4><p>TEXT fields make long text first-class, with storage-side length limits removed: they support <code translate="no">text_match</code>, <code translate="no">phrase_match</code>, and BM25. Values under 64 KB stay inline; larger values go to partition-level LOB files in Vortex format, with the column storing only <code translate="no">(file_id, offset)</code> references. LOB files are shared across segments, so compaction moves references instead of rewriting text. For RAG this means retrieving vectors and source text from the same store in one IO — no external blob store to operate.</p>
+<h4 id="FAISS-index-passthrough" class="common-anchor-header">FAISS index passthrough</h4><p>A new <code translate="no">FAISS</code> index type accepts arbitrary Faiss index-factory strings through the <code translate="no">faiss_index_name</code> parameter — <code translate="no">IVF64,Flat</code>, <code translate="no">HNSW16,Flat</code>, <code translate="no">OPQ16,IVF64,PQ16x4</code> — with search parameters passed through, so Faiss recipes reproduce directly on Milvus.</p>
+<h4 id="Vortex-and-Lance-format-support" class="common-anchor-header">Vortex and Lance format support</h4><p>The storage layer gains two open columnar formats: Vortex as the next-generation internal format — adaptive encodings (dictionary, RLE, bit-packing, float-specific compression), zero-copy decompression, optimized for mixed vector + scalar workloads — and Lance alongside Parquet for open-ecosystem interchange. Vortex is set to become the default internal format, with filter pushdown and a local variant on the roadmap.</p>
+<h4 id="Woodpecker-standalone-deployment" class="common-anchor-header">Woodpecker standalone deployment</h4><p>Woodpecker, the WAL at the core of the streaming write path, can now be deployed as an independent service instead of embedded in other nodes — independent scaling, fault isolation, and observability, like any other microservice. This matters most for large clusters and high-write workloads.</p>
+<h3 id="Core-30-features-recall" class="common-anchor-header">Core 3.0 features recall<button data-href="#Core-30-features-recall" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -674,21 +909,21 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Die folgenden Funktionen wurden in <a href="https://milvus.io/docs/release_notes.md#v30-beta">der 3.0-Beta</a> eingeführt und sind Teil von 3.0.0; die vollständigen Beschreibungen finden Sie in den Beta-Hinweisen.</p>
+    </button></h3><p>The features below were introduced in <a href="https://milvus.io/docs/release_notes.md#v30-beta">3.0-beta</a> and are part of 3.0.0; see the beta notes for the full write-ups.</p>
 <ul>
-<li><strong>Externe Sammlung</strong> – Abfrage von Lakehouse-Daten (Parquet, Lance, Iceberg, Vortex) an Ort und Stelle: Zero-Copy, schreibgeschützt, synchronisiert durch inkrementelle Aktualisierung.</li>
-<li><strong>Snapshot</strong> – zeitpunktbezogene, schreibgeschützte Sammlungsansichten nach Segmentreferenz mit nahezu null marginalem Speicherbedarf.</li>
-<li><strong>Storage V3 (Loon)</strong> – manifestbasierter spaltenorientierter Speicher auf Objektspeicher; die Grundlage für „Snapshot“ und „Externe Sammlung“.</li>
-<li><strong>Abfrage/Suche ORDER BY</strong> – serverseitige Sortierung nach mehreren Feldern mit ASC/DESC pro Feld.</li>
-<li><strong>Abfrageaggregation</strong> – COUNT / SUM / AVG / MIN / MAX mit Gruppierung, serverseitig ausgewertet.</li>
-<li><strong>EmbList + DiskANN</strong> – On-Disk-Multi-Vektor-Indizierung für StructArray-Einbettungslisten, mit Beschleunigungspfaden wie Muvera und Lemur.</li>
-<li><strong>MinHash-Funktion (doc-in, doc-out)</strong> – serverseitige MinHash-Signaturen sowie „ <code translate="no">MINHASH_LSH</code> “ zur Erkennung von Beinahe-Duplikaten.</li>
-<li><strong>Nullfähige Vektoren</strong> — NULL bei allen sechs Vektortypen; die Suche überspringt NULL-Zeilen, und „AddField“ lässt sich auf Vektorfelder ausweiten.</li>
-<li><strong>Entity-TTL</strong> — zeilenweise Ablaufzeit, gesteuert durch ein TIMESTAMPTZ-Feld.</li>
-<li><strong>FileResource</strong> – vom Cluster verwaltete Wörterbücher, Synonymlisten und Stoppwortlisten für Analysatoren, BM25 und Text Match.</li>
-<li><strong>Force Merge</strong> – durch einen Operator ausgelöste Segmentverdichtung im synchronen oder asynchronen Modus.</li>
+<li><strong>External Collection</strong> — query lakehouse data (Parquet, Lance, Iceberg, Vortex) in place: zero-copy, read-only, synced through incremental refresh.</li>
+<li><strong>Snapshot</strong> — point-in-time read-only collection views by segment reference, with near-zero marginal storage.</li>
+<li><strong>Storage V3 (Loon)</strong> — manifest-based columnar storage on object storage; the foundation for Snapshot and External Collection.</li>
+<li><strong>Query / Search ORDER BY</strong> — server-side multi-field sorting with per-field ASC / DESC.</li>
+<li><strong>Query Aggregation</strong> — COUNT / SUM / AVG / MIN / MAX with group-by, evaluated server-side.</li>
+<li><strong>EmbList + DiskANN</strong> — on-disk multi-vector indexing for StructArray embedding lists, with acceleration paths such as Muvera and Lemur.</li>
+<li><strong>MinHash function (doc-in, doc-out)</strong> — server-side MinHash signatures plus <code translate="no">MINHASH_LSH</code> for near-duplicate detection.</li>
+<li><strong>Nullable vectors</strong> — NULL on all six vector types; search skips NULL rows, and AddField extends to vector fields.</li>
+<li><strong>Entity TTL</strong> — per-row expiration driven by a TIMESTAMPTZ field.</li>
+<li><strong>FileResource</strong> — cluster-managed dictionaries, synonym lists, and stop-word lists for analyzers, BM25, and Text Match.</li>
+<li><strong>Force Merge</strong> — operator-triggered segment compaction, in synchronous or asynchronous mode.</li>
 </ul>
-<h3 id="Compatibility-and-behavior-notes" class="common-anchor-header">Hinweise zu Kompatibilität und Verhalten<button data-href="#Compatibility-and-behavior-notes" class="anchor-icon" translate="no">
+<h3 id="Compatibility-and-behavior-notes" class="common-anchor-header">Compatibility and behavior notes<button data-href="#Compatibility-and-behavior-notes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -704,10 +939,10 @@ title: Versionshinweise
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Storage V3 (Loon) ist standardmäßig deaktiviert.</strong> Funktionen, die davon abhängen – wie z. B. Snapshot- und TEXT-Felder – müssen manuell über <code translate="no">common.storage.useLoonFFI</code> aktiviert werden. Storage V3 wird in einer späteren Version standardmäßig aktiviert sein.</li>
-<li><strong>Die Kompatibilität und das Rollback von 2.6 → 3.0 sind gewährleistet</strong> – eine 3.0-Bereitstellung kann auf 2.6 zurückgesetzt werden. Sobald Sie jedoch Funktionen aktivieren oder nutzen, die das serialisierte Datenformat ändern (z. B. Storage V3), ist ein Rollback nicht mehr möglich.</li>
-<li><strong>Neue Indexversionen sind vorerst optional.</strong> Neu eingeführte Indexalgorithmen erfordern eine manuelle Erhöhung der Zielindexversion (<code translate="no">dataCoord.targetVecIndexVersion</code> auf 10, <code translate="no">dataCoord.targetScalarIndexVersion</code> auf 4), bevor sie wirksam werden; in einer späteren Version werden sie standardmäßig aktiviert sein.</li>
-<li><strong>GPU-Images werden auf CUDA 12.9 umgestellt</strong> und behalten die GPU-Kompatibilität mit Ubuntu 20.04 nicht mehr bei.</li>
+<li><strong>Storage V3 (Loon) is disabled by default.</strong> Features that depend on it — such as Snapshot and TEXT fields — require enabling it manually via <code translate="no">common.storage.useLoonFFI</code>. Storage V3 will be enabled by default in a later release.</li>
+<li><strong>2.6 → 3.0 compatibility and rollback are guaranteed</strong> — a 3.0 deployment can be rolled back to 2.6. However, once you enable or use features that change the serialized data format (for example Storage V3), rollback is no longer possible.</li>
+<li><strong>New index versions are opt-in for now.</strong> Newly introduced index algorithms require manually raising the target index version (<code translate="no">dataCoord.targetVecIndexVersion</code> to 10, <code translate="no">dataCoord.targetScalarIndexVersion</code> to 4) before they take effect; a later release will enable them by default.</li>
+<li><strong>GPU images move to CUDA 12.9</strong> and no longer preserve Ubuntu 20.04 GPU compatibility.</li>
 </ul>
 <h2 id="v30-beta" class="common-anchor-header">v3.0-beta<button data-href="#v30-beta" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -724,17 +959,17 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Veröffentlichungsdatum: 9. Mai 2026</p>
+    </button></h2><p>Release date: May 9, 2026</p>
 <table>
 <thead>
-<tr><th>Milvus-Version</th><th>Python-SDK-Version</th><th>Node.js-SDK-Version</th></tr>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th></tr>
 </thead>
 <tbody>
 <tr><td>3.0-beta</td><td>3.0.0</td><td>3.0.0</td></tr>
 </tbody>
 </table>
-<p>Milvus 3.0-beta erweitert die Milvus-Vektordatenbank um eine neue Integration in das Open-Lake-Ökosystem: Mit „External Collection“ kann Milvus externe Lake-Tabellen ohne Kopiervorgang abfragen, und Spark kann Milvus-Sammlungen direkt über Snapshot lesen. Die Version bietet zudem umfangreichere Abfragefunktionen, ein ausdrucksstärkeres Schema, tiefgreifendere Anpassungsmöglichkeiten für die Textsuche, feinere Steuerungsmöglichkeiten für den Daten- und Modelllebenszyklus sowie mehr Steuerungsmöglichkeiten auf Operatorebene. Milvus 3.0 ist der Kern von Zilliz Lakebase und bildet die Grundlage für dessen einheitliche Bereitstellung, Erkennung und Batch-Verarbeitung.</p>
-<h3 id="Key-Features" class="common-anchor-header">Wichtigste Funktionen<button data-href="#Key-Features" class="anchor-icon" translate="no">
+<p>Milvus 3.0-beta extends the Milvus vector database with new integration into the open lake ecosystem: External Collection lets Milvus query external lake tables zero-copy, and Spark can read Milvus collections directly through Snapshot. The release also brings richer retrieval, more expressive schema, deeper text search customization, finer data and model lifecycle controls, and more operator-side controls. Milvus 3.0 is the core kernel of Zilliz Lakebase, powering its unified serving, discovery, and batch.</p>
+<h3 id="Key-Features" class="common-anchor-header">Key Features<button data-href="#Key-Features" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -749,35 +984,35 @@ title: Versionshinweise
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="External-Collection" class="common-anchor-header">„External Collection“</h4><p>In typischen KI-Datenpipelines befinden sich bereits Terabytes an Embeddings und Metadaten als Parquet-, Lance- oder Iceberg-Tabellen im Objektspeicher. Das Kopieren dieser Daten in Milvus verdoppelt die Speicherkosten, erfordert eine ETL-Pipeline, die synchronisiert werden muss, und entzieht dem Kunden die Kontrolle über die Datenverwaltung.</p>
-<p>Die externe Erfassung macht das Kopieren überflüssig. Eine Milvus-Erfassung kann auf Dateien verweisen, wo diese bereits gespeichert sind, und Milvus verwaltet lediglich das Schema, die Indizes und die Abfrageausführung. Eine inkrementelle Aktualisierung sorgt dafür, dass die Sammlung stets mit den zugrunde liegenden Dateien synchron bleibt. Kunden, deren Daten den Lake nicht verlassen dürfen – beispielsweise Teams aus den Bereichen Finanzen und Gesundheitswesen –, können Vektorabfragen für diese Daten direkt an ihrem Speicherort durchführen. Ein einzelner, im Lake befindlicher Datensatz kann zudem gleichzeitig von mehreren Milvus-Instanzen bereitgestellt werden.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/create-an-external-collection.md">„Externe Sammlung erstellen</a>“.</p>
-<h4 id="Snapshot" class="common-anchor-header">Snapshot</h4><p>Für die Bereitstellung und die Batch-Erkennung wird oft gleichzeitig auf dieselbe Sammlung zugegriffen. A/B-Modellbewertung, groß angelegte Deduplizierung, Backfill-Validierung und Versions-Rollback erfordern alle eine stabile Ansicht der Sammlung, während weiterhin Schreibvorgänge stattfinden.</p>
-<p>Ein Snapshot erstellt eine zeitpunktbezogene, schreibgeschützte Ansicht einer Collection, indem er auf vorhandene Segmente verweist, anstatt Daten zu kopieren, sodass die zusätzlichen Speicherkosten nahezu null sind. Batch-Jobs können unter MVCC-ähnlicher Isolation aus dem Snapshot lesen, während die Live-Collection weiterhin Schreibvorgänge akzeptiert.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/snapshots.md">„Snapshots“</a>, <a href="/docs/de/manage-snapshots.md">„Snapshots verwalten</a>“ und <a href="/docs/de/snapshot-use-cases.md">„Anwendungsfälle für Snapshots</a>“.</p>
-<h4 id="Query--Search-Order-By" class="common-anchor-header">Abfrage / Suche nach „Order By“</h4><p>Suche und Abfrage unterstützen nun die Sortierung nach mehreren Feldern, wobei die Sortierung in den Milvus-Kernel verlagert wird und „ <code translate="no">ASC</code> “ sowie „ <code translate="no">DESC</code> “ pro Feld einstellbar sind. Dies schließt eine häufige Lücke in der Produktion: „Top-K“ allein nach Entfernung entspricht oft nicht den geschäftlichen Anforderungen, wenn das ähnlichste Element nicht das günstigste, das neueste oder das beliebteste ist.</p>
-<p>Anwendungen müssen nun nicht mehr übermäßig viele Ergebnisse abrufen und auf dem Client neu sortieren, um zusammengesetzte Ranglisten darzustellen.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x">„Sortieren von Suchergebnissen nach skalaren Feldern</a> “ und <a href="/docs/de/get-and-scalar-query.md#Sort-Query-Results--Milvus-30x">„Sortieren von Abfrageergebnissen</a>“.</p>
-<h4 id="Query-Aggregation" class="common-anchor-header">Abfrageaggregation</h4><p>Um Statistiken zur Mandantenverteilung, Zählungen zur Feldvollständigkeit oder den Fortschritt bei der Versionsbereitstellung aus einer Milvus-Sammlung zu erstellen, mussten bisher passende Entitäten zurück auf den Client geladen und dort aggregiert werden. Milvus 3.0 integriert skalare Aggregationen im SQL-Stil in den Kernel. Ein Abfrageaufruf akzeptiert „ <code translate="no">group_by_fields</code> “ und Aggregationsausdrücke in „ <code translate="no">output_fields</code> “, einschließlich „ <code translate="no">count(*)</code> “, „ <code translate="no">count(&lt;field&gt;)</code> “, „ <code translate="no">sum(&lt;field&gt;)</code> “, „ <code translate="no">avg(&lt;field&gt;)</code> “, „ <code translate="no">min(&lt;field&gt;)</code> “ und „ <code translate="no">max(&lt;field&gt;)</code> “. Die Aggregation wird nach dem Filtern serverseitig ausgewertet.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x">„Aggregieren von Abfrageergebnissen</a>“.</p>
-<h4 id="Null-Vector" class="common-anchor-header">Null-Vektor</h4><p>Embeddings werden oft asynchron erzeugt, sodass eine Entität eintreffen kann, bevor ihr Vektor bereitsteht. Auch multimodale Daten weisen natürliche Lücken auf, wie beispielsweise ein Video ohne Untertitel oder ein Produkt ohne Bild. Frühere Versionen boten hierfür keine zufriedenstellende Lösung: Anwendungen verzögerten entweder das Schreiben, bis der Vektor bereit war, oder fügten einen Platzhaltervektor ein – beides beeinträchtigte die Suchqualität.</p>
-<p>Milvus 3.0 unterstützt NULL in Vektorfeldern für alle sechs Vektortypen. Die Suche überspringt NULL-Vektoren automatisch, die Suchqualität bleibt unbeeinträchtigt, und NULL-Vektoren beanspruchen praktisch keinen Speicherplatz. Die „ <code translate="no">AddField</code> “ erstreckt sich im Rahmen dieser Änderung auch auf Vektorfelder: Mit „ <code translate="no">nullable=True</code> “ kann eine bestehende Collection online neue Vektorfelder hinzufügen, ohne dass ein Neuaufbau erforderlich ist.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/nullable-and-default.md">„Nullfähige Felder</a>“.</p>
-<h4 id="Custom-Dictionary--Synonym-Dictionary" class="common-anchor-header">Benutzerdefinierte Wörterbücher und Synonymwörterbücher</h4><p>Standard-Tokenizer erfüllen nicht immer die Anforderungen an die Suchqualität im Produktivbetrieb. Chinesisch, vertikale Fachgebiete wie Medizin, Recht und Chemie sowie mehrsprachige Korpora können erheblich von benutzerdefinierten Wörterbüchern und Synonymtabellen profitieren. Bislang wurden diese Ressourcen meist als anwendungsseitige Abfrageumschreibungen bereitgestellt.</p>
-<p>Milvus 3.0 führt einen „FileResource“-Mechanismus ein, mit dem benutzerdefinierte Wörterbücher für Tokenizer, Synonymlisten, Stoppwortlisten und Regeln zur Zerlegung zusammengesetzter Wörter registriert werden können. Nach der Registrierung kann eine Ressource von jedem Tokenizer oder Filter aus referenziert werden und wirkt sich auf BM25, Analysatoren und Text Match aus. Wörterbücher und Synonyme können nun zentral verwaltet und versioniert werden, anstatt über den Anwendungscode verstreut zu sein.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</p>
-<h4 id="Entity-TTL" class="common-anchor-header">Entitäts-TTL</h4><p>TTL auf Collection- und Partitionsebene sind für viele Lebenszyklus- und Compliance-Szenarien zu grob. Verschiedene Mandanten innerhalb derselben Collection haben oft unterschiedliche Aufbewahrungsregeln, und einzelne Entitäten müssen möglicherweise nach einem Zeitplan ablaufen, der nicht mit dem Rest der Collection übereinstimmt.</p>
-<p>Milvus 3.0 unterstützt TTL auf Entitätsebene. Deklarieren Sie im Schema ein Feld „ <code translate="no">TIMESTAMPTZ</code> “, kennzeichnen Sie es über eine Collection-Eigenschaft als TTL-Feld, und Milvus entfernt abgelaufene Entitäten automatisch. Dies deckt Anträge auf das Recht auf Vergessenwerden, das Ablaufen von Sitzungsdaten und begrenzte Konversationsverläufe ab, ohne dass eine Bereinigung auf Anwendungsseite erforderlich ist.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">„TTL auf Entitätsebene festlegen</a>“.</p>
-<h4 id="MinHash-DIDO-Doc-in-Doc-out" class="common-anchor-header">MinHash DIDO (Doc-in, Doc-out)</h4><p>Mit Milvus 2.6 wurde der „ <code translate="no">MINHASH_LSH</code> “-Index für die setbasierte Erkennung von Beinahe-Duplikaten eingeführt, doch Anwendungen mussten weiterhin MinHash-Signaturen berechnen, bevor Daten in Milvus geschrieben wurden.</p>
-<p>Milvus 3.0 führt eine serverseitige MinHash-Funktion ein. Deklarieren Sie im Schema ein Eingabefeld „ <code translate="no">VARCHAR</code> “ und ein Ausgabefeld „ <code translate="no">BINARY_VECTOR</code> “, fügen Sie eine „ <code translate="no">FunctionType.MINHASH</code> “-Funktion hinzu, und Milvus berechnet die Signaturen während des Einfügens, des Masseneinfügens und der Suche. Zusammen mit „ <code translate="no">MINHASH_LSH</code> “ unterstützt dies Deduplizierungs-Workflows für große Datensätze, Fingerprinting und Plagiatserkennung innerhalb von Milvus.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/minhash-function.md">„MinHash-Funktion</a>“.</p>
-<h4 id="EmbList-+-DISKANN" class="common-anchor-header">EmbList + DISKANN</h4><p>Die Annahme „eine Entität = ein Vektor“ passt nicht mehr zur modernen Informationsgewinnung. Lange Dokumente werden in viele Teile zerlegt, Modelle mit später Interaktion wie ColBERT geben pro Token einen Vektor aus, und multimodale Entitäten können mehrere Ansichten enthalten.</p>
-<p>EmbList speichert pro Entität eine Vektorliste variabler Länge, wobei „ <code translate="no">DISKANN</code> “ als Index auf der Festplatte dient. Der Festplattenpfad hält den RAM-Verbrauch unter Kontrolle, wenn das Korpus die Speichergrenzen überschreitet. EmbList + „ <code translate="no">DISKANN</code> “ ist die erste Variante der umfassenderen StructList-Familie in diesem RC. Der Rest der Familie, einschließlich der StructList-Filterung und der Muvera-/Lemur-Beschleunigung für mehrere Vektoren, ist für die offizielle Version 3.0 vorgesehen.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/search-with-embedding-lists.md">„Suche mit Embedding-Listen</a>“.</p>
-<h4 id="Force-Merge" class="common-anchor-header">Force Merge</h4><p>In Produktionsumgebungen kommt es im Laufe der Zeit zu einer zunehmenden Segmentfragmentierung, was zu Schwankungen bei der Abfragelatenz und einem übermäßigen Speicherbedarf führt.</p>
-<p>Milvus 3.0 bietet nun die Möglichkeit, die Segmentkomprimierung während Zeiten mit geringer Auslastung explizit auszulösen – sowohl im synchronen als auch im asynchronen Modus.</p>
-<p>Weitere Informationen finden Sie unter <a href="/docs/de/force-merge.md">„Force Merge Compaction</a>“.</p>
-<h4 id="Storage-V3" class="common-anchor-header">Storage V3</h4><p>Milvus 3.0 führt „Storage V3“ ein, eine manifestbasierte spaltenorientierte Speicher-Engine, bei der Daten und Metadaten auf einem S3-kompatiblen Objektspeicher liegen. Jede Datensatzversion wird als unveränderlicher Manifest-Snapshot erfasst – eine Avro-kodierte Datei, die festhält, aus welchen Spaltengruppen, Delta-Logs und Statistiken der Datensatz besteht.</p>
-<p>Manifeste sind kompakte Avro-Dateien, und Delta-Protokolle erfassen Löschungen auf Entitätsebene, ohne dass Datendateien neu geschrieben werden müssen. Dadurch bleibt der Metadaten-Overhead gering, auch wenn Datensätze wachsen. Das Manifest entkoppelt zudem die Metadatenverfolgung vom Abfragepfad, sodass eine „Collection“ mehr Segmente verwalten kann, ohne dass die Abfrageleistung beeinträchtigt wird.</p>
-<p>Da die Zustände im Objektspeicher abgelegt werden, ist der Datensatz selbstbeschreibend: Jeder Leser mit Zugriff auf den Speicherpfad kann ihn ohne zentralen Katalog erkennen und interpretieren. Diese Eigenschaft bildet die Grundlage für die Integration von „External Collection“, „Snapshot“ und zukünftigen Lake-Integrationen.</p>
+    </button></h3><h4 id="External-Collection" class="common-anchor-header">External Collection</h4><p>In typical AI data pipelines, terabytes of embeddings and metadata already sit on object storage as Parquet, Lance, or Iceberg tables. Copying that data into Milvus doubles storage cost, adds an ETL pipeline that has to be kept in sync, and shifts data governance away from the customer.</p>
+<p>External Collection removes the copy. A Milvus Collection can reference files where they already live, and Milvus manages only the schema, indexes, and query execution. An incremental refresh keeps the Collection aligned with the underlying files. Customers whose data cannot leave the lake, such as finance and healthcare teams, can run vector retrieval against that data where it sits. A single lake-resident dataset can also be served from multiple Milvus instances at once.</p>
+<p>For more information, refer to <a href="/docs/de/create-an-external-collection.md">Create an External Collection</a>.</p>
+<h4 id="Snapshot" class="common-anchor-header">Snapshot</h4><p>Serving and batch discovery often need the same Collection at the same time. A/B model evaluation, large-scale deduplication, backfill validation, and version rollback all need a stable view of the Collection while writes are still going in.</p>
+<p>Snapshot creates a point-in-time, read-only view of a Collection by referencing existing segments instead of copying data, so the marginal storage cost is close to zero. Batch jobs can read from the Snapshot under MVCC-style isolation while the live Collection keeps accepting writes.</p>
+<p>For more information, refer to <a href="/docs/de/snapshots.md">Snapshots</a>, <a href="/docs/de/manage-snapshots.md">Manage Snapshots</a>, and <a href="/docs/de/snapshot-use-cases.md">Snapshot Use Cases</a>.</p>
+<h4 id="Query--Search-Order-By" class="common-anchor-header">Query / Search Order By</h4><p>Search and Query now accept multi-field ordering, with the sort pushed down into the Milvus kernel and <code translate="no">ASC</code> / <code translate="no">DESC</code> settable per field. This closes a common production gap: Top-K by distance alone often does not match the business need when the most similar item is not the cheapest, the most recent, or the most popular.</p>
+<p>Applications no longer have to over-fetch results and re-sort on the client to express composite ranking.</p>
+<p>For more information, refer to <a href="/docs/de/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x">Sort Search Results by Scalar Fields</a> and <a href="/docs/de/get-and-scalar-query.md#Sort-Query-Results--Milvus-30x">Sort Query Results</a>.</p>
+<h4 id="Query-Aggregation" class="common-anchor-header">Query Aggregation</h4><p>Producing tenant-distribution stats, field-completeness counts, or version-rollout progress from a Milvus Collection used to require pulling matching entities back to the client and aggregating them there. Milvus 3.0 pushes SQL-style scalar aggregation into the kernel. A query call accepts <code translate="no">group_by_fields</code> and aggregation expressions in <code translate="no">output_fields</code>, including <code translate="no">count(*)</code>, <code translate="no">count(&lt;field&gt;)</code>, <code translate="no">sum(&lt;field&gt;)</code>, <code translate="no">avg(&lt;field&gt;)</code>, <code translate="no">min(&lt;field&gt;)</code>, and <code translate="no">max(&lt;field&gt;)</code>. Aggregation is evaluated server-side after filtering.</p>
+<p>For more information, refer to <a href="/docs/de/get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x">Aggregate Query Results</a>.</p>
+<h4 id="Null-Vector" class="common-anchor-header">Null Vector</h4><p>Embeddings are often produced asynchronously, so an entity can arrive before its vector does. Multimodal data has natural gaps too, such as a video without captions or a product without an image. Earlier versions had no good answer: applications either delayed the write until the vector was ready or filled in a placeholder vector, and both choices hurt retrieval quality.</p>
+<p>Milvus 3.0 supports NULL on vector fields across all six vector types. Search skips NULL vectors automatically, retrieval quality is unaffected, and NULL vectors take effectively no storage. <code translate="no">AddField</code> also extends to vector fields under this change: with <code translate="no">nullable=True</code>, an existing Collection can grow new vector fields online without a rebuild.</p>
+<p>For more information, refer to <a href="/docs/de/nullable-and-default.md">Nullable Fields</a>.</p>
+<h4 id="Custom-Dictionary--Synonym-Dictionary" class="common-anchor-header">Custom Dictionary & Synonym Dictionary</h4><p>Out-of-the-box tokenizers do not always meet production search quality requirements. Chinese, vertical domains such as medicine, law, and chemistry, and multilingual corpora can benefit substantially from custom dictionaries and synonym tables. Until now, these resources mostly lived as application-side query rewrites.</p>
+<p>Milvus 3.0 adds a FileResource mechanism for registering custom tokenizer dictionaries, synonym lists, stop-word lists, and decompounder rules. Once registered, a resource can be referenced from any tokenizer or filter and takes effect on BM25, analyzers, and Text Match. Dictionaries and synonyms can now be versioned and managed centrally instead of scattered across application code.</p>
+<p>For more information, refer to <a href="/docs/de/manage-file-resources.md">Manage File Resources</a>.</p>
+<h4 id="Entity-TTL" class="common-anchor-header">Entity TTL</h4><p>Collection-level and partition-level TTL are too coarse for many lifecycle and compliance scenarios. Different tenants inside the same Collection often have different retention rules, and individual entities may need to expire on a schedule that does not match the rest of the Collection.</p>
+<p>Milvus 3.0 supports per-entity TTL. Declare a <code translate="no">TIMESTAMPTZ</code> field in the schema, mark it as the TTL field through a Collection property, and Milvus reclaims expired entities automatically. This covers right-to-be-forgotten requests, expiring session data, and bounded conversation history without application-side cleanup.</p>
+<p>For more information, refer to <a href="/docs/de/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">Set Entity-level TTL</a>.</p>
+<h4 id="MinHash-DIDO-Doc-in-Doc-out" class="common-anchor-header">MinHash DIDO (Doc-in, Doc-out)</h4><p>Milvus 2.6 added the <code translate="no">MINHASH_LSH</code> index for set-based near-duplicate detection, but applications still had to compute MinHash signatures before writing data into Milvus.</p>
+<p>Milvus 3.0 adds a server-side MinHash function. Declare a <code translate="no">VARCHAR</code> input field and a <code translate="no">BINARY_VECTOR</code> output field in the schema, attach a <code translate="no">FunctionType.MINHASH</code> function, and Milvus computes the signatures during insert, bulk insert, and search. Together with <code translate="no">MINHASH_LSH</code>, this supports deduplication workflows for large datasets, fingerprinting, and plagiarism detection inside Milvus.</p>
+<p>For more information, refer to <a href="/docs/de/minhash-function.md">MinHash Function</a>.</p>
+<h4 id="EmbList-+-DISKANN" class="common-anchor-header">EmbList + DISKANN</h4><p>The “one entity = one vector” assumption no longer fits modern retrieval. Long documents get split into many chunks, late-interaction models such as ColBERT emit one vector per token, and multimodal entities can carry several views.</p>
+<p>EmbList stores a variable-length vector list per entity, with <code translate="no">DISKANN</code> as the on-disk index. The disk path keeps RAM usage under control when the corpus exceeds memory budgets. EmbList + <code translate="no">DISKANN</code> is the first variant of the broader StructList family in this RC. The rest of the family, including StructList filtering and Muvera / Lemur multi-vector acceleration, is targeted for the official 3.0 release.</p>
+<p>For more information, refer to <a href="/docs/de/search-with-embedding-lists.md">Search with Embedding Lists</a>.</p>
+<h4 id="Force-Merge" class="common-anchor-header">Force Merge</h4><p>Production workloads accumulate segment fragmentation over time, which causes query-latency jitter and inflated storage.</p>
+<p>Milvus 3.0 adds the ability to trigger segment compaction explicitly during off-peak windows, in both synchronous and asynchronous modes.</p>
+<p>For more information, refer to <a href="/docs/de/force-merge.md">Force Merge Compaction</a>.</p>
+<h4 id="Storage-V3" class="common-anchor-header">Storage V3</h4><p>Milvus 3.0 introduces Storage V3, a manifest-based columnar storage engine where data and metadata live on S3-compatible object storage. Each dataset version is captured as an immutable manifest snapshot, an Avro-encoded file that records which column groups, delta logs, and statistics comprise the dataset.</p>
+<p>Manifests are compact Avro files, and delta logs record entity-level deletes without rewriting data files. This keeps metadata overhead small as datasets grow. The manifest also decouples metadata tracking from the query path, allowing a Collection to manage more segments without degrading query performance.</p>
+<p>Because states are stored on object storage, the dataset is self-descriptive: any reader with access to the storage path can discover and interpret it without a central catalog. This property underpins External Collection, Snapshot, and future lake integrations.</p>

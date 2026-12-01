@@ -105,9 +105,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Die N-Gram-Zerlegung ist zeichenbasiert, sprachunabhängig und berücksichtigt Leerzeichen sowie Satzzeichen. Die Groß-/Kleinschreibung wird beibehalten. Breitere Gram-Bereiche erzeugen mehr Grams und größere Indizes; bei knappen Speicherressourcen sollten Sie für große Posting-Listen <a href="/docs/de/mmap.md">den Einsatz von mmap</a> in Betracht ziehen.</p>
+    </button></h3><p>Die N-Gram-Zerlegung ist zeichenbasiert, sprachunabhängig und berücksichtigt Leerzeichen sowie Satzzeichen. Die Groß-/Kleinschreibung wird beibehalten. Größere Gram-Bereiche erzeugen mehr Grams und größere Indizes; ziehen Sie <a href="/docs/de/mmap.md">mmap</a> für große Posting-Listen in Betracht, wenn der Speicher knapp ist. Für Workloads, die ausschließlich „ <code translate="no">VARCHAR</code> “ verwenden (Milvus 3.0.7 oder höher), bei denen ein exakter, verankerter „ <code translate="no">LIKE</code> “-Abgleich ohne erneute Überprüfung der Kandidaten wichtig ist, vergleichen Sie <a href="/docs/de/fmindex.md">FMINDEX</a>.</p>
 <div class="alert note">
-<p>Regex-Muster ohne feste Literale, wie z. B. ` <code translate="no">[a-z]+</code>`, können auf das Scannen zurückgreifen. Groß-/Kleinschreibungsunabhängige Muster mit ` <code translate="no">(?i)</code> ` können ebenfalls die Optimierung „ <code translate="no">NGRAM</code> “ überspringen. Bei der Kandidatenüberprüfung wird das vollständige RE2-Muster verwendet, wobei die Übereinstimmungsergebnisse der Regex beibehalten werden.</p>
+<p>Regex-Muster ohne feste Literale, wie z. B. „ <code translate="no">[a-z]+</code> “, können auf das Scannen zurückgreifen. Groß-/Kleinschreibung-unabhängige Muster mit „ <code translate="no">(?i)</code> “ können ebenfalls die Optimierung „ <code translate="no">NGRAM</code> “ überspringen. Die Kandidatenüberprüfung verwendet das vollständige RE2-Muster und behält dabei die Übereinstimmungsergebnisse der Regex bei.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Überlegungen zum Speicherbedarf<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Für eine grobe Schätzung des geladenen Speichers verwenden Sie <code translate="no">S</code> Bytes, wobei <code translate="no">S</code> die Größe des erstellten Index vor der Speicherkomprimierung ist. Ermitteln Sie <code translate="no">S</code> durch Erstellen anhand repräsentativer Daten; die Rohtextgröße ist kein Ersatz. Gram-Bereiche und Datenverteilung beeinflussen die erstellte Größe.</p>
+    </button></h3><p>Für eine grobe Schätzung des geladenen Speichers verwenden Sie <code translate="no">S</code> Bytes, wobei <code translate="no">S</code> die Größe des erstellten Index vor der Speicherkomprimierung ist. Ermitteln Sie <code translate="no">S</code> durch Erstellung anhand repräsentativer Daten; die Rohtextgröße ist kein Ersatz. Gram-Bereiche und Datenverteilung beeinflussen die Größe des erstellten Index.</p>
 <p>Diese groben Schätzungen beziehen sich auf den Speicherbedarf des geladenen Index bei deaktiviertem Memory-Mapping. Berechnen Sie diese Werte pro Segment und summieren Sie sie anschließend über alle geladenen Segmente und Replikate.</p>
 <div class="alert note">
 <blockquote>

@@ -74,10 +74,10 @@ title: Run Milvus with GPU Support Using Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Download <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> and save it as docker-compose.yml manually, or with the following command.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>Download <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> and save it as docker-compose.yml manually, or with the following command.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>To check the download, compare the output of the following command with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">release page</a>:</p>
+<p>To check the download, compare the output of the following command with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">release page</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>You can change the GPU devices assigned to Milvus in the <code translate="no">deploy</code> section of the <code translate="no">standalone</code> service in the YAML file as follows:</p>
@@ -238,7 +238,7 @@ title: Run Milvus with GPU Support Using Docker Compose
 <li><a href="/docs/single-vector-search.md">Single-Vector Search</a></li>
 <li><a href="/docs/multi-vector-search.md">Hybrid Search</a></li>
 </ul></li>
-<li><p><a href="/docs/upgrade_milvus_standalone-docker.md">Upgrade Milvus Standalone with Docker Compose</a>. That page shows the CPU image tag. For this GPU deployment, keep the <code translate="no">-gpu</code> suffix (<code translate="no">milvusdb/milvus:v3.0.5-gpu</code>) and keep your <code translate="no">deploy</code> and <code translate="no">user.yaml</code> settings.</p></li>
+<li><p><a href="/docs/upgrade_milvus_standalone-docker.md">Upgrade Milvus Standalone with Docker Compose</a>. That page shows the CPU image tag. For this GPU deployment, keep the <code translate="no">-gpu</code> suffix (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) and keep your <code translate="no">deploy</code> and <code translate="no">user.yaml</code> settings.</p></li>
 <li><p><a href="/docs/scaleout.md">Scale a Milvus cluster</a> on Kubernetes. That procedure uses Helm and does not apply to this Docker deployment.</p></li>
 <li><p>Deploy your Milvu cluster on clouds:</p>
 <ul>

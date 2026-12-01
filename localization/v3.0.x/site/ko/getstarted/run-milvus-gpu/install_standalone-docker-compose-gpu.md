@@ -41,7 +41,7 @@ title: Docker Compose를 사용하여 GPU를 지원하는 Milvus 실행하기
 <li>설치 전에<a href="/docs/ko/prerequisite-gpu.md">하드웨어 및 소프트웨어 요구 사항을 확인하십시오</a>.</li>
 </ul>
 <div class="alert note">
-<p>이미지 가져오기 과정에서 문제가 발생하면, 문제의 세부 내용을 기재하여 <a href="mailto:community@zilliz.com">community@zilliz.com으로</a> 문의해 주시면 필요한 지원을 제공해 드리겠습니다.</p>
+<p>이미지 가져오기 과정에서 문제가 발생하면, 문제 세부 정보를 기재하여 <a href="mailto:community@zilliz.com">community@zilliz.com으로</a> 문의해 주시면 필요한 지원을 제공해 드리겠습니다.</p>
 </div>
 <h2 id="Install-Milvus" class="common-anchor-header">Milvus 설치<button data-href="#Install-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -74,10 +74,10 @@ title: Docker Compose를 사용하여 GPU를 지원하는 Milvus 실행하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다운로드 <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> 파일을 다운로드하여 수동으로 또는 다음 명령어를 사용하여 docker-compose.yml로 저장하십시오.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>다운로드 <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> 파일을 다운로드하여 수동으로 또는 다음 명령어를 사용하여 docker-compose.yml로 저장하십시오.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>다운로드가 정상적으로 이루어졌는지 확인하려면, 다음 명령어의 출력을 <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">릴리스 페이지</a>( <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> )에 기재된 <code translate="no">sha256</code> 다이제스트와 비교하십시오:</p>
+<p>다운로드가 정상적으로 이루어졌는지 확인하려면, 다음 명령어의 출력을 <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">릴리스 페이지</a>( <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> )에 나열된 <code translate="no">sha256</code> 다이제스트와 비교하십시오:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>YAML 파일 내 <code translate="no">standalone</code> 서비스의 <code translate="no">deploy</code> 섹션에서 Milvus에 할당된 GPU 장치를 다음과 같이 변경할 수 있습니다:</p>
@@ -180,7 +180,7 @@ title: Docker Compose를 사용하여 GPU를 지원하는 Milvus 실행하기
 <div class="alert note">
 <p><code translate="no">milvus.yaml</code> 파일은 Milvus 컨테이너 내의 <code translate="no">/milvus/configs/</code> 디렉터리에 있습니다. 같은 디렉터리에 있는 <code translate="no">user.yaml</code> 파일의 설정은 <code translate="no">milvus.yaml</code> 의 값보다 우선합니다.</p>
 </div>
-<p>컨테이너를 다시 생성할 때 설정을 유지하려면 호스트의 <code translate="no">user.yaml</code> 파일에 설정을 저장하고 다음과 같이 해당 파일을 컨테이너에 마운트하십시오.</p>
+<p>컨테이너를 다시 생성할 때 설정을 유지하려면, 호스트의 <code translate="no">user.yaml</code> 파일에 설정을 저장하고 다음과 같이 해당 파일을 컨테이너에 마운트하십시오.</p>
 <ol>
 <li><p>docker-compose.yml 파일이 있는 디렉터리에서, 변경하려는 설정이 포함된 <code translate="no">user.yaml</code> 파일을 생성하십시오. 다음 예제는 기본값이 설정된 <code translate="no">gpu</code> 섹션을 보여줍니다. 필요한 크기로 값을 변경하십시오:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">gpu:</span>
@@ -227,7 +227,7 @@ title: Docker Compose를 사용하여 GPU를 지원하는 Milvus 실행하기
       </svg>
     </button></h2><p>Docker에 Milvus를 설치했으므로 다음을 수행할 수 있습니다:</p>
 <ul>
-<li><p>'빠른 시작( <a href="/docs/ko/quickstart.md">Quickstart</a> )'을 확인하여 Milvus의 기능을 살펴보세요.</p></li>
+<li><p><a href="/docs/ko/quickstart.md">'빠른 시작'을</a> 확인하여 Milvus의 기능을 살펴보세요.</p></li>
 <li><p><a href="/docs/ko/milvus-webui.md">Milvus WebUI를</a> 확인하여 Milvus 인스턴스에 대해 자세히 알아보세요.</p></li>
 <li><p>Milvus의 기본 작동 방식을 알아보세요:</p>
 <ul>
@@ -238,7 +238,7 @@ title: Docker Compose를 사용하여 GPU를 지원하는 Milvus 실행하기
 <li><a href="/docs/ko/single-vector-search.md">단일 벡터 검색</a></li>
 <li><a href="/docs/ko/multi-vector-search.md">하이브리드 검색</a></li>
 </ul></li>
-<li><p><a href="/docs/ko/upgrade_milvus_standalone-docker.md">Docker Compose를 사용하여 Milvus Standalone을 업그레이드하십시오</a>. 해당 페이지에는 CPU 이미지 태그가 표시됩니다. 이 GPU 배포의 경우, <code translate="no">-gpu</code> 접미사(<code translate="no">milvusdb/milvus:v3.0.5-gpu</code>)를 유지하고 <code translate="no">deploy</code> 및 <code translate="no">user.yaml</code> 설정을 그대로 유지하십시오.</p></li>
+<li><p><a href="/docs/ko/upgrade_milvus_standalone-docker.md">Docker Compose를 사용하여 Milvus Standalone을 업그레이드하십시오</a>. 해당 페이지에는 CPU 이미지 태그가 표시됩니다. 이 GPU 배포의 경우, <code translate="no">-gpu</code> 접미사(<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>)를 유지하고 <code translate="no">deploy</code> 및 <code translate="no">user.yaml</code> 설정을 그대로 두십시오.</p></li>
 <li><p>Kubernetes에서<a href="/docs/ko/scaleout.md">Milvus 클러스터를 확장하세요</a>. 이 절차는 Helm을 사용하며, 이 Docker 배포에는 적용되지 않습니다.</p></li>
 <li><p>클라우드에 Milvus 클러스터 배포:</p>
 <ul>

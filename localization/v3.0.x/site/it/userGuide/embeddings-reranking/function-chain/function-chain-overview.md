@@ -1,13 +1,13 @@
 ---
 id: function-chain-overview.md
-title: Panoramica sulla catena di funzioniCompatible with Milvus 3.0.x
+title: Panoramica sulla catena di funzioniCompatible with Milvus 3.0.0+
 summary: >-
   Scopri come Function Chain definisce pipeline di riorganizzazione ordinate e
   sensibili alle fasi attraverso i livelli L0, L1 e L2 per la ricerca e la
   ricerca ibrida.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Panoramica sulla catena di funzioni<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Panoramica sulla catena di funzioni<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -167,7 +167,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ogni <code translate="no">FunctionChain</code> dichiara una fase di esecuzione (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code> o <code translate="no">L2_RERANK</code>). In Milvus, la ricerca viene eseguita in fasi tra i QueryNode e il Proxy: ogni QueryNode effettua la ricerca nei propri segmenti caricati e ne combina i risultati, mentre il Proxy combina i risultati di tutti i QueryNode partecipanti prima di restituire la risposta.</p>
+    </button></h2><p>Ogni <code translate="no">FunctionChain</code> dichiara una fase di esecuzione (<code translate="no">L0_RERANK</code>, <code translate="no">L1_RERANK</code> o <code translate="no">L2_RERANK</code>). In Milvus, la ricerca viene eseguita in fasi tra i QueryNode e il Proxy: ogni QueryNode effettua la ricerca nei propri segmenti caricati e combina i risultati, mentre il Proxy combina i risultati di tutti i QueryNode partecipanti prima di restituire la risposta.</p>
 <p>Il diagramma mostra dove si collocano le tre fasi in tale flusso. QueryNode × N rappresenta i QueryNode partecipanti, mentre Proxy è un componente separato:</p>
 <p><span class="img-wrapper">
   
@@ -181,7 +181,7 @@ beta: Milvus 3.0.x
 <tr><th style="text-align:left">Fase</th><th style="text-align:left">Dove viene eseguita</th><th style="text-align:left">Quando sceglierla</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Per segmento su un QueryNode, prima che i risultati dei segmenti vengano combinati</td><td style="text-align:left">Rivalutare i candidati in anticipo affinché superino la riduzione dei segmenti, oppure eseguire una valutazione locale su QueryNode, come ad esempio <code translate="no">fn.xgboost(...)</code>.</td></tr>
+<tr><td style="text-align:left"><strong><code translate="no">L0_RERANK</code></strong></td><td style="text-align:left">Per segmento su un QueryNode, prima che i risultati dei segmenti vengano combinati</td><td style="text-align:left">Rivalutare i candidati in anticipo affinché superino la riduzione dei segmenti, oppure eseguire una valutazione locale su QueryNode, ad esempio <code translate="no">fn.xgboost(...)</code>.</td></tr>
 <tr><td style="text-align:left"><strong><code translate="no">L1_RERANK</code></strong></td><td style="text-align:left">Per ogni QueryNode dopo la riduzione locale dei segmenti, prima di restituire i candidati a monte</td><td style="text-align:left">Riordinare o ridurre i candidati localmente su ciascun QueryNode per ridurre la quantità di dati inviati a monte.</td></tr>
 <tr><td style="text-align:left"><strong><code translate="no">L2_RERANK</code></strong></td><td style="text-align:left">A livello globale nel Proxy dopo che i risultati di tutti i QueryNode sono stati combinati</td><td style="text-align:left"><strong>Scelta predefinita</strong> per il ranking finale multisegnale, il re-ranking con modelli esterni (<code translate="no">fn.rerank_model(...)</code>) o la fusione di sotto-ricerche ibride (<code translate="no">merge</code>).</td></tr>
 </tbody>
@@ -210,6 +210,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Seguire <a href="/docs/it/get-started-with-function-chain.md">la guida "Introduzione a Function Chain</a> " per creare ed eseguire l’esempio di classificazione degli articoli dall’inizio alla fine.</li>
-<li>Consultare <a href="/docs/it/function-chain-reference.md">il Riferimento alla catena di funzioni</a> per tutte le fasi supportate, gli operatori (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), le espressioni integrate (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), le versioni minime e le regole di compatibilità.</li>
-<li>Confronta con i sistemi di riclassificazione autonomi nelle sezioni <a href="/docs/it/decay-ranker-overview.md">Panoramica su Decay Ranker</a> e <a href="/docs/it/model-ranker-overview.md">Panoramica su Model Ranker</a>.</li>
+<li>Unire e riclassificare query multivettoriali in <a href="/docs/it/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search con Function Chain</a>.</li>
+<li>Assegnare un punteggio alle caratteristiche tabulari su QueryNode in <a href="/docs/it/rerank-with-xgboost.md">Rerank con XGBoost</a>.</li>
+<li>Confronta gli approcci e converti i sistemi di classificazione esistenti in <a href="/docs/it/choose-between-function-chain-and-rerank-functions.md">"Scegli tra Function Chain e le funzioni di Rerank</a>".</li>
+<li>Consulta <a href="/docs/it/function-chain-reference.md">la "Guida di riferimento a Function Chain</a> " per conoscere tutte le fasi supportate, gli operatori (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), le espressioni integrate (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), le versioni minime e le regole di compatibilità.</li>
 </ul>

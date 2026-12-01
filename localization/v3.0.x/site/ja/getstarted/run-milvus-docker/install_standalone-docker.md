@@ -66,9 +66,9 @@ title: Docker（Linux）でMilvusを実行する
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">bash standalone_embed.sh start</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>スクリプトは、Milvusの<code translate="no">master</code> ブランチからダウンロードされます。Dockerイメージのタグはスクリプト内で定義されており、v3.0.5とは異なる場合があります。その特定のリリースをインストールするには、「<a href="/docs/ja/install_standalone-docker-compose.md">Docker ComposeでMilvusを実行する</a>」に記載されているバージョン指定の設定を使用してください。</p>
+<p>スクリプトは、Milvusの<code translate="no">master</code> ブランチからダウンロードされます。Dockerイメージのタグはスクリプト内で定義されており、v3.0.7とは異なる場合があります。その特定のリリースをインストールするには、「<a href="/docs/ja/install_standalone-docker-compose.md">Docker ComposeでMilvusを実行する</a>」に記載されているバージョン指定の設定を使用してください。</p>
 <p>この Docker デプロイでは、<strong>Woodpecker</strong> <strong>をローカルファイルシステム</strong>を WAL バックエンドとして実行するため、外部のメッセージキューサービスは必要ありません。<a href="/docs/ja/woodpecker.md">Woodpecker を</a>参照してください。</p>
-<p><a href="/docs/ja/milvus_backup_overview.md">Backupを</a>スタンドアロン展開モードで使用する場合は、<a href="/docs/ja/install_standalone-docker-compose.md">Docker Composeによる</a>展開方法を使用することを推奨します。</p>
+<p><a href="/docs/ja/milvus_backup_overview.md">Backupを</a>スタンドアロン展開モードで使用する場合は、<a href="/docs/ja/install_standalone-docker-compose.md">Docker Composeによる</a>展開方法を使用することをお勧めします。</p>
 <p>イメージの取得で問題が発生した場合は、問題の詳細を明記の上、<a href="mailto:community@zilliz.com">community@zilliz.com</a>までご連絡ください。必要なサポートを提供いたします。</p>
 </div>
 <p>インストールスクリプトの実行後：</p>
@@ -78,7 +78,7 @@ title: Docker（Linux）でMilvusを実行する
 <li>Milvusのデフォルト設定を変更するには、現在のフォルダ内の<strong>user.yamlファイル</strong>に設定を追加し、サービスを再起動してください。</li>
 <li>Milvusのデータボリュームは、現在のフォルダ内の<strong>volumes/milvus</strong>にマッピングされています。</li>
 </ul>
-<p>`<code translate="no">start</code> ` コマンドは `<code translate="no">Wait for Milvus Starting...</code> ` と表示した後、<code translate="no">docker ps</code> がコンテナを正常と報告するまで 1 秒ごとにチェックを行います。このチェックに時間制限はありません。コマンドが応答しない場合は、別のターミナルからコンテナのログを確認してください:</p>
+<p>`<code translate="no">start</code> ` コマンドは `<code translate="no">Wait for Milvus Starting...</code> ` と表示した後、<code translate="no">docker ps</code> がコンテナを正常と報告するまで 1 秒ごとにチェックを行います。このチェックに時間制限はありません。コマンドが返答しない場合は、別のターミナルからコンテナのログを確認してください:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">sudo</span> docker logs milvus-standalone
 <button class="copy-code-btn"></button></code></pre>
 <p>このスクリプトは、`<code translate="no">sudo</code>` を使用して `<code translate="no">docker</code> ` コマンドを実行します。各 `<code translate="no">start</code> ` では、まず Milvus イメージから `<code translate="no">root</code>` として短命のコンテナを起動します。このコンテナは、`<strong>volumes/milvus`</strong>内の `<code translate="no">.milvus-volume-owner-*</code> ` マーカーファイルによって既に処理が完了していることが示されていない限り、`<strong>volumes/milvus`</strong>の所有者をイメージの `<code translate="no">milvus</code> ` ユーザーに再帰的に変更します。スクリプトは `<code translate="no">--security-opt seccomp:unconfined</code>` を使用して Milvus コンテナを起動するため、コンテナはデフォルトの Docker seccomp プロファイルなしで実行されます。</p>
@@ -134,7 +134,7 @@ EOF
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>スクリプトの `<code translate="no">upgrade</code> ` コマンドは、<code translate="no">master</code> からスクリプトをダウンロードし、そのスクリプトで選択されたイメージを使用してコンテナを再作成します。このコマンドは、サポートされているソースからターゲットへのバージョンパスを検証せず、生成された設定ファイルを再作成する場合があります。任意の古いデプロイメントが v3.0.5 へ安全にアップグレードできることを保証するものではないため、そのように扱わないでください。</p>
+    </button></h2><p>スクリプトの `<code translate="no">upgrade</code> ` コマンドは、<code translate="no">master</code> からスクリプトをダウンロードし、そのスクリプトで選択されたイメージを使用してコンテナを再作成します。このコマンドは、サポートされているソースからターゲットへのバージョンパスを検証せず、生成された設定ファイルを再作成する場合があります。任意の古いデプロイメントが v3.0.7 へ安全にアップグレードできることを保証するものではないため、そのように扱わないでください。</p>
 <p>アップグレードの前に、メタデータ、永続データ、<code translate="no">embedEtcd.yaml</code> 、および<code translate="no">user.yaml</code> をバックアップしてください。ターゲットバージョン、メッセージキュー、ストレージの互換性を確認し、本番環境以外で復旧動作を検証してください。Docker Compose で管理されているデプロイメントについては、「<a href="/docs/ja/upgrade_milvus_standalone-docker.md">Docker Compose を使用した Milvus スタンドアロンのアップグレード</a>」の手順に従ってください。スクリプトで管理されているコンテナには、その手順を直接適用しないでください。</p>
 <h2 id="Stop-and-delete-Milvus" class="common-anchor-header">Milvusの停止と削除<button data-href="#Stop-and-delete-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -173,7 +173,7 @@ EOF
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>デフォルトでは、このデプロイメントはメッセージキューとして<strong>Woodpecker</strong>（ローカルファイルシステム WAL）<strong>を</strong>、メタデータ用に<strong>組み込みの etcd</strong>を実行します。他にインストールする必要はありません。別のメッセージキューを使用する場合、または外部オブジェクトストレージ／メタデータに接続する場合は、以下を参照してください：</p>
+    </button></h2><p>デフォルトでは、このデプロイメントはメッセージキューとして<strong>Woodpecker</strong>（ローカルファイルシステム WAL）<strong>を</strong>、メタデータ用に<strong>組み込みの etcd</strong>を実行します。他にインストールする必要はありません。別のメッセージキューを使用する場合や、外部オブジェクトストレージ／メタデータに接続する場合は、以下を参照してください：</p>
 <ul>
 <li>メッセージキュー：<a href="/docs/ja/woodpecker.md">Woodpecker</a>（デフォルト） ·<a href="/docs/ja/mq_pulsar.md">Pulsar</a>·<a href="/docs/ja/mq_kafka.md">Kafka</a>·<a href="/docs/ja/mq_rocksmq.md">RocksMQ</a></li>
 <li>オブジェクトストレージ：<a href="/docs/ja/deploy_s3.md">MinIO</a>（デフォルト） ·<a href="/docs/ja/deploy_s3.md">AWS S3</a>·<a href="/docs/ja/abs.md">Azure Blob</a>·<a href="/docs/ja/gcs.md">GCP Cloud Storage</a>·<a href="/docs/ja/deploy_s3.md">Aliyun OSS</a>·<a href="/docs/ja/deploy_s3.md">Tencent COS</a>·<a href="/docs/ja/deploy_s3.md">Huawei OBS</a>·<a href="/docs/ja/deploy_s3.md">S3互換</a></li>
@@ -211,7 +211,7 @@ EOF
 </ul></li>
 <li><p>Milvus のバージョンを変更する前に、このページに記載されているアップグレードに関する注意事項をご確認ください。</p></li>
 <li><p>Kubernetes 上で<a href="/docs/ja/scaleout.md">Milvus クラスターをスケールアウトします</a>。この手順では Helm を使用するため、この Docker デプロイメントには適用されません。</p></li>
-<li><p>クラウド上でMilvusクラスタをデプロイします：</p>
+<li><p>クラウド上でMilvusクラスターをデプロイします：</p>
 <ul>
 <li><a href="/docs/ja/eks.md">Amazon EKS</a></li>
 <li><a href="/docs/ja/gcp.md">Google Cloud</a></li>

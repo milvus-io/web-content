@@ -72,7 +72,7 @@ summary: >-
 <p>Peralihan yang berhasil akan mencatat pesan " <code translate="no">[mqTypeValue=woodpecker]</code>".</p>
 <p><strong>Langkah 4: (Opsional) Hentikan Pulsar dan lakukan pembersihan.</strong> Untuk Pulsar <strong>bawaan</strong>, nonaktifkan Pulsar dan aktifkan Woodpecker, lalu hapus PVC Pulsar:</p>
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.5 \
+  --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \
@@ -101,7 +101,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h3><p><strong>Langkah 1: Pastikan instance Milvus sedang berjalan.</strong></p>
-<p><strong>Langkah 2: Konfigurasikan koneksi Pulsar tujuan dan mulai ulang Milvus.</strong> Proses peralihan ini memerlukan Milvus untuk sudah mengetahui koneksi Pulsar, jadi masukkan konfigurasi tersebut ke dalam ` <code translate="no">user.yaml</code> ` melalui ` <code translate="no">extraConfigFiles</code> ` dan terapkan dengan ` <code translate="no">helm upgrade</code> ` (yang akan me-roll pod-pod). ` <code translate="no">streaming.enabled=true</code> ` diperlukan untuk fitur Switch MQ.</p>
+<p><strong>Langkah 2: Konfigurasikan koneksi Pulsar tujuan dan mulai ulang Milvus.</strong> Proses peralihan ini memerlukan Milvus untuk sudah mengetahui koneksi Pulsar, jadi masukkan konfigurasi tersebut ke dalam ` <code translate="no">user.yaml</code> ` melalui ` <code translate="no">extraConfigFiles</code> ` dan terapkan dengan ` <code translate="no">helm upgrade</code> ` (yang akan me-roll pod-pod tersebut). ` <code translate="no">streaming.enabled=true</code> ` diperlukan untuk fitur Switch MQ.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># values.yaml</span>
 <span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -115,7 +115,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
   --set streaming.enabled=true \
   -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
-<p>Tunggu hingga semua pod siap, lalu pastikan konfigurasi akses Pulsar telah diterapkan ke konfigurasi Milvus.</p>
+<p>Tunggu hingga semua pod siap, lalu pastikan konfigurasi akses Pulsar telah diterapkan ke dalam konfigurasi Milvus.</p>
 <p><strong>Langkah 3: Jalankan peralihan MQ.</strong></p>
 <div class="alert note">
 <p>Pastikan Pulsar tujuan tidak berisi topik Milvus dari konfigurasi sebelumnya. Jika ini adalah peralihan pertama Anda ke Pulsar, abaikan catatan ini; jika tidak, bersihkan terlebih dahulu sisa topik Milvus dengan nama yang sama.</p>
@@ -131,7 +131,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
 <pre><code translate="no" class="language-shell">kubectl logs &lt;mixcoord-pod&gt; | grep &quot;successfully updated mq.type configuration in etcd&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>Peralihan yang berhasil akan mencatat pesan " <code translate="no">[mqTypeValue=pulsar]</code>".</p>
-<p><strong>Langkah 5: (Opsional) Bersihkan data Woodpecker.</strong> Hapus data Woodpecker di MinIO/S3 (di bawah <code translate="no">&lt;rootPath&gt;/wp/...</code>, biasanya <code translate="no">files/wp/...</code>) dan metadata Woodpecker di etcd (<code translate="no">etcdctl get woodpecker --prefix</code>). Jika Anda berencana untuk kembali ke Woodpecker nanti, bersihkan file-file ini terlebih dahulu.</p>
+<p><strong>Langkah 5: (Opsional) Bersihkan data Woodpecker.</strong> Hapus data Woodpecker di MinIO/S3 (di bawah <code translate="no">&lt;rootPath&gt;/wp/...</code>, biasanya <code translate="no">files/wp/...</code>) dan metadata Woodpecker di etcd (<code translate="no">etcdctl get woodpecker --prefix</code>). Jika Anda berencana untuk beralih kembali ke Woodpecker nanti, bersihkan file-file ini terlebih dahulu.</p>
 <h2 id="With-Milvus-Operator" class="common-anchor-header">Dengan Milvus Operator<button data-href="#With-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -172,7 +172,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
 <p><strong>Langkah 3: Pastikan proses peralihan telah selesai.</strong></p>
 <pre><code translate="no" class="language-shell">kubectl logs &lt;mixcoord-pod&gt; | grep &quot;successfully updated mq.type configuration in etcd&quot;
 <button class="copy-code-btn"></button></code></pre>
-<p>Peralihan yang berhasil akan mencatat pesan " <code translate="no">[mqTypeValue=woodpecker]</code>".</p>
+<p>Peralihan yang berhasil akan mencatat <code translate="no">[mqTypeValue=woodpecker]</code>.</p>
 <p><strong>Langkah 4: Perbarui jenis MQ di Operator.</strong> Perbarui konfigurasi yang dikelola Operator agar Operator tidak membatalkan peralihan tersebut. Buat <code translate="no">change_configmap.yaml</code>:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
@@ -211,7 +211,7 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h3><p><strong>Langkah 1: Pastikan instance Milvus sedang berjalan.</strong></p>
-<p><strong>Langkah 2: Konfigurasikan koneksi Pulsar tujuan dan mulai ulang Milvus.</strong> Tempatkan koneksi Pulsar di bawah <code translate="no">spec.config</code> (Operator mengubah <code translate="no">spec.config</code> menjadi <code translate="no">user.yaml</code>) dan atur jenis MQ; penerapan CR akan memperbarui pod dengan konfigurasi baru.</p>
+<p><strong>Langkah 2: Konfigurasikan koneksi Pulsar tujuan dan mulai ulang Milvus.</strong> Tempatkan koneksi Pulsar di bawah <code translate="no">spec.config</code> (Operator mengubah <code translate="no">spec.config</code> menjadi <code translate="no">user.yaml</code>) dan atur jenis MQ; menerapkan CR akan memperbarui pod dengan konfigurasi baru.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change_configmap.yaml</span>
 <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>

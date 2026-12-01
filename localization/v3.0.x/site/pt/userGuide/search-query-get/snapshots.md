@@ -45,7 +45,7 @@ beta: Milvus 3.0.x
 <li><p><strong>Metadados do instantâneo</strong></p>
 <p>Fornecem informações básicas para a criação do instantâneo, incluindo o nome e a descrição do instantâneo, o ID da coleção de destino e o momento em que o instantâneo é criado.</p></li>
 <li><p><strong>Descrição da coleção</strong></p>
-<p>Contém a descrição da coleção de destino, incluindo a definição do esquema, informações de partição e propriedades.</p></li>
+<p>Contém a descrição da coleção de destino, incluindo a definição do esquema, informações sobre partições e propriedades.</p></li>
 <li><p><strong>Informações do índice</strong></p>
 <p>Armazena os metadados do índice e os caminhos para os ficheiros de índice.</p></li>
 <li><p><strong>Dados do segmento</strong></p>
@@ -103,10 +103,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Os instantâneos tornam-se imutáveis após a criação.</li>
-<li>Só é possível restaurar um instantâneo para uma nova coleção dentro do mesmo cluster que o original.</li>
+<li>Um instantâneo só pode ser restaurado numa nova coleção que ainda não exista. Dentro de um cluster, um instantâneo só é restaurado no mesmo armazenamento de origem; para mover um instantâneo para outro armazenamento ou para outro cluster, exporte-o primeiro e restaure o pacote exportado (consulte <a href="/docs/pt/manage-snapshots.md">Gerir instantâneos</a>).</li>
 <li>As coleções restauradas mantêm o mesmo esquema, número de fragmentos e contagem de partições.</li>
 <li>Os dados históricos restaurados podem entrar em conflito com as políticas de TTL. Recomenda-se desativar o TTL ou ajustar as definições de TTL antes de criar instantâneos.</li>
-<li>Para utilizar um instantâneo como fonte externa do « <code translate="no">milvus-table</code> », o instantâneo de origem deve provir de uma coleção normal do StorageV3 Milvus. Os instantâneos de coleções externas não são suportados como fontes do « <code translate="no">milvus-table</code> ».</li>
+<li>Para utilizar um instantâneo como fonte externa do « <code translate="no">milvus-table</code> », o instantâneo de origem deve provir de uma coleção normal do StorageV3 Milvus. Os instantâneos de coleções externas não são suportados como fontes d <code translate="no">milvus-table</code>.</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">Leituras adicionais<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/pt/manage-snapshots.md">Gerir instantâneos</a> — criar, listar, descrever, fixar, restaurar e eliminar instantâneos.</li>
+<li><a href="/docs/pt/manage-snapshots.md">Gerir instantâneos</a> — criar, listar, descrever, fixar, restaurar, exportar e eliminar instantâneos.</li>
 <li><a href="/docs/pt/snapshot-use-cases.md">Casos de utilização de instantâneos</a> — padrões e fluxos de trabalho comuns.</li>
 <li><a href="/docs/pt/milvus_backup_overview.md">Cópia de segurança do Milvus</a> — cópia de segurança e restauração a longo prazo entre clusters.</li>
 </ul>

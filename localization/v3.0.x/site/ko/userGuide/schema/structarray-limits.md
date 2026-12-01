@@ -3,7 +3,7 @@ id: structarray-limits.md
 title: StructArray 제한 사항
 summary: >-
   StructArray 지원 기능은 스키마 정의, 삽입 페이로드, 인덱싱, 검색 모드 및 StructArray 전용 필터에 걸쳐 있습니다.
-  프로덕션 환경에서 StructArray의 동작을 활용하기 전에 이 페이지를 제한 사항 참조 자료로 활용하시기 바랍니다.
+  프로덕션 환경에서 StructArray의 동작을 활용하기 전에 이 페이지를 제한 사항 참조 자료로 활용하십시오.
 ---
 <h1 id="StructArray-Limits" class="common-anchor-header">StructArray 제한 사항<button data-href="#StructArray-Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -117,7 +117,7 @@ summary: >-
 <tr><td><code translate="no">ArrayOfVector&lt;FloatVector&gt;</code></td><td>지원됨</td><td>하위 필드를 <code translate="no">DataType.FLOAT_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;Float16Vector&gt;</code></td><td>지원됨</td><td>서브 필드를 <code translate="no">DataType.FLOAT16_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;BFloat16Vector&gt;</code></td><td>지원됨</td><td>서브 필드를 <code translate="no">DataType.BFLOAT16_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
-<tr><td><code translate="no">ArrayOfVector&lt;Int8Vector&gt;</code></td><td>지원됨</td><td>하위 필드를 <code translate="no">DataType.INT8_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
+<tr><td><code translate="no">ArrayOfVector&lt;Int8Vector&gt;</code></td><td>지원됨</td><td>서브 필드를 <code translate="no">DataType.INT8_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;BinaryVector&gt;</code></td><td>지원됨</td><td>서브 필드를 <code translate="no">DataType.BINARY_VECTOR</code> 로 정의하고 <code translate="no">dim</code> 를 설정하십시오.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;SparseFloatVector&gt;</code></td><td>지원되지 않음</td><td>StructArray 필드에서는 스파스 벡터 하위 필드가 지원되지 않습니다.</td></tr>
 <tr><td><code translate="no">Array&lt;String&gt;</code></td><td>지원되지 않음</td><td><code translate="no">String</code> 대신 <code translate="no">VARCHAR</code> 을 사용하십시오.</td></tr>
@@ -152,7 +152,7 @@ summary: >-
 <tbody>
 <tr><td>Nullable StructArray 필드</td><td>아래의 가용성 설명에 따라 StructArray 부모에 ` <code translate="no">nullable=True</code> `를 설정해야 하며, Struct 하위 필드를 개별적으로 nullable로 구성해서는 안 됩니다.</td></tr>
 <tr><td>Python의 NULL 값</td><td>Python에서 null StructArray 값을 삽입하려면 ` <code translate="no">None</code> `를 사용하십시오. ` <code translate="no">Null</code> ` 또는 ` <code translate="no">null</code>`는 사용하지 마십시오.</td></tr>
-<tr><td>NULL 범위</td><td>NULL은 StructArray 필드 전체에 적용됩니다. 예를 들어, <code translate="no">chunks=None</code> 은 <code translate="no">chunks</code> 이 nullable인 경우에만 유효합니다.</td></tr>
+<tr><td>NULL 범위</td><td>NULL은 StructArray 필드 전체에 적용됩니다. 예를 들어, <code translate="no">chunks=None</code> 은 <code translate="no">chunks</code> 이 nullable일 때만 유효합니다.</td></tr>
 <tr><td>부분적으로 null인 StructArray 값</td><td>StructArray 필드에 유효한 배열 값이 포함된 경우, 동일한 값 내에서 null인 하위 필드 배열과 유효한 하위 필드 배열을 혼합하여 사용해서는 안 됩니다.</td></tr>
 <tr><td>요소 수준의 null</td><td>Milvus 3.0.6 이상에서 지원됩니다. 스칼라, 벡터 또는 <code translate="no">ARRAY</code> 하위 필드는 개별 Struct 요소에서 null 값을 허용할 수 있습니다: 스칼라 또는 벡터 하위 필드의 경우 <code translate="no">nullable=True</code>, <code translate="no">ARRAY</code> 하위 필드의 경우 <code translate="no">element_nullable=True</code>. 행 수준 <code translate="no">nullable</code> 설정은 여전히 StructArray 부모에서 상속됩니다. 하위 필드에서 <code translate="no">nullable=True</code> 를 설정하면 행 수준 null이 아닌 요소 수준 null이 활성화됩니다.</td></tr>
 <tr><td>Null Struct 요소</td><td><code translate="no">[null, {...}]</code> 와 같이 Struct 요소 자체는 null이 될 수 없습니다. 대신 해당 요소의 하위 필드 값을 null로 설정하십시오.</td></tr>
@@ -160,14 +160,15 @@ summary: >-
 <tr><td>StructArray 필드의 동적 추가</td><td>아래의 적용 범위 설명에 따릅니다.</td></tr>
 <tr><td>동적 추가에 대한 null 허용 요구 사항</td><td>기존 컬렉션에 추가되는 StructArray 필드는 기존 엔티티에 해당 새 필드의 값이 없으므로 nullable이어야 합니다.</td></tr>
 <tr><td>동적 추가 후의 기존 엔티티</td><td>기존 엔티티는 추가된 StructArray 필드에 대해 ` <code translate="no">null</code> `를 반환합니다.</td></tr>
-<tr><td>동적 추가 하위 필드</td><td>Milvus 3.0.6 이상 버전에서 지원됩니다. 추가된 하위 필드는 ` <code translate="no">nullable=True</code>`로 생성되어야 하며, 추가된 ` <code translate="no">ARRAY</code> ` 하위 필드는 내부 배열 내의 null 값에 대해 ` <code translate="no">element_nullable=True</code> `를 추가로 반환합니다. 기존 엔티티는 각 Struct 요소의 새 하위 필드에 대해 null을 반환하며, StructArray 필드가 null인 엔티티는 계속 null 상태를 유지합니다.</td></tr>
+<tr><td>동적 추가 하위 필드</td><td>Milvus 3.0.6 이상에서 지원됩니다. 추가된 하위 필드는 ` <code translate="no">nullable=True</code>`로 생성되어야 하며, 추가된 ` <code translate="no">ARRAY</code> ` 하위 필드는 내부 배열 내의 null 값에 대해 ` <code translate="no">element_nullable=True</code> `를 추가로 반환합니다. 기존 엔티티는 각 Struct 요소의 새 하위 필드에 대해 null을 반환하며, StructArray 필드가 null인 엔티티는 계속 null 상태를 유지합니다.</td></tr>
 </tbody>
 </table>
 <p>Milvus 3.0.0 및 이후 릴리스는 독립형(Standalone) 및 분산(Distributed) 배포 환경 모두에서 null 허용 StructArray 필드, null 허용 벡터 배열, 동적 StructArray 필드 추가를 지원합니다. 이전 버전의 Milvus는 이러한 기능을 지원하지 않습니다.</p>
-<p>Milvus 3.0.6 및 이후 릴리스는 추가로 요소 수준의 null 값, 스칼라 <code translate="no">ARRAY</code> 하위 필드, 기존 StructArray 필드의 하위 필드 추가 또는 제거를 지원합니다. 이러한 기능은 Storage V2가 필요하며 외부 컬렉션에서는 사용할 수 없습니다.</p>
+<p>Milvus 3.0.6 및 이후 릴리스는 추가로 요소 수준의 null 값, 스칼라 <code translate="no">ARRAY</code> 하위 필드, 기존 StructArray 필드의 하위 필드 추가 또는 제거를 지원합니다. 이러한 기능을 사용하려면 Storage V2가 필요합니다.</p>
+<p>Milvus 3.0.7부터 외부 컬렉션에서 StructArray 필드를 지원합니다. 각 StructArray 필드는 <code translate="no">external_field</code> 를 통해 Struct 또는 Struct 목록 소스 컬럼에 매핑됩니다. 외부 컬렉션 내에서 null 허용 요소 및 스칼라 <code translate="no">ARRAY</code> 하위 필드는 Struct 하위 필드로 지원되지만, 최상위 필드로는 여전히 지원되지 않습니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">‘외부 컬렉션에서 StructArray 필드 사용하기’를</a> 참조하십시오.</p>
 <p>Zilliz Cloud에서는 Milvus 3.0.0 이상이 실행되는 온디맨드 클러스터에서 이러한 기능을 사용할 수 있습니다. 서빙 클러스터에서는 지원되지 않습니다.</p>
-<p>null이 허용되는 StructArray 필드에 대한 삽입 예제는 <a href="/docs/ko/insert-data-into-structarray-fields.md">‘StructArray 필드에 데이터 삽입’을</a> 참조하십시오.</p>
-<h2 id="Insert-limits" class="common-anchor-header">삽입 제한 사항<button data-href="#Insert-limits" class="anchor-icon" translate="no">
+<p>nullable StructArray 필드를 사용한 삽입 예제는 <a href="/docs/ko/insert-data-into-structarray-fields.md">'StructArray 필드에 데이터 삽입'을</a> 참조하십시오.</p>
+<h2 id="Insert-limits" class="common-anchor-header">삽입 제한<button data-href="#Insert-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,7 +226,7 @@ summary: >-
 <p>StructArray 벡터 하위 필드는 컬렉션 수준 제한 <code translate="no">proxy.maxVectorFieldNum</code>(기본값은 10)에 대한 벡터 필드로 계산됩니다. 벡터 하위 필드가 컬렉션의 유일한 벡터 필드인 StructArray 필드는 유효하며, 해당 필드를 삭제할 경우 컬렉션에 벡터 필드가 하나도 남지 않게 되는 상황에서는 삭제 요청이 거부됩니다. 벡터 필드와 벡터 하위 필드의 총 개수가 대상 버전 및 서비스 계층의 제한 범위 내에 있도록 유지하십시오.</p>
 <p>StructArray 필드는 컬렉션 수준 필드 제한 <code translate="no">proxy.maxFieldNum</code> 에도 포함되며, 이 제한의 기본값은 256입니다. 각 StructArray 필드는 1에 해당 필드의 하위 필드 수를 더한 값으로 계산되며, 동적 필드(<code translate="no">$meta</code>)는 계산에 포함되지 않습니다. 이 제한은 기존 컬렉션에 필드를 추가할 때도 적용됩니다.</p>
 <p>Milvus 3.0.6부터, 요소 null 허용 벡터 하위 필드는 일반 벡터 메트릭을 사용한 요소 수준 검색만 지원합니다. <code translate="no">MAX_SIM*</code> 메트릭, EmbeddingList 인덱스 및 EmbeddingList 검색은 요소 null 허용 벡터 하위 필드에서 거부되며, <code translate="no">AUTOINDEX</code> 는 해당 필드에 대해 <code translate="no">MAX_SIM*</code> 메트릭을 선택하지 않습니다. Null 벡터는 검색에 포함되지 않습니다. 스칼라 인덱스는 요소 null 허용 하위 필드나 스칼라 <code translate="no">ARRAY</code> 하위 필드에서는 지원되지 않습니다.</p>
-<p>지원되는 인덱스 유형 및 메트릭 유형의 행렬에 대해서는 <a href="/docs/ko/index-structarray-fields.md">‘StructArray 필드 인덱스’를</a> 참조하십시오.</p>
+<p>지원되는 인덱스 유형 및 메트릭 유형의 행렬에 대해서는 <a href="/docs/ko/index-structarray-fields.md">‘Index StructArray Fields’를</a> 참조하십시오.</p>
 <h2 id="Search-limits" class="common-anchor-header">검색 제한 사항<button data-href="#Search-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -249,8 +250,8 @@ summary: >-
 <tbody>
 <tr><td>기본 EmbeddingList 검색</td><td><code translate="no">MAX_SIM*</code> 메트릭으로 인덱싱된 StructArray 벡터 하위 필드에서 지원됩니다. 엔티티 수준의 결과를 반환합니다.</td></tr>
 <tr><td>기본 요소 수준 검색</td><td>일반 벡터 메트릭으로 인덱싱된 StructArray 벡터 하위 필드에서 지원됩니다. 일치하는 요소의 오프셋을 반환할 수 있습니다.</td></tr>
-<tr><td>범위 검색</td><td>대상 버전의 검색 모드 및 인덱스/메트릭 지원 여부에 따라 지원됩니다. 요소 수준 StructArray 요청에 대한 하이브리드 범위 검색 동작은 대상 버전을 확인하십시오.</td></tr>
-<tr><td>그룹화 검색</td><td>요소 수준 그룹화 검색은 오프셋을 반환할 수 있습니다. 요소 수준 StructArray 요청에 대한 하이브리드 검색의 그룹화 동작은 버전에 따라 달라집니다.</td></tr>
+<tr><td>범위 검색</td><td>대상 버전의 검색 모드 및 인덱스/메트릭 지원 여부에 따라 지원됩니다. 요소 수준 StructArray 요청에 대한 하이브리드 범위 검색 동작 여부는 대상 버전을 확인하십시오.</td></tr>
+<tr><td>그룹화 검색</td><td>요소 수준 그룹화 검색은 오프셋을 반환할 수 있습니다. 요소 수준 StructArray 요청에 대한 하이브리드 검색의 그룹화 동작은 버전에 따라 다릅니다.</td></tr>
 <tr><td>하이브리드 검색</td><td>하이브리드 검색 요청은 대상 버전이 해당 검색 조합을 지원하는 경우에만 StructArray 벡터 하위 필드 요청을 포함할 수 있습니다. 각 요청은 여전히 인덱싱된 벡터 하위 필드의 메트릭 패밀리를 따릅니다.</td></tr>
 <tr><td>오프셋 출력</td><td>오프셋은 요소 수준 검색 결과에 사용할 수 있습니다. EmbeddingList 검색은 엔티티 수준 결과를 반환하며, 요소 오프셋을 주요 결과 단위로 사용하지 않습니다.</td></tr>
 </tbody>
@@ -282,7 +283,7 @@ summary: >-
 <li>StructArray 요소 수준 술어에서는 JSON 경로 구문, JSON 함수, 텍스트 일치 함수, 기하/GIS 함수 및 Timestamptz 표현식이 지원되지 않습니다. Milvus 3.0.6부터 <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> 및 <code translate="no">array_length</code> 는 <code translate="no">$[subfield]</code> 에서 스칼라 <code translate="no">ARRAY</code> 하위 필드에 대해 지원되며, <code translate="no">$[subfield] is null</code> / <code translate="no">is not null</code> 는 모든 하위 필드 유형에 대해 지원됩니다.</li>
 </ul>
 <ul>
-<li>Milvus 3.0.6부터, Struct 요소의 서브필드 값이 null인 경우 해당 요소의 술어는 false가 아닌 unknown으로 처리됩니다. <code translate="no">element_filter</code> 는 술어가 true인 요소만 유지하고, <code translate="no">MATCH_*</code> 는 unknown인 요소를 미스(miss)로 간주합니다. 자세한 내용은 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오.</li>
+<li>Milvus 3.0.6부터 Struct 요소의 서브필드 값이 null인 경우, 해당 요소의 술어는 false가 아닌 unknown으로 처리됩니다. <code translate="no">element_filter</code> 은 술어가 true인 요소만 유지하고, <code translate="no">MATCH_*</code> 은 unknown인 요소를 미스(miss)로 간주합니다. 자세한 내용은 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오.</li>
 </ul>
 <ul>
 <li>단순한 부울 표현식보다는 ` <code translate="no">$[has_code] == true</code> `과 같은 명시적인 부울 비교를 사용하는 것이 좋습니다.</li>
@@ -310,9 +311,9 @@ summary: >-
 <tbody>
 <tr><td>소스 파일 형식</td><td>JSON, JSONL, CSV 및 Parquet 파일은 StructArray 필드를 포함할 수 있습니다. NumPy 파일은 최상위 필드당 하나의 파일을 포함하며 StructArray 데이터를 제공할 수 없습니다. StructArray 필드가 있는 컬렉션의 경우 JSON, CSV 또는 Parquet 파일을 사용하십시오. 파일 형식에 대해서는 <a href="/docs/ko/prepare-source-data.md#StructArray-fields-in-source-files">소스 데이터 준비를</a> 참조하십시오.</td></tr>
 <tr><td>저장 형식</td><td>요소가 null일 수 있는 하위 필드 및 스칼라 <code translate="no">ARRAY</code> 하위 필드는 Storage V2가 필요합니다. 이러한 하위 필드를 사용하는 컬렉션의 경우 Storage V1을 사용할 수 없습니다. 컬렉션 생성 및 데이터 삽입은 성공한 것처럼 보일 수 있지만, 플러시 단계에서 데이터 처리에 실패하게 되며, 이는 지원되지 않는 상태입니다. <code translate="no">common.storage.enableGrowingSourceFlush</code> 가 <code translate="no">true</code> 로 설정된 Storage V3는 요소 null 허용 하위 필드 또는 스칼라 <code translate="no">ARRAY</code> 하위 필드를 사용하는 요청을 거부합니다.</td></tr>
-<tr><td>외부 컬렉션</td><td><code translate="no">ARRAY</code> 외부 컬렉션에서는 null이 허용되는 요소 하위 필드와 스칼라 하위 필드가 지원되지 않습니다.</td></tr>
-<tr><td>백업 및 스냅샷 가져오기</td><td>백업 복원과 같은 바이너리 로그 가져오기 및 스냅샷 소스 가져오기는 요소 null 허용 하위 필드 또는 스칼라 <code translate="no">ARRAY</code> 하위 필드가 있는 컬렉션의 경우 거부됩니다.</td></tr>
-<tr><td>다운그레이드</td><td>요소 null 허용 하위 필드 또는 스칼라 <code translate="no">ARRAY</code> 하위 필드가 포함된 컬렉션은 Milvus 3.0.6 이전 릴리스에서는 실행할 수 없습니다. 이전 릴리스에서 write-ahead 로그를 재실행하면 시스템이 중단됩니다. Milvus 3.0.6 이상으로 다시 업그레이드하면 데이터가 복구됩니다.</td></tr>
+<tr><td>외부 컬렉션</td><td><code translate="no">ARRAY</code> Milvus 3.0.7부터 외부 컬렉션은 ` <code translate="no">external_field</code>`을 통해 소스 컬럼에 매핑된 StructArray 필드를 지원합니다. 요소 null 허용 하위 필드 및 스칼라 하위 필드는 외부 컬렉션의 Struct 하위 필드로 지원되지만, 외부 컬렉션의 최상위 필드로는 여전히 지원되지 않습니다.</td></tr>
+<tr><td>백업 및 스냅샷 가져오기</td><td>백업 복원과 같은 바이너리 로그(Binlog) 가져오기 및 스냅샷 소스 가져오기는 요소가 null일 수 있는 하위 필드나 스칼라 <code translate="no">ARRAY</code> 하위 필드가 있는 컬렉션의 경우 거부됩니다.</td></tr>
+<tr><td>다운그레이드</td><td>요소 null 허용 하위 필드나 스칼라 <code translate="no">ARRAY</code> 하위 필드가 있는 컬렉션은 Milvus 3.0.6 이전 버전에서는 실행할 수 없습니다. 이전 버전에서 write-ahead 로그를 재실행하면 시스템이 중단됩니다. Milvus 3.0.6 이상으로 다시 업그레이드하면 데이터가 복구됩니다.</td></tr>
 </tbody>
 </table>
 <h2 id="Related-pages" class="common-anchor-header">관련 페이지<button data-href="#Related-pages" class="anchor-icon" translate="no">

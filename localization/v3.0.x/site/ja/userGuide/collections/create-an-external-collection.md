@@ -243,7 +243,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_ssl</code></p></td>
-     <td><p>接続の確立にSSLを使用するかどうか。</p></td>
+     <td><p>接続の確立に SSL を使用するかどうか。</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -287,7 +287,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_iam</code></p></td>
-     <td><p>AWS IAM を使用するかどうか。</p><p>このオプションでは、これを `<code translate="no">"true"</code> ` に設定してください。</p></td>
+     <td><p>AWS IAM を使用するかどうか。</p><p>このオプションでは、これを「<code translate="no">"true"</code> 」に設定してください。</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -355,7 +355,7 @@ schema := entity.NewSchema().
 <li><p><code translate="no">AmazonS3FullAccess</code> 、またはバケットへのアクセスに関するよりきめ細かなポリシーをアタッチします。</p></li>
 <li><p>ロールのトラストポリシーの [Condition] フィールドに、独自に定義した<code translate="no">sts:ExternalId</code> を含める。</p></li>
 </ul>
-<p>その後、バケットの所有者は、IAM ロールの ARN と外部 ID をあなたに提供する必要があります。そうすれば、それらの値を使用して `<code translate="no">sts:AssumeRole</code> ` を呼び出し、IAM ロールをアサインすることができます。</p>
+<p>その後、バケットの所有者は、IAM ロールの ARN と外部 ID をあなたに提供する必要があります。そうすれば、それらの値を使用して<code translate="no">sts:AssumeRole</code> を呼び出し、IAM ロールをアサインすることができます。</p>
 <p>以下は、許可された権限を持つ IAM ロールに紐付ける権限ポリシーの例です。要件に合わせて調整してください。</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;Version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2012-10-17&quot;</span><span class="hljs-punctuation">,</span>
@@ -572,7 +572,13 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Step-3-Create-a-collection" class="common-anchor-header">ステップ 3: コレクションの作成<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
+<div class="alert note">
+<ul>
+<li>トップレベルフィールドに加え、外部コレクションには、外部データソース内の Struct または Struct のリストから要素を読み取る StructArray フィールドを含めることができます。詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</li>
+<li>動的フィールドは、<code translate="no">milvus-table</code> 形式を使用する外部コレクションでのみ利用可能です。この形式では、非表示の<code translate="no">$meta</code> 列がソーススナップショットから提供されます。他の形式の外部コレクションで動的フィールドを有効化しようとすると失敗します。詳細については、<a href="/docs/ja/enable-dynamic-field.md">「動的フィールドの有効化</a>」を参照してください。</li>
+</ul>
+</div>
+<h2 id="Step-3-Create-a-collection" class="common-anchor-header">ステップ 3: コレクションを作成する<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -916,8 +922,8 @@ jobID := refreshResult.JobID
 <ul>
 <li><p>更新処理では、データファイルのメタデータをスキャンし、それに応じてマニフェストファイルを生成します。通常、この処理には150～250ミリ秒かかります。</p></li>
 <li><p>マニフェストファイルには、Milvus内のメタデータと外部ファイルの行との対応関係が記録されます。</p></li>
-<li><p>ソースデータが更新された場合は、Milvusを最新の状態に保つために、手動でリフレッシュを再度呼び出す必要があります。</p></li>
-<li><p>挿入を伴わず、すべてのアクティブなメタデータを削除する必要があるリフレッシュは、拒否されます。</p></li>
+<li><p>ソースデータに更新があった場合は、Milvusを最新の状態に保つために、手動でリフレッシュを再度呼び出す必要があります。</p></li>
+<li><p>挿入を行わずにすべてのアクティブなメタデータを削除する必要があるリフレッシュは、拒否されます。</p></li>
 </ul>
 </div>
 <h2 id="Next-steps" class="common-anchor-header">次の手順<button data-href="#Next-steps" class="anchor-icon" translate="no">

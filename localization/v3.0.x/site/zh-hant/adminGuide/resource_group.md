@@ -37,7 +37,7 @@ title: 管理資源群組
       </svg>
     </button></h2><p>一個資源群組可以包含 Milvus 叢集中的部分或所有查詢節點。 您可以根據自身需求，決定如何將查詢節點分配至各資源群組。例如，在多集合的場景中，您可以將適當數量的查詢節點分配給每個資源群組，並將集合載入至不同的資源群組，使每個集合內的操作在物理上獨立於其他集合的操作。</p>
 <p>請注意，Milvus 實例在啟動時會維護一個預設資源群組來容納所有查詢節點，並將其命名為<strong>__default_resource_group</strong>。</p>
-<p>自 2.4.1 版本起，Milvus 提供宣告式資源群組 API，而舊版資源群組 API 已宣告為過時。新的宣告式 API 讓使用者能夠實現幂等性，並更輕鬆地在雲原生環境中進行次級開發。</p>
+<p>自 2.4.1 版本起，Milvus 提供宣告式資源群組 API，而舊版資源群組 API 已宣告為過時。新的宣告式 API 讓使用者能夠實現冪等性，並更輕鬆地在雲原生環境中進行次級開發。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">資源群組的概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,7 +90,7 @@ title: 管理資源群組
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>本頁所有程式碼範例均基於 PyMilvus 3.0.3。執行前請先升級您的 PyMilvus 安裝版本。</p>
+<p>本頁所有程式碼範例均基於 PyMilvus 3.0.4。執行前請先升級您的 PyMilvus 安裝版本。</p>
 </div>
 <ol>
 <li><p>建立資源群組。</p>
@@ -112,7 +112,7 @@ node_num = <span class="hljs-number">0</span>
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create the resource group.&quot;</span>)
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>列出資源群組。</p>
-<p>建立資源群組後，您便可在資源群組清單中看到該群組。</p>
+<p>建立資源群組後，您即可在資源群組清單中看到該群組。</p>
 <p>若要檢視 Milvus 實例中的資源群組清單，請依下列步驟操作：</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group list: <span class="hljs-subst">{rgs}</span>&quot;</span>)
@@ -135,7 +135,7 @@ node_num = <span class="hljs-number">0</span>
 <span class="hljs-comment">#   &lt;config:{}&gt;,            // resource group config</span>
 <span class="hljs-comment">#   &lt;nodes:[]&gt;              // node detail info</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>在資源群組之間移轉節點。</p>
+<li><p>在資源群組之間移動節點。</p>
 <p>您可能會注意到，該資源群組目前尚未包含任何查詢節點。請依照以下步驟，將部分節點從預設資源群組移至您所建立的資源群組：
 假設叢集的<strong>__default_resource_group</strong>中目前有 1 個 QueryNode，且我們希望將其中一個節點移至已建立的<strong>資源群組中</strong>。<code translate="no">update_resource_groups</code> 可確保多項配置變更的原子性，因此 Milvus 不會看到任何中間狀態。</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
@@ -174,7 +174,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
 milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
 <button class="copy-code-btn"></button></code></pre>
-<p>此外，您也可以僅將一個分區載入至資源群組，並讓其副本分散於多個資源群組中。以下範例假設已存在名為<code translate="no">Books</code> 的集合，且該集合包含一個名為<code translate="no">Novels</code> 的分區。</p>
+<p>此外，您也可以僅將一個分區載入至資源群組，並讓其副本分散於多個資源群組中。以下範例假設已存在一個名為<code translate="no">Books</code> 的集合，且該集合包含一個名為<code translate="no">Novels</code> 的分區。</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
 partition = <span class="hljs-string">&quot;Novels&quot;</span>
 
@@ -233,8 +233,8 @@ except Exception:
     </button></h2><p>目前，Milvus 無法在雲原生環境中獨立進行擴展與縮減。然而，透過結合使用<strong>宣告式資源群組 API</strong>與容器編排，Milvus 能夠輕鬆實現 QueryNodes 的資源隔離與管理。
 以下是在雲端環境中管理 QueryNodes 的最佳實務：</p>
 <ol>
-<li><p>預設情況下，Milvus 會建立一個<strong>__default_resource_group</strong>。此資源群組無法被刪除，同時也作為所有集合的預設載入資源群組，且冗餘的 QueryNodes 總是會被指派至該群組。 因此，我們可以建立一個「待處理」資源群組來存放閒置的 QueryNode 資源，防止這些資源被<strong>__default_resource_group</strong> 佔用。</p>
-<p>此外，若嚴格執行<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> 這項限制，我們便能精確控制叢集內 QueryNodes 的分配。假設叢集中目前僅有一台 QueryNode，並初始化該叢集。
+<li><p>預設情況下，Milvus 會建立一個<strong>__default_resource_group</strong>。此資源群組無法被刪除，同時也作為所有集合的預設載入資源群組，且冗餘的 QueryNodes 總是會被指派至該群組。 因此，我們可以建立一個「待處理」資源群組來存放閒置的 QueryNode 資源，避免這些資源被<strong>__default_resource_group</strong> 佔用。</p>
+<p>此外，若嚴格執行<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> 這項限制，我們便能精確控制叢集內 QueryNodes 的分配。假設叢集中目前僅有一個 QueryNode，並初始化該叢集。
 以下為設定範例：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -271,7 +271,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>利用上述範例程式碼，我們建立了一個名為<strong>__pending_nodes 的</strong>資源群組，用以存放額外的 QueryNode。我們也建立兩個名為<strong>rg1</strong>和<strong>rg2</strong> 的使用者專用資源群組。此外，我們確保其他資源群組會優先從<strong>__pending_nodes</strong> 中恢復缺失或冗餘的 QueryNode。</p></li>
+<p>利用上述範例程式碼，我們建立了一個名為<strong>__pending_nodes 的</strong>資源群組，用以存放額外的 QueryNode。我們也建立兩個名為<strong>rg1</strong>和<strong>rg2</strong> 的使用者專用資源群組。此外，我們確保其他資源群組會優先從<strong>__pending_nodes</strong> 中恢復缺失或多餘的 QueryNode。</p></li>
 <li><p>叢集水平擴展</p>
 <p>假設我們有以下擴展函式：</p>
 <pre><code translate="no" class="language-python">
@@ -279,7 +279,7 @@ init_cluster(<span class="hljs-number">1</span>)
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>
     <span class="hljs-keyword">pass</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>我們可以透過 API 將特定資源群組擴展至指定數量的 QueryNodes，且不會影響其他任何資源群組。</p>
+<p>我們可以透過 API 將特定資源群組擴展至指定數量的 QueryNodes，且不會影響其他資源群組。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 into 3 nodes, rg2 into 1 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(
@@ -332,7 +332,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>單一集合的副本與資源群組之間具有 N 對 N 的關係。</li>
-<li>當單一集合的多個副本被載入到同一個資源群組時，該資源群組的 QueryNodes 會均勻分佈於各副本之間，確保每個副本擁有的 QueryNodes 數量差異不超過 1。</li>
+<li>當單一集合的多個副本被載入至同一個資源群組時，該資源群組的 QueryNodes 會均勻分佈於各副本之間，確保每個副本擁有的 QueryNodes 數量差異不超過 1。</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">下一步<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -78,7 +78,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una volta che Milvus fa riferimento a un segmento o a un file di indice in uno snapshot, non esegue la garbage collection di tali file a meno che non si elimini lo snapshot. Gli snapshot consumano spazio di archiviazione in proporzione alle dimensioni delle raccolte di destinazione e alla conservazione degli snapshot si applicano i costi dell’object storage. In casi estremi, un singolo snapshot può persino raddoppiare i costi dell’object storage. Si consiglia di</p>
+    </button></h2><p>Una volta che Milvus fa riferimento a un segmento o a un file di indice in uno snapshot, non esegue la garbage collection di tali file a meno che non si elimini lo snapshot. Gli snapshot consumano spazio di archiviazione in proporzione alle dimensioni delle raccolte di destinazione e alla conservazione degli snapshot si applicano i costi di archiviazione a oggetti. In casi estremi, un singolo snapshot può persino raddoppiare i costi di archiviazione a oggetti. Si consiglia di</p>
 <ul>
 <li>rimuovere regolarmente gli snapshot obsoleti per risparmiare spazio di archiviazione.</li>
 <li>Utilizzare nomi e descrizioni chiari per riferimento futuro.</li>
@@ -103,10 +103,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Gli snapshot diventano immutabili dopo la creazione.</li>
-<li>È possibile ripristinare uno snapshot solo in una nuova raccolta all'interno dello stesso cluster di quello originale.</li>
+<li>Uno snapshot può essere ripristinato solo in una nuova raccolta che non esiste ancora. All’interno di un cluster, uno snapshot viene ripristinato solo accanto al proprio storage di origine; per spostare uno snapshot su un altro storage o in un altro cluster, esportarlo prima e ripristinare il bundle esportato (vedere <a href="/docs/it/manage-snapshots.md">Gestione degli snapshot</a>).</li>
 <li>Le raccolte ripristinate mantengono lo stesso schema, lo stesso numero di shard e lo stesso numero di partizioni.</li>
 <li>I dati storici ripristinati potrebbero entrare in conflitto con le politiche TTL. Si consiglia di disabilitare il TTL o di regolare le impostazioni TTL prima di creare le istantanee.</li>
-<li>Per utilizzare uno snapshot come fonte esterna di " <code translate="no">milvus-table</code> ", lo snapshot di origine deve provenire da una normale collezione StorageV3 di Milvus. Gli snapshot di collezioni esterne non sono supportati come fonti per " <code translate="no">milvus-table</code> ".</li>
+<li>Per utilizzare uno snapshot come fonte esterna di " <code translate="no">milvus-table</code> ", lo snapshot di origine deve provenire da una normale collezione Milvus StorageV3. Gli snapshot di collezioni esterne non sono supportati come fonti di " <code translate="no">milvus-table</code> ".</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">Approfondimenti<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/it/manage-snapshots.md">Gestione degli snapshot</a>: creazione, elenco, descrizione, fissaggio, ripristino ed eliminazione degli snapshot.</li>
-<li><a href="/docs/it/snapshot-use-cases.md">Casi d’uso degli snapshot</a> — modelli e flussi di lavoro comuni.</li>
+<li><a href="/docs/it/manage-snapshots.md">Gestione degli snapshot</a>: creazione, elenco, descrizione, fissaggio, ripristino, esportazione ed eliminazione degli snapshot.</li>
+<li><a href="/docs/it/snapshot-use-cases.md">Casi d'uso degli snapshot</a> — modelli e flussi di lavoro comuni.</li>
 <li><a href="/docs/it/milvus_backup_overview.md">Backup di Milvus</a> — backup a lungo termine e ripristino tra cluster.</li>
 </ul>

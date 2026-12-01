@@ -186,7 +186,7 @@ schema := entity.NewSchema().
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pour connaître les fournisseurs de stockage pris en charge et les restrictions relatives à Iceberg, consultez la section <a href="/docs/fr/storage-v3.md">Stockage V3</a>.</p>
+<p>Pour connaître les fournisseurs de stockage pris en charge et les restrictions d’Iceberg, consultez la section <a href="/docs/fr/storage-v3.md">Stockage V3</a>.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>Vous disposez des options suivantes pour définir les paramètres d’authentification :</p>
@@ -435,7 +435,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_ssl</code></p></td>
-     <td><p>Indique si le protocole SSL est utilisé pour établir des connexions.</p></td>
+     <td><p>Indique si le protocole SSL est utilisé pour établir les connexions.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -575,6 +575,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>Outre les champs de niveau supérieur, une collection externe peut inclure des champs StructArray dont les éléments sont lus à partir d’une colonne Struct ou d’une liste de Structs dans la source de données externe. Pour plus de détails, consultez la section <a href="/docs/fr/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Utiliser un champ StructArray dans une collection externe</a>.</li>
+<li>Le champ dynamique n’est disponible que dans les collections externes utilisant le format « <code translate="no">milvus-table</code> », où la colonne cachée « <code translate="no">$meta</code> » est fournie par l’instantané source. L’activation du champ dynamique dans une collection externe utilisant tout autre format échoue. Pour plus de détails, consultez la section « <a href="/docs/fr/enable-dynamic-field.md">Activer un champ dynamique</a> ».</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Étape 3 : Créer une collection<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -590,7 +596,7 @@ schema = schema.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Après avoir ajouté tous les champs au schéma, vous pouvez créer la collection externe.</p>
+    </button></h2><p>Une fois tous les champs ajoutés au schéma, vous pouvez créer la collection externe.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -685,7 +691,7 @@ err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Vous pouvez créer des index pour les champs de la collection externe comme vous le feriez pour les collections gérées.</p>
+    </button></h2><p>Vous pouvez créer des index pour les champs de la collection externe comme vous le feriez pour des collections gérées.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

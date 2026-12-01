@@ -80,9 +80,9 @@ summary: 使用 TRIE 来加速对 VARCHAR 字段的精确字符串查找和前�
 </tbody>
 </table>
 <p>有关表达式语法，请参阅《<a href="/docs/zh/basic-operators.md">基本操作符</a>和<a href="/docs/zh/pattern-matching.md">模式匹配</a>》。</p>
-<p>范围评估可能会遍历多个索引字符串。后缀、子字符串、通用<code translate="no">LIKE</code> 以及正则表达式模式也可针对索引字符串进行评估，但可能需要遍历许多不同的值。对于子字符串或正则表达式工作负载，请根据其模式适用性规则<a href="/docs/zh/ngram.md">比较NGRAM</a>。</p>
+<p>范围评估可能会遍历多个索引字符串。后缀、子字符串、通用<code translate="no">LIKE</code> 以及正则表达式模式也可针对索引字符串进行评估，但可能需要遍历许多不同的值。对于子字符串或正则表达式工作负载，请根据其模式适用性规则比较<a href="/docs/zh/fmindex.md">FMINDEX</a>和<a href="/docs/zh/ngram.md">NGRAM</a>。</p>
 <p><a id="Best-practices"></a></p>
-<p>请使用具有代表性的字符串长度、前缀和结果计数来比较查询延迟。</p>
+<p>请根据具有代表性的字符串长度、前缀和结果条数来比较查询延迟。</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>

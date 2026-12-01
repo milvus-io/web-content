@@ -55,7 +55,8 @@ title: Indeks Skalar
 <tr><td><a href="/docs/id/bitmap.md">BITMAP</a></td><td>Kolom dengan sedikit nilai unik, seperti kode status.</td></tr>
 <tr><td><a href="/docs/id/stl-sort.md">STL_SORT</a></td><td>Pencarian nilai dan filter rentang.</td></tr>
 <tr><td><a href="/docs/id/trie.md">TRIE</a></td><td>Pencarian string yang tepat dan pencocokan awalan pada bidang- <code translate="no">VARCHAR</code>.</td></tr>
-<tr><td><a href="/docs/id/ngram.md">NGRAM</a></td><td>Filter LIKE dan regex yang memenuhi syarat.</td></tr>
+<tr><td><a href="/docs/id/ngram.md">NGRAM</a></td><td>Filter LIKE dan regex yang memenuhi syarat pada bidang <code translate="no">VARCHAR</code> dan jalur string JSON.</td></tr>
+<tr><td><a href="/docs/id/fmindex.md">FMINDEX</a></td><td>Pencocokan LIKE yang diikat secara tepat dan filter regex yang memenuhi syarat pada bidang <code translate="no">VARCHAR</code> (Milvus 3.0.7 atau yang lebih baru).</td></tr>
 <tr><td><a href="/docs/id/rtree.md">RTREE</a></td><td>Filter spasial pada bidang- <code translate="no">GEOMETRY</code>.</td></tr>
 </tbody>
 </table>
@@ -82,7 +83,7 @@ title: Indeks Skalar
       </svg>
     </button></h2><p><a id="Array-JSON-and-spatial-predicates"></a>
 <a id="JSON-field-indexing"></a></p>
-<p>Temukan tipe data bidang Anda untuk melihat indeks eksplisit yang didukungnya. Dalam baris array, " <code translate="no">ARRAY&lt;T&gt;</code> " berarti " <code translate="no">ARRAY</code> " dengan " <code translate="no">element_type=T</code>":</p>
+<p>Temukan tipe data bidang Anda untuk melihat indeks eksplisit yang didukung. Dalam baris array, " <code translate="no">ARRAY&lt;T&gt;</code> " berarti " <code translate="no">ARRAY</code> " dengan " <code translate="no">element_type=T</code>":</p>
 <table>
 <thead>
 <tr><th>Jenis bidang</th><th>Jenis indeks eksplisit</th><th>Kondisi</th></tr>
@@ -91,13 +92,13 @@ title: Indeks Skalar
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Bidang Boolean skalar tidak mendukung <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> tidak tersedia pada bidang kunci utama.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> eksplisit tidak tersedia.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> tidak tersedia pada kolom kunci utama. Lihat <a href="#String-pattern-indexes">pemilihan indeks berdasarkan filter</a>.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code>, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> tidak tersedia pada kolom kunci utama. <code translate="no">FMINDEX</code> memerlukan Milvus 3.0.7 atau yang lebih baru. Lihat <a href="#String-pattern-indexes">pemilihan indeks berdasarkan filter</a>.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>Lihat <a href="/docs/id/timestamptz-field.md">Bidang TIMESTAMPTZ</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>Lihat <a href="/docs/id/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Lihat <a href="/docs/id/array_data_type.md#Array-index-support">dukungan indeks array</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;INT8&gt;</code>, <code translate="no">ARRAY&lt;INT16&gt;</code>, <code translate="no">ARRAY&lt;INT32&gt;</code>, <code translate="no">ARRAY&lt;INT64&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;FLOAT&gt;</code>, <code translate="no">ARRAY&lt;DOUBLE&gt;</code></td><td><code translate="no">INVERTED</code></td><td>Lihat <a href="/docs/id/array_data_type.md#Array-index-support">dukungan indeks array</a>.</td></tr>
-<tr><td><code translate="no">ARRAY&lt;VARCHAR&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a>.</td></tr>
+<tr><td><code translate="no">ARRAY&lt;VARCHAR&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Lihat <a href="/docs/id/array_data_type.md#Array-index-support">dukungan indeks array</a>.</td></tr>
 <tr><td><code translate="no">JSON</code></td><td>Tergantung pada jalur yang diindeks dan tipe konversi.</td><td>Periksa <a href="/docs/id/json-indexing.md#Understand-cast-types">kompatibilitas dan persyaratan jalur JSON</a>.</td></tr>
 <tr><td>Subbidang StructArray non-vektor</td><td>Tergantung pada tipe data subfield.</td><td>Indeks subbidang secara terpisah; subbidang <code translate="no">BOOL</code> tidak dapat menggunakan <code translate="no">STL_SORT</code> eksplisit. Lihat <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">aturan subbidang</a>.</td></tr>
 <tr><td><code translate="no">TEXT</code></td><td>Tidak ada</td><td>Indeks skalar yang dibuat pengguna, termasuk ` <code translate="no">AUTOINDEX</code>`, tidak tersedia.</td></tr>
@@ -105,7 +106,7 @@ title: Indeks Skalar
 </table>
 <div class="alert note">
 <blockquote>
-<p>Indeks skalar, termasuk <code translate="no">AUTOINDEX</code>, tidak mendukung bidang ARRAY rekursif atau array dengan elemen yang dapat bernilai null. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a> untuk filter array biasa dan <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Indeks Bidang StructArray</a> untuk aturan subbidang.</p>
+<p>Indeks skalar, termasuk <code translate="no">AUTOINDEX</code>, tidak mendukung bidang ARRAY rekursif atau array dengan elemen yang dapat bernilai null. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks Array</a> untuk filter array biasa dan <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Indeks Bidang StructArray</a> untuk aturan subbidang.</p>
 </blockquote>
 </div>
 <p><details id="String-pattern-indexes">
@@ -118,7 +119,7 @@ title: Indeks Skalar
 <tbody>
 <tr><td>Pencarian string yang tepat dan awalan</td><td><a href="/docs/id/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/id/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a>, atau <a href="/docs/id/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Sedikit nilai string yang berbeda</td><td><a href="/docs/id/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; pola dievaluasi berdasarkan nilai-nilai yang diindeks.</td></tr>
-<tr><td>LIKE atau regex dengan literal tetap yang sesuai</td><td><a href="/docs/id/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> pada bidang <code translate="no">VARCHAR</code> atau jalur string JSON, tergantung pada panjang gram dan kondisi pemeriksaan ulang.</td></tr>
+<tr><td>LIKE atau regex dengan literal tetap yang sesuai</td><td><a href="/docs/id/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> pada bidang <code translate="no">VARCHAR</code> (Milvus 3.0.7 atau yang lebih baru; pencarian terikat yang tepat <code translate="no">LIKE</code> tanpa pemeriksaan ulang, pemeriksaan ulang kandidat untuk pencarian umum <code translate="no">LIKE</code> dan regex), atau <a href="/docs/id/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> pada bidang <code translate="no">VARCHAR</code> dan jalur string JSON (tergantung pada panjang gram dan kondisi pemeriksaan ulang).</td></tr>
 <tr><td>Regex tanpa literal tetap yang dapat digunakan</td><td>Kueri dapat memindai data atau mengevaluasi banyak nilai terindeks; periksa kondisi indeks yang dipilih.</td></tr>
 </tbody>
 </table>
@@ -191,9 +192,9 @@ title: Indeks Skalar
 <ul>
 <li><strong>Buat indeks:</strong> Gunakan <a href="#Index-types">panduan indeks</a> untuk parameter dan contoh pembuatan.</li>
 <li><strong>Rencanakan sumber daya:</strong> Lihat panduan memori untuk <a href="/docs/id/stl-sort.md#Memory-considerations">STL_SORT</a>, <a href="/docs/id/bitmap.md#Memory-considerations">BITMAP</a>, <a href="/docs/id/inverted.md#Memory-considerations">INVERTED</a>, atau <a href="/docs/id/ngram.md#Memory-considerations">NGRAM</a>. Bandingkan penggunaan memori, waktu pembuatan, dan latensi kueri dengan data dan filter yang representatif.</li>
-<li><strong>Konfigurasikan pencarian teks:</strong> <a href="/docs/id/keyword-match.md">Text Match</a> dan <a href="/docs/id/full-text-search.md">Full Text Search</a> mencakup analisis teks, BM25, <code translate="no">TEXT_MATCH</code>, dan <code translate="no">PHRASE_MATCH</code>. Indeks skalar <code translate="no">INVERTED</code> tidak mengaktifkan mekanisme ini.</li>
+<li><strong>Konfigurasikan pencarian teks:</strong> <a href="/docs/id/keyword-match.md">Text Match</a> dan <a href="/docs/id/full-text-search.md">Full Text Search</a> mencakup analisis teks, BM25, <code translate="no">TEXT_MATCH</code>, dan <code translate="no">PHRASE_MATCH</code>. Indeks skalar <code translate="no">INVERTED</code> tidak mendukung mekanisme ini.</li>
 </ul>
 <p><details id="Drop-index-compatibility">
 <summary><strong>Menghapus indeks skalar pada rilis Milvus yang lebih lama</strong></summary></p>
-<p>Pada Milvus v2.6.3 atau versi sebelumnya, lepaskan koleksi sebelum menghapus indeks skalar. Mulai dari v2.6.4 ke atas, Anda dapat menghapusnya tanpa perlu melepaskan koleksi.</p>
+<p>Pada Milvus v2.6.3 atau sebelumnya, lepaskan koleksi sebelum menghapus indeks skalar. Mulai v2.6.4 dan seterusnya, Anda dapat menghapusnya tanpa perlu melepaskan koleksi.</p>
 <p></details></p>

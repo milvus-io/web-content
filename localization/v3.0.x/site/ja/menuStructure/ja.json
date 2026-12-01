@@ -24,7 +24,7 @@
         "children": []
       },
       {
-        "label": "リリース情報",
+        "label": "リリース",
         "id": "release_notes.md",
         "order": 3,
         "children": []
@@ -743,7 +743,7 @@
             ]
           },
           {
-            "label": "コレクションのフィールドを変更する",
+            "label": "コレクションフィールドの変更",
             "id": "alter-collection-field.md",
             "order": 16,
             "children": []
@@ -794,7 +794,7 @@
             "children": []
           },
           {
-            "label": "アップサートされるエンティティ",
+            "label": "Upsert エンティティ",
             "id": "upsert-entities.md",
             "order": 1,
             "children": []
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "関数チェーンを用いたハイブリッド検索の再ランク付け",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "XGBoost による再ランク付け",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "「関数チェーン」と「関数の再ランク付け」のいずれかを選択する",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "関数チェーンのリファレンス",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -1519,7 +1543,7 @@
             "children": []
           },
           {
-            "label": "強制マージ・コンパクション",
+            "label": "強制マージ・コンパクテーション",
             "id": "force-merge.md",
             "order": 2,
             "children": []
@@ -2658,7 +2682,7 @@
                 "children": []
               },
               {
-                "label": "Nomic",
+                "label": "ノミック",
                 "id": "embed-with-nomic.md",
                 "order": 11,
                 "children": []

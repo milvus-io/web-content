@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Penentuan Peringkat Ulang Pencarian Hibrida dengan Rantai Fungsi",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Melakukan pengurutan ulang dengan XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Pilih Antara Rantai Fungsi dan Fungsi Penataan Ulang",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Referensi Rantai Fungsi",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -1884,7 +1908,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "Melakukan deployment di AWS",
+                "label": "Lakukan penerapan di AWS",
                 "id": "eks.md",
                 "order": 1,
                 "children": []
@@ -2130,7 +2154,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Kluster Skala",
+            "label": "Kelompok Skala",
             "id": "scaleout.md",
             "order": 0,
             "children": []
@@ -2708,7 +2732,7 @@
                 "children": []
               },
               {
-                "label": "Enkoder Silang",
+                "label": "Encoder Silang",
                 "id": "rerankers-cross-encoder.md",
                 "order": 3,
                 "children": []
@@ -3424,7 +3448,7 @@
         "children": []
       },
       {
-        "label": "Gunakan AsyncMilvusClient dengan asyncio",
+        "label": "Gunakan AsyncMilvusClient bersama asyncio",
         "id": "use-async-milvus-client-with-asyncio.md",
         "order": 15,
         "children": []

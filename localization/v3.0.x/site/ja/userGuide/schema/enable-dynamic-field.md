@@ -65,6 +65,9 @@ summary: >-
 <li><p>Capturing metadata that varies by entity</p></li>
 <li><p>Supporting flexible filtering via indexes on specific dynamic field keys</p></li>
 </ul>
+<div class="alert note">
+<p>In <a href="/docs/ja/create-an-external-collection.md">external collections</a>, the dynamic field is available only when the collection uses the <code translate="no">milvus-table</code> format. In this case, the hidden <code translate="no">$meta</code> column is supplied by the source snapshot: enable the dynamic field on the external collection while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not declare the <code translate="no">$meta</code> field yourself. Creating an external collection with the dynamic field enabled in any other format, such as <code translate="no">parquet</code>, fails.</p>
+</div>
 <h2 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

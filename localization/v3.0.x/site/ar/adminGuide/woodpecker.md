@@ -164,7 +164,7 @@ summary: >-
 <p>ملاحظات:</p>
 <ul>
 <li>مع <code translate="no">minio</code> ، يشارك Woodpecker نفس تخزين الكائنات مع Milvus (MinIO/S3/GCS/OSS، إلخ).</li>
-<li>مع وضع "التخزين المباشر" ( <code translate="no">local</code>)، لا يُعد القرص المحلي ذو العقدة الواحدة مناسبًا إلا لوضع "المستقل" (Standalone). إذا كان بإمكان جميع البودات الوصول إلى نظام ملفات مشترك (مثل NFS)، فيمكن لوضع "العنقود" (Cluster) أيضًا استخدام وضع "التخزين المباشر" ( <code translate="no">local</code>).</li>
+<li>مع وضع "التخزين المباشر" ( <code translate="no">local</code>)، لا يُعد القرص المحلي ذو العقدة الواحدة مناسبًا إلا لوضع "المستقل" (Standalone). إذا كان بإمكان جميع الوحدات (pods) الوصول إلى نظام ملفات مشترك (مثل NFS)، فيمكن لوضع "العنقود" (Cluster) أيضًا استخدام وضع "التخزين المباشر" ( <code translate="no">local</code>).</li>
 <li><strong><code translate="no">service</code> يعمل هذا الوضع على تشغيل Woodpecker كخدمة منفصلة وقابلة للتوسع بشكل مستقل، وهو متاح فقط لعمليات النشر الموزعة/العنقودية.</strong> تستخدم عمليات النشر المستقلة الأوضاع المدمجة (<code translate="no">minio</code> أو <code translate="no">local</code>).</li>
 </ul>
 <h2 id="Object-storage-compatibility-for-storagetypeminio" class="common-anchor-header">توافق تخزين الكائنات مع <code translate="no">storage.type=minio</code><button data-href="#Object-storage-compatibility-for-storagetypeminio" class="anchor-icon" translate="no">
@@ -190,7 +190,7 @@ summary: >-
 <tbody>
 <tr><td>تخزين Azure Blob</td><td>مدعوم</td><td>يستخدم Azure SDK الأصلي.</td></tr>
 <tr><td>AWS S3</td><td>مدعوم</td><td>S3 الأصلي مع دعم كامل للكتابة المشروطة.</td></tr>
-<tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>مدعوم</td><td>دعم كامل للكتابة الشرطية لـ S3.</td></tr>
+<tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>مدعوم</td><td>دعم كامل للكتابة المشروطة لـ S3.</td></tr>
 <tr><td>Aliyun OSS</td><td>مدعوم</td><td>مدعوم من خلال واجهته المتوافقة مع S3.</td></tr>
 <tr><td>Tencent COS</td><td>مدعوم</td><td>مدعوم من خلال واجهته المتوافقة مع S3.</td></tr>
 <tr><td>Google Cloud Storage (GCS)</td><td>مدعوم</td><td>مدعوم من خلال وضع التوافق مع S3.</td></tr>
@@ -281,7 +281,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>ثم قم بالنشر باستخدام أحد الأمثلة التالية:</p>
 <p>– نشر الكتلة (الإعدادات الموصى بها مع تمكين Woodpecker و Streaming Node):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.5 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -289,7 +289,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– النشر المستقل (مع تمكين Woodpecker):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.5 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -312,7 +312,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>في Milvus 3.x، يستخدم النشر المستقل في Docker Woodpecker مع <strong>نظام الملفات المحلي</strong> كخلفية WAL <strong>بشكل افتراضي</strong> — ولا يلزم إجراء أي تكوين إضافي. اتبع <a href="/docs/ar/install_standalone-docker.md">إرشادات تشغيل Milvus في Docker</a>:</p>
+    </button></h3><p>في Milvus 3.x، يستخدم النشر المستقل في Docker Woodpecker مع <strong>نظام الملفات المحلي</strong> كخلفية WAL <strong>بشكل افتراضي</strong> — ولا يتطلب الأمر أي تكوين إضافي. اتبع <a href="/docs/ar/install_standalone-docker.md">إرشادات تشغيل Milvus في Docker</a>:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp
 curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh -o standalone_embed.sh
 bash standalone_embed.sh start
@@ -341,7 +341,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>اتبع <a href="/docs/ar/install_standalone-docker-compose.md">إرشادات تشغيل Milvus باستخدام Docker Compose</a>. مثال:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -379,13 +379,13 @@ docker restart milvus-standalone
 </div>
 <p>يُعد <strong>وضع خدمة</strong> Woodpecker إحدى ميزات <strong>Milvus 3.0</strong>. بالنسبة لعمليات النشر الموزعة/المجمعة، يمكنك تشغيل Woodpecker <strong>كخدمة مخصصة</strong> (pods منفصلة) بدلاً من تضمينه في عقدة البث عن طريق تعيين <code translate="no">streaming.woodpecker.embedded=false</code>:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.5 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.46 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يؤدي هذا إلى نشر Woodpecker كمجموعة StatefulSet مخصصة (<code translate="no">my-release-milvus-woodpecker</code> ، 4 نسخ متماثلة افتراضيًا) مدعومة بخدمة بدون واجهة مستخدم، ومجمعة عبر بروتوكول gossip على المنافذ <code translate="no">18080</code> (الخدمة)، و <code translate="no">17946</code> (gossip)، و <code translate="no">9091</code> (المقاييس)، مع استخدام MinIO كخلفية تخزين لها. تحتاج الخدمة إلى نصاب قانوني مكون من <strong>3</strong> عقد؛ ويحافظ الإعداد الافتراضي المكون من <strong>4</strong> نسخ متماثلة على النصاب القانوني مع تحمل تعطل عقدة واحدة، لذا لا تضبط <code translate="no">woodpecker.replicaCount</code> على أقل من 3. ثم تتضمن المجموعة مجموعة بودات <code translate="no">woodpecker</code> منفصلة:</p>
+<p>يؤدي هذا إلى نشر Woodpecker كمجموعة StatefulSet مخصصة (<code translate="no">my-release-milvus-woodpecker</code> ، 4 نسخ متماثلة افتراضيًا) مدعومة بخدمة بدون واجهة مستخدم، ومجمعة عبر بروتوكول gossip على المنافذ <code translate="no">18080</code> (الخدمة)، و <code translate="no">17946</code> (gossip)، و <code translate="no">9091</code> (المقاييس)، مع استخدام MinIO كخلفية تخزين لها. تحتاج الخدمة إلى نصاب قانوني مكون من <strong>3</strong> عقد؛ ويحافظ الإعداد الافتراضي المكون من <strong>4</strong> نسخ متماثلة على النصاب القانوني مع تحمل فشل عقدة واحدة، لذا لا تقم بتعيين <code translate="no">woodpecker.replicaCount</code> على أقل من 3. ثم تتضمن المجموعة مجموعة بودات <code translate="no">woodpecker</code> منفصلة:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -436,7 +436,7 @@ docker restart milvus-standalone
 <ul>
 <li>قم بزيادة القيم <code translate="no">logstore.segmentSyncPolicy.maxFlushSize</code> و <code translate="no">maxFlushThreads</code> للحصول على عمليات مسح أكبر وتوازي أعلى.</li>
 <li>اضبط <code translate="no">maxInterval</code> وفقًا لخصائص الوسائط (استبدل زمن الوصول بالإنتاجية مع تجميع أطول).</li>
-<li>بالنسبة لتخزين الكائنات، ضع في اعتبارك زيادة <code translate="no">segmentRollingPolicy.maxSize</code> لتقليل عمليات تبديل المقاطع.</li>
+<li>بالنسبة لتخزين الكائنات، ضع في اعتبارك زيادة <code translate="no">segmentRollingPolicy.maxSize</code> لتقليل تبديل المقاطع.</li>
 </ul></li>
 <li>جانب العميل/التطبيق
 <ul>
@@ -534,7 +534,7 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><p>Woodpecker هو WAL سحابي أصلي مصمم لتخزين الكائنات مع توازن بين معدل النقل والتكلفة وزمن الوصول. يعطي الوضع المدمج الخفيف الأولوية لتحسين التكلفة ومعدل النقل، حيث تتطلب معظم السيناريوهات كتابة البيانات في غضون وقت معين فقط بدلاً من المطالبة بزمن وصول منخفض لطلبات الكتابة الفردية. لذلك، يستخدم Woodpecker عمليات الكتابة المجمعة، بفواصل زمنية افتراضية تبلغ 10 مللي ثانية لخلفية تخزين نظام الملفات المحلي و200 مللي ثانية لخلفية التخزين من نوع MinIO. أثناء عمليات الكتابة البطيئة، يساوي زمن الوصول الأقصى الفاصل الزمني مضافًا إليه وقت التفريغ.</p>
-<p>لاحظ أن الإدراج المجمّع لا يتم تشغيله فقط بواسطة الفواصل الزمنية، بل أيضًا بحجم الدفعة، الذي يبلغ 2 ميغابايت افتراضيًا.</p>
+<p>لاحظ أن الإدراج المجمّع لا يتم تشغيله بالفترات الزمنية فحسب، بل بحجم الدفعة أيضًا، والذي يبلغ 2 ميغابايت بشكل افتراضي.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">وضع الخدمة (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -608,7 +608,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.24–v2.6.25</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">الإصدار الأول</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.25/pkg/go.mod">الإصدار الأخير</a></td></tr>
 </tbody>
 </table>
-<p>الإصدارات مثل <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> هي إصدارات زائفة في لغة Go تحدد التزامًا معينًا في Woodpecker. يتم الاحتفاظ بها بالكامل في جدول الوضع المدمج لتمييز تحديثات التبعيات بين إصدارات تصحيحات Milvus.</p>
+<p>الإصدارات مثل <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> هي إصدارات زائفة في لغة Go تحدد التزامًا معينًا في Woodpecker. يتم الاحتفاظ بها بالكامل في جدول الوضع المدمج لتمييز تحديثات التبعية بين إصدارات تصحيحات Milvus.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">وضع الخدمة (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -659,10 +659,10 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><th>سلسلة Milvus</th><th>أحدث إصدار مستقر من Milvus</th><th>مكتبة/عميل Woodpecker المرفق</th><th>علامة صورة الخدمة الموصى بها</th></tr>
 </thead>
 <tbody>
-<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">الإصدار 2.6.25</a></td><td><code translate="no">v0.1.44</code> (مضمنة)</td><td>غير قابل للتطبيق</td></tr>
+<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">v2.6.25</a></td><td><code translate="no">v0.1.44</code> (مضمنة)</td><td>غير قابل للتطبيق</td></tr>
 <tr><td>3.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.3">الإصدار 3.0.3</a></td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td></tr>
 </tbody>
 </table>
-<p>نوصي بالترقية إلى <strong>أحدث إصدار تصحيح مستقر في سلسلة إصدارات Milvus التي اخترتها</strong> للحصول على أحدث الإصلاحات، بما في ذلك تحديثات مكتبة Woodpecker المدمجة. بالنسبة للإصدارات الأحدث، تحقق من <a href="https://github.com/milvus-io/milvus/releases">إصدارات Milvus</a> و <code translate="no">pkg/go.mod</code> للإصدار المستهدف؛ تصف الجداول أعلاه الإصدارات المتاحة في التاريخ المذكور.</p>
+<p>نوصي بالترقية إلى <strong>أحدث إصدار تصحيح مستقر في سلسلة إصدارات Milvus التي اخترتها</strong> للحصول على أحدث الإصلاحات، بما في ذلك تحديثات مكتبة Woodpecker المدمجة. بالنسبة للإصدارات الأحدث، تحقق من <a href="https://github.com/milvus-io/milvus/releases">إصدارات Milvus</a> و <code translate="no">pkg/go.mod</code> الخاص بالإصدار المستهدف؛ تصف الجداول أعلاه الإصدارات المتاحة في التاريخ المذكور.</p>
 <p>بالنسبة <strong>لوضع خدمة Woodpecker،</strong> نوصي <strong>باستخدام Milvus 3.0.3 أو أحدث مع Woodpecker v0.1.46 أو أحدث</strong>. عند ترقية Milvus في وضع الخدمة، قم أيضًا بتحديث صورة خادم Woodpecker التي تم نشرها بشكل منفصل إلى الإصدار الموصى به المقابل.</p>
 <p>للاطلاع على إجراءات الترقية، راجع <a href="/docs/ar/upgrade_milvus_cluster-helm.md">«ترقية مجموعة Milvus باستخدام Helm</a>» أو <a href="/docs/ar/upgrade_milvus_cluster-operator.md">«ترقية مجموعة Milvus باستخدام Milvus Operator</a>» أو <a href="/docs/ar/upgrade_milvus_standalone-docker.md">«ترقية Milvus المستقل باستخدام Docker Compose</a>».</p>

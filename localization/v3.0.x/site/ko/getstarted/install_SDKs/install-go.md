@@ -54,7 +54,7 @@ title: Milvus Go SDK 설치
         ></path>
       </svg>
     </button></h2><p><code translate="no">go get</code> 를 통해 Milvus Go SDK 및 종속성을 설치하십시오.</p>
-<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.0
+<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.1
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -103,7 +103,7 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Snapshots become immutable after creation.</li>
-<li>You can restore a snapshot only to a new collection within the same cluster as the original.</li>
+<li>A snapshot can be restored only to a new collection that does not exist yet. Within a cluster, a snapshot restores only alongside its source storage; to move a snapshot to other storage or another cluster, export it first and restore the exported bundle (see <a href="/docs/manage-snapshots.md">Manage Snapshots</a>).</li>
 <li>Restored collections retain the same schema, number of shards, and partition count.</li>
 <li>Restored historical data may conflict with TTL policies. You are advised to disable TTL or adjust TTL settings before creating snapshots.</li>
 <li>To use a snapshot as a <code translate="no">milvus-table</code> external source, the source snapshot must come from a normal StorageV3 Milvus collection. Snapshots of external collections are not supported as <code translate="no">milvus-table</code> sources.</li>
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/manage-snapshots.md">Manage Snapshots</a> — create, list, describe, pin, restore, and delete snapshots.</li>
+<li><a href="/docs/manage-snapshots.md">Manage Snapshots</a> — create, list, describe, pin, restore, export, and delete snapshots.</li>
 <li><a href="/docs/snapshot-use-cases.md">Snapshot Use Cases</a> — common patterns and workflows.</li>
 <li><a href="/docs/milvus_backup_overview.md">Milvus Backup</a> — long-term backup and restore across clusters.</li>
 </ul>

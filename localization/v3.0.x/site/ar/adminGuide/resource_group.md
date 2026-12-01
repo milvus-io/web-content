@@ -70,7 +70,7 @@ title: إدارة مجموعات الموارد
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>باستثناء الحالات التالية:</p>
 <ul>
-<li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus غير كافٍ، أي <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> ، ستكون هناك دائمًا مجموعات موارد تفتقر إلى عدد كافٍ من عقد الاستعلام.</li>
+<li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus غير كافٍ، أي عندما يكون عدد عقد الاستعلام ( <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>)، ستكون هناك دائمًا مجموعات موارد تفتقر إلى عدد كافٍ من عقد الاستعلام.</li>
 <li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus زائدًا، أي <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code> ، فسيتم دائمًا وضع عقد الاستعلام الزائدة في <strong>__default_resource_group</strong> أولاً.</li>
 </ul>
 <p>وبالطبع، إذا تغير عدد عقد الاستعلام (QueryNodes) في المجموعة، فسيحاول Milvus باستمرار التكيف لتلبية الشروط النهائية. لذلك، يمكنك أولاً تطبيق تغييرات تكوين مجموعة الموارد ثم إجراء توسيع نطاق عقد الاستعلام (QueryNode).</p>
@@ -90,7 +90,7 @@ title: إدارة مجموعات الموارد
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>جميع أمثلة الكود في هذه الصفحة مكتوبة بلغة PyMilvus 3.0.3. قم بترقية إصدار PyMilvus المثبت لديك قبل تشغيلها.</p>
+<p>جميع أمثلة الكود في هذه الصفحة مكتوبة بلغة PyMilvus 3.0.4. قم بترقية إصدار PyMilvus المثبت لديك قبل تشغيلها.</p>
 </div>
 <ol>
 <li><p>إنشاء مجموعة موارد.</p>
@@ -234,7 +234,7 @@ except Exception:
     </button></h2><p>حاليًا، لا يمكن لـ Milvus توسيع نطاقه أو تقليصه بشكل مستقل في البيئات السحابية الأصلية. ومع ذلك، باستخدام <strong>واجهة برمجة تطبيقات مجموعة الموارد التصريحية (Declarative Resource Group API)</strong> بالاقتران مع تنسيق الحاويات، يمكن لـ Milvus تحقيق عزل الموارد وإدارتها بسهولة لعقد الاستعلام (QueryNodes).
 فيما يلي ممارسة جيدة لإدارة عقد الاستعلام (QueryNodes) في بيئة سحابية:</p>
 <ol>
-<li><p>بشكل افتراضي، يقوم Milvus بإنشاء <strong>__default_resource_group</strong>. لا يمكن حذف مجموعة الموارد هذه، كما أنها تعمل كمجموعة الموارد الافتراضية للتحميل لجميع المجموعات، ويتم تخصيص عقد الاستعلام الزائدة لها دائمًا. لذلك، يمكننا إنشاء مجموعة موارد معلقة لاحتواء موارد «QueryNode» غير المستخدمة، مما يمنع احتلال موارد «QueryNode» من قبل مجموعة <strong> الموارد __default_resource_group</strong>.</p>
+<li><p>بشكل افتراضي، يقوم Milvus بإنشاء <strong>__default_resource_group</strong>. لا يمكن حذف مجموعة الموارد هذه، كما أنها تعمل كمجموعة الموارد الافتراضية للتحميل لجميع المجموعات، ويتم دائمًا تخصيص عقد الاستعلام الزائدة لها. لذلك، يمكننا إنشاء مجموعة موارد معلقة لاحتواء موارد «QueryNode» غير المستخدمة، مما يمنع احتلال موارد «QueryNode» من قبل مجموعة <strong> الموارد __default_resource_group</strong>.</p>
 <p>بالإضافة إلى ذلك، إذا طبقنا القيد <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> بصرامة، يمكننا التحكم بدقة في تخصيص عقد الاستعلام (QueryNodes) في المجموعة. لنفترض أن هناك حاليًا عقدة استعلام واحدة فقط في المجموعة، ثم نقوم بتهيئة المجموعة.
 فيما يلي مثال على الإعداد:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -272,7 +272,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>باستخدام الكود المثال أعلاه، نقوم بإنشاء مجموعة موارد باسم <strong>__pending_nodes</strong> لتخزين عقد QueryNode الإضافية. كما نقوم بإنشاء مجموعتي موارد خاصتين بالمستخدمين باسم <strong>rg1</strong> و <strong>rg2</strong>. بالإضافة إلى ذلك، نضمن أن تعطي مجموعة الموارد الأخرى الأولوية لاستعادة عقد QueryNode المفقودة أو الزائدة عن الحاجة من <strong>__pending_nodes</strong>.</p></li>
+<p>باستخدام الكود المثال أعلاه، نقوم بإنشاء مجموعة موارد باسم <strong>__pending_nodes</strong> لتخزين عقد QueryNode الإضافية. كما نقوم بإنشاء مجموعتي موارد خاصتين بالمستخدمين باسم <strong>rg1</strong> و <strong>rg2</strong>. بالإضافة إلى ذلك، نضمن أن تعطي مجموعة الموارد الأخرى الأولوية لاستعادة عقد QueryNode المفقودة أو الزائدة من <strong>__pending_nodes</strong>.</p></li>
 <li><p>توسيع نطاق المجموعة</p>
 <p>بافتراض أن لدينا دالة التوسع التالية:</p>
 <pre><code translate="no" class="language-python">

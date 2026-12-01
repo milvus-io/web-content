@@ -34,7 +34,7 @@ title: RocksMQ
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>僅限獨立模式</strong>— Milvus 分散式（叢集）<strong>不</strong>支援 RocksMQ。請參閱<a href="/docs/zh-hant/mqtype-overview.md#Supported-message-queues">訊息佇列相容性對照表</a>。</li>
+<li><strong>僅限獨立執行模式</strong>— Milvus 分散式（叢集）<strong>不</strong>支援 RocksMQ。請參閱<a href="/docs/zh-hant/mqtype-overview.md#Supported-message-queues">訊息佇列支援對照表</a>。</li>
 <li>RocksMQ 隨 Milvus 一併提供，因此無需另行安裝。</li>
 <li>在較早的 Milvus 版本中，它曾是預設的獨立執行模式訊息佇列，但在 Milvus 3.x 中已被內建的 Woodpecker 所取代。</li>
 </ul>
@@ -85,7 +85,7 @@ EOF
 bash standalone_embed.sh restart
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-以這種方式切換<code translate="no">mq.type</code> 是針對<b>全新</b>實例（尚未建立任何集合）而設計的。若要變更已存有資料的實例之訊息佇列，請改為遵循<a href="/docs/zh-hant/switch-rocksmq-woodpecker.md">切換程序</a>。
+以這種方式切換<code translate="no">mq.type</code> 是針對<b>全新</b>實例（尚未建立任何集合）。若要變更已存有資料的實例之訊息佇列，請改為遵循<a href="/docs/zh-hant/switch-rocksmq-woodpecker.md">切換程序</a>。
 </div>
 <h3 id="Configure" class="common-anchor-header">設定<button data-href="#Configure" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -150,8 +150,8 @@ bash standalone_embed.sh delete
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>從 2.5.x 升級至 2.6.x：</strong> <strong>訊息佇列限制</strong>：升級至 Milvus v3.0.5 時，您必須維持當前的訊息佇列選擇。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。
-由於 2.6.x 將獨立執行模式的預設值變更為 Woodpecker，若您希望繼續使用 RocksMQ，請<strong>在升級前於</strong> <code translate="no">user.yaml</code> 中將<code translate="no">mq.type: rocksmq</code> 鎖定為固定值。</li>
+<li><strong>從 2.5.x 升級至 2.6.x：</strong> <strong>訊息佇列限制</strong>：升級至 Milvus v3.0.7 時，您必須維持當前的訊息佇列選擇。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。
+由於 2.6.x 將獨立執行模式的預設值變更為 Woodpecker，若您希望保留 RocksMQ，請<strong>在升級前於</strong> <code translate="no">user.yaml</code> 中將<code translate="no">mq.type: rocksmq</code> 固定為預設值。</li>
 <li>若要變更正在運作的實例所使用的訊息佇列，請參閱<a href="/docs/zh-hant/switch-rocksmq-woodpecker.md">《從 RocksMQ 切換至 Woodpecker</a>》。</li>
 </ul>
 <h2 id="Whats-next" class="common-anchor-header">接下來<button data-href="#Whats-next" class="anchor-icon" translate="no">

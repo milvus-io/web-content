@@ -60,7 +60,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
 </ul></li>
 <li>Milvusシステムの稼働中は、メッセージストレージを変更することはできません。</li>
 <li>Kafka 2.x または 3.x バージョンのみがサポートされています。</li>
-<li><strong>アップグレードの制限事項</strong>：<strong>メッセージキューの制限事項</strong>：Milvus v3.0.5 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへの切り替えはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</li>
+<li><strong>アップグレードに関する制限事項</strong>：<strong>メッセージキューの制限事項</strong>：Milvus v3.0.7 へのアップグレード時には、現在のメッセージキューの選択を維持する必要があります。アップグレード中に異なるメッセージキューシステムへの切り替えはサポートされていません。メッセージキューシステムの変更機能は、将来のバージョンで提供される予定です。</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">RocksMQ の設定<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -79,7 +79,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
       </svg>
     </button></h2><p>RocksMQは、2.5.xまでのMilvusスタンドアロンにおけるデフォルトのメッセージストレージでした（2.6.xからはWoodpeckerに置き換えられました）。</p>
 <div class="alert note">
-<p>現在、Milvus Operator を使用する場合に限り、Milvus スタンドアロンのメッセージストレージとして RocksMQ を設定できます。</p>
+<p>現在、Milvus Operator を使用する場合にのみ、Milvus スタンドアロンのメッセージストレージとして RocksMQ を設定できます。</p>
 </div>
 <h4 id="Example" class="common-anchor-header">例</h4><p>以下の例は、RocksMQ サービスを設定するものです。</p>
 <pre><code translate="no" class="language-YAML"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
@@ -164,7 +164,7 @@ summary: Milvus Operator を使用してメッセージストレージを設定�
     </button></h3><p><code translate="no">external</code> は、外部のPulsarサービスを使用することを示します。
 外部のPulsarサービスを設定するために使用されるフィールドは次のとおりです：</p>
 <ul>
-<li><code translate="no">external</code>:  「<code translate="no">true</code> 」の値は、Milvusが外部Pulsarサービスを使用することを示します。</li>
+<li><code translate="no">external</code>: 「<code translate="no">true</code> 」の値は、Milvusが外部Pulsarサービスを使用することを示します。</li>
 <li><code translate="no">endpoints</code>: Pulsarのエンドポイント。</li>
 </ul>
 <h4 id="Example" class="common-anchor-header">例</h4><p>以下の例は、外部Pulsarサービスを設定するものです。</p>

@@ -689,219 +689,115 @@ schema.StructFields.Add(chunks);
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
-```python
-from pymilvus import MilvusClient, DataType
-<p>client = MilvusClient(
-uri="http://localhost:19530",
-token="root:Milvus",
-)</p>
-<p>schema = client.create_schema(
-auto_id=False,
-enable_dynamic_field=False,
-)</p>
-<h1 id="Collection-level-fields" class="common-anchor-header">Collection-level fields.<button data-href="#Collection-level-fields" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>schema.add_field(
-field_name="doc_id",
-datatype=DataType.INT64,
-is_primary=True,
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
+
+client = MilvusClient(
+    uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    token=<span class="hljs-string">&quot;root:Milvus&quot;</span>,
+)
+
+schema = client.create_schema(
+    auto_id=<span class="hljs-literal">False</span>,
+    enable_dynamic_field=<span class="hljs-literal">False</span>,
+)
+
+<span class="hljs-comment"># Collection-level fields.</span>
+schema.add_field(
+    field_name=<span class="hljs-string">&quot;doc_id&quot;</span>,
+    datatype=DataType.INT64,
+    is_primary=<span class="hljs-literal">True</span>,
 )
 schema.add_field(
-field_name="title",
-datatype=DataType.VARCHAR,
-max_length=512,
+    field_name=<span class="hljs-string">&quot;title&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">512</span>,
 )
 schema.add_field(
-field_name="category",
-datatype=DataType.VARCHAR,
-max_length=128,
+    field_name=<span class="hljs-string">&quot;category&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">128</span>,
 )
 schema.add_field(
-field_name="title_vector",
-datatype=DataType.FLOAT_VECTOR,
-dim=4,
-)</p>
-<h1 id="Struct-schema-used-by-each-element-in-the-StructArray-field" class="common-anchor-header">Struct schema used by each element in the StructArray field.<button data-href="#Struct-schema-used-by-each-element-in-the-StructArray-field" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>chunk_schema = client.create_struct_field_schema()
+    field_name=<span class="hljs-string">&quot;title_vector&quot;</span>,
+    datatype=DataType.FLOAT_VECTOR,
+    dim=<span class="hljs-number">4</span>,
+)
+
+<span class="hljs-comment"># Struct schema used by each element in the StructArray field.</span>
+chunk_schema = client.create_struct_field_schema()
 chunk_schema.add_field(
-field_name="text",
-datatype=DataType.VARCHAR,
-max_length=65535,
+    field_name=<span class="hljs-string">&quot;text&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">65535</span>,
 )
 chunk_schema.add_field(
-field_name="section",
-datatype=DataType.VARCHAR,
-max_length=128,
+    field_name=<span class="hljs-string">&quot;section&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">128</span>,
 )
 chunk_schema.add_field(
-field_name="page",
-datatype=DataType.INT64,
+    field_name=<span class="hljs-string">&quot;page&quot;</span>,
+    datatype=DataType.INT64,
 )
 chunk_schema.add_field(
-field_name="quality_score",
-datatype=DataType.FLOAT,
+    field_name=<span class="hljs-string">&quot;quality_score&quot;</span>,
+    datatype=DataType.FLOAT,
 )
 chunk_schema.add_field(
-field_name="has_code",
-datatype=DataType.BOOL,
-)</p>
-<h1 id="Vector-subfield-for-EmbeddingList-search" class="common-anchor-header">Vector subfield for EmbeddingList search.<button data-href="#Vector-subfield-for-EmbeddingList-search" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>chunk_schema.add_field(
-field_name="emb_list_vector",
-datatype=DataType.FLOAT_VECTOR,
-dim=4,
-)</p>
-<h1 id="Vector-subfield-for-element-level-search" class="common-anchor-header">Vector subfield for element-level search.<button data-href="#Vector-subfield-for-element-level-search" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>chunk_schema.add_field(
-field_name="emb",
-datatype=DataType.FLOAT_VECTOR,
-dim=4,
-)</p>
-<h1 id="An-element-nullable-scalar-subfield" class="common-anchor-header">An element-nullable scalar subfield.<button data-href="#An-element-nullable-scalar-subfield" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>chunk_schema.add_field(
-field_name="lang",
-datatype=DataType.VARCHAR,
-max_length=16,
-nullable=True,
-)</p>
-<h1 id="An-element-nullable-array-subfield-nullableTrue-allows-a-null-inner" class="common-anchor-header">An element-nullable array subfield: nullable=True allows a null inner<button data-href="#An-element-nullable-array-subfield-nullableTrue-allows-a-null-inner" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><h1 id="array-and-elementnullableTrue-allows-null-values-inside-the-inner-array" class="common-anchor-header">array and element_nullable=True allows null values inside the inner array.<button data-href="#array-and-elementnullableTrue-allows-null-values-inside-the-inner-array" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>chunk_schema.add_field(
-field_name="tags",
-datatype=DataType.ARRAY,
-element_type=DataType.VARCHAR,
-max_capacity=16,
-max_length=64,
-nullable=True,
-element_nullable=True,
-)</p>
-<h1 id="Add-the-StructArray-field-nullableTrue-applies-to-the-whole-field" class="common-anchor-header">Add the StructArray field. nullable=True applies to the whole field.<button data-href="#Add-the-StructArray-field-nullableTrue-applies-to-the-whole-field" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h1><p>schema.add_field(
-field_name="chunks",
-datatype=DataType.ARRAY,
-element_type=DataType.STRUCT,
-struct_schema=chunk_schema,
-max_capacity=1000,
-nullable=True,
-)</p>
-<p>client.create_collection(
-collection_name="tech_articles",
-schema=schema,
-)</p>
-<pre><code translate="no">
-```go
-<span class="hljs-keyword">import</span> (
+    field_name=<span class="hljs-string">&quot;has_code&quot;</span>,
+    datatype=DataType.BOOL,
+)
+
+<span class="hljs-comment"># Vector subfield for EmbeddingList search.</span>
+chunk_schema.add_field(
+    field_name=<span class="hljs-string">&quot;emb_list_vector&quot;</span>,
+    datatype=DataType.FLOAT_VECTOR,
+    dim=<span class="hljs-number">4</span>,
+)
+
+<span class="hljs-comment"># Vector subfield for element-level search.</span>
+chunk_schema.add_field(
+    field_name=<span class="hljs-string">&quot;emb&quot;</span>,
+    datatype=DataType.FLOAT_VECTOR,
+    dim=<span class="hljs-number">4</span>,
+)
+
+<span class="hljs-comment"># An element-nullable scalar subfield.</span>
+chunk_schema.add_field(
+    field_name=<span class="hljs-string">&quot;lang&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">16</span>,
+    nullable=<span class="hljs-literal">True</span>,
+)
+
+<span class="hljs-comment"># An element-nullable array subfield: nullable=True allows a null inner</span>
+<span class="hljs-comment"># array and element_nullable=True allows null values inside the inner array.</span>
+chunk_schema.add_field(
+    field_name=<span class="hljs-string">&quot;tags&quot;</span>,
+    datatype=DataType.ARRAY,
+    element_type=DataType.VARCHAR,
+    max_capacity=<span class="hljs-number">16</span>,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+    element_nullable=<span class="hljs-literal">True</span>,
+)
+
+<span class="hljs-comment"># Add the StructArray field. nullable=True applies to the whole field.</span>
+schema.add_field(
+    field_name=<span class="hljs-string">&quot;chunks&quot;</span>,
+    datatype=DataType.ARRAY,
+    element_type=DataType.STRUCT,
+    struct_schema=chunk_schema,
+    max_capacity=<span class="hljs-number">1000</span>,
+    nullable=<span class="hljs-literal">True</span>,
+)
+
+client.create_collection(
+    collection_name=<span class="hljs-string">&quot;tech_articles&quot;</span>,
+    schema=schema,
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
@@ -915,7 +811,7 @@ cli, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
 })
-<span class="hljs-keyword">if</span> err != nil {
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err)
     <span class="hljs-keyword">return</span>
 }
@@ -996,7 +892,7 @@ schema.WithField(entity.NewField().
         WithStructSchema(chunkSchema))
 
 err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span class="hljs-string">&quot;tech_articles&quot;</span>, schema))
-<span class="hljs-keyword">if</span> err != nil {
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err)
     <span class="hljs-keyword">return</span>
 }
@@ -1601,6 +1497,126 @@ schema.StructFields.Add(chunks);
 <div class="alert note">
 <p>NULL applies to the whole StructArray field. Do not configure individual Struct subfields as row-level nullable independently. When supplying a valid StructArray value, do not mix null subfield arrays with valid subfield arrays. A Struct element itself cannot be null. Starting in Milvus 3.0.6, element-nullable subfields can hold null values in individual Struct elements; see <a href="#allow-null-values-in-struct-elements--milvus-306">Allow null values in Struct elements</a>. For details, see <a href="/docs/zh/structarray-limits.md">StructArray Limits</a>.</p>
 </div>
+<h2 id="Use-a-StructArray-field-in-an-external-collection" class="common-anchor-header">Use a StructArray field in an external collection<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.7</span><button data-href="#Use-a-StructArray-field-in-an-external-collection" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>External collections can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. Unlike managed collections, an external StructArray field maps to a source column through <code translate="no">external_field</code>, with the following rules:</p>
+<ul>
+<li>Every StructArray field in an external collection must set <code translate="no">external_field</code> to the source column that stores the Struct payload. This applies to all external formats, such as <code translate="no">parquet</code>, <code translate="no">lance-table</code>, <code translate="no">vortex</code>, <code translate="no">iceberg-table</code>, and <code translate="no">milvus-table</code>. Collection creation fails if the mapping is missing.</li>
+<li>The parent can be renamed: the Milvus field name may differ from the source column named in <code translate="no">external_field</code>.</li>
+<li>Subfields select same-named children under the mapped source column. Selecting a subset of the source children is allowed. Subfield renaming is not supported: each subfield reads the source child with the same name.</li>
+<li>Subfields that hold vector arrays use <code translate="no">ArrayOfVector</code> element types; scalar subfields use the corresponding data type.</li>
+</ul>
+<p>The source column can store either a single Struct object or a list of Struct objects. Milvus reads it into StructArray rows as follows:</p>
+<table>
+<thead>
+<tr><th>Source value</th><th>StructArray row</th></tr>
+</thead>
+<tbody>
+<tr><td>Non-null Struct object</td><td>One-element array</td></tr>
+<tr><td>Null Struct object</td><td>Null row</td></tr>
+<tr><td>Non-null list of Struct objects</td><td>Array with the same element order</td></tr>
+<tr><td>Empty list</td><td>Empty non-null array</td></tr>
+<tr><td>Null list</td><td>Null row</td></tr>
+</tbody>
+</table>
+<p>A null Struct object inside a non-null list is invalid and fails the refresh. Subfield nullability follows the subfield contract described in <a href="/docs/zh/structarray-limits.md">StructArray Limits</a>: a null subfield value is allowed only where the subfield is declared nullable.</p>
+<p>The following example exposes a <code translate="no">clips</code> StructArray field that maps to a source column also named <code translate="no">clips</code>.</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
+
+client = MilvusClient(
+    uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    token=<span class="hljs-string">&quot;root:Milvus&quot;</span>,
+)
+
+schema = client.create_schema()
+
+schema.add_field(
+    field_name=<span class="hljs-string">&quot;product_id&quot;</span>,
+    datatype=DataType.INT64,
+<span class="highlighted-wrapper-line">    external_field=<span class="hljs-string">&quot;id&quot;</span>,</span>
+)
+schema.add_field(
+    field_name=<span class="hljs-string">&quot;embedding&quot;</span>,
+    datatype=DataType.FLOAT_VECTOR,
+    dim=<span class="hljs-number">768</span>,
+    external_field=<span class="hljs-string">&quot;vector&quot;</span>,
+)
+
+<span class="highlighted-comment-line">clips_schema = client.create_struct_field_schema(nullable=<span class="hljs-literal">True</span>, external_field=<span class="hljs-string">&quot;clips&quot;</span>)</span>
+<span class="highlighted-comment-line">clips_schema.add_field(<span class="hljs-string">&quot;score&quot;</span>, DataType.INT64, nullable=<span class="hljs-literal">True</span>)</span>
+<span class="highlighted-comment-line">clips_schema.add_field(<span class="hljs-string">&quot;tag&quot;</span>, DataType.VARCHAR, max_length=<span class="hljs-number">512</span>, nullable=<span class="hljs-literal">True</span>)</span>
+<span class="highlighted-comment-line">schema.add_field(</span>
+<span class="highlighted-comment-line">    field_name=<span class="hljs-string">&quot;clips&quot;</span>,</span>
+<span class="highlighted-comment-line">    datatype=DataType.ARRAY,</span>
+<span class="highlighted-comment-line">    element_type=DataType.STRUCT,</span>
+<span class="highlighted-comment-line">    max_capacity=<span class="hljs-number">1000</span>,</span>
+<span class="highlighted-comment-line">    nullable=<span class="hljs-literal">True</span>,</span>
+<span class="highlighted-comment-line">    external_field=<span class="hljs-string">&quot;clips&quot;</span>,</span>
+<span class="highlighted-comment-line">    struct_schema=clips_schema,</span>
+<span class="highlighted-comment-line">)</span>
+
+schema.external_source = <span class="hljs-string">&quot;s3://s3.&lt;region-id&gt;.amazonaws.com/&lt;bucket&gt;/videos/&quot;</span>
+schema.external_spec = <span class="hljs-string">&#x27;&#x27;&#x27;{
+    &quot;format&quot;: &quot;parquet&quot;,
+    &quot;extfs&quot;: {
+        &quot;cloud_provider&quot;: &quot;aws&quot;,
+        &quot;region&quot;: &quot;us-west-2&quot;,
+        &quot;use_iam&quot;: &quot;true&quot;
+    }
+}&#x27;&#x27;&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/create&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;video_clips&quot;,
+    &quot;schema&quot;: {
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;product_id&quot;, &quot;dataType&quot;: &quot;Int64&quot;, &quot;externalField&quot;: &quot;id&quot;},
+            {&quot;fieldName&quot;: &quot;embedding&quot;, &quot;dataType&quot;: &quot;FloatVector&quot;, &quot;externalField&quot;: &quot;vector&quot;, &quot;elementTypeParams&quot;: {&quot;dim&quot;: &quot;768&quot;}}
+        ],
+        &quot;structFields&quot;: [
+            {
+                &quot;fieldName&quot;: &quot;clips&quot;,
+                &quot;externalField&quot;: &quot;clips&quot;,
+                &quot;nullable&quot;: true,
+                &quot;fields&quot;: [
+                    {&quot;fieldName&quot;: &quot;score&quot;, &quot;dataType&quot;: &quot;Array&quot;, &quot;elementDataType&quot;: &quot;Int64&quot;, &quot;elementNullable&quot;: true},
+                    {&quot;fieldName&quot;: &quot;tag&quot;, &quot;dataType&quot;: &quot;Array&quot;, &quot;elementDataType&quot;: &quot;VarChar&quot;, &quot;elementNullable&quot;: true, &quot;elementTypeParams&quot;: {&quot;max_length&quot;: &quot;512&quot;}}
+                ]
+            }
+        ],
+        &quot;externalSource&quot;: &quot;s3://s3.&lt;region-id&gt;.amazonaws.com/&lt;bucket&gt;/videos/&quot;,
+        &quot;externalSpec&quot;: &quot;{\&quot;format\&quot;: \&quot;parquet\&quot;, \&quot;extfs\&quot;: {\&quot;cloud_provider\&quot;: \&quot;aws\&quot;, \&quot;region\&quot;: \&quot;us-west-2\&quot;, \&quot;use_iam\&quot;: \&quot;true\&quot;}}&quot;
+    }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>In the cURL example, a scalar subfield is declared as <code translate="no">Array</code> of the scalar type over the RESTful API, and <code translate="no">elementNullable</code> declares whether a null value is allowed in an individual Struct element.</li>
+<li>Subfield paths, such as <code translate="no">clips[score]</code>, are resolved automatically. When you query the collection, the StructArray field is returned as an array of objects, and a null source value is returned as <code translate="no">null</code>.</li>
+</ul>
+</div>
+<p>For a <code translate="no">milvus-table</code> external collection, the StructArray parent definition must match the source snapshot schema, while the selected subfields can be a subset of the source children. For details, see <a href="/docs/zh/snapshot-use-cases.md">Expose snapshot data as an external collection</a>.</p>
+<p>After the collection is created, create indexes and refresh it as described in <a href="/docs/zh/create-an-external-collection.md">Create an External Collection</a>. To expose additional source fields later, see <a href="/docs/zh/alter-external-collection-schema.md">Alter External Collection Schema</a>.</p>
 <h2 id="Add-a-StructArray-field-to-an-existing-collection" class="common-anchor-header">Add a StructArray field to an existing collection<button data-href="#Add-a-StructArray-field-to-an-existing-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1875,15 +1891,14 @@ addedChunkSchema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<s
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
-```python
-client.add_collection_field(
-    collection_name="tech_articles",
-    field_name="chunks[lang]",
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;tech_articles&quot;</span>,
+    field_name=<span class="hljs-string">&quot;chunks[lang]&quot;</span>,
     data_type=DataType.VARCHAR,
-    max_length=16,
-    nullable=True,
+    max_length=<span class="hljs-number">16</span>,
+    nullable=<span class="hljs-literal">True</span>,
 )
-```
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go">err = cli.AddCollectionField(ctx, milvusclient.NewAddCollectionFieldOption(<span class="hljs-string">&quot;tech_articles&quot;</span>,
         entity.NewField().
                 WithName(<span class="hljs-string">&quot;chunks[lang]&quot;</span>).
@@ -2220,12 +2235,11 @@ curl --request POST \
     <a href="#go">Go</a>
     <a href="#bash">cURL</a>
 </div>
-```python
-client.drop_collection_field(
-    collection_name="tech_articles",
-    field_name="chunks[lang]",
+<pre><code translate="no" class="language-python">client.drop_collection_field(
+    collection_name=<span class="hljs-string">&quot;tech_articles&quot;</span>,
+    field_name=<span class="hljs-string">&quot;chunks[lang]&quot;</span>,
 )
-```
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go">err = cli.DropCollectionField(ctx, milvusclient.NewDropCollectionFieldOption(<span class="hljs-string">&quot;tech_articles&quot;</span>, <span class="hljs-string">&quot;chunks[lang]&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err)

@@ -24,7 +24,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Eine externe Sammlung ist eine Art der Datensammlung in Milvus, die auf Daten aus externen Speichersystemen oder Datenbanktabellen wie AWS S3 und Iceberg zugreift, ohne diese in Milvus zu kopieren. Sie fungiert als Abfrageebene über Data Lakes und gewährleistet gleichzeitig die Kompatibilität mit den Milvus-Abfrage-Schnittstellen.</p>
+    </button></h1><p>Eine externe Sammlung ist eine Art der Datensammlung in Milvus, die auf Daten aus externen Speichersystemen oder Datenbanktabellen wie AWS S3 und Iceberg zugreift, ohne diese in Milvus zu kopieren. Sie fungiert als Abfrageebene über Data Lakes und gewährleistet gleichzeitig die Kompatibilität mit den Abfrage-Schnittstellen von Milvus.</p>
 <div class="alert note">
 <p>Für diese Funktion ist Storage V3 erforderlich. Anweisungen zur Aktivierung und Hinweise zur Kompatibilität finden Sie unter <a href="/docs/de/storage-v3.md">Storage V3</a>.</p>
 </div>
@@ -75,7 +75,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wie beim Erstellen einer verwalteten Sammlung müssen Sie auch vor dem Erstellen einer externen Sammlung ein Schema erstellen. Das Schema unterscheidet sich jedoch geringfügig von dem einer verwalteten Sammlung.</p>
+    </button></h2><p>Genau wie beim Erstellen einer verwalteten Sammlung müssen Sie auch vor dem Erstellen einer externen Sammlung ein Schema erstellen. Das Schema unterscheidet sich jedoch geringfügig von dem einer verwalteten Sammlung.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -445,7 +445,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.role_arn</code></p></td>
-     <td><p>IAM-Rollen-ARN, die vom Bucket-Besitzer bereitgestellt wurde.</p></td>
+     <td><p>IAM-Rollen-ARN, die vom Bucket-Eigentümer bereitgestellt wurde.</p></td>
      <td><p><code translate="no">arn:aws:iam::306787000000:role/...</code></p></td>
    </tr>
    <tr>
@@ -575,6 +575,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>Zusätzlich zu Feldern auf oberster Ebene kann eine externe Sammlung StructArray-Felder enthalten, deren Elemente aus einer Struct- oder List-of-Structs-Spalte in der externen Datenquelle gelesen werden. Weitere Informationen finden Sie unter <a href="/docs/de/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">„Verwenden eines StructArray-Feldes in einer externen Sammlung</a>“.</li>
+<li>Das dynamische Feld ist nur in externen Sammlungen verfügbar, die das Format „ <code translate="no">milvus-table</code> “ verwenden, bei dem die versteckte Spalte „ <code translate="no">$meta</code> “ vom Quell-Snapshot bereitgestellt wird. Die Aktivierung des dynamischen Feldes in einer externen Sammlung mit einem anderen Format schlägt fehl. Weitere Informationen finden Sie unter <a href="/docs/de/enable-dynamic-field.md">„Dynamisches Feld aktivieren</a>“.</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Schritt 3: Erstellen einer Sammlung<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

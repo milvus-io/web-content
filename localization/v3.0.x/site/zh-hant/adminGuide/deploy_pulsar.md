@@ -22,7 +22,7 @@ summary: 瞭解如何使用 Docker Compose 或 Helm 來設定訊息儲存。
     </button></h1><p>Milvus 採用訊息佇列來管理近期變更的日誌、輸出串流日誌，並提供日誌訂閱服務。自 Milvus 3.0.x 起，Woodpecker 成為預設推薦的訊息佇列；本主題將介紹如何透過 Docker Compose 或 Helm 配置 Pulsar 或 Kafka。</p>
 <p>您可以透過<a href="https://docs.docker.com/get-started/overview/">Docker Compose</a>或在 K8s 上配置 Pulsar，並在 K8s 上配置 Kafka。</p>
 <div class="alert note">
-<p><strong>訊息佇列限制</strong>：升級至 Milvus v3.0.5 時，您必須維持當前的訊息佇列選擇。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。</p>
+<p><strong>訊息佇列限制</strong>：升級至 Milvus v3.0.7 時，您必須維持當前的訊息佇列選擇。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">使用 Docker Compose 配置 Pulsar<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -72,7 +72,7 @@ summary: 瞭解如何使用 Docker Compose 或 Helm 來設定訊息儲存。
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus 會先讀取<code translate="no">milvus.yaml</code> 中的<code translate="no">/milvus/configs/user.yaml</code> ，因此<code translate="no">user.yaml</code> 中的值會覆寫預設值。<code translate="no">MQ_TYPE</code> 環境變數會設定<code translate="no">mq.type</code> ，該變數用於選取訊息佇列，且其優先級高於配置檔案。</p>
+<p>Milvus 會先讀取<code translate="no">milvus.yaml</code> 中的<code translate="no">/milvus/configs/user.yaml</code> ，因此<code translate="no">user.yaml</code> 中的值會覆寫預設值。<code translate="no">MQ_TYPE</code> 環境變數會設定<code translate="no">mq.type</code> ，用以選取訊息佇列，且其優先級高於配置檔案。</p>
 <p>在首次啟動新部署之前，請先設定訊息佇列。Milvus 在首次啟動時會將<code translate="no">mq.type</code> 記錄在 etcd 中，且之後不會覆寫該記錄值。</p>
 <p>如需更多資訊，請參閱<a href="/docs/zh-hant/configure_pulsar.md">Pulsar 相關設定</a>。</p>
 <h3 id="2-Run-Milvus" class="common-anchor-header">2. 執行 Milvus<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
@@ -290,7 +290,7 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 獨立部署版本 2.5.x 之前，RocksMQ 是預設的訊息儲存系統；自 2.6.x 起，預設則改為 Woodpecker。有關如何使用 Helm 配置 Milvus 的詳細步驟，請參閱《<a href="/docs/zh-hant/configure-helm.md">使用 Helm Charts 配置 Milvus</a>》。 有關 RocksMQ 相關設定項目的詳細資訊，請參閱《<a href="/docs/zh-hant/configure_rocksmq.md">RocksMQ 相關設定</a>》。</p>
+    </button></h2><p>在 Milvus 獨立部署版本 2.5.x 之前，RocksMQ 是預設的訊息儲存系統；自 2.6.x 起，預設則改為 Woodpecker。有關如何使用 Helm 配置 Milvus 的詳細步驟，請參閱《<a href="/docs/zh-hant/configure-helm.md">使用 Helm Charts 配置 Milvus</a>》。 有關 RocksMQ 相關配置項目的詳細資訊，請參閱《<a href="/docs/zh-hant/configure_rocksmq.md">RocksMQ 相關配置</a>》。</p>
 <ul>
 <li><p>若您已使用 RocksMQ 啟動 Milvus 並希望變更其設定，可執行 `<code translate="no">helm upgrade -f</code> ` 指令，並在以下 YAML 檔案中載入已修改的設定。</p></li>
 <li><p>若您曾透過 Helm 以獨立模式安裝 Milvus，且使用 RocksMQ 以外的訊息儲存庫，而欲將其改回 RocksMQ，請先清空所有集合並停止 Milvus，再執行<code translate="no">helm upgrade -f</code> 並使用以下 YAML 檔案。</p></li>

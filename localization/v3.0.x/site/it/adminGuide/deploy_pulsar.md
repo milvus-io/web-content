@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus utilizza una coda di messaggi per gestire i log delle modifiche recenti, generare log in streaming e fornire sottoscrizioni ai log. A partire dalla versione 3.0.x di Milvus, Woodpecker è la coda di messaggi predefinita consigliata; questa guida illustra come configurare Pulsar o Kafka con Docker Compose o Helm.</p>
 <p>È possibile configurare Pulsar con <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> o su K8s e configurare Kafka su K8s.</p>
 <div class="alert note">
-<p><strong>Limiti della coda di messaggi</strong>: quando si esegue l’aggiornamento a Milvus v3.0.5, è necessario mantenere la coda di messaggi attualmente in uso. Il passaggio da un sistema di coda di messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di coda di messaggi sarà disponibile nelle versioni future.</p>
+<p><strong>Limiti della coda di messaggi</strong>: quando si esegue l’aggiornamento a Milvus v3.0.7, è necessario mantenere la coda di messaggi attualmente in uso. Il passaggio da un sistema di coda di messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di coda di messaggi sarà disponibile nelle versioni future.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Configurazione di Pulsar con Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -242,8 +242,8 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Kafka con lo stesso comando utilizzato per avviare Milvus. In alternativa, è possibile configurare Kafka utilizzando il file <code translate="no">values.yaml</code> presente nel percorso /charts/milvus del repository <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> prima di avviare Milvus.</p>
-<p>Per ulteriori dettagli su come configurare Milvus utilizzando Helm, consultare la sezione <a href="/docs/it/configure-helm.md">Configurazione di Milvus con Helm Charts</a>. Per ulteriori dettagli sulle voci di configurazione relative a Pulsar, consultare la sezione <a href="/docs/it/configure_pulsar.md">Configurazioni relative a Pulsar</a>.</p>
+    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Kafka nello stesso comando che avvia Milvus. In alternativa, è possibile configurare Kafka utilizzando il file <code translate="no">values.yaml</code> presente nel percorso /charts/milvus nel repository <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> prima di avviare Milvus.</p>
+<p>Per i dettagli su come configurare Milvus utilizzando Helm, consultare <a href="/docs/it/configure-helm.md">Configurare Milvus con Helm Charts</a>. Per i dettagli sulle voci di configurazione relative a Pulsar, consultare <a href="/docs/it/configure_pulsar.md">Configurazioni relative a Pulsar</a>.</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">Utilizzo del file YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

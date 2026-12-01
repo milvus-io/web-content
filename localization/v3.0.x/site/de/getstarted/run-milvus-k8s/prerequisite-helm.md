@@ -43,7 +43,7 @@ title: Voraussetzungen für den Betrieb von Milvus auf Kubernetes
 <tr><th>Komponente</th><th>Anforderung</th><th>Empfehlung</th><th>Hinweis</th></tr>
 </thead>
 <tbody>
-<tr><td>CPU</td><td><ul><li>Intel Core-CPU der 2. Generation oder höher</li><li>Apple Silicon</li></ul></td><td><ul><li>Einzelrechner: 4 Kerne oder mehr</li><li>Cluster: 8 Kerne oder mehr</li></ul></td><td></td></tr>
+<tr><td>CPU</td><td><ul><li>Intel Core-CPU der 2. Generation oder höher</li><li>Apple Silicon</li></ul></td><td><ul><li>Standalone: 4 Kerne oder mehr</li><li>Cluster: 8 Kerne oder mehr</li></ul></td><td></td></tr>
 <tr><td>CPU-Befehlssatz</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>Die Vektorähnlichkeitssuche und die Indexerstellung in Milvus erfordern die Unterstützung von SIMD-Erweiterungssätzen (Single Instruction, Multiple Data) durch die CPU. Stellen Sie sicher, dass die CPU mindestens eine der aufgeführten SIMD-Erweiterungen unterstützt. Weitere Informationen finden Sie unter <a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">„CPUs mit AVX</a> “.</td></tr>
 <tr><td>RAM</td><td><ul><li>Einzelrechner: 8 G</li><li>Cluster: 32 G</li></ul></td><td><ul><li>Einzelrechner: 16 G</li><li>Cluster: 128 G</li></ul></td><td>Die Größe des Arbeitsspeichers hängt vom Datenvolumen ab.</td></tr>
 <tr><td>Festplatte</td><td>SATA 3.0 SSD oder CloudStorage</td><td>NVMe-SSD oder höher</td><td>Die Größe der Festplatte hängt vom Datenvolumen ab.</td></tr>
@@ -65,7 +65,7 @@ title: Voraussetzungen für den Betrieb von Milvus auf Kubernetes
         ></path>
       </svg>
     </button></h2><p>Es wird empfohlen, den Kubernetes-Cluster auf Linux-Plattformen auszuführen.</p>
-<p>kubectl ist das Befehlszeilentool für Kubernetes. Verwenden Sie eine kubectl-Version, deren Versionsnummer sich um höchstens eine Nebenversion von der Ihres Clusters unterscheidet. Durch die Verwendung der neuesten kubectl-Version lassen sich unvorhergesehene Probleme vermeiden.</p>
+<p>kubectl ist das Befehlszeilentool für Kubernetes. Verwenden Sie eine kubectl-Version, die sich nicht mehr als eine Nebenversion von der Ihres Clusters unterscheidet. Durch die Verwendung der neuesten kubectl-Version lassen sich unvorhergesehene Probleme vermeiden.</p>
 <p>minikube ist erforderlich, wenn Sie den Kubernetes-Cluster lokal ausführen. minikube benötigt Docker als Abhängigkeit. Stellen Sie sicher, dass Sie Docker installieren, bevor Sie Milvus mit Helm installieren. Weitere Informationen finden Sie unter <a href="https://docs.docker.com/get-docker">„Docker herunterladen</a> “.</p>
 <table>
 <thead>
@@ -82,7 +82,7 @@ title: Voraussetzungen für den Betrieb von Milvus auf Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>Siehe <a href="#Additional-disk-requirements">zusätzliche Speicherplatzanforderungen</a>.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Im Lieferumfang von Milvus enthalten (Dienstmodus: <code translate="no">v0.1.46</code>+)</td><td>Standard-Nachrichtenwarteschlange. Bei verteilten Bereitstellungen kann Woodpecker als dedizierter <strong>Dienst</strong> ausgeführt werden; fixieren Sie die Version mit <code translate="no">--set woodpecker.image.tag</code>. Für den Dienstmodus empfehlen wir Milvus 3.0.3 oder höher mit Woodpecker <code translate="no">v0.1.46</code> oder höher.</td></tr>
+<tr><td>Woodpecker</td><td>Im Lieferumfang von Milvus enthalten (Dienstmodus: <code translate="no">v0.1.49</code>+)</td><td>Standard-Nachrichtenwarteschlange. Bei verteilten Bereitstellungen kann Woodpecker als dedizierter <strong>Dienst</strong> ausgeführt werden; fixieren Sie die Version mit <code translate="no">--set woodpecker.image.tag</code>. Für den Dienstmodus empfehlen wir Milvus 3.0.3 oder höher mit Woodpecker <code translate="no">v0.1.49</code> oder höher.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Optional – nur, wenn Sie die Nachrichtenwarteschlange auf Pulsar umstellen; standardmäßig nicht installiert.</td></tr>
 </tbody>
 </table>
@@ -143,7 +143,7 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
 </ol>
 <p>Rufen Sie die Seite <a href="https://minikube.sigs.k8s.io/docs/start/">„Erste Schritte“</a> auf, prüfen Sie, ob Sie die im Abschnitt <strong>„Was Sie benötigen“</strong> aufgeführten Voraussetzungen erfüllen, klicken Sie auf die Schaltflächen für Ihre Zielplattform und kopieren Sie die Befehle zum Herunterladen und Installieren der Binärdatei.</p>
 <ol start="2">
-<li>Starten eines K8s-Clusters mit minikube</li>
+<li>Starten Sie einen K8s-Cluster mit minikube</li>
 </ol>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">minikube start</span>
 <button class="copy-code-btn"></button></code></pre>

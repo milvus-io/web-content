@@ -64,7 +64,7 @@ title: 리소스 그룹 관리
 <ul>
 <li><strong>requests</strong> 속성은 리소스 그룹이 충족해야 하는 조건을 지정합니다.</li>
 <li><strong>limits</strong> 속성은 리소스 그룹의 최대 한도를 지정합니다.</li>
-<li>` <strong>transfer_from</strong> ` 및 <strong>`transfer_to</strong> ` 속성은 리소스 그룹이 자원을 우선적으로 확보해야 할 리소스 그룹과 자원을 이전해야 할 리소스 그룹을 각각 설명합니다.</li>
+<li><strong>transfer_from</strong> 및 <strong>transfer_to</strong> 속성은 리소스 그룹이 자원을 우선적으로 확보해야 할 리소스 그룹과 자원을 이전해야 할 리소스 그룹을 각각 설명합니다.</li>
 </ul>
 <p>리소스 그룹의 구성이 변경되면 Milvus는 새로운 구성에 따라 현재 쿼리 노드의 리소스를 최대한 조정하여, 모든 리소스 그룹이 결국 다음 조건을 충족하도록 보장합니다:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
@@ -74,7 +74,7 @@ title: 리소스 그룹 관리
 <li>Milvus 클러스터의 쿼리 노드 수가 과도한 경우( <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>), 중복된 쿼리 노드는 항상 <strong>__default_resource_group에</strong> 우선 배치됩니다.</li>
 </ul>
 <p>물론 클러스터 내 쿼리 노드(QueryNodes)의 수가 변경되면 Milvus는 최종 조건을 충족하도록 지속적으로 조정을 시도합니다. 따라서 먼저 리소스 그룹 구성 변경 사항을 적용한 다음 쿼리 노드(QueryNodes) 스케일링을 수행할 수 있습니다.</p>
-<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">선언적 API를 사용하여 리소스 그룹 관리<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
+<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">선언형 API를 사용하여 리소스 그룹 관리하기<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -90,10 +90,10 @@ title: 리소스 그룹 관리
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>이 페이지의 모든 코드 예제는 PyMilvus 3.0.3을 기준으로 합니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
+<p>이 페이지의 모든 코드 예제는 PyMilvus 3.0.4 버전입니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
 </div>
 <ol>
-<li><p>리소스 그룹 생성하기.</p>
+<li><p>리소스 그룹 생성.</p>
 <p>리소스 그룹을 생성하려면 Milvus 인스턴스에 연결한 후 다음 명령을 실행하십시오. 다음 코드 조각은 <code translate="no">default</code> 이 Milvus 연결의 별칭이라고 가정합니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> pymilvus
 
@@ -161,7 +161,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <span class="hljs-comment"># After a while, succeeded in moving 1 node(s) from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>리소스 그룹에 컬렉션과 파티션을 로드합니다.</p>
-<p>리소스 그룹에 쿼리 노드가 있으면 이 리소스 그룹에 컬렉션을 로드할 수 있습니다. 다음 코드 조각은 <code translate="no">demo</code> 라는 이름의 컬렉션이 이미 존재한다고 가정합니다.</p>
+<p>리소스 그룹에 쿼리 노드가 있으면 이 리소스 그룹에 컬렉션을 로드할 수 있습니다. 다음 코드 조각은 <code translate="no">demo</code> 이라는 이름의 컬렉션이 이미 존재한다고 가정합니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
 
 collection_name = <span class="hljs-string">&quot;demo&quot;</span>
@@ -271,7 +271,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>위의 예제 코드를 사용하여 추가 QueryNode를 보관할 <strong>__pending_nodes라는</strong> 리소스 그룹을 생성합니다. 또한 <strong>rg1과 rg2라는</strong> 두 개의 사용자 전용 리소스 그룹을 생성합니다. 아울러 다른 리소스 그룹이 누락되거나 중복된 QueryNode를 <strong>__pending_nodes에서</strong> 우선적으로 복구하도록 설정합니다.</p></li>
+<p>위의 예제 코드를 사용하여 추가 QueryNode를 보관할 <strong>__pending_nodes라는</strong> 리소스 그룹을 생성합니다. 또한 <strong>rg1과 rg2라는</strong> 두 개의 사용자 전용 리소스 그룹도 생성합니다. 아울러 다른 리소스 그룹이 누락되거나 중복된 QueryNode를 <strong>__pending_nodes에서</strong> 우선적으로 복구하도록 설정합니다.</p></li>
 <li><p>클러스터 스케일 아웃</p>
 <p>다음과 같은 확장 함수가 있다고 가정해 봅시다:</p>
 <pre><code translate="no" class="language-python">

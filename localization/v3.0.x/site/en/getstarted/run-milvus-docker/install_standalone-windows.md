@@ -66,7 +66,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>Choose one of the following terminals. Run the commands in a writable working directory; the script stores configuration files and the <code translate="no">volumes</code> directory there.</p>
-<p>The script is downloaded from the Milvus <code translate="no">master</code> branch. Its Docker image tag is defined in the script and can differ from v3.0.5. To deploy that exact release, use the versioned Docker Compose configuration below.</p>
+<p>The script is downloaded from the Milvus <code translate="no">master</code> branch. Its Docker image tag is defined in the script and can differ from v3.0.7. To deploy that exact release, use the versioned Docker Compose configuration below.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">From PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -163,7 +163,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Use the configuration attached to release v3.0.5. Run only the command sequence for your terminal.</p>
+    </button></h2><p>Use the configuration attached to release v3.0.7. Run only the command sequence for your terminal.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">From PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,7 +180,7 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>Download the configuration and print its SHA-256 hash:</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
 <h3 id="From-Windows-Command-Prompt" class="common-anchor-header">From Windows Command Prompt<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
@@ -199,7 +199,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
         ></path>
       </svg>
     </button></h3><p>Download the configuration and print its SHA-256 hash:</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">From WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -218,7 +218,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>Open your WSL distribution, then download the configuration and print its SHA-256 hash:</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">Start Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -236,7 +236,7 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Compare the hash with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">v3.0.5 release page</a>. <code translate="no">Get-FileHash</code> prints the hash in uppercase letters and the release page lists it in lowercase, so ignore letter case when you compare. Then start Milvus and check the containers from the same terminal:</p>
+    </button></h3><p>Compare the hash with the <code translate="no">sha256</code> digest listed for <code translate="no">milvus-standalone-docker-compose.yaml</code> on the <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">v3.0.7 release page</a>. <code translate="no">Get-FileHash</code> prints the hash in uppercase letters and the release page lists it in lowercase, so ignore letter case when you compare. Then start Milvus and check the containers from the same terminal:</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>

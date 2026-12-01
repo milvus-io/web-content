@@ -2,10 +2,8 @@
 id: fmindex.md
 title: FMINDEX
 summary: >-
-  مؤشر FMINDEX هو مؤشر دقيق لسلسلة فرعية على مستوى البايت لحقول VARCHAR. وهو
-  يستجيب لاستعلامات LIKE المثبتة — مطابقة البادئة والوسط واللاحقة — دون الحاجة
-  إلى إعادة فحص المرشحين، مما يجعله مثاليًّا للبحث عن سلاسل فرعية في النصوص
-  الطويلة.
+  استخدم FMINDEX لإجراء مطابقة LIKE محددة الموضع وتصفية معجلة باستخدام التعبيرات
+  النمطية في حقول VARCHAR.
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,15 +20,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يُعد فهرس " <code translate="no">FMINDEX</code> " في Milvus فهرسًا دقيقًا للسلسلة الفرعية على مستوى البايت لحقول " <code translate="no">VARCHAR</code> ". وهو يستجيب لاستعلامات " <code translate="no">LIKE</code> " المثبتة باستخدام مطابقة البادئة أو الوسطية أو اللاحقة، ويعرض النتائج المطابقة تمامًا دون الحاجة إلى إعادة فحص المرشحين.</p>
-<p>استخدم مؤشر « <code translate="no">FMINDEX</code> » إذا كنت تُجري بشكل متكرر عمليات تصفية لسلسلة فرعية، مثل:</p>
-<ul>
-<li><p><code translate="no">title LIKE &quot;vector%&quot;</code> (البادئة)</p></li>
-<li><p><code translate="no">title LIKE &quot;%database&quot;</code> (اللاحقة)</p></li>
-<li><p><code translate="no">title LIKE &quot;%vector database%&quot;</code> (وسط / سلسلة فرعية)</p></li>
-</ul>
-<p>على عكس <code translate="no">NGRAM</code> ، الذي يضيق نطاق النتائج المرشحة ثم يعيد فحصها، يمكن لـ <code translate="no">FMINDEX</code> حل أنماط البادئة واللاحقة والداخلية المثبتة مباشرةً من الفهرس.</p>
-<h2 id="Supported-data-types" class="common-anchor-header">أنواع البيانات المدعومة<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> هو فهرس دقيق لسلسلة فرعية على مستوى البايت لحقول <code translate="no">VARCHAR</code> ، متوفر في Milvus 3.0.7 أو أحدث. وهو يستجيب لاستعلامات <code translate="no">LIKE</code> المثبتة (البادئة واللاحقة والداخلية) مباشرةً من الفهرس دون إعادة فحص المرشحين، ويُنشئ صفوفًا مرشحة لتسريع عمليات البحث العامة <code translate="no">LIKE</code> وفلاتر التعبيرات النمطية RE2 المؤهلة.</p>
+<p>استخدم <code translate="no">FMINDEX</code> لفلاتر السلاسل الفرعية والتعبيرات النمطية في حقول <code translate="no">VARCHAR</code> ، مثل <code translate="no">title LIKE &quot;vector%&quot;</code> أو <code translate="no">title LIKE &quot;%database&quot;</code> أو <code translate="no">title LIKE &quot;%vector database%&quot;</code> أو <code translate="no">message =~ &quot;error.*timeout&quot;</code>. للاطلاع على قواعد الصياغة، راجع <a href="/docs/ar/pattern-matching.md">«مطابقة الأنماط</a>».</p>
+<h2 id="Overview" class="common-anchor-header">نظرة عامة<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,11 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><ul>
-<li><code translate="no">VARCHAR</code> الحقول. لمزيد من التفاصيل، راجع <a href="/docs/ar/string.md">حقل السلسلة</a>.</li>
-</ul>
-<p><code translate="no">FMINDEX</code> يتم دعمها فقط في حقول <code translate="no">VARCHAR</code>. ولا تدعم حقول <code translate="no">JSON</code> أو مسارات <code translate="no">JSON</code> التي تم تحويلها إلى <code translate="no">VARCHAR</code>.</p>
-<h2 id="How-it-works" class="common-anchor-header">كيفية عمله<button data-href="#How-it-works" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">أنواع البيانات المدعومة<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,13 +52,93 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> هو فهرس FM للنص الكامل، وهو بنية مضغوطة مبنية من تحويل بوروز-ويلر (BWT) لقيم الحقول المربوطة، جنبًا إلى جنب مع مصفوفة لاحقة عينة وشجرة الموجات الصغيرة لاستعلامات الترتيب. يدعم هذا التخطيط <em>البحث العكسي</em>: عند وجود نمط معين، يتتبع Milvus هذا النمط من آخر حرف فيه إلى أول حرف للعثور على النطاق الدقيق للكيانات التي يحتوي نصها على هذا النمط.</p>
-<p>عند إجراء الاستعلام، يستخدم Milvus الفهرس من أجل:</p>
+    </button></h3><p><a href="/docs/ar/string.md">حقول VARCHAR</a> فقط. لا يدعم <code translate="no">FMINDEX</code> حقول <code translate="no">JSON</code> أو مسارات JSON أو حقول <code translate="no">ARRAY</code> أو حقول <code translate="no">TEXT</code> أو الحقول الفرعية StructArray.</p>
+<p>يتطلب إنشاء فهرس <code translate="no">FMINDEX</code> وجود Milvus 3.0.7 أو إصدار أحدث (الإصدار 5 من محرك الفهرس القياسي). أثناء الترقية التدريجية من إصدار سابق، يتم رفض إنشاء <code translate="no">FMINDEX</code> حتى تدعم جميع QueryNodes الإصدار 5 من محرك الفهرس القياسي.</p>
+<p><a id="Queries-accelerated-by-FMINDEX"></a></p>
+<p><a id="Supported-filters"></a></p>
+<h3 id="Filter-acceleration" class="common-anchor-header">تسريع التصفية<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>يجب أن يستهدف الاستعلام حقل « <code translate="no">VARCHAR</code> » المفهرس. توضح الأمثلة كل نمط؛ ويعتمد التسريع على الشروط الواردة في العمود الأخير:</p>
+<table>
+<thead>
+<tr><th>النمط</th><th>تعبير مثال</th><th>شروط التسريع وسلوكه</th></tr>
+</thead>
+<tbody>
+<tr><td>البادئة الحرفية</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>يعيد التطابقات الدقيقة مباشرةً من الفهرس دون إعادة فحص المرشحين، مع مراعاة حارس التكلفة.</td></tr>
+<tr><td>القيمة الثابتة اللاحقة</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>تُرجع التطابقات الدقيقة مباشرةً من الفهرس دون إعادة فحص المرشحين، مع مراعاة حارس التكلفة.</td></tr>
+<tr><td>السلسلة الفرعية / القيمة الثابتة الموسوعة</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>تُرجع التطابقات الدقيقة مباشرةً من الفهرس دون إعادة فحص المرشحين، مع مراعاة حدود التكلفة.</td></tr>
+<tr><td>LIKE عام</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> أو <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>يُنشئ صفوفًا مرشحة من أجزاء ثابتة مختارة في المقاطع المختومة، ثم يتحقق من القيم الأصلية.</td></tr>
+<tr><td>Regex</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>يستخرج الذرات الحرفية الإلزامية الحساسة لحالة الأحرف (2–64 بايت) من نمط RE2، ويولد صفوف مرشحة على المقاطع المختومة، ويتحقق من كل مرشح باستخدام RE2.</td></tr>
+</tbody>
+</table>
+<p><code translate="no">FMINDEX</code> هو فهرس نمطي ولا يسرع مرشحات المساواة (<code translate="no">==</code> ، <code translate="no">!=</code>)، أو العضوية (<code translate="no">in</code> ، <code translate="no">not in</code>)، أو النطاق (<code translate="no">&lt;</code> ، <code translate="no">&lt;=</code> ، <code translate="no">&gt;</code> ، <code translate="no">&gt;=</code>). تعود هذه التعبيرات إلى المسح أو إلى فهرس آخر. تنطبق هذه القواعد بعد <a href="/docs/ar/pattern-matching.md#Accelerate-pattern-matching-with-indexes">تبسيطات تخطيط الاستعلام</a>.</p>
+<div class="alert note">
+<blockquote>
+<p>هذه هي إمكانيات الفهرس، وليست قيودًا على تعبيرات التصفية الصالحة. انظر <a href="/docs/ar/scalar_index.md#Filter-execution">«الفهرس القياسي» (Scalar Index)</a> للاطلاع على قيود البحث المشتركة. بالنسبة لاختبارات « <code translate="no">AND</code> » و« <code translate="no">OR</code> » و« <code translate="no">NOT</code> » و«NULL» (<code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code>)، انظر <a href="/docs/ar/basic-operators.md">«المشغلات الأساسية» (Basic Operators</a>).</p>
+</blockquote>
+</div>
+<h3 id="Usage-notes" class="common-anchor-header">ملاحظات الاستخدام<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>الرجوع إلى البديل بناءً على التكلفة:</strong> قبل تعداد المطابقات، يقوم Milvus بحساب عدد مرات الظهور في الفهرس والتحقق من حارس التكلفة (<code translate="no">queryNode.fmindexCostRatio</code> ، الافتراضي <code translate="no">0.001</code>). بالنسبة للأنماط ذات عدد مرات الظهور المرتفع حيث قد يكلف تعداد مرات الظهور أكثر من مسح البايتات الخام، يلجأ Milvus تلقائيًا إلى المسح مع إرجاع النتائج نفسها بالضبط.</li>
+<li><strong>أهلية التعبيرات النمطية:</strong> يتطلب تسريع المرشحين للتعبيرات النمطية وجود ذرات حرفية إلزامية حساسة لحالة الأحرف تتراوح من 2 إلى 64 بايت. أما الأنماط التي تخلو من العناصر الحرفية القابلة للاستخدام — مثل <code translate="no">[a-z]+</code> ، و <code translate="no">(?i)</code> غير الحساسة لحالة الأحرف، والأنماط التي تتطابق مع سلاسل فارغة، أو البدائل <code translate="no">OR</code> التي يفتقر فيها أي فرع إلى عنصر حرفي مكون من بايتين — فتلجأ إلى المسح. يستخدم التحقق من المرشحين نمط RE2 الكامل، مع الحفاظ على دلالات RE2 الدقيقة.</li>
+<li><strong>المطابقة على مستوى البايت:</strong> يعمل <code translate="no">FMINDEX</code> على بايتات UTF-8 الأولية ويحافظ على التمييز بين الأحرف الكبيرة والصغيرة.</li>
+<li><strong>تعيين الذاكرة:</strong> يدعم <code translate="no">FMINDEX</code> <a href="/docs/ar/mmap.md">mmap</a> لتقليل استخدام الكومة المقيمة عند تحميل الفهارس الكبيرة.</li>
+<li><strong>الثبات:</strong> لا يمكن تغيير <code translate="no">fm_sa_sample_rate</code> و <code translate="no">fm_block_bytes</code> في مكانهما؛ قم بإعادة بناء الفهرس لتعديلهما.</li>
+<li><strong>الاختيار بين FMINDEX وNGRAM:</strong> استخدم <code translate="no">FMINDEX</code> لأحمال عمل سلاسل فرعية <code translate="no">VARCHAR</code> والتعبيرات النمطية (regex) حيث يكون التثبيت الدقيق <code translate="no">LIKE</code> دون إعادة التحقق أو استخراج القيم الثابتة ذات الطول المتغير أمرًا مهمًا؛ استخدم <a href="/docs/ar/ngram.md">NGRAM</a> عندما تحتاج إلى فهرسة مسارات سلاسل JSON.</li>
+<li><strong>دعم SDK:</strong> مدعوم في Python (<code translate="no">pymilvus</code>)، وJava (الإصدار 3.0.13 أو الأحدث)، وGo (<code translate="no">client/v3.0.1</code> أو الأحدث)، وC++ (الإصدار 3.0.5 أو الأحدث)، وNode.js (الإصدار 3.0.11 أو الأحدث)، وواجهة برمجة التطبيقات RESTful.</li>
+</ul>
+<p><a id="How-it-works"></a></p>
+<h3 id="How-FMINDEX-works" class="common-anchor-header">كيف يعمل FMINDEX<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><details>
+<summary><strong>عرض عملية الإنشاء والاستعلام</strong></summary></p>
+<p><code translate="no">FMINDEX</code> هو فهرس نص كامل مضغوط تم إنشاؤه من تحويل Burrows-Wheeler (BWT) لقيم الحقول المربوطة، مقترنًا بمصفوفة لاحقة عينة ودليل ترتيب. يدعم هذا التخطيط <em>البحث العكسي</em>: عند وجود نمط بايت، يتتبع Milvus النمط من آخر بايت إلى أول بايت لحساب عدد مرات التكرار في وقت " <code translate="no">O(|pattern|)</code> " قبل اتخاذ قرار بشأن تعداد التطابقات.</p>
+<p>في وقت الاستعلام، يستخدم Milvus الفهرس على النحو التالي:</p>
 <ol>
-<li><p><strong>تحديد مواقع التطابقات</strong> للقيمة الثابتة المثبتة المستخرجة من نمط « <code translate="no">LIKE</code> ».</p></li>
-<li><p><strong>إرجاع معرّفات الكيانات الدقيقة</strong> للقيم الثابتة البادئة واللاحقة والداخلية دون إعادة التحقق من القيم الأصلية.</p></li>
+<li><strong> <code translate="no">LIKE</code> المثبت (البادئة، اللاحقة، الوسيطة):</strong> يحسب عدد مرات التكرار أولاً. إذا اجتاز النمط حاجز التكلفة، فإن Milvus يحدد مواقع معرّفات الكيانات المطابقة مباشرةً من الفهرس دون إعادة فحص المرشحين.</li>
+<li><strong> <code translate="no">LIKE</code> العام والتعبير العادي RE2 (<code translate="no">=~</code>):</strong> يستخرج الذرات الحرفية الإلزامية من النمط، ويقدّر تكلفة تحديد الموقع لكل مقطع، ويعدد معرّفات الكيانات المرشحة من الفهرس عند الانتقائية، ويتحقق من كل مرشح مقابل القيمة الأصلية لـ <code translate="no">VARCHAR</code>.</li>
 </ol>
-<p>بالنسبة للأنماط التي تحتوي على عدة قيم ثابتة غير متجاورة ( <code translate="no">LIKE</code> العام) أو تعبيرات منتظمة معقدة، قد ينتج عن <code translate="no">FMINDEX</code> مرشحون يقوم Milvus بعد ذلك بالتحقق منهم مقابل القيم الأصلية.</p>
+<p></details></p>
 <h2 id="Create-an-FMINDEX-index" class="common-anchor-header">إنشاء فهرس FMINDEX<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -86,17 +154,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك إنشاء فهرس <code translate="no">FMINDEX</code> في حقل <code translate="no">VARCHAR</code>. كلا معلمتي الإنشاء اختياريتان؛ اتركهما غير محددتين لاستخدام القيم الافتراضية للخادم.</p>
+    </button></h2><p>قم بإنشاء فهرس <code translate="no">FMINDEX</code> في حقل <code translate="no">VARCHAR</code>. كلا معلمتي الإنشاء اختياريتان؛ قم بحذفهما لاستخدام الإعدادات الافتراضية للخادم:</p>
 <table>
 <thead>
 <tr><th>المعلمة</th><th>الوصف</th><th>القيم المسموح بها</th><th>القيمة الافتراضية</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>معدل أخذ العينات لمصفوفة اللاحقات. يوازن بين حجم الفهرس وزمن الوصول؛ ولا يؤثر على استعلامات العد فقط.</td><td>عدد صحيح من 4 إلى 256</td><td>8</td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>دقة كتلة دليل الترتيب بالبايت. تؤدي الكتل الأكبر حجمًا إلى تقليص حجم الدليل المقيم.</td><td>8 أو 16 أو 32 أو 64 أو 128</td><td>64</td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>معدل أخذ العينات لمصفوفة اللاحقة. تعمل القيم الأقل على تحسين زمن استجابة تحديد الموقع على حساب زيادة حجم الفهرس؛ بينما تعمل القيم الأعلى على تقليل حجم الفهرس. لا يؤثر على عمليات الفحص التي تعتمد على العد فقط.</td><td>عدد صحيح من 4 إلى 256</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>دقة كتلة دليل الترتيب بالبايت. تؤدي الكتل الأكبر إلى تقليص حجم الدليل المقيم.</td><td>قوة اثنين من 8 إلى 128 (<code translate="no">8</code> ، <code translate="no">16</code> ، <code translate="no">32</code> ، <code translate="no">64</code> ، أو <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>يوضح المثال أدناه كيفية إنشاء فهرس " <code translate="no">FMINDEX</code> " على حقل " <code translate="no">VARCHAR</code> ":</p>
+<p>يُنشئ المثال أدناه فهرسًا من نوع <code translate="no">FMINDEX</code> في حقل من نوع <code translate="no">VARCHAR</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -228,8 +296,8 @@ curl --request POST \
         {
             &quot;fieldName&quot;: &quot;text&quot;,
             &quot;indexName&quot;: &quot;fmindex_index&quot;,
+            &quot;indexType&quot;: &quot;FMINDEX&quot;,
             &quot;params&quot;: {
-                &quot;index_type&quot;: &quot;FMINDEX&quot;,
                 &quot;fm_sa_sample_rate&quot;: 8,
                 &quot;fm_block_bytes&quot;: 64
             }
@@ -242,40 +310,6 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Queries-accelerated-by-FMINDEX" class="common-anchor-header">الاستعلامات التي يتم تسريعها بواسطة FMINDEX<button data-href="#Queries-accelerated-by-FMINDEX" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> يعمل على تسريع أنماط التصفية التالية على حقل <code translate="no">VARCHAR</code>. يتم تحليل القيم الثابتة للبادئة واللاحقة والوسطية المثبتة بدقة من الفهرس؛ بينما تنتج أنماط <code translate="no">LIKE</code> العامة وأنماط التعبيرات النمطية (regex) مرشحين يقوم Milvus بالتحقق من صحتها مقارنةً بالقيم الأصلية.</p>
-<ul>
-<li><p><strong>مطابقة البادئة</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;vector%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>مطابقة اللاحقة</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%database&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>مطابقة البينية / السلسلة الفرعية</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%vector database%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>LIKE عام (النتائج المحتملة)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;a%b_c&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>التعبيرات النمطية (النتائج المحتملة)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text =~ &quot;error.*timeout&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-</ul>
-<p>لمزيد من المعلومات حول بناء جملة تعبير التصفية، راجع <a href="/docs/ar/pattern-matching.md">مطابقة الأنماط</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">إزالة فهرس<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -293,10 +327,9 @@ curl --request POST \
       </svg>
     </button></h2><p>استخدم الطريقة <code translate="no">drop_index()</code> لإزالة فهرس موجود من مجموعة.</p>
 <div class="alert note">
-<ul>
-<li><p>في <strong>الإصدار 2.6.3</strong> أو ما قبله، يجب تحرير المجموعة قبل حذف مؤشر سكالي.</p></li>
-<li><p>ابتداءً من <strong>الإصدار 2.6.4</strong> أو الأحدث، يمكنك حذف مؤشر سكالي مباشرةً بمجرد انتفاء الحاجة إليه — دون الحاجة إلى تحرير المجموعة أولاً.</p></li>
-</ul>
+<blockquote>
+<p>للاطلاع على متطلبات الإصدار عند حذف فهرس سكالي، راجع <a href="/docs/ar/scalar_index.md#Drop-index-compatibility">«الفهرس السكالي</a>».</p>
+</blockquote>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -393,46 +426,3 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Usage-notes" class="common-anchor-header">ملاحظات الاستخدام<button data-href="#Usage-notes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p><strong>أنواع الحقول:</strong> تعمل مع حقول <code translate="no">VARCHAR</code> فقط. لمزيد من المعلومات حول أنواع البيانات، راجع <a href="/docs/ar/string.md">حقل السلسلة</a>.</p></li>
-<li><p><strong>توافق الإصدارات:</strong> تتطلب ميزة « <code translate="no">FMINDEX</code> » محرك الفهرس القياسي الإصدار 5 أو أحدث.</p></li>
-<li><p><strong>توافر SDK:</strong> لا يتضمن SDK لـ Rust v2 حتى الآن نوع الفهرس <code translate="no">FMINDEX</code>.</p></li>
-<li><p><strong>المطابقة التامة:</strong> تُرجع القيم الثابتة لـ <code translate="no">LIKE</code> ذات البادئة واللاحقة والوسطية المثبتة مطابقات تامة دون إعادة فحص المرشحين.</p></li>
-<li><p><strong>المرشحات:</strong> قد تنتج أنماط <code translate="no">LIKE</code> وأنماط التعبيرات النمطية العامة مرشحات يقوم Milvus بالتحقق منها مقابل القيم الأصلية. عندما لا يوفر النمط تصفية مفيدة أو يكون حله مكلفًا للغاية، قد يقوم Milvus بمسح الحقل بدلاً من ذلك.</p></li>
-<li><p><strong>الثبات:</strong> لا يمكن تغيير القيم الثابتة ( <code translate="no">fm_sa_sample_rate</code> ) والقيم الثابتة في الموضع ( <code translate="no">fm_block_bytes</code> ) في مكانها — قم بإعادة بناء الفهرس لتعديلها.</p></li>
-</ul>
-<h2 id="Best-practices" class="common-anchor-header">أفضل الممارسات<button data-href="#Best-practices" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p>استخدم <code translate="no">FMINDEX</code> للبحث عن سلاسل فرعية مطابقة تمامًا في حقول <code translate="no">VARCHAR</code> الطويلة، خاصةً عندما تكون إعادة فحص المرشحين <code translate="no">NGRAM</code> مكلفة.</p></li>
-<li><p>احتفظ بقيمة <code translate="no">fm_block_bytes</code> على الإعداد الافتراضي 64 لمعظم أحمال العمل؛ وقم بزيادتها لتقليص حجم الدليل المقيم عندما تكون الذاكرة محدودة.</p></li>
-<li><p>يؤدي خفض <code translate="no">fm_sa_sample_rate</code> إلى تحسين زمن استجابة locate على حساب فهرس أكبر؛ قم بزيادته لتقليل حجم الفهرس عندما تكون الاستعلامات في الغالب عبارة عن عد فقط.</p></li>
-</ul>

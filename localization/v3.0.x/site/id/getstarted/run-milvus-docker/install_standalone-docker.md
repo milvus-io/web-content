@@ -66,7 +66,7 @@ title: Menjalankan Milvus di Docker (Linux)
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">bash standalone_embed.sh start</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Skrip ini diunduh dari cabang Milvus <code translate="no">master</code>. Tag gambar Docker-nya ditentukan dalam skrip dan dapat berbeda dari v3.0.5. Untuk menginstal rilis tersebut secara tepat, gunakan konfigurasi berversi di <a href="/docs/id/install_standalone-docker-compose.md">Jalankan Milvus dengan Docker Compose</a>.</p>
+<p>Skrip tersebut diunduh dari cabang Milvus <code translate="no">master</code>. Tag gambar Docker-nya ditentukan dalam skrip dan dapat berbeda dari v3.0.7. Untuk menginstal rilis tersebut secara tepat, gunakan konfigurasi berversi di <a href="/docs/id/install_standalone-docker-compose.md">Jalankan Milvus dengan Docker Compose</a>.</p>
 <p>Deploymen Docker ini menjalankan <strong>Woodpecker</strong> dengan <strong>sistem file lokal</strong> sebagai backend WAL-nya, sehingga tidak diperlukan layanan antrian pesan eksternal. Lihat <a href="/docs/id/woodpecker.md">Woodpecker</a>.</p>
 <p>Jika Anda ingin menggunakan <a href="/docs/id/milvus_backup_overview.md">Backup</a> dalam mode penyebaran mandiri, disarankan untuk menggunakan metode penyebaran <a href="/docs/id/install_standalone-docker-compose.md">Docker Compose</a>.</p>
 <p>Jika Anda mengalami masalah saat menarik gambar, hubungi kami di <a href="mailto:community@zilliz.com">community@zilliz.com</a> dengan detail mengenai masalah tersebut, dan kami akan memberikan dukungan yang diperlukan.</p>
@@ -74,11 +74,11 @@ title: Menjalankan Milvus di Docker (Linux)
 <p>Setelah menjalankan skrip instalasi:</p>
 <ul>
 <li>Sebuah kontainer Docker bernama milvus-standalone telah dimulai pada port <strong>19530</strong>.</li>
-<li>Embed etcd telah diinstal bersama Milvus di kontainer yang sama dan beroperasi di port <strong>2379</strong>. Berkas konfigurasinya dipetakan ke <strong>`embedEtcd.yaml</strong> ` di folder saat ini.</li>
+<li>Embed etcd telah diinstal bersama Milvus di kontainer yang sama dan berjalan di port <strong>2379</strong>. Berkas konfigurasinya dipetakan ke <strong>`embedEtcd.yaml</strong> ` di folder saat ini.</li>
 <li>Untuk mengubah konfigurasi Milvus default, tambahkan pengaturan Anda ke berkas <strong>user.yaml</strong> di folder saat ini, lalu mulai ulang layanan.</li>
 <li>Volume data Milvus dipetakan ke ` <strong>volumes/milvus</strong> ` di folder saat ini.</li>
 </ul>
-<p>Perintah ` <code translate="no">start</code> ` menampilkan pesan ` <code translate="no">Wait for Milvus Starting...</code> `, lalu melakukan pemeriksaan setiap detik hingga ` <code translate="no">docker ps</code> ` melaporkan bahwa kontainer dalam kondisi sehat. Pemeriksaan ini tidak memiliki batas waktu. Jika perintah tidak merespons, periksa log kontainer dari terminal lain:</p>
+<p>Perintah ` <code translate="no">start</code> ` menampilkan pesan ` <code translate="no">Wait for Milvus Starting...</code> `, lalu melakukan pemeriksaan setiap detik hingga ` <code translate="no">docker ps</code> ` melaporkan bahwa kontainer dalam kondisi sehat. Pemeriksaan ini tidak memiliki batas waktu. Jika perintah tidak kembali, periksa log kontainer dari terminal lain:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">sudo</span> docker logs milvus-standalone
 <button class="copy-code-btn"></button></code></pre>
 <p>Skrip ini menjalankan perintah ` <code translate="no">docker</code> ` dengan ` <code translate="no">sudo</code>`. Setiap ` <code translate="no">start</code> ` terlebih dahulu menjalankan kontainer berumur pendek dari gambar Milvus sebagai ` <code translate="no">root</code>`, yang secara rekursif mengubah pemilik ` <strong>volumes/milvus`</strong> menjadi pengguna ` <code translate="no">milvus</code> ` dari gambar tersebut, kecuali jika berkas penanda ` <code translate="no">.milvus-volume-owner-*</code> ` di folder tersebut menunjukkan bahwa hal ini telah dilakukan sebelumnya. Skrip ini memulai kontainer Milvus dengan ` <code translate="no">--security-opt seccomp:unconfined</code>`, sehingga kontainer berjalan tanpa profil seccomp Docker default.</p>
@@ -134,7 +134,7 @@ EOF
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Perintah ` <code translate="no">upgrade</code> ` pada skrip ini mengunduh skrip dari <code translate="no">master</code> dan membuat ulang kontainer menggunakan gambar yang dipilih oleh skrip tersebut. Perintah ini tidak memvalidasi jalur versi sumber ke tujuan yang didukung dan dapat membuat ulang berkas konfigurasi yang dihasilkan. Jangan anggap ini sebagai jaminan bahwa deployment versi lama apa pun dapat diperbarui dengan aman ke v3.0.5.</p>
+    </button></h2><p>Perintah ` <code translate="no">upgrade</code> ` pada skrip ini mengunduh skrip dari <code translate="no">master</code> dan membuat ulang kontainer menggunakan gambar yang dipilih oleh skrip tersebut. Perintah ini tidak memvalidasi jalur versi sumber ke tujuan yang didukung dan dapat membuat ulang berkas konfigurasi yang dihasilkan. Jangan anggap ini sebagai jaminan bahwa deployment versi lama apa pun dapat diperbarui dengan aman ke v3.0.7.</p>
 <p>Sebelum melakukan peningkatan versi, buat cadangan metadata, data persisten, <code translate="no">embedEtcd.yaml</code>, dan <code translate="no">user.yaml</code>. Periksa kompatibilitas versi tujuan, antrian pesan, dan penyimpanan, serta validasi pemulihan di lingkungan non-produksi. Untuk deployment yang dikelola dengan Docker Compose, ikuti <a href="/docs/id/upgrade_milvus_standalone-docker.md">panduan "Upgrade Milvus Standalone with Docker Compose</a>"; jangan terapkan prosedur tersebut secara langsung pada kontainer yang dikelola oleh skrip.</p>
 <h2 id="Stop-and-delete-Milvus" class="common-anchor-header">Hentikan dan hapus Milvus<button data-href="#Stop-and-delete-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -72,7 +72,7 @@ summary: >-
 <p>يتم تسجيل " <code translate="no">[mqTypeValue=woodpecker]</code>" عند نجاح عملية التبديل.</p>
 <p><strong>الخطوة 4: (اختياري) إيقاف Pulsar وتنظيف النظام.</strong> بالنسبة لـ Pulsar <strong>المدمج،</strong> قم بتعطيل Pulsar وتمكين Woodpecker، ثم احذف PVCs الخاصة بـ Pulsar:</p>
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.5 \
+  --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \

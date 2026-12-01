@@ -70,7 +70,7 @@ title: 在 Kubernetes 上執行 Milvus 的需求
 <tr><th>作業系統</th><th>軟體</th><th>注意事項</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux 平台</td><td><ul><li>Kubernetes 1.16 或更新版本</li><li>kubectl</li><li>Helm 3.0.0 或更新版本</li><li>minikube（適用於 Milvus 獨立部署）</li><li>Docker 19.03 或更新版本（適用於 Milvus 獨立部署）</li></ul></td><td>更多資訊請參閱<a href="https://helm.sh/docs/">Helm 文件</a>。</td></tr>
+<tr><td>Linux 平台</td><td><ul><li>Kubernetes 1.16 或更新版本</li><li>kubectl</li><li>Helm 3.0.0 或更新版本</li><li>minikube（適用於 Milvus 獨立執行模式）</li><li>Docker 19.03 或更新版本（適用於 Milvus 獨立部署）</li></ul></td><td>更多資訊請參閱<a href="https://helm.sh/docs/">Helm 文件</a>。</td></tr>
 </tbody>
 </table>
 <table>
@@ -80,7 +80,7 @@ title: 在 Kubernetes 上執行 Milvus 的需求
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>請參閱<a href="#Additional-disk-requirements">額外的磁碟需求</a>。</td></tr>
 <tr><td>MinIO</td><td>發行版.2024-12-18T13:15:44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>隨 Milvus 捆綁提供（服務模式：<code translate="no">v0.1.46</code> 及以上版本）</td><td>預設訊息佇列。針對分散式部署，Woodpecker 可作為專用<strong>服務</strong>運行；請透過<code translate="no">--set woodpecker.image.tag</code> 鎖定其版本。若採用服務模式，我們建議搭配 Milvus 3.0.3 或更新版本，並使用 Woodpecker<code translate="no">v0.1.46</code> 或更新版本。</td></tr>
+<tr><td>Woodpecker</td><td>隨 Milvus 捆綁提供（服務模式：<code translate="no">v0.1.49</code> 及以上版本）</td><td>預設訊息佇列。針對分散式部署，Woodpecker 可作為專用<strong>服務</strong>運行；請透過<code translate="no">--set woodpecker.image.tag</code> 鎖定其版本。若採用服務模式，我們建議搭配 Milvus 3.0.3 或更新版本，並使用 Woodpecker<code translate="no">v0.1.49</code> 或更新版本。</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>可選 — 僅當您將訊息佇列切換至 Pulsar 時才需安裝；預設未安裝。</td></tr>
 </tbody>
 </table>

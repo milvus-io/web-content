@@ -82,13 +82,13 @@ summary: >-
 </tbody>
 </table>
 <p>Para a sintaxe das expressões, consulte <a href="/docs/pt/basic-operators.md">Operadores básicos</a> e <a href="/docs/pt/pattern-matching.md">correspondência de padrões</a>.</p>
-<p>A avaliação de intervalos pode abranger várias cadeias de caracteres indexadas. Padrões de sufixo, subcadeia, <code translate="no">LIKE</code> geral e expressões regulares também podem ser avaliados em relação às cadeias de caracteres indexadas, mas podem exigir a análise de muitos valores distintos. Para cargas de trabalho de subcadeias ou expressões regulares, compare <a href="/docs/pt/ngram.md">o NGRAM</a> utilizando as suas regras de elegibilidade de padrões.</p>
+<p>A avaliação de intervalos pode abranger várias cadeias de caracteres indexadas. Padrões de sufixo, subcadeia, <code translate="no">LIKE</code> geral e expressões regulares também podem ser avaliados em relação às cadeias de caracteres indexadas, mas podem exigir a análise de muitos valores distintos. Para cargas de trabalho de subcadeias ou expressões regulares, compare <a href="/docs/pt/fmindex.md">o FMINDEX</a> e <a href="/docs/pt/ngram.md">o NGRAM</a> utilizando as respetivas regras de elegibilidade de padrões.</p>
 <p><a id="Best-practices"></a></p>
-<p>Compare a latência da consulta com comprimentos de cadeias de caracteres, prefixos e contagens de resultados representativos.</p>
+<p>Compare a latência das consultas com comprimentos de cadeias de caracteres, prefixos e contagens de resultados representativos.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>Estas são capacidades do índice, não limites às expressões de filtro válidas. Consulte <a href="/docs/pt/scalar_index.md#Filter-execution">Índice escalar</a> para restrições de pesquisa partilhadas. Para testes de <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> e NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consulte <a href="/docs/pt/basic-operators.md">Operadores básicos</a>.</p>
+<p>Estas são capacidades do índice, não limites às expressões de filtro válidas. Consulte <a href="/docs/pt/scalar_index.md#Filter-execution">«Índice escalar»</a> para restrições de pesquisa partilhada. Para testes de « <code translate="no">AND</code> », « <code translate="no">OR</code> », « <code translate="no">NOT</code> » e «NULL» (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consulte <a href="/docs/pt/basic-operators.md">«Operadores básicos</a>».</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -110,7 +110,7 @@ summary: >-
     </button></h3><p><details>
 <summary><strong>Veja o processo de pesquisa na árvore de prefixos</strong></summary></p>
 <p>Durante a construção do índice, o Milvus insere cadeias de caracteres numa árvore de prefixos e armazena-a de forma persistente. Os caracteres são armazenados ao longo das arestas, os prefixos partilhados são armazenados uma única vez e cada nó terminal regista os IDs das entidades associadas a essa cadeia de caracteres.</p>
-<p>Para verificar a igualdade, percorra a árvore até ao nó terminal da cadeia de caracteres exata. Para um prefixo, localize o nó do prefixo e recolha os IDs da sua subárvore. O executor da consulta recebe os IDs das entidades correspondentes.</p>
+<p>Para verificar a igualdade, percorra a árvore até ao nó terminal da cadeia de caracteres exata. Para um prefixo, localize o nó do prefixo e recolha os IDs da sua subárvore. O executor de consultas recebe os IDs das entidades correspondentes.</p>
 <p>A percussão até ao nó da cadeia de caracteres ou do prefixo depende do comprimento do padrão; o retorno das correspondências também requer a recolha dos IDs das entidades associadas.</p>
 <p></details></p>
 <h2 id="Create-a-TRIE-index" class="common-anchor-header">Criar um índice TRIE<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">

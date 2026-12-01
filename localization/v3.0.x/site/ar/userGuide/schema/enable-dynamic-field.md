@@ -3,7 +3,7 @@ id: enable-dynamic-field.md
 title: Dynamic Field
 summary: >-
   يتيح لك Milvus إدراج كيانات ذات هياكل مرنة ومتطورة من خلال ميزة خاصة تُسمى
-  «الحقل الديناميكي». يتم تنفيذ هذا الحقل كحقل JSON مخفي يُسمى $meta، والذي يقوم
+  «الحقل الديناميكي». يتم تنفيذ هذا الحقل كحقل JSON مخفي باسم $meta، والذي يقوم
   تلقائيًا بتخزين أي حقول في بياناتك لم يتم تعريفها صراحةً في مخطط المجموعة.
 ---
 <h1 id="Dynamic-Field" class="common-anchor-header">Dynamic Field<button data-href="#Dynamic-Field" class="anchor-icon" translate="no">
@@ -65,6 +65,9 @@ summary: >-
 <li><p>Capturing metadata that varies by entity</p></li>
 <li><p>Supporting flexible filtering via indexes on specific dynamic field keys</p></li>
 </ul>
+<div class="alert note">
+<p>In <a href="/docs/ar/create-an-external-collection.md">external collections</a>, the dynamic field is available only when the collection uses the <code translate="no">milvus-table</code> format. In this case, the hidden <code translate="no">$meta</code> column is supplied by the source snapshot: enable the dynamic field on the external collection while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not declare the <code translate="no">$meta</code> field yourself. Creating an external collection with the dynamic field enabled in any other format, such as <code translate="no">parquet</code>, fails.</p>
+</div>
 <h2 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

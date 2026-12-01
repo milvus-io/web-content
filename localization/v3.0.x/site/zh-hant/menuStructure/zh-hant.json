@@ -56,7 +56,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "概述",
+            "label": "概覽",
             "id": "install-overview.md",
             "order": 0,
             "children": []
@@ -249,13 +249,13 @@
         ]
       },
       {
-        "label": "Bitset",
+        "label": "位集",
         "id": "bitset.md",
         "order": 1,
         "children": []
       },
       {
-        "label": "多租戶",
+        "label": "多租戶架構",
         "id": "multi_tenancy.md",
         "order": 3,
         "children": []
@@ -485,7 +485,7 @@
                 "children": []
               },
               {
-                "label": "索引、結構體、陣列與欄位",
+                "label": "索引 StructArray 欄位",
                 "id": "index-structarray-fields.md",
                 "order": 3,
                 "children": []
@@ -655,7 +655,7 @@
                     "children": []
                   },
                   {
-                    "label": "僅限字母數字",
+                    "label": "僅限英數字",
                     "id": "alphanumonly-filter.md",
                     "order": 4,
                     "children": []
@@ -691,13 +691,13 @@
                     "children": []
                   },
                   {
-                    "label": "解合器",
+                    "label": "解複合劑",
                     "id": "decompounder-filter.md",
                     "order": 10,
                     "children": []
                   },
                   {
-                    "label": "施特默",
+                    "label": "斯特默",
                     "id": "stemmer-filter.md",
                     "order": 11,
                     "children": []
@@ -755,7 +755,7 @@
             "children": []
           },
           {
-            "label": "變更外部集合結構",
+            "label": "變更外部集合模式",
             "id": "alter-external-collection-schema.md",
             "order": 18,
             "children": []
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1421,7 +1427,7 @@
                 ]
               },
               {
-                "label": "模特評分系統",
+                "label": "模特排名榜",
                 "id": "model-ranker",
                 "order": 4,
                 "isMenu": true,
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "利用函數鏈重新排序混合搜尋",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "使用 XGBoost 重新排序",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "在「函數鏈」與「重新排序函數」之間進行選擇",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "函式鏈參考",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -1777,7 +1801,7 @@
             ]
           },
           {
-            "label": "RAG 流程",
+            "label": "RAG 處理流程",
             "id": "ai_prompts_rag_pipeline",
             "isMenu": true,
             "order": 8,
@@ -2332,7 +2356,7 @@
             ]
           },
           {
-            "label": "傳輸中的加密",
+            "label": "傳輸過程中的加密",
             "id": "tls.md",
             "order": 2,
             "children": []
@@ -2492,7 +2516,7 @@
             "children": []
           },
           {
-            "label": "設定 CDC 複製",
+            "label": "設定 CDC 複寫",
             "id": "set_up_cdc_replication.md",
             "order": 1,
             "children": []
@@ -2510,7 +2534,7 @@
             "children": []
           },
           {
-            "label": "CDC 複製中的批量匯入",
+            "label": "CDC 複製中的批次匯入",
             "id": "bulk_import_in_cdc_replication.md",
             "order": 4,
             "children": []
@@ -3351,7 +3375,7 @@
         "children": []
       },
       {
-        "label": "使用 Milvus 進行全文搜尋",
+        "label": "使用 Milvus 進行全文檢索",
         "id": "full_text_search_with_milvus.md",
         "order": 3,
         "children": []
@@ -3400,7 +3424,7 @@
         "children": []
       },
       {
-        "label": "向量可視化",
+        "label": "向量視覺化",
         "id": "vector_visualization.md",
         "order": 11,
         "children": []

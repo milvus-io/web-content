@@ -1,7 +1,7 @@
 ---
 id: quickstart_with_attu.md
 summary: >-
-  Utiliza Attu Desktop y Python para crear una colección de Milvus, insertar
+  Utiliza Attu Desktop y Python para crear una colección en Milvus, introducir
   representaciones de texto e inspeccionar los resultados de la búsqueda
   vectorial.
 title: 'Guía de inicio rápido con Attu: la interfaz de usuario web de Milvus'
@@ -56,10 +56,10 @@ title: 'Guía de inicio rápido con Attu: la interfaz de usuario web de Milvus'
     </button></h2><p>Antes de empezar, prepara lo siguiente:</p>
 <ul>
 <li>Un servidor Milvus en funcionamiento al que puedan acceder tanto Attu como tu entorno de Python. Este tutorial utiliza Milvus Standalone, disponible en <code translate="no">http://localhost:19530</code>, y no un archivo local de Milvus Lite <code translate="no">.db</code>.</li>
-<li>Una versión de Attu compatible con su servidor. Attu 3.0 es compatible con Milvus 2.6.0 y versiones posteriores, incluido Milvus 3.x; utilice la <a href="https://github.com/zilliztech/attu#compatibility">tabla de compatibilidad</a> para servidores más antiguos.</li>
+<li>Una versión de Attu compatible con su servidor. Attu 3.0 es compatible con Milvus 2.6.0 y versiones posteriores, incluido Milvus 3.x; consulte la <a href="https://github.com/zilliztech/attu#compatibility">tabla de compatibilidad</a> para servidores más antiguos.</li>
 <li>Un entorno de Python con una versión de PyMilvus compatible con su servidor. Consulte <a href="/docs/es/install-pymilvus.md">«Instalar el SDK de Python de Milvus</a> » y <a href="/docs/es/release_notes.md">las «Notas de la versión</a>». Para la versión del SDK utilizada en esta rama de documentación, instale las dependencias «model extra» y «progress-bar»:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>Los pasos de preparación de datos también utilizan <code translate="no">wget</code> y <code translate="no">unzip</code>. La función de incrustación descarga su modelo la primera vez que se utiliza, por lo que debe permitir el acceso a la red al servidor del modelo o preparar la caché del modelo con antelación. Las capturas de pantalla ilustran el flujo de trabajo; las etiquetas y los diseños pueden variar entre las distintas versiones de Attu.</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. Instalar la aplicación de escritorio<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -127,7 +127,7 @@ title: 'Guía de inicio rápido con Attu: la interfaz de usuario web de Milvus'
 <li>Haz clic en «Conectar» para acceder a tu base de datos.</li>
 </ol>
 <blockquote>
-<p>También puedes conectarte a Milvus totalmente gestionado en <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Solo tienes que configurar « <code translate="no">Milvus Address</code> » y « <code translate="no">token</code> » con el <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">punto de conexión público y la clave API</a> de tu instancia de Zilliz Cloud.</p>
+<p>También puedes conectarte al Milvus totalmente gestionado en <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Solo tienes que configurar « <code translate="no">Milvus Address</code> » y « <code translate="no">token</code> » con el <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">punto de conexión público y la clave API</a> de tu instancia de Zilliz Cloud.</p>
 </blockquote>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_login_page.png" alt="Attu Login Page" width="80%">
@@ -289,7 +289,7 @@ client.insert(collection_name=collection_name, data=data)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>En Attu, actualiza la lista de colecciones y abre <code translate="no">attu_tutorial</code>. El esquema de configuración rápida incluye una clave primaria « <code translate="no">id</code> » y un campo « <code translate="no">vector</code> » cuya dimensión es « <code translate="no">embedding_dim</code> », con una métrica « <code translate="no">Inner Product (IP)</code> ». Los valores de « <code translate="no">text</code> » se almacenan en el campo dinámico. Consulte <a href="/docs/es/create-collection.md">«Crear colección</a> y <a href="/docs/es/enable-dynamic-field.md">campo dinámico»</a> para conocer las opciones explícitas del esquema. El recuento de entidades depende del texto de muestra extraído, por lo que debe utilizar el recuento de filas insertadas en lugar del número que aparece en las capturas de pantalla.</p>
+    </button></h3><p>En Attu, actualiza la lista de colecciones y abre <code translate="no">attu_tutorial</code>. El esquema de configuración rápida incluye una clave primaria <code translate="no">id</code> y un campo <code translate="no">vector</code> cuya dimensión es <code translate="no">embedding_dim</code>, con una métrica <code translate="no">Inner Product (IP)</code>. Los valores de <code translate="no">text</code> se almacenan en el campo dinámico. Consulte <a href="/docs/es/create-collection.md">«Crear colección</a> y <a href="/docs/es/enable-dynamic-field.md">campo dinámico»</a> para conocer las opciones explícitas del esquema. El recuento de entidades depende del texto de muestra extraído, por lo que debe utilizar el recuento de filas insertadas en lugar del número que aparece en las capturas de pantalla.</p>
 <p>Además, podemos ver los datos insertados, incluidos el ID, las representaciones vectoriales y los campos dinámicos que almacenan metadatos como el contenido de texto. La interfaz permite filtrar y realizar consultas basadas en condiciones especificadas o en campos dinámicos.</p>
 <p align="center">
   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu_after_data_insertion_1.png" alt="Schema View" width="45%" />

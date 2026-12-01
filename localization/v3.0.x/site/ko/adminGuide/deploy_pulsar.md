@@ -22,7 +22,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
     </button></h1><p>Milvus는 최근 변경 내역의 로그 관리, 스트림 로그 출력 및 로그 구독 제공을 위해 메시지 큐를 사용합니다. Milvus 3.0.x부터 Woodpecker가 기본 권장 메시지 큐로 지정되었으며, 이 문서에서는 Docker Compose 또는 Helm을 사용하여 Pulsar 또는 Kafka를 구성하는 방법을 설명합니다.</p>
 <p>Pulsar는 <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> 또는 K8s에서 구성할 수 있으며, Kafka는 K8s에서 구성할 수 있습니다.</p>
 <div class="alert note">
-<p><strong>메시지 큐 제한 사항</strong>: Milvus v3.0.5로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경에 대한 지원은 향후 버전에서 제공될 예정입니다.</p>
+<p><strong>메시지 큐 제한 사항</strong>: Milvus v3.0.7로 업그레이드할 때는 현재 사용 중인 메시지 큐를 그대로 유지해야 합니다. 업그레이드 과정에서 다른 메시지 큐 시스템으로 전환하는 것은 지원되지 않습니다. 메시지 큐 시스템 변경에 대한 지원은 향후 버전에서 제공될 예정입니다.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Docker Compose를 사용하여 Pulsar 구성<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -60,7 +60,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
   <span class="hljs-attr">port:</span> <span class="hljs-number">6650</span> <span class="hljs-comment"># Port of pulsar</span>
   <span class="hljs-attr">maxMessageSize:</span> <span class="hljs-number">2097152</span> <span class="hljs-comment"># 2 * 1024 * 1024 Bytes, Maximum size of each message in pulsar.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Docker Compose 파일에서, ` <code translate="no">standalone</code> ` 서비스의 ` <code translate="no">environment</code> ` 섹션에 ` <code translate="no">MQ_TYPE</code> `을 ` <code translate="no">pulsar</code> `으로 설정하고, ` <code translate="no">volumes</code> ` 섹션에서 ` <code translate="no">user.yaml</code> ` 파일의 로컬 경로를 ` <code translate="no">/milvus/configs/user.yaml</code> `에 매핑하십시오. 두 섹션의 기존 항목은 그대로 유지하십시오:</p>
+<p>Docker Compose 파일에서, <code translate="no">standalone</code> 서비스의 <code translate="no">environment</code> 섹션에 <code translate="no">MQ_TYPE</code> 를 <code translate="no">pulsar</code> 로 설정하고, <code translate="no">volumes</code> 섹션에서 <code translate="no">user.yaml</code> 파일의 로컬 경로를 <code translate="no">/milvus/configs/user.yaml</code> 에 매핑하십시오. 두 섹션의 기존 항목은 그대로 유지하십시오:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">services:</span>
   <span class="hljs-attr">standalone:</span>
     <span class="hljs-attr">environment:</span>
@@ -73,7 +73,7 @@ summary: Docker Compose 또는 Helm을 사용하여 메시지 저장소를 구�
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus는 <code translate="no">milvus.yaml</code> 다음으로 <code translate="no">/milvus/configs/user.yaml</code> 를 읽으므로, <code translate="no">user.yaml</code> 의 값이 기본값보다 우선 적용됩니다. <code translate="no">MQ_TYPE</code> 환경 변수는 메시지 큐를 선택하는 <code translate="no">mq.type</code> 를 설정하며, 구성 파일보다 우선 순위가 높습니다.</p>
-<p>새로운 배포를 처음 시작하기 전에 메시지 큐를 설정하십시오. Milvus는 처음 시작될 때 <code translate="no">mq.type</code> 를 etcd에 기록하며, 나중에 기록된 값을 덮어쓰지 않습니다.</p>
+<p>새로운 배포를 처음 시작할 때 메시지 큐를 설정하십시오. Milvus는 처음 시작될 때 <code translate="no">mq.type</code> 를 etcd에 기록하며, 이후에는 기록된 값을 덮어쓰지 않습니다.</p>
 <p>자세한 내용은 <a href="/docs/ko/configure_pulsar.md">Pulsar 관련 구성을</a> 참조하십시오.</p>
 <h3 id="2-Run-Milvus" class="common-anchor-header">2. Milvus 실행<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -312,7 +312,7 @@ helm repo update
       compressionTypes: [0, 0, 7, 7, 7]    
 </span><button class="copy-code-btn"></button></code></pre>
 <div class="alert warning">
-<p>메시지 저장소를 변경하는 것은 권장되지 않습니다. 그래도 변경을 원하신다면, 모든 DDL 작업을 중지한 후 FlushAll API를 호출하여 모든 컬렉션을 플러시하고, 마지막으로 Milvus를 중지한 다음 메시지 저장소를 변경하십시오.</p>
+<p>메시지 저장소를 변경하는 것은 권장되지 않습니다. 그래도 변경을 원하신다면, 모든 DDL 작업을 중지한 후 FlushAll API를 호출하여 모든 컬렉션을 플러시하고, 마지막으로 Milvus를 중지한 다음 메시지 저장소를 실제로 변경하십시오.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -332,5 +332,5 @@ helm repo update
     </button></h2><p>Docker Compose 또는 Helm을 사용하여 다른 Milvus 종속성을 구성하는 방법을 알아보세요:</p>
 <ul>
 <li><a href="/docs/ko/deploy_s3.md">Docker Compose 또는 Helm을 사용하여 객체 스토리지 구성</a></li>
-<li><a href="/docs/ko/deploy_etcd.md">Docker Compose 또는 Helm을 사용하여 메타 스토어 구성</a></li>
+<li><a href="/docs/ko/deploy_etcd.md">Docker Compose 또는 Helm을 사용하여 메타 스토어 구성하기</a></li>
 </ul>

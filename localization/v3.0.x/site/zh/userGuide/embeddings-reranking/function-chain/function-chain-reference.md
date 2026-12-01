@@ -1,10 +1,10 @@
 ---
 id: function-chain-reference.md
-title: 函数链参考Compatible with Milvus 3.0.x
+title: 函数链参考Compatible with Milvus 3.0.0+
 summary: 有关函数链阶段、操作符、内置表达式、混合搜索合并规则以及兼容性限制的参考资料。
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">函数链参考<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">函数链参考<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,8 +19,8 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>使用函数链自定义搜索和<a href="/docs/zh/multi-vector-search.md">混合搜索候选项的</a>融合、评分、排序和筛选方式。本参考文档记录了链结构、操作符、内置表达式、各阶段的特定行为、最低版本要求以及兼容性限制。</p>
-<p>如需完整的可运行操作指南，请参阅<a href="/docs/zh/get-started-with-function-chain.md">《函数链入门》</a>。有关跨 QueryNodes 和代理的执行模型，请参阅《<a href="/docs/zh/function-chain-overview.md">函数链概述》</a>。</p>
+    </button></h1><p>使用函数链自定义搜索和<a href="/docs/zh/multi-vector-search.md">混合搜索候选项的</a>融合、评分、排序和筛选方式。本参考文档记录了链结构、操作符、内置表达式、特定阶段的行为、最低版本要求以及兼容性限制。</p>
+<p>如需完整的可运行操作指南，请<a href="/docs/zh/get-started-with-function-chain.md">参阅《函数链入门》</a>。如需面向特定任务的指南，请参阅<a href="/docs/zh/rerank-hybrid-search-with-function-chain.md">《使用函数链对混合搜索进行重新排序</a>》、<a href="/docs/zh/rerank-with-xgboost.md">《使用 XGBoost 进行重新排序</a>》以及《<a href="/docs/zh/choose-between-function-chain-and-rerank-functions.md">在函数链和重新排序函数之间进行选择</a>》。关于跨 QueryNodes 和代理的执行模型，请参阅<a href="/docs/zh/function-chain-overview.md">《函数链概述》</a>。</p>
 <h2 id="Version-requirements" class="common-anchor-header">版本要求<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,18 +36,18 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>功能可用性取决于 Milvus 服务器和客户端 SDK 的版本：</p>
+    </button></h2><p>按功能划分的最低服务器版本：</p>
 <table>
 <thead>
-<tr><th style="text-align:left">功能</th><th style="text-align:left">最低服务器版本</th><th style="text-align:left">最低 Python SDK 版本（<code translate="no">pymilvus</code> ）</th></tr>
+<tr><th style="text-align:left">功能</th><th style="text-align:left">最低服务器版本</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">普通搜索<code translate="no">L0_RERANK</code> 和<code translate="no">L2_RERANK</code> ，包括<code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> 测试版</td><td style="text-align:left">Milvus v3.0.1</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left">混合搜索<code translate="no">merge</code> 位于顶级<code translate="no">L2_RERANK</code> 以及每个子搜索<code translate="no">L0_RERANK</code> /<code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.3</td></tr>
+<tr><td style="text-align:left">普通搜索<code translate="no">L0_RERANK</code> 和<code translate="no">L2_RERANK</code> ，包括<code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> 开发阶段</td><td style="text-align:left">Milvus v3.0.1</td></tr>
+<tr><td style="text-align:left">混合搜索：<code translate="no">merge</code> （位于顶级<code translate="no">L2_RERANK</code> ）以及每个子搜索<code translate="no">L0_RERANK</code> /<code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
-<h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">函数链的结构解析<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
+<h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">函数链的结构<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -119,7 +119,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在顶级<code translate="no">L2_RERANK</code> 链中，将<code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> 用作<a href="/docs/zh/multi-vector-search.md">混合搜索</a>中的<strong>首个且唯一的</strong>合并操作符。<code translate="no">merge</code> 会融合来自所有<code translate="no">AnnSearchRequest</code> 子搜索的候选集，根据候选标识对匹配结果进行去重，计算初始融合的<code translate="no">$score</code> ，并将一个统一的候选集传递给后续的<code translate="no">map</code> 、<code translate="no">sort</code> 和<code translate="no">limit</code> 操作符。</p>
+    </button></h3><p><code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> <code translate="no">L2_RERANK</code> <code translate="no">merge</code> <code translate="no">AnnSearchRequest</code> <code translate="no">$score</code> <code translate="no">map</code> <code translate="no">sort</code> <code translate="no">limit</code> </p>
 <p>下面的结构片段展示了一个以<code translate="no">merge</code> 开头的顶级混合L2链，以及在<code translate="no">AnnSearchRequest</code> 上针对每个子搜索的可选<code translate="no">L0_RERANK</code> 链：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -152,9 +152,9 @@ results = client.hybrid_search(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> （默认<code translate="no">60</code> ，在<code translate="no">(0, 16384)</code> 中为有限值），可选<code translate="no">weights</code> （每个子搜索在<code translate="no">[0, 1]</code> 中包含一个浮点数）</td><td style="text-align:left">跨子搜索的互逆秩融合。拒绝<code translate="no">norm_score</code> 。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">必填<code translate="no">weights</code> （每个子搜索在<code translate="no">[0, 1]</code> 中包含一个浮点数），可选<code translate="no">norm_score</code> （在 PyMilvus 中默认为<code translate="no">True</code> ；若省略，则服务器端默认为<code translate="no">false</code> ）</td><td style="text-align:left">子搜索得分的加权线性组合。拒绝<code translate="no">k</code> 。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">必填<code translate="no">weights</code> （每个子搜索在<code translate="no">[0, 1]</code> 中包含一个浮点数），可选<code translate="no">norm_score</code> （在 PyMilvus 中默认为<code translate="no">True</code> ；若省略，则服务器端默认为<code translate="no">false</code> ）</td><td style="text-align:left">子搜索得分的加权线性组合。不接受<code translate="no">k</code> 。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">可选参数<code translate="no">norm_score</code> （在 PyMilvus 中默认值为<code translate="no">True</code> ；若省略，则服务器端默认值为<code translate="no">false</code> ）</td><td style="text-align:left">保留各子搜索中的最高得分。拒绝<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">可选参数<code translate="no">norm_score</code> （在 PyMilvus 中默认值为<code translate="no">True</code> ；若省略，则在服务器端默认值为<code translate="no">false</code> ）</td><td style="text-align:left">对各子搜索的结果进行求和。不接受<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">可选参数<code translate="no">norm_score</code> （在 PyMilvus 中默认值为<code translate="no">True</code> ；若省略，则在服务器端默认值为<code translate="no">false</code> ）</td><td style="text-align:left">汇总各子搜索的分数。拒绝<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">可选参数<code translate="no">norm_score</code> （在 PyMilvus 中默认值为<code translate="no">True</code> ；若省略，则服务器端默认值为<code translate="no">false</code> ）</td><td style="text-align:left">对匹配候选项的子搜索结果进行分数平均。将拒绝<code translate="no">weights</code> 和<code translate="no">k</code> 。</td></tr>
 </tbody>
 </table>
@@ -375,7 +375,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;min&quot;</code></td><td style="text-align:left">选择最小的输入值。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">选择最大的输入值。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">计算所有输入值的算术平均值。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">将每个输入值与其在<code translate="no">weights</code> 中的对应权重相乘，然后将各乘积求和。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">将每个输入值乘以其在“<code translate="no">weights</code> ”中的对应权重，然后将各乘积相加。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">weights</code> 在“<code translate="no">mode=&quot;weighted&quot;</code> ”模式下（每个输入按匹配顺序对应一个数值权重）必须使用该参数，而在所有其他模式下则会被拒绝。权重表达的是相对重要性，而不对输入范围进行归一化——有关距离和相似度得分的语义，请参阅<a href="/docs/zh/metric.md">“度量类型”</a>。</p>
@@ -459,7 +459,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> 在 QueryNode（<strong>L0</strong>）上对已注册的 UBJ XGBoost 模型进行评估，并输出<code translate="no">FLOAT</code> 预测分数。请先通过<a href="/docs/zh/manage-file-resources.md">“管理文件资源</a>”注册 UBJ 模型文件。</p>
+    </button></h3><p><code translate="no">fn.xgboost(*features, model_resource, output=&quot;default&quot;)</code> 在 QueryNode (<strong>L0</strong>) 上对已注册的 UBJ XGBoost 模型进行评估，并输出<code translate="no">FLOAT</code> 预测分数。请先通过<a href="/docs/zh/manage-file-resources.md">“管理文件资源</a>”注册 UBJ 模型文件。</p>
 <pre><code translate="no" class="language-python">xgb_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_rerank&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
 <span class="highlighted-comment-line">    fn.xgboost(</span>
@@ -543,8 +543,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
       </svg>
     </button></h3><ul>
 <li><strong>L0（<code translate="no">L0_RERANK</code> ）</strong>：在每个QueryNode内部，针对每个分段在本地分段缩减之前运行。由于Milvus会在L0之后自动按<code translate="no">$score</code> 降序（平局时按<code translate="no">$id</code> 升序）对每个分段的候选项进行排序，因此重写<code translate="no">$score</code> 会改变哪些候选项能通过分段缩减。<code translate="no">sort</code> 和<code translate="no">limit</code> 在L0阶段会被拒绝。</li>
-<li><strong>L1（<code translate="no">L1_RERANK</code> ）</strong>：在每个 QueryNode 上，于本地分段缩减之后、将候选结果返回上游之前运行。用户定义的<code translate="no">sort</code> 和<code translate="no">limit</code> 在该 QueryNode 上本地运行——被 L1<code translate="no">limit</code> 移除的候选结果无法进入上游缩减或 L2——随后 Milvus 通过<code translate="no">$score</code> （降序）和<code translate="no">$id</code> （升序）对幸存的候选结果进行规范化处理，然后将其返回上游。</li>
-<li><strong><code translate="no">L2_RERANK</code></strong> <code translate="no">merge</code> <code translate="no">sort</code> <code translate="no">limit</code> <code translate="no">sort</code> <code translate="no">$score</code> </li>
+<li><strong>L1（<code translate="no">L1_RERANK</code> ）</strong>：在每个QueryNode上，于本地分段缩减之后、将候选结果返回上游之前运行。用户定义的<code translate="no">sort</code> 和<code translate="no">limit</code> 在该QueryNode上本地运行——被L1的<code translate="no">limit</code> 移除的候选结果无法进入上游缩减或L2——随后Milvus通过<code translate="no">$score</code> （降序）和<code translate="no">$id</code> （升序）对幸存的候选结果进行规范化处理，然后将其返回上游。</li>
+<li><strong>L2（<code translate="no">L2_RERANK</code> ）</strong>：在跨QueryNode归约后（以及在混合搜索中完成<code translate="no">merge</code> 后）于Proxy中运行。在普通搜索中，Milvus不会附加隐式<code translate="no">sort</code> 或<code translate="no">limit</code> ；在重写<code translate="no">$score</code> 后，需显式添加<code translate="no">sort</code> ，以便重写后的得分决定响应顺序。</li>
 </ul>
 <p>中间变量的作用域严格限定在创建它们的链中。它们不会跨越阶段（<code translate="no">L0 → L1 → L2</code> ）、跨越混合子搜索，也不会从子搜索传递到顶级混合 L2 链中。</p>
 <h2 id="Compatibility-and-limits" class="common-anchor-header">兼容性与限制<button data-href="#Compatibility-and-limits" class="anchor-icon" translate="no">
@@ -574,7 +574,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>不兼容。</strong>请求不能同时指定<code translate="no">order_by</code> 和<code translate="no">function_chains</code> 。</td></tr>
 <tr><td style="text-align:left"><a href="/docs/zh/search-aggregation.md">搜索聚合</a></td><td style="text-align:left"><strong>L1 不兼容。</strong> <code translate="no">L1_RERANK</code> 链不能与<code translate="no">search_aggregation</code> 一起使用。</td></tr>
 <tr><td style="text-align:left"><a href="/docs/zh/grouping-search.md">分组搜索</a>(<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>受支持。</strong>在普通搜索中，L1 和 L2 链均支持<code translate="no">group_by_field</code> 。在混合搜索中，请求级别的<code translate="no">group_by_field</code> 会在每个子搜索中运行，而顶级 L2 链负责在<code translate="no">merge</code> 之后进行最终排序和结果塑形。</td></tr>
-<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>独立。</strong>Milvus 会自动获取链所引用的 Collection 字段，但不会将其添加到响应中；只有<code translate="no">output_fields</code> 中列出的字段才会出现在每个返回的实体中。有关输入与输出的投影流程，请参阅《<a href="/docs/zh/function-chain-overview.md">函数链概述》</a>。</td></tr>
+<tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>独立。</strong>Milvus 会自动获取链中引用的 Collection 字段，但不会将其添加到响应中；只有<code translate="no">output_fields</code> 中列出的字段才会出现在每个返回的实体中。有关输入与输出的投影流程，请参阅《<a href="/docs/zh/function-chain-overview.md">函数链概述》</a>。</td></tr>
 <tr><td style="text-align:left">系统字段</td><td style="text-align:left"><code translate="no">$id</code> 为只读；<code translate="no">$score</code> 既可读也可写。写入任何其他以<code translate="no">$</code> 为前缀的系统名称都将被拒绝。</td></tr>
 <tr><td style="text-align:left">阶段基数</td><td style="text-align:left">每个请求中的每个阶段最多包含一条链；重复的阶段和空链（零个操作符）将被拒绝。</td></tr>
 </tbody>

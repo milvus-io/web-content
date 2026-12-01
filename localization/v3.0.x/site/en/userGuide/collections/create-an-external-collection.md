@@ -574,6 +574,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>In addition to top-level fields, an external collection can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. For details, see <a href="/docs/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Use a StructArray field in an external collection</a>.</li>
+<li>The dynamic field is available only in external collections that use the <code translate="no">milvus-table</code> format, where the hidden <code translate="no">$meta</code> column is supplied by the source snapshot. Enabling the dynamic field in an external collection with any other format fails. For details, see <a href="/docs/enable-dynamic-field.md">Enable Dynamic Field</a>.</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Step 3: Create a collection<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

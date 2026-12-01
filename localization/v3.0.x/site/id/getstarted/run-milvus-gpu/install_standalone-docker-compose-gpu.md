@@ -76,10 +76,10 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Unduh <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> dan simpan sebagai docker-compose.yml secara manual, atau dengan perintah berikut.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>Unduh <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> dan simpan sebagai docker-compose.yml secara manual, atau dengan perintah berikut.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Untuk memeriksa unduhan, bandingkan hasil perintah berikut dengan ringkasan (digest) <code translate="no">sha256</code> yang tercantum untuk <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> di <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">halaman rilis</a>:</p>
+<p>Untuk memeriksa unduhan, bandingkan hasil perintah berikut dengan ringkasan (digest) <code translate="no">sha256</code> yang tercantum untuk <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> di <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">halaman rilis</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Anda dapat mengubah perangkat GPU yang ditetapkan ke Milvus di bagian ` <code translate="no">deploy</code> ` dari layanan ` <code translate="no">standalone</code> ` dalam berkas YAML sebagai berikut:</p>
@@ -184,7 +184,7 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
 </div>
 <p>Untuk mempertahankan pengaturan Anda saat kontainer dibuat ulang, simpan pengaturan tersebut dalam berkas ` <code translate="no">user.yaml</code> ` di host dan pasang (mount) berkas tersebut ke dalam kontainer sebagai berikut.</p>
 <ol>
-<li><p>Di direktori yang menyimpan berkas `docker-compose.yml`, buat berkas bernama ` <code translate="no">user.yaml</code> ` dengan pengaturan yang ingin Anda ubah. Contoh berikut menunjukkan bagian ` <code translate="no">gpu</code> ` beserta nilai defaultnya. Gantilah nilai-nilai tersebut dengan ukuran yang Anda butuhkan:</p>
+<li><p>Di direktori yang menyimpan `docker-compose.yml`, buat berkas bernama ` <code translate="no">user.yaml</code> ` dengan pengaturan yang ingin Anda ubah. Contoh berikut menunjukkan bagian ` <code translate="no">gpu</code> ` beserta nilai defaultnya. Gantilah nilai-nilai tersebut dengan ukuran yang Anda butuhkan:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">gpu:</span>
   <span class="hljs-attr">initMemSize:</span> <span class="hljs-number">2048</span>
   <span class="hljs-attr">maxMemSize:</span> <span class="hljs-number">4096</span>
@@ -230,7 +230,7 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
     </button></h2><p>Setelah menginstal Milvus di Docker, Anda dapat:</p>
 <ul>
 <li><p>Lihat <a href="/docs/id/quickstart.md">Panduan Cepat</a> untuk mengetahui apa saja yang dapat dilakukan Milvus.</p></li>
-<li><p>Periksa <a href="/docs/id/milvus-webui.md">Milvus WebUI</a> untuk mempelajari lebih lanjut tentang instance Milvus.</p></li>
+<li><p>Lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a> untuk mempelajari lebih lanjut tentang instance Milvus.</p></li>
 <li><p>Pelajari operasi dasar Milvus:</p>
 <ul>
 <li><a href="/docs/id/manage_databases.md">Mengelola Basis Data</a></li>
@@ -240,7 +240,7 @@ title: Menjalankan Milvus dengan Dukungan GPU Menggunakan Docker Compose
 <li><a href="/docs/id/single-vector-search.md">Pencarian Vektor Tunggal</a></li>
 <li><a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a></li>
 </ul></li>
-<li><p><a href="/docs/id/upgrade_milvus_standalone-docker.md">Tingkatkan Milvus Standalone dengan Docker Compose</a>. Halaman tersebut menampilkan tag gambar CPU. Untuk penyebaran GPU ini, pertahankan sufiks " <code translate="no">-gpu</code> " (<code translate="no">milvusdb/milvus:v3.0.5-gpu</code>) dan pertahankan pengaturan " <code translate="no">deploy</code> " serta " <code translate="no">user.yaml</code> " Anda.</p></li>
+<li><p><a href="/docs/id/upgrade_milvus_standalone-docker.md">Tingkatkan Milvus Standalone dengan Docker Compose</a>. Halaman tersebut menampilkan tag gambar CPU. Untuk penyebaran GPU ini, pertahankan sufiks " <code translate="no">-gpu</code> " (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) dan pertahankan pengaturan " <code translate="no">deploy</code> " serta " <code translate="no">user.yaml</code> " Anda.</p></li>
 <li><p><a href="/docs/id/scaleout.md">Skalakan kluster Milvus</a> di Kubernetes. Prosedur tersebut menggunakan Helm dan tidak berlaku untuk penyebaran Docker ini.</p></li>
 <li><p>Deploy kluster Milvus Anda di cloud:</p>
 <ul>

@@ -59,7 +59,7 @@ beta: Milvus 3.0.x
   
  </span></p>
 <p>Setelah dibuat, koleksi eksternal dapat mengakses data Anda secara langsung dan menyimpannya di lokasi yang sama dengan tempat Anda menyimpannya. Di latar belakang, Milvus membuat berkas manifest untuk mencatat pemetaan antara metadata Milvus dan baris-baris dalam berkas data eksternal. Setelah berkas manifest siap, Anda dapat membuat indeks di koleksi eksternal tersebut seperti halnya di koleksi yang dikelola.</p>
-<p>Saat data Anda berubah, memicu penyegaran dalam waktu kurang dari satu detik secara manual akan memperbarui metadata, sehingga Milvus selalu terupdate.</p>
+<p>Saat data Anda berubah, memicu penyegaran secara manual dalam waktu kurang dari satu detik akan memperbarui metadata, sehingga Milvus selalu terupdate.</p>
 <h2 id="Step-1-Create-schema" class="common-anchor-header">Langkah 1: Buat skema<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -440,7 +440,7 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.use_iam</code></p></td>
-     <td><p>Apakah akan menggunakan AWS IAM.</p><p>Atur ini ke <code translate="no">"true"</code> untuk opsi ini.</p></td>
+     <td><p>Apakah akan menggunakan AWS IAM.</p><p>Atur ini ke " <code translate="no">"true"</code> " untuk opsi ini.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
    <tr>
@@ -575,6 +575,12 @@ schema = schema.
     \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<ul>
+<li>Selain bidang tingkat atas, koleksi eksternal dapat menyertakan bidang StructArray yang elemen-elemennya dibaca dari kolom Struct atau daftar Struct di sumber data eksternal. Untuk detailnya, lihat <a href="/docs/id/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Menggunakan bidang StructArray dalam koleksi eksternal</a>.</li>
+<li>Bidang dinamis hanya tersedia dalam koleksi eksternal yang menggunakan format " <code translate="no">milvus-table</code> ", di mana kolom tersembunyi " <code translate="no">$meta</code> " disediakan oleh snapshot sumber. Mengaktifkan bidang dinamis dalam koleksi eksternal dengan format lain akan gagal. Untuk detailnya, lihat <a href="/docs/id/enable-dynamic-field.md">"Aktifkan Bidang Dinamis</a>".</li>
+</ul>
+</div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Langkah 3: Buat koleksi<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -685,7 +691,7 @@ err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda dapat membuat indeks untuk bidang-bidang koleksi eksternal seperti yang Anda lakukan pada koleksi terkelola.</p>
+    </button></h2><p>Anda dapat membuat indeks untuk bidang koleksi eksternal seperti yang Anda lakukan pada koleksi terkelola.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -939,5 +945,5 @@ jobID := refreshResult.JobID
         ></path>
       </svg>
     </button></h2><p>Setelah Anda menyegarkan koleksi eksternal, Anda dapat memuat dan melepaskan koleksi tersebut serta melakukan pencarian kesamaan dan kueri dalam koleksi eksternal seperti yang Anda lakukan pada koleksi terkelola mana pun, kecuali bahwa koleksi dalam database untuk komputasi sesuai permintaan harus dilampirkan ke klaster sesuai permintaan untuk pencarian dan kueri.</p>
-<p>Sebelum melakukan operasi DQL, seperti pencarian, kueri, get, dan pencarian hibrida, Anda perlu membuat sesi untuk menghubungkan sumber daya komputasi dari kluster sesuai permintaan.</p>
+<p>Sebelum melakukan operasi DQL, seperti pencarian, kueri, get, dan pencarian hibrida, Anda perlu membuat sesi untuk menghubungkan sumber daya komputasi dari sebuah kluster sesuai permintaan.</p>
 <p>Jika sumber data eksternal nantinya berisi bidang lain yang ingin Anda tampilkan di Milvus, tambahkan bidang ke skema koleksi eksternal dan segarkan kembali koleksi eksternal tersebut. Untuk detailnya, lihat <a href="/docs/id/alter-external-collection-schema.md">Mengubah Skema Koleksi Eksternal</a>.</p>

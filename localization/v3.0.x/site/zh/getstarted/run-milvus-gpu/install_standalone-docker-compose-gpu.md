@@ -20,7 +20,7 @@ title: 使用 Docker Compose 运行支持 GPU 的 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本页面演示了如何使用 Docker Compose 启动一个支持 GPU 的 Milvus 实例。</p>
+    </button></h1><p>本页面演示了如何使用 Docker Compose 启动支持 GPU 的 Milvus 实例。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -74,10 +74,10 @@ title: 使用 Docker Compose 运行支持 GPU 的 Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下载 <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> 并将其手动保存为 docker-compose.yml，或使用以下命令进行操作。</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>下载 <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> 并将其手动保存为 docker-compose.yml，或使用以下命令进行操作。</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>要验证下载是否成功，请将以下命令的输出结果与<a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">发布页面</a>上<code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> 列出的<code translate="no">sha256</code> 摘要进行比对：</p>
+<p>要验证下载是否成功，请将以下命令的输出结果与<a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">发布页面</a>上<code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> 列出的<code translate="no">sha256</code> 摘要进行比对：</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>您可以在 YAML 文件中<code translate="no">standalone</code> 服务的<code translate="no">deploy</code> 部分，按以下方式更改分配给 Milvus 的 GPU 设备：</p>
@@ -150,7 +150,7 @@ title: 使用 Docker Compose 运行支持 GPU 的 Milvus
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose ps</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>默认情况下，该命令仅列出正在运行的容器。请确认输出中列出了<strong>milvus-etcd</strong>、<strong>milvus-minio</strong> 和<strong>milvus-standalone</strong>容器，且每个容器的<code translate="no">STATUS</code> 列均以<code translate="no">Up</code> 开头。</p>
-<p>您还可以访问<code translate="no">http://127.0.0.1:9091/webui/</code> 进入 Milvus WebUI，以了解有关您的 Milvus 实例的更多信息。有关详细信息，请参阅<a href="/docs/zh/milvus-webui.md">Milvus WebUI</a>。</p>
+<p>您还可以访问<code translate="no">http://127.0.0.1:9091/webui/</code> 进入 Milvus WebUI，以进一步了解您的 Milvus 实例。有关详细信息，请参阅<a href="/docs/zh/milvus-webui.md">Milvus WebUI</a>。</p>
 <p>若要在 Milvus 启动后更改其使用的 GPU 设备，请按照步骤 1 所示，编辑 docker-compose.yml 文件中<code translate="no">standalone</code> 服务下<code translate="no">deploy.resources.reservations.devices</code> 下的<code translate="no">device_ids</code> 字段，然后运行以下命令。由于服务配置已发生变化，<code translate="no">docker compose up</code> 将停止并重新创建<strong>milvus-standalone</strong>容器。 有关详细信息，请参阅《<a href="https://docs.docker.com/compose/how-tos/gpu-support/">运行具有 GPU 访问权限的 Docker Compose 服务</a>》。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -238,7 +238,7 @@ title: 使用 Docker Compose 运行支持 GPU 的 Milvus
 <li><a href="/docs/zh/single-vector-search.md">单向量搜索</a></li>
 <li><a href="/docs/zh/multi-vector-search.md">混合搜索</a></li>
 </ul></li>
-<li><p><a href="/docs/zh/upgrade_milvus_standalone-docker.md">使用 Docker Compose 升级 Milvus Standalone</a>。该页面显示了 CPU 镜像标签。对于此 GPU 部署，请保留<code translate="no">-gpu</code> 后缀（<code translate="no">milvusdb/milvus:v3.0.5-gpu</code> ），并保持您的<code translate="no">deploy</code> 和<code translate="no">user.yaml</code> 设置不变。</p></li>
+<li><p><a href="/docs/zh/upgrade_milvus_standalone-docker.md">使用 Docker Compose 升级 Milvus Standalone</a>。该页面显示了 CPU 镜像标签。对于此 GPU 部署，请保留<code translate="no">-gpu</code> 后缀（<code translate="no">milvusdb/milvus:v3.0.7-gpu</code> ），并保持您的<code translate="no">deploy</code> 和<code translate="no">user.yaml</code> 设置不变。</p></li>
 <li><p>在 Kubernetes 上<a href="/docs/zh/scaleout.md">扩展 Milvus 集群</a>。该流程使用 Helm，不适用于此 Docker 部署。</p></li>
 <li><p>在云平台上部署您的 Milvus 集群：</p>
 <ul>

@@ -43,7 +43,7 @@ title: 脈衝星
 </tbody>
 </table>
 <p>自 Milvus 2.5 起，Milvus Helm 圖表和 Milvus Operator 預設會部署<strong>Pulsar v3</strong>；Pulsar v2 仍保持相容性。請參閱《<a href="/docs/zh-hant/upgrade-pulsar-v3.md">將 Pulsar 從 v2 升級至 v3</a>》及《<a href="/docs/zh-hant/use-pulsar-v2.md">繼續使用 Pulsar v2</a>》。</p>
-<h2 id="Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="common-anchor-header">使用 Helm 部署帶有 Pulsar 的 Milvus 叢集<button data-href="#Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="anchor-icon" translate="no">
+<h2 id="Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="common-anchor-header">使用 Helm 部署搭載 Pulsar 的 Milvus 叢集<button data-href="#Deploy-a-Milvus-cluster-with-Pulsar-using-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,7 +75,7 @@ title: 脈衝星
       </svg>
     </button></h3><p>若要部署使用內建 Pulsar（而非 Woodpecker）的 Milvus 叢集，請安裝已啟用「串流節點」（Streaming Node）功能的 Helm 圖表：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.5 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -263,11 +263,11 @@ kubectl delete pvc &lt;pulsar-pvc-name&gt; ...
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>從 2.5.x 升級至 2.6.x：</strong> <strong>訊息佇列限制</strong>：升級至 Milvus v3.0.5 時，您必須維持當前的訊息佇列設定。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。
+<li><strong>從 2.5.x 升級至 2.6.x：</strong> <strong>訊息佇列限制</strong>：升級至 Milvus v3.0.7 時，您必須維持當前的訊息佇列選擇。升級過程中不支援在不同的訊息佇列系統之間切換。未來版本將支援變更訊息佇列系統。
 若您正在運行 Pulsar 且希望繼續使用，請勿在升級過程中變更訊息佇列。</li>
 <li><strong>Pulsar v2 → v3：</strong>請參閱<a href="/docs/zh-hant/upgrade-pulsar-v3.md">《將 Pulsar 從 v2 升級至 v3》</a>；若要繼續<a href="/docs/zh-hant/use-pulsar-v2.md">使用</a> v2，請參閱《<a href="/docs/zh-hant/use-pulsar-v2.md">繼續使用 Pulsar v2</a>》。</li>
 </ul>
-<h2 id="Whats-next" class="common-anchor-header">接下來該做什麼<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">下一步<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

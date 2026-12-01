@@ -150,11 +150,11 @@ bash standalone_embed.sh delete
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>الترقية من الإصدار 2.5.x إلى الإصدار 2.6.x:</strong> <strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.5، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يتم دعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.
+<li><strong>الترقية من الإصدار 2.5.x إلى الإصدار 2.6.x:</strong> <strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.7، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يتم دعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.
 نظرًا لأن الإصدار 2.6.x يغير الإعداد الافتراضي للنسخة المستقلة إلى Woodpecker، قم بتثبيت <code translate="no">mq.type: rocksmq</code> في ملف <code translate="no">user.yaml</code> <strong>قبل</strong> الترقية إذا كنت ترغب في الاحتفاظ بـ RocksMQ.</li>
 <li>لتغيير قائمة انتظار الرسائل لمثيل قيد التشغيل، راجع <a href="/docs/ar/switch-rocksmq-woodpecker.md">«التبديل من RocksMQ إلى Woodpecker</a>».</li>
 </ul>
-<h2 id="Whats-next" class="common-anchor-header">ما هي الخطوة التالية<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">ماذا بعد ذلك<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

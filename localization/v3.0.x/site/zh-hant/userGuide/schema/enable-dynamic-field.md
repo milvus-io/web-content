@@ -3,7 +3,7 @@ id: enable-dynamic-field.md
 title: Dynamic Field
 summary: >-
   Milvus 透過一項名為「動態欄位」的特殊功能，讓您能夠插入具有靈活且不斷演變結構的實體。此欄位以名為 $meta 的隱藏 JSON
-  欄位實現，會自動儲存您資料中任何未在集合模式中明確定義的欄位。
+  欄位實現，會自動儲存您資料中任何未在集合架構中明確定義的欄位。
 ---
 <h1 id="Dynamic-Field" class="common-anchor-header">Dynamic Field<button data-href="#Dynamic-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,6 +64,9 @@ summary: >-
 <li><p>Capturing metadata that varies by entity</p></li>
 <li><p>Supporting flexible filtering via indexes on specific dynamic field keys</p></li>
 </ul>
+<div class="alert note">
+<p>In <a href="/docs/zh-hant/create-an-external-collection.md">external collections</a>, the dynamic field is available only when the collection uses the <code translate="no">milvus-table</code> format. In this case, the hidden <code translate="no">$meta</code> column is supplied by the source snapshot: enable the dynamic field on the external collection while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not declare the <code translate="no">$meta</code> field yourself. Creating an external collection with the dynamic field enabled in any other format, such as <code translate="no">parquet</code>, fails.</p>
+</div>
 <h2 id="Supported-data-types" class="common-anchor-header">Supported data types<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

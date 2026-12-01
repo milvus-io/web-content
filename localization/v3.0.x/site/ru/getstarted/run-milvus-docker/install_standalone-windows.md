@@ -68,7 +68,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>Выберите один из следующих терминалов. Запустите команды в рабочем каталоге с правами на запись; скрипт сохраняет в нём файлы конфигурации и каталог <code translate="no">volumes</code>.</p>
-<p>Скрипт загружается из ветки Milvus <code translate="no">master</code>. Тег образа Docker определён в скрипте и может отличаться от v3.0.5. Чтобы развернуть именно этот выпуск, используйте приведённую ниже конфигурацию Docker Compose с указанием версии.</p>
+<p>Скрипт загружается из ветки Milvus <code translate="no">master</code>. Тег образа Docker определён в скрипте и может отличаться от v3.0.7. Чтобы развернуть именно этот выпуск, используйте приведённую ниже конфигурацию Docker Compose с указанием версии.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Из PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -115,7 +115,7 @@ standalone.bat start
 <li>Milvus хранит данные в папке <strong>volumes/milvus</strong> в рабочем каталоге.</li>
 <li>Переопределения конфигурации должны находиться в <strong>файле user.yaml</strong> в рабочем каталоге. После их изменения перезапустите контейнер.</li>
 </ul>
-<p>Команда ` <code translate="no">start</code> ` выводит сообщение « <code translate="no">Wait for Milvus Starting...</code> », а затем выполняет проверку раз в секунду до тех пор, пока ` <code translate="no">docker ps</code> ` не сообщит, что контейнер находится в рабочем состоянии. Эта проверка не имеет ограничения по времени. Если команда не завершается, проверьте журналы контейнера из другого терминала с помощью команды ` <code translate="no">docker logs milvus-standalone</code>`. Скрипт запускает контейнер с параметром ` <code translate="no">--security-opt seccomp:unconfined</code>`, поэтому контейнер работает без профиля seccomp Docker по умолчанию.</p>
+<p>Команда ` <code translate="no">start</code> ` выводит сообщение « <code translate="no">Wait for Milvus Starting...</code> », а затем выполняет проверку раз в секунду, пока ` <code translate="no">docker ps</code> ` не сообщит, что контейнер находится в рабочем состоянии. Эта проверка не имеет ограничения по времени. Если команда не завершается, проверьте журналы контейнера из другого терминала с помощью команды ` <code translate="no">docker logs milvus-standalone</code>`. Скрипт запускает контейнер с параметром ` <code translate="no">--security-opt seccomp:unconfined</code>`, поэтому контейнер работает без профиля seccomp Docker по умолчанию.</p>
 <div class="alert warning">
 <blockquote>
 <p>Скрипт открывает порты <strong>19530</strong>, <strong>9091</strong> и <strong>2379</strong> без указания адреса хоста, а <strong>файл embedEtcd.yaml</strong> настраивает etcd на прослушивание по адресу <code translate="no">http://0.0.0.0:2379</code>. По умолчанию Docker Desktop открывает доступ к таким портам на всех сетевых интерфейсах, поэтому другие машины, имеющие доступ к данному компьютеру, также могут подключаться к Milvus и etcd. Чтобы ограничить доступ к данному компьютеру, отредактируйте параметры <code translate="no">-p</code> в файле <code translate="no">standalone.bat</code> перед первым <code translate="no">start</code>, например, <code translate="no">-p 127.0.0.1:19530:19530</code>, и удалите <code translate="no">-p 2379:2379</code>, если вы не подключаетесь к etcd из-за пределов контейнера. Если контейнер <code translate="no">milvus-standalone</code> уже существует, команда <code translate="no">start</code> запустит его заново с исходными параметрами. Чтобы по умолчанию привязать опубликованные порты к localhost, см. раздел <a href="https://docs.docker.com/desktop/features/networking/">«Сеть в Docker Desktop</a>».</p>
@@ -165,7 +165,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Используйте конфигурацию, прилагаемую к выпуску v3.0.5. Выполните только ту последовательность команд, которая соответствует вашему терминалу.</p>
+    </button></h2><p>Используйте конфигурацию, прилагаемую к выпуску v3.0.7. Запустите только ту последовательность команд, которая соответствует вашему терминалу.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Из PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>Загрузите конфигурацию и выведите её хеш SHA-256:</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
 <h3 id="From-Windows-Command-Prompt" class="common-anchor-header">Из командной строки Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
@@ -201,7 +201,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
         ></path>
       </svg>
     </button></h3><p>Загрузите конфигурацию и выведите её хеш SHA-256:</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">Из WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -220,7 +220,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>Откройте дистрибутив WSL, затем загрузите конфигурацию и выведите ее хеш SHA-256:</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">Запустите Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -238,11 +238,11 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Сравните хеш с дайджестом <code translate="no">sha256</code>, указанным для <code translate="no">milvus-standalone-docker-compose.yaml</code> на <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">странице выпуска версии 3.0.5</a>. Команда ` <code translate="no">Get-FileHash</code> ` выводит хеш заглавными буквами, а на странице выпуска он указан строчными, поэтому при сравнении не обращайте внимания на регистр. Затем запустите Milvus и проверьте контейнеры из того же терминала:</p>
+    </button></h3><p>Сравните хеш с дайджестом <code translate="no">sha256</code>, указанным для <code translate="no">milvus-standalone-docker-compose.yaml</code> на <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">странице выпуска версии 3.0.7</a>. Команда ` <code translate="no">Get-FileHash</code> ` выводит хеш заглавными буквами, а на странице выпуска он указан строчными, поэтому при сравнении игнорируйте регистр букв. Затем запустите Milvus и проверьте контейнеры из того же терминала:</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>
-<p>Конфигурация запускает три долгоработающих контейнера: <strong>milvus-standalone</strong>, <strong>milvus-minio</strong> и <strong>milvus-etcd</strong>. Она также запускает одноразовую службу <code translate="no">milvus-volume-init</code> для подготовки прав владения каталогом данных. Их данные сопоставляются с катало <strong>гами volumes/milvus</strong>, <strong>volumes/minio</strong> и <strong>volumes/etcd</strong> в рабочем каталоге. MinIO открывает порты <strong>9000</strong> и <strong>9001</strong>; Milvus — порты <strong>19530</strong> и <strong>9091</strong>. В конфигурации эти порты публикуются на всех сетевых интерфейсах, MinIO использует учетные данные по умолчанию <code translate="no">minioadmin</code>, а служба <code translate="no">standalone</code> устанавливает <code translate="no">security_opt: seccomp:unconfined</code>. Информацию об ограничении доступа, изменении учетных данных, а также о командах настройки и управления жизненным циклом см. в разделе <a href="/docs/ru/install_standalone-docker-compose.md">«Запуск Milvus с помощью Docker Compose</a>».</p>
+<p>Конфигурация запускает три долгоработающих контейнера: <strong>milvus-standalone</strong>, <strong>milvus-minio</strong> и <strong>milvus-etcd</strong>. Кроме того, она запускает однократную службу <code translate="no">milvus-volume-init</code> для подготовки прав владения каталогом данных. Их данные сопоставляются с катало <strong>гами volumes/milvus</strong>, <strong>volumes/minio</strong> и <strong>volumes/etcd</strong> в рабочем каталоге. MinIO открывает порты <strong>9000</strong> и <strong>9001</strong>; Milvus — порты <strong>19530</strong> и <strong>9091</strong>. В конфигурации эти порты публикуются на всех сетевых интерфейсах, MinIO использует учетные данные по умолчанию <code translate="no">minioadmin</code>, а служба <code translate="no">standalone</code> устанавливает <code translate="no">security_opt: seccomp:unconfined</code>. Информацию об ограничении доступа, изменении учетных данных, а также о командах настройки и управления жизненным циклом см. в разделе <a href="/docs/ru/install_standalone-docker-compose.md">«Запуск Milvus с помощью Docker Compose</a>».</p>
 <h2 id="FAQs" class="common-anchor-header">Часто задаваемые вопросы<button data-href="#FAQs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -281,7 +281,7 @@ docker compose ps
 <pre><code translate="no" class="language-powershell">wsl --version
 wsl --update
 </code></pre></li>
-<li><p>Включите параметр <strong>«Использовать движок на основе WSL 2»</strong> в Docker Desktop. Если в меню Docker доступен пункт <strong>«Переключиться на контейнеры Linux»</strong>, выберите его. Не переключайтесь на контейнеры Windows для устранения неполадок в образе Milvus Linux.</p></li>
+<li><p>Включите параметр <strong>«Использовать движок на основе WSL 2»</strong> в Docker Desktop. Если в меню Docker доступен пункт <strong>«Переключиться на контейнеры Linux»</strong>, выберите его. Не переключайтесь на контейнеры Windows для устранения неполадок с образом Milvus Linux.</p></li>
 <li><p>Выполните следующую проверку в терминале, который вы используете для установки:</p>
 <pre><code translate="no" class="language-powershell">docker info --format &quot;{{.OSType}}&quot;
 </code></pre>
@@ -302,16 +302,16 @@ wsl --update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Если при запуске Milvus из WSL 2 у вас возникли проблемы, связанные с WSL, возможно, вам потребуется проверить, настроен ли Docker Desktop на использование движка на основе WSL 2, следующим образом:</p>
+    </button></h3><p>Если при запуске Milvus из WSL 2 у вас возникли проблемы, связанные с WSL, возможно, вам потребуется проверить, настроен ли Docker Desktop на использование движка на базе WSL 2, следующим образом:</p>
 <ol>
 <li><p>Убедитесь, что в разделе <strong>«Настройки»</strong> &gt; <strong>«Общие»</strong> установлен флажок «Использовать движок на основе WSL 2».</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/docker-desktop-wsl-01.png" alt="Use the WSL 2 based engine in Docker Desktop Settings" class="doc-image" id="use-the-wsl-2-based-engine-in-docker-desktop-settings" /> 
-   <span>Использование движка на основе WSL 2 в настройках Docker Desktop</span>
+   <span>Использование движка на базе WSL 2 в настройках Docker Desktop</span>
   
  </span></p></li>
-<li><p>Выберите из установленных дистрибутивов WSL 2 те, для которых вы хотите включить интеграцию с Docker, перейдя в раздел: <strong>«Настройки»</strong> &gt; <strong>«Ресурсы</strong> » &gt; <strong>«Интеграция с WSL</strong>».</p>
+<li><p>Выберите из установленных дистрибутивов WSL 2 те, для которых вы хотите включить интеграцию с Docker, перейдя в: <strong>«Настройки»</strong> &gt; <strong>«Ресурсы</strong> » &gt; <strong>«Интеграция с WSL</strong>».</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/docker-desktop-wsl-02.png" alt="Select WSL 2 distributions in Docker Desktop Settings" class="doc-image" id="select-wsl-2-distributions-in-docker-desktop-settings" /> 

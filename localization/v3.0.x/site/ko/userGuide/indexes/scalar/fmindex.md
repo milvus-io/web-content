@@ -1,9 +1,7 @@
 ---
 id: fmindex.md
 title: FMINDEX
-summary: >-
-  FMINDEX 인덱스는 VARCHAR 필드에 대한 정확한 바이트 단위 부분 문자열 인덱스입니다. 이 인덱스는 앵커가 지정된 LIKE
-  쿼리(접두사, 중위, 접미사 일치)에 대해 후보 재검증 없이 결과를 반환하므로, 긴 텍스트에 대한 부분 문자열 검색에 이상적입니다.
+summary: VARCHAR 필드에서 정확한 앵커 기반 LIKE 일치 및 가속화된 정규식 필터링을 수행하려면 FMINDEX를 사용하십시오.
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,15 +18,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus의 <code translate="no">FMINDEX</code> 인덱스는 <code translate="no">VARCHAR</code> 필드에 대한 정확한 바이트 단위 부분 문자열 인덱스입니다. 이 인덱스는 접두사, 중위, 접미사 일치를 사용하는 앵커된 <code translate="no">LIKE</code> 쿼리에 응답하며, 후보 재검증 없이 정확한 일치 결과를 반환합니다.</p>
-<p>다음과 같이 부분 문자열 필터를 자주 실행하는 경우 <code translate="no">FMINDEX</code> 인덱스를 사용하십시오.</p>
-<ul>
-<li><p><code translate="no">title LIKE &quot;vector%&quot;</code> (접두사)</p></li>
-<li><p><code translate="no">title LIKE &quot;%database&quot;</code> (접미사)</p></li>
-<li><p><code translate="no">title LIKE &quot;%vector database%&quot;</code> (중간 문자열 / 부분 문자열)</p></li>
-</ul>
-<p>후보 집합을 좁힌 후 재검증하는 ` <code translate="no">NGRAM</code>`과 달리, ` <code translate="no">FMINDEX</code> `은 인덱스에서 직접 앵커가 지정된 접두사, 접미사 및 중위 패턴을 해결할 수 있습니다.</p>
-<h2 id="Supported-data-types" class="common-anchor-header">지원되는 데이터 유형<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> 는 Milvus 3.0.7 이상 버전에서 사용할 수 있는, <code translate="no">VARCHAR</code> 필드에 대한 정확한 바이트 단위 부분 문자열 인덱스입니다. 이 인덱스는 앵커가 지정된 <code translate="no">LIKE</code> 쿼리(접두사, 접미사, 중첩)에 대해 후보 재검증 없이 인덱스에서 직접 응답하며, 일반적인 <code translate="no">LIKE</code> 및 적용 가능한 RE2 정규식 필터를 가속화하기 위해 후보 행을 생성합니다.</p>
+<p>` <code translate="no">FMINDEX</code> `을 사용하여 ` <code translate="no">VARCHAR</code> ` 필드에 대한 부분 문자열 및 정규식 필터(예: ` <code translate="no">title LIKE &quot;vector%&quot;</code>`, ` <code translate="no">title LIKE &quot;%database&quot;</code>`, ` <code translate="no">title LIKE &quot;%vector database%&quot;</code>` 또는 ` <code translate="no">message =~ &quot;error.*timeout&quot;</code>`)를 적용할 수 있습니다. 구문에 대해서는 <a href="/docs/ko/pattern-matching.md">‘패턴 매칭’을</a> 참조하십시오.</p>
+<h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -43,11 +35,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><ul>
-<li><code translate="no">VARCHAR</code> 필드. 자세한 내용은 <a href="/docs/ko/string.md">String Field를</a> 참조하십시오.</li>
-</ul>
-<p><code translate="no">FMINDEX</code> 는 <code translate="no">VARCHAR</code> 필드에서만 지원됩니다. <code translate="no">JSON</code> 필드나 <code translate="no">VARCHAR</code> 로 형변환된 <code translate="no">JSON</code> 경로는 지원하지 않습니다.</p>
-<h2 id="How-it-works" class="common-anchor-header">작동 원리<button data-href="#How-it-works" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">지원되는 데이터 유형<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -62,13 +50,93 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> 는 전체 텍스트 FM 인덱스로, 연결된 필드 값의 Burrows-Wheeler 변환(BWT)을 기반으로 구축된 압축 구조이며, 샘플링된 접미사 배열과 순위 쿼리를 위한 웨이블릿 트리를 포함합니다. 이 레이아웃은 <em>역방향 검색을</em> 지원합니다. 패턴이 주어지면 Milvus는 해당 패턴의 마지막 문자로부터 첫 번째 문자까지 역순으로 탐색하여, 텍스트에 해당 패턴이 포함된 엔티티의 정확한 범위를 찾습니다.</p>
-<p>쿼리 시, Milvus는 인덱스를 사용하여 다음을 수행합니다.</p>
+    </button></h3><p><a href="/docs/ko/string.md">VARCHAR 필드</a>만 지원됩니다. <code translate="no">FMINDEX</code> 는 <code translate="no">JSON</code> 필드나 JSON 경로, <code translate="no">ARRAY</code> 필드, <code translate="no">TEXT</code> 필드, StructArray 하위 필드를 지원하지 않습니다.</p>
+<p><code translate="no">FMINDEX</code> 인덱스를 생성하려면 Milvus 3.0.7 이상(스칼라 인덱스 엔진 버전 5)이 필요합니다. 이전 릴리스에서 롤링 업그레이드를 진행하는 동안, 모든 QueryNode가 스칼라 인덱스 엔진 버전 5를 지원할 때까지 <code translate="no">FMINDEX</code> 생성이 거부됩니다.</p>
+<p><a id="Queries-accelerated-by-FMINDEX"></a></p>
+<p><a id="Supported-filters"></a></p>
+<h3 id="Filter-acceleration" class="common-anchor-header">필터 가속<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>쿼리는 인덱싱된 <code translate="no">VARCHAR</code> 필드를 대상으로 해야 합니다. 다음 예시는 각 패턴을 보여줍니다. 가속 여부는 마지막 열의 조건에 따라 달라집니다:</p>
+<table>
+<thead>
+<tr><th>패턴</th><th>예제 표현식</th><th>가속 조건 및 동작</th></tr>
+</thead>
+<tbody>
+<tr><td>접두사 리터럴</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항을 반환합니다.</td></tr>
+<tr><td>접미사 리터럴</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항목을 반환합니다.</td></tr>
+<tr><td>부분 문자열/중위 연산자 리터럴</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>비용 제한 조건에 따라, 후보 재검증 없이 인덱스에서 직접 정확한 일치 항목을 반환합니다.</td></tr>
+<tr><td>일반 LIKE</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> 또는 <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>봉인된 세그먼트의 선택적 리터럴 조각에서 후보 행을 생성한 다음, 원본 값을 확인합니다.</td></tr>
+<tr><td>정규 표현식</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>RE2 패턴에서 대소문자를 구분하는 필수 리터럴 원자(2–64바이트)를 추출하고, 씰된 세그먼트에서 후보 행을 생성한 다음, 모든 후보를 RE2로 검증합니다.</td></tr>
+</tbody>
+</table>
+<p><code translate="no">FMINDEX</code> 는 패턴 인덱스이며, 등가(<code translate="no">==</code>, <code translate="no">!=</code>), 소속(<code translate="no">in</code>, <code translate="no">not in</code>) 또는 범위(<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>) 필터의 성능을 가속화하지 않습니다. 이러한 표현식은 스캔 또는 다른 인덱스로 대체됩니다. 이러한 규칙은 <a href="/docs/ko/pattern-matching.md#Accelerate-pattern-matching-with-indexes">쿼리 계획 단순화 단계</a> 이후에 적용됩니다.</p>
+<div class="alert note">
+<blockquote>
+<p>이는 인덱스의 기능일 뿐, 유효한 필터 표현식에 대한 제한은 아닙니다. 공유 조회 제약 조건에 대해서는 <a href="/docs/ko/scalar_index.md#Filter-execution">스칼라 인덱스를</a> 참조하십시오. <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> 및 NULL 테스트(<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>)에 대해서는 <a href="/docs/ko/basic-operators.md">기본 연산자를</a> 참조하십시오.</p>
+</blockquote>
+</div>
+<h3 id="Usage-notes" class="common-anchor-header">사용법 참고 사항<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>비용 기반 폴백:</strong> 일치 항목을 열거하기 전에 Milvus는 인덱스 내의 발생 횟수를 계산하고 비용 가드(<code translate="no">queryNode.fmindexCostRatio</code>, 기본값 <code translate="no">0.001</code>)를 확인합니다. 발생 횟수를 열거하는 데 드는 비용이 원시 바이트를 스캔하는 것보다 더 많이 드는 히트 빈도가 높은 패턴의 경우, Milvus는 정확히 동일한 결과를 반환하면서 자동으로 스캔 방식으로 폴백합니다.</li>
+<li><strong>정규식 적용 조건:</strong> 정규식 후보 가속화를 사용하려면 2~64바이트 길이의 대소문자를 구분하는 리터럴 원자가 필수입니다. 사용 가능한 리터럴이 없는 패턴(예: <code translate="no">[a-z]+</code>, 대소문자를 구분하지 않는 <code translate="no">(?i)</code>, 빈 문자열과 일치하는 패턴, 또는 어떤 분기에도 2바이트 리터럴이 없는 <code translate="no">OR</code> 대체 패턴 등)은 스캔으로 대체됩니다. 후보 검증은 정확한 RE2 의미를 유지하면서 전체 RE2 패턴을 사용합니다.</li>
+<li><strong>바이트 수준 일치:</strong> <code translate="no">FMINDEX</code> 는 원시 UTF-8 바이트를 대상으로 하며 대소문자를 구분합니다.</li>
+<li><strong>메모리 매핑:</strong> <code translate="no">FMINDEX</code> 은 <a href="/docs/ko/mmap.md">mmap을</a> 지원하여 대용량 인덱스를 로드할 때 상주 힙 사용량을 줄입니다.</li>
+<li><strong>불변성:</strong> <code translate="no">fm_sa_sample_rate</code> 및 <code translate="no">fm_block_bytes</code> 는 제자리에서 변경할 수 없으며, 인덱스를 재구축하여 조정해야 합니다.</li>
+<li><strong>FMINDEX와 NGRAM 중 선택:</strong> 재확인이나 가변 길이 리터럴 추출 없이 정확한 앵커링된 <code translate="no">LIKE</code> 이 중요한 <code translate="no">VARCHAR</code> 부분 문자열 및 정규식 워크로드의 경우 <code translate="no">FMINDEX</code> 을 사용하고, JSON 문자열 경로를 인덱싱해야 하는 경우에는 <a href="/docs/ko/ngram.md">NGRAM을</a> 사용하십시오.</li>
+<li><strong>SDK 지원:</strong> Python(<code translate="no">pymilvus</code>), Java(v3.0.13 이상), Go(<code translate="no">client/v3.0.1</code> 이상), C++(v3.0.5 이상), Node.js(v3.0.11 이상) 및 RESTful API에서 지원됩니다.</li>
+</ul>
+<p><a id="How-it-works"></a></p>
+<h3 id="How-FMINDEX-works" class="common-anchor-header">FMINDEX의 작동 방식<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><details>
+<summary><strong>빌드 및 쿼리 프로세스 보기</strong></summary></p>
+<p><code translate="no">FMINDEX</code> 는 연결된 필드 값의 Burrows-Wheeler 변환(BWT)을 기반으로 구축된 압축된 전체 텍스트 인덱스로, 샘플링된 접미사 배열 및 순위 디렉터리와 쌍을 이룹니다. 이 레이아웃은 <em>역방향 검색을</em> 지원합니다. 바이트 패턴이 주어지면, Milvus는 해당 패턴을 마지막 바이트에서 첫 번째 바이트 순으로 추적하여 <code translate="no">O(|pattern|)</code> 시간 내에 발생 횟수를 계산한 후, 일치 항목을 열거할지 여부를 결정합니다.</p>
+<p>쿼리 시, Milvus는 인덱스를 다음과 같이 사용합니다:</p>
 <ol>
-<li><p><code translate="no">LIKE</code> 패턴에서 추출된 앵커된 리터럴에 대한<strong>일치 항목을 찾습니다</strong>.</p></li>
-<li><p>원본 값을 재확인하지 않고 접두사, 접미사 및 중첩 리터럴에 대한<strong>정확한 엔티티 ID를 반환합니다</strong>.</p></li>
+<li><strong>앵커가 지정된 <code translate="no">LIKE</code> (접두사, 접미사, 중위식):</strong> 먼저 발생 횟수를 계산합니다. 패턴이 비용 가드(cost guard)를 통과하면, Milvus는 후보 재확인 없이 인덱스에서 직접 일치하는 엔티티 ID를 찾아냅니다.</li>
+<li><strong>일반 <code translate="no">LIKE</code> 및 RE2 정규식(<code translate="no">=~</code>):</strong> 패턴에서 필수 리터럴 원자를 추출하고, 세그먼트별 위치 파악 비용을 추정하며, 선택적일 경우 인덱스에서 후보 엔티티 ID를 열거하고, 각 후보를 원본 <code translate="no">VARCHAR</code> 값과 대조하여 검증합니다.</li>
 </ol>
-<p>비인접 리터럴이 여러 개 포함된 패턴(일반적인 <code translate="no">LIKE</code>)이나 복잡한 정규식의 경우, ` <code translate="no">FMINDEX</code> `가 후보를 생성하면 Milvus는 이를 원본 값과 대조하여 검증합니다.</p>
+<p></details></p>
 <h2 id="Create-an-FMINDEX-index" class="common-anchor-header">FMINDEX 인덱스 생성<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -84,17 +152,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">VARCHAR</code> 필드에 <code translate="no">FMINDEX</code> 인덱스를 생성할 수 있습니다. 두 빌드 매개변수 모두 선택 사항이며, 설정하지 않으면 서버 기본값이 적용됩니다.</p>
+    </button></h2><p><code translate="no">VARCHAR</code> 필드에 <code translate="no">FMINDEX</code> 인덱스를 생성합니다. 두 빌드 매개변수 모두 선택 사항이며, 생략하면 서버 기본값이 사용됩니다:</p>
 <table>
 <thead>
 <tr><th>매개변수</th><th>설명</th><th>허용되는 값</th><th>기본값</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>접미사 배열 샘플링 빈도. 인덱스 크기와 위치 조회 지연 시간 간의 균형을 조정하며, 카운트 전용 쿼리에는 영향을 미치지 않습니다.</td><td>4에서 256 사이의 정수</td><td>8</td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>랭크 디렉터리의 블록 단위(바이트). 블록 크기가 클수록 상주 디렉터리의 크기가 줄어듭니다.</td><td>8, 16, 32, 64 또는 128</td><td>64</td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>접미사 배열 샘플링 비율. 값이 낮을수록 인덱스 크기는 커지지만 위치 확인 지연 시간이 단축되며, 값이 높을수록 인덱스 크기가 줄어듭니다. 카운트 전용 확인에는 영향을 미치지 않습니다.</td><td>4에서 256 사이의 정수</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>랭크 디렉터리의 블록 단위(바이트 단위). 블록 크기가 클수록 상주 디렉터리의 크기가 줄어듭니다.</td><td>8에서 128 사이의 2의 거듭제곱 (<code translate="no">8</code>, <code translate="no">16</code>, <code translate="no">32</code>, <code translate="no">64</code> 또는 <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>아래 예제는 ` <code translate="no">VARCHAR</code> ` 필드에 ` <code translate="no">FMINDEX</code> ` 인덱스를 생성하는 방법을 보여줍니다:</p>
+<p>아래 예제는 <code translate="no">VARCHAR</code> 필드에 <code translate="no">FMINDEX</code> 인덱스를 생성합니다:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -226,8 +294,8 @@ curl --request POST \
         {
             &quot;fieldName&quot;: &quot;text&quot;,
             &quot;indexName&quot;: &quot;fmindex_index&quot;,
+            &quot;indexType&quot;: &quot;FMINDEX&quot;,
             &quot;params&quot;: {
-                &quot;index_type&quot;: &quot;FMINDEX&quot;,
                 &quot;fm_sa_sample_rate&quot;: 8,
                 &quot;fm_block_bytes&quot;: 64
             }
@@ -240,40 +308,6 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Queries-accelerated-by-FMINDEX" class="common-anchor-header">FMINDEX로 가속화된 쿼리<button data-href="#Queries-accelerated-by-FMINDEX" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> <code translate="no">VARCHAR</code> 필드에 대해 다음 필터 패턴의 처리 속도를 높여줍니다. 앵커가 지정된 접두사, 접미사 및 중첩 리터럴은 인덱스에서 정확히 일치하는 결과를 반환하며, 일반적인 및 정규식 패턴은 Milvus가 원본 값과 대조하여 검증하는 후보를 생성합니다. <code translate="no">LIKE</code> </p>
-<ul>
-<li><p><strong>접두사 일치</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;vector%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>접미사 일치</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%database&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>중간/부분 문자열 일치</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%vector database%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>일반 LIKE (후보)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;a%b_c&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>정규식(후보)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text =~ &quot;error.*timeout&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-</ul>
-<p>필터 표현식 구문에 대한 자세한 내용은 <a href="/docs/ko/pattern-matching.md">패턴 일치를</a> 참조하십시오.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">인덱스 삭제<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -289,12 +323,11 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">drop_index()</code> 메서드를 사용하여 컬렉션에서 기존 인덱스를 제거할 수 있습니다.</p>
+    </button></h2><p><code translate="no">drop_index()</code> 메서드를 사용하여 컬렉션에서 기존 인덱스를 제거합니다.</p>
 <div class="alert note">
-<ul>
-<li><p><strong>v2.6.3</strong> 이하 버전에서는 스칼라 인덱스를 삭제하기 전에 컬렉션을 해제해야 합니다.</p></li>
-<li><p><strong>v2.6.4부터는</strong> 스칼라 인덱스가 더 이상 필요하지 않으면 컬렉션을 먼저 해제할 필요 없이 직접 삭제할 수 있습니다.</p></li>
-</ul>
+<blockquote>
+<p>스칼라 인덱스를 삭제할 때의 릴리스 요구 사항에 대해서는 <a href="/docs/ko/scalar_index.md#Drop-index-compatibility">스칼라 인덱스를</a> 참조하십시오.</p>
+</blockquote>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -391,46 +424,3 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Usage-notes" class="common-anchor-header">사용 시 주의사항<button data-href="#Usage-notes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p><strong>필드 유형:</strong> ` <code translate="no">VARCHAR</code> ` 필드에서만 작동합니다. 데이터 유형에 대한 자세한 내용은 <a href="/docs/ko/string.md">문자열 필드를</a> 참조하십시오.</p></li>
-<li><p><strong>버전 호환성:</strong> ` <code translate="no">FMINDEX</code> `를 사용하려면 스칼라 인덱스 엔진 버전 5 이상이 필요합니다.</p></li>
-<li><p><strong>SDK 지원 현황:</strong> Rust v2 SDK에는 아직 <code translate="no">FMINDEX</code> 인덱스 유형이 포함되어 있지 않습니다.</p></li>
-<li><p><strong>정확한 일치:</strong> 앵커가 지정된 접두사, 접미사 및 중첩 <code translate="no">LIKE</code> 리터럴은 후보 재확인 없이 정확한 일치 결과를 반환합니다.</p></li>
-<li><p><strong>후보:</strong> 일반 <code translate="no">LIKE</code> 및 정규식 패턴은 Milvus가 원본 값과 대조하여 검증하는 후보를 생성할 수 있습니다. 패턴이 유용한 필터링 기능을 거의 제공하지 않거나 해결하는 데 비용이 너무 많이 드는 경우, Milvus는 대신 필드를 스캔할 수 있습니다.</p></li>
-<li><p><strong>불변성:</strong> <code translate="no">fm_sa_sample_rate</code> 및 <code translate="no">fm_block_bytes</code> 는 그 자리에서 변경할 수 없습니다. 이를 조정하려면 인덱스를 다시 구축해야 합니다.</p></li>
-</ul>
-<h2 id="Best-practices" class="common-anchor-header">모범 사례<button data-href="#Best-practices" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p>긴 <code translate="no">VARCHAR</code> 필드에 대한 정확한 부분 문자열 검색에는 <code translate="no">FMINDEX</code> 를 사용하십시오. 특히 <code translate="no">NGRAM</code> 후보 재검증이 비용이 많이 드는 경우에 더욱 그렇습니다.</p></li>
-<li><p>대부분의 워크로드에서는 <code translate="no">fm_block_bytes</code> 값을 기본값인 64로 유지하십시오. 메모리가 부족한 경우 이 값을 높여 상주 디렉터리의 크기를 줄이십시오.</p></li>
-<li><p><code translate="no">fm_sa_sample_rate</code> 값을 낮추면 인덱스 크기가 커지는 대신 locate 지연 시간이 개선됩니다. 쿼리가 대부분 개수 조회만인 경우에는 이 값을 높여 인덱스 크기를 줄이십시오.</p></li>
-</ul>

@@ -55,7 +55,8 @@ title: Scalar Index
 <tr><td><a href="/docs/bitmap.md">BITMAP</a></td><td>Fields with few distinct values, such as status codes.</td></tr>
 <tr><td><a href="/docs/stl-sort.md">STL_SORT</a></td><td>Value lookups and range filters.</td></tr>
 <tr><td><a href="/docs/trie.md">TRIE</a></td><td>Exact string lookups and prefix matching on <code translate="no">VARCHAR</code> fields.</td></tr>
-<tr><td><a href="/docs/ngram.md">NGRAM</a></td><td>LIKE and eligible regex filters.</td></tr>
+<tr><td><a href="/docs/ngram.md">NGRAM</a></td><td>LIKE and eligible regex filters on <code translate="no">VARCHAR</code> fields and JSON string paths.</td></tr>
+<tr><td><a href="/docs/fmindex.md">FMINDEX</a></td><td>Exact anchored LIKE matching and eligible regex filters on <code translate="no">VARCHAR</code> fields (Milvus 3.0.7 or later).</td></tr>
 <tr><td><a href="/docs/rtree.md">RTREE</a></td><td>Spatial filters on <code translate="no">GEOMETRY</code> fields.</td></tr>
 </tbody>
 </table>
@@ -91,7 +92,7 @@ title: Scalar Index
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Scalar Boolean fields do not support <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> is unavailable on primary-key fields.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>Explicit <code translate="no">BITMAP</code> is unavailable.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> is unavailable on primary-key fields. See <a href="#String-pattern-indexes">index selection by filter</a>.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code>, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> is unavailable on primary-key fields. <code translate="no">FMINDEX</code> requires Milvus 3.0.7 or later. See <a href="#String-pattern-indexes">index selection by filter</a>.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>See <a href="/docs/timestamptz-field.md">TIMESTAMPTZ Field</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>See <a href="/docs/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>See <a href="/docs/array_data_type.md#Array-index-support">Array index support</a>.</td></tr>
@@ -118,7 +119,7 @@ title: Scalar Index
 <tbody>
 <tr><td>Exact string lookups and prefixes</td><td><a href="/docs/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a>, or <a href="/docs/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Few distinct string values</td><td><a href="/docs/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; patterns are evaluated against indexed values.</td></tr>
-<tr><td>LIKE or regex with suitable fixed literals</td><td><a href="/docs/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> on <code translate="no">VARCHAR</code> fields or JSON string paths, subject to gram-length and recheck conditions.</td></tr>
+<tr><td>LIKE or regex with suitable fixed literals</td><td><a href="/docs/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> on <code translate="no">VARCHAR</code> fields (Milvus 3.0.7 or later; exact anchored <code translate="no">LIKE</code> without rechecking, candidate rechecking for general <code translate="no">LIKE</code> and regex), or <a href="/docs/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> on <code translate="no">VARCHAR</code> fields and JSON string paths (subject to gram-length and recheck conditions).</td></tr>
 <tr><td>Regex without usable fixed literals</td><td>The query can scan data or evaluate many indexed values; check the selected index’s conditions.</td></tr>
 </tbody>
 </table>

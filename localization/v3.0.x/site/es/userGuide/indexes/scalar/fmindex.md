@@ -2,11 +2,9 @@
 id: fmindex.md
 title: FMINDEX
 summary: >-
-  El índice FMINDEX es un índice de subcadenas exacto a nivel de byte para
-  campos VARCHAR. Responde a consultas LIKE con anclaje —coincidencia de
-  prefijos, infijos y sufijos— sin necesidad de volver a comprobar los
-  candidatos, lo que lo hace ideal para la búsqueda de subcadenas en textos
-  largos.
+  Utiliza FMINDEX para realizar búsquedas exactas con el operador LIKE con
+  anclaje y un filtrado acelerado mediante expresiones regulares en campos
+  VARCHAR.
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -23,15 +21,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>El índice « <code translate="no">FMINDEX</code> » de Milvus es un índice de subcadenas exacto a nivel de byte para campos de tipo « <code translate="no">VARCHAR</code> ». Responde a consultas « <code translate="no">LIKE</code> » ancladas con coincidencia de prefijo, infijo o sufijo, y devuelve coincidencias exactas sin necesidad de volver a comprobar los candidatos.</p>
-<p>Utiliza el índice « <code translate="no">FMINDEX</code> » si ejecutas con frecuencia filtros de subcadenas, como por ejemplo:</p>
-<ul>
-<li><p><code translate="no">title LIKE &quot;vector%&quot;</code> (prefijo)</p></li>
-<li><p><code translate="no">title LIKE &quot;%database&quot;</code> (sufijo)</p></li>
-<li><p><code translate="no">title LIKE &quot;%vector database%&quot;</code> (infijo / subcadena)</p></li>
-</ul>
-<p>A diferencia de « <code translate="no">NGRAM</code> », que reduce la lista de candidatos y luego vuelve a comprobarlos, « <code translate="no">FMINDEX</code> » puede resolver patrones de prefijo, sufijo e infijo anclados directamente desde el índice.</p>
-<h2 id="Supported-data-types" class="common-anchor-header">Tipos de datos admitidos<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> es un índice de subcadenas exacto a nivel de byte para los campos « <code translate="no">VARCHAR</code> », disponible en Milvus 3.0.7 o versiones posteriores. Responde a consultas de búsqueda anclada <code translate="no">LIKE</code> (prefijo, sufijo e infijo) directamente desde el índice sin necesidad de volver a comprobar los candidatos, y genera filas candidatas para acelerar los filtros de expresiones regulares generales <code translate="no">LIKE</code> y RE2 elegibles.</p>
+<p>Utilice « <code translate="no">FMINDEX</code> » para filtros de subcadenas y expresiones regulares en campos « <code translate="no">VARCHAR</code> », como « <code translate="no">title LIKE &quot;vector%&quot;</code> », « <code translate="no">title LIKE &quot;%database&quot;</code> », « <code translate="no">title LIKE &quot;%vector database%&quot;</code> » o « <code translate="no">message =~ &quot;error.*timeout&quot;</code> ». Para conocer la sintaxis, consulte <a href="/docs/es/pattern-matching.md">«Coincidencia de patrones</a>».</p>
+<h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -46,11 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><ul>
-<li><code translate="no">VARCHAR</code> campos. Para más detalles, consulta <a href="/docs/es/string.md">«Campo de cadena</a>».</li>
-</ul>
-<p><code translate="no">FMINDEX</code> Solo es compatible con los campos de tipo « <code translate="no">VARCHAR</code> ». No es compatible con los campos de tipo « <code translate="no">JSON</code> » ni con las rutas de tipo « <code translate="no">JSON</code> » convertidas a « <code translate="no">VARCHAR</code> ».</p>
-<h2 id="How-it-works" class="common-anchor-header">Cómo funciona<button data-href="#How-it-works" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Tipos de datos admitidos<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -65,13 +53,93 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> Se trata de un índice FM de texto completo, una estructura comprimida construida a partir de la transformada de Burrows-Wheeler (BWT) de los valores de campo concatenados, junto con una matriz de sufijos muestreada y un árbol de ondículas para consultas de rango. Esta estructura admite <em>la búsqueda hacia atrás</em>: dado un patrón, Milvus recorre el patrón desde su último carácter hasta el primero para encontrar el rango exacto de entidades cuyo texto contenga el patrón.</p>
-<p>En el momento de la consulta, Milvus utiliza el índice para:</p>
+    </button></h3><p>Solo <a href="/docs/es/string.md">campos VARCHAR</a>. « <code translate="no">FMINDEX</code> » no admite campos « <code translate="no">JSON</code> » ni rutas JSON, campos « <code translate="no">ARRAY</code> », campos « <code translate="no">TEXT</code> » ni subcampos «StructArray».</p>
+<p>Para crear un índice « <code translate="no">FMINDEX</code> » se requiere Milvus 3.0.7 o posterior (motor de índices escalares versión 5). Durante una actualización progresiva desde una versión anterior, se rechaza la creación de « <code translate="no">FMINDEX</code> » hasta que todos los QueryNodes sean compatibles con la versión 5 del motor de índices escalares.</p>
+<p><a id="Queries-accelerated-by-FMINDEX"></a></p>
+<p><a id="Supported-filters"></a></p>
+<h3 id="Filter-acceleration" class="common-anchor-header">Aceleración de filtros<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>La consulta debe dirigirse al campo « <code translate="no">VARCHAR</code> » indexado. Los ejemplos ilustran cada patrón; la aceleración depende de las condiciones de la última columna:</p>
+<table>
+<thead>
+<tr><th>Patrón</th><th>Expresión de ejemplo</th><th>Condiciones de aceleración y comportamiento</th></tr>
+</thead>
+<tbody>
+<tr><td>Literal de prefijo</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>Devuelve coincidencias exactas directamente del índice sin volver a comprobar los candidatos, sujeto al límite de coste.</td></tr>
+<tr><td>Literal de sufijo</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>Devuelve coincidencias exactas directamente del índice sin volver a comprobar los candidatos, sujeto al límite de coste.</td></tr>
+<tr><td>Literal de subcadena / infijo</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>Devuelve coincidencias exactas directamente del índice sin volver a comprobar los candidatos, sujeto al límite de coste.</td></tr>
+<tr><td>LIKE general</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> o <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>Genera filas candidatas a partir de fragmentos literales selectivos en segmentos sellados y, a continuación, verifica los valores originales.</td></tr>
+<tr><td>Expresión regular</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Extrae átomos literales obligatorios que distinguen entre mayúsculas y minúsculas (2–64 bytes) del patrón RE2, genera filas candidatas en segmentos sellados y verifica cada candidata con RE2.</td></tr>
+</tbody>
+</table>
+<p><code translate="no">FMINDEX</code> es un índice de patrones y no acelera los filtros de igualdad (<code translate="no">==</code>, <code translate="no">!=</code>), de pertenencia (<code translate="no">in</code>, <code translate="no">not in</code>) ni de rango (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>). Dichas expresiones recurren al escaneo u otro índice. Estas reglas se aplican tras <a href="/docs/es/pattern-matching.md#Accelerate-pattern-matching-with-indexes">las simplificaciones de la planificación de la consulta</a>.</p>
+<div class="alert note">
+<blockquote>
+<p>Se trata de capacidades del índice, no de limitaciones en las expresiones de filtro válidas. Consulte <a href="/docs/es/scalar_index.md#Filter-execution">«Índice escalar»</a> para conocer las restricciones de búsqueda compartida. Para las pruebas « <code translate="no">AND</code> », « <code translate="no">OR</code> », « <code translate="no">NOT</code> » y «NULL» (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consulte <a href="/docs/es/basic-operators.md">«Operadores básicos</a>».</p>
+</blockquote>
+</div>
+<h3 id="Usage-notes" class="common-anchor-header">Notas de uso<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>Recurso alternativo basado en el coste:</strong> Antes de enumerar las coincidencias, Milvus cuenta las ocurrencias en el índice y comprueba el límite de coste (<code translate="no">queryNode.fmindexCostRatio</code>, por defecto <code translate="no">0.001</code>). En el caso de patrones con un elevado número de coincidencias, en los que enumerar las ocurrencias costaría más que escanear los bytes sin procesar, Milvus recurre automáticamente al escaneo, al tiempo que devuelve exactamente los mismos resultados.</li>
+<li><strong>Elegibilidad de expresiones regulares:</strong> La aceleración de candidatos de expresiones regulares requiere átomos literales obligatorios que distingan entre mayúsculas y minúsculas, de entre 2 y 64 bytes. Los patrones sin literales utilizables —como <code translate="no">[a-z]+</code>, <code translate="no">(?i)</code>(que no distingue entre mayúsculas y minúsculas), los patrones que coinciden con cadenas vacías o las alternancias <code translate="no">OR</code> en las que alguna rama carece de un literal de 2 bytes— recurren al escaneo. La verificación de candidatos utiliza el patrón RE2 completo, conservando la semántica exacta de RE2.</li>
+<li><strong>Coincidencia a nivel de byte:</strong> <code translate="no">FMINDEX</code> opera con bytes UTF-8 sin procesar y conserva las mayúsculas y minúsculas.</li>
+<li><strong>Mapeo de memoria:</strong> <code translate="no">FMINDEX</code> admite <a href="/docs/es/mmap.md">mmap</a> para reducir el uso del montón residente al cargar índices de gran tamaño.</li>
+<li><strong>Inmutabilidad:</strong> <code translate="no">fm_sa_sample_rate</code> y <code translate="no">fm_block_bytes</code> no se pueden modificar in situ; hay que reconstruir el índice para ajustarlos.</li>
+<li><strong>Elección entre FMINDEX y NGRAM:</strong> utiliza <code translate="no">FMINDEX</code> para cargas de trabajo de subcadenas y expresiones regulares de <code translate="no">VARCHAR</code> en las que sea importante la búsqueda exacta con anclaje <code translate="no">LIKE</code> sin necesidad de volver a comprobar ni de extraer literales de longitud variable; utiliza <a href="/docs/es/ngram.md">NGRAM</a> cuando necesites indexar rutas de cadenas JSON.</li>
+<li><strong>Compatibilidad con SDK:</strong> Compatible con Python (<code translate="no">pymilvus</code>), Java (v3.0.13 o posterior), Go (<code translate="no">client/v3.0.1</code> o posterior), C++ (v3.0.5 o posterior), Node.js (v3.0.11 o posterior) y la API RESTful.</li>
+</ul>
+<p><a id="How-it-works"></a></p>
+<h3 id="How-FMINDEX-works" class="common-anchor-header">Cómo funciona FMINDEX<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><details>
+<summary><strong>Consulta el proceso de creación y consulta</strong></summary></p>
+<p><code translate="no">FMINDEX</code> Es un índice de texto completo comprimido creado a partir de la transformada de Burrows-Wheeler (BWT) de valores de campo concatenados, combinado con una matriz de sufijos muestreada y un directorio de rangos. Esta estructura admite <em>la búsqueda hacia atrás</em>: dado un patrón de bytes, Milvus recorre el patrón desde su último byte hasta el primero para contar las ocurrencias en tiempo de « <code translate="no">O(|pattern|)</code> » antes de decidir si enumerar las coincidencias.</p>
+<p>En el momento de la consulta, Milvus utiliza el índice de la siguiente manera:</p>
 <ol>
-<li><p><strong>Localizar coincidencias</strong> para el literal anclado extraído de un patrón « <code translate="no">LIKE</code> ».</p></li>
-<li><p><strong>Devolver los ID exactos de las entidades</strong> para literales de prefijo, sufijo e infijo sin volver a comprobar los valores originales.</p></li>
+<li><strong> <code translate="no">LIKE</code> o anclado (prefijo, sufijo, infijo):</strong> primero cuenta las apariciones. Si el patrón supera el control de coste, Milvus localiza los ID de las entidades coincidentes directamente en el índice sin necesidad de volver a comprobar los candidatos.</li>
+<li><strong> <code translate="no">LIKE</code> general y expresiones regulares RE2 (<code translate="no">=~</code>):</strong> extrae los átomos literales obligatorios del patrón, estima el coste de localización por segmento, enumera los ID de entidad candidatos del índice cuando es selectivo y verifica cada candidato con respecto al valor original de « <code translate="no">VARCHAR</code> ».</li>
 </ol>
-<p>En el caso de patrones con varios literales no adyacentes ( <code translate="no">LIKE</code> general) o expresiones regulares complejas, <code translate="no">FMINDEX</code> puede generar candidatos que Milvus verifica posteriormente comparándolos con los valores originales.</p>
+<p></details></p>
 <h2 id="Create-an-FMINDEX-index" class="common-anchor-header">Crear un índice FMINDEX<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -87,17 +155,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puede crear un índice « <code translate="no">FMINDEX</code> » en un campo « <code translate="no">VARCHAR</code> ». Ambos parámetros de compilación son opcionales; déjelos sin definir para que se utilicen los valores predeterminados del servidor.</p>
+    </button></h2><p>Crea un índice « <code translate="no">FMINDEX</code> » en un campo « <code translate="no">VARCHAR</code> ». Ambos parámetros de compilación son opcionales; omítelos para utilizar los valores predeterminados del servidor:</p>
 <table>
 <thead>
 <tr><th>Parámetro</th><th>Descripción</th><th>Valores permitidos</th><th>Valor por defecto</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>Frecuencia de muestreo de la matriz de sufijos. Equilibra el tamaño del índice con la latencia de la búsqueda; no afecta a las consultas de solo recuento.</td><td>Número entero entre 4 y 256</td><td>8</td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>Granularidad de los bloques del directorio de clasificación en bytes. Los bloques más grandes reducen el tamaño del directorio residente.</td><td>8, 16, 32, 64 o 128</td><td>64</td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>Frecuencia de muestreo de la matriz de sufijos. Los valores más bajos mejoran la latencia de localización a costa de un índice más grande; los valores más altos reducen el tamaño del índice. No afecta a las comprobaciones de solo recuento.</td><td>Número entero entre 4 y 256</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>Granularidad de los bloques del directorio de rangos en bytes. Los bloques más grandes reducen el tamaño del directorio residente.</td><td>Potencia de dos comprendida entre 8 y 128 (<code translate="no">8</code>, <code translate="no">16</code>, <code translate="no">32</code>, <code translate="no">64</code> o <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>El siguiente ejemplo muestra cómo crear un índice « <code translate="no">FMINDEX</code> » en un campo « <code translate="no">VARCHAR</code> »:</p>
+<p>El siguiente ejemplo crea un índice « <code translate="no">FMINDEX</code> » en un campo « <code translate="no">VARCHAR</code> »:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -229,8 +297,8 @@ curl --request POST \
         {
             &quot;fieldName&quot;: &quot;text&quot;,
             &quot;indexName&quot;: &quot;fmindex_index&quot;,
+            &quot;indexType&quot;: &quot;FMINDEX&quot;,
             &quot;params&quot;: {
-                &quot;index_type&quot;: &quot;FMINDEX&quot;,
                 &quot;fm_sa_sample_rate&quot;: 8,
                 &quot;fm_block_bytes&quot;: 64
             }
@@ -243,40 +311,6 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Queries-accelerated-by-FMINDEX" class="common-anchor-header">Consultas aceleradas por FMINDEX<button data-href="#Queries-accelerated-by-FMINDEX" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> <code translate="no">VARCHAR</code> acelera los siguientes patrones de filtro en un campo « ». Los literales de prefijo, sufijo e infijo anclados se resuelven exactamente a partir del índice; los patrones generales de « » y expresiones regulares producen candidatos que Milvus verifica comparándolos con los valores originales. <code translate="no">LIKE</code> </p>
-<ul>
-<li><p><strong>Coincidencia de prefijo</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;vector%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Coincidencia de sufijo</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%database&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Coincidencia de infijo/subcadena</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%vector database%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>LIKE general (candidatos)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;a%b_c&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Expresión regular (candidatos)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text =~ &quot;error.*timeout&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-</ul>
-<p>Para obtener más información sobre la sintaxis de las expresiones de filtro, consulta <a href="/docs/es/pattern-matching.md">«Coincidencia de patrones</a>».</p>
 <h2 id="Drop-an-index" class="common-anchor-header">Eliminar un índice<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -292,12 +326,11 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilice el método ` <code translate="no">drop_index()</code> ` para eliminar un índice existente de una colección.</p>
+    </button></h2><p>Utiliza el método <code translate="no">drop_index()</code> para eliminar un índice existente de una colección.</p>
 <div class="alert note">
-<ul>
-<li><p>En <strong>la versión 2.6.3</strong> o anteriores, debes liberar la colección antes de eliminar un índice escalar.</p></li>
-<li><p>A partir de <strong>la versión 2.6.4</strong> o posteriores, puedes eliminar un índice escalar directamente una vez que ya no sea necesario, sin necesidad de liberar primero la colección.</p></li>
-</ul>
+<blockquote>
+<p>Para conocer los requisitos de la versión a la hora de eliminar un índice escalar, consulta <a href="/docs/es/scalar_index.md#Drop-index-compatibility">Índice escalar</a>.</p>
+</blockquote>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -394,46 +427,3 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Usage-notes" class="common-anchor-header">Notas de uso<button data-href="#Usage-notes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p><strong>Tipos de campo:</strong> solo funciona con campos de tipo « <code translate="no">VARCHAR</code> ». Para obtener más información sobre los tipos de datos, consulta <a href="/docs/es/string.md">«Campo de cadena</a>».</p></li>
-<li><p><strong>Compatibilidad de versiones:</strong> « <code translate="no">FMINDEX</code> » requiere la versión 5 o posterior del motor de índices escalares.</p></li>
-<li><p><strong>Disponibilidad del SDK:</strong> El SDK de Rust v2 aún no incluye el tipo de índice « <code translate="no">FMINDEX</code> ».</p></li>
-<li><p><strong>Coincidencia exacta:</strong> Los literales de « <code translate="no">LIKE</code> » con prefijo, sufijo e infijo anclados devuelven coincidencias exactas sin necesidad de volver a comprobar los candidatos.</p></li>
-<li><p><strong>Candidatos:</strong> Los patrones generales de « <code translate="no">LIKE</code> » y de expresiones regulares pueden generar candidatos que Milvus verifica comparándolos con los valores originales. Cuando un patrón ofrece un filtrado poco útil o su resolución resulta demasiado costosa, Milvus puede optar por escanear el campo en su lugar.</p></li>
-<li><p><strong>Inmutabilidad:</strong> Los valores de « <code translate="no">fm_sa_sample_rate</code> » y « <code translate="no">fm_block_bytes</code> » no se pueden modificar in situ; para ajustarlos, hay que reconstruir el índice.</p></li>
-</ul>
-<h2 id="Best-practices" class="common-anchor-header">Prácticas recomendadas<button data-href="#Best-practices" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p>Utiliza <code translate="no">FMINDEX</code> para la búsqueda exacta de subcadenas en campos largos de <code translate="no">VARCHAR</code>, especialmente cuando <code translate="no">NGRAM</code> la reverificación de candidatos resulta costosa.</p></li>
-<li><p>Mantenga el valor predeterminado de « <code translate="no">fm_block_bytes</code> » en 64 para la mayoría de las cargas de trabajo; auméntelo para reducir el directorio residente cuando la memoria sea escasa.</p></li>
-<li><p>Reducir <code translate="no">fm_sa_sample_rate</code> mejora la latencia de la búsqueda con «locate» a costa de un índice más grande; auméntalo para reducir el tamaño del índice cuando las consultas sean principalmente de recuento.</p></li>
-</ul>

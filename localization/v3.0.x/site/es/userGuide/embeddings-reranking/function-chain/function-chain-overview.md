@@ -1,13 +1,13 @@
 ---
 id: function-chain-overview.md
-title: Descripción general de la cadena de funcionesCompatible with Milvus 3.0.x
+title: Descripción general de la cadena de funcionesCompatible with Milvus 3.0.0+
 summary: >-
   Descubre cómo Function Chain define flujos de trabajo de reordenación
   ordenados y adaptados a cada etapa en L0, L1 y L2 para la búsqueda y la
   búsqueda híbrida.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Descripción general de la cadena de funciones<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Descripción general de la cadena de funciones<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -140,7 +140,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Una cadena de funciones no cambia los campos de la colección que aparecen en la respuesta de búsqueda, y nunca modifica las entidades almacenadas. El diagrama ilustra esta separación utilizando el ejemplo del artículo con <code translate="no">output_fields=[&quot;title&quot;]</code>:</p>
+    </button></h3><p>Una cadena de funciones no cambia qué campos de la colección aparecen en la respuesta de búsqueda, y nunca modifica las entidades almacenadas. El diagrama ilustra esta separación utilizando el ejemplo del artículo con <code translate="no">output_fields=[&quot;title&quot;]</code>:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/function-chain-output.png" alt="Function Chain inputs versus search response output projection" class="doc-image" id="function-chain-inputs-versus-search-response-output-projection" /> 
@@ -209,7 +209,9 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li>Sigue <a href="/docs/es/get-started-with-function-chain.md">la guía «Introducción a Function Chain</a> » para crear y ejecutar el ejemplo de clasificación de artículos de principio a fin.</li>
-<li>Consulte <a href="/docs/es/function-chain-reference.md">la Referencia de Function Chain</a> para conocer todas las etapas compatibles, los operadores (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), las expresiones integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), las versiones mínimas y las reglas de compatibilidad.</li>
-<li>Compáralos con los reordenadores independientes en <a href="/docs/es/decay-ranker-overview.md">la Descripción general de Decay Ranker</a> y <a href="/docs/es/model-ranker-overview.md">la Descripción general de Model Ranker</a>.</li>
+<li>Siga <a href="/docs/es/get-started-with-function-chain.md">la guía «Introducción a Function Chain</a> » para crear y ejecutar el ejemplo de clasificación de artículos de principio a fin.</li>
+<li>Combina y reordena consultas multivectoriales en <a href="/docs/es/rerank-hybrid-search-with-function-chain.md">la búsqueda híbrida de reordenación con la cadena de funciones</a>.</li>
+<li>Asigna puntuaciones a las características tabulares en QueryNode en <a href="/docs/es/rerank-with-xgboost.md">Rerank con XGBoost</a>.</li>
+<li>Compara enfoques y convierte los clasificadores existentes en <a href="/docs/es/choose-between-function-chain-and-rerank-functions.md">«Elige entre la cadena de funciones y las funciones de Rerank</a>».</li>
+<li>Consulta <a href="/docs/es/function-chain-reference.md">la «Referencia de Function Chain»</a> para conocer todas las etapas compatibles, los operadores (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), las expresiones integradas (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), las versiones mínimas y las reglas de compatibilidad.</li>
 </ul>

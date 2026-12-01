@@ -103,9 +103,9 @@ summary: 在 VARCHAR 字段和 JSON 字符串路径上，使用 NGRAM 进行 LIK
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>N-gram分解基于字符，与语言无关，并包含空格和标点符号。它保留大小写。更宽的gram范围会产生更多的gram和更大的索引；当内存紧张时，对于大型索引列表，请考虑<a href="/docs/zh/mmap.md">使用mmap</a>。</p>
+    </button></h3><p>N-gram 分解基于字符，与语言无关，并包含空格和标点符号。它保留大小写。 更宽的格拉姆范围会产生更多的格拉姆和更大的索引；当内存紧张时，对于大型帖子列表，请考虑使用<a href="/docs/zh/mmap.md">mmap</a>。对于仅包含<code translate="no">VARCHAR</code> 的工作负载（Milvus 3.0.7 或更高版本），其中精确锚定<code translate="no">LIKE</code> 匹配（无需候选项重新检查）至关重要，请参阅<a href="/docs/zh/fmindex.md">FMINDEX</a>。</p>
 <div class="alert note">
-<p>不含固定字面量的正则表达式模式（如<code translate="no">[a-z]+</code> ）可能会回退到扫描模式。使用<code translate="no">(?i)</code> 的不区分大小写的模式也可能跳过<code translate="no">NGRAM</code> 优化。候选项验证使用完整的 RE2 模式，并保留正则表达式的匹配结果。</p>
+<p>不含固定字面量的正则表达式模式（如<code translate="no">[a-z]+</code> ）可能会回退到扫描。带<code translate="no">(?i)</code> 的不区分大小写的模式也可能跳过<code translate="no">NGRAM</code> 优化。候选项验证使用完整的 RE2 模式，并保留正则表达式的匹配结果。</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">内存考虑<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -122,7 +122,7 @@ summary: 在 VARCHAR 字段和 JSON 字符串路径上，使用 NGRAM 进行 LIK
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要粗略估算加载后的内存占用，可使用<code translate="no">S</code> 字节，其中<code translate="no">S</code> 表示存储压缩前的已构建索引大小。通过在代表性数据上构建索引来获取<code translate="no">S</code> ；原始文本大小不能作为替代参考。词素范围和数据分布会影响已构建索引的大小。</p>
+    </button></h3><p>要粗略估算加载内存，请使用<code translate="no">S</code> 字节，其中<code translate="no">S</code> 表示存储压缩前的已构建索引大小。通过在代表性数据上构建索引来获取<code translate="no">S</code> ；原始文本大小不能作为替代指标。语素范围和数据分布会影响构建后的索引大小。</p>
 <p>这些粗略估算值适用于禁用内存映射时的加载索引内存。请按每个分段分别计算，然后将所有加载分段及其副本的数值相加。</p>
 <div class="alert note">
 <blockquote>
@@ -151,7 +151,7 @@ summary: 在 VARCHAR 字段和 JSON 字符串路径上，使用 NGRAM 进行 LIK
 <summary><strong>查看构建和查询过程</strong></summary></p>
 <p>n-gram 是一段重叠的字符序列。以<code translate="no">n=3</code> 为例，<code translate="no">&quot;Milvus&quot;</code> 会生成<code translate="no">&quot;Mil&quot;</code> 、<code translate="no">&quot;ilv&quot;</code> 、<code translate="no">&quot;lvu&quot;</code> 以及<code translate="no">&quot;vus&quot;</code> 。</p>
 <p><strong>第一阶段：构建索引</strong></p>
-<p>对于每个字符串，从<code translate="no">min_gram</code> 到<code translate="no">max_gram</code> （含两端）生成所有长度的词元。以<code translate="no">min_gram=2</code> 和<code translate="no">max_gram=3</code> 为例，<code translate="no">&quot;AI database&quot;</code> 会生成诸如<code translate="no">AI</code> 、<code translate="no">I_</code> 、<code translate="no">_d</code> 和<code translate="no">da</code> 等2-gram，以及诸如<code translate="no">AI_</code> 、<code translate="no">I_d</code> 、<code translate="no">_da</code> 和<code translate="no">dat</code> 等3-gram。此处，<code translate="no">_</code> 表示空格：</p>
+<p>对于每个字符串，从<code translate="no">min_gram</code> 到<code translate="no">max_gram</code> （含两端）生成所有长度的词元。以<code translate="no">min_gram=2</code> 和<code translate="no">max_gram=3</code> 为例，<code translate="no">&quot;AI database&quot;</code> 会生成诸如<code translate="no">AI</code> 、<code translate="no">I_</code> 、<code translate="no">_d</code> 和<code translate="no">da</code> 等2-gram，以及诸如<code translate="no">AI_</code> 、<code translate="no">I_d</code> 、<code translate="no">_da</code> 和<code translate="no">dat</code> 等3-gram。其中，<code translate="no">_</code> 代表空格：</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/build-ngram-index.png" alt="Build Ngram Index" class="doc-image" id="build-ngram-index" /> 
@@ -202,8 +202,8 @@ summary: 在 VARCHAR 字段和 JSON 字符串路径上，使用 NGRAM 进行 LIK
 <tr><th>参数</th><th>含义</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">min_gram</code></td><td>以字符为单位的最小序列长度。它同时设定了可使用该索引的最小字面量长度。</td></tr>
-<tr><td><code translate="no">max_gram</code></td><td>字符序列的最大长度。较长的查询字面量将被拆分为多个长度相等的重叠序列。</td></tr>
+<tr><td><code translate="no">min_gram</code></td><td>序列的最小字符长度。它同时设定了可使用该索引的最小字面量长度。</td></tr>
+<tr><td><code translate="no">max_gram</code></td><td>字符序列的最大长度。较长的查询字面量将被拆分为多个长度为此值的重叠序列。</td></tr>
 </tbody>
 </table>
 <h3 id="Example-1-Create-on-a-VARCHAR-field" class="common-anchor-header">示例 1：在 VARCHAR 字段上创建索引<button data-href="#Example-1-Create-on-a-VARCHAR-field" class="anchor-icon" translate="no">
@@ -633,7 +633,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
 <ul>
 <li><p>建议从 `<code translate="no">min_gram=2</code>` 和 `<code translate="no">max_gram=3</code>` 开始。</p></li>
 <li><p>将<code translate="no">min_gram</code> 设置为用户可能输入的最短字符串。</p></li>
-<li><p>将<code translate="no">max_gram</code> 设置为有意义子字符串的典型长度附近；较大的<code translate="no">max_gram</code> 虽能改善过滤效果，但会增加空间占用。</p></li>
+<li><p>将<code translate="no">max_gram</code> 设置为有意义子字符串的典型长度附近；较大的<code translate="no">max_gram</code> 虽能改善过滤效果，但会增加存储空间。</p></li>
 </ul></li>
 <li><p><strong>避免选择性较低的语素</strong></p>
 <p>高度重复的模式（例如<code translate="no">&quot;aaaaaa&quot;</code> ）过滤效果较弱，且可能带来的收益有限。</p></li>

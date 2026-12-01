@@ -44,7 +44,7 @@ title: Ejecutar Milvus en Docker (Windows)
     </button></h2><ul>
 <li><a href="https://docs.docker.com/desktop/setup/install/windows-install/">Instala Docker Desktop</a> y cumple con sus requisitos de Windows y de hardware.</li>
 <li><a href="https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command">Instala el Subsistema de Windows para Linux 2 (WSL 2)</a>.</li>
-<li>Inicie Docker Desktop, active la opción <strong>«Usar el motor basado en WSL 2</strong>» y seleccione «Contenedores Linux». Para ejecutar comandos dentro de una distribución WSL, active también dicha distribución en <strong>«Configuración</strong> &gt; <strong>Recursos</strong> &gt; <strong>Integración con WSL</strong>». Véase <a href="https://docs.docker.com/desktop/features/wsl/">el backend WSL 2 de Docker Desktop</a>.</li>
+<li>Inicie Docker Desktop, active la opción <strong>«Usar el motor basado en WSL 2</strong>» y seleccione «Contenedores Linux». Para ejecutar comandos dentro de una distribución WSL, active también dicha distribución en <strong>«Configuración»</strong> &gt; <strong>«Recursos</strong> » &gt; <strong>«Integración con WSL</strong>». Véase <a href="https://docs.docker.com/desktop/features/wsl/">el backend WSL 2 de Docker Desktop</a>.</li>
 </ul>
 <p>Realice las siguientes comprobaciones en PowerShell o en el símbolo del sistema de Windows antes de descargar los archivos de Milvus:</p>
 <pre><code translate="no" class="language-powershell">wsl --version
@@ -68,7 +68,7 @@ docker compose version
         ></path>
       </svg>
     </button></h2><p>Elige uno de los siguientes terminales. Ejecuta los comandos en un directorio de trabajo en el que se pueda escribir; el script almacena allí los archivos de configuración y el directorio <code translate="no">volumes</code>.</p>
-<p>El script se descarga desde la rama « <code translate="no">master</code> » de Milvus. La etiqueta de su imagen de Docker está definida en el script y puede diferir de la v3.0.5. Para implementar esa versión concreta, utiliza la configuración de Docker Compose con versión específica que se indica a continuación.</p>
+<p>El script se descarga desde la rama « <code translate="no">master</code> » de Milvus. La etiqueta de su imagen de Docker está definida en el script y puede diferir de la v3.0.7. Para implementar esa versión concreta, utiliza la configuración de Docker Compose con versión específica que se indica a continuación.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Desde PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -104,7 +104,7 @@ docker compose version
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilice « <code translate="no">curl.exe</code> » para descargar el script; « <code translate="no">Invoke-WebRequest</code> » es un comando de PowerShell y no se ejecuta en el símbolo del sistema:</p>
+    </button></h3><p>Utilice <code translate="no">curl.exe</code> para descargar el script; <code translate="no">Invoke-WebRequest</code> es un comando de PowerShell y no se ejecuta en el símbolo del sistema:</p>
 <pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.bat&quot; -o standalone.bat
 standalone.bat start
 </code></pre>
@@ -165,7 +165,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilice la configuración adjunta a la versión v3.0.5. Ejecute únicamente la secuencia de comandos correspondiente a su terminal.</p>
+    </button></h2><p>Utilice la configuración adjunta a la versión v3.0.7. Ejecute únicamente la secuencia de comandos correspondiente a su terminal.</p>
 <h3 id="From-PowerShell" class="common-anchor-header">Desde PowerShell<button data-href="#From-PowerShell" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ bash standalone_embed.sh start
         ></path>
       </svg>
     </button></h3><p>Descarga la configuración y muestra su hash SHA-256:</p>
-<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
+<pre><code translate="no" class="language-powershell">Invoke-WebRequest -Uri &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -OutFile docker-compose.yaml
 Get-FileHash docker-compose.yaml -Algorithm SHA256
 </code></pre>
 <h3 id="From-Windows-Command-Prompt" class="common-anchor-header">Desde el símbolo del sistema de Windows<button data-href="#From-Windows-Command-Prompt" class="anchor-icon" translate="no">
@@ -201,7 +201,7 @@ Get-FileHash docker-compose.yaml -Algorithm SHA256
         ></path>
       </svg>
     </button></h3><p>Descarga la configuración y muestra su hash SHA-256:</p>
-<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
+<pre><code translate="no" class="language-bat">curl.exe -fL &quot;https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml&quot; -o docker-compose.yaml
 certutil -hashfile docker-compose.yaml SHA256
 </code></pre>
 <h3 id="From-WSL-2" class="common-anchor-header">Desde WSL 2<button data-href="#From-WSL-2" class="anchor-icon" translate="no">
@@ -220,7 +220,7 @@ certutil -hashfile docker-compose.yaml SHA256
         ></path>
       </svg>
     </button></h3><p>Abre tu distribución de WSL, descarga la configuración e imprime su hash SHA-256:</p>
-<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.5/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
+<pre><code translate="no" class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yaml
 <span class="hljs-built_in">sha256sum</span> docker-compose.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Start-Milvus" class="common-anchor-header">Inicia Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
@@ -238,7 +238,7 @@ certutil -hashfile docker-compose.yaml SHA256
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Compara el hash con el resumen de « <code translate="no">sha256</code> » que aparece en <code translate="no">milvus-standalone-docker-compose.yaml</code>, en la <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.5">página de la versión 3.0.5</a>. <code translate="no">Get-FileHash</code> muestra el hash en mayúsculas, mientras que la página de la versión lo muestra en minúsculas, así que ignora las mayúsculas y minúsculas al compararlos. A continuación, inicia Milvus y comprueba los contenedores desde la misma terminal:</p>
+    </button></h3><p>Compara el hash con el resumen de « <code translate="no">sha256</code> » que aparece en <code translate="no">milvus-standalone-docker-compose.yaml</code>, en la <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">página de la versión 3.0.7</a>. <code translate="no">Get-FileHash</code> muestra el hash en mayúsculas, mientras que la página de la versión lo muestra en minúsculas, así que ignora las mayúsculas y minúsculas al compararlos. A continuación, inicia Milvus y comprueba los contenedores desde la misma terminal:</p>
 <pre><code translate="no" class="language-shell">docker compose up -d
 docker compose ps
 <button class="copy-code-btn"></button></code></pre>
@@ -281,7 +281,7 @@ docker compose ps
 <pre><code translate="no" class="language-powershell">wsl --version
 wsl --update
 </code></pre></li>
-<li><p>Habilita la opción <strong>«Usar el motor basado en WSL 2»</strong> en Docker Desktop. Si el menú de Docker ofrece la opción <strong>«Cambiar a contenedores de Linux</strong>», selecciónala. No cambies a contenedores de Windows para solucionar problemas en una imagen de Milvus Linux.</p></li>
+<li><p>Habilita la opción <strong>«Usar el motor basado en WSL 2»</strong> en Docker Desktop. Si el menú de Docker ofrece la opción <strong>«Cambiar a contenedores de Linux</strong>», selecciónala. No cambies a contenedores de Windows para solucionar problemas con una imagen de Milvus Linux.</p></li>
 <li><p>Ejecuta la siguiente comprobación en la terminal que utilices para la instalación:</p>
 <pre><code translate="no" class="language-powershell">docker info --format &quot;{{.OSType}}&quot;
 </code></pre>
@@ -374,7 +374,7 @@ wsl --update
 <li><a href="/docs/es/manage_databases.md">Gestionar bases de datos</a></li>
 <li><a href="/docs/es/manage-collections.md">Gestionar colecciones</a></li>
 <li><a href="/docs/es/manage-partitions.md">Gestionar particiones</a></li>
-<li><a href="/docs/es/insert-update-delete.md">Insertar, actualizar o eliminar</a></li>
+<li><a href="/docs/es/insert-update-delete.md">Insertar, actualizar o insertar y eliminar</a></li>
 <li><a href="/docs/es/single-vector-search.md">Búsqueda de un solo vector</a></li>
 <li><a href="/docs/es/multi-vector-search.md">Búsqueda híbrida</a></li>
 </ul></li>

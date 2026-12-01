@@ -38,9 +38,9 @@ title: Panoramica delle opzioni di implementazione di Milvus
       </svg>
     </button></h2><p><a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> è una libreria Python che può essere importata nelle vostre applicazioni. Essendo una versione leggera di Milvus, è ideale per la prototipazione rapida in Jupyter Notebook o per l’esecuzione su dispositivi smart con risorse limitate. Milvus Lite supporta le stesse API delle altre implementazioni di Milvus. Il codice lato client che interagisce con Milvus Lite può funzionare anche con istanze di Milvus in altre modalità di implementazione.</p>
 <p>Per gli esempi locali, utilizzare Python 3.10 o versioni successive e installare esplicitamente la dipendenza opzionale Lite. Su Windows, pip ignora l’ <code translate="no">milvus-lite</code>, pertanto è necessario specificare esplicitamente il nome del pacchetto:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.3&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Utilizzare <code translate="no">MilvusClient(&quot;./demo.db&quot;)</code> per aprire l’archivio locale. Milvus Lite 3.x crea una directory in questo percorso; un file di database Milvus Lite 2.x esistente richiede l’esportazione e la migrazione. Consultare <a href="/docs/it/milvus_lite.md">Esegui Milvus Lite</a> per i requisiti di piattaforma e <a href="/docs/it/quickstart.md">Guida rapida</a> per un esempio completo di inserimento e ricerca.</p>
+<p>Utilizzare ` <code translate="no">MilvusClient(&quot;./demo.db&quot;)</code> ` per aprire l’archivio locale. Milvus Lite 3.x crea una directory in questo percorso; un file di database Milvus Lite 2.x esistente richiede l’esportazione e la migrazione. Consultare <a href="/docs/it/milvus_lite.md">Esegui Milvus Lite</a> per i requisiti di piattaforma e <a href="/docs/it/quickstart.md">Guida rapida</a> per un esempio completo di inserimento e ricerca.</p>
 <h2 id="Milvus-Standalone" class="common-anchor-header">Milvus Standalone<button data-href="#Milvus-Standalone" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -56,7 +56,7 @@ title: Panoramica delle opzioni di implementazione di Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Standalone è una distribuzione server su singola macchina. Tutti i componenti di Milvus Standalone sono raggruppati in un'unica <a href="https://milvus.io/docs/install_standalone-docker.md">immagine Docker</a>, rendendo la distribuzione più semplice. Se si dispone di un carico di lavoro di produzione ma si preferisce non utilizzare Kubernetes, l’esecuzione di Milvus Standalone su una singola macchina con memoria sufficiente rappresenta una valida opzione. Per impostazione predefinita, Milvus Standalone esegue <strong>Woodpecker</strong> (integrato) come coda di messaggi, quindi non è necessario gestire un servizio di messaggistica separato.</p>
+    </button></h2><p>Milvus Standalone è una distribuzione server su singola macchina. Tutti i componenti di Milvus Standalone sono raggruppati in un'unica <a href="https://milvus.io/docs/install_standalone-docker.md">immagine Docker</a>, rendendo la distribuzione più semplice. Se si dispone di un carico di lavoro di produzione ma si preferisce non utilizzare Kubernetes, l’esecuzione di Milvus Standalone su una singola macchina con memoria sufficiente rappresenta una valida opzione. Per impostazione predefinita, Milvus Standalone esegue <strong>Woodpecker</strong> (integrato) come coda dei messaggi, quindi non è necessario gestire un servizio di messaggistica separato.</p>
 <h2 id="Milvus-Distributed" class="common-anchor-header">Milvus Distributed<button data-href="#Milvus-Distributed" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -91,7 +91,7 @@ title: Panoramica delle opzioni di implementazione di Milvus
     </button></h2><p>La scelta della modalità di implementazione dipende in genere dalla fase di sviluppo della tua applicazione:</p>
 <ul>
 <li><p><strong>Per una prototipazione rapida</strong></p>
-<p>Utilizza Milvus Lite in un notebook per testare gli embedding, le strategie di chunking RAG e il comportamento di recupero. Passa a Milvus Standalone quando hai bisogno di un server condiviso o quando la memoria misurata e il carico delle query superano le capacità dell’ambiente locale. L’API client è simile, ma verifica le differenze nelle funzionalità e migra separatamente i dati archiviati.</p></li>
+<p>Utilizza Milvus Lite in un notebook per testare gli embedding, le strategie di chunking RAG e il comportamento di recupero. Passa a Milvus Standalone quando hai bisogno di un server condiviso o quando la memoria misurata e il carico delle query superano i limiti dell’ambiente locale. L’API client è simile, ma verifica le differenze nelle funzionalità e migra separatamente i dati memorizzati.</p></li>
 <li><p><strong>Implementazione in produzione su piccola scala</strong></p>
 <p>Utilizza Milvus Standalone quando un singolo server è in grado di soddisfare i tuoi requisiti di carico di lavoro e disponibilità e preferisci operare senza Kubernetes. Stima la memoria necessaria in base alle dimensioni dei vettori, ai campi scalari, alle impostazioni dell’indice e alle repliche, quindi esegui un benchmark della concorrenza delle query e della velocità di scrittura previste. Il numero di vettori da solo non determina la capacità.</p></li>
 <li><p><strong>Implementazione in produzione su larga scala</strong></p>
@@ -128,14 +128,14 @@ title: Panoramica delle opzioni di implementazione di Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La colonna "Lite" descrive Milvus Lite 3.2.2. Verifica <a href="/docs/it/milvus_lite.md#Supported-features-and-limits">i limiti di Milvus Lite</a> prima di fare affidamento su una funzionalità del server in un'applicazione locale.</p>
+    </button></h2><p>La colonna "Lite" descrive Milvus Lite 3.2.2. Verifica <a href="/docs/it/milvus_lite.md#Supported-features-and-limits">i limiti di Milvus Lite</a> prima di fare affidamento su una funzionalità del server in un’applicazione locale.</p>
 <table>
 <thead>
 <tr><th>Funzionalità</th><th>Milvus Lite</th><th>Milvus Standalone</th><th>Milvus Distributed</th></tr>
 </thead>
 <tbody>
 <tr><td>SDK / libreria client</td><td>Python (adattatore PyMilvus locale)</td><td>Python<br/>Go<br/>Java<br/>Node.js<br/>C#<br/>RESTful</td><td>Python<br/>Java<br/>Go<br/>Node.js<br/>C#<br/>RESTful</td></tr>
-<tr><td>Tipi di dati</td><td>Vettore denso<br/>Vettore sparso<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td><td>Vettore denso<br/>Vettore spars<br/>Vettore binario<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td><td>Vettore denso<br/>Vettore sparso<br/>Vettore binario<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td></tr>
+<tr><td>Tipi di dati</td><td>Vettore denso<br/>Vettore sparso<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td><td>Vettore denso<br/>Vettore sparso<br/>Vettore binario<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td><td>Vettore denso<br/>Vettore sparso<br/>Vettore binario<br/>Booleano<br/>Intero<br/>Virgola mobile<br/>VarChar<br/>Array<br/>JSON</td></tr>
 <tr><td>Funzionalità di ricerca</td><td>Ricerca vettoriale (ricerca ANN)<br/>Filtraggio dei metadati<br/>Ricerca per intervallo<br/>Query scalare<br/>Recupero di entità tramite chiave primaria<br/>Ricerca ibrida</td><td>Ricerca vettoriale (Ricerca ANN)<br/>Filtraggio dei metadati<br/>Ricerca per intervallo<br/>Query scalare<br/>Recupero delle entità tramite chiave primaria<br/>Ricerca ibrida</td><td>Ricerca vettoriale (Ricerca ANN)<br/>Filtraggio dei metadati<br/>Ricerca per intervallo<br/>Query scalare<br/>Recupero delle entità tramite chiave primaria<br/>Ricerca ibrida</td></tr>
 <tr><td>Operazioni CRUD</td><td>✔️</td><td>✔️</td><td>✔️</td></tr>
 <tr><td>Gestione avanzata dei dati</td><td>Database<br/>Partizioni<br/>Alias<br/>Nessun controllo degli accessi</td><td>Controllo degli accessi<br/>Partizione<br/>Chiave di partizione</td><td>Controllo degli accessi<br/>Partizione<br/>Chiave di partizione<br/>Raggruppamento delle risorse fisiche</td></tr>

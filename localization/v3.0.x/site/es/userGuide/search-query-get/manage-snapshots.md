@@ -29,7 +29,10 @@ beta: Milvus 3.0.x
 <li><a href="#Pinunpin-snapshot-data">Anclar o desanclar datos de una instantánea</a>,</li>
 <li><a href="#Restore-snapshot">Restaurar una instantánea</a>,</li>
 <li><a href="#Drop-snapshot">Eliminar una instantánea</a>,</li>
-<li><a href="#List-restoration-jobs">Mostrar una lista de tareas de restauración</a>, y</li>
+<li><a href="#Export-a-snapshot">Exportar una instantánea</a>,</li>
+<li><a href="#Monitor-export-jobs">Supervisar tareas de exportación</a>,</li>
+<li><a href="#Restore-an-external-snapshot">Restaurar una instantánea externa</a>,</li>
+<li><a href="#List-restoration-jobs">Mostrar una lista de tareas de restauración</a> y</li>
 <li><a href="#Get-restoration-state">Obtener el estado de la restauración</a>.</li>
 </ul>
 <h2 id="Create-snapshot" class="common-anchor-header">Crear una instantánea<button data-href="#Create-snapshot" class="anchor-icon" translate="no">
@@ -49,9 +52,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>Antes de crear una instantánea, se recomienda dejar de escribir datos en la colección de destino y llamar a ` <code translate="no">flush()</code> ` para evitar una posible pérdida de datos.</p>
 <div class="alert note">
-<p>Llamar a ` <code translate="no">flush()</code> ` no es obligatorio, pero se recomienda encarecidamente para evitar la pérdida de datos. Si se omite este paso, la instantánea solo contendrá los datos que ya se hayan vaciado.</p>
+<p>La llamada a ` <code translate="no">flush()</code> ` no es obligatoria, pero se recomienda encarecidamente para evitar la pérdida de datos. Si se omite este paso, la instantánea solo contendrá los datos que ya se hayan vaciado.</p>
 </div>
-<p>Al nombrar una instantánea, utiliza nombres claros y descriptivos, como « <code translate="no">&quot;daily_backup_20240101&quot;</code> » o « <code translate="no">&quot;v2.1_production_release&quot;</code> », y evita términos genéricos, como « <code translate="no">&quot;backup1&quot;</code> » y « <code translate="no">&quot;test&quot;</code> ». Utiliza los nombres de las instantáneas con prudencia para distinguirlas entre versiones, entornos y etapas.</p>
+<p>Al nombrar una instantánea, utiliza nombres claros y descriptivos, como « <code translate="no">&quot;daily_backup_20240101&quot;</code> » o « <code translate="no">&quot;v2.1_production_release&quot;</code> », y evita términos genéricos, como « <code translate="no">&quot;backup1&quot;</code> » y « <code translate="no">&quot;test&quot;</code> ». Utiliza los nombres de las instantáneas con criterio para distinguirlas entre versiones, entornos y etapas.</p>
+<p>También puede pasar un valor opcional de « <code translate="no">compactionProtectionSeconds</code> »: durante ese número de segundos tras la creación, los segmentos a los que hace referencia la instantánea quedan protegidos frente a la compactación, de modo que los archivos que respaldan la instantánea no se fusionan mediante la compactación en segundo plano (lo cual resulta útil, por ejemplo, antes de exportar la instantánea). El valor predeterminado « <code translate="no">0</code> » desactiva la protección.</p>
 <p>Los ejemplos de código que aparecen a continuación dan por hecho que ya dispones de una colección denominada <code translate="no">my_collection</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -74,7 +78,8 @@ client.flush(collection_name=<span class="hljs-string">&quot;my_collection&quot;
 client.create_snapshot(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>
+    description=<span class="hljs-string">&quot;Daily backup for January 1st, 2024&quot;</span>,
+    compaction_protection_seconds=<span class="hljs-number">600</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -165,7 +170,8 @@ curl --request POST \
 -d <span class="hljs-string">&#x27;{
     &quot;collectionName&quot;: &quot;my_collection&quot;,
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
-    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;
+    &quot;description&quot;: &quot;Daily backup for January 1st, 2024&quot;,
+    &quot;compactionProtectionSeconds&quot;: 600
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="List-snapshots" class="common-anchor-header">Listar instantáneas<button data-href="#List-snapshots" class="anchor-icon" translate="no">
@@ -183,7 +189,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puede obtener una lista de los nombres de las instantáneas existentes.</p>
+    </button></h2><p>Puedes listar los nombres de las instantáneas de una colección.</p>
+<p>Los nombres de las instantáneas son únicos dentro de sus colecciones, y varias colecciones pueden utilizar el mismo nombre de instantánea, por lo que siempre es necesario indicar el nombre de la colección, tanto en las llamadas al SDK como en las solicitudes a la API RESTful.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -191,7 +198,7 @@ curl --request POST \
  <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-comment"># List all snapshots for a collection</span>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># List snapshots of a collection</span>
 snapshots = client.list_snapshots(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
@@ -236,6 +243,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<p>En las respuestas de la API RESTful, el punto final de lista también devuelve un array ` <code translate="no">snapshotSummaries</code> ` junto con los nombres de las instantáneas. Cada resumen incluye el ` <code translate="no">name</code>`, ` <code translate="no">description</code>`, ` <code translate="no">createTs</code> ` (una marca de tiempo híbrida) y ` <code translate="no">createUtcTs</code> ` (milisegundos Unix) de la instantánea, ordenados de más reciente a más antiguo, lo que permite examinar los metadatos de las instantáneas sin necesidad de describir cada una de ellas individualmente.</p>
 <h2 id="Describe-snapshot" class="common-anchor-header">Describir una instantánea<button data-href="#Describe-snapshot" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -251,7 +259,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puede obtener información detallada sobre una instantánea concreta.</p>
+    </button></h2><p>Puedes obtener información detallada sobre una instantánea concreta.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -261,10 +269,10 @@ curl --request POST \
 </div>
 <pre><code translate="no" class="language-python">snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot ID: <span class="hljs-subst">{snapshot_info.<span class="hljs-built_in">id</span>}</span>&quot;</span>)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Snapshot: <span class="hljs-subst">{snapshot_info.name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Collection: <span class="hljs-subst">{snapshot_info.collection_name}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Created: <span class="hljs-subst">{snapshot_info.create_ts}</span>&quot;</span>)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Description: <span class="hljs-subst">{snapshot_info.description}</span>&quot;</span>)
@@ -315,7 +323,8 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Pinunpin-snapshot-data" class="common-anchor-header">Fijar/desfijar datos de una instantánea<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
+<p>Los detalles de la instantánea incluyen las particiones que abarca y, una vez exportada, la ubicación en el almacenamiento de objetos de los metadatos de la instantánea (que se devuelven como <code translate="no">s3Location</code> en la respuesta de la API RESTful).</p>
+<h2 id="Pinunpin-snapshot-data" class="common-anchor-header">Fijar/desfijar datos de instantánea<button data-href="#Pinunpin-snapshot-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -330,7 +339,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Durante la restauración, puede fijar una instantánea para proteger temporalmente sus datos subyacentes de la recolección de basura, y desmarcarla para liberar los datos.</p>
+    </button></h2><p>Durante la restauración, puedes fijar una instantánea para proteger temporalmente sus datos subyacentes de la recolección de basura, y desmarcarla para liberar los datos.</p>
 <p>También puede establecer un tiempo de vida (TTL) para la operación de fijación, de modo que los datos fijados se liberen cuando expire dicho tiempo.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -429,8 +438,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Se puede restaurar una instantánea en una nueva colección. Esta operación es asíncrona y devuelve un ID de trabajo para realizar el seguimiento del progreso de la restauración.</p>
-<p>La restauración utiliza un mecanismo <strong>de copia de segmentos</strong> en lugar de la importación de datos, lo cual resulta más eficiente porque</p>
+    </button></h2><p>Se puede restaurar una instantánea en una nueva colección. Esta operación es asíncrona y devuelve un ID de trabajo para realizar un seguimiento del progreso de la restauración.</p>
+<p>La restauración utiliza un mecanismo <strong>de copia de segmentos</strong> en lugar de la importación de datos, lo cual resulta más eficiente, ya que</p>
 <ul>
 <li>copia directamente los archivos de segmentos (binlogs, deltalogs, archivos de índice) desde el almacenamiento de instantáneas</li>
 <li>conserva los ID de campo y los ID de índice para garantizar la compatibilidad con los archivos de datos existentes</li>
@@ -521,7 +530,8 @@ curl --request POST \
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.drop_snapshot(
-    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>
+    snapshot_name=<span class="hljs-string">&quot;backup_20240101&quot;</span>,
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.snapshot.request.DropSnapshotReq;
@@ -555,6 +565,207 @@ curl --request POST \
     &quot;snapshotName&quot;: &quot;backup_20240101&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Export-a-snapshot" class="common-anchor-header">Exportar una instantánea<button data-href="#Export-a-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>El manifiesto de una instantánea se almacena en el mismo almacenamiento de objetos que la colección de origen y se elimina junto con esta mediante el recolector de basura. Para conservar los datos de la instantánea más allá de ese momento, puede exportar una instantánea, junto con todos los archivos de datos a los que hace referencia, como un paquete autónomo a una ruta de almacenamiento de objetos. El paquete exportado</p>
+<ul>
+<li>es portátil: puede restaurarlo más tarde en el mismo clúster, o transferir el almacenamiento a otro clúster y restaurarlo allí, y</li>
+<li>permanece intacto aunque se elimine la instantánea o la colección de origen.</li>
+</ul>
+<p>La exportación se ejecuta como un trabajo asíncrono y devuelve un ID de trabajo. Ten en cuenta que las instantáneas de colecciones externas no se pueden exportar.</p>
+<table>
+<thead>
+<tr><th>Parámetro</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">collectionName</code></td><td>Nombre de la colección que contiene la instantánea.</td></tr>
+<tr><td><code translate="no">snapshotName</code></td><td>Nombre de la instantánea que se va a exportar.</td></tr>
+<tr><td><code translate="no">targetS3Path</code></td><td>Ruta de destino del paquete exportado, relativa al depósito de destino, como <code translate="no">&quot;exported/my_collection/&quot;</code>. También se acepta una URI completa, como <code translate="no">&quot;s3://&lt;bucket&gt;/&lt;path&gt;/&quot;</code>, siempre que el depósito coincida con la configuración de almacenamiento de destino.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Opcional. Una cadena JSON con la configuración de <code translate="no">extfs</code> (proveedor de nube, región, credenciales) para un almacenamiento de destino distinto del propio de la instancia. Omítela para exportar al almacenamiento de objetos de la propia instancia.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose snapshot export yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">exportOpt := milvusclient.NewExportSnapshotOption(
+    <span class="hljs-string">&quot;backup_20240101&quot;</span>,           <span class="hljs-comment">// snapshot name</span>
+    <span class="hljs-string">&quot;my_collection&quot;</span>,             <span class="hljs-comment">// source collection holding the snapshot</span>
+    <span class="hljs-string">&quot;exported/my_collection/&quot;</span>,   <span class="hljs-comment">// target path for the exported bundle</span>
+)
+
+jobID, err := client.ExportSnapshot(context.Background(), exportOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;snapshotName&quot;: &quot;backup_20240101&quot;,
+    &quot;targetS3Path&quot;: &quot;exported/my_collection/&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Para obtener más información sobre cómo realizar un seguimiento del progreso de la exportación, consulta <a href="#Monitor-export-jobs">«Supervisar trabajos de exportación</a>».</p>
+<h2 id="Monitor-export-jobs" class="common-anchor-header">Supervisar trabajos de exportación<button data-href="#Monitor-export-jobs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Una vez que disponga de un ID de tarea de exportación, puede utilizarlo para consultar el progreso y el resultado de la exportación.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose export job monitoring yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">stateOpt := milvusclient.NewGetExportSnapshotStateOption(jobID)
+state, err := client.GetExportSnapshotState(context.Background(), stateOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Printf(<span class="hljs-string">&quot;State: %s, Progress: %d%%\n&quot;</span>, state.GetState().String(), state.GetProgress())
+<span class="hljs-keyword">if</span> state.GetState().String() == <span class="hljs-string">&quot;ExportSnapshotCompleted&quot;</span> {
+    fmt.Printf(<span class="hljs-string">&quot;Metadata URI: %s\n&quot;</span>, state.GetSnapshotMetadataUri())
+    fmt.Printf(<span class="hljs-string">&quot;Files copied: %d/%d, Bytes: %d\n&quot;</span>,
+        state.GetCopiedFiles(), state.GetTotalFiles(), state.GetTotalBytes())
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/export/describe&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;jobId&quot;: &quot;12345&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>El estado de la exportación pasa por « <code translate="no">ExportSnapshotPending</code> », « <code translate="no">ExportSnapshotExecuting</code> » y « <code translate="no">ExportSnapshotCompleted</code> », o bien finaliza con « <code translate="no">ExportSnapshotFailed</code> » y un motivo de error. Una vez completada, la respuesta también incluye el número de archivos copiados (<code translate="no">copiedFiles</code>/<code translate="no">totalFiles</code>), los bytes referenciados (<code translate="no">totalBytes</code>) y, lo más importante, la URL <code translate="no">snapshotMetadataURI</code> del archivo de metadatos de la instantánea exportada, que necesitarás para restaurar el paquete más adelante.</p>
+<h2 id="Restore-an-external-snapshot" class="common-anchor-header">Restaurar una instantánea externa<button data-href="#Restore-an-external-snapshot" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Puede restaurar una instantánea desde un paquete exportado a una nueva colección. Indique el <code translate="no">snapshotMetadataURI</code> proporcionado por el trabajo de exportación completado (véase <a href="#Monitor-export-jobs">«Supervisar trabajos de exportación»</a>). Esta operación es asíncrona y devuelve un ID de trabajo que puede rastrear mediante las mismas API de estado de restauración que se utilizan para las restauraciones habituales.</p>
+<p>Dado que un paquete exportado es portátil, esta es también la vía para la recuperación entre clústeres: exporta la instantánea en el clúster de origen, haz que el almacenamiento exportado sea accesible desde el clúster de destino y restaura la instantánea allí.</p>
+<ul>
+<li>Si el URI de metadatos apunta al almacenamiento de objetos de la instancia actual (mismo bucket y mismo punto de conexión), puede omitir ` <code translate="no">externalSpec</code>`.</li>
+<li>De lo contrario, se debe pasar <code translate="no">externalSpec</code>, una cadena JSON con la configuración de <code translate="no">extfs</code> (proveedor de nube, región, credenciales) que describe el almacenamiento externo que contiene el paquete.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Parámetro</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">targetCollectionName</code></td><td>Nombre de la nueva colección en la que se va a restaurar. No debe existir.</td></tr>
+<tr><td><code translate="no">snapshotMetadataURI</code></td><td>URI del archivo de metadatos de la instantánea exportada, procedente de la tarea de exportación completada.</td></tr>
+<tr><td><code translate="no">externalSpec</code></td><td>Opcional. Una cadena JSON con la configuración de <code translate="no">extfs</code> para el almacenamiento externo que contiene el paquete. Omítela cuando la URI se encuentre en el propio almacenamiento de la instancia.</td></tr>
+</tbody>
+</table>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Note: pymilvus does not expose external snapshot restoration yet.</span>
+<span class="hljs-comment"># Use the RESTful API or the Go SDK.</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">restoreOpt := milvusclient.NewRestoreExternalSnapshotOption(
+    <span class="hljs-string">&quot;restored_collection&quot;</span>,                     <span class="hljs-comment">// target collection (must not exist)</span>
+    snapshotMetadataURI,                       <span class="hljs-comment">// from the completed export job</span>
+)
+
+jobID, err := client.RestoreExternalSnapshot(context.Background(), restoreOpt)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-built_in">panic</span>(err)
+}
+
+fmt.Println(jobID)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// node.js</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/jobs/snapshot/restore_external&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;targetCollectionName&quot;: &quot;restored_collection&quot;,
+    &quot;snapshotMetadataURI&quot;: &quot;&lt;snapshot_metadata_uri&gt;&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Para obtener más información sobre cómo supervisar el progreso del trabajo de restauración, consulta <a href="#Get-restoration-state">Obtener el estado de la restauración</a>.</p>
 <h2 id="List-restoration-jobs" class="common-anchor-header">Listar tareas de restauración<button data-href="#List-restoration-jobs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -570,7 +781,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puede utilizar esta API para obtener una lista de las instantáneas ya creadas para la colección de destino.</p>
+    </button></h2><p>Puede utilizar esta API para obtener una lista de trabajos de restauración de instantáneas, incluidas tanto las restauraciones de instantáneas normales como las externas. Al pasar un nombre de colección, solo se devuelven los trabajos cuyo destino sea esa colección; de lo contrario, se enumeran todos los trabajos de restauración.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -682,7 +893,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una vez que dispongas del ID de una tarea de restauración, puedes utilizarlo para consultar el progreso de la misma.</p>
+    </button></h2><p>Una vez que disponga del ID de un trabajo de restauración, puede utilizarlo para consultar el progreso de la restauración.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

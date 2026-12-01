@@ -25,9 +25,9 @@ title: Upgrade von Milvus Standalone mit Milvus Operator
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>In dieser Anleitung wird beschrieben, wie Sie eine Milvus 2.6.x-Standalone-Bereitstellung mit Milvus Operator auf Version 3.0.5 aktualisieren.</p>
+    </button></h1><p>In dieser Anleitung wird beschrieben, wie Sie eine Milvus 2.6.x-Standalone-Bereitstellung mit Milvus Operator auf Version 3.0.7 aktualisieren.</p>
 <div class="alert note">
-<p>Dieses Verfahren wurde von Milvus 2.6.20 auf Milvus v3.0.5 mit Milvus Operator 1.3.0, Woodpecker, einem clusterinternen etcd und einem clusterinternen MinIO getestet. Wenn Sie eine andere Milvus 2.6.x-Patch-Version, Operator-Version, Nachrichtenwarteschlange oder Abhängigkeitskonfiguration verwenden, testen Sie das Upgrade zunächst in einer Nicht-Produktionsumgebung.</p>
+<p>Dieses Verfahren wurde von Milvus 2.6.20 bis Milvus v3.0.7 mit Milvus Operator 1.3.0, Woodpecker, einem clusterinternen etcd und einem clusterinternen MinIO getestet. Wenn Sie eine andere Milvus 2.6.x-Patch-Version, Operator-Version, Nachrichtenwarteschlange oder Abhängigkeitskonfiguration verwenden, testen Sie das Upgrade zunächst in einer Nicht-Produktionsumgebung.</p>
 </div>
 <h2 id="Prerequisites" class="common-anchor-header">Voraussetzungen<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -49,11 +49,11 @@ title: Upgrade von Milvus Standalone mit Milvus Operator
 <li><code translate="no">kubectl</code> Zugriff auf den Cluster</li>
 <li>Das vollständige Manifest der Milvus-Custom-Resource (CR), das für die bestehende Bereitstellung verwendet wird</li>
 <li>Die für den bestehenden Milvus Operator verwendete Installationsmethode und die entsprechenden Manifeste</li>
-<li>Eine aktuelle Sicherung der Milvus-Metadaten und persistenten Daten</li>
+<li>Ein aktuelles Backup der Milvus-Metadaten und persistenten Daten</li>
 </ul>
-<p><strong>Einschränkungen bei der Nachrichtenwarteschlange</strong>: Beim Upgrade auf Milvus v3.0.5 müssen Sie Ihre aktuelle Wahl der Nachrichtenwarteschlange beibehalten. Ein Wechsel zwischen verschiedenen Nachrichtenwarteschlangensystemen während des Upgrades wird nicht unterstützt. Die Unterstützung für den Wechsel des Nachrichtenwarteschlangensystems wird in zukünftigen Versionen verfügbar sein.</p>
+<p><strong>Einschränkungen bei den Nachrichtenwarteschlangen</strong>: Beim Upgrade auf Milvus v3.0.7 müssen Sie Ihre aktuelle Wahl der Nachrichtenwarteschlange beibehalten. Ein Wechsel zwischen verschiedenen Nachrichtenwarteschlangensystemen während des Upgrades wird nicht unterstützt. Die Unterstützung für den Wechsel von Nachrichtenwarteschlangensystemen wird in zukünftigen Versionen verfügbar sein.</p>
 <div class="alert warning">
-<p>Dieses Verfahren gilt nicht für ein Downgrade oder einen Rollback, bei dem das Milvus-Image wieder auf 2.6.x zurückgesetzt wird. Nachdem v3.0.5 Daten geschrieben hat, kann es bei einem reinen Image-Rollback vorkommen, dass der aktualisierte Zustand nicht gelesen werden kann. Wenn das Upgrade fehlschlägt, stoppen Sie Schreibvorgänge und wenden Sie einen Wiederherstellungsplan an, der die vor dem Upgrade erstellten Sicherungen der Metadaten und persistenten Daten wiederherstellt. Testen Sie den Wiederherstellungsplan zunächst in einer Nicht-Produktionsumgebung.</p>
+<p>Dieses Verfahren gilt nicht für ein Downgrade oder einen Rollback, bei dem das Milvus-Image wieder auf 2.6.x zurückgesetzt wird. Nachdem v3.0.7 Daten geschrieben hat, kann es bei einem reinen Image-Rollback vorkommen, dass der aktualisierte Zustand nicht gelesen werden kann. Wenn das Upgrade fehlschlägt, stoppen Sie Schreibvorgänge und wenden Sie einen Wiederherstellungsplan an, der die vor dem Upgrade erstellten Sicherungen der Metadaten und persistenten Daten wiederherstellt. Testen Sie den Wiederherstellungsplan zunächst in einer Nicht-Produktionsumgebung.</p>
 </div>
 <h2 id="Upgrade-process" class="common-anchor-header">Upgrade-Prozess<button data-href="#Upgrade-process" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -135,7 +135,7 @@ title: Upgrade von Milvus Standalone mit Milvus Operator
   <span class="hljs-attr">namespace:</span> <span class="hljs-string">&lt;namespace&gt;</span>
 <span class="hljs-attr">spec:</span>
   <span class="hljs-attr">components:</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v3.0.5</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v3.0.7</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Wenden Sie das vollständige CR-Manifest an:</p>
 <pre><code translate="no" class="language-bash">kubectl apply --filename milvus.yaml
@@ -165,7 +165,7 @@ kubectl get pods --namespace &lt;namespace&gt;
 kubectl get pods --namespace &lt;namespace&gt; \
   -o jsonpath=<span class="hljs-string">&#x27;{range .items[*]}{.metadata.name}{&quot;\t&quot;}{range .spec.containers[*]}{.image}{&quot; &quot;}{end}{&quot;\n&quot;}{end}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Stellen Sie sicher, dass das Milvus-CR „ <code translate="no">Healthy</code> “ angibt, das aktuelle Image „ <code translate="no">milvusdb/milvus:v3.0.5</code> “ lautet und die vorhandenen Sammlungen weiterhin abfragbar und durchsuchbar sind. Führen Sie diese Überprüfungen durch, bevor Sie v3.0.5-spezifische Funktionen aktivieren.</p>
+<p>Stellen Sie sicher, dass das Milvus-CR „ <code translate="no">Healthy</code> “ angibt, das aktuelle Image „ <code translate="no">milvusdb/milvus:v3.0.7</code> “ lautet und die vorhandenen Sammlungen weiterhin abfragbar und durchsuchbar sind. Führen Sie diese Überprüfungen durch, bevor Sie v3.0.7-spezifische Funktionen aktivieren.</p>
 <div class="alert note">
 <p>Durch das Upgrade auf Milvus 3.0 wird „Storage V3“ nicht aktiviert. Nachdem Sie das Upgrade überprüft haben, machen Sie sich mit <a href="/docs/de/storage-v3.md">„Storage V3“</a> vertraut, bevor Sie Funktionen aktivieren, die davon abhängen. Sobald Milvus Daten im „Storage V3“-Format schreibt, wird ein Downgrade auf eine ältere Milvus-Version, die „Storage V3“ nicht lesen kann, nicht unterstützt.</p>
 </div>

@@ -55,14 +55,15 @@ title: Índice escalar
 <tr><td><a href="/docs/es/bitmap.md">BITMAP</a></td><td>Campos con pocos valores distintos, como los códigos de estado.</td></tr>
 <tr><td><a href="/docs/es/stl-sort.md">STL_SORT</a></td><td>Búsquedas de valores y filtros de rango.</td></tr>
 <tr><td><a href="/docs/es/trie.md">TRIE</a></td><td>Búsquedas exactas de cadenas y coincidencia de prefijos en campos de tipo « <code translate="no">VARCHAR</code> ».</td></tr>
-<tr><td><a href="/docs/es/ngram.md">NGRAM</a></td><td>Filtros «LIKE» y expresiones regulares compatibles.</td></tr>
+<tr><td><a href="/docs/es/ngram.md">NGRAM</a></td><td>Filtros «LIKE» y expresiones regulares admisibles en campos « <code translate="no">VARCHAR</code> » y rutas de cadenas JSON.</td></tr>
+<tr><td><a href="/docs/es/fmindex.md">FMINDEX</a></td><td>Coincidencia exacta «LIKE» con anclaje y filtros de expresiones regulares compatibles en campos « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 o posterior).</td></tr>
 <tr><td><a href="/docs/es/rtree.md">RTREE</a></td><td>Filtros espaciales en campos « <code translate="no">GEOMETRY</code> ».</td></tr>
 </tbody>
 </table>
 <p>Consulta la tabla de compatibilidad de campos que aparece a continuación y la compatibilidad con filtros del índice seleccionado antes de crear un índice.</p>
 <p><details id="Filter-execution">
 <summary><strong>Cómo utilizan los filtros los índices</strong></summary></p>
-<p>Un índice solo sirve para expresiones compatibles; el resto de filtros pueden escanear los datos. Las operaciones aritméticas y las comparaciones entre campos no heredan la aceleración de la búsqueda literal. Para combinaciones lógicas y comprobaciones de NULL, consulta <a href="/docs/es/basic-operators.md">Operadores básicos</a>.</p>
+<p>Un índice solo sirve para expresiones compatibles; otros filtros pueden escanear los datos. Las operaciones aritméticas y las comparaciones entre campos no heredan la aceleración de la búsqueda literal. Para combinaciones lógicas y comprobaciones de NULL, consulta <a href="/docs/es/basic-operators.md">Operadores básicos</a>.</p>
 <p></details></p>
 <p><a id="Choosing-a-scalar-index"></a></p>
 <h2 id="Supported-field-types" class="common-anchor-header">Tipos de campo compatibles<button data-href="#Supported-field-types" class="anchor-icon" translate="no">
@@ -91,7 +92,7 @@ title: Índice escalar
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Los campos booleanos escalares no admiten <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code></td><td><code translate="no">BITMAP</code> no está disponible en los campos de clave primaria.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code>, <code translate="no">STL_SORT</code></td><td>La opción « <code translate="no">BITMAP</code> » explícita no está disponible.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, « <code translate="no">BITMAP</code> », « <code translate="no">STL_SORT</code> », « <code translate="no">TRIE</code> », <code translate="no">NGRAM</code></td><td><code translate="no">BITMAP</code> no está disponible en los campos de clave primaria. Véase <a href="#String-pattern-indexes">«Selección de índices por filtro</a>».</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, <code translate="no">STL_SORT</code>, <code translate="no">TRIE</code>, <code translate="no">NGRAM</code>, <code translate="no">FMINDEX</code></td><td><code translate="no">BITMAP</code> no está disponible en campos de clave primaria. « <code translate="no">FMINDEX</code> » requiere Milvus 3.0.7 o posterior. Véase <a href="#String-pattern-indexes">«Selección de índices por filtro</a>».</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td><td>Véase <a href="/docs/es/timestamptz-field.md">el campo TIMESTAMPTZ</a>.</td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td><td>Véase <a href="/docs/es/rtree.md">RTREE</a>.</td></tr>
 <tr><td><code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td><td>Véase <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad con índices de matriz</a>».</td></tr>
@@ -105,7 +106,7 @@ title: Índice escalar
 </table>
 <div class="alert note">
 <blockquote>
-<p>Los índices escalares, incluidos los de tipo « <code translate="no">AUTOINDEX</code> », no admiten campos ARRAY recursivos ni matrices con elementos nulos. Consulte <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad de índices de matriz</a> para filtros de matriz ordinaria» e <a href="/docs/es/index-structarray-fields.md#Create-scalar-indexes">«Índices de campos StructArray»</a> para conocer las reglas de los subcampos.</p>
+<p>Los índices escalares, incluidos los de tipo « <code translate="no">AUTOINDEX</code> », no admiten campos ARRAY recursivos ni matrices con elementos nulos. Consulte <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad de índices de matriz</a> para filtros de matrices ordinarias» e <a href="/docs/es/index-structarray-fields.md#Create-scalar-indexes">«Índices de campos StructArray»</a> para conocer las reglas de los subcampos.</p>
 </blockquote>
 </div>
 <p><details id="String-pattern-indexes">
@@ -118,7 +119,7 @@ title: Índice escalar
 <tbody>
 <tr><td>Búsquedas exactas de cadenas y prefijos</td><td><a href="/docs/es/trie.md#Queries-accelerated-by-TRIE">TRIE</a>, <a href="/docs/es/stl-sort.md#Queries-accelerated-by-STLSORT">STL_SORT</a> o <a href="/docs/es/inverted.md#Queries-accelerated-by-INVERTED">INVERTED</a>.</td></tr>
 <tr><td>Pocos valores de cadena distintos</td><td><a href="/docs/es/bitmap.md#Queries-accelerated-by-BITMAP">BITMAP</a>; los patrones se comparan con los valores indexados.</td></tr>
-<tr><td>LIKE o expresiones regulares con literales fijos adecuados</td><td><a href="/docs/es/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> en campos « <code translate="no">VARCHAR</code> » o rutas de cadena JSON, sujeto a condiciones de longitud de gram y de nueva comprobación.</td></tr>
+<tr><td>LIKE o expresiones regulares con literales fijos adecuados</td><td><a href="/docs/es/fmindex.md#Queries-accelerated-by-FMINDEX">FMINDEX</a> en campos « <code translate="no">VARCHAR</code> » (Milvus 3.0.7 o posterior; « <code translate="no">LIKE</code> » exactos y anclados sin reverificación, reverificación de candidatos para « <code translate="no">LIKE</code> » generales y expresiones regulares), o <a href="/docs/es/ngram.md#Queries-accelerated-by-NGRAM">NGRAM</a> en campos « <code translate="no">VARCHAR</code> » y rutas de cadenas JSON (sujeto a condiciones de longitud de gram y de reverificación).</td></tr>
 <tr><td>Expresiones regulares sin literales fijos utilizables</td><td>La consulta puede escanear datos o evaluar muchos valores indexados; comprueba las condiciones del índice seleccionado.</td></tr>
 </tbody>
 </table>
@@ -143,13 +144,13 @@ title: Índice escalar
     </button></h2><p>Establezca « <code translate="no">index_type</code> » en « <code translate="no">AUTOINDEX</code> » en la definición de índice de cada campo seleccionado. Milvus elige un tipo utilizando el tipo de datos y, cuando proceda, el número de valores distintos en cada creación de índice:</p>
 <table>
 <thead>
-<tr><th>Tipo de campo</th><th>Selección predeterminada</th></tr>
+<tr><th>Tipo de campo</th><th>Selección por defecto</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code>, <code translate="no">ARRAY&lt;BOOL&gt;</code></td><td><code translate="no">BITMAP</code></td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, <code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> para menos de 100 valores distintos; en caso contrario, <code translate="no">STL_SORT</code>.</td></tr>
 <tr><td><code translate="no">ARRAY</code> con <code translate="no">element_type</code> establecido en <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>, o <code translate="no">VARCHAR</code></td><td><code translate="no">BITMAP</code> para menos de 100 elementos distintos; en caso contrario, <code translate="no">INVERTED</code>.</td></tr>
-<tr><td><code translate="no">JSON</code> Las rutas se convierten a <code translate="no">BOOL</code>, <code translate="no">DOUBLE</code> o <code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code> por defecto en la versión 3.0. La <a href="/docs/es/json-indexing.md#Index-requirements">configuración opcional de JSON</a> habilita la estrategia de mapa de bits escalar/ordenado mencionada anteriormente.</td></tr>
+<tr><td><code translate="no">JSON</code> Las rutas se convierten a <code translate="no">BOOL</code>, <code translate="no">DOUBLE</code> o <code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code> por defecto en la versión 3.0. La <a href="/docs/es/json-indexing.md#Index-requirements">configuración opcional de JSON</a> habilita la estrategia de mapa de bits escalar/ordenado anterior.</td></tr>
 <tr><td><code translate="no">JSON</code> Las rutas se convierten a <code translate="no">ARRAY_BOOL</code>, <code translate="no">ARRAY_DOUBLE</code> o <code translate="no">ARRAY_VARCHAR</code></td><td>Utilice « <code translate="no">INVERTED</code> » explícito; la asignación predeterminada de la versión 3.0.6 rechaza la selección automática para estas conversiones.</td></tr>
 <tr><td><code translate="no">TIMESTAMPTZ</code></td><td><code translate="no">STL_SORT</code></td></tr>
 <tr><td><code translate="no">GEOMETRY</code></td><td><code translate="no">RTREE</code></td></tr>

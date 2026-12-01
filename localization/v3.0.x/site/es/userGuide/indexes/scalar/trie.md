@@ -82,7 +82,7 @@ summary: >-
 </tbody>
 </table>
 <p>Para conocer la sintaxis de las expresiones, consulta <a href="/docs/es/basic-operators.md">«Operadores básicos</a> y <a href="/docs/es/pattern-matching.md">coincidencia de patrones</a>».</p>
-<p>La evaluación de rangos puede recorrer varias cadenas indexadas. Los patrones de sufijo, subcadena, « <code translate="no">LIKE</code> » general y expresiones regulares también pueden evaluarse con respecto a las cadenas indexadas, pero pueden requerir recorrer muchos valores distintos. Para cargas de trabajo de subcadenas o expresiones regulares, compara <a href="/docs/es/ngram.md">NGRAM</a> utilizando sus reglas de elegibilidad de patrones.</p>
+<p>La evaluación de rangos puede recorrer varias cadenas indexadas. Los patrones de sufijo, subcadena, « <code translate="no">LIKE</code> » general y expresiones regulares también pueden evaluarse con respecto a las cadenas indexadas, pero pueden requerir recorrer muchos valores distintos. Para cargas de trabajo de subcadenas o expresiones regulares, compare <a href="/docs/es/fmindex.md">FMINDEX</a> y <a href="/docs/es/ngram.md">NGRAM</a> utilizando sus reglas de elegibilidad de patrones.</p>
 <p><a id="Best-practices"></a></p>
 <p>Compara la latencia de las consultas con longitudes de cadena, prefijos y recuentos de resultados representativos.</p>
 <p><a id="Usage-notes"></a></p>
@@ -109,7 +109,7 @@ summary: >-
       </svg>
     </button></h3><p><details>
 <summary><strong>Ver el proceso de búsqueda en el árbol de prefijos</strong></summary></p>
-<p>Durante la creación del índice, Milvus inserta cadenas en un árbol de prefijos y lo almacena de forma permanente. Los caracteres se almacenan a lo largo de los arcos, los prefijos compartidos se almacenan una sola vez y cada nodo terminal registra los ID de las entidades asociados a esa cadena.</p>
+<p>Durante la creación del índice, Milvus inserta cadenas en un árbol de prefijos y lo almacena de forma permanente. Los caracteres se almacenan a lo largo de los arcos, los prefijos compartidos se almacenan una sola vez y cada nodo terminal registra los ID de las entidades asociadas a esa cadena.</p>
 <p>Para comprobar la igualdad, se recorre el árbol hasta el nodo terminal de la cadena exacta. Para un prefijo, se busca el nodo del prefijo y se recogen los ID de su subárbol. El ejecutor de consultas recibe los ID de las entidades coincidentes.</p>
 <p>El recorrido hasta el nodo de la cadena o del prefijo depende de la longitud del patrón; para devolver las coincidencias también es necesario recopilar los ID de las entidades asociadas.</p>
 <p></details></p>

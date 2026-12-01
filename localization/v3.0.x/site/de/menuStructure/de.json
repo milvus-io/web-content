@@ -448,7 +448,7 @@
                 "children": []
               },
               {
-                "label": "JSON-Aufbereitung",
+                "label": "JSON-Aufspaltung",
                 "id": "json-shredding.md",
                 "order": 2,
                 "children": []
@@ -952,7 +952,7 @@
             ]
           },
           {
-            "label": "Skalarindizes",
+            "label": "Skalare Indizes",
             "id": "scalar-indexes",
             "order": 5,
             "isMenu": true,
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Hybridsuche mit Funktionskette neu gewichten",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Neubewertung mit XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Wählen Sie zwischen Funktionskette und Neuanordnung der Funktionen",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Referenz zur Funktionskette",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -2708,7 +2732,7 @@
                 "children": []
               },
               {
-                "label": "Kreuz-Encoder",
+                "label": "Cross-Encoder",
                 "id": "rerankers-cross-encoder.md",
                 "order": 3,
                 "children": []
@@ -2995,7 +3019,7 @@
         ]
       },
       {
-        "label": "Bewertung und Beobachtbarkeit",
+        "label": "Auswertung und Beobachtbarkeit",
         "id": "evaluation-observability",
         "order": 6,
         "children": [

@@ -293,7 +293,7 @@
     ]
   },
   {
-    "label": "사용자 안내서",
+    "label": "사용자 가이드",
     "id": "userguide",
     "isMenu": true,
     "order": 3,
@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1100,7 +1106,7 @@
             "order": 8,
             "children": [
               {
-                "label": "필터링에 대해 알아보기",
+                "label": "필터링에 대한 설명",
                 "id": "boolean.md",
                 "order": 0,
                 "children": []
@@ -1241,7 +1247,7 @@
             "children": []
           },
           {
-            "label": "검색 이터레이터",
+            "label": "검색 반복자",
             "id": "with-iterators.md",
             "order": 15,
             "children": []
@@ -1365,7 +1371,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "가중 순위 결정기",
+                "label": "가중 순위 산정기",
                 "id": "weighted-ranker.md",
                 "order": 0,
                 "children": []
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "함수 체인을 이용한 하이브리드 검색의 재순위 지정",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "XGBoost를 사용하여 재순위 지정",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "함수 체인과 재순서 지정 함수 중에서 선택하기",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "함수 체인 참조",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]

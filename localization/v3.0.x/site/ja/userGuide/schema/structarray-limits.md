@@ -48,7 +48,7 @@ summary: >-
 <tr><td>ネストされたサブフィールド</td><td>Milvus 3.0.6 以降、Struct は 1 階層のネストを持つスカラー型の<code translate="no">ARRAY</code> サブフィールドを含むことができます。ネストされた<code translate="no">Struct</code> 、<code translate="no">ArrayOfStruct</code> 、および JSON サブフィールドは、どのバージョンでもサポートされていません。</td></tr>
 <tr><td>容量</td><td><code translate="no">max_capacity</code> は必須であり、1つのエンティティがStructArrayフィールドに格納できるStruct要素の数を制限します。</td></tr>
 <tr><td>サブフィールドの変更</td><td>Milvus 3.0.6 以降では、既存の StructArray フィールドに要素が null 許容のサブフィールドを追加したり、サブフィールドを削除したりできるようになりました。それ以前のバージョンでは、StructArray フィールド全体を削除して再追加する必要があります。</td></tr>
-<tr><td>サブフィールドのパス</td><td>インデックス、検索対象、出力フィールド、およびフィルターには、<code translate="no">chunks[emb]</code> のような<code translate="no">structArray[subfield]</code> のパスを使用してください。<code translate="no">chunks.emb</code> は使用しないでください。</td></tr>
+<tr><td>サブフィールドのパス</td><td>インデックス、検索対象、出力フィールド、およびフィルターには、<code translate="no">chunks[emb]</code> のような<code translate="no">structArray[subfield]</code> 形式のパスを使用してください。<code translate="no">chunks.emb</code> は使用しないでください。</td></tr>
 <tr><td>シェイプの挿入</td><td>StructArrayフィールドをオブジェクトの配列として挿入します。insertペイロード内ではパス構文を使用しないでください。</td></tr>
 <tr><td>ベクトルインデックス</td><td>ベクトルフィールドまたはベクトルサブフィールドは、1つのインデックスのみを受け付けます。EmbeddingList検索と要素レベルの検索には、それぞれ別のベクトルサブフィールドを使用してください。</td></tr>
 <tr><td>関数</td><td>StructArrayフィールド内のフィールドまたはサブフィールドでは、フィールド関数はサポートされていません。</td></tr>
@@ -80,11 +80,11 @@ summary: >-
 <tr><td>Structはトップレベルのフィールド型にはできません。</td><td>StructArrayフィールドを、`<code translate="no">datatype=DataType.ARRAY</code> `として、`<code translate="no">element_type=DataType.STRUCT</code> `および`<code translate="no">struct_schema</code>`を指定して作成します。</td></tr>
 <tr><td>すべての要素は 1 つのスキーマを共有します。</td><td>StructArray フィールド内のすべての Struct 要素は、同じサブフィールドリストおよびサブフィールドのデータ型に従います。</td></tr>
 <tr><td><code translate="no">max_capacity</code> は必須です。</td><td>1 つのエンティティに含まれる Struct 要素の数は、StructArray フィールドに設定された<code translate="no">max_capacity</code> を超えてはなりません。</td></tr>
-<tr><td>スカラーの<code translate="no">ARRAY</code> サブフィールドには、サブフィールドごとの<code translate="no">max_capacity</code> があります。</td><td>スカラーの<code translate="no">ARRAY</code> サブフィールドは、その内部配列に対して<code translate="no">max_capacity</code> を宣言しており、Milvusは、内部配列がそのサブフィールドの宣言された容量を超えるStruct要素を拒否します。サブフィールド間で値が一致している必要はありません。値は0より大きく、<code translate="no">proxy.maxArrayCapacity</code> （デフォルトは4096）を超えてはなりません。</td></tr>
+<tr><td>スカラーの<code translate="no">ARRAY</code> サブフィールドには、サブフィールドごとの<code translate="no">max_capacity</code> があります。</td><td>スカラーの<code translate="no">ARRAY</code> サブフィールドは、その内部配列に対して<code translate="no">max_capacity</code> を宣言しており、Milvusは、内部配列がそのサブフィールドの宣言された容量を超えるStruct要素を拒否します。サブフィールド間で値が一致する必要はありません。値は0より大きく、<code translate="no">proxy.maxArrayCapacity</code> （デフォルトは4096）を超えてはなりません。</td></tr>
 <tr><td>Milvus 3.0.6 以降では、サブフィールドの変更が可能です。</td><td>要素がnull可能なサブフィールドを追加するか、<code translate="no">chunks[lang]</code> のようにパス指定してサブフィールドを削除します。StructArrayフィールドの最後のサブフィールド、コレクションの最後のベクトルフィールド、または関数（Function）で使用されているサブフィールドは削除できません。以前のバージョンでは、StructArrayフィールドを削除し、更新されたスキーマで再度追加してください。</td></tr>
-<tr><td>ネストされた Struct はサポートされていません。</td><td>Structには、ネストされた<code translate="no">Struct</code> 、<code translate="no">ArrayOfStruct</code> 、またはJSONサブフィールドを含めることはできません。Milvus 3.0.6以降、Structには1階層のネストを持つスカラー型の<code translate="no">ARRAY</code> サブフィールドを含めることができます。<code translate="no">ARRAY</code> サブフィールドはベクトルを保持できません。</td></tr>
-<tr><td>StructArray 内での関数の使用はサポートされていません。</td><td>StructArrayのフィールドまたはそのサブフィールドに対して、フィールド関数を定義しないでください。</td></tr>
-<tr><td>StructArray フィールドでは、フィールドプロパティに制限があります。</td><td>Milvus 3.0.6 以降、StructArray フィールドまたはサブフィールドパスに対する `<code translate="no">alter_collection_field()</code> ` では、`<code translate="no">mmap.enabled</code>`、`<code translate="no">field.description</code>`、および `<code translate="no">warmup</code>` のみが受け入れられます。<code translate="no">max_capacity</code> や<code translate="no">max_length</code> などのその他のプロパティは拒否されます。</td></tr>
+<tr><td>ネストされたStructはサポートされていません。</td><td>Structには、ネストされた<code translate="no">Struct</code> 、<code translate="no">ArrayOfStruct</code> 、またはJSONサブフィールドを含めることはできません。Milvus 3.0.6以降、Structには1階層のネストを持つスカラー型の<code translate="no">ARRAY</code> サブフィールドを含めることができます。<code translate="no">ARRAY</code> サブフィールドにはベクトルを格納することはできません。</td></tr>
+<tr><td>StructArray 内での関数の使用はサポートされていません。</td><td>StructArrayのフィールドまたはそのサブフィールドに対してフィールド関数を定義しないでください。</td></tr>
+<tr><td>StructArray フィールドでは、フィールドプロパティに制限があります。</td><td>Milvus 3.0.6 以降、StructArray フィールドまたはサブフィールドパスに対する `<code translate="no">alter_collection_field()</code> ` では、`<code translate="no">mmap.enabled</code>`、`<code translate="no">field.description</code>`、および `<code translate="no">warmup</code>` のみが受け入れられます。`<code translate="no">max_capacity</code> ` や `<code translate="no">max_length</code>` などのその他のプロパティは拒否されます。</td></tr>
 <tr><td>サブフィールドではテキスト分析はサポートされていません。</td><td>Struct サブフィールドに対して<code translate="no">enable_match</code> または<code translate="no">enable_analyzer</code> を設定すると、その設定は拒否されます。テキストインデックスは、最上位フィールドに対してのみ構築されます。</td></tr>
 </tbody>
 </table>
@@ -153,7 +153,7 @@ summary: >-
 <tr><td>Null可能な StructArray フィールド</td><td>以下の可用性に関する注意事項に従い、StructArrayの親に対して<code translate="no">nullable=True</code> を設定してください。Structのサブフィールドを個別にNULL許容として設定しないでください。</td></tr>
 <tr><td>Python における NULL 値</td><td>PythonでStructArrayのNULL値を挿入するには、<code translate="no">None</code> を使用してください。<code translate="no">Null</code> や<code translate="no">null</code> は使用しないでください。</td></tr>
 <tr><td>NULLの適用範囲</td><td>NULLはStructArrayフィールド全体に適用されます。たとえば、<code translate="no">chunks=None</code> は、<code translate="no">chunks</code> がNULL可能である場合にのみ有効です。</td></tr>
-<tr><td>部分的にNullなStructArrayの値</td><td>StructArrayフィールドに有効な配列値が含まれている場合、同じ値内でNULLのサブフィールド配列と有効なサブフィールド配列を混在させないでください。</td></tr>
+<tr><td>部分的にNullなStructArrayの値</td><td>StructArrayフィールドに有効な配列値が含まれている場合、同じ値内でNULLのサブフィールド配列と有効なサブフィールド配列を混在させてはなりません。</td></tr>
 <tr><td>要素レベルのNULL</td><td>Milvus 3.0.6以降でサポートされています。スカラー、ベクトル、または<code translate="no">ARRAY</code> のサブフィールドでは、個々のStruct要素でNULL値を許可できます。スカラーまたはベクトルのサブフィールドでは<code translate="no">nullable=True</code> 、<code translate="no">ARRAY</code> のサブフィールドでは<code translate="no">element_nullable=True</code> を指定します。行レベルの<code translate="no">nullable</code> 設定は引き続きStructArrayの親から継承されます。サブフィールドで<code translate="no">nullable=True</code> を設定しても、行レベルのNULLではなく、要素レベルのNULLが有効になります。</td></tr>
 <tr><td>Struct要素のnull</td><td><code translate="no">[null, {...}]</code> のように、Struct要素自体はnullにすることはできません。代わりに、その要素のサブフィールドの値をnullに設定してください。</td></tr>
 <tr><td>省略されたサブフィールド</td><td>Milvus 3.0.6 以降では、Struct 要素から要素レベルで null 許容のサブフィールドを省略することができ、Milvus はそのサブフィールドに対して null を格納します。要素レベルで null 許容ではないサブフィールドは、すべての Struct 要素に存在する必要があります。以前のバージョンでは、すべての Struct 要素がすべてのサブフィールドを指定する必要がありました。</td></tr>
@@ -164,10 +164,11 @@ summary: >-
 </tbody>
 </table>
 <p>Milvus 3.0.0 以降のリリースでは、スタンドアロンおよび分散デプロイメントの両方で、Null 許容の StructArray フィールド、Null 許容のベクトル配列、および動的な StructArray フィールドの追加がサポートされています。以前のバージョンの Milvus では、これらの機能はサポートされていません。</p>
-<p>Milvus 3.0.6以降のリリースでは、さらに要素レベルのnull値、スカラー<code translate="no">ARRAY</code> サブフィールド、および既存のStructArrayフィールドのサブフィールドの追加や削除がサポートされています。これらの機能にはStorage V2が必要であり、外部コレクションでは利用できません。</p>
-<p>Zilliz Cloud では、Milvus 3.0.0 以降を実行しているオンデマンド・クラスタでこれらの機能を利用できます。サービング・クラスタではサポートされていません。</p>
-<p>NULL 許容の StructArray フィールドを使用した挿入の例については、「<a href="/docs/ja/insert-data-into-structarray-fields.md">StructArray フィールドへのデータの挿入</a>」を参照してください。</p>
-<h2 id="Insert-limits" class="common-anchor-header">挿入に関する制限<button data-href="#Insert-limits" class="anchor-icon" translate="no">
+<p>Milvus 3.0.6以降のリリースでは、さらに要素レベルのnull値、スカラー型の<code translate="no">ARRAY</code> サブフィールド、および既存のStructArrayフィールドのサブフィールドの追加や削除がサポートされています。これらの機能を利用するには、Storage V2が必要です。</p>
+<p>Milvus 3.0.7 以降、外部コレクションで StructArray フィールドがサポートされるようになりました。各 StructArray フィールドは、<code translate="no">external_field</code> を通じて Struct または Struct のリストであるソース列にマッピングされます。外部コレクション内では、要素が null 許容およびスカラーの<code translate="no">ARRAY</code> サブフィールドが Struct サブフィールドとしてサポートされていますが、トップレベルフィールドとしては依然としてサポートされていません。 詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</p>
+<p>Zilliz Cloud では、これらの機能は Milvus 3.0.0 以降を実行しているオンデマンド・クラスターで利用可能です。サービング・クラスターではサポートされていません。</p>
+<p>Null 許容の StructArray フィールドを使用した挿入の例については、「<a href="/docs/ja/insert-data-into-structarray-fields.md">StructArray フィールドへのデータの挿入</a>」を参照してください。</p>
+<h2 id="Insert-limits" class="common-anchor-header">挿入の制限<button data-href="#Insert-limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -249,7 +250,7 @@ summary: >-
 <tbody>
 <tr><td>基本的な EmbeddingList 検索</td><td><code translate="no">MAX_SIM*</code> メトリクスでインデックス付けされたStructArrayベクトルサブフィールドでサポートされています。エンティティレベルの結果を返します。</td></tr>
 <tr><td>基本的な要素レベルの検索</td><td>通常のベクトルメトリクスでインデックス付けされたStructArrayベクトルサブフィールドでサポートされています。一致した要素のオフセットを返すことができます。</td></tr>
-<tr><td>範囲検索</td><td>検索モードおよびターゲットバージョンのインデックス／メトリック対応状況に応じてサポートされます。要素レベルのStructArrayリクエストにおけるハイブリッド検索範囲の挙動については、ターゲットバージョンを確認してください。</td></tr>
+<tr><td>範囲検索</td><td>検索モードおよびターゲットバージョンのインデックス／メトリック対応状況に応じてサポートされます。要素レベルの StructArray リクエストにおけるハイブリッド検索範囲の挙動については、ターゲットバージョンを確認してください。</td></tr>
 <tr><td>グループ化検索</td><td>要素レベルのグループ化検索では、オフセットを返すことができます。要素レベルの StructArray リクエストにおけるハイブリッド検索のグループ化動作は、バージョンに依存します。</td></tr>
 <tr><td>ハイブリッド検索</td><td>ハイブリッド検索リクエストには、対象バージョンがその検索の組み合わせをサポートしている場合にのみ、StructArrayベクトルサブフィールドのリクエストを含めることができます。各リクエストは、引き続きインデックス化されたベクトルサブフィールドのメトリックファミリーに従います。</td></tr>
 <tr><td>オフセット出力</td><td>オフセットは、要素レベルの検索結果で利用可能です。EmbeddingList検索はエンティティレベルの結果を返し、主要な結果単位として要素オフセットを使用しません。</td></tr>
@@ -308,11 +309,11 @@ summary: >-
 <tr><th>制限</th><th>詳細</th></tr>
 </thead>
 <tbody>
-<tr><td>ソースファイル形式</td><td>JSON、JSONL、CSV、および Parquet ファイルは、StructArray フィールドを含めることができます。NumPy ファイルは、トップレベルフィールドごとに 1 ファイルとなり、StructArray データを提供することはできません。StructArray フィールドを含むコレクションには、JSON、CSV、または Parquet ファイルを使用してください。ファイルの形状については、「<a href="/docs/ja/prepare-source-data.md#StructArray-fields-in-source-files">ソースデータの準備</a>」を参照してください。</td></tr>
-<tr><td>保存形式</td><td><code translate="no">ARRAY</code> 要素がnullになり得るサブフィールドおよびスカラーの<code translate="no">ARRAY</code> サブフィールドには、Storage V2が必要です。これらのサブフィールドを使用するコレクションでは、Storage V1にアクセスできません。コレクションの作成やデータの挿入は成功したように見える場合がありますが、データのフラッシュ時に失敗し、これはサポートされていない状態となります。<code translate="no">common.storage.enableGrowingSourceFlush</code> が<code translate="no">true</code> に設定されたStorage V3では、要素がnull可能なサブフィールドまたはスカラーの サブフィールドを使用するリクエストは拒否されます。</td></tr>
-<tr><td>外部コレクション</td><td><code translate="no">ARRAY</code> 外部コレクションでは、要素が null 許容のサブフィールドおよびスカラーの サブフィールドはサポートされていません。</td></tr>
-<tr><td>バックアップおよびスナップショットのインポート</td><td>バックアップの復元などのバイナリログのインポート、およびスナップショットソースからのインポートは、要素が null 許容のサブフィールドやスカラー<code translate="no">ARRAY</code> サブフィールドを持つコレクションに対しては拒否されます。</td></tr>
-<tr><td>ダウングレード</td><td>要素がNULL許容のサブフィールドまたはスカラー<code translate="no">ARRAY</code> サブフィールドを持つコレクションは、Milvus 3.0.6より前のリリースでは実行できません。古いリリースで書き込み先行ログ（Binlog）を再生しようとすると、パニックが発生します。Milvus 3.0.6以降に再アップグレードすることで、データは復旧します。</td></tr>
+<tr><td>ソースファイル形式</td><td>JSON、JSONL、CSV、および Parquet ファイルは、StructArray フィールドを含めることができます。NumPy ファイルは、トップレベルフィールドごとに 1 ファイルとなり、StructArray データを提供することはできません。StructArray フィールドを含むコレクションには、JSON、CSV、または Parquet ファイルを使用してください。ファイルの形状については、<a href="/docs/ja/prepare-source-data.md#StructArray-fields-in-source-files">「ソースデータの準備</a>」を参照してください。</td></tr>
+<tr><td>保存形式</td><td><code translate="no">ARRAY</code> 要素がNULLになり得るサブフィールドおよびスカラーの<code translate="no">ARRAY</code> サブフィールドには、Storage V2が必要です。これらのサブフィールドを使用するコレクションでは、Storage V1にアクセスできません。コレクションの作成やデータの挿入は成功したように見える場合がありますが、データのフラッシュ時に失敗し、これはサポートされていない状態となります。<code translate="no">common.storage.enableGrowingSourceFlush</code> が<code translate="no">true</code> に設定されたStorage V3では、要素がnull許容のサブフィールドまたはスカラーの サブフィールドを使用するリクエストは拒否されます。</td></tr>
+<tr><td>外部コレクション</td><td>Milvus 3.0.7 以降、外部コレクションでは、<code translate="no">external_field</code> を通じてソース列にマッピングされた StructArray フィールドがサポートされています。要素が null 許容のサブフィールドおよびスカラーの<code translate="no">ARRAY</code> サブフィールドは、外部コレクション内の Struct サブフィールドとしてはサポートされていますが、外部コレクションのトップレベルフィールドとしては依然としてサポートされていません。</td></tr>
+<tr><td>バックアップおよびスナップショットのインポート</td><td>バックアップの復元などのBinlogインポートや、スナップショットソースからのインポートは、要素がNULL許容のサブフィールドやスカラーの`<code translate="no">ARRAY</code> `サブフィールドを持つコレクションに対しては拒否されます。</td></tr>
+<tr><td>ダウングレード</td><td>要素がNULL許容のサブフィールドやスカラー型の<code translate="no">ARRAY</code> サブフィールドを持つコレクションは、Milvus 3.0.6より前のリリースでは実行できません。古いリリースで書き込み先行ログ（WAL）を再生しようとすると、パニックが発生します。Milvus 3.0.6以降に再アップグレードすることで、データは復旧します。</td></tr>
 </tbody>
 </table>
 <h2 id="Related-pages" class="common-anchor-header">関連ページ<button data-href="#Related-pages" class="anchor-icon" translate="no">

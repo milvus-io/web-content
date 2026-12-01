@@ -35,7 +35,7 @@ title: Gerir grupos de recursos
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Um grupo de recursos pode conter vários ou todos os nós de consulta de um cluster do Milvus. É o utilizador que decide como deseja distribuir os nós de consulta pelos grupos de recursos, com base no que fizer mais sentido para si. Por exemplo, num cenário com várias coleções, pode atribuir um número adequado de nós de consulta a cada grupo de recursos e carregar coleções em grupos de recursos diferentes, de modo a que as operações dentro de cada coleção sejam fisicamente independentes das de outras coleções.</p>
+    </button></h2><p>Um grupo de recursos pode conter vários ou todos os nós de consulta de um cluster Milvus. É o utilizador que decide como deseja distribuir os nós de consulta pelos grupos de recursos, com base no que fizer mais sentido para si. Por exemplo, num cenário com várias coleções, pode atribuir um número adequado de nós de consulta a cada grupo de recursos e carregar coleções em grupos de recursos diferentes, de modo a que as operações dentro de cada coleção sejam fisicamente independentes das de outras coleções.</p>
 <p>Note que uma instância do Milvus mantém um grupo de recursos predefinido para conter todos os nós de consulta no arranque e denomina-o <strong>__default_resource_group</strong>.</p>
 <p>A partir da versão 2.4.1, o Milvus disponibiliza uma API declarativa para grupos de recursos, tendo a antiga API de grupos de recursos sido descontinuada. A nova API declarativa permite aos utilizadores alcançar idempotência, facilitando o desenvolvimento secundário em ambientes nativos da nuvem.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">Conceitos de grupo de recursos<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
@@ -90,7 +90,7 @@ title: Gerir grupos de recursos
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Todos os exemplos de código nesta página estão em PyMilvus 3.0.3. Atualize a sua instalação do PyMilvus antes de os executar.</p>
+<p>Todos os exemplos de código nesta página estão em PyMilvus 3.0.4. Atualize a sua instalação do PyMilvus antes de os executar.</p>
 </div>
 <ol>
 <li><p>Crie um grupo de recursos.</p>
@@ -175,7 +175,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
 milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
 <button class="copy-code-btn"></button></code></pre>
-<p>Além disso, pode simplesmente carregar uma partição num grupo de recursos e ter as suas réplicas distribuídas por vários grupos de recursos. O código a seguir pressupõe que já existe uma coleção chamada <code translate="no">Books</code> e que esta possui uma partição chamada <code translate="no">Novels</code>.</p>
+<p>Além disso, pode simplesmente carregar uma partição num grupo de recursos e ter as suas réplicas distribuídas por vários grupos de recursos. O código a seguir pressupõe que já existe uma coleção chamada « <code translate="no">Books</code> » e que esta possui uma partição chamada « <code translate="no">Novels</code> ».</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
 partition = <span class="hljs-string">&quot;Novels&quot;</span>
 
@@ -235,7 +235,7 @@ except Exception:
 Eis uma boa prática para gerir os QueryNodes num ambiente de nuvem:</p>
 <ol>
 <li><p>Por predefinição, o Milvus cria um <strong>__default_resource_group</strong>. Este grupo de recursos não pode ser eliminado e também funciona como o grupo de recursos de carregamento predefinido para todas as coleções, sendo-lhe sempre atribuídos QueryNodes redundantes. Por conseguinte, podemos criar um grupo de recursos pendente para albergar recursos de QueryNode não utilizados, impedindo que esses recursos sejam ocupados pelo <strong>__default_resource_group</strong>.</p>
-<p>Além disso, se aplicarmos rigorosamente a restrição <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar com precisão a atribuição de QueryNodes no cluster. Vamos supor que existe atualmente apenas um QueryNode no cluster e inicializar o cluster.
+<p>Além disso, se aplicarmos rigorosamente a restrição <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar com precisão a atribuição de QueryNodes no cluster. Vamos supor que, atualmente, exista apenas um QueryNode no cluster e inicializemos o cluster.
 Eis um exemplo de configuração:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -274,7 +274,7 @@ init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Utilizando o código de exemplo acima, criamos um grupo de recursos denominado <strong>__pending_nodes</strong> para armazenar QueryNodes adicionais. Criamos também dois grupos de recursos específicos do utilizador, denominados <strong>rg1</strong> e <strong>rg2</strong>. Além disso, garantimos que o outro grupo de recursos dê prioridade à recuperação de QueryNodes em falta ou redundantes a partir de <strong>__pending_nodes</strong>.</p></li>
 <li><p>Expansão horizontal do cluster</p>
-<p>Partindo do princípio de que temos a seguinte função de escalabilidade:</p>
+<p>Partindo do princípio de que temos a seguinte função de escalonamento:</p>
 <pre><code translate="no" class="language-python">
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">scale_to</span>(<span class="hljs-params">node_num: <span class="hljs-built_in">int</span></span>):
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>

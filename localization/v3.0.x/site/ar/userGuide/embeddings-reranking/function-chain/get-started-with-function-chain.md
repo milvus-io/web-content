@@ -1,12 +1,12 @@
 ---
 id: get-started-with-function-chain.md
-title: ابدأ مع Function ChainCompatible with Milvus 3.0.x
+title: البدء في استخدام Function ChainCompatible with Milvus 3.0.0+
 summary: >-
   إنشاء وتشغيل سلسلة وظائف L2 شاملة تجمع بين تشابه المتجهات ومدى حداثة النتائج
   وشعبيتها لإعادة ترتيب نتائج البحث.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">ابدأ مع Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
+<h1 id="Get-Started-with-Function-Chain" class="common-anchor-header">البدء في استخدام Function Chain<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Get-Started-with-Function-Chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -40,10 +40,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><p>قبل البدء، قم بإعداد البيئة التالية:</p>
 <ul>
-<li>مثيل Milvus قيد التشغيل يدعم <strong>Milvus v3.0.0 أو إصدارًا أحدث</strong> (يمكن الوصول إليه عبر <code translate="no">http://localhost:19530</code>).</li>
-<li>حزمة SDK للعميل تدعم سلسلة الوظائف (لغة Python، <code translate="no">pymilvus</code> الإصدار 3.0.1 أو أحدث):</li>
+<li>مثيل Milvus قيد التشغيل (يمكن الوصول إليه عبر <code translate="no">http://localhost:19530</code>).</li>
+<li>حزمة SDK لعميل Milvus:</li>
 </ul>
-<pre><code translate="no" class="language-bash">python -m pip install -U <span class="hljs-string">&quot;pymilvus&gt;=3.0.1&quot;</span>
+<pre><code translate="no" class="language-bash">python -m pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Prepare-the-sample-collection" class="common-anchor-header">تحضير مجموعة العينات<button data-href="#Prepare-the-sample-collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -98,7 +98,7 @@ client.create_collection(
     consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>أدخل خمسة مقالات نموذجية مرتبطة بختم زمني مرجعي ثابت (<code translate="no">2026-01-01T00:00:00Z</code>) بحيث يمكن إعادة إنتاج درجات الحداثة وترتيب التصنيف في كل عملية تشغيل. توفر <code translate="no">published_at</code> الختم الزمني لحساب الحداثة، بينما توفر <code translate="no">popularity</code> درجة محسوبة مسبقًا ومُعَدَّلة وفقًا لـ <code translate="no">[0, 1]</code>:</p>
+<p>أدخل خمسة مقالات نموذجية مرتبطة بختم زمني مرجعي ثابت (<code translate="no">2026-01-01T00:00:00Z</code>) بحيث يمكن إعادة إنتاج درجات الحداثة وترتيب التصنيف في كل عملية تشغيل. يوفر <code translate="no">published_at</code> الختم الزمني لحساب الحداثة، ويوفر <code translate="no">popularity</code> درجة محسوبة مسبقًا ومُعَدَّلة وفقًا لـ <code translate="no">[0, 1]</code>:</p>
 <pre><code translate="no" class="language-python">REFERENCE_TIME = datetime(<span class="hljs-number">2026</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, tzinfo=timezone.utc)
 
 
@@ -196,7 +196,7 @@ baseline = client.search(
 104 0.8000 Production vector search
 105 0.6000 Schema design patterns
 <button class="copy-code-btn"></button></code></pre>
-<p>يحتل ID <code translate="no">101</code> المرتبة الأولى لأن تضمينه يطابق متجه الاستعلام تمامًا — على الرغم من أنه يعود إلى 60 يومًا مضت مع درجة شعبية منخفضة (<code translate="no">0.20</code>)، في حين أن ID <code translate="no">102</code> مشابه تقريبًا (<code translate="no">0.9950</code>)، ونُشر في <code translate="no">REFERENCE_TIME</code> ، ويتمتع بشعبية أكبر بكثير (<code translate="no">0.90</code>).</p>
+<p>يحتل ID <code translate="no">101</code> المرتبة الأولى لأن تضمينه يطابق متجه الاستعلام تمامًا — على الرغم من أنه يعود إلى 60 يومًا مضت ويحمل درجة شعبية منخفضة (<code translate="no">0.20</code>)، في حين أن ID <code translate="no">102</code> مشابه له تقريبًا (<code translate="no">0.9950</code>)، وقد نُشر في <code translate="no">REFERENCE_TIME</code> ، ويحظى بشعبية أكبر بكثير (<code translate="no">0.90</code>).</p>
 <h2 id="Define-and-run-the-L2-function-chain" class="common-anchor-header">تحديد وتشغيل سلسلة وظائف L2<button data-href="#Define-and-run-the-L2-function-chain" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -212,7 +212,7 @@ baseline = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قم ببناء سلسلة <code translate="no">L2_RERANK</code> (لمقارنة L2 مع L0 و L1، انظر <a href="/docs/ar/function-chain-overview.md">نظرة عامة على سلسلة الوظائف</a>) التي تحسب درجة الحداثة من <code translate="no">published_at</code> ، وتجمع بين <code translate="no">$score</code> و <code translate="no">freshness</code> و <code translate="no">popularity</code> ، وتصنف المرشحين حسب <code translate="no">$score</code> المعاد كتابته، وتحتفظ بالمقالات الثلاثة الأولى:</p>
+    </button></h2><p>قم ببناء سلسلة <code translate="no">L2_RERANK</code> (لمقارنة L2 مع L0 وL1، انظر <a href="/docs/ar/function-chain-overview.md">نظرة عامة على سلسلة الوظائف</a>) التي تحسب درجة الحداثة من <code translate="no">published_at</code> ، وتجمع بين <code translate="no">$score</code> و <code translate="no">freshness</code> و <code translate="no">popularity</code> ، وتصنف المرشحات حسب <code translate="no">$score</code> المعاد كتابته، وتحتفظ بالمقالات الثلاثة الأولى:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -253,7 +253,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <span class="highlighted-comment-line">    .limit(<span class="hljs-number">3</span>)</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يقوم Milvus بتنفيذ هذه العوامل بالترتيب:</p>
+<p>يقوم Milvus بتنفيذ هذه العمليات بالترتيب:</p>
 <ol>
 <li>يُقيّم أول <code translate="no">map</code> التناقص الأسي على <code translate="no">published_at</code> (بالمايكروثانية لكل حقبة) ويكتب النتيجة إلى المتغير الوسيط <code translate="no">freshness</code>. أي مقال منشور على <code translate="no">REFERENCE_TIME</code> يحصل على <code translate="no">1.0</code> ، وتنخفض النتيجة إلى النصف كل 30 يومًا بعيدًا عن <code translate="no">REFERENCE_TIME</code>.</li>
 <li>أما الدالة الثانية <code translate="no">map</code> فتحسب <code translate="no">0.7 × $score + 0.2 × freshness + 0.1 × popularity</code> وتكتب النتيجة مرة أخرى إلى <code translate="no">$score</code>. ويؤدي تحديث <code translate="no">$score</code> إلى تغيير الدرجات دون إعادة ترتيب المرشحين.</li>
@@ -263,7 +263,7 @@ DAY_US = <span class="hljs-built_in">int</span>(timedelta(days=<span class="hljs
 <p>للاطلاع على جميع خيارات العوامل والتعبيرات، انظر <a href="/docs/ar/function-chain-reference.md">مرجع سلسلة الدوال</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>تعبر الأوزان عن الأهمية النسبية دون تطبيع المدخلات. قبل دمج الإشارات في الإنتاج، تأكد من أن كل إشارة تستخدم نفس الاتجاه ومقياسًا قابلًا للمقارنة — على وجه الخصوص، لا يُضمن أن تقع درجات <code translate="no">COSINE</code> ضمن نطاق <code translate="no">[0, 1]</code>.</p>
+<p>تعبر الأوزان عن الأهمية النسبية دون تطبيع المدخلات. قبل دمج الإشارات في الإنتاج، تأكد من أن كل إشارة تستخدم نفس الاتجاه ومقياسًا قابلًا للمقارنة — وعلى وجه الخصوص، لا يُضمن أن تقع درجات <code translate="no">COSINE</code> ضمن نطاق <code translate="no">[0, 1]</code>.</p>
 </blockquote>
 </div>
 <p>قم بتمرير <code translate="no">multisignal_chain</code> إلى نفس طلب البحث من خلال <code translate="no">function_chains</code>:</p>
@@ -362,6 +362,9 @@ False
         ></path>
       </svg>
     </button></h2><ul>
+<li>ادمج استرجاع المتجهات المتعددة وقم بتطبيق إعادة الترتيب بعد الدمج في " <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>".</li>
+<li>قم بتقييم السمات الجدولية في المستوى L0 في <a href="/docs/ar/rerank-with-xgboost.md">«إعادة الترتيب باستخدام XGBoost</a>».</li>
+<li>قارن بين الأساليب وقم بتحويل أدوات الترتيب الحالية في <a href="/docs/ar/choose-between-function-chain-and-rerank-functions.md">«الاختيار بين سلسلة الوظائف ووظائف إعادة الترتيب</a>».</li>
 <li>راجع <a href="/docs/ar/function-chain-reference.md">مرجع سلسلة الوظائف (Function Chain Reference)</a> للاطلاع على جميع المراحل المدعومة (<code translate="no">L0_RERANK</code> ، <code translate="no">L1_RERANK</code> ، <code translate="no">L2_RERANK</code>)، والبحث الهجين ( <code translate="no">merge</code>)، والتعبيرات المدمجة (<code translate="no">decay</code> ، <code translate="no">num_combine</code> ، <code translate="no">round_decimal</code> ، <code translate="no">rerank_model</code> ، <code translate="no">xgboost</code>)، وقواعد التوافق.</li>
 <li>اقرأ <a href="/docs/ar/function-chain-overview.md">«نظرة عامة على سلسلة الوظائف</a> » لفهم كيفية عمل سلسلة الوظائف عبر «عقد الاستعلام» و«الوكيل».</li>
 </ul>

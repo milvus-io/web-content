@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Réclassement de la recherche hybride à l'aide d'une chaîne de fonctions",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Réclassement avec XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Choisissez entre la chaîne de fonctions et le reclassement des fonctions",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Référence de la chaîne de fonctions",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -2420,13 +2444,13 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Sauvegarde et restauration dans une seule instance",
+                    "label": "Sauvegarde et restauration au sein d'une même instance",
                     "id": "single-instance-backup-and-restore.md",
                     "order": 0,
                     "children": []
                   },
                   {
-                    "label": "Migration entre instances au sein d'un même compartiment",
+                    "label": "Migration entre instances d'un même compartiment",
                     "id": "shared-bucket-backup-and-restore.md",
                     "order": 1,
                     "children": []
@@ -3412,7 +3436,7 @@
         "children": []
       },
       {
-        "label": "Recherche par entonnoir avec des représentations de type « matriochka »",
+        "label": "Recherche en entonnoir avec les représentations « matriochka »",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []

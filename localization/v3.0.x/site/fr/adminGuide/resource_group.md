@@ -66,11 +66,11 @@ title: Gérer les groupes de ressources
 <li>L’attribut ` <strong>limits</strong> ` spécifie les limites maximales d’un groupe de ressources.</li>
 <li>Les attributs <strong>`transfer_from</strong> ` et <strong>`transfer_to</strong> ` décrivent respectivement à partir de quels groupes de ressources un groupe de ressources doit de préférence acquérir des ressources et vers quels groupes de ressources il doit transférer des ressources.</li>
 </ul>
-<p>Dès que la configuration d’un groupe de ressources change, Milvus ajuste autant que possible les ressources actuelles des nœuds de requête en fonction de la nouvelle configuration, en veillant à ce que tous les groupes de ressources finissent par satisfaire à la condition suivante :</p>
+<p>Dès que la configuration d’un groupe de ressources change, Milvus ajuste autant que possible les ressources actuelles des nœuds de requête en fonction de la nouvelle configuration, en veillant à ce que tous les groupes de ressources finissent par satisfaire la condition suivante :</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>Sauf dans les cas suivants :</p>
 <ul>
-<li>Lorsque le nombre de nœuds de requête (QueryNodes) dans le cluster Milvus est insuffisant, c’est-à-dire <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, il y aura toujours des groupes de ressources ne disposant pas d’un nombre suffisant de nœuds de requête.</li>
+<li>Lorsque le nombre de nœuds de requête (QueryNodes) dans le cluster Milvus est insuffisant, c’est-à-dire lorsque <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, il y aura toujours des groupes de ressources ne disposant pas d’un nombre suffisant de nœuds de requête.</li>
 <li>Lorsque le nombre de nœuds de requête dans le cluster Milvus est excessif, c’est-à-dire <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, les nœuds de requête redondants seront toujours placés en premier dans le <strong> groupe de ressources __default_resource_group</strong>.</li>
 </ul>
 <p>Bien entendu, si le nombre de QueryNodes dans le cluster change, Milvus tentera en permanence de s’adapter pour répondre aux conditions finales. Par conséquent, vous pouvez d’abord appliquer les modifications de configuration des groupes de ressources, puis procéder à la mise à l’échelle des QueryNodes.</p>
@@ -90,7 +90,7 @@ title: Gérer les groupes de ressources
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Tous les exemples de code présentés sur cette page sont écrits en PyMilvus 3.0.3. Mettez à jour votre installation de PyMilvus avant de les exécuter.</p>
+<p>Tous les exemples de code présentés sur cette page sont basés sur PyMilvus 3.0.4. Mettez à jour votre installation de PyMilvus avant de les exécuter.</p>
 </div>
 <ol>
 <li><p>Créer un groupe de ressources.</p>
@@ -272,7 +272,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>À l’aide du code d’exemple ci-dessus, nous créons un groupe de ressources nommé <strong>__pending_nodes</strong> destiné à contenir des QueryNodes supplémentaires. Nous créons également deux groupes de ressources spécifiques à l’utilisateur, nommés <strong>rg1</strong> et <strong>rg2</strong>. De plus, nous nous assurons que l’autre groupe de ressources donne la priorité à la récupération des QueryNodes manquants ou redondants à partir de <strong>__pending_nodes</strong>.</p></li>
+<p>À l’aide du code d’exemple ci-dessus, nous créons un groupe de ressources nommé <strong>__pending_nodes</strong> destiné à contenir des QueryNodes supplémentaires. Nous créons également deux groupes de ressources spécifiques à l’utilisateur, nommés <strong>rg1</strong> et <strong>rg2</strong>. De plus, nous veillons à ce que l’autre groupe de ressources donne la priorité à la récupération des QueryNodes manquants ou redondants à partir de <strong>__pending_nodes</strong>.</p></li>
 <li><p>Extension horizontale du cluster</p>
 <p>Supposons que nous disposions de la fonction d’évolutivité suivante :</p>
 <pre><code translate="no" class="language-python">

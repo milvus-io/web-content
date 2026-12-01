@@ -25,7 +25,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
 <p>تحتاج إلى تحديد ملف تكوين لاستخدام Milvus Operator لبدء تشغيل مجموعة Milvus.</p>
 <pre><code translate="no" class="language-YAML"><span class="hljs-string">kubectl</span> <span class="hljs-string">apply</span> <span class="hljs-string">-f</span> <span class="hljs-string">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_default.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>ما عليك سوى تعديل قالب الكود الموجود في « <code translate="no">milvus_cluster_default.yaml</code> » لتكوين التبعيات الخارجية. تشرح الأقسام التالية كيفية تكوين تخزين الكائنات وetcd وPulsar على التوالي.</p>
+<p>ما عليك سوى تعديل قالب الكود الموجود في <code translate="no">milvus_cluster_default.yaml</code> لتكوين التبعيات الخارجية. تشرح الأقسام التالية كيفية تكوين تخزين الكائنات وetcd وPulsar على التوالي.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">قبل البدء<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -53,14 +53,14 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
 </table>
 <p>هناك أيضًا قيود أخرى تتعلق بتحديد مخزن الرسائل:</p>
 <ul>
-<li>يتم دعم مخزن رسائل واحد فقط لكل مثيل من Milvus. ومع ذلك، لا يزال لدينا توافق مع الإصدارات السابقة مع تعيين مخازن رسائل متعددة لمثيل واحد. الأولوية هي كما يلي:
+<li>يتم دعم مخزن رسائل واحد فقط لكل مثيل من Milvus. ومع ذلك، لا يزال لدينا توافق مع الإصدارات السابقة فيما يتعلق بتعيين مخازن رسائل متعددة لمثيل واحد. وترتيب الأولوية كما يلي:
 <ul>
 <li>الوضع المستقل: Woodpecker (الافتراضي) &gt; RocksMQ &gt; Pulsar &gt; Kafka</li>
 <li>الوضع العنقودي: Woodpecker (الافتراضي) &gt; Pulsar &gt; Kafka</li>
 </ul></li>
 <li>لا يمكن تغيير مخزن الرسائل أثناء تشغيل نظام Milvus.</li>
 <li>يتم دعم إصدارات Kafka 2.x أو 3.x فقط.</li>
-<li><strong>قيود الترقية</strong>: <strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.5، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يُدعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.</li>
+<li><strong>قيود الترقية</strong>: <strong>قيود قائمة انتظار الرسائل</strong>: عند الترقية إلى Milvus v3.0.7، يجب الحفاظ على اختيارك الحالي لقائمة انتظار الرسائل. لا يُدعم التبديل بين أنظمة قوائم انتظار الرسائل المختلفة أثناء الترقية. سيتوفر دعم تغيير أنظمة قوائم انتظار الرسائل في الإصدارات المستقبلية.</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">تكوين RocksMQ<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -79,7 +79,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
       </svg>
     </button></h2><p>كان RocksMQ هو تخزين الرسائل الافتراضي في Milvus المستقل حتى الإصدار 2.5.x (تم استبداله بـ Woodpecker بدءًا من الإصدار 2.6.x).</p>
 <div class="alert note">
-<p>حاليًا، لا يمكنك تكوين RocksMQ كوحدة تخزين الرسائل لـ Milvus المستقل إلا باستخدام Milvus Operator.</p>
+<p>حاليًا، لا يمكنك تكوين RocksMQ كوحدة تخزين للرسائل لـ Milvus المستقل إلا باستخدام Milvus Operator.</p>
 </div>
 <h4 id="Example" class="common-anchor-header">مثال</h4><p>يوضح المثال التالي تكوين خدمة RocksMQ.</p>
 <pre><code translate="no" class="language-YAML"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
@@ -104,7 +104,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
   <span class="hljs-attr">components:</span> {}
   <span class="hljs-attr">config:</span> {}
 <button class="copy-code-btn"></button></code></pre>
-<h5 id="Key-configuration-options" class="common-anchor-header">خيارات التكوين الرئيسية:</h5><ul>
+<h5 id="Key-configuration-options" class="common-anchor-header">خيارات التهيئة الرئيسية:</h5><ul>
 <li><code translate="no">msgStreamType</code>: rocksmq: يعيّن RocksMQ صراحةً كقائمة انتظار الرسائل</li>
 <li><code translate="no">persistence.enabled</code>: تمكّن التخزين الدائم لبيانات RocksMQ</li>
 <li><code translate="no">persistence.pvcDeletion</code>: عند تعيين القيمة إلى «true»، سيتم حذف PVC عند حذف مثيل Milvus</li>
@@ -144,7 +144,7 @@ summary: تعرف على كيفية تكوين تخزين الرسائل باس�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يدير Pulsar سجلات التغييرات الحديثة، ويُخرج سجلات التدفق، ويوفر اشتراكات السجلات. يتم دعم تكوين Pulsar لتخزين الرسائل في كل من Milvus المستقل ومجموعة Milvus. ومع ذلك، باستخدام Milvus Operator، يمكنك فقط تكوين Pulsar كوحدة تخزين للرسائل لمجموعة Milvus. أضف الحقول المطلوبة ضمن « <code translate="no">spec.dependencies.pulsar</code> » لتكوين Pulsar.</p>
+    </button></h2><p>يدير Pulsar سجلات التغييرات الحديثة، ويُخرج سجلات التدفق، ويوفر اشتراكات السجلات. يتم دعم تكوين Pulsar لتخزين الرسائل في كل من Milvus المستقل ومجموعة Milvus. ومع ذلك، باستخدام Milvus Operator، يمكنك فقط تكوين Pulsar كمساحة تخزين للرسائل لمجموعة Milvus. أضف الحقول المطلوبة ضمن « <code translate="no">spec.dependencies.pulsar</code> » لتكوين Pulsar.</p>
 <p><code translate="no">pulsar</code> يدعم <code translate="no">external</code> و <code translate="no">inCluster</code>.</p>
 <h3 id="External-Pulsar" class="common-anchor-header">Pulsar الخارجي<button data-href="#External-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"

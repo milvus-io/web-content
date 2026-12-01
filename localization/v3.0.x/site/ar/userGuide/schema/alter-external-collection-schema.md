@@ -42,7 +42,8 @@ beta: Milvus 3.0.x
 <li>تدعم المجموعات الخارجية حاليًا إضافة الحقول بعد إنشائها. ولا يتم دعم التغييرات الأخرى في المخطط، مثل حذف الحقول أو إعادة تسميتها أو تغيير أنواع بيانات الحقول أو تغيير أبعاد المتجهات أو إعادة تعيين <code translate="no">external_field</code>.</li>
 <li>يمكنك فقط إضافة حقل موجود بالفعل في مصدر البيانات الخارجي. تعمل هذه العملية على ربط حقل خارجي موجود بحقل في Milvus. ولا تؤدي إلى إنشاء حقل جديد في مصدر البيانات الخارجي أو ملء البيانات المصدر بأثر رجعي.</li>
 <li>لا يتم دعم إضافة حقول <code translate="no">SPARSE_FLOAT_VECTOR</code> إلى مجموعة خارجية موجودة.</li>
-<li>لا يتم دعم إضافة حقول StructArray إلى مجموعة خارجية موجودة. إذا كانت مجموعتك الخارجية تحتاج إلى حقل StructArray، فقم بتعريفه في مخطط المجموعة عند إنشاء المجموعة.</li>
+<li>يتم دعم إضافة حقول StructArray إلى مجموعة خارجية موجودة فقط في المجموعات التي تستخدم تنسيق <code translate="no">milvus-table</code> ، بدءًا من Milvus 3.0.7. يمكنك إضافة حقل StructArray كامل أو إضافة حقل فرعي إلى حقل StructArray موجود. يجب أن يكون الحقل موجودًا بالفعل في مخطط اللقطة المصدرية. لا تدعم المجموعات الخارجية ذات التنسيقات الأخرى إضافة حقول StructArray: قم بتعريفها في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="#Add-a-StructArray-field">إضافة حقل StructArray</a>.</li>
+<li>بالنسبة لحقول StructArray الموجودة، تتبع إضافة حقل فرعي نفس القواعد المطبقة في المجموعات المُدارة: استخدم المسار <code translate="no">structArray[subfield]</code> كاسم للحقل، وأعلن أن الحقل الفرعي قابل للتعريف بقيمة null، وقم بتعيينه إلى العنصر التابع في المصدر الذي يحمل نفس الاسم. لا يتم دعم إعادة تسمية الحقول الفرعية.</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">إضافة حقل<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -59,7 +60,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قبل إضافة حقل إلى مجموعة خارجية، تحقق من أن الحقل موجود بالفعل في مصدر البيانات الخارجي. ثم استدعِ ` <code translate="no">add_collection_field()</code> ` لعرض هذا الحقل في Milvus عن طريق تعيين ` <code translate="no">external_field</code> ` إلى اسم الحقل في مصدر البيانات الخارجي. عيّن ` <code translate="no">data_type</code> ` إلى نوع بيانات Milvus الذي يطابق الحقل في مصدر البيانات الخارجي. على سبيل المثال، إذا كان الحقل المُعَدَّل يخزن قيمًا ذات دقة مزدوجة، فاستخدم ` <code translate="no">DataType.DOUBLE</code>`.</p>
+    </button></h2><p>قبل إضافة حقل إلى مجموعة خارجية، تحقق من أن الحقل موجود بالفعل في مصدر البيانات الخارجي. ثم استدعِ <code translate="no">add_collection_field()</code> لعرض هذا الحقل في Milvus عن طريق تعيين <code translate="no">external_field</code> إلى اسم الحقل في مصدر البيانات الخارجي. عيّن <code translate="no">data_type</code> إلى نوع بيانات Milvus الذي يطابق الحقل في مصدر البيانات الخارجي. على سبيل المثال، إذا كان الحقل المُعيّن يخزن قيمًا ذات دقة مزدوجة، فاستخدم <code translate="no">DataType.DOUBLE</code>.</p>
 <p>على عكس المجموعات المُدارة، تُقرأ قيم الحقل المضاف من مصدر البيانات الخارجي بعد تحديث المجموعة الخارجية.</p>
 <h3 id="Add-a-scalar-field" class="common-anchor-header">إضافة حقل قياسي<button data-href="#Add-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -160,7 +161,11 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table. To add a</span>
+<span class="hljs-comment"># StructArray field to a milvus-table external collection, use</span>
+<span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
+<span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>في هذا المثال، يُعد « <code translate="no">score</code> » اسم الحقل في Milvus، بينما يقوم « <code translate="no">external_field=&quot;score&quot;</code> » بربطه بحقل « <code translate="no">score</code> » في مصدر البيانات الخارجي. قم بتعيين « <code translate="no">nullable=True</code> » لأن الحقل تمت إضافته بعد إنشاء المجموعة بالفعل.</p>
 <h3 id="Add-a-vector-field" class="common-anchor-header">إضافة حقل متجه<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
@@ -244,7 +249,8 @@ client.add_collection_field(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Note: The RESTful API does not support adding a field to an external</span>
 <span class="hljs-comment"># collection (POST /v2/vectordb/collections/fields/add routes through</span>
-<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections).</span>
+<span class="hljs-comment"># AlterCollectionSchema, which rejects external collections). This applies</span>
+<span class="hljs-comment"># to external collections in formats other than milvus-table.</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>إذا كنت تخطط لإجراء بحث متجهي على الحقل المتجهي المضاف، فقم بإنشاء فهرس لهذا الحقل قبل تحديث المجموعة الخارجية.</p>
 <div class="multipleCode">
@@ -370,3 +376,62 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;product_embeddings&quot;
 }&#x27;</span> 
 <button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>إذا تم تحميل المجموعة الخارجية، فقم بإلغاء تحميلها وإعادة تحميلها بعد اكتمال عملية التحديث حتى يصبح الحقل المضاف قابلاً للاستعلام.</p>
+</div>
+<h2 id="Add-a-StructArray-field" class="common-anchor-header">إضافة حقل StructArray<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>في المجموعة الخارجية من نوع « <code translate="no">milvus-table</code> »، يمكنك إضافة حقول StructArray بعد الإنشاء، بدءًا من الإصدار Milvus 3.0.7. تتوفر عمليتان:</p>
+<ul>
+<li><strong>إضافة حقل StructArray كامل</strong> عن طريق ربطه بحقل StructArray في مخطط اللقطة المصدرية عبر <code translate="no">external_field</code>.</li>
+<li><strong>إضافة حقل فرعي إلى حقل StructArray موجود</strong> باستخدام مسار <code translate="no">structArray[subfield]</code> كاسم للحقل. يتم ربط الحقل الفرعي بالعنصر التابع في المصدر الذي يحمل نفس الاسم، ويجب أن يكون قابلاً للقيمة الفارغة.</li>
+</ul>
+<p>يجب أن يكون الحقل الذي تضيفه موجودًا بالفعل في مخطط اللقطة المصدر. بعد إضافة الحقل، قم بتحديث المجموعة الخارجية ثم حظرها وإعادة تحميلها، كما هو موضح أعلاه.</p>
+<p>يضيف المثال التالي حقل StructArray كاملًا باسم <code translate="no">extra</code> يتم تعيينه إلى الحقل <code translate="no">extra</code> في اللقطة المصدرية.</p>
+<div class="multipleCode">
+   <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/struct_fields/add&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;snapshot_external_collection&quot;,
+    &quot;schema&quot;: {
+        &quot;fieldName&quot;: &quot;extra&quot;,
+        &quot;dataType&quot;: &quot;Array&quot;,
+        &quot;elementDataType&quot;: &quot;Struct&quot;,
+        &quot;externalField&quot;: &quot;extra&quot;,
+        &quot;nullable&quot;: true,
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;weight&quot;, &quot;dataType&quot;: &quot;Array&quot;, &quot;elementDataType&quot;: &quot;Double&quot;, &quot;elementTypeParams&quot;: {&quot;max_capacity&quot;: &quot;8&quot;}}
+        ]
+    }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>يضيف المثال التالي حقلًا فرعيًّا باسم « <code translate="no">tag</code> » إلى حقل « <code translate="no">metadata</code> » الموجود ضمن StructArray.</p>
+<div class="multipleCode">
+   <a href="#python">بايثون</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;snapshot_external_collection&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>بالنسبة لتنسيقات « <code translate="no">external_source</code> » بخلاف « <code translate="no">milvus-table</code> »، لا يُدعم إضافة حقول أو حقول فرعية من نوع «StructArray» إلى مجموعة خارجية موجودة. قم بتعريف حقول «StructArray» في مخطط المجموعة عند إنشاء المجموعة. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل «StructArray» في مجموعة خارجية</a>.</p>

@@ -51,7 +51,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Uniquement <a href="/docs/fr/string.md">les champs VARCHAR</a>. Pour les chemins de chaînes JSON, choisissez un index compatible dans <a href="/docs/fr/json-indexing.md">l'indexation JSON</a>.</p>
+    </button></h3><p>Uniquement <a href="/docs/fr/string.md">les champs VARCHAR</a>. Pour les chemins de chaînes JSON, choisissez un index compatible dans <a href="/docs/fr/json-indexing.md">l’indexation JSON</a>.</p>
 <p><a id="Queries-accelerated-by-TRIE"></a></p>
 <p><a id="Supported-filters"></a></p>
 <h3 id="Filter-acceleration" class="common-anchor-header">Accélération des filtres<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
@@ -82,13 +82,13 @@ summary: >-
 </tbody>
 </table>
 <p>Pour la syntaxe des expressions, voir <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> et <a href="/docs/fr/pattern-matching.md">correspondance de motifs</a>.</p>
-<p>L'évaluation d'une plage peut impliquer l'examen de plusieurs chaînes indexées. Les motifs de suffixe, de sous-chaîne, d'<code translate="no">LIKE</code> s générales et d'expressions régulières peuvent également être évalués par rapport aux chaînes indexées, mais ils peuvent nécessiter l'examen de nombreuses valeurs distinctes. Pour les charges de travail de sous-chaînes ou d'expressions régulières, comparez <a href="/docs/fr/ngram.md">NGRAM</a> à l'aide de ses règles d'éligibilité des motifs.</p>
+<p>L'évaluation d'une plage peut impliquer l'examen de plusieurs chaînes indexées. Les motifs de suffixe, de sous-chaîne, d'<code translate="no">LIKE</code> s générales et d'expressions régulières peuvent également être évalués par rapport aux chaînes indexées, mais ils peuvent nécessiter l'examen de nombreuses valeurs distinctes. Pour les charges de travail de sous-chaînes ou d'expressions régulières, comparez <a href="/docs/fr/fmindex.md">FMINDEX</a> et <a href="/docs/fr/ngram.md">NGRAM</a> en fonction de leurs règles d'éligibilité des motifs.</p>
 <p><a id="Best-practices"></a></p>
 <p>Comparez la latence des requêtes avec des longueurs de chaînes, des préfixes et des nombres de résultats représentatifs.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>Il s’agit là de capacités de l’index, et non de limites imposées aux expressions de filtrage valides. Reportez-vous à la section « <a href="/docs/fr/scalar_index.md#Filter-execution">Index scalaire</a> » pour les contraintes de recherche partagées. Pour les tests d’ <code translate="no">AND</code>, d’ <code translate="no">OR</code>, d’ <code translate="no">NOT</code> et de NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consultez la section « <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> ».</p>
+<p>Il s’agit là de capacités de l’index, et non de limites imposées aux expressions de filtrage valides. Reportez-vous à la section <a href="/docs/fr/scalar_index.md#Filter-execution">« Index scalaire</a> » pour les contraintes de recherche partagées. Pour les tests d’ <code translate="no">AND</code>, d’ <code translate="no">OR</code>, d’ <code translate="no">NOT</code> et de NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), consultez la section « <a href="/docs/fr/basic-operators.md">Opérateurs de base</a> ».</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -110,7 +110,7 @@ summary: >-
     </button></h3><p><details>
 <summary><strong>Découvrez le processus de recherche dans l’arbre de préfixes</strong></summary></p>
 <p>Lors de la création de l’index, Milvus insère des chaînes de caractères dans un arbre de préfixes et le sauvegarde. Les caractères sont stockés le long des arêtes, les préfixes communs ne sont stockés qu’une seule fois, et chaque nœud terminal enregistre les identifiants d’entité associés à cette chaîne.</p>
-<p>Pour vérifier l’égalité, il suffit de parcourir l’arbre jusqu’au nœud terminal correspondant à la chaîne exacte. Pour un préfixe, il faut trouver le nœud de préfixe et collecter les identifiants dans son sous-arbre. L’exécuteur de requêtes reçoit les identifiants d’entités correspondants.</p>
+<p>Pour vérifier l’égalité, il suffit de parcourir l’arbre jusqu’au nœud terminal correspondant à la chaîne exacte. Pour un préfixe, il faut trouver le nœud de préfixe et collecter les identifiants de son sous-arbre. L’exécuteur de requêtes reçoit les identifiants d’entités correspondants.</p>
 <p>Le parcours jusqu’au nœud de la chaîne ou du préfixe dépend de la longueur du motif ; le renvoi des correspondances nécessite également la collecte des identifiants d’entité associés.</p>
 <p></details></p>
 <h2 id="Create-a-TRIE-index" class="common-anchor-header">Créer un index TRIE<button data-href="#Create-a-TRIE-index" class="anchor-icon" translate="no">

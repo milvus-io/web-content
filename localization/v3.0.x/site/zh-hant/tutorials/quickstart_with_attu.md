@@ -56,7 +56,7 @@ title: Attu 快速入門——Milvus 的網頁使用者介面
 <li>與您的伺服器相容的 Attu 版本。Attu 3.0 支援 Milvus 2.6.0 及後續版本（包含 Milvus 3.x）；若使用較舊的伺服器，請參<a href="https://github.com/zilliztech/attu#compatibility">閱相容性對照表</a>。</li>
 <li>一個 Python 環境，其 PyMilvus 版本須與您的伺服器相容。請參閱《<a href="/docs/zh-hant/install-pymilvus.md">安裝 Milvus Python SDK</a>》及<a href="/docs/zh-hant/release_notes.md">《發行說明》</a>。若要使用本文件分支中使用的 SDK 版本，請安裝 model extra 及 progress-bar 依賴項：</li>
 </ul>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span> tqdm
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span> tqdm
 <button class="copy-code-btn"></button></code></pre>
 <p>資料準備步驟亦會使用<code translate="no">wget</code> 及<code translate="no">unzip</code> 。嵌入函式會在首次使用時下載其模型，因此請允許存取模型主機的網路連線，或預先準備模型快取。螢幕截圖展示了工作流程；不同 Attu 版本的標籤與佈局可能有所差異。</p>
 <h2 id="2-Install-Desktop-Application" class="common-anchor-header">2. 安裝桌面應用程式<button data-href="#2-Install-Desktop-Application" class="anchor-icon" translate="no">
@@ -326,7 +326,7 @@ client.insert(collection_name=collection_name, data=data)
     </button></h3><p>在 Attu 中導航至「<strong>向量搜尋</strong>」分頁。</p>
 <ol>
 <li>點擊「<strong>產生隨機資料</strong>」按鈕以建立測試查詢。</li>
-<li>點擊「<strong>搜尋</strong>」以根據生成的資料檢索結果。</li>
+<li>點擊「<strong>搜尋</strong>」以根據生成的資料擷取結果。</li>
 </ol>
 <p>結果將以表格形式顯示，其中包含每個匹配實體的 ID、相似度分數以及動態欄位。隨機向量是用來測試搜尋工作流程，而非語義相關性。若要進行有意義的文字查詢，請使用與本資料集相同的 `<code translate="no">embedding_model.encode_queries()</code> ` 函式對其進行編碼，然後使用該向量進行搜尋。請參閱<a href="/docs/zh-hant/single-vector-search.md">「單一向量搜尋」</a>以取得 Python 範例。</p>
 <p align="center">

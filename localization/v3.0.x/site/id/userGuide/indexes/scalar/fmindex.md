@@ -2,10 +2,8 @@
 id: fmindex.md
 title: FMINDEX
 summary: >-
-  Indeks FMINDEX adalah indeks substring tingkat byte yang tepat untuk kolom
-  VARCHAR. Indeks ini memproses kueri LIKE yang diikat — pencocokan awalan,
-  tengah, dan akhiran — tanpa perlu pemeriksaan ulang kandidat, sehingga sangat
-  cocok untuk pencarian substring pada teks yang panjang.
+  Gunakan FMINDEX untuk pencocokan LIKE yang tepat dengan titik jangkar serta
+  penyaringan regex yang lebih cepat pada kolom VARCHAR.
 ---
 <h1 id="FMINDEX" class="common-anchor-header">FMINDEX<button data-href="#FMINDEX" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,15 +20,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Indeks " <code translate="no">FMINDEX</code> " di Milvus adalah indeks substring tingkat byte yang tepat untuk bidang " <code translate="no">VARCHAR</code> ". Indeks ini menjawab kueri " <code translate="no">LIKE</code> " yang di-anchor dengan pencocokan prefiks, infiks, atau sufiks, serta mengembalikan kecocokan yang tepat tanpa perlu memeriksa ulang kandidat.</p>
-<p>Gunakan indeks <code translate="no">FMINDEX</code> jika Anda sering menjalankan filter substring, seperti:</p>
-<ul>
-<li><p><code translate="no">title LIKE &quot;vector%&quot;</code> (awalan)</p></li>
-<li><p><code translate="no">title LIKE &quot;%database&quot;</code> (sufiks)</p></li>
-<li><p><code translate="no">title LIKE &quot;%vector database%&quot;</code> (infiks / substring)</p></li>
-</ul>
-<p>Berbeda dengan ` <code translate="no">NGRAM</code>`, yang mempersempit kandidat lalu melakukan pemeriksaan ulang, ` <code translate="no">FMINDEX</code> ` dapat menyelesaikan pola prefiks, sufiks, dan infiks yang di-anchor langsung dari indeks.</p>
-<h2 id="Supported-data-types" class="common-anchor-header">Tipe data yang didukung<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
+    </button></h1><p><code translate="no">FMINDEX</code> adalah indeks substring tingkat byte yang tepat untuk bidang <code translate="no">VARCHAR</code>, tersedia di Milvus 3.0.7 atau versi yang lebih baru. Indeks ini menjawab kueri <code translate="no">LIKE</code> yang di-anchor (prefiks, sufiks, dan infiks) secara langsung dari indeks tanpa perlu memeriksa ulang kandidat, serta menghasilkan baris kandidat untuk mempercepat kueri <code translate="no">LIKE</code> umum dan filter regex RE2 yang memenuhi syarat.</p>
+<p>Gunakan ` <code translate="no">FMINDEX</code> ` untuk filter substring dan regex pada bidang ` <code translate="no">VARCHAR</code> `, seperti ` <code translate="no">title LIKE &quot;vector%&quot;</code>`, ` <code translate="no">title LIKE &quot;%database&quot;</code>`, ` <code translate="no">title LIKE &quot;%vector database%&quot;</code>`, atau ` <code translate="no">message =~ &quot;error.*timeout&quot;</code>`. Untuk sintaksis, lihat <a href="/docs/id/pattern-matching.md">Pencocokan Pola</a>.</p>
+<h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,11 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><ul>
-<li><code translate="no">VARCHAR</code> bidang. Untuk detailnya, lihat <a href="/docs/id/string.md">Bidang String</a>.</li>
-</ul>
-<p><code translate="no">FMINDEX</code> hanya didukung pada bidang <code translate="no">VARCHAR</code>. Fitur ini tidak mendukung bidang <code translate="no">JSON</code> atau jalur <code translate="no">JSON</code> yang dikonversi menjadi <code translate="no">VARCHAR</code>.</p>
-<h2 id="How-it-works" class="common-anchor-header">Cara kerjanya<button data-href="#How-it-works" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Supported-data-types" class="common-anchor-header">Tipe data yang didukung<button data-href="#Supported-data-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,13 +52,93 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> Ini adalah indeks FM teks lengkap, struktur terkompresi yang dibangun dari Transformasi Burrows-Wheeler (BWT) nilai-nilai bidang yang digabungkan, bersama dengan array sufiks yang diambil sampelnya dan pohon wavelet untuk kueri peringkat. Tata letak ini mendukung <em>pencarian mundur</em>: dengan pola tertentu, Milvus menelusuri pola tersebut dari karakter terakhir ke karakter pertama untuk menemukan rentang entitas yang tepat yang teksnya mengandung pola tersebut.</p>
-<p>Pada saat kueri, Milvus menggunakan indeks untuk:</p>
+    </button></h3><p>Hanya <a href="/docs/id/string.md">bidang VARCHAR</a>. <code translate="no">FMINDEX</code> tidak mendukung bidang <code translate="no">JSON</code> atau jalur JSON, bidang <code translate="no">ARRAY</code>, bidang <code translate="no">TEXT</code>, atau subbidang StructArray.</p>
+<p>Pembuatan indeks <code translate="no">FMINDEX</code> memerlukan Milvus 3.0.7 atau yang lebih baru (mesin indeks skalar versi 5). Selama peningkatan bertahap dari rilis sebelumnya, pembuatan <code translate="no">FMINDEX</code> akan ditolak hingga semua QueryNodes mendukung mesin indeks skalar versi 5.</p>
+<p><a id="Queries-accelerated-by-FMINDEX"></a></p>
+<p><a id="Supported-filters"></a></p>
+<h3 id="Filter-acceleration" class="common-anchor-header">Percepatan filter<button data-href="#Filter-acceleration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Kueri harus menargetkan bidang ` <code translate="no">VARCHAR</code> ` yang diindeks. Contoh-contoh berikut menggambarkan setiap pola; percepatan bergantung pada kondisi di kolom terakhir:</p>
+<table>
+<thead>
+<tr><th>Pola</th><th>Contoh ekspresi</th><th>Kondisi dan perilaku akselerasi</th></tr>
+</thead>
+<tbody>
+<tr><td>Literal awalan</td><td><code translate="no">text LIKE &quot;vector%&quot;</code></td><td>Mengembalikan kecocokan yang tepat langsung dari indeks tanpa pemeriksaan ulang kandidat, dengan batasan biaya.</td></tr>
+<tr><td>Literal sufiks</td><td><code translate="no">text LIKE &quot;%database&quot;</code></td><td>Mengembalikan kecocokan yang tepat langsung dari indeks tanpa pemeriksaan ulang kandidat, tunduk pada batasan biaya.</td></tr>
+<tr><td>Substring / literal infiks</td><td><code translate="no">text LIKE &quot;%vector database%&quot;</code></td><td>Mengembalikan kecocokan persis langsung dari indeks tanpa pemeriksaan ulang kandidat, dengan batasan biaya.</td></tr>
+<tr><td>LIKE umum</td><td><code translate="no">text LIKE &quot;req-%error%&quot;</code> atau <code translate="no">text LIKE &quot;req-_-error-_&quot;</code></td><td>Menghasilkan baris kandidat dari fragmen literal selektif pada segmen yang disegel, kemudian memverifikasi nilai asli.</td></tr>
+<tr><td>Regex</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>Mengekstrak atom literal yang wajib peka huruf besar-kecil (2–64 byte) dari pola RE2, menghasilkan baris kandidat pada segmen yang disegel, dan memverifikasi setiap kandidat dengan RE2.</td></tr>
+</tbody>
+</table>
+<p><code translate="no">FMINDEX</code> adalah indeks pola dan tidak mempercepat filter kesetaraan (<code translate="no">==</code>, <code translate="no">!=</code>), keanggotaan (<code translate="no">in</code>, <code translate="no">not in</code>), atau rentang (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>). Ekspresi-ekspresi tersebut akan beralih ke pemindaian atau indeks lain. Aturan-aturan ini berlaku setelah <a href="/docs/id/pattern-matching.md#Accelerate-pattern-matching-with-indexes">penyederhanaan perencanaan kueri</a>.</p>
+<div class="alert note">
+<blockquote>
+<p>Ini adalah kemampuan indeks, bukan batasan pada ekspresi filter yang valid. Lihat <a href="/docs/id/scalar_index.md#Filter-execution">Indeks Skalar</a> untuk batasan pencarian bersama. Untuk <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code>, dan pengujian NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), lihat <a href="/docs/id/basic-operators.md">Operator Dasar</a>.</p>
+</blockquote>
+</div>
+<h3 id="Usage-notes" class="common-anchor-header">Catatan penggunaan<button data-href="#Usage-notes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li><strong>Fallback berbasis biaya:</strong> Sebelum mengurutkan kecocokan, Milvus menghitung kemunculan dalam indeks dan memeriksa batas biaya (<code translate="no">queryNode.fmindexCostRatio</code>, default <code translate="no">0.001</code>). Untuk pola dengan hit tinggi di mana mengurutkan kemunculan akan lebih mahal daripada memindai byte mentah, Milvus secara otomatis beralih ke pemindaian sambil tetap mengembalikan hasil yang persis sama.</li>
+<li><strong>Kelayakan Regex:</strong> Akselerasi kandidat Regex memerlukan atom literal yang membedakan huruf besar-kecil dengan panjang 2 hingga 64 byte. Pola tanpa literal yang dapat digunakan — seperti <code translate="no">[a-z]+</code>, <code translate="no">(?i)</code> yang tidak membedakan huruf besar-kecil, pola yang cocok dengan string kosong, atau alternatif <code translate="no">OR</code> di mana salah satu cabang tidak memiliki literal 2-byte — akan beralih ke pemindaian. Verifikasi kandidat menggunakan pola RE2 lengkap, dengan mempertahankan semantik RE2 yang tepat.</li>
+<li><strong>Pencocokan tingkat byte:</strong> <code translate="no">FMINDEX</code> beroperasi pada byte UTF-8 mentah dan mempertahankan huruf besar/kecil.</li>
+<li><strong>Pemetaan memori:</strong> <code translate="no">FMINDEX</code> mendukung <a href="/docs/id/mmap.md">mmap</a> untuk mengurangi penggunaan heap residen saat memuat indeks besar.</li>
+<li><strong>Ketidakberubahan:</strong> <code translate="no">fm_sa_sample_rate</code> dan <code translate="no">fm_block_bytes</code> tidak dapat diubah di tempat; bangun ulang indeks untuk menyesuaikannya.</li>
+<li><strong>Memilih antara FMINDEX dan NGRAM:</strong> Gunakan <code translate="no">FMINDEX</code> untuk beban kerja substring dan regex <code translate="no">VARCHAR</code> di mana <code translate="no">LIKE</code> yang di-anchor secara tepat tanpa pemeriksaan ulang atau ekstraksi literal panjang variabel menjadi penting; gunakan <a href="/docs/id/ngram.md">NGRAM</a> saat Anda perlu mengindeks jalur string JSON.</li>
+<li><strong>Dukungan SDK:</strong> Didukung di Python (<code translate="no">pymilvus</code>), Java (v3.0.13 atau yang lebih baru), Go (<code translate="no">client/v3.0.1</code> atau yang lebih baru), C++ (v3.0.5 atau yang lebih baru), Node.js (v3.0.11 atau yang lebih baru), dan API RESTful.</li>
+</ul>
+<p><a id="How-it-works"></a></p>
+<h3 id="How-FMINDEX-works" class="common-anchor-header">Cara kerja FMINDEX<button data-href="#How-FMINDEX-works" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><details>
+<summary><strong>Lihat proses pembuatan dan kueri</strong></summary></p>
+<p><code translate="no">FMINDEX</code> adalah indeks teks lengkap terkompresi yang dibangun dari Burrows-Wheeler Transform (BWT) dari nilai-nilai bidang yang digabungkan, dipasangkan dengan susunan sufiks yang diambil sampelnya dan direktori peringkat. Tata letak ini mendukung <em>pencarian mundur</em>: dengan pola byte tertentu, Milvus menelusuri pola tersebut dari byte terakhir ke byte pertama untuk menghitung kemunculan dalam wakt <code translate="no">O(|pattern|)</code> sebelum memutuskan apakah akan menghitung kecocokan.</p>
+<p>Pada saat kueri, Milvus menggunakan indeks sebagai berikut:</p>
 <ol>
-<li><p><strong>Menemukan kecocokan</strong> untuk literal yang diikat (anchored literal) yang diekstraksi dari pola yang diikat ( <code translate="no">LIKE</code> ).</p></li>
-<li><p><strong>Mengembalikan ID entitas yang tepat</strong> untuk literal awalan, akhiran, dan sisipan tanpa memeriksa kembali nilai aslinya.</p></li>
+<li><strong> <code translate="no">LIKE</code> yang di-anchor (prefiks, sufiks, infiks):</strong> Menghitung kemunculan terlebih dahulu. Jika pola lolos dari pengecekan biaya, Milvus menemukan ID entitas yang cocok langsung dari indeks tanpa perlu memeriksa ulang kandidat.</li>
+<li><strong> <code translate="no">LIKE</code> umum dan regex RE2 (<code translate="no">=~</code>):</strong> Mengekstrak atom literal wajib dari pola, memperkirakan biaya pencarian per segmen, mengurutkan ID entitas kandidat dari indeks saat selektif, dan memverifikasi setiap kandidat terhadap nilai <code translate="no">VARCHAR</code> asli.</li>
 </ol>
-<p>Untuk pola dengan beberapa literal yang tidak berdekatan ( <code translate="no">LIKE</code> umum) atau regex kompleks, <code translate="no">FMINDEX</code> mungkin menghasilkan kandidat yang kemudian diverifikasi oleh Milvus terhadap nilai aslinya.</p>
+<p></details></p>
 <h2 id="Create-an-FMINDEX-index" class="common-anchor-header">Buat indeks FMINDEX<button data-href="#Create-an-FMINDEX-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -86,17 +154,17 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda dapat membuat indeks <code translate="no">FMINDEX</code> pada bidang <code translate="no">VARCHAR</code>. Kedua parameter pembuatan ini bersifat opsional; biarkan tidak diatur untuk menggunakan nilai default server.</p>
+    </button></h2><p>Buat indeks <code translate="no">FMINDEX</code> pada bidang <code translate="no">VARCHAR</code>. Kedua parameter pembuatan bersifat opsional; abaikan keduanya untuk menggunakan nilai default server:</p>
 <table>
 <thead>
 <tr><th>Parameter</th><th>Deskripsi</th><th>Nilai yang diizinkan</th><th>Default</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>Laju pengambilan sampel array sufiks. Menyeimbangkan ukuran indeks dengan latensi pencarian; tidak memengaruhi kueri hitung saja.</td><td>Bilangan bulat dari 4 hingga 256</td><td>8</td></tr>
-<tr><td><code translate="no">fm_block_bytes</code></td><td>Granularitas blok direktori peringkat dalam byte. Blok yang lebih besar akan memperkecil ukuran direktori yang ditempati.</td><td>8, 16, 32, 64, atau 128</td><td>64</td></tr>
+<tr><td><code translate="no">fm_sa_sample_rate</code></td><td>Laju pengambilan sampel array sufiks. Nilai yang lebih rendah meningkatkan latensi pencarian dengan mengorbankan ukuran indeks yang lebih besar; nilai yang lebih tinggi mengurangi ukuran indeks. Tidak memengaruhi pemeriksaan hitung-saja.</td><td>Bilangan bulat dari 4 hingga 256</td><td><code translate="no">8</code></td></tr>
+<tr><td><code translate="no">fm_block_bytes</code></td><td>Granularitas blok direktori peringkat dalam byte. Blok yang lebih besar akan memperkecil ukuran direktori yang ditempati.</td><td>Pangkat dua dari 8 hingga 128 (<code translate="no">8</code>, <code translate="no">16</code>, <code translate="no">32</code>, <code translate="no">64</code>, atau <code translate="no">128</code>)</td><td><code translate="no">64</code></td></tr>
 </tbody>
 </table>
-<p>Contoh di bawah ini menunjukkan cara membuat indeks " <code translate="no">FMINDEX</code> " pada bidang " <code translate="no">VARCHAR</code> ":</p>
+<p>Contoh di bawah ini membuat indeks <code translate="no">FMINDEX</code> pada bidang <code translate="no">VARCHAR</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -228,8 +296,8 @@ curl --request POST \
         {
             &quot;fieldName&quot;: &quot;text&quot;,
             &quot;indexName&quot;: &quot;fmindex_index&quot;,
+            &quot;indexType&quot;: &quot;FMINDEX&quot;,
             &quot;params&quot;: {
-                &quot;index_type&quot;: &quot;FMINDEX&quot;,
                 &quot;fm_sa_sample_rate&quot;: 8,
                 &quot;fm_block_bytes&quot;: 64
             }
@@ -242,40 +310,6 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Queries-accelerated-by-FMINDEX" class="common-anchor-header">Kueri yang dipercepat oleh FMINDEX<button data-href="#Queries-accelerated-by-FMINDEX" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><p><code translate="no">FMINDEX</code> mempercepat pola filter berikut pada bidang <code translate="no">VARCHAR</code>. Literal awalan, akhiran, dan sisipan yang diikat (anchored) diselesaikan secara tepat dari indeks; pola <code translate="no">LIKE</code> umum dan regex menghasilkan kandidat yang diverifikasi oleh Milvus terhadap nilai aslinya.</p>
-<ul>
-<li><p><strong>Pencocokan awalan</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;vector%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Pencocokan sufiks</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%database&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Pencocokan infiks / substring</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;%vector database%&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>LIKE umum (kandidat)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text LIKE &quot;a%b_c&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Regex (kandidat)</strong></p>
-<pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;text =~ &quot;error.*timeout&quot;&#x27;</span>
-<button class="copy-code-btn"></button></code></pre></li>
-</ul>
-<p>Untuk informasi lebih lanjut mengenai sintaks ekspresi filter, lihat <a href="/docs/id/pattern-matching.md">Pencocokan Pola</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">Menghapus indeks<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -291,12 +325,11 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Gunakan metode ` <code translate="no">drop_index()</code> ` untuk menghapus indeks yang sudah ada dari sebuah koleksi.</p>
+    </button></h2><p>Gunakan metode ` <code translate="no">drop_index()</code> ` untuk menghapus indeks yang ada dari koleksi.</p>
 <div class="alert note">
-<ul>
-<li><p>Pada <strong>v2.6.3</strong> atau sebelumnya, Anda harus melepaskan koleksi terlebih dahulu sebelum menghapus indeks skalar.</p></li>
-<li><p>Mulai <strong>v2.6.4</strong> atau yang lebih baru, Anda dapat menghapus indeks skalar secara langsung begitu indeks tersebut tidak lagi diperlukan—tidak perlu melepaskan koleksi terlebih dahulu.</p></li>
-</ul>
+<blockquote>
+<p>Untuk persyaratan rilis saat menghapus indeks skalar, lihat <a href="/docs/id/scalar_index.md#Drop-index-compatibility">Indeks Skalar</a>.</p>
+</blockquote>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -393,46 +426,3 @@ curl --request POST \
 <span class="hljs-comment">#     &quot;data&quot;: {}</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Usage-notes" class="common-anchor-header">Catatan penggunaan<button data-href="#Usage-notes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p><strong>Tipe bidang:</strong> Hanya berfungsi dengan bidang <code translate="no">VARCHAR</code>. Untuk informasi lebih lanjut tentang tipe data, lihat <a href="/docs/id/string.md">String Field</a>.</p></li>
-<li><p><strong>Kompatibilitas versi:</strong> <code translate="no">FMINDEX</code> memerlukan versi mesin indeks skalar 5 atau yang lebih baru.</p></li>
-<li><p><strong>Ketersediaan SDK:</strong> SDK Rust v2 belum menyertakan tipe indeks <code translate="no">FMINDEX</code>.</p></li>
-<li><p><strong>Pencocokan tepat:</strong> Literal <code translate="no">LIKE</code> dengan awalan, akhiran, dan infiks yang diikat akan menghasilkan pencocokan tepat tanpa pemeriksaan ulang kandidat.</p></li>
-<li><p><strong>Kandidat:</strong> Pola <code translate="no">LIKE</code> dan regex umum dapat menghasilkan kandidat yang diverifikasi oleh Milvus terhadap nilai aslinya. Jika suatu pola memberikan penyaringan yang kurang berguna atau terlalu mahal untuk diselesaikan, Milvus mungkin akan memindai bidang tersebut sebagai gantinya.</p></li>
-<li><p><strong>Ketidakberubahan:</strong> <code translate="no">fm_sa_sample_rate</code> dan <code translate="no">fm_block_bytes</code> tidak dapat diubah di tempat—bangun ulang indeks untuk menyesuaikannya.</p></li>
-</ul>
-<h2 id="Best-practices" class="common-anchor-header">Praktik terbaik<button data-href="#Best-practices" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><ul>
-<li><p>Gunakan <code translate="no">FMINDEX</code> untuk pencarian substring yang tepat pada bidang <code translate="no">VARCHAR</code> yang panjang, terutama ketika pemeriksaan ulang kandidat <code translate="no">NGRAM</code> memakan banyak sumber daya.</p></li>
-<li><p>Pertahankan nilai default ` <code translate="no">fm_block_bytes</code> ` sebesar 64 untuk sebagian besar beban kerja; tingkatkan nilainya untuk memperkecil direktori yang ditempati saat memori terbatas.</p></li>
-<li><p>Menurunkan nilai <code translate="no">fm_sa_sample_rate</code> akan meningkatkan latensi perintah `locate` dengan mengorbankan ukuran indeks yang lebih besar; naikkan nilainya untuk mengurangi ukuran indeks ketika kueri sebagian besar hanya berupa penghitungan.</p></li>
-</ul>

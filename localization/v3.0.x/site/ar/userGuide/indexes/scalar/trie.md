@@ -82,13 +82,13 @@ summary: >-
 </tbody>
 </table>
 <p>للاطلاع على صيغة التعبير، انظر " <a href="/docs/ar/basic-operators.md">المشغلات الأساسية</a> <a href="/docs/ar/pattern-matching.md">ومطابقة الأنماط</a>".</p>
-<p>قد يتطلب تقييم النطاق زيارة عدة سلاسل مفهرسة. يمكن أيضًا تقييم أنماط اللاحقة والسلسلة الفرعية و <code translate="no">LIKE</code> العامة وأنماط التعبيرات العادية مقابل السلاسل المفهرسة، ولكنها قد تتطلب زيارة العديد من القيم المتميزة. بالنسبة لأحمال عمل السلسلة الفرعية أو التعبيرات العادية، قارن <a href="/docs/ar/ngram.md">NGRAM</a> باستخدام قواعد أهلية الأنماط الخاصة به.</p>
+<p>قد يؤدي تقييم النطاق إلى زيارة عدة سلاسل مفهرسة. يمكن أيضًا تقييم أنماط اللاحقة والسلسلة الفرعية و <code translate="no">LIKE</code> العامة وأنماط التعبيرات العادية مقابل السلاسل المفهرسة، ولكنها قد تتطلب زيارة العديد من القيم المتميزة. بالنسبة لأحمال عمل السلسلة الفرعية أو التعبيرات العادية، قارن بين <a href="/docs/ar/fmindex.md">FMINDEX</a> <a href="/docs/ar/ngram.md">وNGRAM</a> باستخدام قواعد أهلية الأنماط الخاصة بهما.</p>
 <p><a id="Best-practices"></a></p>
-<p>قارن زمن استجابة الاستعلام بأطوال سلاسل ممثلة، وبادئات، وعدد النتائج.</p>
+<p>قارن زمن استجابة الاستعلام باستخدام أطوال سلاسل ممثلة، وبادئات، وعدد النتائج.</p>
 <p><a id="Usage-notes"></a></p>
 <div class="alert note">
 <blockquote>
-<p>هذه هي إمكانيات الفهرس، وليست قيودًا على تعبيرات التصفية الصالحة. راجع <a href="/docs/ar/scalar_index.md#Filter-execution">«الفهرس القياسي» (Scalar Index)</a> للاطلاع على قيود البحث المشتركة. بالنسبة لاختبارات « <code translate="no">AND</code> » و« <code translate="no">OR</code> » و« <code translate="no">NOT</code> » و«NULL» (<code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code>)، راجع <a href="/docs/ar/basic-operators.md">«المشغلات الأساسية</a>».</p>
+<p>هذه هي إمكانيات الفهرس، وليست قيودًا على تعبيرات التصفية الصالحة. راجع <a href="/docs/ar/scalar_index.md#Filter-execution">«الفهرس القياسي» (Scalar Index)</a> لمعرفة قيود البحث المشتركة. بالنسبة لاختبارات « <code translate="no">AND</code> » و« <code translate="no">OR</code> » و« <code translate="no">NOT</code> » و«NULL» (<code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code>)، راجع <a href="/docs/ar/basic-operators.md">«المشغلات الأساسية</a>».</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -294,7 +294,7 @@ curl --request POST \
     </button></h2><p>استخدم طريقة <code translate="no">drop_index()</code> لإزالة فهرس موجود من مجموعة.</p>
 <div class="alert note">
 <blockquote>
-<p>للاطلاع على متطلبات الإصدار عند حذف فهرس سكالي، انظر <a href="/docs/ar/scalar_index.md#Drop-index-compatibility">الفهرس السكالي</a>.</p>
+<p>للاطلاع على متطلبات الإصدار عند حذف فهرس سكالي، انظر <a href="/docs/ar/scalar_index.md#Drop-index-compatibility">«الفهرس السكالي</a>».</p>
 </blockquote>
 </div>
 <div class="multipleCode">

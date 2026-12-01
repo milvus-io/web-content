@@ -54,13 +54,13 @@ title: Guida rapida
         ></path>
       </svg>
     </button></h3><p>Questa guida utilizza Milvus Lite, una dipendenza opzionale dell’SDK Python PyMilvus che viene eseguita localmente. Per una distribuzione su server, consulta <a href="/docs/it/install_standalone-docker.md">Docker</a> o <a href="/docs/it/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
-<p>Utilizza Python 3.10 o versioni successive su macOS, Linux o Windows, con i file wheel binari disponibili per le dipendenze di Milvus Lite, quali <code translate="no">faiss-cpu</code> e <code translate="no">pyarrow</code>. Gli esempi utilizzano PyMilvus 3.0.3 e Milvus Lite 3.2.2. Installa entrambi i pacchetti in modo esplicito:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.3&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>Utilizza Python 3.10 o versioni successive su macOS, Linux o Windows, con i file wheel binari disponibili per le dipendenze di Milvus Lite, quali <code translate="no">faiss-cpu</code> e <code translate="no">pyarrow</code>. Gli esempi utilizzano PyMilvus 3.0.4 e Milvus Lite 3.2.2. Installa entrambi i pacchetti in modo esplicito:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Su Windows, pip ignora il file aggiuntivo <code translate="no">milvus-lite</code> di PyMilvus 3.0.3; il comando sopra riportato indica esplicitamente <code translate="no">milvus-lite</code>, quindi il percorso locale funziona anche in questo caso. Per i requisiti di installazione relativi esclusivamente all’SDK, consultare <a href="/docs/it/install-pymilvus.md">Installare l’SDK Python di Milvus</a>.</p>
+<p>Su Windows, pip ignora il pacchetto aggiuntivo <code translate="no">milvus-lite</code> di PyMilvus 3.0.4; il comando sopra riportato specifica esplicitamente <code translate="no">milvus-lite</code>, quindi il percorso locale funziona anche in questo caso. Per i requisiti di installazione relativi al solo SDK, consultare <a href="/docs/it/install-pymilvus.md">Installare l’SDK Python di Milvus</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Se si utilizza Google Colab, per abilitare le dipendenze appena installate potrebbe essere necessario <strong>riavviare il runtime</strong>. (Fare clic sul menu “Runtime” nella parte superiore dello schermo e selezionare “Riavvia sessione” dal menu a discesa).</p>
+<p>Se si utilizza Google Colab, per abilitare le dipendenze appena installate potrebbe essere necessario <strong>riavviare il runtime</strong>. (Fare clic sul menu “Runtime” nella parte superiore dello schermo e selezionare “Riavvia sessione” dal menu a tendina).</p>
 </blockquote>
 </div>
 <h3 id="Use-an-existing-Milvus-server" class="common-anchor-header">Utilizzare un server Milvus esistente<button data-href="#Use-an-existing-Milvus-server" class="anchor-icon" translate="no">
@@ -78,8 +78,8 @@ title: Guida rapida
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Se avete già installato Milvus con Docker o Kubernetes, oppure disponete di un endpoint Zilliz Cloud, installate solo l’SDK. PyMilvus 3.0.3 richiede Python 3.9 o versioni successive; per questo percorso non è necessaria la dipendenza locale Lite:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.3&quot;</span>
+    </button></h3><p>Se avete già installato Milvus con Docker o Kubernetes, oppure disponete di un endpoint Zilliz Cloud, installate solo l’SDK. PyMilvus 3.0.4 richiede Python 3.9 o versioni successive; per questo percorso non è necessaria la dipendenza locale Lite:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Utilizza il blocco di connessione al server nella sezione successiva invece di aprire un percorso <code translate="no">.db</code>. Verifica che la versione dell’SDK sia compatibile con il tuo server; consulta <a href="/docs/it/release_notes.md">le Note di rilascio</a>.</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">Configurazione del database vettoriale<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -114,7 +114,7 @@ title: Guida rapida
         ></path>
       </svg>
     </button></h3><p>Per creare un database vettoriale Milvus locale, istanziare un <code translate="no">MilvusClient</code> con un percorso di archiviazione, ad esempio <code translate="no">milvus_demo.db</code>. Milvus Lite 3.x crea una directory in questo percorso, anche se il suo nome termina con <code translate="no">.db</code>.</p>
-<p>Se si dispone di un file di database creato da Milvus Lite 2.x, esportarlo con la versione precedente prima della migrazione. Non aprire direttamente quel file con Milvus Lite 3.x. Vedere <a href="/docs/it/milvus_lite.md#Migrating-data-from-Milvus-Lite">Migrazione dei dati da Milvus Lite</a>.</p>
+<p>Se si dispone di un file di database creato da Milvus Lite 2.x, esportarlo con la versione precedente prima di procedere alla migrazione. Non aprire direttamente quel file con Milvus Lite 3.x. Vedere <a href="/docs/it/milvus_lite.md#Migrating-data-from-Milvus-Lite">Migrazione dei dati da Milvus Lite</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
@@ -202,7 +202,7 @@ In alternativa, è possibile definire formalmente lo schema della collezione seg
         ></path>
       </svg>
     </button></h2><p>Per prima cosa, installare la libreria dei modelli. Questo pacchetto include strumenti essenziali per l’apprendimento automatico (ML) come PyTorch. Il download del pacchetto potrebbe richiedere un po’ di tempo se PyTorch non è mai stato installato nell’ambiente locale.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.3&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Generare embedding vettoriali con il modello predefinito. Milvus richiede che i dati vengano inseriti organizzati come un elenco di dizionari, in cui ogni dizionario rappresenta un record di dati, denominato entità.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model

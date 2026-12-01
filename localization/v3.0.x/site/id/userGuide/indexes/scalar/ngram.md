@@ -105,9 +105,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dekomposisi N-gram bersifat berbasis karakter, tidak bergantung pada bahasa, dan mencakup spasi serta tanda baca. Dekomposisi ini mempertahankan huruf besar dan kecil. Rentang gram yang lebih luas menghasilkan lebih banyak gram dan indeks yang lebih besar; pertimbangkan <a href="/docs/id/mmap.md">penggunaan mmap</a> untuk daftar posting yang besar saat memori terbatas.</p>
+    </button></h3><p>Dekomposisi N-gram bersifat berbasis karakter, tidak bergantung pada bahasa, dan mencakup spasi serta tanda baca. Dekomposisi ini mempertahankan huruf besar dan kecil. Rentang gram yang lebih luas menghasilkan lebih banyak gram dan indeks yang lebih besar; pertimbangkan <a href="/docs/id/mmap.md">mmap</a> untuk daftar posting besar saat memori terbatas. Untuk beban kerja yang hanya menggunakan <code translate="no">VARCHAR</code>(Milvus 3.0.7 atau yang lebih baru) di mana pencocokan <code translate="no">LIKE</code> yang tepat dan terikat tanpa pemeriksaan ulang kandidat penting, bandingkan <a href="/docs/id/fmindex.md">dengan FMINDEX</a>.</p>
 <div class="alert note">
-<p>Pola regex tanpa literal tetap, seperti <code translate="no">[a-z]+</code>, dapat beralih ke pemindaian. Pola yang tidak membedakan huruf besar-kecil dengan <code translate="no">(?i)</code> juga dapat melewati optimasi <code translate="no">NGRAM</code>. Verifikasi kandidat menggunakan pola RE2 lengkap, mempertahankan hasil pencocokan regex.</p>
+<p>Pola regex tanpa literal tetap, seperti ` <code translate="no">[a-z]+</code>`, dapat beralih ke pemindaian. Pola yang tidak peka huruf besar-kecil dengan ` <code translate="no">(?i)</code> ` juga mungkin melewati optimasi ` <code translate="no">NGRAM</code> `. Verifikasi kandidat menggunakan pola RE2 lengkap, mempertahankan hasil pencocokan regex.</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Pertimbangan memori<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -128,7 +128,7 @@ summary: >-
 <p>Perkiraan kasar ini mencakup memori indeks yang dimuat dengan pemetaan memori dinonaktifkan. Hitung per segmen, lalu jumlahkan di seluruh segmen yang dimuat dan replika.</p>
 <div class="alert note">
 <blockquote>
-<p>Sediakan memori tambahan untuk data bidang yang dimuat, indeks vektor, overhead koleksi dan indeks, serta alokasi sementara. Validasi dengan data dan kueri yang representatif; array, JSON, format indeks lama, dan pemetaan memori memerlukan pengukuran terpisah.</p>
+<p>Sediakan memori tambahan untuk data bidang yang dimuat, indeks vektor, overhead koleksi dan indeks, serta alokasi sementara. Validasi dengan data dan kueri representatif; array, JSON, format indeks lama, dan pemetaan memori memerlukan pengukuran terpisah.</p>
 </blockquote>
 </div>
 <p><a id="How-it-works"></a></p>
@@ -535,7 +535,7 @@ status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(create_reques
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Ini mengindeks ` <code translate="no">json_field[&quot;body&quot;]</code> ` sebagai nilai ` <code translate="no">VARCHAR</code> ` menggunakan substring dengan panjang 2 hingga 4. Untuk opsi jalur lainnya, lihat <a href="/docs/id/json-indexing.md">Indeksasi JSON</a>.</p>
+<p>Ini mengindeks <code translate="no">json_field[&quot;body&quot;]</code> sebagai nilai <code translate="no">VARCHAR</code> menggunakan substring dengan panjang 2 hingga 4. Untuk opsi jalur lainnya, lihat <a href="/docs/id/json-indexing.md">Indeksasi JSON</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">Menghapus indeks<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

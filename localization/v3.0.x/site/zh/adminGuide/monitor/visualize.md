@@ -20,9 +20,9 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
         ></path>
       </svg>
     </button></h1><p>本主题介绍如何使用 Grafana 可视化 Milvus 指标。</p>
-<p>如<a href="/docs/zh/monitor.md">监控指南</a>所述，指标包含有用的信息，例如特定 Milvus 组件占用的内存量。监控指标有助于您更好地了解 Milvus 的性能及其运行状态，从而能够及时调整资源分配。</p>
+<p>如<a href="/docs/zh/monitor.md">监控指南</a>所述，指标包含有用的信息，例如特定 Milvus 组件占用的内存量。监控指标有助于您更好地了解 Milvus 的性能及其运行状态，从而及时调整资源分配。</p>
 <p>可视化是指通过图表展示资源使用情况随时间的变化趋势，这使您能够更轻松地快速查看并察觉资源使用情况的变化，尤其是在发生事件时。</p>
-<p>本教程使用 Grafana（一个用于时间序列分析的开源平台）来可视化部署在 Kubernetes（K8s）上的 Milvus 集群的各项性能指标。</p>
+<p>本教程使用 Grafana（一个用于时间序列分析的开源平台）来可视化部署在 Kubernetes（K8s）上的 Milvus 集群的各种性能指标。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -73,7 +73,7 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
         ></path>
       </svg>
     </button></h3><p>从 JSON 文件下载并导入 Milvus 仪表盘。</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.5/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   
@@ -96,7 +96,7 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>选择您要监控的 Milvus 实例。随后您将看到 Milvus 组件面板。</p>
+    </button></h3><p>选择您要监控的 Milvus 实例。随后即可看到 Milvus 组件面板。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grafana_select.png" alt="Select_instance" class="doc-image" id="select_instance" /> 

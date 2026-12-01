@@ -23,9 +23,9 @@ title: Memperbarui Milvus Standalone dengan Milvus Operator
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Panduan ini menjelaskan cara meng-upgrade deployment Milvus 2.6.x standalone ke v3.0.5 menggunakan Milvus Operator.</p>
+    </button></h1><p>Panduan ini menjelaskan cara melakukan pembaruan deployment Milvus 2.6.x standalone ke v3.0.7 menggunakan Milvus Operator.</p>
 <div class="alert note">
-<p>Prosedur ini telah diverifikasi dari Milvus 2.6.20 hingga Milvus v3.0.5 dengan Milvus Operator 1.3.0, Woodpecker, etcd dalam kluster, dan MinIO dalam kluster. Jika Anda menggunakan rilis patch Milvus 2.6.x, versi Operator, antrian pesan, atau konfigurasi dependensi lain, validasi pembaruan tersebut terlebih dahulu di lingkungan non-produksi.</p>
+<p>Prosedur ini telah diverifikasi dari Milvus 2.6.20 hingga Milvus v3.0.7 dengan Milvus Operator 1.3.0, Woodpecker, etcd dalam kluster, dan MinIO dalam kluster. Jika Anda menggunakan rilis patch Milvus 2.6.x, versi Operator, antrian pesan, atau konfigurasi dependensi lain, validasi pembaruan tersebut terlebih dahulu di lingkungan non-produksi.</p>
 </div>
 <h2 id="Prerequisites" class="common-anchor-header">Prasyarat<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -49,9 +49,9 @@ title: Memperbarui Milvus Standalone dengan Milvus Operator
 <li>Metode instalasi dan manifest yang digunakan untuk Milvus Operator yang sudah ada</li>
 <li>Cadangan terbaru dari metadata Milvus dan data persisten</li>
 </ul>
-<p><strong>Batasan Antrian Pesan</strong>: Saat melakukan upgrade ke Milvus v3.0.5, Anda harus mempertahankan pilihan antrian pesan saat ini. Beralih antar sistem antrian pesan yang berbeda selama proses upgrade tidak didukung. Dukungan untuk mengganti sistem antrian pesan akan tersedia di versi mendatang.</p>
+<p><strong>Batasan Antrian Pesan</strong>: Saat melakukan peningkatan ke Milvus v3.0.7, Anda harus mempertahankan pilihan antrian pesan Anda saat ini. Beralih di antara sistem antrian pesan yang berbeda selama proses peningkatan tidak didukung. Dukungan untuk mengubah sistem antrian pesan akan tersedia di versi mendatang.</p>
 <div class="alert warning">
-<p>Prosedur ini tidak memvalidasi penurunan versi atau rollback dengan mengubah gambar Milvus kembali ke 2.6.x. Setelah v3.0.5 menulis data, rollback yang hanya melibatkan gambar dapat gagal membaca status yang telah diperbarui. Jika peningkatan gagal, hentikan penulisan dan gunakan rencana pemulihan yang mengembalikan cadangan metadata dan data persisten sebelum peningkatan. Validasi rencana pemulihan di lingkungan non-produksi terlebih dahulu.</p>
+<p>Prosedur ini tidak memvalidasi penurunan versi atau rollback dengan mengubah gambar Milvus kembali ke 2.6.x. Setelah v3.0.7 menulis data, rollback yang hanya melibatkan gambar dapat gagal membaca status yang telah diperbarui. Jika peningkatan versi gagal, hentikan penulisan dan gunakan rencana pemulihan yang mengembalikan cadangan metadata dan data persisten sebelum peningkatan versi. Validasi rencana pemulihan tersebut terlebih dahulu di lingkungan non-produksi.</p>
 </div>
 <h2 id="Upgrade-process" class="common-anchor-header">Proses peningkatan versi<button data-href="#Upgrade-process" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -133,7 +133,7 @@ title: Memperbarui Milvus Standalone dengan Milvus Operator
   <span class="hljs-attr">namespace:</span> <span class="hljs-string">&lt;namespace&gt;</span>
 <span class="hljs-attr">spec:</span>
   <span class="hljs-attr">components:</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v3.0.5</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v3.0.7</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Terapkan manifest CR lengkap:</p>
 <pre><code translate="no" class="language-bash">kubectl apply --filename milvus.yaml
@@ -163,7 +163,7 @@ kubectl get pods --namespace &lt;namespace&gt;
 kubectl get pods --namespace &lt;namespace&gt; \
   -o jsonpath=<span class="hljs-string">&#x27;{range .items[*]}{.metadata.name}{&quot;\t&quot;}{range .spec.containers[*]}{.image}{&quot; &quot;}{end}{&quot;\n&quot;}{end}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pastikan CR Milvus melaporkan ` <code translate="no">Healthy</code>`, gambar saat ini adalah ` <code translate="no">milvusdb/milvus:v3.0.5</code>`, dan koleksi yang ada tetap dapat di-query dan dicari. Selesaikan pemeriksaan ini sebelum Anda mengaktifkan fitur apa pun yang spesifik untuk v3.0.5.</p>
+<p>Pastikan CR Milvus melaporkan ` <code translate="no">Healthy</code>`, gambar saat ini adalah ` <code translate="no">milvusdb/milvus:v3.0.7</code>`, dan koleksi yang ada tetap dapat di-query dan dicari. Selesaikan pemeriksaan ini sebelum Anda mengaktifkan fitur apa pun yang spesifik untuk v3.0.7.</p>
 <div class="alert note">
 <p>Peningkatan ke Milvus 3.0 tidak mengaktifkan Storage V3. Setelah Anda memverifikasi peningkatan, tinjau <a href="/docs/id/storage-v3.md">Storage V3</a> sebelum mengaktifkan fitur yang bergantung padanya. Setelah Milvus menulis data Storage V3, penurunan versi ke versi Milvus yang lebih lama yang tidak dapat membaca Storage V3 tidak didukung.</p>
 </div>

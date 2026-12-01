@@ -222,7 +222,7 @@ title: Kafka
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Aggiornamento dalla versione 2.5.x alla 2.6.x:</strong> <strong>limitazioni relative alle code di messaggi</strong>: durante l’aggiornamento a Milvus v3.0.5, è necessario mantenere la scelta attuale della coda di messaggi. Il passaggio da un sistema di code di messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di code di messaggi sarà disponibile nelle versioni future.
+<li><strong>Aggiornamento dalla versione 2.5.x alla 2.6.x:</strong> <strong>limitazioni relative alle code dei messaggi</strong>: durante l’aggiornamento a Milvus v3.0.7, è necessario mantenere la scelta attuale della coda dei messaggi. Il passaggio da un sistema di code dei messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di code dei messaggi sarà disponibile nelle versioni future.
 Se si utilizza Kafka e si desidera mantenerlo, non modificare la coda dei messaggi durante l'aggiornamento.</li>
 <li>Sono supportate solo le versioni <strong>2.x e 3.x di Kafka</strong>.</li>
 <li>Per la connettività SASL/SSL, consultare <a href="/docs/it/connect_kafka_ssl.md">Connettersi a Kafka con SASL/SSL</a>.</li>
@@ -244,5 +244,5 @@ Se si utilizza Kafka e si desidera mantenerlo, non modificare la coda dei messag
       </svg>
     </button></h2><ul>
 <li><a href="/docs/it/woodpecker.md">Woodpecker (coda di messaggi predefinita)</a></li>
-<li><a href="/docs/it/switch-kafka-woodpecker.md">Passaggio da Kafka a Woodpecker</a></li>
+<li><a href="/docs/it/switch-kafka-woodpecker.md">Passare da Kafka a Woodpecker</a></li>
 </ul>

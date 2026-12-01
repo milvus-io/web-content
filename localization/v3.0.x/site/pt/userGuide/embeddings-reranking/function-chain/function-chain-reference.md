@@ -1,13 +1,13 @@
 ---
 id: function-chain-reference.md
-title: Referência à Cadeia de FunçõesCompatible with Milvus 3.0.x
+title: Referência à Cadeia de FunçõesCompatible with Milvus 3.0.0+
 summary: >-
   Referência relativa às etapas da cadeia de funções, operadores, expressões
   incorporadas, regras de fusão de pesquisa híbrida e limites de
   compatibilidade.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Reference" class="common-anchor-header">Referência à Cadeia de Funções<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Reference" class="common-anchor-header">Referência à Cadeia de Funções<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Reference" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -23,7 +23,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h1><p>Utilize a Cadeia de Funções para personalizar a forma como os candidatos da pesquisa e <a href="/docs/pt/multi-vector-search.md">da pesquisa híbrida</a> são combinados, pontuados, ordenados e filtrados. Esta referência documenta a estrutura da cadeia, os operadores, as expressões integradas, o comportamento específico de cada fase, os requisitos mínimos de versão e os limites de compatibilidade.</p>
-<p>Para um guia <a href="/docs/pt/get-started-with-function-chain.md">prático</a> completo e executável, consulte <a href="/docs/pt/get-started-with-function-chain.md">Introdução à Cadeia de Funções</a>. Para o modelo de execução nos QueryNodes e no Proxy, consulte <a href="/docs/pt/function-chain-overview.md">Visão Geral da Cadeia de Funções</a>.</p>
+<p>Para um guia <a href="/docs/pt/get-started-with-function-chain.md">prático</a> completo e executável, consulte <a href="/docs/pt/get-started-with-function-chain.md">Introdução à Cadeia de Funções</a>. Para guias orientados para tarefas, consulte <a href="/docs/pt/rerank-hybrid-search-with-function-chain.md">Reordenar a Pesquisa Híbrida com a Cadeia de Funções</a>, <a href="/docs/pt/rerank-with-xgboost.md">Reordenar com o XGBoost</a> e <a href="/docs/pt/choose-between-function-chain-and-rerank-functions.md">Escolher entre a Cadeia de Funções e as Funções de Reordenação</a>. Para o modelo de execução nos QueryNodes e no Proxy, consulte <a href="/docs/pt/function-chain-overview.md">Visão Geral da Cadeia de Funções</a>.</p>
 <h2 id="Version-requirements" class="common-anchor-header">Requisitos de versão<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,15 +39,15 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A disponibilidade das funcionalidades depende das versões do servidor Milvus e do SDK do cliente:</p>
+    </button></h2><p>Versão mínima do servidor por funcionalidade:</p>
 <table>
 <thead>
-<tr><th style="text-align:left">Funcionalidade</th><th style="text-align:left">Versão mínima do servidor</th><th style="text-align:left">Versão mínima do SDK Python (<code translate="no">pymilvus</code>)</th></tr>
+<tr><th style="text-align:left">Funcionalidade</th><th style="text-align:left">Versão mínima do servidor</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left">Pesquisa normal <code translate="no">L0_RERANK</code> e <code translate="no">L2_RERANK</code>, incluindo <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> stage</td><td style="text-align:left">Milvus v3.0.1</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.1</td></tr>
-<tr><td style="text-align:left">Pesquisa híbrida <code translate="no">merge</code> ao nível superior <code translate="no">L2_RERANK</code> e por subpesquisa <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td><td style="text-align:left"><code translate="no">pymilvus</code> v3.0.3</td></tr>
+<tr><td style="text-align:left">Pesquisa normal <code translate="no">L0_RERANK</code> e <code translate="no">L2_RERANK</code>, incluindo <code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
+<tr><td style="text-align:left"><code translate="no">L1_RERANK</code> fase</td><td style="text-align:left">Milvus v3.0.1</td></tr>
+<tr><td style="text-align:left">Pesquisa híbrida <code translate="no">merge</code> ao nível superior <code translate="no">L2_RERANK</code> e por subpesquisa <code translate="no">L0_RERANK</code> / <code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">Anatomia de uma cadeia de funções<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -122,7 +122,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilize ` <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> ` como o <strong>primeiro e único</strong> operador de fusão numa cadeia de nível superior ` <code translate="no">L2_RERANK</code> ` para <a href="/docs/pt/multi-vector-search.md">pesquisa híbrida</a>. ` <code translate="no">merge</code> ` funde conjuntos de candidatos de todas as sub-pesquisas ` <code translate="no">AnnSearchRequest</code> `, elimina duplicados com base na identidade dos candidatos, calcula o ` <code translate="no">$score</code>` fundido inicial e passa um conjunto de candidatos unificado para os operadores subsequentes ` <code translate="no">map</code>`, ` <code translate="no">sort</code>` e ` <code translate="no">limit</code> `.</p>
+    </button></h3><p>Utilize ` <code translate="no">merge(strategy, *, weights=None, norm_score=None, k=None)</code> ` como o <strong>primeiro e único</strong> operador de fusão numa cadeia de nível superior ` <code translate="no">L2_RERANK</code> ` para <a href="/docs/pt/multi-vector-search.md">pesquisa híbrida</a>. ` <code translate="no">merge</code> ` funde conjuntos de candidatos de todas as sub-pesquisas ` <code translate="no">AnnSearchRequest</code> `, elimina duplicados com base na identidade do candidato, calcula o ` <code translate="no">$score</code>` fundido inicial e passa um conjunto de candidatos unificado para os operadores subsequentes ` <code translate="no">map</code>`, ` <code translate="no">sort</code>` e ` <code translate="no">limit</code> `.</p>
 <p>O excerto estrutural abaixo mostra uma cadeia L2 híbrida de nível superior que começa com <code translate="no">merge</code>, juntamente com uma cadeia <code translate="no">L0_RERANK</code> opcional por sub-pesquisa num <code translate="no">AnnSearchRequest</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -158,7 +158,7 @@ results = client.hybrid_search(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Obrigatório <code translate="no">weights</code> (um valor de tipo float em <code translate="no">[0, 1]</code> por sub-pesquisa), opcional <code translate="no">norm_score</code> (o valor predefinido é <code translate="no">True</code> no PyMilvus; <code translate="no">false</code> no servidor, se omitido)</td><td style="text-align:left">Combinação linear ponderada das pontuações das sub-pesquisas. Rejeita <code translate="no">k</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left"><code translate="no">norm_score</code> opcional (por predefinição, <code translate="no">True</code> no PyMilvus; <code translate="no">false</code> no servidor, se omitido)</td><td style="text-align:left">Mantém a pontuação máxima entre as sub-pesquisas. Rejeita <code translate="no">weights</code> e <code translate="no">k</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">Opcional <code translate="no">norm_score</code> (por predefinição, <code translate="no">True</code> no PyMilvus; <code translate="no">false</code> no servidor, se omitido)</td><td style="text-align:left">Soma as pontuações das sub-pesquisas. Rejeita <code translate="no">weights</code> e <code translate="no">k</code>.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Opcional <code translate="no">norm_score</code> (por predefinição, <code translate="no">True</code> no PyMilvus; <code translate="no">false</code> no servidor, se omitido)</td><td style="text-align:left">Calcula a média das pontuações das sub-pesquisas que corresponderam ao candidato. Rejeita <code translate="no">weights</code> e <code translate="no">k</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">Opcional <code translate="no">norm_score</code> (por predefinição, <code translate="no">True</code> no PyMilvus; <code translate="no">false</code> no servidor, se omitido)</td><td style="text-align:left">Calcula a média das pontuações nas sub-pesquisas que corresponderam ao candidato. Rejeita <code translate="no">weights</code> e <code translate="no">k</code>.</td></tr>
 </tbody>
 </table>
 <p>Restrições para <code translate="no">merge</code>:</p>
@@ -212,7 +212,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;$score&quot;</code></td><td style="text-align:left">Substitui o campo de sistema atual do candidato « <code translate="no">$score</code> » para cálculos subsequentes, ordenação e pontuação da resposta.</td></tr>
 </tbody>
 </table>
-<p>Entre os campos do sistema, apenas <code translate="no">$score</code> é gravável; <code translate="no">$id</code> é de leitura única, e a gravação de qualquer outro nome de sistema com o prefixo <code translate="no">$</code> é rejeitada.</p>
+<p>Entre os campos do sistema, apenas <code translate="no">$score</code> é gravável; <code translate="no">$id</code> é de leitura apenas, e a gravação de qualquer outro nome de sistema com o prefixo <code translate="no">$</code> é rejeitada.</p>
 <h3 id="sort" class="common-anchor-header"><code translate="no">sort</code><button data-href="#sort" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -240,12 +240,12 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><th style="text-align:left">Parâmetro</th><th style="text-align:left">Finalidade</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">Chave de ordenação principal como um nome de campo ou referência <code translate="no">col(...)</code> a um campo de coleção existente, campo do sistema ou variável intermédia.</td></tr>
+<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">Chave de ordenação principal como nome de campo ou referência <code translate="no">col(...)</code> a um campo de coleção existente, campo do sistema ou variável intermédia.</td></tr>
 <tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">Direção de ordenação primária: « <code translate="no">True</code> » (predefinição) coloca os valores maiores em primeiro lugar; « <code translate="no">False</code> » coloca os valores menores em primeiro lugar.</td></tr>
 <tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">Chave secundária opcional (nome de campo ou <code translate="no">col(...)</code>) utilizada quando os valores primários são iguais. Ordena sempre por ordem crescente.</td></tr>
 </tbody>
 </table>
-<p>Escolha « <code translate="no">desc</code> » consoante se consideram melhores os valores mais altos ou mais baixos — consulte <a href="/docs/pt/metric.md">«Tipos de métricas»</a> para as pontuações originais da pesquisa vetorial, ou faça corresponder a polaridade da sua pontuação reescrita após « <code translate="no">map</code> ». « <code translate="no">sort</code> » aceita referências a campos em vez de expressões de cálculo; calcule primeiro os valores derivados num « <code translate="no">map</code> » anterior.</p>
+<p>Escolha « <code translate="no">desc</code> » consoante se consideram melhores os valores mais altos ou mais baixos — consulte <a href="/docs/pt/metric.md">«Tipos de métricas»</a> para as pontuações originais da pesquisa por vetor, ou faça corresponder a polaridade da sua pontuação reescrita após « <code translate="no">map</code> ». « <code translate="no">sort</code> » aceita referências a campos em vez de expressões de cálculo; calcule primeiro os valores derivados num « <code translate="no">map</code> » anterior.</p>
 <h3 id="limit" class="common-anchor-header"><code translate="no">limit</code><button data-href="#limit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -381,7 +381,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">Multiplica cada valor de entrada pelo seu peso correspondente no « <code translate="no">weights</code> » e soma os produtos.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> É obrigatório quando se utiliza o modo « <code translate="no">mode=&quot;weighted&quot;</code> » (com um peso numérico por entrada, na ordem correspondente) e é rejeitado em todos os outros modos. Os pesos expressam a importância relativa sem normalizar os intervalos de entrada — consulte <a href="/docs/pt/metric.md">«Tipos de métricas»</a> para obter informações sobre a semântica das pontuações de distância e semelhança.</p>
+<p><code translate="no">weights</code> É obrigatório quando se utiliza o modo « <code translate="no">mode=&quot;weighted&quot;</code> » (com um peso numérico por entrada, na ordem correspondente) e rejeitado em todos os outros modos. Os pesos expressam a importância relativa sem normalizar os intervalos de entrada — consulte <a href="/docs/pt/metric.md">«Tipos de métricas»</a> para a semântica das pontuações de distância e semelhança.</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -480,7 +480,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tbody>
 <tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">Sim</td><td style="text-align:left">Uma ou mais entradas de características numéricas posicionais <code translate="no">col(...)</code> que correspondam ao número e à ordem das características do modelo UBJ treinado. Não são suportados argumentos literais.</td></tr>
 <tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">Sim</td><td style="text-align:left">Nome não vazio do recurso de ficheiro registado que aponta para o modelo UBJ XGBoost.</td></tr>
-<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">Não</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (aplica transformações de objetivo do modelo suportadas, como sigmoide para <code translate="no">binary:logistic</code>, por predefinição) ou <code translate="no">&quot;raw&quot;</code> (retorna a margem da árvore em bruto).</td></tr>
+<tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">Não</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (aplica transformações de objetivo do modelo suportadas, como sigmoide para <code translate="no">binary:logistic</code>, por predefinição) ou <code translate="no">&quot;raw&quot;</code> (retorna a margem bruta da árvore).</td></tr>
 </tbody>
 </table>
 <p><code translate="no">fn.xgboost</code> não está disponível no L2 porque o Proxy não sincroniza recursos de ficheiro.</p>
@@ -499,7 +499,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A etapa declarada controla quais os operadores e expressões permitidos, qual o âmbito de candidatos que a cadeia vê e se o Milvus aplica operações finais automáticas. Para orientação conceptual sobre a escolha entre L0, L1 e L2, consulte <a href="/docs/pt/function-chain-overview.md">a Visão Geral da Cadeia de Funções</a>.</p>
+    </button></h2><p>A etapa declarada controla quais operadores e expressões são permitidos, qual o âmbito de candidatos que a cadeia vê e se o Milvus aplica operações finais automáticas. Para orientação conceptual sobre a escolha entre L0, L1 e L2, consulte <a href="/docs/pt/function-chain-overview.md">a Visão Geral da Cadeia de Funções</a>.</p>
 <h3 id="Stage-capability-matrix" class="common-anchor-header">Matriz de capacidades dos estágios<button data-href="#Stage-capability-matrix" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -525,8 +525,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left">Pesquisa normal</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">Ordenação automática por <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC após todas as operações L1.</td></tr>
 <tr><td style="text-align:left">Pesquisa normal</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">Sem ordenação automática por <code translate="no">sort</code> ou <code translate="no">limit</code>.</td></tr>
 <tr><td style="text-align:left">Pesquisa híbrida (por <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Ordenação automática por « <code translate="no">$score</code> » DESC, « <code translate="no">$id</code> » ASC dentro dessa sub-pesquisa.</td></tr>
-<tr><td style="text-align:left">Pesquisa híbrida (conforme <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">Ordenação automática por <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC dentro dessa sub-pesquisa.</td></tr>
-<tr><td style="text-align:left">Pesquisa híbrida (nível superior <code translate="no">hybrid_search</code>)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (obrigatória em primeiro lugar), seguida de <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">Não há « <code translate="no">sort</code> » automático após operações do utilizador; se não for especificado um « <code translate="no">limit</code> » de nível 2, aplica-se o pedido híbrido <code translate="no">limit</code> e <code translate="no">offset</code>.</td></tr>
+<tr><td style="text-align:left">Pesquisa híbrida (conforme <code translate="no">AnnSearchRequest</code>)</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">Ordenação automática por <code translate="no">$score</code> DESC, <code translate="no">$id</code> ASC dentro dessa subpesquisa.</td></tr>
+<tr><td style="text-align:left">Pesquisa híbrida ( <code translate="no">hybrid_search</code> de nível superior)</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">merge</code> (obrigatória em primeiro lugar), seguida de <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">Não há « <code translate="no">sort</code> » automático após operações do utilizador; se não for especificado um « <code translate="no">limit</code> » de nível 2, aplica-se o pedido híbrido <code translate="no">limit</code> e <code translate="no">offset</code>.</td></tr>
 </tbody>
 </table>
 <h3 id="Execution-details-by-stage" class="common-anchor-header">Detalhes de execução por fase<button data-href="#Execution-details-by-stage" class="anchor-icon" translate="no">
@@ -545,7 +545,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: Executa-se por segmento dentro de cada QueryNode antes da redução local do segmento. Como o Milvus ordena automaticamente os candidatos de cada segmento por <code translate="no">$score</code> em ordem decrescente (desempate por <code translate="no">$id</code> em ordem crescente) após o L0, a reescrita de <code translate="no">$score</code> altera quais candidatos sobrevivem à redução do segmento. <code translate="no">sort</code> e <code translate="no">limit</code> são rejeitados no L0.</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: Executa-se por segmento dentro de cada QueryNode antes da redução local do segmento. Como o Milvus ordena automaticamente os candidatos de cada segmento por <code translate="no">$score</code> em ordem decrescente (desempate por <code translate="no">$id</code> em ordem crescente) após o L0, reescrever <code translate="no">$score</code> altera quais candidatos sobrevivem à redução do segmento. <code translate="no">sort</code> e <code translate="no">limit</code> são rejeitados no L0.</li>
 <li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: É executado em cada QueryNode após a redução de segmentos local e antes de devolver os candidatos a montante. As funções definidas pelo utilizador <code translate="no">sort</code> e <code translate="no">limit</code> são executadas localmente nesse QueryNode — os candidatos removidos por um <code translate="no">limit</code> de L1 não podem chegar à redução a montante ou a L2 — e o Milvus normaliza então os candidatos sobreviventes por ordem descendente de <code translate="no">$score</code> e ascendente de <code translate="no">$id</code> antes de os devolver a montante.</li>
 <li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: Executa-se no Proxy após a redução entre QueryNodes (e após <code translate="no">merge</code> na pesquisa híbrida). Na pesquisa normal, o Milvus não acrescenta um <code translate="no">sort</code> ou <code translate="no">limit</code> implícito; adicione explicitamente <code translate="no">sort</code> após reescrever <code translate="no">$score</code> para que a pontuação reescrita determine a ordem da resposta.</li>
 </ul>
@@ -565,7 +565,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Consulte as seguintes regras ao nível do pedido ao combinar a Cadeia de Funções com outras funcionalidades de pesquisa:</p>
+    </button></h2><p>Consulte as seguintes regras ao nível da solicitação ao combinar a Cadeia de Funções com outras funcionalidades de pesquisa:</p>
 <table>
 <thead>
 <tr><th style="text-align:left">Funcionalidade ou configuração</th><th style="text-align:left">Compatibilidade com a Cadeia de Funções</th></tr>
@@ -574,7 +574,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">ranker</code> / <code translate="no">function_score</code> (pesquisa normal)</td><td style="text-align:left"><strong>Não é compatível.</strong> A pesquisa normal rejeita pedidos que passem tanto pelo <code translate="no">function_chains</code> como pelo <code translate="no">ranker</code> (<code translate="no">function_score</code>).</td></tr>
 <tr><td style="text-align:left"><code translate="no">ranker</code> e <code translate="no">function_score</code> legados (pesquisa híbrida)</td><td style="text-align:left"><strong>Mutualmente exclusivos ao nível superior.</strong> O <code translate="no">function_chains</code> ao nível superior não pode ser combinado com um <code translate="no">ranker</code> ou <code translate="no">function_score</code> de formato antigo. As cadeias L0/L1 por sub-pesquisa podem coexistir com um <code translate="no">ranker</code> de formato antigo ao nível superior ou um <code translate="no">function_chains</code> de nível L2 ao nível superior, mas não com um <code translate="no">function_score</code> ao nível superior.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/pt/with-iterators.md">Iteradores de pesquisa</a></td><td style="text-align:left"><strong>Não compatível.</strong> A Function Chain não pode ser utilizada com iteradores de pesquisa (<code translate="no">SearchIteratorV2</code>).</td></tr>
-<tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>Não é compatível.</strong> Os pedidos não podem especificar simultaneamente <code translate="no">order_by</code> e <code translate="no">function_chains</code>.</td></tr>
+<tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>Não é compatível.</strong> As solicitações não podem especificar simultaneamente <code translate="no">order_by</code> e <code translate="no">function_chains</code>.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/pt/search-aggregation.md">Agregação de pesquisa</a></td><td style="text-align:left"><strong>L1 não é compatível.</strong> As cadeias de <code translate="no">L1_RERANK</code> não podem ser utilizadas com <code translate="no">search_aggregation</code>.</td></tr>
 <tr><td style="text-align:left"><a href="/docs/pt/grouping-search.md">Pesquisa agrupada</a> (<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>Suportada.</strong> Na pesquisa normal, as cadeias L1 e L2 aceitam <code translate="no">group_by_field</code>. Na pesquisa híbrida, o <code translate="no">group_by_field</code> ao nível do pedido é executado em cada subpesquisa, enquanto a cadeia L2 de nível superior é responsável pela ordenação e modelagem finais após <code translate="no">merge</code>.</td></tr>
 <tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>Independente.</strong> O Milvus recupera automaticamente os campos da coleção referenciados pela cadeia sem os adicionar à resposta; apenas os campos listados em <code translate="no">output_fields</code> aparecem em cada entidade devolvida. Consulte <a href="/docs/pt/function-chain-overview.md">a Visão Geral da Cadeia de Funções</a> para conhecer o fluxo de projeção de entrada versus saída.</td></tr>

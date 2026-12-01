@@ -66,6 +66,23 @@ beta: Milvus 3.0.x
 </table>
 <p>A criação de um instantâneo demora normalmente milésimos de segundo, e a sua restauração demora entre segundos e minutos, dependendo do volume de dados.</p>
 <p>Para mais detalhes sobre os limites e restrições dos instantâneos, bem como o seu impacto no sistema, consulte <a href="/docs/pt/snapshots.md">Instantâneos</a>.</p>
+<h2 id="Cross-cluster-snapshot-transfer" class="common-anchor-header">Transferência de instantâneos entre clusters<button data-href="#Cross-cluster-snapshot-transfer" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Um manifesto de instantâneo reside no mesmo armazenamento de objetos que a sua coleção de origem e não pode ser lido diretamente por outro cluster. Para mover dados de instantâneos entre clusters, exporte-os primeiro: a exportação copia o instantâneo, juntamente com todos os ficheiros a que faz referência, para um pacote autónomo num caminho de armazenamento de objetos. Assim que o armazenamento exportado estiver acessível a partir do cluster de destino, restaure o pacote nesse local através do URI dos seus metadados para recriar a coleção.</p>
+<p>Para as APIs de exportação e restauração externa, consulte <a href="/docs/pt/manage-snapshots.md">«Gerir instantâneos</a>».</p>
 <h2 id="Data-processing-with-external-collections" class="common-anchor-header">Processamento de dados com coleções externas<button data-href="#Data-processing-with-external-collections" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -81,7 +98,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Os instantâneos podem fornecer fontes estáveis e pontuais para cargas de trabalho analíticas ou de validação. Para instantâneos do Milvus, utilize o formato de coleção externa « <code translate="no">milvus-table</code> » em vez de ler os ficheiros de instantâneo diretamente como entrada genérica do Spark. Um instantâneo do Milvus armazena metadados da coleção, manifestos de segmentos, registos de eliminação e estatísticas de chave primária; por isso, o Milvus necessita do JSON de metadados do instantâneo e do leitor « <code translate="no">milvus-table</code> » para preservar o esquema correto e a semântica de eliminação.</p>
+    </button></h2><p>Os instantâneos podem fornecer fontes estáveis e pontuais para cargas de trabalho analíticas ou de validação. Para instantâneos do Milvus, utilize o formato de coleção externa « <code translate="no">milvus-table</code> » em vez de ler os ficheiros de instantâneo diretamente como entrada genérica do Spark. Um instantâneo do Milvus armazena metadados da coleção, manifestos de segmentos, registos de eliminação e estatísticas de chave primária; por isso, o Milvus necessita do JSON de metadados do instantâneo e do leitor <code translate="no">milvus-table</code> para preservar o esquema correto e a semântica de eliminação.</p>
 <p>Este fluxo de trabalho cria uma coleção externa pesquisável a partir dos dados do instantâneo. Os dados da coluna principal continuam a ser referenciados a partir da fonte do instantâneo, e a atualização mapeia os manifestos do StorageV3 de origem para segmentos externos de destino.</p>
 <h3 id="Step-1-Get-the-snapshot-metadata-path" class="common-anchor-header">Passo 1: Obter o caminho dos metadados do instantâneo<button data-href="#Step-1-Get-the-snapshot-metadata-path" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -108,8 +125,7 @@ client = MilvusClient(
 
 snapshot_info = client.describe_snapshot(
     snapshot_name=<span class="hljs-string">&quot;analytics_snapshot_20260321&quot;</span>,
-    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
-    include_collection_info=<span class="hljs-literal">True</span>
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>
 )
 
 external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs-subst">{snapshot_info.s3_location}</span>&quot;</span>
@@ -130,6 +146,13 @@ external_source = <span class="hljs-string">f&quot;s3://bucket/<span class="hljs
         ></path>
       </svg>
     </button></h3><p>Crie uma coleção externa cujo esquema corresponda à coleção de origem do instantâneo. Defina « <code translate="no">external_spec.format</code> » como « <code translate="no">&quot;milvus-table&quot;</code> » e defina « <code translate="no">external_field</code> » de cada campo de dados de destino como o nome do campo de origem correspondente.</p>
+<div class="alert note">
+<p>A partir do Milvus 3.0.7, o esquema externo também pode incluir campos StructArray e o campo dinâmico:</p>
+<ul>
+<li>Um campo StructArray é mapeado para um Struct do instantâneo de origem através do seu <code translate="no">external_field</code>. A definição pai deve corresponder ao esquema do instantâneo de origem, enquanto os subcampos selecionados podem ser um subconjunto dos filhos da origem. Para mais detalhes, consulte <a href="/docs/pt/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">«Utilizar um campo StructArray numa coleção externa</a>».</li>
+<li>Ative o campo dinâmico na coleção externa quando o instantâneo de origem também o ativar. O Milvus mapeia automaticamente a coluna dinâmica oculta do instantâneo, pelo que não deve declarar o campo « <code translate="no">$meta</code> » manualmente.</li>
+</ul>
+</div>
 <pre><code translate="no" class="language-python">schema = client.create_schema(
     external_source=external_source,
     external_spec=<span class="hljs-string">&quot;&quot;&quot;{

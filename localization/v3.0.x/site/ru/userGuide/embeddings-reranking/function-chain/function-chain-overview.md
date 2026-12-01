@@ -1,13 +1,13 @@
 ---
 id: function-chain-overview.md
-title: Обзор цепочки функцийCompatible with Milvus 3.0.x
+title: Обзор цепочки функцийCompatible with Milvus 3.0.0+
 summary: >-
   Узнайте, как Function Chain определяет упорядоченные конвейеры
   переранжирования с учетом этапов на уровнях L0, L1 и L2 для поиска и
   гибридного поиска.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Обзор цепочки функций<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Обзор цепочки функций<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,11 +38,11 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Рассмотрим приложение для поиска контента. Векторный поиск ранжирует статьи по семантическому сходству, но одно только сходство редко отражает полную политику ранжирования. Приложению может также потребоваться отдавать предпочтение свежим статьям и контенту, который читатели сочли популярным.</p>
+    </button></h2><p>Рассмотрим приложение для поиска контента. Векторный поиск ранжирует статьи по семантическому сходству, но одно только сходство редко отражает всю политику ранжирования. Приложению может также потребоваться отдавать предпочтение свежим статьям и контенту, который читатели сочли популярным.</p>
 <p>Эта политика ранжирования не сводится к одному вычислению: каждый шаг зависит от значений, полученных на предыдущих этапах. Функциональная цепочка моделирует эту зависимость в виде упорядоченного конвейера:</p>
 <ol>
 <li>Преобразование времени публикации каждой статьи в оценку актуальности.</li>
-<li>Объедините векторное сходство, актуальность и нормализованную популярность в один рейтинг.</li>
+<li>Объедините векторное сходство, свежесть и нормализованную популярность в один рейтинг.</li>
 <li>Отсортируйте кандидаты по суммарному баллу.</li>
 <li>Сохраните лучшие кандидаты.</li>
 </ol>
@@ -88,7 +88,7 @@ beta: Milvus 3.0.x
 <ul>
 <li><strong>Системные поля</strong>: Milvus предоставляет первичный ключ в поле « <code translate="no">$id</code> » (только для чтения) и начальный результат векторного поиска в поле « <code translate="no">$score</code> » (доступно для чтения и записи).</li>
 <li><strong>Поля ввода коллекции</strong>: Milvus автоматически извлекает любые поля коллекции, на которые ссылаются выражения цепочки — в данном случае <code translate="no">published_at</code> и <code translate="no">popularity</code>.</li>
-<li><strong>Производные сигналы</strong>: <code translate="no">published_at</code> — это значение из <code translate="no">TIMESTAMPTZ</code>, представляющее абсолютное время, а не сопоставимый сигнал ранжирования, поэтому цепочка преобразует его в числовой балл. Напротив, <code translate="no">popularity</code> уже содержит заранее вычисленный балл (чем выше, тем лучше), нормированный по <code translate="no">[0, 1]</code>, поэтому цепочка использует его напрямую.</li>
+<li><strong>Производные сигналы</strong>: <code translate="no">published_at</code> — это значение из <code translate="no">TIMESTAMPTZ</code>, представляющее абсолютное время, а не сравниваемый сигнал ранжирования, поэтому цепочка преобразует его в числовой балл. Напротив, <code translate="no">popularity</code> уже содержит заранее вычисленный балл (чем выше, тем лучше), нормированный по <code translate="no">[0, 1]</code>, поэтому цепочка использует его напрямую.</li>
 </ul>
 <h3 id="Step-by-step-execution" class="common-anchor-header">Пошаговое выполнение<button data-href="#Step-by-step-execution" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -105,7 +105,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Каждый оператор преобразует набор кандидатов и передаёт обновлённые кандидаты следующему оператору. На диаграмме показан путь тех же пяти кандидатов через четыре оператора:</p>
+    </button></h3><p>Каждый оператор преобразует набор кандидатов и передаёт обновлённые кандидаты следующему оператору. На схеме показан путь тех же пяти кандидатов через четыре оператора:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/function-chain-flow.png" alt="Step-by-step candidate flow through map, sort, and limit" class="doc-image" id="step-by-step-candidate-flow-through-map,-sort,-and-limit" /> 
@@ -192,7 +192,7 @@ beta: Milvus 3.0.x
 <li><strong>L0 и L1 сортируются автоматически; L2 — нет</strong>: после завершения цепочки L0 или L1 Milvus автоматически упорядочивает оставшиеся кандидаты по убыванию значения <code translate="no">$score</code> (с использованием <code translate="no">$id</code> в порядке возрастания в качестве критерия при равенстве) для последующей редукции. На этапе L2 перезапись <code translate="no">$score</code> не изменяет порядок результатов, если вы не добавите явный <code translate="no">sort</code>.</li>
 <li><strong>Обычный поиск против гибридного поиска</strong>: при обычном поиске L0, L1 и L2 все присоединяются к одному запросу на поиск. При <a href="/docs/ru/multi-vector-search.md">гибридном поиске</a> каждый подпоиск может опционально запускать свою собственную цепочку L0 или L1 перед слиянием, в то время как одна цепочка L2 верхнего уровня начинается с <code translate="no">merge</code> для слияния подпоисков и применения окончательного переранжирования.</li>
 </ul>
-<p>Цепочку функций нельзя объединять в одном запросе с устаревшими модулями переранжирования (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/ru/with-iterators.md">итераторами поиска</a> или <code translate="no">order_by</code>. Точные списки разрешенных операторов, требования к версиям и ограничения совместимости см. <a href="/docs/ru/function-chain-reference.md">в справочнике по цепочкам функций</a>.</p>
+<p>Цепочку функций нельзя объединять в одном запросе с устаревшими модулями переранжирования (<code translate="no">ranker</code> / <code translate="no">function_score</code>), <a href="/docs/ru/with-iterators.md">итераторами поиска</a> или <code translate="no">order_by</code>. Точные списки разрешенных операторов, требования к версиям и ограничения совместимости см. в <a href="/docs/ru/function-chain-reference.md">Справочнике по цепочкам функций</a>.</p>
 <h2 id="Next-steps" class="common-anchor-header">Следующие шаги<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -210,6 +210,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Следуйте <a href="/docs/ru/get-started-with-function-chain.md">инструкциям в</a> разделе <a href="/docs/ru/get-started-with-function-chain.md">«Начало работы с Function Chain»</a>, чтобы создать и запустить пример ранжирования статей от начала до конца.</li>
-<li>Ознакомьтесь со <a href="/docs/ru/function-chain-reference.md">справочником по цепочке функций</a>, чтобы узнать обо всех поддерживаемых этапах, операторах (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), встроенных выражениях (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), минимальных версиях и правилах совместимости.</li>
-<li>Сравните с автономными системами переранжирования в <a href="/docs/ru/decay-ranker-overview.md">обзорах «Decay Ranker</a> » и <a href="/docs/ru/model-ranker-overview.md">«Model Ranker</a>».</li>
+<li>Объединяйте и переранжируйте многовекторные запросы в <a href="/docs/ru/rerank-hybrid-search-with-function-chain.md">гибридном поиске с переранжированием с помощью цепочки функций</a>.</li>
+<li>Оценивайте табличные признаки на QueryNode в <a href="/docs/ru/rerank-with-xgboost.md">Rerank с помощью XGBoost</a>.</li>
+<li>Сравните подходы и преобразуйте существующие алгоритмы ранжирования в разделе <a href="/docs/ru/choose-between-function-chain-and-rerank-functions.md">«Выбор между цепочкой функций и функциями Rerank</a>».</li>
+<li>Ознакомьтесь <a href="/docs/ru/function-chain-reference.md">со справочником Function Chain</a>, чтобы узнать обо всех поддерживаемых этапах, операторах (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), встроенных выражениях (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), минимальных версиях и правилах совместимости.</li>
 </ul>

@@ -83,8 +83,8 @@ beta: Milvus 3.0.x
 <li>Eliminar las instantáneas antiguas con regularidad para ahorrar espacio de almacenamiento.</li>
 <li>Utilizar nombres y descripciones descriptivos para futuras consultas.</li>
 <li>Verifique siempre los resultados de la creación y la restauración de instantáneas.</li>
-<li>Realizar un seguimiento de las marcas de tiempo de creación de las instantáneas y del uso del almacenamiento para la supervisión y la resolución de problemas.</li>
-<li>Almacenar los ID de los trabajos de restauración para la supervisión y la resolución de problemas.</li>
+<li>Realice un seguimiento de las marcas de tiempo de creación de las instantáneas y del uso del almacenamiento para la supervisión y la resolución de problemas.</li>
+<li>Almacenar los ID de las tareas de restauración para la supervisión y la resolución de problemas.</li>
 </ul>
 <h2 id="Limits-and-restrictions" class="common-anchor-header">Límites y restricciones<button data-href="#Limits-and-restrictions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -103,10 +103,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Las instantáneas se vuelven inmutables tras su creación.</li>
-<li>Solo se puede restaurar una instantánea en una nueva colección dentro del mismo clúster que la original.</li>
+<li>Una instantánea solo se puede restaurar en una nueva colección que aún no exista. Dentro de un clúster, una instantánea solo se restaura junto a su almacenamiento de origen; para trasladar una instantánea a otro almacenamiento o a otro clúster, primero hay que exportarla y, a continuación, restaurar el paquete exportado (consulte <a href="/docs/es/manage-snapshots.md">«Gestionar instantáneas»</a>).</li>
 <li>Las colecciones restauradas conservan el mismo esquema, número de fragmentos y número de particiones.</li>
 <li>Los datos históricos restaurados pueden entrar en conflicto con las políticas de TTL. Se recomienda desactivar el TTL o ajustar la configuración del TTL antes de crear instantáneas.</li>
-<li>Para utilizar una instantánea como fuente externa de « <code translate="no">milvus-table</code> », la instantánea de origen debe proceder de una colección normal de Milvus en StorageV3. Las instantáneas de colecciones externas no son compatibles como fuentes de « <code translate="no">milvus-table</code> ».</li>
+<li>Para utilizar una instantánea como fuente externa de « <code translate="no">milvus-table</code> », la instantánea de origen debe proceder de una colección normal de StorageV3 de Milvus. Las instantáneas de colecciones externas no son compatibles como fuentes de « <code translate="no">milvus-table</code> ».</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">Más información<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -124,7 +124,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/es/manage-snapshots.md">Gestionar instantáneas</a>: crear, listar, describir, fijar, restaurar y eliminar instantáneas.</li>
+<li><a href="/docs/es/manage-snapshots.md">Gestionar instantáneas</a>: crear, listar, describir, fijar, restaurar, exportar y eliminar instantáneas.</li>
 <li><a href="/docs/es/snapshot-use-cases.md">Casos de uso de instantáneas</a>: patrones y flujos de trabajo habituales.</li>
 <li><a href="/docs/es/milvus_backup_overview.md">Copia de seguridad de Milvus</a>: copia de seguridad a largo plazo y restauración entre clústeres.</li>
 </ul>

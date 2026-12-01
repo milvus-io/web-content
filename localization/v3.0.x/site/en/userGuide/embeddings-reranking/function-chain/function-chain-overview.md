@@ -4,9 +4,9 @@ title: Function Chain Overview
 summary: >-
   Learn how Function Chain defines ordered, stage-aware rerank pipelines across
   L0, L1, and L2 for search and hybrid search.
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
-<h1 id="Function-Chain-Overview" class="common-anchor-header">Function Chain Overview<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
+<h1 id="Function-Chain-Overview" class="common-anchor-header">Function Chain Overview<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Function-Chain-Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -209,6 +209,8 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>Follow <a href="/docs/get-started-with-function-chain.md">Get Started with Function Chain</a> to build and run the article-ranking example end to end.</li>
+<li>Fuse and rerank multi-vector queries in <a href="/docs/rerank-hybrid-search-with-function-chain.md">Rerank Hybrid Search with Function Chain</a>.</li>
+<li>Score tabular features on QueryNode in <a href="/docs/rerank-with-xgboost.md">Rerank with XGBoost</a>.</li>
+<li>Compare approaches and convert existing rankers in <a href="/docs/choose-between-function-chain-and-rerank-functions.md">Choose Between Function Chain and Rerank Functions</a>.</li>
 <li>Consult <a href="/docs/function-chain-reference.md">Function Chain Reference</a> for all supported stages, operators (<code translate="no">merge</code>, <code translate="no">map</code>, <code translate="no">sort</code>, <code translate="no">limit</code>), built-in expressions (<code translate="no">decay</code>, <code translate="no">num_combine</code>, <code translate="no">round_decimal</code>, <code translate="no">rerank_model</code>, <code translate="no">xgboost</code>), minimum versions, and compatibility rules.</li>
-<li>Compare with standalone rerankers in <a href="/docs/decay-ranker-overview.md">Decay Ranker Overview</a> and <a href="/docs/model-ranker-overview.md">Model Ranker Overview</a>.</li>
 </ul>

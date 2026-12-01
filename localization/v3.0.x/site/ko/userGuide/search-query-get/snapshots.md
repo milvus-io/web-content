@@ -20,7 +20,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h1><p>스냅샷은 Milvus 컬렉션의 특정 시점 이미지를 말합니다. 스냅샷은 특정 타임스탬프 시점의 컬렉션 상태를 캡처하며, 효율적인 저장 및 복원을 위해 스키마, 인덱스, 벡터 데이터 파일(binlog)과 같은 메타데이터 및 매니페스트 파일만 저장합니다.</p>
-<p>스냅샷은 백업을 대체할 수 없습니다. 스냅샷은 생성 및 복원이 빠르기 때문에 신속한 롤백, 버전 관리, 테스트(<strong>수일에서 수주</strong>)와 같은 단기적인 용도에 적합합니다. 반면 백업은 장기적인 재해 복구(<strong>수주에서 수년</strong>) 및 전체 스토리지 장애에 대한 더 나은 보호를 위해 별도로 저장되는 독립적이고 완전한 복사본입니다.</p>
+<p>스냅샷은 백업을 대체할 수 없습니다. 스냅샷은 생성 및 복원이 빠르기 때문에 신속한 롤백, 버전 관리, 테스트(<strong>수일에서 수주</strong>)와 같은 단기적인 용도에 적합합니다. 반면, 백업은 장기적인 재해 복구(<strong>수주에서 수년</strong>) 및 전체 스토리지 장애에 대한 더 나은 보호를 위해 별도로 저장되는 독립적이고 완전한 복사본입니다.</p>
 <p>백업을 생성하려면 <a href="/docs/ko/milvus_backup_overview.md">Milvus 백업을</a> 참조하십시오.</p>
 <h2 id="Snapshot-anatomy" class="common-anchor-header">스냅샷 구조<button data-href="#Snapshot-anatomy" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -60,7 +60,7 @@ beta: Milvus 3.0.x
         ├── {segment_id_2}.avro
         └── ...
 <button class="copy-code-btn"></button></code></pre>
-<p>스냅샷 생성은 일반적으로 밀리초 정도 소요되며, 복원은 데이터 양에 따라 몇 초에서 몇 분 정도 걸립니다.</p>
+<p>스냅샷 생성은 일반적으로 밀리초 단위로 소요되며, 복원은 데이터 양에 따라 몇 초에서 몇 분 정도 걸립니다.</p>
 <h2 id="Storage-impacts-and-considerations" class="common-anchor-header">저장소에 미치는 영향 및 고려 사항<button data-href="#Storage-impacts-and-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -101,10 +101,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>스냅샷은 생성 후 변경할 수 없게 됩니다.</li>
-<li>스냅샷은 원본과 동일한 클러스터 내의 새 컬렉션으로만 복원할 수 있습니다.</li>
+<li>스냅샷은 아직 존재하지 않는 새 컬렉션으로만 복원할 수 있습니다. 클러스터 내에서 스냅샷은 소스 스토리지와 동일한 위치로만 복원됩니다. 스냅샷을 다른 스토리지나 다른 클러스터로 이동하려면 먼저 스냅샷을 내보낸 다음 내보낸 번들을 복원해야 합니다( <a href="/docs/ko/manage-snapshots.md">스냅샷 관리</a> 참조).</li>
 <li>복원된 컬렉션은 동일한 스키마, 샤드 수 및 파티션 수를 유지합니다.</li>
 <li>복원된 과거 데이터는 TTL 정책과 충돌할 수 있습니다. 스냅샷을 생성하기 전에 TTL을 비활성화하거나 TTL 설정을 조정하는 것이 좋습니다.</li>
-<li>스냅샷을 <code translate="no">milvus-table</code> 의 외부 소스로 사용하려면, 소스 스냅샷이 일반 StorageV3 Milvus 컬렉션에서 가져온 것이어야 합니다. 외부 컬렉션의 스냅샷은 <code translate="no">milvus-table</code> 의 소스로 지원되지 않습니다.</li>
+<li>스냅샷을 ‘ <code translate="no">milvus-table</code> ’의 외부 소스로 사용하려면, 소스 스냅샷이 일반 StorageV3 Milvus 컬렉션에서 생성된 것이어야 합니다. 외부 컬렉션의 스냅샷은 ‘ <code translate="no">milvus-table</code> ’ 소스로 지원되지 않습니다.</li>
 </ul>
 <h2 id="Further-readings" class="common-anchor-header">추가 정보<button data-href="#Further-readings" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -122,7 +122,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h2><ul>
-<li><a href="/docs/ko/manage-snapshots.md">스냅샷 관리</a> — 스냅샷 생성, 나열, 설명, 고정, 복원 및 삭제.</li>
+<li><a href="/docs/ko/manage-snapshots.md">스냅샷 관리</a> — 스냅샷 생성, 나열, 설명, 고정, 복원, 내보내기 및 삭제.</li>
 <li><a href="/docs/ko/snapshot-use-cases.md">스냅샷 사용 사례</a> — 일반적인 패턴 및 워크플로.</li>
 <li><a href="/docs/ko/milvus_backup_overview.md">Milvus 백업</a> — 클러스터 간 장기 백업 및 복원.</li>
 </ul>

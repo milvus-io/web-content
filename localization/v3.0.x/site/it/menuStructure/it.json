@@ -994,9 +994,15 @@
                 "children": []
               },
               {
+                "label": "FMINDEX",
+                "id": "fmindex.md",
+                "order": 6,
+                "children": []
+              },
+              {
                 "label": "RTREE",
                 "id": "rtree.md",
-                "order": 7,
+                "order": 8,
                 "children": []
               }
             ]
@@ -1497,9 +1503,27 @@
                 "children": []
               },
               {
+                "label": "Ricalcolo del ranking nella ricerca ibrida con catena di funzioni",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Ricalcolo della classifica con XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Scegli tra la catena di funzioni e le funzioni di riordinamento",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Riferimento alla catena di funzioni",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]
@@ -2124,7 +2148,7 @@
         ]
       },
       {
-        "label": "Scalabilità",
+        "label": "Ridimensionamento",
         "id": "scaling",
         "order": 4,
         "isMenu": true,
@@ -2420,7 +2444,7 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Backup e ripristino in un'unica istanza",
+                    "label": "Backup e ripristino in un’unica istanza",
                     "id": "single-instance-backup-and-restore.md",
                     "order": 0,
                     "children": []

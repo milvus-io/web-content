@@ -1,7 +1,7 @@
 ---
 id: ngram.md
 title: NGRAM
-summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 LIKE 運算及符合資格的正規表達式篩選。
+summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 LIKE 運算及符合條件的正規表達式篩選。
 ---
 <h1 id="NGRAM" class="common-anchor-header">NGRAM<button data-href="#NGRAM" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -50,7 +50,7 @@ summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">VARCHAR</code> 已轉換為 `<code translate="no">VARCHAR</code>` 的欄位及 JSON 路徑。JSON 路徑需符合 `<code translate="no">json_path</code> ` 及 `<code translate="no">json_cast_type</code>` 規範；詳見<a href="/docs/zh-hant/json-indexing.md">「JSON 索引</a>」。</p>
+    </button></h3><p><code translate="no">VARCHAR</code> 已轉換為 `<code translate="no">VARCHAR</code>` 的欄位及 JSON 路徑。JSON 路徑需使用 `<code translate="no">json_path</code> ` 及 `<code translate="no">json_cast_type</code>`；詳見<a href="/docs/zh-hant/json-indexing.md">「JSON 索引</a>」。</p>
 <p><a id="Queries-accelerated-by-NGRAM"></a></p>
 <p><a id="Supported-filters"></a></p>
 <p><a id="Filter-expression-examples"></a></p>
@@ -81,11 +81,11 @@ summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 
 <tr><td>正規表達式</td><td><code translate="no">text =~ &quot;error.*timeout&quot;</code></td><td>當能提取合適的字面量時，會先找出候選結果，然後再檢查完整的正規表達式。</td></tr>
 </tbody>
 </table>
-<p>對於已建立索引的 JSON 字串路徑，請在表達式中使用該路徑，例如<code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code> 。請參閱<a href="/docs/zh-hant/pattern-matching.md#Common-LIKE-patterns">「模式比對</a>」以了解 LIKE 範例和<a href="/docs/zh-hant/pattern-matching.md#Common-regex-patterns">正規表達式範例</a>。</p>
-<p>若無合適的字面量，Milvus 會掃描資料。<code translate="no">NGRAM</code> 提供模式查詢，而非直接的相等、成員關係或範圍查詢。這些規則在<a href="/docs/zh-hant/pattern-matching.md#Accelerate-pattern-matching-with-indexes">查詢規劃簡化後</a>適用。</p>
+<p>對於已建立索引的 JSON 字串路徑，請在表達式中使用該路徑，例如<code translate="no">json_field[&quot;body&quot;] LIKE &quot;%database%&quot;</code> 。請參閱「<a href="/docs/zh-hant/pattern-matching.md#Common-LIKE-patterns">模式比對</a>」以了解 LIKE 範例和<a href="/docs/zh-hant/pattern-matching.md#Common-regex-patterns">正規表達式範例</a>。</p>
+<p>若無合適的字面量，Milvus 會掃描資料。<code translate="no">NGRAM</code> 提供模式查詢，而非直接的相等、成員關係或範圍查詢。這些規則在<a href="/docs/zh-hant/pattern-matching.md#Accelerate-pattern-matching-with-indexes">查詢規劃簡化後才</a>適用。</p>
 <div class="alert note">
 <blockquote>
-<p>這些是索引功能，而非對有效篩選表達式的限制。有關共用查詢限制，請參閱「<a href="/docs/zh-hant/scalar_index.md#Filter-execution">標量索引」</a>。關於<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及 NULL 測試（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），請參閱「<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>」。</p>
+<p>這些是索引功能，並非對有效篩選表達式的限制。有關共用查詢限制，請參閱「<a href="/docs/zh-hant/scalar_index.md#Filter-execution">標量索引」</a>。關於<code translate="no">AND</code> 、<code translate="no">OR</code> 、<code translate="no">NOT</code> 以及 NULL 測試（<code translate="no">IS NULL</code> 、<code translate="no">IS NOT NULL</code> ），請參閱「<a href="/docs/zh-hant/basic-operators.md">基本運算子</a>」。</p>
 </blockquote>
 </div>
 <h3 id="Usage-notes" class="common-anchor-header">使用說明<button data-href="#Usage-notes" class="anchor-icon" translate="no">
@@ -103,9 +103,9 @@ summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>N-gram 分解是以字元為基礎、與語言無關的，且包含空白字元與標點符號。它會保留大小寫。更寬的格拉姆範圍會產生更多格拉姆及更大的索引；當記憶體不足時，針對大型發文清單，請考慮<a href="/docs/zh-hant/mmap.md">使用 mmap</a>。</p>
+    </button></h3><p>N-gram 分解是以字元為基礎、與語言無關，且包含空白字元與標點符號。它會保留大小寫。 更寬的格拉姆範圍會產生更多格拉姆及更大的索引；當記憶體資源緊缺時，針對大型發文清單請考慮<a href="/docs/zh-hant/mmap.md">使用 mmap</a>。對於僅使用<code translate="no">VARCHAR</code> 的工作負載（Milvus 3.0.7 或更新版本），若精確錨定<code translate="no">LIKE</code> 匹配且無需候選項重新檢查至關重要，請參照<a href="/docs/zh-hant/fmindex.md">FMINDEX</a>。</p>
 <div class="alert note">
-<p>不含固定字面值的正規表達式模式（例如<code translate="no">[a-z]+</code> ），可能會回退至掃描處理。使用<code translate="no">(?i)</code> 的不區分大小寫模式，也可能跳過<code translate="no">NGRAM</code> 優化。候選項驗證會使用完整的 RE2 模式，並保留正規表達式的匹配結果。</p>
+<p>不含固定字面值的正規表達式模式（例如<code translate="no">[a-z]+</code> ），可能會回退至掃描模式。帶有<code translate="no">(?i)</code> 的不區分大小寫模式，也可能跳過<code translate="no">NGRAM</code> 優化。候選項驗證會使用完整的 RE2 模式，並保留正規表達式的匹配結果。</p>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">記憶體考量<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -122,8 +122,8 @@ summary: 針對 VARCHAR 欄位和 JSON 字串路徑，請使用 NGRAM 來執行 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>若要粗略估算載入記憶體用量，請使用<code translate="no">S</code> 位元組，其中<code translate="no">S</code> 為儲存壓縮前的建置索引大小。請透過在具代表性的資料上建置來取得<code translate="no">S</code> ；原始文字大小不能作為替代參考。字元組範圍和資料分佈會影響建置大小。</p>
-<p>這些粗略估算值涵蓋了在停用記憶體映射情況下，已載入索引所佔用的記憶體。請針對每個區段分別計算，然後將所有已載入區段及其副本的數值相加。</p>
+    </button></h3><p>若要粗略估算載入記憶體用量，請使用<code translate="no">S</code> 位元組，其中<code translate="no">S</code> 為儲存壓縮前的建置索引大小。請透過在具代表性的資料上建置來取得<code translate="no">S</code> ；原始文字大小不能作為替代參考。字元組範圍與資料分佈會影響建置大小。</p>
+<p>這些粗略估算值涵蓋了在停用記憶體映射情況下，已載入索引所佔用的記憶體。請針對每個區段分別計算，然後將所有已載入區段及其複本的數值相加。</p>
 <div class="alert note">
 <blockquote>
 <p>請預留額外記憶體空間，以因應已載入的欄位資料、向量索引、集合與索引的開銷，以及臨時分配。請使用具代表性的資料和查詢進行驗證；陣列、JSON、舊版索引格式以及記憶體映射均需另行測量。</p>
@@ -397,7 +397,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>對於 JSON 路徑，請使用<code translate="no">VARCHAR</code> 轉換（不區分大小寫）以及以下的格拉姆設定。有關路徑和轉換的要求，請參閱<a href="/docs/zh-hant/json-indexing.md#Index-requirements">JSON 索引</a>。</p>
+    </button></h3><p>對於 JSON 路徑，請使用<code translate="no">VARCHAR</code> 轉換（不區分大小寫）以及以下的字元組設定。有關路徑和轉換的要求，請參閱<a href="/docs/zh-hant/json-indexing.md#Index-requirements">JSON 索引</a>。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -635,7 +635,7 @@ err = cli.DropIndex(ctx, milvusclient.NewDropIndexOption(<span class="hljs-strin
 <li><p>將<code translate="no">min_gram</code> 設定為您預期使用者會輸入的最短字串。</p></li>
 <li><p>將<code translate="no">max_gram</code> 設定為有意義子字串的典型長度附近；較大的<code translate="no">max_gram</code> 雖能提升篩選效果，但會增加儲存空間。</p></li>
 </ul></li>
-<li><p><strong>避免使用選擇性低的字元組</strong></p>
+<li><p><strong>避免選用選擇性低的字元組</strong></p>
 <p>高度重複的模式（例如<code translate="no">&quot;aaaaaa&quot;</code> ）篩選效果薄弱，且可能帶來有限的效益。</p></li>
 <li><p><strong>保持標準化的一致性</strong></p>
 <p>若您的使用情境有此需求，請對導入的文字和查詢字面值（例如：轉為小寫、去除空格）套用相同的正規化處理。</p></li>

@@ -74,7 +74,7 @@ title: Gestione dei gruppi di risorse
 <li>Quando il numero di QueryNode nel cluster Milvus è eccessivo, ovvero <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, i QueryNode ridondanti verranno sempre collocati per primi nel gruppo <strong> di risorse __default_resource_group</strong>.</li>
 </ul>
 <p>Naturalmente, se il numero di QueryNode nel cluster cambia, Milvus tenterà continuamente di adattarsi per soddisfare le condizioni finali. Pertanto, è possibile applicare prima le modifiche alla configurazione dei gruppi di risorse e poi eseguire il ridimensionamento dei QueryNode.</p>
-<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilizzare l’API dichiarativa per gestire i gruppi di risorse<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
+<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilizzo dell’API dichiarativa per la gestione dei gruppi di risorse<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -90,7 +90,7 @@ title: Gestione dei gruppi di risorse
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Tutti gli esempi di codice presenti in questa pagina sono in PyMilvus 3.0.3. Aggiornare l’installazione di PyMilvus prima di eseguirli.</p>
+<p>Tutti gli esempi di codice presenti in questa pagina sono in PyMilvus 3.0.4. Aggiornare l’installazione di PyMilvus prima di eseguirli.</p>
 </div>
 <ol>
 <li><p>Creare un gruppo di risorse.</p>
@@ -230,11 +230,11 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Attualmente, Milvus non è in grado di scalare autonomamente in up o in down in ambienti cloud-native. Tuttavia, utilizzando <strong>l’API Declarative Resource Group</strong> in combinazione con l’orchestrazione dei container, Milvus può facilmente ottenere l’isolamento e la gestione delle risorse per i QueryNodes.
+    </button></h2><p>Attualmente, Milvus non è in grado di scalare autonomamente in avanti o indietro in ambienti cloud-native. Tuttavia, utilizzando <strong>l’API Declarative Resource Group</strong> in combinazione con l’orchestrazione dei container, Milvus può facilmente ottenere l’isolamento e la gestione delle risorse per i QueryNodes.
 Ecco una buona pratica per la gestione dei QueryNodes in un ambiente cloud:</p>
 <ol>
 <li><p>Per impostazione predefinita, Milvus crea un <strong>__default_resource_group</strong>. Questo gruppo di risorse non può essere eliminato e funge anche da gruppo di risorse di caricamento predefinito per tutte le collezioni; inoltre, i QueryNode ridondanti vengono sempre assegnati ad esso. Pertanto, è possibile creare un gruppo di risorse in sospeso per contenere le risorse dei QueryNode inattive, impedendo che tali risorse vengano occupate dal <strong>__default_resource_group</strong>.</p>
-<p>Inoltre, se applichiamo rigorosamente il vincolo ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`, possiamo controllare con precisione l’assegnazione dei QueryNode nel cluster. Supponiamo che al momento ci sia un solo QueryNode nel cluster e inizializziamo il cluster.
+<p>Inoltre, se applichiamo rigorosamente il vincolo <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, possiamo controllare con precisione l’assegnazione dei QueryNode nel cluster. Supponiamo che al momento ci sia un solo QueryNode nel cluster e inizializziamo il cluster.
 Ecco un esempio di configurazione:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 

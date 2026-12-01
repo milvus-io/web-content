@@ -63,7 +63,7 @@ title: 在 Kubernetes 上运行 Milvus 的要求
         ></path>
       </svg>
     </button></h2><p>建议在 Linux 平台上运行 Kubernetes 集群。</p>
-<p>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群小版本号相差不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</p>
+<p>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群次版本差异不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</p>
 <p>在本地运行 Kubernetes 集群时需要 minikube。minikube 依赖于 Docker。请确保在使用 Helm 安装 Milvus 之前已安装 Docker。有关更多信息，请参阅《<a href="https://docs.docker.com/get-docker">获取 Docker</a>》。</p>
 <table>
 <thead>
@@ -80,7 +80,7 @@ title: 在 Kubernetes 上运行 Milvus 的要求
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>请参阅<a href="#Additional-disk-requirements">其他磁盘要求</a>。</td></tr>
 <tr><td>MinIO</td><td>发布日期：2024-12-18T13:15:44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>随 Milvus 捆绑提供（服务模式：<code translate="no">v0.1.46</code> 及以上版本）</td><td>默认消息队列。对于分布式部署，Woodpecker 可以作为专用<strong>服务</strong>运行；请使用<code translate="no">--set woodpecker.image.tag</code> 锁定其版本。对于服务模式，我们建议使用 Milvus 3.0.3 或更高版本，并搭配 Woodpecker<code translate="no">v0.1.46</code> 或更高版本。</td></tr>
+<tr><td>Woodpecker</td><td>随 Milvus 捆绑提供（服务模式：<code translate="no">v0.1.49</code> 及以上版本）</td><td>默认消息队列。对于分布式部署，Woodpecker 可以作为专用<strong>服务</strong>运行；请使用 `<code translate="no">--set woodpecker.image.tag</code>` 锁定其版本。对于服务模式，我们建议使用 Milvus 3.0.3 或更高版本，并搭配 Woodpecker<code translate="no">v0.1.49</code> 或更高版本。</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>可选 — 仅当您将消息队列切换为 Pulsar 时才需安装；默认不安装。</td></tr>
 </tbody>
 </table>

@@ -54,7 +54,7 @@ title: Instalar el SDK de Milvus Go
         ></path>
       </svg>
     </button></h2><p>Instala el SDK de Milvus para Go y sus dependencias a través de <code translate="no">go get</code>.</p>
-<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.0
+<pre><code translate="no" class="language-bash">$ go get github.com/milvus-io/milvus/client/v3@v3.0.1
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Whats-next" class="common-anchor-header">Próximos pasos<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -77,7 +77,7 @@ title: Instalar el SDK de Milvus Go
 <ul>
 <li><a href="/docs/es/manage-collections.md">Gestionar colecciones</a></li>
 <li><a href="/docs/es/manage-partitions.md">Gestionar particiones</a></li>
-<li><a href="/docs/es/insert-update-delete.md">Insertar, actualizar o eliminar</a></li>
+<li><a href="/docs/es/insert-update-delete.md">Insertar, actualizar o insertar (upsert) y eliminar</a></li>
 <li><a href="/docs/es/single-vector-search.md">Realizar búsquedas de un solo vector</a></li>
 <li><a href="/docs/es/multi-vector-search.md">Búsqueda híbrida</a></li>
 </ul></li>
