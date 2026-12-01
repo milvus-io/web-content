@@ -2,7 +2,7 @@
 id: get-started-with-function-chain.md
 title: "Get Started with Function Chain"
 summary: "Build and run an end-to-end L2 Function Chain that combines vector similarity, freshness, and popularity to rerank search results."
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
 
 # Get Started with Function Chain
@@ -15,11 +15,11 @@ In this tutorial, you create a five-article collection, run a baseline vector se
 
 Before starting, prepare the following environment:
 
-- A running Milvus instance supporting **Milvus v3.0.0 or later** (accessible at `http://localhost:19530`).
-- A client SDK with Function Chain support (for Python, `pymilvus` v3.0.1 or later):
+- A running Milvus instance (accessible at `http://localhost:19530`).
+- The Milvus client SDK:
 
 ```bash
-python -m pip install -U "pymilvus>=3.0.1"
+python -m pip install -U pymilvus
 ```
 
 ## Prepare the sample collection
@@ -297,5 +297,8 @@ client.drop_collection(collection_name)
 
 ## Next steps
 
+- Fuse multi-vector recall and apply post-fusion reranking in [Rerank Hybrid Search with Function Chain](rerank-hybrid-search-with-function-chain.md).
+- Score tabular features at L0 in [Rerank with XGBoost](rerank-with-xgboost.md).
+- Compare approaches and convert existing rankers in [Choose Between Function Chain and Rerank Functions](choose-between-function-chain-and-rerank-functions.md).
 - Consult [Function Chain Reference](function-chain-reference.md) for all supported stages (`L0_RERANK`, `L1_RERANK`, `L2_RERANK`), hybrid search `merge`, built-in expressions (`decay`, `num_combine`, `round_decimal`, `rerank_model`, `xgboost`), and compatibility rules.
 - Read [Function Chain Overview](function-chain-overview.md) to understand how Function Chain runs across QueryNodes and Proxy.

@@ -1497,9 +1497,27 @@
                 "children": []
               },
               {
+                "label": "Rerank Hybrid Search with Function Chain",
+                "id": "rerank-hybrid-search-with-function-chain.md",
+                "order": 2,
+                "children": []
+              },
+              {
+                "label": "Rerank with XGBoost",
+                "id": "rerank-with-xgboost.md",
+                "order": 3,
+                "children": []
+              },
+              {
+                "label": "Choose Between Function Chain and Rerank Functions",
+                "id": "choose-between-function-chain-and-rerank-functions.md",
+                "order": 4,
+                "children": []
+              },
+              {
                 "label": "Function Chain Reference",
                 "id": "function-chain-reference.md",
-                "order": 2,
+                "order": 6,
                 "children": []
               }
             ]

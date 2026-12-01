@@ -2,7 +2,7 @@
 id: function-chain-overview.md
 title: "Function Chain Overview"
 summary: "Learn how Function Chain defines ordered, stage-aware rerank pipelines across L0, L1, and L2 for search and hybrid search."
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
 
 # Function Chain Overview
@@ -94,5 +94,7 @@ Function Chain cannot be combined in the same request with legacy rerankers (`ra
 ## Next steps
 
 - Follow [Get Started with Function Chain](get-started-with-function-chain.md) to build and run the article-ranking example end to end.
+- Fuse and rerank multi-vector queries in [Rerank Hybrid Search with Function Chain](rerank-hybrid-search-with-function-chain.md).
+- Score tabular features on QueryNode in [Rerank with XGBoost](rerank-with-xgboost.md).
+- Compare approaches and convert existing rankers in [Choose Between Function Chain and Rerank Functions](choose-between-function-chain-and-rerank-functions.md).
 - Consult [Function Chain Reference](function-chain-reference.md) for all supported stages, operators (`merge`, `map`, `sort`, `limit`), built-in expressions (`decay`, `num_combine`, `round_decimal`, `rerank_model`, `xgboost`), minimum versions, and compatibility rules.
-- Compare with standalone rerankers in [Decay Ranker Overview](decay-ranker-overview.md) and [Model Ranker Overview](model-ranker-overview.md).

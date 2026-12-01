@@ -2,24 +2,24 @@
 id: function-chain-reference.md
 title: "Function Chain Reference"
 summary: "Reference for Function Chain stages, operators, built-in expressions, hybrid search merge rules, and compatibility limits."
-beta: Milvus 3.0.x
+beta: Milvus 3.0.0+
 ---
 
 # Function Chain Reference
 
 Use Function Chain to customize how search and [hybrid search](multi-vector-search.md) candidates are fused, scored, ordered, and trimmed. This reference documents chain structure, operators, built-in expressions, stage-specific behavior, minimum version requirements, and compatibility limits.
 
-For a complete runnable walkthrough, see [Get Started with Function Chain](get-started-with-function-chain.md). For the execution model across QueryNodes and Proxy, see [Function Chain Overview](function-chain-overview.md).
+For a complete runnable walkthrough, see [Get Started with Function Chain](get-started-with-function-chain.md). For task-oriented guides, see [Rerank Hybrid Search with Function Chain](rerank-hybrid-search-with-function-chain.md), [Rerank with XGBoost](rerank-with-xgboost.md), and [Choose Between Function Chain and Rerank Functions](choose-between-function-chain-and-rerank-functions.md). For the execution model across QueryNodes and Proxy, see [Function Chain Overview](function-chain-overview.md).
 
 ## Version requirements
 
-Feature availability depends on the Milvus server and client SDK versions:
+Minimum server version by capability:
 
-| Capability | Minimum server version | Minimum Python SDK (`pymilvus`) |
-| :--- | :--- | :--- |
-| Ordinary search `L0_RERANK` and `L2_RERANK`, including `fn.xgboost(...)` | Milvus v3.0.0 | `pymilvus` v3.0.1 |
-| `L1_RERANK` stage | Milvus v3.0.1 | `pymilvus` v3.0.1 |
-| Hybrid search `merge` at top-level `L2_RERANK` and per-sub-search `L0_RERANK` / `L1_RERANK` | Milvus v3.0.3 | `pymilvus` v3.0.3 |
+| Capability | Minimum server version |
+| :--- | :--- |
+| Ordinary search `L0_RERANK` and `L2_RERANK`, including `fn.xgboost(...)` | Milvus v3.0.0 |
+| `L1_RERANK` stage | Milvus v3.0.1 |
+| Hybrid search `merge` at top-level `L2_RERANK` and per-sub-search `L0_RERANK` / `L1_RERANK` | Milvus v3.0.3 |
 
 ## Anatomy of a function chain
 
