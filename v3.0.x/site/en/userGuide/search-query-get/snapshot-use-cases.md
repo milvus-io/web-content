@@ -83,6 +83,15 @@ external_source = f"s3://bucket/{snapshot_info.s3_location}"
 
 Create an external collection whose schema matches the snapshot source collection. Set `external_spec.format` to `"milvus-table"`, and set each target data field's `external_field` to the corresponding source field name.
 
+<div class="alert note">
+
+Starting in Milvus 3.0.7, the external schema can also include StructArray fields and the dynamic field:
+
+- A StructArray field maps to a source snapshot Struct through its `external_field`. The parent definition must match the source snapshot schema, while the selected subfields can be a subset of the source children. For details, see [Use a StructArray field in an external collection](create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307).
+- Enable the dynamic field on the external collection when the source snapshot also enables it. Milvus maps the snapshot's hidden dynamic column automatically, and you should not declare the `$meta` field yourself.
+
+</div>
+
 ```python
 schema = client.create_schema(
     external_source=external_source,

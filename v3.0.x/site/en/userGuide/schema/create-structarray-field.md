@@ -1462,6 +1462,124 @@ NULL applies to the whole StructArray field. Do not configure individual Struct 
 </div>
 
 
+## Use a StructArray field in an external collection | Milvus 3.0.7
+
+External collections can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. Unlike managed collections, an external StructArray field maps to a source column through `external_field`, with the following rules:
+
+- Every StructArray field in an external collection must set `external_field` to the source column that stores the Struct payload. This applies to all external formats, such as `parquet`, `lance-table`, `vortex`, `iceberg-table`, and `milvus-table`. Collection creation fails if the mapping is missing.
+- The parent can be renamed: the Milvus field name may differ from the source column named in `external_field`.
+- Subfields select same-named children under the mapped source column. Selecting a subset of the source children is allowed. Subfield renaming is not supported: each subfield reads the source child with the same name.
+- Subfields that hold vector arrays use `ArrayOfVector` element types; scalar subfields use the corresponding data type.
+
+The source column can store either a single Struct object or a list of Struct objects. Milvus reads it into StructArray rows as follows:
+
+| Source value | StructArray row |
+| --- | --- |
+| Non-null Struct object | One-element array |
+| Null Struct object | Null row |
+| Non-null list of Struct objects | Array with the same element order |
+| Empty list | Empty non-null array |
+| Null list | Null row |
+
+A null Struct object inside a non-null list is invalid and fails the refresh. Subfield nullability follows the subfield contract described in [StructArray Limits](structarray-limits.md): a null subfield value is allowed only where the subfield is declared nullable.
+
+The following example exposes a `clips` StructArray field that maps to a source column also named `clips`.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+from pymilvus import MilvusClient, DataType
+
+client = MilvusClient(
+    uri="http://localhost:19530",
+    token="root:Milvus",
+)
+
+schema = client.create_schema()
+
+schema.add_field(
+    field_name="product_id",
+    datatype=DataType.INT64,
+    # highlight-next-line
+    external_field="id",
+)
+schema.add_field(
+    field_name="embedding",
+    datatype=DataType.FLOAT_VECTOR,
+    dim=768,
+    external_field="vector",
+)
+
+# highlight-start
+clips_schema = client.create_struct_field_schema(nullable=True, external_field="clips")
+clips_schema.add_field("score", DataType.INT64, nullable=True)
+clips_schema.add_field("tag", DataType.VARCHAR, max_length=512, nullable=True)
+schema.add_field(
+    field_name="clips",
+    datatype=DataType.ARRAY,
+    element_type=DataType.STRUCT,
+    max_capacity=1000,
+    nullable=True,
+    external_field="clips",
+    struct_schema=clips_schema,
+)
+# highlight-end
+
+schema.external_source = "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/"
+schema.external_spec = '''{
+    "format": "parquet",
+    "extfs": {
+        "cloud_provider": "aws",
+        "region": "us-west-2",
+        "use_iam": "true"
+    }
+}'''
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "video_clips",
+    "schema": {
+        "fields": [
+            {"fieldName": "product_id", "dataType": "Int64", "externalField": "id"},
+            {"fieldName": "embedding", "dataType": "FloatVector", "externalField": "vector", "elementTypeParams": {"dim": "768"}}
+        ],
+        "structFields": [
+            {
+                "fieldName": "clips",
+                "externalField": "clips",
+                "nullable": true,
+                "fields": [
+                    {"fieldName": "score", "dataType": "Array", "elementDataType": "Int64", "elementNullable": true},
+                    {"fieldName": "tag", "dataType": "Array", "elementDataType": "VarChar", "elementNullable": true, "elementTypeParams": {"max_length": "512"}}
+                ]
+            }
+        ],
+        "externalSource": "s3://s3.<region-id>.amazonaws.com/<bucket>/videos/",
+        "externalSpec": "{\"format\": \"parquet\", \"extfs\": {\"cloud_provider\": \"aws\", \"region\": \"us-west-2\", \"use_iam\": \"true\"}}"
+    }
+}'
+```
+
+<div class="alert note">
+
+- In the cURL example, a scalar subfield is declared as `Array` of the scalar type over the RESTful API, and `elementNullable` declares whether a null value is allowed in an individual Struct element.
+- Subfield paths, such as `clips[score]`, are resolved automatically. When you query the collection, the StructArray field is returned as an array of objects, and a null source value is returned as `null`.
+
+</div>
+
+For a `milvus-table` external collection, the StructArray parent definition must match the source snapshot schema, while the selected subfields can be a subset of the source children. For details, see [Expose snapshot data as an external collection](snapshot-use-cases.md).
+
+After the collection is created, create indexes and refresh it as described in [Create an External Collection](create-an-external-collection.md). To expose additional source fields later, see [Alter External Collection Schema](alter-external-collection-schema.md).
+
+
 ## Add a StructArray field to an existing collection
 
 Subject to the availability stated above, you can add a StructArray field to an existing collection. The added StructArray field must be nullable, because entities that already exist in the collection do not have values for the new field.

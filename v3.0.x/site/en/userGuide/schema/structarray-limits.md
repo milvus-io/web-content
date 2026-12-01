@@ -100,7 +100,9 @@ Milvus 3.0.0 and later releases support nullable StructArray fields, nullable ve
 
 
 
-Milvus 3.0.6 and later releases additionally support element-level null values, scalar `ARRAY` subfields, and adding or dropping subfields of an existing StructArray field. These capabilities require Storage V2 and are not available in external collections.
+Milvus 3.0.6 and later releases additionally support element-level null values, scalar `ARRAY` subfields, and adding or dropping subfields of an existing StructArray field. These capabilities require Storage V2.
+
+External collections support StructArray fields starting in Milvus 3.0.7: each StructArray field maps to a Struct or list-of-Structs source column through `external_field`. Within an external collection, element-nullable and scalar `ARRAY` subfields are supported as Struct subfields, but remain unsupported as top-level fields. For details, see [Use a StructArray field in an external collection](create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307).
 
 
 
@@ -191,7 +193,7 @@ At a high level:
 | --- | --- |
 | Source file formats | JSON, JSONL, CSV, and Parquet files can carry StructArray fields. NumPy files hold one file per top-level field and cannot provide StructArray data; use JSON, CSV, or Parquet files for collections that have a StructArray field. For file shapes, see [Prepare Source Data](prepare-source-data.md#StructArray-fields-in-source-files). |
 | Storage format | Element-nullable subfields and scalar `ARRAY` subfields require Storage V2. Storage V1 cannot be reached for collections that use these subfields: creating the collection and inserting data can appear to succeed, but the data fails at flush, which is not a supported state. Storage V3 with `common.storage.enableGrowingSourceFlush` set to `true` rejects requests that use element-nullable subfields or scalar `ARRAY` subfields. |
-| External collections | Element-nullable subfields and scalar `ARRAY` subfields are not supported in external collections. |
+| External collections | Starting in Milvus 3.0.7, external collections support StructArray fields mapped to a source column through `external_field`. Element-nullable subfields and scalar `ARRAY` subfields are supported as Struct subfields in external collections, but remain unsupported as top-level fields in external collections. |
 | Backup and snapshot import | Binlog import, such as a backup restore, and snapshot-source import are rejected for collections that have element-nullable subfields or scalar `ARRAY` subfields. |
 | Downgrade | Collections that have element-nullable subfields or scalar `ARRAY` subfields cannot run on a release earlier than Milvus 3.0.6. Replaying the write-ahead log on the older release panics. Re-upgrading to Milvus 3.0.6 or later recovers the data. |
 

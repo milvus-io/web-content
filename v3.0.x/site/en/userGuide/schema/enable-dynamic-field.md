@@ -52,6 +52,12 @@ Common use cases include:
 
 - Supporting flexible filtering via indexes on specific dynamic field keys
 
+<div class="alert note">
+
+In [external collections](create-an-external-collection.md), the dynamic field is available only when the collection uses the `milvus-table` format. In this case, the hidden `$meta` column is supplied by the source snapshot: enable the dynamic field on the external collection while the source snapshot also enables it, and Milvus maps the dynamic column automatically. Do not declare the `$meta` field yourself. Creating an external collection with the dynamic field enabled in any other format, such as `parquet`, fails.
+
+</div>
+
 ## Supported data types
 
 The dynamic field supports all scalar data types provided by Milvus, including both simple and complex values. These data types apply to the **values of keys stored in `$meta`.

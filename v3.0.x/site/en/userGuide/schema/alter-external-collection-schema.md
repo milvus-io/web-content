@@ -16,7 +16,8 @@ Instead of recreating the external collection or copying the source data into Mi
 - External collections currently support adding fields after creation. Other schema changes, such as dropping fields, renaming fields, changing field data types, changing vector dimensions, or remapping `external_field`, are not supported.
 - You can only add a field that already exists in the external data source. This operation maps an existing external field to a Milvus field. It does not create a new field in the external data source or backfill source data.
 - Adding `SPARSE_FLOAT_VECTOR` fields to an existing external collection is not supported.
-- Adding StructArray fields to an existing external collection is not supported. If your external collection needs a StructArray field, define it in the collection schema when you create the collection.
+- Adding StructArray fields to an existing external collection is supported only in collections that use the `milvus-table` format, starting in Milvus 3.0.7. You can add a whole StructArray field or add a subfield to an existing StructArray field. The field must already exist in the source snapshot schema. External collections in other formats do not support adding StructArray fields: define them in the collection schema when you create the collection. For details, see [Add a StructArray field](#Add-a-StructArray-field).
+- For existing StructArray fields, adding a subfield follows the same rules as in managed collections: use the `structArray[subfield]` path as the field name, declare the subfield nullable, and map it to the source child with the same name. Subfield renaming is not supported.
 
 ## Add a field
 
@@ -126,7 +127,11 @@ await client.addCollectionField({
 ```bash
 # Note: The RESTful API does not support adding a field to an external
 # collection (POST /v2/vectordb/collections/fields/add routes through
-# AlterCollectionSchema, which rejects external collections).
+# AlterCollectionSchema, which rejects external collections). This applies
+# to external collections in formats other than milvus-table. To add a
+# StructArray field to a milvus-table external collection, use
+# POST /v2/vectordb/collections/struct_fields/add instead. See
+# Add a StructArray field for details.
 ```
 
 In this example, `score` is the Milvus field name and `external_field="score"` maps it to the `score` field in the external data source. Set `nullable=True` because the field is added after the collection has already been created.
@@ -215,7 +220,8 @@ await client.addCollectionField({
 ```bash
 # Note: The RESTful API does not support adding a field to an external
 # collection (POST /v2/vectordb/collections/fields/add routes through
-# AlterCollectionSchema, which rejects external collections).
+# AlterCollectionSchema, which rejects external collections). This applies
+# to external collections in formats other than milvus-table.
 ```
 
 If you plan to run vector search on the added vector field, create an index for the field before refreshing the external collection.
@@ -358,3 +364,62 @@ curl --request POST \
     "collectionName": "product_embeddings"
 }' 
 ```
+
+<div class="alert note">
+
+If the external collection is loaded, release and reload it after the refresh completes so the added field becomes queryable.
+
+</div>
+
+## Add a StructArray field
+
+In a `milvus-table` external collection, you can add StructArray fields after creation, starting in Milvus 3.0.7. Two operations are available:
+
+- **Add a whole StructArray field** by mapping it to a StructArray field in the source snapshot schema through `external_field`.
+- **Add a subfield to an existing StructArray field** by using the `structArray[subfield]` path as the field name. The subfield maps to the source child with the same name and must be nullable.
+
+The field you add must already exist in the source snapshot schema. After the field is added, refresh the external collection and release and reload it, as described above.
+
+The following example adds a whole StructArray field named `extra` that maps to the `extra` field in the source snapshot.
+
+<div class="multipleCode">
+    <a href="#bash">cURL</a>
+</div>
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/struct_fields/add" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "snapshot_external_collection",
+    "schema": {
+        "fieldName": "extra",
+        "dataType": "Array",
+        "elementDataType": "Struct",
+        "externalField": "extra",
+        "nullable": true,
+        "fields": [
+            {"fieldName": "weight", "dataType": "Array", "elementDataType": "Double", "elementTypeParams": {"max_capacity": "8"}}
+        ]
+    }
+}'
+```
+
+The following example adds a `tag` subfield to the existing `metadata` StructArray field.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+</div>
+
+```python
+client.add_collection_field(
+    collection_name="snapshot_external_collection",
+    field_name="metadata[tag]",
+    data_type=DataType.VARCHAR,
+    max_length=64,
+    nullable=True,
+)
+```
+
+For `external_source` formats other than `milvus-table`, adding StructArray fields or subfields to an existing external collection is not supported. Define StructArray fields in the collection schema when you create the collection. For details, see [Use a StructArray field in an external collection](create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307).
