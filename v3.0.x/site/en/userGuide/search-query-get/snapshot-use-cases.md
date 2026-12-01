@@ -47,6 +47,12 @@ Creating a snapshot usually takes milliseconds, and restoring it takes seconds t
 
 For more details on snapshot limits, restrictions, and their system impacts, refer to [Snapshots](snapshots.md).
 
+## Cross-cluster snapshot transfer
+
+A snapshot manifest lives in the same object storage as its source collection and cannot be read by another cluster directly. To move snapshot data between clusters, export it first: exporting copies the snapshot, together with every file it references, into a self-contained bundle under an object-storage path. Once the exported storage is reachable from the target cluster, restore the bundle there by its metadata URI to recreate the collection.
+
+For the export and external-restoration APIs, refer to [Manage Snapshots](manage-snapshots.md).
+
 ## Data processing with external collections
 
 Snapshots can provide stable, point-in-time sources for analytical or validation workloads. For Milvus snapshots, use the `milvus-table` external collection format instead of reading snapshot files directly as generic Spark input. A Milvus snapshot stores collection metadata, segment manifests, delete logs, and primary-key statistics, so Milvus needs the snapshot metadata JSON and the `milvus-table` reader to preserve the correct schema and delete semantics.
@@ -67,8 +73,7 @@ client = MilvusClient(
 
 snapshot_info = client.describe_snapshot(
     snapshot_name="analytics_snapshot_20260321",
-    collection_name="my_collection",
-    include_collection_info=True
+    collection_name="my_collection"
 )
 
 external_source = f"s3://bucket/{snapshot_info.s3_location}"

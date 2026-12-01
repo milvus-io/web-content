@@ -15,6 +15,9 @@ In this guide, you will learn how to create and manage snapshots, including
 - [Pin/unpin snapshot data](#Pinunpin-snapshot-data),
 - [Restore a snapshot](#Restore-snapshot),
 - [Drop a snapshot](#Drop-snapshot),
+- [Export a snapshot](#Export-a-snapshot),
+- [Monitor export jobs](#Monitor-export-jobs),
+- [Restore an external snapshot](#Restore-an-external-snapshot),
 - [List restoration jobs](#List-restoration-jobs), and
 - [Get restoration state](#Get-restoration-state).
 
@@ -29,6 +32,8 @@ Calling `flush()` is not mandatory but highly recommended to avoid data loss. If
 </div>
 
 When naming a snapshot, use clear, descriptive names, such as `"daily_backup_20240101"` or `"v2.1_production_release"` and avoid generic terms, such as `"backup1"` and `"test"`. Use snapshot names wisely to distinguish snapshots across versions, environments, and stages.
+
+You can also pass an optional `compactionProtectionSeconds` value: for that many seconds after creation, the segments referenced by the snapshot are protected from compaction, so the files backing the snapshot are not merged away by background compaction (useful, for example, before exporting the snapshot). The default `0` disables the protection.
 
 The code examples below assume that you already have a collection named `my_collection`.
 
@@ -55,7 +60,8 @@ client.flush(collection_name="my_collection")
 client.create_snapshot(
     collection_name="my_collection",
     snapshot_name="backup_20240101",
-    description="Daily backup for January 1st, 2024"
+    description="Daily backup for January 1st, 2024",
+    compaction_protection_seconds=600
 )
 ```
 
@@ -154,13 +160,16 @@ curl --request POST \
 -d '{
     "collectionName": "my_collection",
     "snapshotName": "backup_20240101",
-    "description": "Daily backup for January 1st, 2024"
+    "description": "Daily backup for January 1st, 2024",
+    "compactionProtectionSeconds": 600
 }'
 ```
 
 ## List snapshots
 
-You can list the names of existing snapshots.
+You can list the names of the snapshots of a collection.
+
+Snapshot names are unique within their collections, and multiple collections may use the same snapshot name, so the collection name is always required, both in SDK calls and RESTful API requests.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -171,7 +180,7 @@ You can list the names of existing snapshots.
 </div>
 
 ```python
-# List all snapshots for a collection
+# List snapshots of a collection
 snapshots = client.list_snapshots(
     collection_name="my_collection"
 )
@@ -225,6 +234,8 @@ curl --request POST \
 }'
 ```
 
+In RESTful API responses, the list endpoint also returns a `snapshotSummaries` array alongside the snapshot names. Each summary carries the snapshot `name`, `description`, `createTs` (a hybrid timestamp), and `createUtcTs` (Unix milliseconds), ordered most recent first, so you can inspect snapshot metadata without describing each snapshot individually.
+
 ## Describe snapshot
 
 You can get the detailed information about a specific snapshot.
@@ -240,10 +251,10 @@ You can get the detailed information about a specific snapshot.
 ```python
 snapshot_info = client.describe_snapshot(
     snapshot_name="backup_20240101",
-    include_collection_info=True
+    collection_name="my_collection"
 )
 
-print(f"Snapshot ID: {snapshot_info.id}")
+print(f"Snapshot: {snapshot_info.name}")
 print(f"Collection: {snapshot_info.collection_name}")
 print(f"Created: {snapshot_info.create_ts}")
 print(f"Description: {snapshot_info.description}")
@@ -302,6 +313,8 @@ curl --request POST \
     "snapshotName": "backup_20240101"
 }'
 ```
+
+The snapshot details include the partitions covered by the snapshot and, once the snapshot has been exported, the object-storage location of the snapshot metadata (returned as `s3Location` in the RESTful API response).
 
 ## Pin/unpin snapshot data
 
@@ -500,7 +513,8 @@ You can drop a snapshot if it is no longer needed. You are advised to remove old
 
 ```python
 client.drop_snapshot(
-    snapshot_name="backup_20240101"
+    snapshot_name="backup_20240101",
+    collection_name="my_collection"
 )
 ```
 
@@ -543,9 +557,202 @@ curl --request POST \
 }'
 ```
 
+## Export a snapshot
+
+A snapshot manifest lives in the same object storage as the source collection and is garbage-collected together with the collection. To keep snapshot data beyond that, you can export a snapshot, together with every data file it references, as a self-contained bundle to an object-storage path. The exported bundle
+
+- is portable: you can restore it on the same cluster later, or transfer the storage to another cluster and restore it there, and
+- survives the source snapshot or collection being dropped.
+
+The export runs as an asynchronous job and returns a job ID. Note that snapshots of external collections cannot be exported.
+
+| Parameter | Description |
+| --- | --- |
+| `collectionName` | Name of the collection that holds the snapshot. |
+| `snapshotName` | Name of the snapshot to export. |
+| `targetS3Path` | Target path for the exported bundle, relative to the target bucket, such as `"exported/my_collection/"`. A full URI such as `"s3://<bucket>/<path>/"` is also accepted, provided the bucket matches the target storage configuration. |
+| `externalSpec` | Optional. A JSON string with `extfs` settings (cloud provider, region, credentials) for a target storage other than the instance's own. Omit it to export within the instance's object storage. |
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+# Note: pymilvus does not expose snapshot export yet.
+# Use the RESTful API or the Go SDK.
+```
+
+```java
+// java
+```
+
+```go
+exportOpt := milvusclient.NewExportSnapshotOption(
+    "backup_20240101",           // snapshot name
+    "my_collection",             // source collection holding the snapshot
+    "exported/my_collection/",   // target path for the exported bundle
+)
+
+jobID, err := client.ExportSnapshot(context.Background(), exportOpt)
+if err != nil {
+    panic(err)
+}
+
+fmt.Println(jobID)
+```
+
+```javascript
+// node.js
+```
+
+```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/export" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "collectionName": "my_collection",
+    "snapshotName": "backup_20240101",
+    "targetS3Path": "exported/my_collection/"
+}'
+```
+
+For details on tracking the export progress, refer to [Monitor export jobs](#Monitor-export-jobs).
+
+## Monitor export jobs
+
+Once you have an export job ID, you can use it to retrieve the export progress and result.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+# Note: pymilvus does not expose export job monitoring yet.
+# Use the RESTful API or the Go SDK.
+```
+
+```java
+// java
+```
+
+```go
+stateOpt := milvusclient.NewGetExportSnapshotStateOption(jobID)
+state, err := client.GetExportSnapshotState(context.Background(), stateOpt)
+if err != nil {
+    panic(err)
+}
+
+fmt.Printf("State: %s, Progress: %d%%\n", state.GetState().String(), state.GetProgress())
+if state.GetState().String() == "ExportSnapshotCompleted" {
+    fmt.Printf("Metadata URI: %s\n", state.GetSnapshotMetadataUri())
+    fmt.Printf("Files copied: %d/%d, Bytes: %d\n",
+        state.GetCopiedFiles(), state.GetTotalFiles(), state.GetTotalBytes())
+}
+```
+
+```javascript
+// node.js
+```
+
+```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/export/describe" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "jobId": "12345"
+}'
+```
+
+The export state moves through `ExportSnapshotPending`, `ExportSnapshotExecuting`, and `ExportSnapshotCompleted`, or ends with `ExportSnapshotFailed` and a failure reason. Once completed, the response also includes the number of copied files (`copiedFiles`/`totalFiles`), the referenced bytes (`totalBytes`), and, most importantly, the `snapshotMetadataURI` of the exported snapshot metadata file, which you need to restore the bundle later.
+
+## Restore an external snapshot
+
+You can restore a snapshot from an exported bundle to a new collection. Pass the `snapshotMetadataURI` reported by the completed export job (see [Monitor export jobs](#Monitor-export-jobs)). This operation is asynchronous and returns a job ID that you can track with the same restoration-state APIs used for ordinary restores.
+
+Because an exported bundle is portable, this is also the path for cross-cluster recovery: export the snapshot on the source cluster, make the exported storage reachable from the target cluster, and restore it there.
+
+- If the metadata URI points to the object storage of the current instance (same bucket and endpoint), you can omit `externalSpec`.
+- Otherwise, pass `externalSpec` — a JSON string with `extfs` settings (cloud provider, region, credentials) describing the external storage that holds the bundle.
+
+| Parameter | Description |
+| --- | --- |
+| `targetCollectionName` | Name of the new collection to restore into. It must not exist. |
+| `snapshotMetadataURI` | URI of the exported snapshot metadata file, from the completed export job. |
+| `externalSpec` | Optional. A JSON string with `extfs` settings for the external storage that holds the bundle. Omit it when the URI is on the instance's own storage. |
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+# Note: pymilvus does not expose external snapshot restoration yet.
+# Use the RESTful API or the Go SDK.
+```
+
+```java
+// java
+```
+
+```go
+restoreOpt := milvusclient.NewRestoreExternalSnapshotOption(
+    "restored_collection",                     // target collection (must not exist)
+    snapshotMetadataURI,                       // from the completed export job
+)
+
+jobID, err := client.RestoreExternalSnapshot(context.Background(), restoreOpt)
+if err != nil {
+    panic(err)
+}
+
+fmt.Println(jobID)
+```
+
+```javascript
+// node.js
+```
+
+```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/restore_external" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--header "Request-Timeout: 10" \
+-d '{
+    "targetCollectionName": "restored_collection",
+    "snapshotMetadataURI": "<snapshot_metadata_uri>"
+}'
+```
+
+For details on monitoring the progress of the restoration job, refer to [Get restoration state](#Get-restoration-state).
+
 ## List restoration jobs
 
-You can use this API to get a list of snapshots already created for the target collection.
+You can use this API to get a list of snapshot restoration jobs, including both ordinary and external snapshot restores. When you pass a collection name, only jobs whose target is that collection are returned; otherwise all restoration jobs are listed.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
