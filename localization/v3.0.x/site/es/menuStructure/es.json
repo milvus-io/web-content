@@ -1047,7 +1047,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Búsqueda básica con redes neuronales artificiales",
+            "label": "Búsqueda básica con redes neuronales artificiales (RNA)",
             "id": "single-vector-search.md",
             "order": 0,
             "children": []
@@ -1247,7 +1247,7 @@
             "children": []
           },
           {
-            "label": "Utilizar clave de partición",
+            "label": "Utilizar la clave de partición",
             "id": "use-partition-key.md",
             "order": 16,
             "children": []
@@ -1477,6 +1477,32 @@
                 ]
               }
             ]
+          },
+          {
+            "label": "Cadena de funciones",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Descripción general de la cadena de funciones",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Primeros pasos con Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Referencia de la cadena de funciones",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -1487,7 +1513,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Utiliza mmap",
+            "label": "Utilizar mmap",
             "id": "mmap.md",
             "order": 0,
             "children": []

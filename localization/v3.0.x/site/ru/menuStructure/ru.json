@@ -691,7 +691,7 @@
                     "children": []
                   },
                   {
-                    "label": "Устройство для удаления смеси",
+                    "label": "Декомпоундер",
                     "id": "decompounder-filter.md",
                     "order": 10,
                     "children": []
@@ -729,7 +729,7 @@
                 "children": []
               },
               {
-                "label": "Выберите анализатор, подходящий для ваших задач",
+                "label": "Выберите анализатор, подходящий для вашей задачи",
                 "id": "choose-the-right-analyzer-for-your-use-case.md",
                 "order": 5,
                 "children": []
@@ -1130,7 +1130,7 @@
                 "children": []
               },
               {
-                "label": "Операторы над массивами",
+                "label": "Операторы с массивами",
                 "id": "array-operators.md",
                 "order": 5,
                 "children": []
@@ -1383,7 +1383,7 @@
                 "children": []
               },
               {
-                "label": "Рейтинг распада",
+                "label": "Рейтинг разложения",
                 "id": "decay-ranker",
                 "isMenu": true,
                 "order": 3,
@@ -1427,7 +1427,7 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Обзор Model Ranker",
+                    "label": "Обзор модели ранжирования",
                     "id": "model-ranker-overview.md",
                     "order": 0,
                     "children": []
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "Цепочка функций",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Обзор цепочки функций",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Начало работы с Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Справочник по цепочке функций",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
@@ -2400,7 +2426,7 @@
                     "children": []
                   },
                   {
-                    "label": "Перенос данных между экземплярами в одном хранилище",
+                    "label": "Перенос данных между экземплярами в одном бакете",
                     "id": "shared-bucket-backup-and-restore.md",
                     "order": 1,
                     "children": []
@@ -2789,7 +2815,7 @@
                 "children": []
               },
               {
-                "label": "API Milvus Async",
+                "label": "Async API Milvus",
                 "id": "llamaindex_milvus_async.md",
                 "order": 1,
                 "children": []

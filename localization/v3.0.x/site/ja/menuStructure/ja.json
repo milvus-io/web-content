@@ -24,7 +24,7 @@
         "children": []
       },
       {
-        "label": "リリース",
+        "label": "リリース情報",
         "id": "release_notes.md",
         "order": 3,
         "children": []
@@ -485,7 +485,7 @@
                 "children": []
               },
               {
-                "label": "インデックス、構造体配列のフィールド",
+                "label": "Index StructArray のフィールド",
                 "id": "index-structarray-fields.md",
                 "order": 3,
                 "children": []
@@ -743,7 +743,7 @@
             ]
           },
           {
-            "label": "コレクションフィールドの変更",
+            "label": "コレクションのフィールドを変更する",
             "id": "alter-collection-field.md",
             "order": 16,
             "children": []
@@ -1261,7 +1261,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "BM25の機能",
+            "label": "BM25 の機能",
             "id": "bm25-function.md",
             "order": 0,
             "children": []
@@ -1477,6 +1477,32 @@
                 ]
               }
             ]
+          },
+          {
+            "label": "関数チェーン",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "関数チェーンの概要",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Function Chain の使い始め",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "関数チェーンのリファレンス",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -1493,7 +1519,7 @@
             "children": []
           },
           {
-            "label": "強制マージ・コンパクテーション",
+            "label": "強制マージ・コンパクション",
             "id": "force-merge.md",
             "order": 2,
             "children": []
@@ -2141,7 +2167,7 @@
             "children": []
           },
           {
-            "label": "Milvus Standalone のアップグレード",
+            "label": "Milvus スタンドアロンのアップグレード",
             "id": "upgrade_milvus_standalone-operator.md",
             "order": 1,
             "children": []
@@ -3491,7 +3517,7 @@
         "children": []
       },
       {
-        "label": "Milvus リミッツ",
+        "label": "Milvus Limits",
         "id": "limitations.md",
         "order": 3,
         "children": []

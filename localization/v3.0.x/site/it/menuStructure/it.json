@@ -1477,6 +1477,32 @@
                 ]
               }
             ]
+          },
+          {
+            "label": "Catena di funzioni",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Panoramica sulla catena di funzioni",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Introduzione a Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Riferimento alla catena di funzioni",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -2312,7 +2338,7 @@
             "children": []
           },
           {
-            "label": "Connettiti a Kafka tramite SASL/SSL",
+            "label": "Connettiti a Kafka con SASL/SSL",
             "id": "connect_kafka_ssl.md",
             "order": 3,
             "children": []

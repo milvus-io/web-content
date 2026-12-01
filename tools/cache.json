@@ -1466,7 +1466,7 @@
     "v3.0.x/site/en/userGuide/tools/milvus-cdc/manage-cdc-tasks.md": "2026-04-28T07:51:22.414Z",
     "v3.0.x/site/en/userGuide/tools/milvus-cdc/milvus-cdc-overview.md": "2026-04-28T07:51:42.436Z",
     "v3.0.x/site/en/userGuide/tools/milvus-webui.md": "2026-04-28T07:52:34.057Z",
-    "v3.0.x/site/en/menuStructure/en.json": "2026-11-24T09:51:39.495Z",
+    "v3.0.x/site/en/menuStructure/en.json": "2026-12-01T04:03:27.642Z",
     "v3.0.x/site/en/reference/architecture/streaming_service.md": "2026-04-28T06:42:55.227Z",
     "v3.0.x/site/en/adminGuide/scale-standalone.md": "2026-04-28T06:08:34.270Z",
     "v3.0.x/site/en/integrations/langchain/langchain_milvus_async.md": "2026-04-28T06:35:17.818Z",
@@ -1623,6 +1623,9 @@
     "v3.0.x/site/en/aiTools/schema_design_restful.md": "2026-11-24T09:09:10.020Z",
     "v3.0.x/site/en/aiTools/search_patterns_go.md": "2026-11-24T09:09:32.909Z",
     "v3.0.x/site/en/aiTools/search_patterns_nodejs.md": "2026-11-24T09:09:55.328Z",
-    "v3.0.x/site/en/aiTools/search_patterns_restful.md": "2026-11-24T09:10:19.067Z"
+    "v3.0.x/site/en/aiTools/search_patterns_restful.md": "2026-11-24T09:10:19.067Z",
+    "v3.0.x/site/en/userGuide/embeddings-reranking/function-chain/function-chain-overview.md": "2026-12-01T03:31:54.382Z",
+    "v3.0.x/site/en/userGuide/embeddings-reranking/function-chain/function-chain-reference.md": "2026-12-01T03:32:23.280Z",
+    "v3.0.x/site/en/userGuide/embeddings-reranking/function-chain/get-started-with-function-chain.md": "2026-12-01T03:32:42.039Z"
   }
 }

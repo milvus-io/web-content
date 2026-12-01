@@ -389,7 +389,7 @@
             "children": []
           },
           {
-            "label": "Campo principal e AutoID",
+            "label": "Campo principal e identificação automática",
             "id": "primary-field.md",
             "order": 1,
             "children": []
@@ -655,7 +655,7 @@
                     "children": []
                   },
                   {
-                    "label": "Apenas alfanumérico",
+                    "label": "Alfanumérico",
                     "id": "alphanumonly-filter.md",
                     "order": 4,
                     "children": []
@@ -783,7 +783,7 @@
         ]
       },
       {
-        "label": "Inserir e Apagar",
+        "label": "Inserir e Eliminar",
         "id": "insert-and-delete",
         "order": 3,
         "children": [
@@ -1118,7 +1118,7 @@
                 "children": []
               },
               {
-                "label": "Filtragem e criação de modelos",
+                "label": "Filtragem e Modelagem",
                 "id": "filtering-templating.md",
                 "order": 3,
                 "children": []
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "Cadeia de funções",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Visão geral da cadeia de funções",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Introdução à Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Referência à cadeia de funções",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
@@ -2484,7 +2510,7 @@
             "children": []
           },
           {
-            "label": "Importação em massa na replicação CDC",
+            "label": "Importação em massa na replicação do CDC",
             "id": "bulk_import_in_cdc_replication.md",
             "order": 4,
             "children": []
@@ -3439,7 +3465,7 @@
             "children": []
           },
           {
-            "label": "Pesquisa de semelhança de áudio",
+            "label": "Pesquisa por semelhança de áudio",
             "id": "audio_similarity_search.md",
             "order": 8,
             "children": []

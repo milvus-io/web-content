@@ -56,7 +56,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "概覽",
+            "label": "概述",
             "id": "install-overview.md",
             "order": 0,
             "children": []
@@ -485,7 +485,7 @@
                 "children": []
               },
               {
-                "label": "索引 StructArray 欄位",
+                "label": "索引、結構體、陣列與欄位",
                 "id": "index-structarray-fields.md",
                 "order": 3,
                 "children": []
@@ -697,7 +697,7 @@
                     "children": []
                   },
                   {
-                    "label": "斯特默",
+                    "label": "施特默",
                     "id": "stemmer-filter.md",
                     "order": 11,
                     "children": []
@@ -755,7 +755,7 @@
             "children": []
           },
           {
-            "label": "變更外部集合模式",
+            "label": "變更外部集合結構",
             "id": "alter-external-collection-schema.md",
             "order": 18,
             "children": []
@@ -1477,6 +1477,32 @@
                 ]
               }
             ]
+          },
+          {
+            "label": "函式鏈",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "函式鏈概述",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "開始使用 Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "函式鏈參考",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -1655,7 +1681,7 @@
             "children": []
           },
           {
-            "label": "資料庫結構設計",
+            "label": "資料庫架構設計",
             "id": "ai_prompts_schema_design",
             "isMenu": true,
             "order": 5,
@@ -1751,7 +1777,7 @@
             ]
           },
           {
-            "label": "RAG 處理流程",
+            "label": "RAG 流程",
             "id": "ai_prompts_rag_pipeline",
             "isMenu": true,
             "order": 8,
@@ -2306,7 +2332,7 @@
             ]
           },
           {
-            "label": "傳輸過程中的加密",
+            "label": "傳輸中的加密",
             "id": "tls.md",
             "order": 2,
             "children": []
@@ -3325,7 +3351,7 @@
         "children": []
       },
       {
-        "label": "使用 Milvus 進行全文檢索",
+        "label": "使用 Milvus 進行全文搜尋",
         "id": "full_text_search_with_milvus.md",
         "order": 3,
         "children": []

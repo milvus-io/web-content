@@ -38,7 +38,7 @@
     ]
   },
   {
-    "label": "ابدأ الآن",
+    "label": "ابدأ",
     "id": "getstarted",
     "isMenu": true,
     "order": 1,
@@ -473,7 +473,7 @@
                 "children": []
               },
               {
-                "label": "إنشاء حقل من نوع StructArray",
+                "label": "إنشاء حقل StructArray",
                 "id": "create-structarray-field.md",
                 "order": 1,
                 "children": []
@@ -814,7 +814,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "شرح الفهرس",
+            "label": "شرح المؤشر",
             "id": "index-explained.md",
             "order": 0,
             "children": []
@@ -1303,7 +1303,7 @@
                 "children": []
               },
               {
-                "label": "فيرتكس إيه آي",
+                "label": "Vertex AI",
                 "id": "vertex-ai.md",
                 "order": 5,
                 "children": []
@@ -1433,7 +1433,7 @@
                     "children": []
                   },
                   {
-                    "label": "مُصنِّف نماذج اللغة الكبيرة (vLLM)",
+                    "label": "مُصنِّف vLLM",
                     "id": "vllm-ranker.md",
                     "order": 1,
                     "children": []
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "سلسلة الوظائف",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "نظرة عامة على سلسلة الوظائف",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "ابدأ مع «سلسلة الوظائف»",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "مرجع سلسلة الوظائف",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
@@ -2141,7 +2167,7 @@
             "children": []
           },
           {
-            "label": "ترقية إصدار Milvus المستقل",
+            "label": "ترقية Milvus المستقل",
             "id": "upgrade_milvus_standalone-operator.md",
             "order": 1,
             "children": []
@@ -2274,7 +2300,7 @@
                 "children": []
               },
               {
-                "label": "المستخدمون، والصلاحيات، والأدوار",
+                "label": "المستخدمون، والامتيازات، والأدوار",
                 "id": "users_and_roles.md",
                 "order": 1,
                 "children": []
@@ -3485,7 +3511,7 @@
         "children": []
       },
       {
-        "label": "الأسئلة الشائعة المتعلقة بالتشغيل",
+        "label": "الأسئلة الشائعة المتعلقة بالعمليات",
         "id": "operational_faq.md",
         "order": 2,
         "children": []

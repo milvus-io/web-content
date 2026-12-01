@@ -1389,7 +1389,7 @@
                 "order": 3,
                 "children": [
                   {
-                    "label": "Présentation du classement « Decay »",
+                    "label": "Présentation de Decay Ranker",
                     "id": "decay-ranker-overview.md",
                     "order": 0,
                     "children": []
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "Chaîne de fonctions",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Présentation de la chaîne de fonctions",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Premiers pas avec Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Référence de la chaîne de fonctions",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
@@ -2394,13 +2420,13 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Sauvegarde et restauration au sein d'une même instance",
+                    "label": "Sauvegarde et restauration dans une seule instance",
                     "id": "single-instance-backup-and-restore.md",
                     "order": 0,
                     "children": []
                   },
                   {
-                    "label": "Migration entre instances d'un même compartiment",
+                    "label": "Migration entre instances au sein d'un même compartiment",
                     "id": "shared-bucket-backup-and-restore.md",
                     "order": 1,
                     "children": []
@@ -3386,7 +3412,7 @@
         "children": []
       },
       {
-        "label": "Recherche en entonnoir avec les représentations « matriochka »",
+        "label": "Recherche par entonnoir avec des représentations de type « matriochka »",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []

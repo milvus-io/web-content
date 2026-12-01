@@ -1255,7 +1255,7 @@
         ]
       },
       {
-        "label": "Inferensi Fungsi &amp; Model",
+        "label": "Inferensi Fungsi dan Model",
         "id": "embeddings-reranking",
         "order": 6,
         "isMenu": true,
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "Rantai Fungsi",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Gambaran Umum Rantai Fungsi",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Memulai dengan Rantai Fungsi",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Referensi Rantai Fungsi",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
@@ -1858,7 +1884,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "Lakukan penerapan di AWS",
+                "label": "Melakukan deployment di AWS",
                 "id": "eks.md",
                 "order": 1,
                 "children": []
@@ -2292,7 +2318,7 @@
                 "children": []
               },
               {
-                "label": "Peran Pemberian Hibah",
+                "label": "Peran Pemberian Dana",
                 "id": "grant_roles.md",
                 "order": 4,
                 "children": []
@@ -3398,7 +3424,7 @@
         "children": []
       },
       {
-        "label": "Gunakan AsyncMilvusClient bersama asyncio",
+        "label": "Gunakan AsyncMilvusClient dengan asyncio",
         "id": "use-async-milvus-client-with-asyncio.md",
         "order": 15,
         "children": []

@@ -1477,6 +1477,32 @@
                 ]
               }
             ]
+          },
+          {
+            "label": "Function Chain",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "Function Chain Overview",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Get Started with Function Chain",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "Function Chain Reference",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
+              }
+            ]
           }
         ]
       },

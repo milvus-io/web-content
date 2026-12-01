@@ -279,7 +279,7 @@
         "children": []
       },
       {
-        "label": "메모리 내 복제본",
+        "label": "인메모리 복제본",
         "id": "replica.md",
         "order": 8,
         "children": []
@@ -1100,7 +1100,7 @@
             "order": 8,
             "children": [
               {
-                "label": "필터링에 대한 설명",
+                "label": "필터링에 대해 알아보기",
                 "id": "boolean.md",
                 "order": 0,
                 "children": []
@@ -1241,7 +1241,7 @@
             "children": []
           },
           {
-            "label": "검색 반복자",
+            "label": "검색 이터레이터",
             "id": "with-iterators.md",
             "order": 15,
             "children": []
@@ -1365,7 +1365,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "가중 순위 산정기",
+                "label": "가중 순위 결정기",
                 "id": "weighted-ranker.md",
                 "order": 0,
                 "children": []
@@ -1475,6 +1475,32 @@
                     "children": []
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "label": "함수 체인",
+            "id": "function_chain",
+            "isMenu": true,
+            "order": 4,
+            "children": [
+              {
+                "label": "함수 체인 개요",
+                "id": "function-chain-overview.md",
+                "order": 0,
+                "children": []
+              },
+              {
+                "label": "Function Chain 시작하기",
+                "id": "get-started-with-function-chain.md",
+                "order": 1,
+                "children": []
+              },
+              {
+                "label": "함수 체인 참조",
+                "id": "function-chain-reference.md",
+                "order": 2,
+                "children": []
               }
             ]
           }
