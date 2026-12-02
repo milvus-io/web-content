@@ -17,6 +17,8 @@ get(GetReq.builder()
     .partitionNames(List<String> partitionNames)
     .ids(List<Object> ids)
     .outputFields(List<String> outputFields)
+    .consistencyLevel(ConsistencyLevel consistencyLevel)
+    .queryParams(Map<String, Object> queryParams)
     .rlsPrincipal(String rlsPrincipal)
     .skipRls(Boolean skipRls)
     .build()
@@ -52,6 +54,14 @@ get(GetReq.builder()
 - `outputFields(List<String> outputFields)`
 
     A list of names of the fields to be included in the query result.
+
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
+
+    The consistency level for the get operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
+
+- `queryParams(Map<String, Object> queryParams)`
+
+    Additional parameters for the underlying query, such as `timezone` or `time_fields`. Ensure each value can be converted to a string with `String.valueOf()`. For example: `{"timezone": "America/Chicago"}`.
 
 - `rlsPrincipal(String rlsPrincipal)`
 
@@ -112,6 +122,7 @@ A **GetResp** object representing one or more queried entities, including the op
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.ConsistencyLevel;
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.common.IndexParam;
 import io.milvus.v2.service.collection.request.AddFieldReq;
@@ -164,6 +175,8 @@ client.loadCollection(LoadCollectionReq.builder().collectionName("test").build()
 GetReq getReq = GetReq.builder()
         .collectionName("test")
         .ids(Collections.singletonList(0L))
+        // Strong consistency ensures the freshly inserted row is visible to this get
+        .consistencyLevel(ConsistencyLevel.STRONG)
         .build();
 GetResp getResp = client.get(getReq);
 ```

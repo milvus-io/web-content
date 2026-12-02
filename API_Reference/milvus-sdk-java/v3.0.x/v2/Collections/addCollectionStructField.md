@@ -18,6 +18,7 @@ addCollectionStructField(AddCollectionStructFieldReq.builder()
     .nullable(Boolean nullable)
     .structFields(List<CreateCollectionReq.FieldSchema> structFields)
     .typeParams(Map<String, String> typeParams)
+    .externalField(String externalField)
     .build());
 ```
 
@@ -62,6 +63,10 @@ addCollectionStructField(AddCollectionStructFieldReq.builder()
 - `typeParam(String key, String value)`
 
     Adds a single type parameter to the struct field.
+
+- `externalField(String externalField)`
+
+    The external source field that maps to this struct-array field when the collection is backed by an external source. Only applies when the collection declares an external source.
 
 **RETURNS:**
 
