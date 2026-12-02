@@ -12,6 +12,56 @@ This class cannot be explicitly instantiated. You need to describe a collection 
 
 </div>
 
+## Constructor
+
+Constructs the schema of a struct field by defining its name, fields, and other parameters.
+
+```java
+CreateCollectionReq.StructFieldSchema.builder()
+    .name(String name)
+    .description(String description)
+    .fields(List<CreateCollectionReq.FieldSchema> fields)
+    .maxCapacity(Integer maxCapacity)
+    .nullable(Boolean nullable)
+    .typeParams(Map<String, String> typeParams)
+    .externalField(String externalField)
+    .build();
+```
+
+**BUILDER METHODS:**
+
+- `name(String name)` -
+
+    The name of the struct field.
+
+- `description(String description)` -
+
+    The description of the struct field.
+
+- `fields(List<CreateCollectionReq.FieldSchema> fields)` -
+
+    The scalar or vector fields contained in each struct element. See [FieldSchema](../FieldSchema.md).
+
+- `maxCapacity(Integer maxCapacity)` -
+
+    The maximum number of struct elements allowed in each row.
+
+- `nullable(Boolean nullable)` -
+
+    Whether the struct field can be null.
+
+- `typeParams(Map<String, String> typeParams)` -
+
+    Additional type parameters passed to the server for the struct field.
+
+- `typeParam(String key, String value)` -
+
+    Adds a single type parameter to the struct field.
+
+- `externalField(String externalField)` -
+
+    The external source field that maps to this struct-array field when the collection is backed by an external source. Only applies when the collection declares an external source.
+
 ## Example
 
 The following example illustrates how to create an Array of Structs field and add fields to its Struct elements.

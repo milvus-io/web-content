@@ -15,6 +15,7 @@ ConnectConfig.builder()
     .keepAliveWithoutCalls(boolean keepAliveWithoutCalls)
     .rpcDeadlineMs(long rpcDeadlineMs)
     .secure(Boolean secure)
+    .enableZstdCompression(boolean enableZstdCompression)
     .enablePrecheck(boolean enablePrecheck)
     .idleTimeoutMs(long idleTimeoutMs)
     .clientKeyPath(String clientKeyPath)
@@ -75,6 +76,10 @@ ConnectConfig.builder()
 - `secure(Boolean secure)` -
 
     Enables TLS encryption. When the URI starts with `https`, TLS is always enabled regardless of this setting. Default: `false`.
+
+- `enableZstdCompression(boolean enableZstdCompression)` -
+
+    Enables zstd compression for gRPC messages on this connection. When enabled, requests are sent zstd-compressed and zstd-compressed replies are accepted. The server must support the zstd gRPC message encoding. Default: `false`.
 
 - `enablePrecheck(boolean enablePrecheck)` -
 
