@@ -15,7 +15,8 @@ auto request = GetRequest()
     .WithPartitionNames(partition_names)
     .WithOutputFields(output_field_names)
     .WithConsistencyLevel(consistency_level)
-    .WithIDs(id_array);
+    .WithIDs(id_array)
+    .AddExtraParam(key, value);
 ```
 
 **REQUEST METHODS:**
@@ -99,6 +100,10 @@ auto request = GetRequest()
 - `WithRLSPrincipal(const std::string& principal)`
 
     Sets the application-level row-level-security principal for this request.
+
+- `AddExtraParam(const std::string& key, const std::string& value)`
+
+    Adds an extra parameter that takes effect for the underlying query, for example `"time_fields"`.
 
 **RETURNS:**
 

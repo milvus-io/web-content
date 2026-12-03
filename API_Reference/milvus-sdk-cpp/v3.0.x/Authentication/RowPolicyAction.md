@@ -1,9 +1,10 @@
 # RowPolicyAction
 
-Defines the row-bearing operation covered by a row policy. Numeric values mirror the server protocol and must not be renumbered.
+Defines the row-bearing operation covered by a row policy. Numeric values mirror the server protocol and must not be renumbered. `UNKNOWN` is a local sentinel with no wire counterpart; map any proto code outside `QUERY..HYBRID_SEARCH` (for example a newer server's `RowPolicyAction::Update`) to it.
 
 ```cpp
 enum class RowPolicyAction {
+    UNKNOWN = -1,
     QUERY = 0,
     SEARCH = 1,
     INSERT = 2,
@@ -16,6 +17,10 @@ enum class RowPolicyAction {
 ```
 
 **Constants:**
+
+- **UNKNOWN** (-1)
+
+    Unrecognized action reported by the server.
 
 - **QUERY** (0)
 

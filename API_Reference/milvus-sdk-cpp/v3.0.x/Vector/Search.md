@@ -57,6 +57,7 @@ auto request = SearchRequest()
     .WithFunctionChains(function_chains)
     .AddFunctionChain(function_chain)
     .WithTimezone(timezone)
+    .WithTimeFields(time_fields)
     .WithHighlighter(highlighter)
     .WithSearchAggregation(aggregation)
     .WithOrderByFields(order_by_fields)
@@ -372,6 +373,18 @@ auto request = SearchRequest()
 - `SetTimezone(const std::string& timezone)`
 
     Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
+
+- `TimeFields() const`
+
+    Get the timestamp elements to extract from Timestamptz fields. Returns a comma-separated list such as `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
 
 - `WithHighlighter(const HighlighterPtr& highlighter)`
 

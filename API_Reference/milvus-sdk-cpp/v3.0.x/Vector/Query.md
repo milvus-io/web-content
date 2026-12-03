@@ -27,6 +27,7 @@ auto request = QueryRequest()
     .WithIgnoreGrowing(ignore_growing)
     .AddExtraParam(key, value)
     .WithTimezone(timezone)
+    .WithTimeFields(time_fields)
     .WithOrderByFields(order_by_fields)
     .AddOrderByField(order_by_field)
     .WithGroupByFields(group_by_fields);
@@ -153,6 +154,18 @@ auto request = QueryRequest()
 - `SetTimezone(const std::string& timezone)`
 
     Set timezone, takes effect for Timestamptz field. Note: this value is stored in the ExtraParams.
+
+- `TimeFields() const`
+
+    Get the timestamp elements to extract from Timestamptz fields. Returns a comma-separated list such as `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
 
 - `WithOrderByFields(std::vector<OrderByField>&& order_by_fields)`
 

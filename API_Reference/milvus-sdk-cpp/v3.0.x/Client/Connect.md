@@ -132,6 +132,18 @@ ConnectParam(std::string host, uint16_t port, std::string username, std::string 
 
     When `true`, keepalive pings are sent even when there are no active RPCs.
 
+- `Compression() const`
+
+    Returns the outgoing gRPC message compression of the connection. Defaults to `GrpcCompression::NONE`.
+
+- `SetCompression(GrpcCompression compression)`
+
+    Sets the outgoing gRPC message compression of the connection.
+
+- `WithCompression(GrpcCompression compression)`
+
+    Selects the outgoing gRPC message compression for this connection.
+
 - `WithRpcDeadlineMs(uint64_t rpc_deadline_ms)`
 
     Maximum duration in milliseconds allowed for a single RPC call. A value of `0` means no deadline is enforced. Default: `0`.
@@ -183,6 +195,27 @@ ConnectParam(std::string host, uint16_t port, std::string username, std::string 
 - `SetTelemetryConfig(const TelemetryConfig& config)`
 
     Sets the client telemetry configuration.
+
+#### GrpcCompression
+
+This enum selects the compression applied to outgoing gRPC messages on a connection.
+
+```cpp
+enum class GrpcCompression : uint8_t {
+    NONE,
+    GZIP,
+};
+```
+
+**Constants:**
+
+- **NONE** (0)
+
+    No compression is applied to outgoing gRPC messages. This is the default.
+
+- **GZIP** (1)
+
+    Outgoing gRPC messages are compressed with GZIP.
 
 #### TelemetryConfig
 
