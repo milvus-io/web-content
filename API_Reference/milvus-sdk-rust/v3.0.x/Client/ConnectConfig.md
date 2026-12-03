@@ -11,6 +11,8 @@ let config = ConnectConfig::new()
     .database("books");
 ```
 
+gRPC message-size limits are fixed at 2 GB (`i32::MAX`) per message and are not configurable, matching the Java and C++ SDKs. The receive path therefore buffers and decompresses up to 2 GB for a single response, so large replies from the server can raise client memory use; bound or filter result sizes on the server when memory is a concern.
+
 ## Construction
 
 - `ConnectConfig::new() -> ConnectConfig`
@@ -35,6 +37,7 @@ let config = ConnectConfig::new()
 | `keepalive_time` | `Duration` | `10s` | Time between HTTP/2 keep-alive probes sent to the server. |
 | `keepalive_timeout` | `Duration` | `5s` | Timeout for the server to respond to a keep-alive probe. |
 | `keepalive_while_idle` | `bool` | `true` | Whether to send keep-alive probes while the connection is idle. |
+| `zstd_compression` | `bool` | `false` | Whether to enable zstd compression for outgoing and incoming gRPC messages. |
 | `database` | `String` | `""` | Database selected on connection; the `default` database is used when empty. |
 | `retry` | `RetryConfig` | `RetryConfig::new()` | Retry policy applied to V2 RPC calls. See [RetryConfig](RetryConfig.md). |
 | `telemetry` | `TelemetryConfig` | `TelemetryConfig::new()` | Client-side telemetry settings. See [TelemetryConfig](TelemetryConfig.md). |
@@ -57,6 +60,7 @@ Each field has a consuming setter, a mutable setter, and a getter.
 - `keepalive_time(mut self, value: Duration) -> Self` — sets the keep-alive probe interval. `set_keepalive_time(&mut self, value)` and `get_keepalive_time() -> Duration` are also available.
 - `keepalive_timeout(mut self, value: Duration) -> Self` — sets the keep-alive probe timeout. `set_keepalive_timeout(&mut self, value)` and `get_keepalive_timeout() -> Duration` are also available.
 - `keepalive_while_idle(mut self, value: bool) -> Self` — sets whether keep-alive probes are sent while idle. `set_keepalive_while_idle(&mut self, value)` and `get_keepalive_while_idle() -> bool` are also available.
+- `zstd_compression(mut self, enabled: bool) -> Self` — enables or disables zstd compression for outgoing and incoming gRPC messages, which is disabled by default. `set_zstd_compression(&mut self, enabled)` and `get_zstd_compression() -> bool` are also available. The setting is preserved when the client rebuilds its channel, including on global-cluster failover.
 - `database(mut self, database: impl Into<String>) -> Self` — sets the database selected on connection. `set_database(&mut self, database)` and `get_database() -> &str` are also available.
 - `retry(mut self, retry: RetryConfig) -> Self` — sets the retry policy. `set_retry(&mut self, retry)` and `get_retry() -> &RetryConfig` are also available.
 - `telemetry(mut self, telemetry: TelemetryConfig) -> Self` — sets the telemetry configuration. `set_telemetry(&mut self, telemetry)` and `get_telemetry() -> &TelemetryConfig` are also available.
