@@ -13,7 +13,7 @@ var request = new AddFunctionFieldReq
 {
     CollectionName = "my_collection",
     Field = new FieldSchema("bm25_score", DataType.SparseFloatVector),
-    Function = new FunctionSchema("bm25_fn", FunctionType.Bm25, ["text"], ["bm25_score"]),
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["bm25_score"]),
     IndexParam = new IndexParam("bm25_score", indexType: IndexType.SparseInvertedIndex, metricType: MetricType.Bm25)
 };
 
@@ -34,9 +34,9 @@ await client.AddFunctionFieldAsync(request);
 
     The schema of the function's output field. The data type must match the output type required by the function's type. See [FieldSchema](FieldSchema.md).
 
-- `Function` (*FunctionSchema*) -
+- `Function` (*Function*) -
 
-    The function to add, e.g. a BM25 function whose output field is `Field`. See [FunctionSchema](FunctionSchema.md).
+    The function to add, e.g. a BM25 function whose output field is `Field`. See [Function](Function.md).
 
 - `IndexParam` (*IndexParam*) -
 
@@ -75,7 +75,7 @@ await client.AddFunctionFieldAsync(new AddFunctionFieldReq
 {
     CollectionName = "my_collection",
     Field = new FieldSchema("bm25_score", DataType.SparseFloatVector),
-    Function = new FunctionSchema("bm25_fn", FunctionType.Bm25, ["text"], ["bm25_score"]),
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["bm25_score"]),
     IndexParam = new IndexParam("bm25_score", indexType: IndexType.SparseInvertedIndex, metricType: MetricType.Bm25)
 });
 ```

@@ -74,7 +74,7 @@ SearchIterator iterator = client.SearchIteratorAsync(request);
 
 - `Limit` (*int*) -
 
-    The maximum total number of rows to return. `0` or `int.MaxValue` means no limit.
+    The maximum total number of rows to return. Defaults to `-1` (no limit), matching the Java `UNLIMITED` sentinel; a negative value or `int.MaxValue` means no limit and `0` yields no rows, matching the C++/Rust/Java iterators.
 
 - `Parameters` (*SearchParameters?*) -
 

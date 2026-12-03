@@ -5,16 +5,16 @@ A structured rerank configuration used by `search`/`hybridSearch`.
 ```csharp
 public sealed class FunctionScore
 {
-    public IList<FunctionSchema> Functions { get; }
+    public IList<Function> Functions { get; }
     public IDictionary<string, string> Params { get; }
 }
 ```
 
 **PARAMETERS:**
 
-- `Functions` (*IList\<FunctionSchema\>*) -
+- `Functions` (*IList\<Function\>*) -
 
-    The rerank functions, each a `FunctionSchema` of type `FunctionType.Rerank`. See [FunctionSchema](FunctionSchema.md).
+    The rerank functions, each a `Function` of type `FunctionType.Rerank`. See [Function](Function.md).
 
 - `Params` (*IDictionary\<string, string\>*) -
 

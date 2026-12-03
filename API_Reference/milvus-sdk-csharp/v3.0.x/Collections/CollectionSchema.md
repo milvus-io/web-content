@@ -8,7 +8,7 @@ public sealed class CollectionSchema
     public string? Name { get; set; }
     public string? Description { get; set; }
     public IList<FieldSchema> Fields { get; }
-    public IList<FunctionSchema> Functions { get; }
+    public IList<Function> Functions { get; }
     public IList<StructFieldSchema> StructFields { get; }
     public IDictionary<string, string> Properties { get; }
     public bool EnableDynamicFields { get; set; }
@@ -31,9 +31,9 @@ public sealed class CollectionSchema
 
     The fields defined in the schema. See [FieldSchema](FieldSchema.md).
 
-- `Functions` (*IList\<FunctionSchema\>*) -
+- `Functions` (*IList\<Function\>*) -
 
-    The functions defined in the schema (e.g. BM25 full-text search functions). See [FunctionSchema](FunctionSchema.md).
+    The functions defined in the schema (e.g. BM25 full-text search functions). See [Function](Function.md).
 
 - `StructFields` (*IList\<StructFieldSchema\>*) -
 

@@ -14,7 +14,7 @@ public async Task AddCollectionFunctionAsync(AddCollectionFunctionReq request, C
 var request = new AddCollectionFunctionReq
 {
     CollectionName = "my_collection",
-    Function = FunctionSchema.CreateBm25("bm25_fn", "text", "sparse")
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["sparse"])
 };
 
 await client.AddCollectionFunctionAsync(request);
@@ -30,9 +30,9 @@ await client.AddCollectionFunctionAsync(request);
 
     The name of the collection to add the function to.
 
-- `Function` (*FunctionSchema*) -
+- `Function` (*Function*) -
 
-    The schema of the function to add. See [FunctionSchema](FunctionSchema.md).
+    The function to add. See [Function](Function.md).
 
 **RETURN TYPE:**
 
@@ -66,6 +66,6 @@ await client.ConnectAsync();
 await client.AddCollectionFunctionAsync(new AddCollectionFunctionReq
 {
     CollectionName = "my_collection",
-    Function = FunctionSchema.CreateBm25("bm25_fn", "text", "sparse")
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["sparse"])
 });
 ```

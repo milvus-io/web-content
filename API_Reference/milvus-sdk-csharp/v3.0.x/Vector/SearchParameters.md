@@ -74,7 +74,7 @@ public sealed class SearchParameters
 
 - `Offset` (*int?*) -
 
-    The number of entities to skip during the search. The sum of this value and the search limit must be between 1 and 16384.
+    The number of entities to skip during the search. Must be non-negative; the server enforces the offset+limit bound itself (16,384 by default, 1,000,000 for collections with `query_mode=large_topk`).
 
 - `ConsistencyLevel` (*ConsistencyLevel?*) -
 

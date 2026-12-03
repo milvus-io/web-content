@@ -11,6 +11,7 @@ public sealed class StructFieldSchema
     public string Description { get; }
     public int MaxCapacity { get; set; }
     public bool Nullable { get; set; }
+    public string? ExternalField { get; set; }
     public IDictionary<string, string> TypeParams { get; }
     public IList<FieldSchema> Fields { get; }
 }
@@ -33,6 +34,10 @@ public sealed class StructFieldSchema
 - `Nullable` (*bool*) -
 
     Whether the struct field is nullable (row-level nullability: a whole struct row may be null). A struct field added to an existing collection (via `AddCollectionStructFieldAsync`) must be nullable. The nullable flag is propagated to every sub-field's wire `nullable` flag; a sub-field's own element-level nullability travels independently on the wire `element_nullable`, see [FieldSchema](FieldSchema.md).
+
+- `ExternalField` (*string?*) -
+
+    The external field name this struct field maps to. On an external collection, this maps the struct-array field to a source Struct column of the collection's external source; the server matches each sub-field's name within that column. It only applies when the collection declares an external source and is `null` when unset (sent as an empty string on the wire).
 
 - `TypeParams` (*IDictionary\<string, string\>*) -
 

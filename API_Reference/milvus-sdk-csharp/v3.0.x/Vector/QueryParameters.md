@@ -26,11 +26,11 @@ public sealed class QueryParameters
 
 - `Limit` (*int?*) -
 
-    The maximum number of rows to return. The sum of this value and `Offset` must be between 1 and 16384.
+    The maximum number of rows to return. For a one-shot query this must be positive (the server enforces the offset+limit bound itself: 16,384 by default, 1,000,000 for collections with `query_mode=large_topk`). A query iterator instead accepts `0` (no rows) and a negative value (no limit), matching the C++/Rust/Java iterators.
 
 - `Offset` (*int?*) -
 
-    The number of rows to skip. The sum of this value and `Limit` must be between 1 and 16384.
+    The number of rows to skip. Must be non-negative for a one-shot query; the server enforces the offset+limit bound itself (16,384 by default, 1,000,000 for collections with `query_mode=large_topk`).
 
 - `ConsistencyLevel` (*ConsistencyLevel?*) -
 
