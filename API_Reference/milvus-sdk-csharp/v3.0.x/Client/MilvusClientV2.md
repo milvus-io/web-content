@@ -38,6 +38,7 @@ public sealed class ConnectConfig
     public bool? KeepAliveWithoutCalls { get; set; }
     public ILoggerFactory? LoggerFactory { get; set; }
     public GrpcChannelOptions? ChannelOptions { get; set; }
+    public bool EnableZstdCompression { get; set; }
     public RetryConfig? Retry { get; set; }
     public TelemetryConfig? Telemetry { get; set; }
 }
@@ -88,6 +89,10 @@ public sealed class ConnectConfig
 - `ChannelOptions` (*GrpcChannelOptions?*) -
 
     Optional gRPC channel options used when creating the internal channel. When unset, a default channel with keepalive pings is created.
+
+- `EnableZstdCompression` (*bool*) -
+
+    When true, gRPC messages sent on this connection are compressed with zstd and zstd-compressed responses are accepted. Disabled by default. The server must support the zstd gRPC message encoding (the Milvus proxy), otherwise calls fail with `Unimplemented`.
 
 - `Retry` (*RetryConfig?*) -
 

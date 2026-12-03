@@ -49,6 +49,10 @@ GetResp results = await client.GetAsync(request);
 
     The fields to return. Empty means all fields.
 
+- `ExtraParameters` (*IDictionary\<string, string\>*) -
+
+    Additional query parameters passed through to the underlying query request, such as `timezone`, `time_fields`, `offset`, `limit`, `ignore_growing` and `order_by_fields`. Mirrors the Java/C++ SDKs, which forward a query-params map on Get. Entries are added via the collection-initializer syntax `ExtraParameters = { ... }`.
+
 - `RlsPrincipal` (*string?*) -
 
     The row-level security (RLS) principal for the operation. When set, Milvus applies the row policies of the collection to this operation.

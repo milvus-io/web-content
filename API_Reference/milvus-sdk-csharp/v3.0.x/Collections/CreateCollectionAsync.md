@@ -50,7 +50,7 @@ await client.CreateCollectionAsync(new CreateCollectionReq
 
 - `Properties` (*IDictionary\<string, string\>*) -
 
-    Collection-level properties (e.g. TTL, consistency override, timezone, warmup), applied at creation time.
+    Collection-level properties (e.g. TTL, consistency override, timezone, warmup, or `query_mode=large_topk` for Large TopK collections), applied at creation time.
 
 - `NumPartitions` (*long?*) -
 

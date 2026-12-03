@@ -13,7 +13,7 @@ var request = new AlterCollectionFunctionReq
 {
     CollectionName = "my_collection",
     FunctionName = "bm25_fn",
-    Function = FunctionSchema.CreateBm25("bm25_fn", "text", "sparse")
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["sparse"])
 };
 
 await client.AlterCollectionFunctionAsync(request);
@@ -33,9 +33,9 @@ await client.AlterCollectionFunctionAsync(request);
 
     The name of the function to alter.
 
-- `Function` (*FunctionSchema*) -
+- `Function` (*Function*) -
 
-    The new schema of the function. See [FunctionSchema](FunctionSchema.md).
+    The function to alter. See [Function](Function.md).
 
 **RETURN TYPE:**
 
@@ -70,6 +70,6 @@ await client.AlterCollectionFunctionAsync(new AlterCollectionFunctionReq
 {
     CollectionName = "my_collection",
     FunctionName = "bm25_fn",
-    Function = FunctionSchema.CreateBm25("bm25_fn", "text", "sparse")
+    Function = new Function("bm25_fn", FunctionType.Bm25, ["text"], ["sparse"])
 });
 ```

@@ -78,7 +78,7 @@ SearchResp results = await client.SearchAsync(request);
 
 - `Limit` (*int*) -
 
-    The maximum number of results to return, also known as `topk`. The sum of `Limit` and `SearchParameters.Offset` must be in [1, 16384].
+    The maximum number of results to return, also known as `topk`. Must be positive; the server enforces the topK and offset+limit bounds itself (16,384 by default, 1,000,000 for collections with `query_mode=large_topk`).
 
 - `Parameters` (*SearchParameters?*) -
 

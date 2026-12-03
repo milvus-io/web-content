@@ -1,13 +1,11 @@
-# FunctionSchema
+# Function
 
 Describes a function in a collection schema, such as a BM25 full-text-search or text-embedding function.
 
 ```csharp
-public sealed class FunctionSchema
+public sealed class Function
 {
-    public FunctionSchema(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)
-
-    public static FunctionSchema CreateBm25(string name, string inputFieldName, string outputFieldName, string description = "", IDictionary<string, string>? @params = null)
+    public Function(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)
 
     public long Id { get; }
     public string Name { get; }
@@ -15,7 +13,9 @@ public sealed class FunctionSchema
     public string Description { get; }
     public IList<string> InputFieldNames { get; }
     public IList<string> OutputFieldNames { get; }
-    public IDictionary<string, string>? Params { get; }
+    public IList<long> InputFieldIds { get; }
+    public IList<long> OutputFieldIds { get; }
+    public IDictionary<string, string>? Params { get; set; }
 }
 ```
 
@@ -45,19 +45,23 @@ public sealed class FunctionSchema
 
     The names of the output fields.
 
+- `InputFieldIds` (*IList\<long\>*) -
+
+    The IDs of the input fields. Server-assigned, populated only by `describe_collection`; not sent on create.
+
+- `OutputFieldIds` (*IList\<long\>*) -
+
+    The IDs of the output fields. Server-assigned, populated only by `describe_collection`; not sent on create.
+
 - `Params` (*IDictionary\<string, string\>?*) -
 
-    Optional function parameters sent to the server, e.g. BM25 settings. Defaults to `null`.
+    Optional function parameters sent to the server, e.g. BM25 knn settings or, for a `TextEmbedding` function, the embedding `model_name` and related settings. Defaults to `null`.
 
 **METHODS:**
 
-- `FunctionSchema(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)` -
+- `Function(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)` -
 
-    Initializes a new instance of the `FunctionSchema` class.
-
-- `CreateBm25(string name, string inputFieldName, string outputFieldName, string description = "", IDictionary<string, string>? @params = null)` (*static*) -
-
-    Creates a BM25 full-text-search function. `inputFieldName` is the name of the input field and `outputFieldName` is the name of the output field.
+    Initializes a new instance of the `Function` class.
 
 ## Example
 
@@ -78,10 +82,11 @@ schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true, auto
 schema.Fields.Add(FieldSchema.CreateVarchar("text", maxLength: 1024, enableAnalyzer: true));
 schema.Fields.Add(FieldSchema.CreateSparseFloatVector("sparse"));
 
-schema.Functions.Add(FunctionSchema.CreateBm25(
-    name: "bm25",
-    inputFieldName: "text",
-    outputFieldName: "sparse"));
+schema.Functions.Add(new Function(
+    "bm25",
+    FunctionType.Bm25,
+    inputFieldNames: ["text"],
+    outputFieldNames: ["sparse"]));
 
 await client.CreateCollectionAsync(new CreateCollectionReq
 {

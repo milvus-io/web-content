@@ -59,7 +59,7 @@ schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true, auto
 schema.Fields.Add(FieldSchema.CreateVarchar("text", maxLength: 1024));
 schema.Fields.Add(FieldSchema.CreateSparseFloatVector("sparse"));
 
-schema.Functions.Add(new FunctionSchema(
+schema.Functions.Add(new Function(
     "bm25",
     FunctionType.Bm25,
     inputFieldNames: ["text"],
