@@ -27,6 +27,7 @@ auto request = HybridSearchRequest()
     .WithRoundDecimal(round_decimal)
     .WithIgnoreGrowing(ignore_growing)
     .AddExtraParam(key, value)
+    .WithTimeFields(time_fields)
     .WithGroupByField(field_name)
     .WithGroupSize(group_size)
     .WithStrictGroupSize(strict_group_size);
@@ -163,6 +164,18 @@ auto request = HybridSearchRequest()
 - `SetStrictGroupSize(bool strict_group_size)`
 
     Set strict group size flag.
+
+- `TimeFields() const`
+
+    Get the timestamp elements to extract from Timestamptz fields. Returns a comma-separated list such as `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `SetTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
+
+- `WithTimeFields(const std::string& time_fields)`
+
+    Set the timestamp elements to extract from Timestamptz fields, for example `"year, month, day"`. Note: this value is stored in the ExtraParams.
 
 ### SubSearchRequest
 

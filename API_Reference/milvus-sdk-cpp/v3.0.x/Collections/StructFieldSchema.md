@@ -91,6 +91,18 @@ explicit StructFieldSchema(std::string name, std::string description = "");
 
     Returns the list of sub-fields added so far.
 
+- `const std::string& ExternalField() const`
+
+    Returns the external field mapping name.
+
+- `void SetExternalField(std::string external_field)`
+
+    Sets the external field mapping name.
+
+- `StructFieldSchema& WithExternalField(std::string external_field)`
+
+    Sets the external field mapping name and returns the schema for chaining.
+
 ## Example
 
 ```cpp
