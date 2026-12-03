@@ -102,7 +102,7 @@ let request = SearchRequest::builder()
 
 - `extra_params: HashMap<String, String>`
 
-    Additional search parameters, such as `nprobe` or `ef`.
+    Additional search parameters, such as `nprobe` or `ef`, forwarded as `search_params` on the underlying search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
 
 - `rerank: Option<FunctionScore>`
 

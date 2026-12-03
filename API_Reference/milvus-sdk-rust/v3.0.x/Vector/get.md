@@ -42,6 +42,10 @@ let request = GetRequest::builder()
 
     Consistency guarantee for the read; the collection default is used when unset. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
+- `extra_params: HashMap<String, String>`
+
+    Additional query parameters, forwarded verbatim as `query_params` on the underlying query RPC with no validation and no override by this SDK; the server interprets unrecognized keys. Use `add_extra_param()` to add one.
+
 - `rls_principal: Option<String>`
 
     Principal name used to enforce row-level security. Required for requests against an RLS-enabled collection unless `skip_rls` is set.

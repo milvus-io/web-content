@@ -32,6 +32,10 @@ pub struct StructFieldSchema
 
     Struct-level type parameters, such as `mmap.enabled` or `warmup`.
 
+- `external_field: String`
+
+    The external field mapping name. For external collections this maps the struct field to the named source Struct column in the external data source; the server matches each sub-field's name within that column. Empty when unset.
+
 **METHODS:**
 
 - `new()` - Creates a value initialized with its SDK defaults.
@@ -43,6 +47,7 @@ pub struct StructFieldSchema
 - `nullable(value)` / `set_nullable(value)` / `is_nullable()` - Sets or returns whether the struct field accepts null values.
 - `type_params(value)` / `set_type_params(value)` / `get_type_params()` - Sets or returns the type params.
 - `type_param(key, value)` - Sets one type param.
+- `external_field(value)` / `set_external_field(value)` / `get_external_field()` - Sets or returns the external field mapping name.
 
 ## Example
 

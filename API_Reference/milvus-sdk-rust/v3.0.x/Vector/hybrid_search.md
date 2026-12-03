@@ -66,7 +66,7 @@ let request = HybridSearchRequest::builder()
 
 - `extra_params: HashMap<String, String>`
 
-    Additional reranking parameters.
+    Additional reranking parameters, forwarded as `rank_params` on the underlying hybrid-search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
 
 - `group_by_field: String`
 
@@ -132,7 +132,7 @@ Each entry in `sub_requests` describes one vector search against a single vector
 
 - `extra_params: HashMap<String, String>`
 
-    Index-specific search parameters, such as `nprobe` for IVF indexes.
+    Index-specific search parameters, such as `nprobe` for IVF indexes, forwarded as `search_params` on the underlying sub-search RPC. Reserved keys (`params`, `topk`, `anns_field`, `metric_type`, `round_decimal`, `order_by_fields`) are rejected when the request is built; keys managed by the typed setters are overwritten during conversion. Use `add_extra_param()` to add one.
 
 - `radius: Option<f64>`
 

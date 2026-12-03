@@ -74,7 +74,7 @@ let request = QueryRequest::builder()
 
 - `extra_params: HashMap<String, String>`
 
-    Additional query parameters.
+    Additional query parameters, forwarded as `query_params` on the underlying query RPC without validation. Values configured through the typed setters (`limit`, `offset`, `ignore_growing`, `timezone`, `order_by_fields`, `group_by_fields`) take precedence for the same key. Use `add_extra_param()` to add one.
 
 - `group_by_fields: Vec<String>`
 
