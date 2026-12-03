@@ -198,7 +198,7 @@ let request = SearchRequest::builder()
     - `sub_aggregation(value)` / `set_sub_aggregation(value)` / `get_sub_aggregation()` - Sets or returns the nested level.
     - `validate()` - Validates that the aggregation can be attached to a search request.
 
-    ## MetricOp
+    **MetricOp**
 
     - `Avg` - Average of the grouped values. Default operator for `MetricSpec::new()`.
 
@@ -210,7 +210,7 @@ let request = SearchRequest::builder()
 
     - `Max` - Maximum of the grouped values.
 
-    ## AggDirection
+    **AggDirection**
 
     - `Asc` - Sort aggregation buckets in ascending order.
 
@@ -218,7 +218,7 @@ let request = SearchRequest::builder()
 
     > `SortDirection` is a deprecated alias for `AggDirection`, retained for compatibility with Rust SDK 3.0.0.
 
-    ## MetricSpec
+    **MetricSpec**
 
     A metric aggregation over a field, keyed by alias in `SearchAggregation`.
 
@@ -233,7 +233,7 @@ let request = SearchRequest::builder()
     - `op(value)` / `set_op(value)` / `get_op()` - Sets or returns `MetricOp`.
     - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the target field.
 
-    ## OrderSpec
+    **OrderSpec**
 
     An ordering rule applied to buckets at an aggregation level.
 
@@ -250,7 +250,7 @@ let request = SearchRequest::builder()
     - `direction(value)` / `set_direction(value)` / `get_direction()` - Sets or returns `AggDirection`.
     - `null_first(value)` / `set_null_first(value)` / `is_null_first()` - Sets or returns whether null values sort first.
 
-    ## TopHitsSpec
+    **TopHitsSpec**
 
     A document snapshot returned for each bucket at an aggregation level.
 
@@ -266,7 +266,7 @@ let request = SearchRequest::builder()
     - `sort(values)` / `set_sort(values)` / `get_sort()` - Sets or returns `SortSpec` rules.
     - `add_sort(value)` - Appends a `SortSpec` rule.
 
-    ## SortSpec
+    **SortSpec**
 
     A top-hits sort criterion.
 
