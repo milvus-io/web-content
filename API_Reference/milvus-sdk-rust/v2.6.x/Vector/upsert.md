@@ -59,7 +59,7 @@ let request = UpsertRequest::builder()
     - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field name.
     - `op_type(value)` / `set_op_type(value)` / `get_op_type()` - Sets or returns the operation type.
 
-    ## FieldPartialUpdateOpType
+    **FieldPartialUpdateOpType**
 
     Defines the operation applied to an existing field during a partial update.
 

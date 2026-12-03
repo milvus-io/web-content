@@ -64,7 +64,7 @@ let request = UpsertRequest::builder()
     - `op_type(value)` / `set_op_type(value)` / `get_op_type()` - Sets or returns the operation type.
     - `path(value)` / `set_path(value)` / `get_path()` - Sets or returns the replacement path.
 
-    ## FieldPartialUpdateOpType
+    **FieldPartialUpdateOpType**
 
     Defines the operation applied to an existing field during a partial update.
 
