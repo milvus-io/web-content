@@ -196,6 +196,7 @@ summary: >-
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -354,6 +355,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -448,6 +450,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -534,6 +537,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -648,6 +652,7 @@ curl --request POST \
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -758,6 +763,7 @@ milvus::InsertResponse response;
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

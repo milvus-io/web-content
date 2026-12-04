@@ -745,26 +745,26 @@
           {
             "label": "Alter Collection Field",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Alter Collection Schema",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "Alter External Collection Schema",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Best Practices",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Data Model Design for Search",
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
