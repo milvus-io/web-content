@@ -97,6 +97,7 @@ The following command deploys a Milvus cluster with optimized settings for v3.0.
 ```bash
 helm install my-release zilliztech/milvus \
   --set image.all.tag=v3.0.7 \
+  --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set woodpecker.image.tag=v0.1.49 \
   --set streaming.enabled=true \
@@ -105,7 +106,7 @@ helm install my-release zilliztech/milvus \
 ```
 
 **What this command does:**
-- Uses **Woodpecker** as the message queue (recommended for reduced maintenance)
+- Disables **Pulsar** (`pulsarv3.enabled=false`) and uses **Woodpecker** as the message queue (recommended for reduced maintenance)
 - Runs **Woodpecker as a dedicated service** (a separate StatefulSet), not embedded in the streaming node
 - Enables the new **Streaming Node** component for improved performance
 - Disables the legacy **Index Node** (functionality is now handled by Data Node)
@@ -278,7 +279,7 @@ The above command renders chart templates for a Milvus cluster and saves the out
 <div class="alert note">
 
 - To install a Milvus instance in the standalone mode where all Milvus components are contained within a single pod, you should run `helm template my-release --set cluster.enabled=false --set etcd.replicaCount=1 --set minio.mode=standalone --set pulsarv3.enabled=false --set standalone.messageQueue=woodpecker --set woodpecker.enabled=true --set streaming.enabled=true zilliztech/milvus > milvus_manifest.yaml` instead to render chart templates for a Milvus instance in a standalone mode.
-- To change Milvus configurations, download the [`value.yaml`](https://raw.githubusercontent.com/milvus-io/milvus-helm/master/charts/milvus/values.yaml) template, place your desired settings in it, and use `helm template -f values.yaml my-release zilliztech/milvus > milvus_manifest.yaml` to render the manifest accordingly.
+- To change Milvus configurations, download the [`values.yaml`](https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml) template, place your desired settings in it, and use `helm template -f values.yaml my-release zilliztech/milvus > milvus_manifest.yaml` to render the manifest accordingly.
 
 </div>
 

@@ -145,6 +145,7 @@ To customize these settings, we recommend you use the [Milvus Sizing Tool](https
 <div class="alert note">
 
 - The release name should only contain letters, numbers and dashes. Dots are not allowed in the release name.
+- To deploy a specific Milvus release (for example, `v3.0.7`), download `milvus_cluster_woodpecker.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.7` before running `kubectl apply`.
 - You can also deploy a Milvus instance in standalone mode, where all its components are contained within a single pod. To do so, change the configuration file URL in the above command to `https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml`
 
 </div>
