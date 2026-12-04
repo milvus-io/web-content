@@ -186,6 +186,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>The release name should only contain letters, numbers and dashes. Dots are not allowed in the release name.</li>
+<li>To deploy a specific Milvus release (for example, <code translate="no">v3.0.7</code>), download <code translate="no">milvus_cluster_woodpecker.yaml</code> and set <code translate="no">spec.components.image</code> to <code translate="no">milvusdb/milvus:v3.0.7</code> before running <code translate="no">kubectl apply</code>.</li>
 <li>You can also deploy a Milvus instance in standalone mode, where all its components are contained within a single pod. To do so, change the configuration file URL in the above command to <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
