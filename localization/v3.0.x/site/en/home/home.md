@@ -125,7 +125,7 @@ Here you will learn about what Milvus is, and how to install, use, and deploy Mi
     </button></h2><p><em>May 2026 - Milvus 3.0.x updates</em></p>
 <ul>
 <li>Added Milvus 3.0.x highlights to the <a href="/docs/release_notes.md">Release Notes</a>, including External Collection, Snapshot, Storage V3, and lake ecosystem integrations.</li>
-<li>Added guidance on how to <a href="/docs/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x">sort search results by scalar fields</a> and <a href="/docs/get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x">aggregate query results</a>.</li>
+<li>Added guidance on how to <a href="/docs/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields">sort search results by scalar fields</a> and <a href="/docs/get-and-scalar-query.md#Aggregate-Query-Results">aggregate query results</a>.</li>
 <li>Added guidance on how to use <a href="/docs/nullable-and-default.md">nullable vector fields</a> and <a href="/docs/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">entity-level TTL</a>.</li>
 <li>Added guidance on how to use <a href="/docs/minhash-function.md">MinHash Function</a> for server-side MinHash signatures.</li>
 <li>Added guidance on how to <a href="/docs/search-with-embedding-lists.md">search with embedding lists</a> and trigger <a href="/docs/force-merge.md">force merge compaction</a>.</li>

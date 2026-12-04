@@ -498,7 +498,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
         ></path>
       </svg>
     </button></h3><p>Suppose each product stores pieces of its description in a StructArray field named <code translate="no">chunks</code>. Each chunk has a vector subfield named <code translate="no">embedding</code> that allows NULL when its vector is missing. Product A has two chunks and one is missing its vector. Both chunks for product B have vectors.</p>
-<p>For schema setup, see <a href="/docs/create-structarray-field.md#Allow-null-values-in-Struct-elements">Allow null values in Struct elements</a>.</p>
+<p>For schema setup, see <a href="/docs/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">Allow null values in Struct elements</a>.</p>
 <p>To find products with at least one chunk missing its vector, pass this filter to <code translate="no">query()</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>

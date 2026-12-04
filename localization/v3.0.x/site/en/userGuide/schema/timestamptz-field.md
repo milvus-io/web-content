@@ -887,7 +887,7 @@ curl --request POST \
 </table>
 <p>For step-by-step instructions and code samples, refer to the dedicated pages:</p>
 <ul>
-<li><p><a href="/docs/modify-collection.md#Example-6-Set-collection-time-zone">Modify Collection</a></p></li>
+<li><p><a href="/docs/modify-collection.md#Example-7-Set-collection-time-zone">Modify Collection</a></p></li>
 <li><p><a href="/docs/manage_databases.md#Manage-database-properties">Database</a></p></li>
 <li><p><a href="/docs/get-and-scalar-query.md#Temporarily-set-a-timezone-for-a-query">Query</a></p></li>
 <li><p><a href="/docs/single-vector-search.md#Temporarily-set-a-timezone-for-a-search">Basic Vector Search</a></p></li>

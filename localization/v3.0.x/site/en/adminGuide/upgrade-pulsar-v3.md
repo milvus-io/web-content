@@ -347,9 +347,9 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
     </button></h3><p>In this step, you need to start the Pulsar V3 and Milvus pods.​ There are two separate sections available:</p>
 <ul>
 <li><p>For Helm User</p>
-<p>If you have installed Milvus using the Milvus Helm chart, go to <a href="#For-Helm-User">For Helm User</a>.</p></li>
+<p>If you have installed Milvus using the Milvus Helm chart, go to <a href="#Delete-Pulsar-V2-using-Helm">Delete Pulsar V2 using Helm</a>.</p></li>
 <li><p>For Milvus Operator users</p>
-<p>If you have installed Milvus using the Milvus Operator, go to <a href="#For-Milvus-Operator-User">For Milvus Operator User</a>.</p></li>
+<p>If you have installed Milvus using the Milvus Operator, go to <a href="#Delete-Pulsar-V2-using-Milvus-Operator">Delete Pulsar V2 using Milvus Operator</a>.</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Start Pulsar V3 and using Helm</h4><ol>
 <li><p>Edit the <code translate="no">values.yaml</code> saved in previous Step.​</p>

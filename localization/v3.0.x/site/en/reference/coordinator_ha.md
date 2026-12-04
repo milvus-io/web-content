@@ -219,9 +219,9 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
       </svg>
     </button></h2><p>Coordinator HA is disabled by default. You can enable this feature manually by changing the following items in your Milvus configuration file.</p>
 <ul>
-<li><a href="/docs/configure_rootcoord.md#rootCoordactiveStandbyenabled">rootCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/configure_querycoord.md#queryCoordactiveStandbyenabled">queryCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/configure_datacoord.md#dataCoordactiveStandbyenabled">dataCoord.activeStandby.enabled</a></li>
+<li><code translate="no">rootCoord.activeStandby.enabled</code></li>
+<li><code translate="no">queryCoord.activeStandby.enabled</code></li>
+<li><code translate="no">dataCoord.activeStandby.enabled</code></li>
 </ul>
 <h2 id="Limits" class="common-anchor-header">Limits<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
