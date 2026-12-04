@@ -54,9 +54,9 @@ where:
 
 - `vec_field_size_gb` is the total size of the vectors (in gigabytes).
 
-- `pq_code_budget_gb_ratio` is a user-defined ratio, representing the fraction of the total data size reserved for PQ codes. This parameter allows for a trade-off between search accuracy and memory resources. For more information on parameter tuning, refer to [DISKANN configs](diskann.md#share-CEVtdKUBuou0g7xHU1uc1rmYnsd).
+- `pq_code_budget_gb_ratio` is a user-defined ratio, representing the fraction of the total data size reserved for PQ codes. This parameter allows for a trade-off between search accuracy and memory resources. For more information on parameter tuning, refer to [DISKANN configs](diskann.md#Configure-DISKANN).
 
-For technical details on the underlying PQ method, refer to [IVF_PQ](ivf-pq.md#share-MA6SdYG0io3EASxoSpyc7JW3nvc).
+For technical details on the underlying PQ method, refer to [IVF_PQ](ivf-pq.md#PQ).
 
 ### Search process
 
@@ -74,7 +74,7 @@ Once the index (the Vamana graph on disk and PQ codes in memory) is built, DISKA
 
     - `search_cache_budget_gb_ratio`: The proportion of memory allocated for caching frequently accessed disk data. This caching helps to minimize disk I/O, making repeated searches faster as the data is already in memory.
 
-    To learn more about parameter tuning, refer to [DISKANN configs](diskann.md#share-CEVtdKUBuou0g7xHU1uc1rmYnsd).
+    To learn more about parameter tuning, refer to [DISKANN configs](diskann.md#Configure-DISKANN).
 
 1. **Iterative exploration:** The search iteratively refines the set of candidates, repeatedly performing approximate evaluations (using PQ) followed by precise checks (using original vectors from disk) until a sufficient number of neighbors are found.
 

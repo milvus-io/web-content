@@ -95,7 +95,7 @@ In this configuration:
 
     - `nlist`: Number of clusters to create using the k-means algorithm during index building.
 
-    To learn more building parameters available for the `IVF_SQ8` index, refer to [Index building params](ivf-sq8.md#share-BwprdWFCjoMBtMxorO0cWrUPnjb).
+    To learn more building parameters available for the `IVF_SQ8` index, refer to [Index building params](ivf-sq8.md#Index-building-params).
 
 Once the index parameters are configured, you can create the index by using the `create_index()` method directly or passing the index params in the `create_collection` method. For details, refer to [Create Collection](create-collection.md).
 
@@ -125,7 +125,7 @@ In this configuration:
 
     - `nprobe`: Number of clusters to search for candidates.
 
-    To learn more search parameters available for the `IVF_SQ8` index, refer to [Index-specific search params](ivf-sq8.md#share-PJhqdqNaNodKiexm6F1cD2IInbe).
+    To learn more search parameters available for the `IVF_SQ8` index, refer to [Index-specific search params](ivf-sq8.md#Index-specific-search-params).
 
 ## Index params
 
@@ -133,7 +133,7 @@ This section provides an overview of the parameters used for building an index a
 
 ### Index building params
 
-The following table lists the parameters that can be configured in `params` when [building an index](ivf-sq8.md#share-X9Y9dTuhDohRRBxSvzBcXmIEnu4).
+The following table lists the parameters that can be configured in `params` when [building an index](ivf-sq8.md#Build-index).
 
 <table>
    <tr>
@@ -157,7 +157,7 @@ The following table lists the parameters that can be configured in `params` when
 
 ### Index-specific search params
 
-The following table lists the parameters that can be configured in `search_params.params` when [searching on the index](ivf-sq8.md#share-TI73dmWBOoEnocxQ8H7clSYUnLg).
+The following table lists the parameters that can be configured in `search_params.params` when [searching on the index](ivf-sq8.md#Search-on-index).
 
 <table>
    <tr>

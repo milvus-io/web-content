@@ -140,7 +140,7 @@ This section provides an overview of the parameters used for building an index a
 
 ### Index building params
 
-The following table lists the parameters that can be configured in `params` when [building an index](hnsw-sq.md#share-PRYPd4xBJonkoZxPpNWcdnebnNh).
+The following table lists the parameters that can be configured in `params` when [building an index](hnsw-sq.md#Build-index).
 
 <table>
    <tr>

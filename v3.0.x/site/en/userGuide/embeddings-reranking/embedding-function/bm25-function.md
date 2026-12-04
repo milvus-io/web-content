@@ -154,6 +154,7 @@ Your collection schema must include at least three required fields:
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -321,6 +322,7 @@ export schema='{
     }'
 ```
 
+
 #### Define the BM25 function
 
 The BM25 function converts tokenized text into sparse vectors that support BM25 scoring.
@@ -333,6 +335,7 @@ Define the function and add it to your schema:
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -436,6 +439,7 @@ export schema='{
     }'
 ```
 
+
 #### Configure the index
 
 After defining the schema with necessary fields and the built-in function, set up the index for your collection.
@@ -446,6 +450,7 @@ After defining the schema with necessary fields and the built-in function, set u
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -540,6 +545,7 @@ export indexParams='[
     ]'
 ```
 
+
 #### Create the collection
 
 Now create the collection using the schema and index parameters defined:
@@ -550,6 +556,7 @@ Now create the collection using the schema and index parameters defined:
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -656,6 +663,7 @@ curl --request POST \
 }'
 ```
 
+
 Once the collection with a BM25 function is created, you can insert text and perform lexical searches based on text query.
 
 ## Step 2: Insert text data into the collection
@@ -668,6 +676,7 @@ After setting up your collection and index, you're ready to insert text data. In
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -771,6 +780,7 @@ curl --request POST \
 
 ```
 
+
 ## Step 3: Search with text query
 
 Once you've inserted data into your collection, you can perform full text searches using raw text queries. Milvus automatically converts your query into a sparse vector and ranks the matched search results using the BM25 algorithm, and then returns the topK (`limit`) results.
@@ -781,6 +791,7 @@ Once you've inserted data into your collection, you can perform full text search
     <a href="#go">Go</a>
     <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -908,3 +919,4 @@ curl --request POST \
     }
 }'
 ```
+
