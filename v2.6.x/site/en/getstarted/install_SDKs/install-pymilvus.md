@@ -27,7 +27,7 @@ It is recommended to install a PyMilvus version that matches the version of the 
 </div>
 
 ```
-$ python3 -m pip install pymilvus==2.6.17
+$ python3 -m pip install pymilvus==2.6.18
 ```
 
 ## Verify installation

@@ -526,8 +526,8 @@ Related configuration of proxy, used to validate client requests and reduce the 
   </thead>
   <tbody>
     <tr>
-      <td>        query whose executed time exceeds the `slowQuerySpanInSeconds` can be considered slow, in seconds.      </td>
-      <td>5</td>
+      <td>        threshold for slow query detection in seconds. For Search/HybridSearch requests, the time is divided by nq for more accurate per-query measurement. Triggers slow log, WebUI display, and metrics.      </td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
