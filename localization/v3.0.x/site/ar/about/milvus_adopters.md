@@ -22,7 +22,7 @@ summary: تعرف على الشركات التي اعتمدت Milvus في تطب
     </button></h1><p>تعتبر Milvus قاعدة البيانات الرائدة في مجال النواقل بين مستخدمي المؤسسات، وتفتخر بتأييد شركات بارزة مثل Nvidia وRoblox وغيرها. فيما يلي قائمة بالمؤسسات التي نجحت في دمج Milvus في تطبيقاتها.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_v2_3a382ac178.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_aligned_7bbcbfcc72.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>مستخدمو Milvus</span>
   
  </span></p>

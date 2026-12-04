@@ -22,7 +22,7 @@ summary: 실전 환경에서 Milvus를 도입한 기업들을 확인해 보세�
     </button></h1><p>Milvus는 엔터프라이즈 사용자 사이에서 선도적인 벡터 데이터베이스로 자리매김하고 있으며, Nvidia, Roblox 등 유수 기업들의 지지를 받고 있습니다. 다음은 Milvus를 자사 애플리케이션에 성공적으로 통합한 기업 목록입니다.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_v2_3a382ac178.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_aligned_7bbcbfcc72.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Milvus 도입</span> </span>기업 <span class="img-wrapper">
   
  </span></p>

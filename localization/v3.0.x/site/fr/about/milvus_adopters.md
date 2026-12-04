@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus s'impose comme la base de données vectorielle de référence auprès des entreprises, bénéficiant du soutien de sociétés de renom telles que Nvidia, Roblox et bien d'autres. Vous trouverez ci-dessous une liste des entreprises qui ont intégré avec succès Milvus à leurs applications.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_v2_3a382ac178.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_aligned_7bbcbfcc72.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Utilisateurs de Milvus</span>
   
  </span></p>
