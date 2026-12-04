@@ -22,7 +22,7 @@ summary: Learn about companies that have adopted Milvus in production applicatio
     </button></h1><p>Milvus stands as the leading vector database among enterprise users, boasting endorsements from prominent companies such as Nvidia, Roblox, and more. Below is a list of enterprises that have successfully integrated Milvus into their applications.</p>
 <p>
   <span class="img-wrapper">
-    <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+    <img translate="no" src="https://milvus.io/docs/v3.0.x/assets/milvus-adopters-exa-filevine-v2.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
     <span>Milvus Adopters</span>
   </span>
 </p>

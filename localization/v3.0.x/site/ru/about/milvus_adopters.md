@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus является ведущей векторной базой данных среди корпоративных пользователей и может похвастаться поддержкой со стороны таких известных компаний, как Nvidia, Roblox и других. Ниже приведен список предприятий, которые успешно интегрировали Milvus в свои приложения.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <img translate="no" src="https://milvus.io/docs/v3.0.x/assets/milvus-adopters-exa-filevine-v2.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Пользователи Milvus</span>
   
  </span></p>

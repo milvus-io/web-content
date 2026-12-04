@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus merupakan database vektor terkemuka di kalangan pengguna korporat, didukung oleh perusahaan-perusahaan ternama seperti Nvidia, Roblox, dan lainnya. Berikut adalah daftar perusahaan yang telah berhasil mengintegrasikan Milvus ke dalam aplikasi mereka.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <img translate="no" src="https://milvus.io/docs/v3.0.x/assets/milvus-adopters-exa-filevine-v2.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Pengguna Milvus</span>
   
  </span></p>
