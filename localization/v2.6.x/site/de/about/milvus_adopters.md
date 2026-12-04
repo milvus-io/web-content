@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus ist die führende Vektordatenbank unter Unternehmensanwendern und wird von namhaften Unternehmen wie Nvidia, Roblox und anderen empfohlen. Nachfolgend finden Sie eine Liste von Unternehmen, die Milvus erfolgreich in ihre Anwendungen integriert haben.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_aligned_7bbcbfcc72.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Milvus-Anwender</span>
   
  </span></p>

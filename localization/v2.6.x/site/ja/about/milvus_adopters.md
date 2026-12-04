@@ -22,7 +22,7 @@ summary: 本番環境でMilvusを導入している企業についてご覧く�
     </button></h1><p>Milvusは、NvidiaやRobloxなどの著名企業から支持を得ており、エンタープライズユーザーの間でトップクラスのベクトルデータベースとして位置づけられています。以下は、Milvusを自社アプリケーションに導入した企業のリストです。</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_exa_filevine_aligned_7bbcbfcc72.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" />
    <span>Milvus導入企業</span>
   
  </span></p>
