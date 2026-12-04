@@ -30,19 +30,19 @@ ListPrivilegeGroupsResp
 
 **PARAMETERS:**
 
-- **Groups** (*IReadOnlyList\<PrivilegeGroupInfo\>*) -
+- **Groups** (*IReadOnlyList\<PrivilegeGroupInfo\>*)
 
     The privilege groups and the privileges they contain. A **PrivilegeGroupInfo** that contains the following members:
 
-    - **GroupName** (*string*) -
+    - **GroupName** (*string*)
 
         The name of the privilege group.
 
-    - **Privileges** (*IReadOnlyList\<string\>*) -
+    - **Privileges** (*IReadOnlyList\<string\>*)
 
         The privileges contained in the group.
 
-- **GroupNames** (*IReadOnlyList\<string\>*) -
+- **GroupNames** (*IReadOnlyList\<string\>*)
 
     The names of the privilege groups.
 

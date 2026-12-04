@@ -38,9 +38,9 @@ auto request = milvus::ListRowPoliciesRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded.
 
-- **response** (*ListRowPoliciesResponse*) -
+- **response** (*ListRowPoliciesResponse*)
 
-    - **Policies** (*const std::vector<RowPolicy>&*) -
+    - **Policies** (*const std::vector<RowPolicy>&*)
 
         Returns the policies. Each RowPolicy carries its name, type, actions, expressions, description, and creation time.
 

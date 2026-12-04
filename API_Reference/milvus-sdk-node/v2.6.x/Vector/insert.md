@@ -24,17 +24,17 @@ await milvusClient.insert({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **data** ([RowData](RowData.md)[]) -
+- **data** ([RowData](RowData.md)[])
 
     The data to insert into the current collection.
 
@@ -80,19 +80,19 @@ await milvusClient.insert({
     ]
     ```
 
-- **fields_data** (*[RowData](RowData.md)[]*) -
+- **fields_data** (*[RowData](RowData.md)[]*)
 
     An alias of **data**. Provide either **data** or **fields_data**, not both.
 
-- **hash_keys** (*number[]*) -
+- **hash_keys** (*number[]*)
 
     Custom hash values computed from the primary key values. Optional.
 
-- **transformers** (*[InsertTransformers](InsertTransformers.md)*) -
+- **transformers** (*[InsertTransformers](InsertTransformers.md)*)
 
     Custom data transformers for `BFloat16Vector` and `Float16Vector` data. Optional. See [InsertTransformers](InsertTransformers.md).
 
-- **skip_check_schema** (*boolean*) -
+- **skip_check_schema** (*boolean*)
 
     Whether to skip the schema check on the rows before insertion. Optional.
 
@@ -102,7 +102,7 @@ await milvusClient.insert({
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_name** (*string* | *None*) -
+- **partition_name** (*string* | *None*)
 
     The name of a partition in the current collection. 
 
@@ -130,28 +130,28 @@ This method returns a promise that resolves to a **MutationResult** object.
 
 **PARAMETERS:**
 
-- **succ_index** (*number[]*) -
+- **succ_index** (*number[]*)
 The zero-based positions in the input data of rows that were successfully inserted.
 
-- **err_index** (*number[]*) -
+- **err_index** (*number[]*)
 The zero-based positions of rows that were rejected. When all rows succeed, this list is empty.
 
-- **acknowledged** (*boolean*) -
+- **acknowledged** (*boolean*)
 Whether the write was acknowledged by Milvus.
 
-- **insert_cnt** (*string*) -
+- **insert_cnt** (*string*)
 The number of rows inserted, formatted as a string.
 
-- **delete_cnt** (*string*) -
+- **delete_cnt** (*string*)
 The number of rows deleted by this operation. For `insert()` this remains **"0"**.
 
-- **upsert_cnt** (*string*) -
+- **upsert_cnt** (*string*)
 The number of rows upserted by this operation. For `insert()` this remains **"0"**.
 
-- **timestamp** (*string*) -
+- **timestamp** (*string*)
 The hybrid timestamp at which the write became visible. Use this value for time-travel queries.
 
-- **IDs** (*[StringArrayId](StringArrayId.md)* | *[NumberArrayId](NumberArrayId.md)*) -
+- **IDs** (*[StringArrayId](StringArrayId.md)* | *[NumberArrayId](NumberArrayId.md)*)
 
 The primary keys assigned to the inserted rows. For autoID collections, Milvus generates these values; otherwise, they echo the input keys. For the member list, see [StringArrayId](StringArrayId.md) and [NumberArrayId](NumberArrayId.md).
 
@@ -159,15 +159,15 @@ The primary keys assigned to the inserted rows. For autoID collections, Milvus g
 
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

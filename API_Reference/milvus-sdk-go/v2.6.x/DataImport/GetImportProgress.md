@@ -23,10 +23,10 @@ resp, err := bulkwriter.GetImportProgress(ctx, option)
 
 **PARAMETERS:**
 
-- **ctx** (*context.Context*) -
+- **ctx** (*context.Context*)
 The context for cancellation and deadlines. The HTTP request inherits this context, so canceling it aborts the in-flight call.
 
-- **option** (*GetImportProgressOption*) -
+- **option** (*GetImportProgressOption*)
 The progress option created with `NewGetImportProgressOption()` for self-hosted Milvus or `NewCloudGetImportProgressOption()` for Zilliz Cloud. The job ID returned by `BulkImport()` is required. Required.
 
 ```go
@@ -38,16 +38,16 @@ type GetImportProgressOption struct {
 }
 ```
 
-- **URL** (*string*) -
+- **URL** (*string*)
 The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the function appends `/v2/vectordb/jobs/import/describe` automatically.
 
-- **JobID** (*string*) -
+- **JobID** (*string*)
 The unique identifier of the import job to inspect. Pass the value returned by `BulkImport()`. Required.
 
-- **ClusterID** (*string*) -
+- **ClusterID** (*string*)
 The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
 
-- **APIKey** (*string*) -
+- **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
 
 **BUILDER METHODS:**
@@ -104,45 +104,45 @@ type ImportProgressDetail struct {
 
 **PARAMETERS:**
 
-- **Status** (*int*) -
+- **Status** (*int*)
 Inherited from `ResponseBase`. A value of `0` indicates success.
 
-- **Message** (*string*) -
+- **Message** (*string*)
 Inherited from `ResponseBase`. Error description when `Status` is non-zero.
 
-- **Data** (*\*ImportProgressData*) -
+- **Data** (*\*ImportProgressData*)
 The progress payload for the requested job.
 
 **ImportProgressData fields:**
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 The collection the job targets.
 
-- **JobID** (*string*) -
+- **JobID** (*string*)
 The unique identifier of the import job.
 
-- **State** (*string*) -
+- **State** (*string*)
 The current job state. Common values include `Pending`, `Importing`, `Completed`, and `Failed`.
 
-- **Progress** (*int64*) -
+- **Progress** (*int64*)
 The overall completion percentage in the range `[0, 100]`.
 
-- **ImportedRows** (*int64*) -
+- **ImportedRows** (*int64*)
 The number of rows already imported into the collection.
 
-- **TotalRows** (*int64*) -
+- **TotalRows** (*int64*)
 The total number of rows expected from all source files.
 
-- **FileSize** (*int64*) -
+- **FileSize** (*int64*)
 The aggregate size in bytes of all source files.
 
-- **CompleteTime** (*string*) -
+- **CompleteTime** (*string*)
 The job completion timestamp; empty until the job reaches a terminal state.
 
-- **Reason** (*string*) -
+- **Reason** (*string*)
 Failure reason when `State == "Failed"`; empty otherwise.
 
-- **Details** (*[]\ImportProgressDetail*) -
+- **Details** (*[]\ImportProgressDetail*)
 Per-file progress entries with the same shape as the parent fields, scoped to one source file each.
 
 **ERROR HANDLING:**

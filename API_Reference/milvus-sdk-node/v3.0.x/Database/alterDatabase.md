@@ -20,27 +20,27 @@ await milvusClient.alterDatabase({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the database.
 
-- **db_id** (*string*) -
+- **db_id** (*string*)
 
     The ID of the database to modify. Optional.
 
-- **properties** (*object*) -
+- **properties** (*object*)
 
     **[REQUIRED]**
 
     An object of properties to set (e.g., `{ "database.resource_groups": "rg1" }` to set database resource groups).
 
-- **delete_keys** (*string[]*) -
+- **delete_keys** (*string[]*)
 
     Property keys to delete. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 

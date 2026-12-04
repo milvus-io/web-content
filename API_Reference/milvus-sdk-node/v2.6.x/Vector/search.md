@@ -43,41 +43,41 @@ await milvusClient.search({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target collection belongs.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to search
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     A list of the names of the partitions to search.
 
-- **anns_field** (*string*) -
+- **anns_field** (*string*)
 
     The name of the target vector field for this operation. It is mandatory if you are searching in a collection with multiple vector fields.
 
-- **data** (*[SearchData](SearchData.md)* | *SearchData[]*) -
+- **data** (*[SearchData](SearchData.md)* | *SearchData[]*)
 
     A list of vector embeddings.
 
     Milvus searches for the most similar vector embeddings to the specified ones.
 
-- **vector** (*[SearchData](SearchData.md)* | *SearchData[]*) -
+- **vector** (*[SearchData](SearchData.md)* | *SearchData[]*)
 
     An alias of **data** for the query vectors.
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **limit** (*number*) - 
+- **limit** (*number*)
 
     The total number of entities to return.
 
@@ -87,11 +87,11 @@ await milvusClient.search({
 
     In a grouping search, however, `limit` specifies the maximum number of groups to return, rather than individual entities. Each group is formed based on the specified `group_by_field`.
 
-- **topk** (*number*) -
+- **topk** (*number*)
 
     An alias of **limit** for the total number of entities to return.
 
-- **offset** (*number*) - 
+- **offset** (*number*)
 
     The number of records to skip in the search result. 
 
@@ -99,7 +99,7 @@ await milvusClient.search({
 
     The sum of this value and `limit` should be less than or equal to 16,384. 
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -107,23 +107,23 @@ await milvusClient.search({
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     An alias of **filter**. Provide either **filter** or **expr**, not both.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     If you choose to use placeholders in `filter` as stated in [Filtering Templating](https://milvus.io/docs/filtering-templating.md), then you can specify the actual values for these placeholders as key-value pairs as the value of this parameter.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     The additional search parameters in key-value pairs. These are the keys accepted in the search `params`; they are not members of `keyValueObj`.
 
-    - **radius** (*number*) -
+    - **radius** (*number*)
 
         Determines the threshold of least similarity. When setting `metric_type` to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-    - **range_filter**  (*number*) -  
+    - **range_filter**  (*number*)
 
         Refines the search to vectors within a specific similarity range. When setting `metric_type` to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -133,7 +133,7 @@ await milvusClient.search({
 
         During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-- **metric_type** (*string*) -
+- **metric_type** (*string*)
 
     The metric type used to measure similarity between vectors. The value varies with the vector field type. The following table lists the mapping between vector field types and their supported metric types.
 
@@ -182,55 +182,55 @@ await milvusClient.search({
        </tr>
     </table>
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level of the target collection. The value defaults to **Bounded** (**2**) with options of **Strong** (**0**), **Session** (**1**), **Bounded** (**2**), and **Eventually** (**3**).
 
-- **ignore_growing** (*boolean*) -
+- **ignore_growing** (*boolean*)
 
     A boolean value indicating whether to skip the search in growing segments.
 
-- **group_by_field** (*string*) -
+- **group_by_field** (*string*)
 
     Groups search results by a specified field to ensure diversity and avoid returning multiple results from the same group.
 
-- **group_size** (*number*) -
+- **group_size** (*number*)
 
     The target number of entities to return within each group in a grouping search. For example, setting `group_size=2` instructs the system to return up to 2 of the most similar entities (e.g., document passages or vector representations) within each group. Without setting `group_size`, the system defaults to returning only 1 entity per group.
 
-- **strict_group_size** (*boolean*) -
+- **strict_group_size** (*boolean*)
 
     This Boolean parameter dictates whether `group_size` should be strictly enforced. When `group_size=true`, the system will attempt to fill each group with exactly `group_size` results, as long as sufficient data exists within each group. If there is an insufficient number of entities in a group, it will return only the available entities, ensuring that groups with adequate data meet the specified `group_size`.
 
-- **hints** (*string*) -
+- **hints** (*string*)
 
     A hints string to improve search performance.
 
-- **round_decimal** (*number*) -
+- **round_decimal** (*number*)
 
     The number of decimal places to keep in the final results.
 
-- **transformers** ([OutputTransformers](OutputTransformers.md)) -
+- **transformers** ([OutputTransformers](OutputTransformers.md))
 
     A custom function to convert data for the following data types.
 
-- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*) -
+- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*)
 
     A reranking strategy with its custom parameters. You can either use a **RerankerObj**, a **FunctionObject**, or a **FunctionScore**. See [RerankerObj](RerankerObj.md) and [FunctionObject](../Collections/FunctionObject.md).
 
-- **nq** (*number*) -
+- **nq** (*number*)
 
     The number of query vectors.
 
-- **ids** (*number[]* | *string[]*) -
+- **ids** (*number[]* | *string[]*)
 
     Primary keys for search-by-PK queries.
 
-- **highlighter** (*[Highlighter](Highlighter.md)*) -
+- **highlighter** (*[Highlighter](Highlighter.md)*)
 
     A highlighter for the search results. See [Highlighter](Highlighter.md).
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -255,47 +255,47 @@ This method returns a promise that resolves to a **SearchResults** object.
 
 **PARAMETERS:**
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 
     A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-- **results** (*[SearchResultData](SearchResultData.md)[]* | *[SearchResultData](SearchResultData.md)[][]*) -
+- **results** (*[SearchResultData](SearchResultData.md)[]* | *[SearchResultData](SearchResultData.md)[][]*)
 
     The hits returned for each query vector. When a single query vector is supplied, this is a flat **SearchResultData[]**. When a batch of query vectors is supplied, this is a nested **SearchResultData[][]** with one inner list per query. Each hit may carry a `highlight` field (see [HighlightResult](HighlightResult.md)). See [SearchResultData](SearchResultData.md).
 
-- **recalls** (*number[]*) -
+- **recalls** (*number[]*)
 
     The estimated recall score for each query, when the search engine produced one.
 
-- **session_ts** (*number*) -
+- **session_ts** (*number*)
 
     The session timestamp Milvus used to evaluate the search.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     The collection that was searched.
 
-- **all_search_count** (*number*) -
+- **all_search_count** (*number*)
 
     Optional. Set when the search reports the total candidate count examined.
 
-- **search_iterator_v2_results** (*Record<string, any>*) -
+- **search_iterator_v2_results** (*Record<string, any>*)
 
     The raw search iterator v2 results, when the request used iterator-style search.
 
-- **_search_iterator_v2_results** (*string*) -
+- **_search_iterator_v2_results** (*string*)
 
     The serialized search iterator v2 results string, when the request used iterator-style search.
 

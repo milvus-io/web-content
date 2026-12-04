@@ -38,45 +38,45 @@ auto request = DescribeRoleRequest()
 
 Returns a status indicating whether the operation succeeded.
 
-- **response** (*DescribeRoleResponse*) -
+- **response** (*DescribeRoleResponse*)
 
-    - **Desc** (*const RoleDesc&*) -
+    - **Desc** (*const RoleDesc&*)
 
         Get role description. The following members belong to `RoleDesc`.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Name of the role.
 
-        - **Description** (*const std::string&*) -
+        - **Description** (*const std::string&*)
 
             Get the role description.
 
-        - **GrantItems** (*const std::vector<GrantItem>&*) -
+        - **GrantItems** (*const std::vector<GrantItem>&*)
 
             List of privilege grants assigned to this role. Each entry is a `GrantItem` plain struct with the following fields.
 
-            - **object_type_** (*std::string*) -
+            - **object_type_** (*std::string*)
 
                 Privilege type, for example `Global` or `Collection`.
 
-            - **object_name_** (*std::string*) -
+            - **object_name_** (*std::string*)
 
                 Privilege object name, for example a collection name or `*`.
 
-            - **db_name_** (*std::string*) -
+            - **db_name_** (*std::string*)
 
                 The database in which the privilege takes effect.
 
-            - **role_name_** (*std::string*) -
+            - **role_name_** (*std::string*)
 
                 The role the privilege is granted to.
 
-            - **privilege_** (*std::string*) -
+            - **privilege_** (*std::string*)
 
                 The privilege name, for example `Insert` or `Search`.
 
-            - **grantor_name_** (*std::string*) -
+            - **grantor_name_** (*std::string*)
 
                 The name of the user who granted the privilege.
 

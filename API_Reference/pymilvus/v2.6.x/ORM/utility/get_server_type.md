@@ -20,7 +20,7 @@ get_server_type(
 
 **PARAMETERS:**
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -30,12 +30,29 @@ pub struct IndexParam
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field name.
-- `index_name(value)` / `set_index_name(value)` / `get_index_name()` - Sets or returns the index name.
-- `index_type(value)` / `set_index_type(value)` / `get_index_type()` - Sets or returns the index type.
-- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()` - Sets or returns the metric type.
-- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()` - Sets or returns the extra params.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    Sets or returns the field name.
+
+- `index_name(value)` / `set_index_name(value)` / `get_index_name()`
+
+    Sets or returns the index name.
+
+- `index_type(value)` / `set_index_type(value)` / `get_index_type()`
+
+    Sets or returns the index type.
+
+- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()`
+
+    Sets or returns the metric type.
+
+- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()`
+
+    Sets or returns the extra params.
 
 ## Example
 

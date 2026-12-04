@@ -65,54 +65,54 @@ auto request = OptimizeRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. In synchronous mode it reflects the outcome of the whole optimization run; in asynchronous mode it indicates whether the background task was started, whose final status is available through the OptimizeTask handle.
 
-- **response** (*OptimizeTaskPtr*) -
+- **response** (*OptimizeTaskPtr*)
 
-    - **GetResult** (*Status*) -
+    - **GetResult** (*Status*)
 
         Waits for the task result and fills the provided `OptimizeResponse` out-parameter. Timeout zero means wait forever.
         See [Status](../Client/Status.md).
 
-        - **StatusText** (*const std::string&*) -
+        - **StatusText** (*const std::string&*)
 
             Get status text.
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             Get collection name.
 
-        - **CompactionID** (*int64_t*) -
+        - **CompactionID** (*int64_t*)
 
             Get compaction ID.
 
-        - **TargetSize** (*const std::string&*) -
+        - **TargetSize** (*const std::string&*)
 
             Get normalized target size.
 
-        - **ProgressHistory** (*const std::vector<std::string>&*) -
+        - **ProgressHistory** (*const std::vector<std::string>&*)
 
             Get progress history.
 
-    - **Cancel** (*bool*) -
+    - **Cancel** (*bool*)
 
         Cancel the task cooperatively.
 
-    - **IsDone** (*bool*) -
+    - **IsDone** (*bool*)
 
         Whether the task is done.
 
-    - **IsCancelled** (*bool*) -
+    - **IsCancelled** (*bool*)
 
         Whether the task is cancelled.
 
-    - **CurrentProgress** (*std::string*) -
+    - **CurrentProgress** (*std::string*)
 
         Current progress message.
 
-    - **ProgressHistory** (*std::vector<std::string>*) -
+    - **ProgressHistory** (*std::vector<std::string>*)
 
         Progress message history.
 
-    - **TaskStatus** (*Status*) -
+    - **TaskStatus** (*Status*)
 
         Final task status if done, otherwise OK.
         See [Status](../Client/Status.md).

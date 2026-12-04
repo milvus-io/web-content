@@ -8,13 +8,33 @@ pub struct BoostRerank
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` - Sets the name and returns the updated value.
-- `filter(value)` - Sets the filter expression that boosted matches must satisfy.
-- `weight(value)` - Sets the boost weight applied to matching hits.
-- `random_score_field(value)` - Sets the field used for randomized scores.
-- `random_score_seed(value)` - Sets the seed for randomized scores.
-- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)`
+
+    Sets the name and returns the updated value.
+
+- `filter(value)`
+
+    Sets the filter expression that boosted matches must satisfy.
+
+- `weight(value)`
+
+    Sets the boost weight applied to matching hits.
+
+- `random_score_field(value)`
+
+    Sets the field used for randomized scores.
+
+- `random_score_seed(value)`
+
+    Sets the seed for randomized scores.
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    Sets or returns the underlying function.
 
 ## Example
 

@@ -31,15 +31,15 @@ DescribeUserResp resp = client.describeUser(DescribeUserReq.builder()
 
 A **DescribeUserResp** object that contains `userName`, `roles`, and `description`.
 
-- `getUserName()` (*String*) -
+- `getUserName()` (*String*)
 
     The name of the user.
 
-- `getRoles()` (*List\<String\>*) -
+- `getRoles()` (*List\<String\>*)
 
     The roles assigned to the user.
 
-- `getDescription()` (*String*) -
+- `getDescription()` (*String*)
 
     The description of the user.
 

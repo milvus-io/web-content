@@ -19,11 +19,11 @@ DescribeAliasResp result = await client.DescribeAliasAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `Alias` (*string*) -
+- `Alias` (*string*)
 
     The name of the alias to describe.
 
@@ -44,15 +44,15 @@ DescribeAliasResp
 
 **PARAMETERS:**
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the collection that the alias points to.
 
-- **Alias** (*string*) -
+- **Alias** (*string*)
 
     The name of the alias.
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The database that contains the collection.
 

@@ -22,13 +22,13 @@ list_roles(
 
 **PARAMETERS:**
 
-- **include_user_info** (*bool*) - 
+- **include_user_info** (*bool*)
 
     **[REQUIRED]**
 
     Whether Milvus lists users associated with the listed roles.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -39,27 +39,27 @@ describeSnapshot(DescribeSnapshotReq.builder()
 
 A **DescribeSnapshotResp** object containing snapshot metadata.
 
-- `getName()` (*String*) -
+- `getName()` (*String*)
 
     The name of the snapshot.
 
-- `getDescription()` (*String*) -
+- `getDescription()` (*String*)
 
     The description of the snapshot.
 
-- `getCollectionName()` (*String*) -
+- `getCollectionName()` (*String*)
 
     The name of the collection the snapshot was taken from.
 
-- `getPartitionNames()` (*List\<String\>*) -
+- `getPartitionNames()` (*List\<String\>*)
 
     The names of the partitions included in the snapshot.
 
-- `getCreateTs()` (*Long*) -
+- `getCreateTs()` (*Long*)
 
     The creation timestamp of the snapshot.
 
-- `getS3Location()` (*String*) -
+- `getS3Location()` (*String*)
 
     The storage location of the snapshot.
 

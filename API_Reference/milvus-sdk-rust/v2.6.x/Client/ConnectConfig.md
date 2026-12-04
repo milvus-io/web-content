@@ -39,20 +39,61 @@ let config = ConnectConfig::new()
 
 Each field has a consuming setter, a mutable setter, and a getter.
 
-- `uri(mut self, uri: impl Into<String>) -> Self` — sets the server URI. `set_uri(&mut self, uri)` and `get_uri() -> &str` are also available.
-- `token(mut self, token: impl Into<String>) -> Self` — sets the access token. `set_token(&mut self, token)` and `get_token() -> &Option<String>` are also available.
-- `tls_server_name(mut self, value: impl Into<String>) -> Self` — overrides the TLS certificate verification name. `set_tls_server_name(&mut self, value)` and `get_tls_server_name() -> &Option<String>` are also available.
-- `ca_certificate(mut self, value: impl Into<String>) -> Self` — sets the custom CA certificate file path. `set_ca_certificate(&mut self, value)` and `get_ca_certificate() -> &Option<String>` are also available.
-- `client_certificate(mut self, value: impl Into<String>) -> Self` — sets the client certificate file path for mutual TLS. `set_client_certificate(&mut self, value)` and `get_client_certificate() -> &Option<String>` are also available.
-- `client_key(mut self, value: impl Into<String>) -> Self` — sets the client private-key file path for mutual TLS. `set_client_key(&mut self, value)` and `get_client_key() -> &Option<String>` are also available.
-- `connect_timeout(mut self, timeout: Duration) -> Self` — sets the maximum connect wait. `set_connect_timeout(&mut self, timeout)` and `get_connect_timeout() -> Duration` are also available.
-- `rpc_timeout(mut self, timeout: Duration) -> Self` — sets the per-RPC timeout. `set_rpc_timeout(&mut self, timeout)` and `get_rpc_timeout() -> Duration` are also available.
-- `keepalive_time(mut self, value: Duration) -> Self` — sets the keep-alive probe interval. `set_keepalive_time(&mut self, value)` and `get_keepalive_time() -> Duration` are also available.
-- `keepalive_timeout(mut self, value: Duration) -> Self` — sets the keep-alive probe timeout. `set_keepalive_timeout(&mut self, value)` and `get_keepalive_timeout() -> Duration` are also available.
-- `keepalive_while_idle(mut self, value: bool) -> Self` — sets whether keep-alive probes are sent while idle. `set_keepalive_while_idle(&mut self, value)` and `get_keepalive_while_idle() -> bool` are also available.
-- `database(mut self, database: impl Into<String>) -> Self` — sets the database selected on connection. `set_database(&mut self, database)` and `get_database() -> &str` are also available.
-- `retry(mut self, retry: RetryConfig) -> Self` — sets the retry policy. `set_retry(&mut self, retry)` and `get_retry() -> &RetryConfig` are also available.
-- `username_password(self, username: &str, password: &str) -> Self` — sets the token from a username and password pair.
+- `uri(mut self, uri: impl Into<String>) -> Self`
+
+    Sets the server URI. `set_uri(&mut self, uri)` and `get_uri() -> &str` are also available.
+
+- `token(mut self, token: impl Into<String>) -> Self`
+
+    Sets the access token. `set_token(&mut self, token)` and `get_token() -> &Option<String>` are also available.
+
+- `tls_server_name(mut self, value: impl Into<String>) -> Self`
+
+    Overrides the TLS certificate verification name. `set_tls_server_name(&mut self, value)` and `get_tls_server_name() -> &Option<String>` are also available.
+
+- `ca_certificate(mut self, value: impl Into<String>) -> Self`
+
+    Sets the custom CA certificate file path. `set_ca_certificate(&mut self, value)` and `get_ca_certificate() -> &Option<String>` are also available.
+
+- `client_certificate(mut self, value: impl Into<String>) -> Self`
+
+    Sets the client certificate file path for mutual TLS. `set_client_certificate(&mut self, value)` and `get_client_certificate() -> &Option<String>` are also available.
+
+- `client_key(mut self, value: impl Into<String>) -> Self`
+
+    Sets the client private-key file path for mutual TLS. `set_client_key(&mut self, value)` and `get_client_key() -> &Option<String>` are also available.
+
+- `connect_timeout(mut self, timeout: Duration) -> Self`
+
+    Sets the maximum connect wait. `set_connect_timeout(&mut self, timeout)` and `get_connect_timeout() -> Duration` are also available.
+
+- `rpc_timeout(mut self, timeout: Duration) -> Self`
+
+    Sets the per-RPC timeout. `set_rpc_timeout(&mut self, timeout)` and `get_rpc_timeout() -> Duration` are also available.
+
+- `keepalive_time(mut self, value: Duration) -> Self`
+
+    Sets the keep-alive probe interval. `set_keepalive_time(&mut self, value)` and `get_keepalive_time() -> Duration` are also available.
+
+- `keepalive_timeout(mut self, value: Duration) -> Self`
+
+    Sets the keep-alive probe timeout. `set_keepalive_timeout(&mut self, value)` and `get_keepalive_timeout() -> Duration` are also available.
+
+- `keepalive_while_idle(mut self, value: bool) -> Self`
+
+    Sets whether keep-alive probes are sent while idle. `set_keepalive_while_idle(&mut self, value)` and `get_keepalive_while_idle() -> bool` are also available.
+
+- `database(mut self, database: impl Into<String>) -> Self`
+
+    Sets the database selected on connection. `set_database(&mut self, database)` and `get_database() -> &str` are also available.
+
+- `retry(mut self, retry: RetryConfig) -> Self`
+
+    Sets the retry policy. `set_retry(&mut self, retry)` and `get_retry() -> &RetryConfig` are also available.
+
+- `username_password(self, username: &str, password: &str) -> Self`
+
+    Sets the token from a username and password pair.
 
 ## Example
 

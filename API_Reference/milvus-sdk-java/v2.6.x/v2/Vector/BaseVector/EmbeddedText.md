@@ -16,7 +16,7 @@ EmbeddedText(String data)
 
 **PARAMETERS:**
 
-- **data** (*String*) -
+- **data** (*String*)
 
     The text to embed.
 
@@ -30,9 +30,13 @@ An EmbeddedText instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the text data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the text data.
 
 ## Example
 

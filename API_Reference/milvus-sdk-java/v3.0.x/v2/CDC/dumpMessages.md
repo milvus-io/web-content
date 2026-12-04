@@ -49,19 +49,19 @@ dumpMessages(DumpMessagesReq.builder()
 
 A **DumpMessagesResp** object that contains the dumped messages.
 
-- `getMessages()` (*Iterable\<DumpMessageInfo\>*) -
+- `getMessages()` (*Iterable\<DumpMessageInfo\>*)
 
     The dumped messages. Each **DumpMessageInfo** has the following getters:
 
-    - `getMessageID()` (*MessageID*) -
+    - `getMessageID()` (*MessageID*)
 
         The ID of the message.
 
-    - `getPayload()` (*byte[]*) -
+    - `getPayload()` (*byte[]*)
 
         The payload of the message.
 
-    - `getProperties()` (*Map\<String, String\>*) -
+    - `getProperties()` (*Map\<String, String\>*)
 
         The properties of the message.
 

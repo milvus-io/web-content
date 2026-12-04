@@ -22,7 +22,7 @@ describe_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
@@ -30,7 +30,7 @@ describe_resource_group(
 
     If the specified resource group does not exist, a **[MilvusException](../../Exceptions/MilvusException.md)** will be raised.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
@@ -98,27 +98,37 @@ A **ResourceGroupInfo** object contains the following fields:
 
     A [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md) object that represents the configuration of the resource group.
 
-    - **requests** (*dict*) -
+    - **requests** (*dict*)
 
         A dictionary specifying the number of query nodes that the resource group should hold. This key should include:
 
-        - **node_num** (*int*) - The number of query nodes requested for the resource group.
+        - **node_num** (*int*)
 
-    - **limits** (*dict*) -
+            The number of query nodes requested for the resource group.
+
+    - **limits** (*dict*)
 
         A dictionary specifying the maximum number of query nodes that the resource group can hold. This key should include:
 
-        - **node_num** (*int*) - The maximum number of query nodes allowed for the resource group.
+        - **node_num** (*int*)
+
+            The maximum number of query nodes allowed for the resource group.
 
 - **nodes** (*list*)
 
     A list of NodeInfo objects, each containing:
 
-    - **node_id** (*int*) - The ID of the node.
+    - **node_id** (*int*)
 
-    - **address** (*str*) - The address of the node.
+        The ID of the node.
 
-    - **hostname** (*str*) - The hostname of the node.
+    - **address** (*str*)
+
+        The address of the node.
+
+    - **hostname** (*str*)
+
+        The hostname of the node.
 
 **EXCEPTIONS:**
 

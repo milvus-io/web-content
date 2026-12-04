@@ -20,25 +20,25 @@ await milvusClient.dropCollectionField({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection that holds the field.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The name of the field to drop. Provide either `field_name` or `field_id`, not both.
 
-- **field_id** (*number* | *string*) -
+- **field_id** (*number* | *string*)
 
     The ID of the field to drop. Provide either `field_name` or `field_id`, not both.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database where the collection resides.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 

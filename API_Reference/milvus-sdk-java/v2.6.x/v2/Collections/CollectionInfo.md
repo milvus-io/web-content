@@ -8,11 +8,11 @@ class io.milvus.v2.service.collection.CollectionInfo
 
 **METHODS:**
 
-- **getCollectionName()** (*String*) -
+- **getCollectionName()** (*String*)
 
     The name of the collection.
 
-- **getShardNum()** (*Integer*) -
+- **getShardNum()** (*Integer*)
 
     The number of shards of the collection.
 

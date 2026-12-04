@@ -86,31 +86,57 @@ enum class StatusCode {
 
 **Constants:**
 
-- **OK** (0) - The operation succeeded.
+- **OK** (0)
 
-- **UNKNOWN_ERROR** (1) - An unknown error occurred.
+    The operation succeeded.
 
-- **NOT_SUPPORTED** - The operation is not supported.
+- **UNKNOWN_ERROR** (1)
 
-- **NOT_CONNECTED** - The client is not connected.
+    An unknown error occurred.
 
-- **INVALID_ARGUMENT** (1000) - A request argument is invalid.
+- **NOT_SUPPORTED**
 
-- **INVALID_AGUMENT** (1000) - Deprecated spelling alias of `INVALID_ARGUMENT` (both have the value 1000).
+    The operation is not supported.
 
-- **RPC_FAILED** - The RPC failed before or during transport.
+- **NOT_CONNECTED**
 
-- **SERVER_FAILED** - The server reported a failure.
+    The client is not connected.
 
-- **TIMEOUT** - The operation timed out.
+- **INVALID_ARGUMENT** (1000)
 
-- **DIMENSION_NOT_EQUAL** (2000) - Vector dimensions do not match.
+    A request argument is invalid.
 
-- **VECTOR_IS_EMPTY** - A vector payload is empty.
+- **INVALID_AGUMENT** (1000)
 
-- **JSON_PARSE_ERROR** - A JSON payload could not be parsed.
+    Deprecated spelling alias of `INVALID_ARGUMENT` (both have the value 1000).
 
-- **DATA_UNMATCH_SCHEMA** - Data does not match the collection schema.
+- **RPC_FAILED**
+
+    The RPC failed before or during transport.
+
+- **SERVER_FAILED**
+
+    The server reported a failure.
+
+- **TIMEOUT**
+
+    The operation timed out.
+
+- **DIMENSION_NOT_EQUAL** (2000)
+
+    Vector dimensions do not match.
+
+- **VECTOR_IS_EMPTY**
+
+    A vector payload is empty.
+
+- **JSON_PARSE_ERROR**
+
+    A JSON payload could not be parsed.
+
+- **DATA_UNMATCH_SCHEMA**
+
+    Data does not match the collection schema.
 
 ## Example
 

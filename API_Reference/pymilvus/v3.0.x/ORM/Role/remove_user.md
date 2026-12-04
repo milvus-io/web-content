@@ -20,7 +20,7 @@ remove_user(
 
 **PARAMETERS:**
 
-- **username** (*str*) -
+- **username** (*str*)
 
     **[REQUIRED]**
 

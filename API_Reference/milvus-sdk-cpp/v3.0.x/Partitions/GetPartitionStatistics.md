@@ -47,17 +47,17 @@ auto request = GetPartitionStatsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The partition statistics are carried in the response object.
 
-- **response** (*GetPartitionStatsResponse*) -
+- **response** (*GetPartitionStatsResponse*)
 
-    - **Stats** (*const PartitionStat&*) -
+    - **Stats** (*const PartitionStat&*)
 
         Get partition stats. The following members belong to `PartitionStat`.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Get partition name.
 
-        - **RowCount** (*uint64_t*) -
+        - **RowCount** (*uint64_t*)
 
             Return row count of this partition.
 

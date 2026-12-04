@@ -21,45 +21,45 @@ public sealed class Function
 
 **PARAMETERS:**
 
-- `Id` (*long*) -
+- `Id` (*long*)
 
     The ID of the function.
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The name of the function.
 
-- `Type` (*FunctionType*) -
+- `Type` (*FunctionType*)
 
     The type of the function. See [FunctionType](FunctionType.md).
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     A description of the function.
 
-- `InputFieldNames` (*IList\<string\>*) -
+- `InputFieldNames` (*IList\<string\>*)
 
     The names of the input fields.
 
-- `OutputFieldNames` (*IList\<string\>*) -
+- `OutputFieldNames` (*IList\<string\>*)
 
     The names of the output fields.
 
-- `InputFieldIds` (*IList\<long\>*) -
+- `InputFieldIds` (*IList\<long\>*)
 
     The IDs of the input fields. Server-assigned, populated only by `describe_collection`; not sent on create.
 
-- `OutputFieldIds` (*IList\<long\>*) -
+- `OutputFieldIds` (*IList\<long\>*)
 
     The IDs of the output fields. Server-assigned, populated only by `describe_collection`; not sent on create.
 
-- `Params` (*IDictionary\<string, string\>?*) -
+- `Params` (*IDictionary\<string, string\>?*)
 
     Optional function parameters sent to the server, e.g. BM25 knn settings or, for a `TextEmbedding` function, the embedding `model_name` and related settings. Defaults to `null`.
 
 **METHODS:**
 
-- `Function(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)` -
+- `Function(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)`
 
     Initializes a new instance of the `Function` class.
 

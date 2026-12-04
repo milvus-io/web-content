@@ -15,25 +15,25 @@ public sealed class SingleResult
 
 **PARAMETERS:**
 
-- `PrimaryKeyName` (*string*) -
+- `PrimaryKeyName` (*string*)
 
     The primary key field name of the searched collection, as reported by the server.
 
-- `Ids` (*Ids*) -
+- `Ids` (*Ids*)
 
     The primary keys of the top-K hits, in score order. See [Ids](Ids.md).
 
-- `Scores` (*IReadOnlyList\<float\>*) -
+- `Scores` (*IReadOnlyList\<float\>*)
 
     The scores (distances) of the top-K hits, in descending similarity order.
 
-- `OutputFields` (*IReadOnlyList\<FieldData\>*) -
+- `OutputFields` (*IReadOnlyList\<FieldData\>*)
 
     The output fields of this query's hits, one column per requested output field (column-oriented, one element per hit). See [FieldData](FieldData.md).
 
 **METHODS:**
 
-- `GetRow(int rowIndex)` (*IReadOnlyDictionary\<string, object?\>*) -
+- `GetRow(int rowIndex)` (*IReadOnlyDictionary\<string, object?\>*)
 
     Materializes the hit at the given zero-based index into a row dictionary mapping field name to value (plus the `"score"` entry), the same shape the row-based insert/upsert accepts.
 

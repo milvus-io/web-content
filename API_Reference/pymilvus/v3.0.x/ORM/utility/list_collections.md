@@ -25,7 +25,7 @@ list_collections(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

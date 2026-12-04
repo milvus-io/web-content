@@ -14,7 +14,7 @@ list_privilege_groups(
 
 **PARAMETERS:**
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

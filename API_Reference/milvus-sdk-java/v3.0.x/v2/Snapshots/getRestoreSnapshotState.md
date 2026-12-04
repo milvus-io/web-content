@@ -29,7 +29,7 @@ getRestoreSnapshotState(GetRestoreSnapshotStateReq.builder()
 
 A **GetRestoreSnapshotStateResp** object containing restore job state, progress, reason, timing, and collection metadata.
 
-- `getJobInfo()` (*[RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md)*) -
+- `getJobInfo()` (*[RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md)*)
 
     The restore job information. See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md) for its getters.
 

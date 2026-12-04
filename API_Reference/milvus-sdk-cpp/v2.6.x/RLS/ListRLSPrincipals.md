@@ -38,9 +38,9 @@ auto request = ListRLSPrincipalsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListRLSPrincipalsResponse carries the names of the principals that have stored tags in the collection.
 
-- **response** (*ListRLSPrincipalsResponse*) -
+- **response** (*ListRLSPrincipalsResponse*)
 
-    - **PrincipalNames** (*const std::vector<std::string>&*) -
+    - **PrincipalNames** (*const std::vector<std::string>&*)
 
         Get names of the principals that have stored tags in the collection.
 

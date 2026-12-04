@@ -17,48 +17,48 @@ type ResultSet struct {
 
 **PARAMETERS:**
 
-- **ResultCount** (*int*) -
+- **ResultCount** (*int*)
 The number of returned entries.
 
-- **GroupByValue** (*column.Column*) -
+- **GroupByValue** (*column.Column*)
 The group-by column value when the search/query used grouping.
 
-- **IDs** (*column.Column*) -
+- **IDs** (*column.Column*)
 The primary-key column of the matched entities.
 
-- **Fields** (*DataSet*) -
+- **Fields** (*DataSet*)
 The output field columns.
 
-- **AggregationBuckets** (*[]AggregationBucket*) -
+- **AggregationBuckets** (*[]AggregationBucket*)
 Search aggregation results for this query, when an aggregation was requested. Each **AggregationBucket** has the following members:
 
-    - **Key** (*[]BucketKeyEntry*) -
+    - **Key** (*[]BucketKeyEntry*)
 
         The group-by key entries defining this bucket.
 
-    - **Count** (*int64*) -
+    - **Count** (*int64*)
 
         The number of entities in this bucket.
 
-    - **Metrics** (*map[string]any*) -
+    - **Metrics** (*map[string]any*)
 
         The computed metric values keyed by alias.
 
-    - **Hits** (*[]AggregationHit*) -
+    - **Hits** (*[]AggregationHit*)
 
         The top hits of this bucket when `top_hits` was configured.
 
-    - **SubGroups** (*[]AggregationBucket*) -
+    - **SubGroups** (*[]AggregationBucket*)
 
         The nested sub-aggregation buckets, when the request configured a `sub_aggregation`.
 
-- **Scores** (*[]float32*) -
+- **Scores** (*[]float32*)
 The distance to the target vector for each match.
 
-- **Recall** (*float32*) -
+- **Recall** (*float32*)
 The estimated recall of the search result (estimated by Zilliz Cloud).
 
-- **Err** (*error*) -
+- **Err** (*error*)
 The search error, if any.
 
 **METHODS:**

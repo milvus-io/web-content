@@ -18,29 +18,29 @@ update_password(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing user.
 
-- **old_password** (*str*) -
+- **old_password** (*str*)
 
     **[REQUIRED]**
 
     The original password of the user.
 
-- **new_password** (*str*) -
+- **new_password** (*str*)
 
     **[REQUIRED]**
 
     The new password of the user.
 
-- **reset_connection** (*bool*) -
+- **reset_connection** (*bool*)
 
     Whether to reset the connection using the new credentials.
 
-- **description** (*Optional[str]*) -
+- **description** (*Optional[str]*)
 
     The new description of the user.
 

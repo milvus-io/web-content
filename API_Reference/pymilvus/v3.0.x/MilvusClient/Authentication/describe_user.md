@@ -13,7 +13,7 @@ describe_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 
@@ -40,11 +40,11 @@ A dictionary containing detailed information about the specified users.
 # }
 ```
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     The name of the specified users.
 
-- **roles** (*tuple*) - 
+- **roles** (*tuple*)
 
     The roles granted to the specified user.
 

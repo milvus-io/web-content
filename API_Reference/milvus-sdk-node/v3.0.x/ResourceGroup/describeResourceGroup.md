@@ -17,13 +17,13 @@ await milvusClient.describeResourceGroup({
 
 **PARAMETERS:**
 
-- **resource_group** (*string*) -
+- **resource_group** (*string*)
 
     **[REQUIRED]**
 
     Name of the resource group to describe.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -44,53 +44,53 @@ This method returns a promise that resolves to a **DescribeResourceGroupResponse
 
 **PARAMETERS:**
 
-- **resource_group** (*ResourceGroup*) -
+- **resource_group** (*ResourceGroup*)
 The resource group descriptor.
 
-    - **name** (*string*) -
+    - **name** (*string*)
 
         The resource group name.
 
-    - **capacity** (*number*) -
+    - **capacity** (*number*)
 
         The maximum number of nodes the group can hold.
 
-    - **num_available_node** (*number*) -
+    - **num_available_node** (*number*)
 
         The number of nodes currently available in the group.
 
-    - **num_loaded_replica** (*Record<string, number>*) -
+    - **num_loaded_replica** (*Record<string, number>*)
 
         A mapping from collection name to the number of replicas this group serves for that collection.
 
-    - **num_outgoing_node** (*Record<string, number>*) -
+    - **num_outgoing_node** (*Record<string, number>*)
 
         A mapping from resource group name to the number of nodes this group is sending out during rebalancing.
 
-    - **num_incoming_node** (*Record<string, number>*) -
+    - **num_incoming_node** (*Record<string, number>*)
 
         A mapping from resource group name to the number of nodes this group is receiving during rebalancing.
 
-    - **config** (*ResourceGroupConfig*) -
+    - **config** (*ResourceGroupConfig*)
 
         The capacity, transfer policy, and node-filter configuration of the group. See [ResourceGroupConfig](ResourceGroupConfig.md).
 
-    - **nodes** (*NodeInfo[]*) -
+    - **nodes** (*NodeInfo[]*)
 
         Optional. The current member nodes of the group, with their IDs, addresses, and hostnames.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

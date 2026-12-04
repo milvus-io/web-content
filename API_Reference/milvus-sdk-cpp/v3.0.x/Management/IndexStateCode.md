@@ -15,17 +15,29 @@ enum class IndexStateCode {
 
 **Constants:**
 
-- **NONE** (0) - No index state is available.
+- **NONE** (0)
 
-- **UNISSUED** (1) - The index-building task has not been issued.
+    No index state is available.
 
-- **IN_PROGRESS** (2) - The index is being built.
+- **UNISSUED** (1)
 
-- **FINISHED** (3) - The index build completed successfully.
+    The index-building task has not been issued.
 
-- **FAILED** (4) - The index build failed.
+- **IN_PROGRESS** (2)
 
-- **RETRY** (5) - The index build is waiting to be retried.
+    The index is being built.
+
+- **FINISHED** (3)
+
+    The index build completed successfully.
+
+- **FAILED** (4)
+
+    The index build failed.
+
+- **RETRY** (5)
+
+    The index build is waiting to be retried.
 
 ## Example
 

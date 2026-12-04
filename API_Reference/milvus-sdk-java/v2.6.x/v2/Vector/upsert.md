@@ -47,23 +47,23 @@ UpsertReq.builder()
 
     The `UpsertReq.FieldPartialUpdateOp` entries that define per-field behavior during a partial update.
 
-    - `fieldName(String fieldName)` -
+    - `fieldName(String fieldName)`
 
         The name of the field whose update behavior this entry controls.
 
-    - `opType(UpsertReq.FieldPartialUpdateOp.OpType opType)` -
+    - `opType(UpsertReq.FieldPartialUpdateOp.OpType opType)`
 
         The operation applied to the field. Defaults to **REPLACE**.
 
-        - `REPLACE` -
+        - `REPLACE`
 
             Overwrites the field with the supplied value. This is the default and applies to all field types.
 
-        - `ARRAY_APPEND` -
+        - `ARRAY_APPEND`
 
             Appends the supplied values to an array field. The resulting length must not exceed the field `max_capacity`.
 
-        - `ARRAY_REMOVE` -
+        - `ARRAY_REMOVE`
 
             Removes every occurrence of each supplied value from an array field. It is a no-op when the base array is empty or no value matches.
 
@@ -81,15 +81,15 @@ UpsertReq.builder()
 
 **RETURNS:**
 
-- `getUpsertCnt()` (*long*) -
+- `getUpsertCnt()` (*long*)
 
     The number of upserted entities.
 
-- `getPrimaryKeys()` (*List<Object>*) -
+- `getPrimaryKeys()` (*List<Object>*)
 
     The primary keys of the upserted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The cost of the operation in milliseconds. Available in v2.6.25 or later.
 

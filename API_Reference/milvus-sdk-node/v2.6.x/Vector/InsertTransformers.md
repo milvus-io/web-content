@@ -11,11 +11,11 @@ export type InsertTransformers = {
 
 **FIELDS:**
 
-- **DataType.BFloat16Vector** (*((bf16: BFloat16Vector) => Uint8Array)*) -
+- **DataType.BFloat16Vector** (*((bf16: BFloat16Vector) => Uint8Array)*)
 
     Optional transformer for `BFloat16Vector` values.
 
-- **DataType.Float16Vector** (*((f16: Float16Vector) => Uint8Array)*) -
+- **DataType.Float16Vector** (*((f16: Float16Vector) => Uint8Array)*)
 
     Optional transformer for `Float16Vector` values.
 

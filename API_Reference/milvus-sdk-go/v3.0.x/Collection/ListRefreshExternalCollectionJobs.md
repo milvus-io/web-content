@@ -16,7 +16,7 @@ result, err := client.ListRefreshExternalCollectionJobs(option)
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     The name of the target collection. If this parameter is left unspecified, the refresh jobs of all external collections are turned.
 

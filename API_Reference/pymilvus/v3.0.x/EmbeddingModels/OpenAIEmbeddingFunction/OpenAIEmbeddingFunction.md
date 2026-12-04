@@ -22,19 +22,19 @@ OpenAIEmbeddingFunction(
 
 **PARAMETERS:**
 
-- **model_name** (*string*) -
+- **model_name** (*string*)
 
     The name of the OpenAI model to use for encoding. Valid options are **text-embedding-3-small**, **text-embedding-3-large**, and **text-embedding-ada-002** (default).
 
-- **api_key** (*string*) -
+- **api_key** (*string*)
 
     The API key for accessing the OpenAI API. If you leave it unspecified, the code will check environment variables for the API key as a fallback.
 
-- **base_url** (*string*) -
+- **base_url** (*string*)
 
     The base URL of the OpenAI API endpoint to use for encoding text into embeddings. The value defaults to **None**, which uses the public OpenAI API server at the default endpoint.
 
-- **dimensions** (*int*) -
+- **dimensions** (*int*)
 
     The number of dimensions the resulting output embeddings should have. Only supported in **text-embedding-3** and later models.
 

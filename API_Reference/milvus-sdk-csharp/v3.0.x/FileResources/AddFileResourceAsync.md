@@ -20,11 +20,11 @@ await client.AddFileResourceAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The name of the file resource to register.
 
-- `Path` (*string*) -
+- `Path` (*string*)
 
     The path of the file resource.
 

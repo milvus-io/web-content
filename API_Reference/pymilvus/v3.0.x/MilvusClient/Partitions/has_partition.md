@@ -14,7 +14,7 @@ has_partition(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 

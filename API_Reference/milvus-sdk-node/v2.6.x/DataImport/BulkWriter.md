@@ -20,25 +20,25 @@ new BulkWriter({
 
 **PARAMETERS:**
 
-- **schema** (*[BulkWriterSchema](#bulkwriterschema)*) -
+- **schema** (*[BulkWriterSchema](#bulkwriterschema)*)
 
     **[REQUIRED]**
 
     Defines the collection fields and dynamic field setting used to validate rows and serialize files.
 
-- **[storage](#storage)** (*[Storage](#storage)*) -
+- **[storage](#storage)** (*[Storage](#storage)*)
 
     Specifies a custom storage adapter. If omitted, files remain on local disk.
 
-- **format** (*'json' | 'parquet'*) -
+- **format** (*'json' | 'parquet'*)
 
     Specifies the output file format. Defaults to `json`.
 
-- **chunkSize** (*number*) -
+- **chunkSize** (*number*)
 
     Specifies the approximate buffered byte size that triggers an automatic flush. Defaults to 128 MB.
 
-- **localPath** (*string*) -
+- **localPath** (*string*)
 
     Specifies the base local directory for generated chunks. Defaults to the current working directory.
 
@@ -74,19 +74,19 @@ new BulkWriter({
 
 **EVENTS:**
 
-- **flush** (*FlushEvent*) -
+- **flush** (*FlushEvent*)
 
     Emitted each time the buffered data is flushed to files. The event is a **FlushEvent** with the following members.
 
-    - **files** (*string[]*) -
+    - **files** (*string[]*)
 
         Lists the files generated for the flushed chunk.
 
-    - **rowCount** (*number*) -
+    - **rowCount** (*number*)
 
         Specifies how many rows were flushed.
 
-    - **chunkIndex** (*number*) -
+    - **chunkIndex** (*number*)
 
         Specifies the zero-based chunk index.
 
@@ -110,25 +110,25 @@ interface BulkWriterOptions {
 
 **FIELDS:**
 
-- **schema** (*[BulkWriterSchema](#bulkwriterschema)*) -
+- **schema** (*[BulkWriterSchema](#bulkwriterschema)*)
 
     **[REQUIRED]**
 
     Defines the fields that `BulkWriter` validates and serializes.
 
-- **[storage](#storage)** (*[Storage](#storage)*) -
+- **[storage](#storage)** (*[Storage](#storage)*)
 
     Specifies a custom storage adapter. If omitted, `LocalStorage` keeps the generated files on disk.
 
-- **format** (*'json' | 'parquet'*) -
+- **format** (*'json' | 'parquet'*)
 
     Specifies the generated file format. Defaults to `json`.
 
-- **chunkSize** (*number*) -
+- **chunkSize** (*number*)
 
     Specifies the approximate buffered byte size that triggers automatic commit.
 
-- **localPath** (*string*) -
+- **localPath** (*string*)
 
     Specifies the local base directory where chunk folders are created.
 
@@ -145,13 +145,13 @@ interface BulkWriterSchema {
 
 **FIELDS:**
 
-- **fields** (*FieldType[]*) -
+- **fields** (*FieldType[]*)
 
     **[REQUIRED]**
 
     Specifies collection fields. Fields marked as `autoID` or `is_function_output` are excluded from generated import files. See [FieldType](../Collections/FieldType.md).
 
-- **enable_dynamic_field** (*boolean*) -
+- **enable_dynamic_field** (*boolean*)
 
     Specifies whether dynamic fields are collected into the `$meta` column.
 
@@ -184,7 +184,7 @@ interface Formatter {
 
 **FIELDS:**
 
-- **extension** (*string*) -
+- **extension** (*string*)
 
     The file extension of the generated files (for example, `.json` or `.parquet`).
 
@@ -194,23 +194,23 @@ interface Formatter {
 
     Serializes the buffered columns and returns the generated local file paths.
 
-    - **columns** (*Map<string, any[]>*) -
+    - **columns** (*Map<string, any[]>*)
 
         The buffered column data.
 
-    - **dynamicCol** (*Record<string, any>[]*) -
+    - **dynamicCol** (*Record<string, any>[]*)
 
         The dynamic-field rows.
 
-    - **rowCount** (*number*) -
+    - **rowCount** (*number*)
 
         The number of rows being serialized.
 
-    - **dir** (*string*) -
+    - **dir** (*string*)
 
         The output directory.
 
-    - **schema** (*[BulkWriterSchema](#bulkwriterschema)*) -
+    - **schema** (*[BulkWriterSchema](#bulkwriterschema)*)
 
         The schema used to interpret the columns.
 

@@ -19,21 +19,21 @@ await milvusClient.listImportJobs({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     Specifies the target collection name.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     Specifies the database name.
 
-- **projectId** (*string*) -
+- **projectId** (*string*)
 
     The ID of the Zilliz Cloud project. Optional.
 
-- **regionId** (*string*) -
+- **regionId** (*string*)
 
     The ID of the Zilliz Cloud region. Optional.
 
@@ -45,15 +45,15 @@ This method returns a promise that resolves to a **HttpImportListResponse** obje
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     Specifies the HTTP API response code.
 
-- **data.records** (*ImportJobType[]*) -
+- **data.records** (*ImportJobType[]*)
 
     Lists import jobs with collection name, job ID, progress, and state.
 
-- **message** (*string*) -
+- **message** (*string*)
 
     Specifies the response message.
 

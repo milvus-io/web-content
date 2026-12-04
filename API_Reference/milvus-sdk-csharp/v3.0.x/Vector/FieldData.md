@@ -29,61 +29,61 @@ public class FieldData<TData> : FieldData
 
 **PARAMETERS:**
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The name of the field this data belongs to.
 
-- `DataType` (*DataType*) -
+- `DataType` (*DataType*)
 
     The Milvus data type of the field. See [DataType](../Collections/DataType.md).
 
-- `IsDynamic` (*bool*) -
+- `IsDynamic` (*bool*)
 
     Whether this is a dynamic (undefined) field.
 
-- `ValidData` (*IReadOnlyList\<bool\>?*) -
+- `ValidData` (*IReadOnlyList\<bool\>?*)
 
     Optional per-row validity flags for nullable fields; rows whose flag is `false` are treated as `null`. When `null` (the default), all rows are considered valid. The mask length must equal `RowCount`.
 
-- `RowCount` (*int*) -
+- `RowCount` (*int*)
 
     The number of rows in this field's data.
 
-- `Data` (*IReadOnlyList\<TData\>*) -
+- `Data` (*IReadOnlyList\<TData\>*)
 
     The field data values, one element per row.
 
 **METHODS:**
 
-- `Create<TData>(...)` (*static*) -
+- `Create<TData>(...)` (*static*)
 
     Creates a scalar field data for the given values.
 
-- `CreateVarChar(...)` (*static*) -
+- `CreateVarChar(...)` (*static*)
 
     Creates a `VarChar` field data.
 
-- `CreateFloatVector(...)` (*static*) -
+- `CreateFloatVector(...)` (*static*)
 
     Creates a `FloatVector` field data.
 
-- `CreateFloat16Vector(...)` (*static*) -
+- `CreateFloat16Vector(...)` (*static*)
 
     Creates a `Float16Vector` field data; each row is a list of FP16 bit patterns.
 
-- `CreateBFloat16Vector(...)` (*static*) -
+- `CreateBFloat16Vector(...)` (*static*)
 
     Creates a `BFloat16Vector` field data; each row is a list of BFloat16 bit patterns.
 
-- `CreateBinaryVectors(...)` (*static*) -
+- `CreateBinaryVectors(...)` (*static*)
 
     Creates a `BinaryVector` field data.
 
-- `CreateSparseFloatVector(...)` (*static*) -
+- `CreateSparseFloatVector(...)` (*static*)
 
     Creates a `SparseFloatVector` field data. See [SparseVector](SparseVector.md).
 
-- `CreateJson(...)` (*static*) -
+- `CreateJson(...)` (*static*)
 
     Creates a `Json` field data; each row is a JSON string.
 

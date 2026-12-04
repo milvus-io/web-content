@@ -25,7 +25,7 @@ transfer_replica(
 
 **PARAMETERS:**
 
-- **source_group** (*str*) -
+- **source_group** (*str*)
 
     **[REQUIRED]**
 
@@ -33,7 +33,7 @@ transfer_replica(
 
     Setting this to a resource group that does not exist results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **target_group** (*str*) -
+- **target_group** (*str*)
 
     **[REQUIRED]**
 
@@ -41,13 +41,13 @@ transfer_replica(
 
     Setting this to a resource group that does not exist results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection whose replicas are transferred.
 
-- **num_replicas** (*int*) -
+- **num_replicas** (*int*)
 
     **[REQUIRED]**
 
@@ -63,7 +63,7 @@ transfer_replica(
 
     </div>
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -43,15 +43,15 @@ ListRLSPrincipalsResponse
 
 **METHODS:**
 
-- `principal_names()` (*&[String]*) -
+- `principal_names()` (*&[String]*)
 
     Names of principals with stored tags.
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that contains the collection.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection whose principals were listed.
 

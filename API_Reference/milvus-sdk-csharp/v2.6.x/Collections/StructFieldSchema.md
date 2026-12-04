@@ -17,29 +17,29 @@ public sealed class StructFieldSchema
 
 **PARAMETERS:**
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The struct field's name.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     An optional description of the struct field.
 
-- `MaxCapacity` (*int*) -
+- `MaxCapacity` (*int*)
 
     The maximum number of struct elements a single row may hold.
 
-- `TypeParams` (*IDictionary\<string, string\>*) -
+- `TypeParams` (*IDictionary\<string, string\>*)
 
     Additional per-struct `type_params` to send on the wire, mirroring the Java SDK's `StructFieldSchema.typeParams` / PyMilvus struct params. Supported keys include `warmup` and `mmap.enabled` (PyMilvus accepts `mmap_enabled` and normalizes it to `mmap.enabled`; the C# SDK passes wire keys verbatim, like `FieldSchema.TypeParams` on [FieldSchema](FieldSchema.md)). Also populated when the schema is read back via `DescribeCollection`. Entries are added via the collection-initializer syntax `TypeParams = { ... }`.
 
-- `Fields` (*IList\<FieldSchema\>*) -
+- `Fields` (*IList\<FieldSchema\>*)
 
     The sub-fields of the struct. Sub-fields cannot be primary/partition/clustering keys, cannot be auto-id, nullable, or have a default value. See [FieldSchema](FieldSchema.md).
 
 **METHODS:**
 
-- `StructFieldSchema(string name, string description = "")` -
+- `StructFieldSchema(string name, string description = "")`
 
     Initializes a new struct field schema.
 

@@ -22,9 +22,9 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The list of role names is carried in the response object.
 
-- **response** (*ListRolesResponse*) -
+- **response** (*ListRolesResponse*)
 
-    - **RoleNames** (*const std::vector<std::string>&*) -
+    - **RoleNames** (*const std::vector<std::string>&*)
 
         Get names of roles.
 

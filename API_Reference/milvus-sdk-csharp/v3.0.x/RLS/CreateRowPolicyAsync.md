@@ -25,35 +25,35 @@ await client.CreateRowPolicyAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to create the row policy for.
 
-- `PolicyName` (*string*) -
+- `PolicyName` (*string*)
 
     The name of the row policy to create.
 
-- `PolicyType` (*RowPolicyType*) -
+- `PolicyType` (*RowPolicyType*)
 
     The type of the row policy: permissive or restrictive. See [RowPolicyType](RowPolicyType.md). Defaults to `RowPolicyType.Permissive`, matching the server's default for an omitted value.
 
-- `Actions` (*IReadOnlyList\<RowPolicyAction\>*) -
+- `Actions` (*IReadOnlyList\<RowPolicyAction\>*)
 
     The actions governed by the policy. See [RowPolicyAction](RowPolicyAction.md).
 
-- `UsingExpr` (*string*) -
+- `UsingExpr` (*string*)
 
     The expression used to filter rows visible to a principal.
 
-- `CheckExpr` (*string*) -
+- `CheckExpr` (*string*)
 
     The expression used to validate rows written by a principal.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     The policy description.
 

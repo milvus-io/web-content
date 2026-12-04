@@ -43,115 +43,115 @@ search(SearchReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `annsField(String annsField)` -
+- `annsField(String annsField)`
 
     The name of the vector field for approximate nearest neighbor search.
 
-- `metricType(IndexParam.MetricType metricType)` -
+- `metricType(IndexParam.MetricType metricType)`
 
     The metric type used to measure similarity between vectors. See [MetricType](../Management/MetricType.md).
 
-- `topK(int topK)` -
+- `topK(int topK)`
 
     **Deprecated.** The number of top results to return.
 
-- `filter(String filter)` -
+- `filter(String filter)`
 
     A boolean expression to filter results.
 
-- `outputFields(List<String> outputFields)` -
+- `outputFields(List<String> outputFields)`
 
     A list of field names to include in the output.
 
-- `data(List<BaseVector> data)` -
+- `data(List<BaseVector> data)`
 
     A list of query vectors. See [BaseVector](BaseVector/BaseVector.md).
 
-- `ids(List<Object> ids)` -
+- `ids(List<Object> ids)`
 
     A list of primary key values to identify specific entities.
 
-- `offset(long offset)` -
+- `offset(long offset)`
 
     The number of results to skip before returning.
 
-- `limit(long limit)` -
+- `limit(long limit)`
 
     The maximum number of results to return.
 
-- `roundDecimal(int roundDecimal)` -
+- `roundDecimal(int roundDecimal)`
 
     The number of decimal places for distance/score rounding.
 
-- `searchParams(Map<String, Object> searchParams)` -
+- `searchParams(Map<String, Object> searchParams)`
 
     Additional search parameters as key-value pairs.
 
-- `guaranteeTimestamp(long guaranteeTimestamp)` -
+- `guaranteeTimestamp(long guaranteeTimestamp)`
 
     A timestamp guaranteeing that all operations before it are visible.
 
-- `gracefulTime(Long gracefulTime)` -
+- `gracefulTime(Long gracefulTime)`
 
     The graceful time in milliseconds for consistency.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `ignoreGrowing(boolean ignoreGrowing)` -
+- `ignoreGrowing(boolean ignoreGrowing)`
 
     Whether to ignore growing segments during the operation.
 
-- `timezone(String timezone)` -
+- `timezone(String timezone)`
 
     The timezone string for time-related filters.
 
-- `groupByFieldName(String groupByFieldName)` -
+- `groupByFieldName(String groupByFieldName)`
 
     The field name to group search results by.
 
-- `groupSize(Integer groupSize)` -
+- `groupSize(Integer groupSize)`
 
     The number of results to return per group.
 
-- `strictGroupSize(Boolean strictGroupSize)` -
+- `strictGroupSize(Boolean strictGroupSize)`
 
     Whether to strictly enforce the group size.
 
-- `functionScore(FunctionScore functionScore)` -
+- `functionScore(FunctionScore functionScore)`
 
     A FunctionScore object for custom scoring. See [FunctionScore](FunctionScore/FunctionScore.md).
 
-- `ranker(CreateCollectionReq.Function ranker)` -
+- `ranker(CreateCollectionReq.Function ranker)`
 
     **Deprecated.** A Function object used for ranking. Use `functionScore` instead. See [Function](../Collections/Function/Function.md).
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `highlighter(Highlighter highlighter)` -
+- `highlighter(Highlighter highlighter)`
 
     A Highlighter object for text highlighting in search results. See [Highlighter](Highlighter/Highlighter.md).
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the search runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the search explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -163,46 +163,60 @@ search(SearchReq.builder()
 
 A **SearchResp** object that contains search results, recalls, cost, scanned byte counts, and cache hit ratio. The object exposes the following getters:
 
-- `getSearchResults()` (*List\<List\<SearchResult\>\>*) -
+- `getSearchResults()` (*List\<List\<SearchResult\>\>*)
 
     The search results, one list per query vector. Each **SearchResult** has the following getters:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the result.
+    - `getEntity()` (*Map<String, Object>*)
 
-    - `getScore()` (*Float*) - The similarity score of the result.
+        The output field names and values for the result.
 
-    - `getId()` (*Object*) - The primary-key value of the result.
+    - `getScore()` (*Float*)
 
-    - `getPrimaryKey()` (*String*) - The name of the primary-key field.
+        The similarity score of the result.
 
-    - `getHighlightResults()` (*Map<String, HighlightResult>*) - The highlight results keyed by field name. Each **HighlightResult** has `getFieldName()` (*String*), `getFragments()` (*List<String>*), and `getScores()` (*List<Float>*).
+    - `getId()` (*Object*)
 
-    - `getHighlightResult(String fieldName)` (*HighlightResult*) - The highlight result for the specified field, or `null` if none exists.
+        The primary-key value of the result.
 
-    - `getElementOffset()` (*Long*) - The offset of the matched element in a struct-array element query, or `null` for an ordinary query.
+    - `getPrimaryKey()` (*String*)
 
-- `getSessionTs()` (*long*) -
+        The name of the primary-key field.
+
+    - `getHighlightResults()` (*Map<String, HighlightResult>*)
+
+        The highlight results keyed by field name. Each **HighlightResult** has `getFieldName()` (*String*), `getFragments()` (*List<String>*), and `getScores()` (*List<Float>*).
+
+    - `getHighlightResult(String fieldName)` (*HighlightResult*)
+
+        The highlight result for the specified field, or `null` if none exists.
+
+    - `getElementOffset()` (*Long*)
+
+        The offset of the matched element in a struct-array element query, or `null` for an ordinary query.
+
+- `getSessionTs()` (*long*)
 
     The session timestamp used for the search.
 
 
-- `getRecalls()` (*List\<Float\>*) -
+- `getRecalls()` (*List\<Float\>*)
 
     The recall values of the search, one per query vector.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the search operation, in milliseconds.
 
-- `getScannedRemoteBytes()` (*Long*) -
+- `getScannedRemoteBytes()` (*Long*)
 
     The number of bytes scanned from remote storage.
 
-- `getScannedTotalBytes()` (*Long*) -
+- `getScannedTotalBytes()` (*Long*)
 
     The total number of bytes scanned during the search.
 
-- `getCacheHitRatio()` (*Float*) -
+- `getCacheHitRatio()` (*Float*)
 
     The cache hit ratio of the search.
 

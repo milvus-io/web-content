@@ -24,59 +24,67 @@ MutationResp result = await client.UpsertAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to upsert into.
 
-- `ColumnsData` (*IReadOnlyList\<FieldData\>*) -
+- `ColumnsData` (*IReadOnlyList\<FieldData\>*)
 
     The column-based data to upsert; each field contains one value per row. Mutually exclusive with `RowsData`. See [FieldData](FieldData.md).
 
-- `RowsData` (*IReadOnlyList\<IDictionary\<string, object?\>\>*) -
+- `RowsData` (*IReadOnlyList\<IDictionary\<string, object?\>\>*)
 
     Optional row-based data to upsert: one dictionary per row mapping field names to values. Mutually exclusive with `ColumnsData`. Values are encoded according to the collection schema.
 
-- `PartitionName` (*string?*) -
+- `PartitionName` (*string?*)
 
     An optional partition to upsert into.
 
-- `PartialUpdate` (*bool*) -
+- `PartialUpdate` (*bool*)
 
     When true, only the specified fields are updated while the other fields of existing rows remain unchanged.
 
-- `FieldOps` (*IReadOnlyList\<FieldPartialUpdateOp\>*) -
+- `FieldOps` (*IReadOnlyList\<FieldPartialUpdateOp\>*)
 
     Per-field partial-update operations describing how each field is merged during a partial upsert. A non-replace operation implies `PartialUpdate` regardless of the flag. Each **FieldPartialUpdateOp** is constructed from a field name and an operation type, with these members:
 
-    - `FieldName` (*string*) -
+    - `FieldName` (*string*)
 
         The name of the field the operation applies to.
 
-    - `OpType` (*FieldPartialUpdateOpType*) -
+    - `OpType` (*FieldPartialUpdateOpType*)
 
         How the field is merged into the existing row. Defaults to `FieldPartialUpdateOpType.Replace`. Supported values:
 
-        - `Replace` (0) - Replace the stored field value with the upserted value.
+        - `Replace` (0)
 
-        - `ArrayAppend` (1) - Append the upserted elements to the stored array field.
+            Replace the stored field value with the upserted value.
 
-        - `ArrayRemove` (2) - Remove the upserted elements from the stored array field.
+        - `ArrayAppend` (1)
 
-        - `PathReplace` (3) - Replace an existing value selected by `Path`. The supported paths are relative to the field name and use either `[index]` (replace one complete struct element) or `[index][child]` (replace one child of that element) syntax.
+            Append the upserted elements to the stored array field.
 
-    - `Path` (*string?*) -
+        - `ArrayRemove` (2)
+
+            Remove the upserted elements from the stored array field.
+
+        - `PathReplace` (3)
+
+            Replace an existing value selected by `Path`. The supported paths are relative to the field name and use either `[index]` (replace one complete struct element) or `[index][child]` (replace one child of that element) syntax.
+
+    - `Path` (*string?*)
 
         The path for a `PathReplace` operation on a struct field. The path is relative to the parent field and uses `[index]` to replace one complete struct element or `[index][child]` to replace one child of that element. Required for `PathReplace`.
 
-- `RlsPrincipal` (*string?*) -
+- `RlsPrincipal` (*string?*)
 
     The row-level security (RLS) principal for the operation. When set, Milvus applies the row policies of the collection to this operation.
 
-- `SkipRls` (*bool?*) -
+- `SkipRls` (*bool?*)
 
     Whether the operation should skip row-level security (RLS) enforcement. When `null`, the server default applies.
 
@@ -104,43 +112,43 @@ MutationResp
 
 **PARAMETERS:**
 
-- **LongIds** (*IReadOnlyList\<long\>?*) -
+- **LongIds** (*IReadOnlyList\<long\>?*)
 
     The ids of the mutated rows when the primary key is an integer, or `null` for string keys.
 
-- **StringIds** (*IReadOnlyList\<string\>?*) -
+- **StringIds** (*IReadOnlyList\<string\>?*)
 
     The ids of the mutated rows when the primary key is a string, or `null` for integer keys.
 
-- **InsertCount** (*long*) -
+- **InsertCount** (*long*)
 
     The number of inserted rows.
 
-- **DeleteCount** (*long*) -
+- **DeleteCount** (*long*)
 
     The number of deleted rows.
 
-- **UpsertCount** (*long*) -
+- **UpsertCount** (*long*)
 
     The number of upserted rows.
 
-- **Timestamp** (*ulong*) -
+- **Timestamp** (*ulong*)
 
     The hybrid timestamp of the mutation, used by the `CollectionTsCache` for Session consistency.
 
-- **SuccessIndex** (*IReadOnlyList\<long\>?*) -
+- **SuccessIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that were successfully written, or `null` when the server reports no partial-failure information.
 
-- **ErrorIndex** (*IReadOnlyList\<long\>?*) -
+- **ErrorIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that failed, or `null` when the server reports no partial-failure information. An empty-but-non-null list means all rows succeeded.
 
-- **Cost** (*long*) -
+- **Cost** (*long*)
 
     The cost of the mutation in milliseconds, as reported by the server's `report_value` extra info, or 0 when the server does not report a cost.
 
-- **Acknowledged** (*bool*) -
+- **Acknowledged** (*bool*)
 
     Whether the mutation was acknowledged by the server. The current server does not populate the flag.
 

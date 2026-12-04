@@ -47,29 +47,29 @@ auto request = milvus::DescribeSnapshotRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The snapshot metadata is carried in the response object.
 
-- **response** (*DescribeSnapshotResponse*) -
+- **response** (*DescribeSnapshotResponse*)
 
-    - **CollectionName** (*const std::string&*) -
+    - **CollectionName** (*const std::string&*)
 
         Get the collection the snapshot belongs to.
 
-    - **CreateTs** (*int64_t*) -
+    - **CreateTs** (*int64_t*)
 
         Get the creation timestamp of the snapshot.
 
-    - **Description** (*const std::string&*) -
+    - **Description** (*const std::string&*)
 
         Get the snapshot description.
 
-    - **Name** (*const std::string&*) -
+    - **Name** (*const std::string&*)
 
         Get the snapshot name.
 
-    - **PartitionNames** (*const std::vector<std::string>&*) -
+    - **PartitionNames** (*const std::vector<std::string>&*)
 
         Get the partition names covered by the snapshot.
 
-    - **S3Location** (*const std::string&*) -
+    - **S3Location** (*const std::string&*)
 
         Get the S3 storage location of the snapshot.
 

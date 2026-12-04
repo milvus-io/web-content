@@ -15,23 +15,23 @@ public sealed class TelemetryConfig
 
 **PARAMETERS:**
 
-- `Enabled` (*bool*) -
+- `Enabled` (*bool*)
 
     Whether telemetry is enabled. Defaults to `true`; when `false`, no heartbeat traffic is emitted.
 
-- `HeartbeatIntervalMs` (*long*) -
+- `HeartbeatIntervalMs` (*long*)
 
     The heartbeat interval in milliseconds. Defaults to 10000 (10 seconds); values ≤ 0 normalize to the default. The server may push a config that overrides this while the client is connected.
 
-- `SamplingRate` (*double*) -
+- `SamplingRate` (*double*)
 
     The fraction of operations sampled for metrics, in [0, 1]. Defaults to 1.0 (sample everything).
 
-- `ErrorMaxCount` (*int*) -
+- `ErrorMaxCount` (*int*)
 
     The maximum number of recent telemetry errors retained. Defaults to 100; values ≤ 0 normalize to 100.
 
-- `ClientId` (*string?*) -
+- `ClientId` (*string?*)
 
     An optional stable client id. When empty, a random id is generated and reported as unstable.
 

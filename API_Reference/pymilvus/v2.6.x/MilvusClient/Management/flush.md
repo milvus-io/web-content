@@ -15,11 +15,11 @@ flush(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

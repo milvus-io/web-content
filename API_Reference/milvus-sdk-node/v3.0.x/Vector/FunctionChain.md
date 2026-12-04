@@ -13,35 +13,35 @@ export class FunctionChain {
 
 **PARAMETERS:**
 
-- **stage** (*[FunctionChainStage](#functionchainstage)*) -
+- **stage** (*[FunctionChainStage](#functionchainstage)*)
 
     **[REQUIRED]**
 
     The stage in which Milvus executes the chain.
 
-- **options** (*{ name?: string, outputColumns?: readonly string[] }*) -
+- **options** (*{ name?: string, outputColumns?: readonly string[] }*)
 
     An optional chain name and, for a named **QUERY_SCAN** chain, the output columns to return.
 
 **METHODS:**
 
-- `map(output: string, expr: FunctionChainExpr): this` -
+- `map(output: string, expr: FunctionChainExpr): this`
 
     Write the result of an expression to a temporary or system column.
 
-- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this` -
+- `sort(by: string | ColumnRef, options?: { desc?: boolean, tieBreakCol?: string | ColumnRef }): this`
 
     Sort by a column, optionally using a second column to break ties. Defaults to descending order.
 
-- `limit(limit: number, offset?: number): this` -
+- `limit(limit: number, offset?: number): this`
 
     Keep a page of results. `limit` must be a positive safe integer and `offset` a non-negative safe integer.
 
-- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this` -
+- `merge(strategy: 'rrf' | 'weighted' | 'max' | 'sum' | 'avg', options?: { weights?: number[], normScore?: boolean, k?: number }): this`
 
     Merge the candidate lists in a hybrid search using the given fusion strategy.
 
-- `toProto(): FunctionChainSpec` -
+- `toProto(): FunctionChainSpec`
 
     Returns the function chain's protobuf-shaped object.
 
@@ -57,23 +57,23 @@ col(name: string): ColumnRef
 
 Expression helpers for use with `FunctionChain.map()`.
 
-- `numCombine(columns, options?): FunctionChainExpr` -
+- `numCombine(columns, options?): FunctionChainExpr`
 
     Combine two or more numeric columns. Options accept `mode` (`multiply`, `sum`, `max`, `min`, `avg`, or `weighted`) and `weights`.
 
-- `decay(column, options): FunctionChainExpr` -
+- `decay(column, options): FunctionChainExpr`
 
     Compute a score based on the distance from an origin using a `gauss`, `exp`, or `linear` decay function.
 
-- `roundDecimal(column, { decimal }): FunctionChainExpr` -
+- `roundDecimal(column, { decimal }): FunctionChainExpr`
 
     Round a numeric column to a fixed precision. `decimal` must be an integer in `[0, 6]`.
 
-- `rerankModel(column, options): FunctionChainExpr` -
+- `rerankModel(column, options): FunctionChainExpr`
 
     Score a text column with the configured rerank provider.
 
-- `xgboost(features, { modelResource, output? }): FunctionChainExpr` -
+- `xgboost(features, { modelResource, output? }): FunctionChainExpr`
 
     Score numeric features with a registered UBJ XGBoost model. `output` is `default` or `raw`.
 
@@ -96,35 +96,35 @@ export enum FunctionChainStage {
 
 **Constants:**
 
-- **UNSPECIFIED** (0) -
+- **UNSPECIFIED** (0)
 
     An unspecified stage.
 
-- **INGESTION** (1) -
+- **INGESTION** (1)
 
     The ingestion stage.
 
-- **PRE_PROCESS** (2) -
+- **PRE_PROCESS** (2)
 
     The pre-process stage.
 
-- **L0_RERANK** (3) -
+- **L0_RERANK** (3)
 
     The L0 rerank stage.
 
-- **L1_RERANK** (4) -
+- **L1_RERANK** (4)
 
     The L1 rerank stage.
 
-- **L2_RERANK** (5) -
+- **L2_RERANK** (5)
 
     The L2 rerank stage.
 
-- **POST_PROCESS** (6) -
+- **POST_PROCESS** (6)
 
     The post-process stage.
 
-- **QUERY_SCAN** (7) -
+- **QUERY_SCAN** (7)
 
     The query-scan stage, used by `query()`.
 

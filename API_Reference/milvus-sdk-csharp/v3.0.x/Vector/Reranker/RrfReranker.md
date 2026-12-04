@@ -12,13 +12,13 @@ public sealed class RrfReranker : IReranker
 
 **PARAMETERS:**
 
-- `K` (*float*) -
+- `K` (*float*)
 
     The constant used in the RRF formula; higher values give more weight to lower-ranked results. Defaults to 60.
 
 **METHODS:**
 
-- `RrfReranker(float k)` (*constructor*) -
+- `RrfReranker(float k)` (*constructor*)
 
     Creates a new RRF reranker with a specified k value, which must be greater than or equal to 1.
 

@@ -17,7 +17,7 @@ await milvusClient.listRoles({
 
 **PARAMETERS:**
 
-- **includeUserInfo** (*boolean*) -
+- **includeUserInfo** (*boolean*)
 
     A boolean value indicating whether to include user information.
 
@@ -42,21 +42,21 @@ This method returns a promise that resolves to a **SelectRoleResponse** object.
 
 **PARAMETERS:**
 
-- **results** (*[RoleResult](RoleResult.md)[]*) -
+- **results** (*[RoleResult](RoleResult.md)[]*)
 A list of **RoleResult** objects, one per role defined in the current Milvus instance. See [RoleResult](RoleResult.md).
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

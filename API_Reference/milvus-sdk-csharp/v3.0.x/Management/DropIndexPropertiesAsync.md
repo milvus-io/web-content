@@ -21,19 +21,19 @@ await client.DropIndexPropertiesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `IndexName` (*string?*) -
+- `IndexName` (*string?*)
 
     The index name. Defaults to `"_default_idx"` when unset (the server's default index name, also used by `CreateIndexReq`); the proxy rejects an empty index name on alter.
 
-- `DeleteKeys` (*IReadOnlyList\<string\>*) -
+- `DeleteKeys` (*IReadOnlyList\<string\>*)
 
     The names of the properties to remove from the index.
 

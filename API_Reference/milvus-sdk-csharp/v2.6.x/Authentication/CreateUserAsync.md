@@ -21,15 +21,15 @@ await client.CreateUserAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to create.
 
-- `Password` (*string*) -
+- `Password` (*string*)
 
     The password of the user to create. Sent to the server base64-encoded.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     An optional description for the user.
 

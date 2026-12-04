@@ -17,15 +17,15 @@ type RBACMeta struct {
 
     The users. Each **UserInfo** has the following members:
 
-    - **Name** (*string*) -
+    - **Name** (*string*)
 
         The user name.
 
-    - **Roles** (*[]string*) -
+    - **Roles** (*[]string*)
 
         The roles assigned to the user.
 
-    - **Password** (*string*) -
+    - **Password** (*string*)
 
         The password of the user.
 
@@ -37,27 +37,27 @@ type RBACMeta struct {
 
     The role grants. Each **RoleGrants** has the following members:
 
-    - **Object** (*string*) -
+    - **Object** (*string*)
 
         The object type of the grant, such as `Collection`.
 
-    - **ObjectName** (*string*) -
+    - **ObjectName** (*string*)
 
         The name of the object the grant applies to.
 
-    - **RoleName** (*string*) -
+    - **RoleName** (*string*)
 
         The role that holds this grant.
 
-    - **GrantorName** (*string*) -
+    - **GrantorName** (*string*)
 
         The name of the grantor.
 
-    - **PrivilegeName** (*string*) -
+    - **PrivilegeName** (*string*)
 
         The granted privilege, such as `Search` or `Insert`.
 
-    - **DbName** (*string*) -
+    - **DbName** (*string*)
 
         The database of the granted object.
 

@@ -14,7 +14,7 @@ class io.milvus.common.resourcegroup.ResourceGroupLimit
 
 **METHODS:**
 
-- `getNodeNum()` (*Integer*) -
+- `getNodeNum()` (*Integer*)
 
     The node number of the limit.
 

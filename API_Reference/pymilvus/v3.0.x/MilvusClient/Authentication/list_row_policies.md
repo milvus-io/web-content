@@ -15,19 +15,19 @@ list_row_policies(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the collection whose policies are to be listed.
 
-- **db_name** (*str* | *None*) -
+- **db_name** (*str* | *None*)
 Default: `None`
 The name of the database that hosts the target collection. When omitted, the client's current database is used.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC to complete.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request context options.
 
 **RETURN TYPE:**

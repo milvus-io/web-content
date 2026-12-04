@@ -19,63 +19,63 @@ hybrid_search(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the collection to search.
 
-- **reqs** (*List[AnnSearchRequest]*) -
+- **reqs** (*List[AnnSearchRequest]*)
 **[REQUIRED]**
 The ANN search requests combined by the hybrid search. Construct each request with `AnnSearchRequest(data, anns_field, param, limit, expr=None, expr_params=None, filter=None)`.
 
-    - **data** (*Union[List, SparseMatrixInputType]*) -
+    - **data** (*Union[List, SparseMatrixInputType]*)
 **[REQUIRED]**
 The query vectors or sparse matrix used for this ANN search request.
 
-    - **anns_field** (*str*) -
+    - **anns_field** (*str*)
 **[REQUIRED]**
 The name of the vector field to search.
 
-    - **param** (*Dict*) -
+    - **param** (*Dict*)
 **[REQUIRED]**
 The ANN search parameters, such as the metric type and search-specific settings.
 
-    - **limit** (*int*) -
+    - **limit** (*int*)
 **[REQUIRED]**
 The maximum number of matches returned by this ANN search request.
 
-    - **expr** (*Optional[str]*) -
+    - **expr** (*Optional[str]*)
 Default: `None`
 The Boolean filtering expression applied before the ANN search. Do not provide both `expr` and `filter`.
 
-    - **expr_params** (*Optional[dict]*) -
+    - **expr_params** (*Optional[dict]*)
 Default: `None`
 The values substituted into expression-template placeholders.
 
-    - **filter** (*Optional[str]*) -
+    - **filter** (*Optional[str]*)
 Default: `None`
 The alias for `expr`. Do not provide both values. The resolved expression is available through the read-only `filter` property as `request.filter`.
 
-- **ranker** (*Union[BaseRanker, Function]*) -
+- **ranker** (*Union[BaseRanker, Function]*)
 **[REQUIRED]**
 The ranker used to combine and order results from the search requests. Pass a [BaseRanker](BaseRanker.md) subclass such as `WeightedRanker` or `RRFRanker`, or a [Function](../Collections/Function/Function.md)-based ranker.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 Default: `10`
 The maximum number of records to return, also known as `topk`.
 
-- **output_fields** (*Optional[List[str]]*) -
+- **output_fields** (*Optional[List[str]]*)
 Default: `None`
 The scalar fields to include in each search result.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC. When omitted, the client waits until the server responds or an error occurs.
 
-- **partition_names** (*Optional[List[str]]*) -
+- **partition_names** (*Optional[List[str]]*)
 Default: `None`
 The names of the partitions to search.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional search options, including the top-level `offset` for pagination and the `consistency_level` for the search.
 
     The top-level `offset` is applied to the final results after candidate fusion and reranking. Note that the `offset` inside the `param` of an **AnnSearchRequest** is not supported in hybrid search and is ignored by Milvus.

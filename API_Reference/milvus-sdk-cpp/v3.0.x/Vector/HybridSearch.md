@@ -246,15 +246,15 @@ SubSearchRequest()
 
     Appends embedded text for a supported text-embedding function such as BM25.
 
-- `AddEmbeddingList(EmbeddingList&& emb_list)` — for struct-field ANN
+- `AddEmbeddingList(EmbeddingList&& emb_list)`
 
     Adds an embedding list for struct-field ANN search.
 
-- `WithFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)` — batch
+- `WithFloatVectors(std::vector<FloatVecFieldData::ElementT>&& vectors)`
 
     Sets the dense float vectors in batch.
 
-- `WithSparseVectors(...)`, `WithFloat16Vectors(...)`, etc. — batch variants
+- `WithSparseVectors(...)`, `WithFloat16Vectors(...)`, etc.
 
     Batch variants of the corresponding add methods.
 

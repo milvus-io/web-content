@@ -22,19 +22,19 @@ alter_index(
 
 **PARAMETERS:**
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the index to alter.
 
-- **extra_params** (*dict*) -
+- **extra_params** (*dict*)
 
     **[REQUIRED]**
 
     The parameters to update on the index. For example, use `"mmap.enabled"` as the key with `True` or `False` as the value to toggle memory-mapped storage.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

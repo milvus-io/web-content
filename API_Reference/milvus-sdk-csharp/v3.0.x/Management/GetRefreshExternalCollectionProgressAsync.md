@@ -19,7 +19,7 @@ GetRefreshExternalCollectionProgressResp result = await client.GetRefreshExterna
 
 **REQUEST PARAMETERS:**
 
-- `JobId` (*long*) -
+- `JobId` (*long*)
 
     The job ID returned by `RefreshExternalCollectionAsync()`.
 
@@ -31,7 +31,7 @@ GetRefreshExternalCollectionProgressResp result = await client.GetRefreshExterna
 
 A **GetRefreshExternalCollectionProgressResp** object.
 
-- **JobInfo** (*RefreshExternalCollectionJobInfo*) -
+- **JobInfo** (*RefreshExternalCollectionJobInfo*)
 
     The refresh job's progress information. See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).
 

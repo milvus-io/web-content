@@ -28,7 +28,7 @@ upsert(
 
 **PARAMETERS:**
 
-- **data** (*list* | *dict* | *pandas.DataFrame*) -
+- **data** (*list* | *dict* | *pandas.DataFrame*)
 
     **[REQUIRED]**
 
@@ -88,7 +88,7 @@ upsert(
         data = {"id": 15, "vector": [0.3,0.1,-0.2,-0.6,-0.7]},
         ```
 
-- **partition_name** (*string* | *None*) -
+- **partition_name** (*string* | *None*)
 
     The name of a partition in the current collection. 
 

@@ -20,7 +20,7 @@ partition(
 
 **PARAMETERS:**
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     **[REQUIRED]**
 

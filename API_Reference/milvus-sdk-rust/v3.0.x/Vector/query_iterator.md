@@ -62,31 +62,35 @@ QueryIterator
 
 **METHODS:**
 
-- `next()` (*Result<Option<response::dql::QueryResponse>>*) -
+- `next()` (*Result<Option<response::dql::QueryResponse>>*)
 
     Fetches the next batch of query results, or `None` when exhausted.
 
-- `close()` (*Result<()>*) -
+- `close()` (*Result<()>*)
 
     Closes the iterator and releases server resources.
 
-- `cursor()` (*Option<QueryCursor>*) -
+- `cursor()` (*Option<QueryCursor>*)
 
     The current cursor position, when present.
 
-    - `get_session_ts()` (*u64*) -
+    - `get_session_ts()` (*u64*)
 
         The session timestamp of the cursor.
 
-    - `get_pk()` (*&QueryCursorPk*) -
+    - `get_pk()` (*&QueryCursorPk*)
 
         The primary key of the last returned row. Possible values are:
 
-        - **Int64(i64)** - The primary key is an Int64 value.
+        - **Int64(i64)**
 
-        - **VarChar(String)** - The primary key is a VarChar string value.
+            The primary key is an Int64 value.
 
-    - `get_last_element_offset()` (*Option<i64>*) -
+        - **VarChar(String)**
+
+            The primary key is a VarChar string value.
+
+    - `get_last_element_offset()` (*Option<i64>*)
 
         The offset of the last returned element, when present.
 

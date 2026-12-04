@@ -22,29 +22,29 @@ client.alter_collection_function(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **function_name** (*str*) -
+- **function_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the function to modify.
 
-- **[function](Function/Function.md)** (*[Function](Function/Function.md)*) -
+- **[function](Function/Function.md)** (*[Function](Function/Function.md)*)
 
     **[REQUIRED]**
 
     The new function schema to replace the existing one.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Optional additional parameters.
 

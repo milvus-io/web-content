@@ -21,47 +21,47 @@ public sealed class IndexDesc
 
 **PARAMETERS:**
 
-- `IndexName` (*string*) -
+- `IndexName` (*string*)
 
     The index name.
 
-- `IndexId` (*long*) -
+- `IndexId` (*long*)
 
     The index id.
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The field name the index is built on.
 
-- `State` (*IndexState*) -
+- `State` (*IndexState*)
 
     The index build state. See [IndexState](IndexState.md).
 
-- `IndexedRows` (*long*) -
+- `IndexedRows` (*long*)
 
     The number of rows indexed so far.
 
-- `TotalRows` (*long*) -
+- `TotalRows` (*long*)
 
     The total number of rows to index.
 
-- `PendingIndexRows` (*long*) -
+- `PendingIndexRows` (*long*)
 
     The number of rows pending index build.
 
-- `IndexStateFailReason` (*string?*) -
+- `IndexStateFailReason` (*string?*)
 
     The failure reason when the index build failed, or `null`.
 
-- `Parameters` (*IReadOnlyDictionary\<string, string\>*) -
+- `Parameters` (*IReadOnlyDictionary\<string, string\>*)
 
     The index parameters (e.g. `index_type`, `metric_type`, `nlist`).
 
-- `IndexType` (*IndexType?*) -
+- `IndexType` (*IndexType?*)
 
     The typed index type, parsed from `Parameters`' `index_type` entry, or `null` when absent or unrecognized. See [IndexType](IndexType.md).
 
-- `MetricType` (*MetricType?*) -
+- `MetricType` (*MetricType?*)
 
     The typed metric type, parsed from `Parameters`' `metric_type` entry, or `null` when absent or unrecognized (e.g. scalar indexes have no metric). See [MetricType](../Vector/MetricType.md).
 

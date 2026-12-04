@@ -17,11 +17,11 @@ result, err := client.DescribeSnapshot(option)
 
 **PARAMETERS:**
 
-- **snapshotName** (*string*) - 
+- **snapshotName** (*string*)
 
     The name of the snapshot to describe.
 
-- **collectionName** (*string*) - 
+- **collectionName** (*string*)
 
     The name of the collection the snapshot belongs to.
 
@@ -52,27 +52,27 @@ type DescribeSnapshotResponse struct {
 
 **BUILDER METHODS:**
 
-- **Name** (*string*) -
+- **Name** (*string*)
 
     The snapshot name.
 
-- **Description** (*string*) -
+- **Description** (*string*)
 
     The snapshot description.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The source collection name.
 
-- **CreateTs** (*int64*) -
+- **CreateTs** (*int64*)
 
     Creation timestamp in milliseconds.
 
-- **S3Location** (*string*) -
+- **S3Location** (*string*)
 
     S3 storage location of the snapshot data.
 
-- **PartitionNames** (*[]string*) -
+- **PartitionNames** (*[]string*)
 
     List of partition names included in the snapshot.
 

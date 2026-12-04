@@ -8,7 +8,7 @@ public void add(BaseVector vector)
 
 **PARAMETERS:**
 
-- **vector** (*BaseVector*) -
+- **vector** (*BaseVector*)
 
     A vector embedding to be added to the current EmbeddingList. See [BaseVector](../../Vector/BaseVector/BaseVector.md).
 

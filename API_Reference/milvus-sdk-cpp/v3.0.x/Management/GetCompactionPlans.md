@@ -29,23 +29,23 @@ auto request = GetCompactionPlansRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The compaction state and merge plans are carried in the response: call Plans() to get the list of plans, each [CompactionPlan](CompactionPlan.md) mapping its source segments to its output targets, and State() for the [CompactionStateCode](CompactionStateCode.md).
 
-- **response** (*GetCompactionPlansResponse*) -
+- **response** (*GetCompactionPlansResponse*)
 
-    - **Plans** (*const CompactionPlans&*) -
+    - **Plans** (*const CompactionPlans&*)
 
         Get plans of the compaction.
         See [CompactionPlan](CompactionPlan.md).
 
-    - **CompactionID** (*int64_t*) -
+    - **CompactionID** (*int64_t*)
 
         Get the id of the compaction.
 
-    - **State** (*CompactionStateCode*) -
+    - **State** (*CompactionStateCode*)
 
         Get the state of the compaction.
         See [CompactionStateCode](CompactionStateCode.md).
 
-    - **CollectionName** (*const std::string&*) -
+    - **CollectionName** (*const std::string&*)
 
         Get the collection name to which the compaction tasks belong.
 

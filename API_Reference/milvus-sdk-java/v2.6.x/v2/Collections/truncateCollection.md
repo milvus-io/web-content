@@ -17,13 +17,13 @@ TruncateCollectionReq.builder()
 
 **BUILDER METHODS:**
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection to truncate.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database containing the collection. If not specified, the default database is used.
 
@@ -33,7 +33,9 @@ TruncateCollectionReq.builder()
 
 **EXCEPTIONS:**
 
-- **[MilvusClientException](../Client/MilvusClientException.md)** - The specified collection does not exist or the server is unreachable.
+- **[MilvusClientException](../Client/MilvusClientException.md)**
+
+    The specified collection does not exist or the server is unreachable.
 
 ## Example
 

@@ -49,27 +49,27 @@ DescribeSnapshotResponse
 
 **METHODS:**
 
-- `name()` (*&str*) -
+- `name()` (*&str*)
 
     The name of the snapshot.
 
-- `description()` (*&str*) -
+- `description()` (*&str*)
 
     The description of the snapshot.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection the snapshot was taken from.
 
-- `partition_names()` (*&[String]*) -
+- `partition_names()` (*&[String]*)
 
     The partitions covered by the snapshot.
 
-- `create_ts()` (*i64*) -
+- `create_ts()` (*i64*)
 
     The timestamp when the snapshot was created.
 
-- `s3_location()` (*&str*) -
+- `s3_location()` (*&str*)
 
     The S3 location of the snapshot data.
 

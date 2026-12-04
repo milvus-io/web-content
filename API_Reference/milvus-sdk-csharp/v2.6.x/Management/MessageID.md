@@ -13,17 +13,17 @@ public sealed class MessageID
 
 **PARAMETERS:**
 
-- `Id` (*string*) -
+- `Id` (*string*)
 
     The message ID string.
 
-- `WalName` (*WalName*) -
+- `WalName` (*WalName*)
 
     The name of the WAL implementation that produced the message.
 
 **METHODS:**
 
-- `MessageID(string id, WalName walName)` (*constructor*) -
+- `MessageID(string id, WalName walName)` (*constructor*)
 
     Creates a new message ID.
 

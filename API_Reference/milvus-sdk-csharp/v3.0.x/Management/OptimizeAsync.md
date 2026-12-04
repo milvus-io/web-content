@@ -21,27 +21,27 @@ OptimizeResp result = await client.OptimizeAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to optimize.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `TargetSizeInMB` (*long?*) -
+- `TargetSizeInMB` (*long?*)
 
     An optional target segment size in MB for the compaction.
 
-- `TargetSize` (*string?*) -
+- `TargetSize` (*string?*)
 
     An optional target segment size with a free-form unit (e.g. `"512MB"`, `"1GB"`). Mutually exclusive with `TargetSizeInMB`.
 
-- `WaitForCompletion` (*bool*) -
+- `WaitForCompletion` (*bool*)
 
     Whether to block until the optimization completes. Defaults to `true`.
 
-- `TimeoutMilliseconds` (*long?*) -
+- `TimeoutMilliseconds` (*long?*)
 
     The timeout in milliseconds for waiting for the optimization to complete. Defaults to no timeout.
 
@@ -64,23 +64,23 @@ OptimizeResp
 
 **PARAMETERS:**
 
-- **Status** (*string*) -
+- **Status** (*string*)
 
     The overall result status; `"success"` when the optimization completed without error.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the optimized collection (SDK-derived from the request).
 
-- **CompactionId** (*long?*) -
+- **CompactionId** (*long?*)
 
     The ID of the compaction triggered by the optimization, or `null` if none was triggered.
 
-- **TargetSize** (*string?*) -
+- **TargetSize** (*string?*)
 
     The target segment size used for the compaction, in MB.
 
-- **Progress** (*IReadOnlyList\<string\>*) -
+- **Progress** (*IReadOnlyList\<string\>*)
 
     The stages the optimization passed through, e.g. `waiting for indexes`, `compacting`, `waiting for compaction`, `refreshing load`.
 

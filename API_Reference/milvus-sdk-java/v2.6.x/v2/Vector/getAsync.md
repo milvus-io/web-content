@@ -27,11 +27,13 @@ For the full list of `GetReq` builder methods, refer to [get()](get.md).
 
 A future completed with a `GetResp`, or completed exceptionally when the operation fails. The **GetResp** object exposes the following getters:
 
-- `getGetResults()` (*List\<QueryResp.QueryResult\>*) -
+- `getGetResults()` (*List\<QueryResp.QueryResult\>*)
 
     The query result rows. Each **QueryResult** has the following getter:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the row.
+    - `getEntity()` (*Map<String, Object>*)
+
+        The output field names and values for the row.
 
 **EXCEPTIONS:**
 

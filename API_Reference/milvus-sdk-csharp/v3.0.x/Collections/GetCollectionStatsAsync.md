@@ -19,11 +19,11 @@ GetCollectionStatsResp result = await client.GetCollectionStatsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
@@ -44,15 +44,15 @@ GetCollectionStatsResp
 
 **PARAMETERS:**
 
-- **Name** (*string*) -
+- **Name** (*string*)
 
     The name of the collection these statistics belong to.
 
-- **RowCount** (*long*) -
+- **RowCount** (*long*)
 
     The number of rows in the collection.
 
-- **Stats** (*IReadOnlyDictionary\<string, string\>*) -
+- **Stats** (*IReadOnlyDictionary\<string, string\>*)
 
     The complete collection statistics as reported by the server.
 

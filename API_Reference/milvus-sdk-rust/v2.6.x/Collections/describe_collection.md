@@ -39,7 +39,7 @@ DescribeCollectionResponse
 
 **METHODS:**
 
-- `description()` (*&CollectionDesc*) -
+- `description()` (*&CollectionDesc*)
 
     The collection description, including its schema, shards, partitions, aliases, consistency level, and properties. See [CollectionDesc](CollectionDesc.md).
 

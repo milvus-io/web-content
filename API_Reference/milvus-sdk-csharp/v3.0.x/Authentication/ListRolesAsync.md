@@ -29,15 +29,15 @@ ListRolesResp
 
 **PARAMETERS:**
 
-- **Roles** (*IReadOnlyList\<RoleResult\>*) -
+- **Roles** (*IReadOnlyList\<RoleResult\>*)
 
     The roles and their member users. A **RoleResult** that contains the following members:
 
-    - **Role** (*string*) -
+    - **Role** (*string*)
 
         The name of the role.
 
-    - **Users** (*IReadOnlyList\<string\>*) -
+    - **Users** (*IReadOnlyList\<string\>*)
 
         The names of the users the role is granted to.
 

@@ -13,11 +13,11 @@ client.get_server_version(
 
 **PARAMETERS:**
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **detail** (*bool*) -
+- **detail** (*bool*)
 
     If **True**, returns detailed server info as a dictionary. Defaults to **False**.
 

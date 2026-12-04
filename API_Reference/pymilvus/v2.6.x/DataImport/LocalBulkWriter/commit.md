@@ -18,7 +18,7 @@ pymilvus.LocalBulkWriter.commit(
 
 **PARAMETERS:**
 
-- **kwargs** -
+- **kwargs**
 
     - **_async** (bool)
 

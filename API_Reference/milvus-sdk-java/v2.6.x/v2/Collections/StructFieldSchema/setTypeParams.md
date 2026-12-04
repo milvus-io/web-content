@@ -14,7 +14,7 @@ setTypeParams(Map<String, String> typeParams)
 
 **PARAMETERS:**
 
-- **typeParams** (*Map\<String, String\>*) -
+- **typeParams** (*Map\<String, String\>*)
 
     A map of struct-field type parameters. Supported keys include `mmap.enabled` and `warmup`.
 

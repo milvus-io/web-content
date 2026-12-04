@@ -12,11 +12,11 @@ public interface IReranker
 
 **METHODS:**
 
-- `ToRankParams()` -
+- `ToRankParams()`
 
     Gets the rank parameters describing this reranker's strategy, used for `rank_params`-based strategies such as RRF and weighted.
 
-- `ToFunctionScore()` -
+- `ToFunctionScore()`
 
     Gets a structured `FunctionScore` for this reranker, or `null` when the reranker uses the `rank_params` channel instead. See [FunctionScore](../../Collections/FunctionScore.md).
 

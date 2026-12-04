@@ -26,19 +26,19 @@ type Segment struct {
 
 **PARAMETERS:**
 
-- **ID** (*int64*) -
+- **ID** (*int64*)
 The unique identifier of the segment.
 
-- **CollectionID** (*int64*) -
+- **CollectionID** (*int64*)
 The identifier of the collection the segment belongs to.
 
-- **ParititionID** (*int64*) -
+- **ParititionID** (*int64*)
 The identifier of the partition the segment belongs to.
 
-- **NumRows** (*int64*) -
+- **NumRows** (*int64*)
 The number of rows in the segment.
 
-- **State** (*commonpb.SegmentState*) -
+- **State** (*commonpb.SegmentState*)
 The current segment state.
 
 **METHODS:**

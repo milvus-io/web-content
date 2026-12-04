@@ -12,21 +12,21 @@ public sealed class FunctionChainArg
 
 **PARAMETERS:**
 
-- `ColumnName` (*string?*) -
+- `ColumnName` (*string?*)
 
     The referenced column name, or `null` when `LiteralValue` is used.
 
-- `LiteralValue` (*FunctionParamValue?*) -
+- `LiteralValue` (*FunctionParamValue?*)
 
     The literal argument value, or `null` when `ColumnName` is used. See [FunctionParamValue](FunctionParamValue.md).
 
 **METHODS:**
 
-- `Column(string name)` (*static*) -
+- `Column(string name)` (*static*)
 
     Creates a column-reference argument, e.g. `"$score"` or a field name.
 
-- `Literal(object value)` (*static*) -
+- `Literal(object value)` (*static*)
 
     Creates a literal argument, converted via `FunctionParamValue.From(object?)`.
 

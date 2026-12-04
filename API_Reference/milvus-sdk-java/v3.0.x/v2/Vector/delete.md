@@ -25,39 +25,39 @@ delete(DeleteReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionName(String partitionName)` -
+- `partitionName(String partitionName)`
 
     The name of the target partition.
 
-- `filter(String filter)` -
+- `filter(String filter)`
 
     A boolean expression to filter results.
 
-- `ids(List<Object> ids)` -
+- `ids(List<Object> ids)`
 
     A list of primary key values to identify specific entities. At least one of `filter` and `ids` must be set.
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the delete operation. Defaults to the server default when omitted. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the delete runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the delete explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -69,15 +69,15 @@ delete(DeleteReq.builder()
 
 A **DeleteResp** object that contains the number of deleted entities and the operation cost.
 
-- `getDeleteCnt()` (*long*) -
+- `getDeleteCnt()` (*long*)
 
     The number of entities deleted.
 
-- `getPrimaryKeys()` (*List\<Object\>*) -
+- `getPrimaryKeys()` (*List\<Object\>*)
 
     The primary keys of the deleted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the delete operation, in milliseconds.
 

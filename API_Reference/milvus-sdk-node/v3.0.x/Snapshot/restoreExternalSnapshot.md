@@ -21,31 +21,31 @@ await milvusClient.restoreExternalSnapshot({
 
 **PARAMETERS:**
 
-- **target_collection_name** (*string*) -
+- **target_collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to restore into.
 
-- **snapshot_metadata_uri** (*string*) -
+- **snapshot_metadata_uri** (*string*)
 
     **[REQUIRED]**
 
     The metadata URI of the exported snapshot bundle.
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     An optional JSON external storage configuration.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 
     A trace ID for request tracking. Optional.
 
@@ -64,7 +64,7 @@ This method returns a promise that resolves to a **RestoreSnapshotResponse** obj
 
 **PARAMETERS:**
 
-- **job_id** (*string*) -
+- **job_id** (*string*)
 
     The identifier of the asynchronous restore job. Pass this value to `getRestoreSnapshotState()` to poll for completion.
 
@@ -72,15 +72,15 @@ This method returns a promise that resolves to a **RestoreSnapshotResponse** obj
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

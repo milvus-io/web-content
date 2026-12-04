@@ -34,11 +34,11 @@ getCollectionStats(GetCollectionStatsReq.builder()
 
 A **GetCollectionStatsResp** object containing collected statistics on the specified collection.
 
-- `getNumOfEntities()` (*Long*) -
+- `getNumOfEntities()` (*Long*)
 
     The count of entities in the collection.
 
-- `getStats()` (*Map\<String, String\>*) -
+- `getStats()` (*Map\<String, String\>*)
 
     A map of additional statistics collected on the collection.
 

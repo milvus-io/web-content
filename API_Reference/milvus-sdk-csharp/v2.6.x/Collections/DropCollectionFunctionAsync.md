@@ -20,15 +20,15 @@ await client.DropCollectionFunctionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection containing the function to drop.
 
-- `FunctionName` (*string*) -
+- `FunctionName` (*string*)
 
     The name of the function to drop.
 

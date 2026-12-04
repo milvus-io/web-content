@@ -23,13 +23,13 @@ query(
 
 **PARAMETERS:**
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     **[REQUIRED]** 
 
     A boolean expression to filter the entity scalar fields.
 
-- **output_fields** (List[str] | *None*) -
+- **output_fields** (List[str] | *None*)
 
     A list of the names of fields that has to be contained in the output. Setting this to **None** indicates that this operation only outputs the primary key field.
 
@@ -41,7 +41,7 @@ query(
 
     Additional keyword arguments.
 
-    - **consistency_level** (*str* | *int*) -
+    - **consistency_level** (*str* | *int*)
 
         The consistency level of the target collection.
 
@@ -57,7 +57,7 @@ query(
 
         </div>
 
-    - **guarantee_timestamp** (*int*) -
+    - **guarantee_timestamp** (*int*)
 
         A valid timestamp. 
 
@@ -69,7 +69,7 @@ query(
 
         </div>
 
-    - **graceful_time** (*int*) -
+    - **graceful_time** (*int*)
 
         A period of time in seconds.
 
@@ -81,7 +81,7 @@ query(
 
         </div>
 
-    - **offset** (*int*) -
+    - **offset** (*int*)
 
         The number of records to skip in the query result. 
 
@@ -89,7 +89,7 @@ query(
 
         The sum of this value and `limit` should be less than or equal to 16,384. 
 
-    - **limit** (*int*) -
+    - **limit** (*int*)
 
         The number of records to return in the query result.
 

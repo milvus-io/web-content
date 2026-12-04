@@ -22,10 +22,21 @@ stream, err := cli.DumpMessages(ctx, &milvuspb.DumpMessagesRequest{
 
     The dump-messages request, with the following fields:
 
-    - `Pchannel` (*string*) - The physical channel whose messages to dump.
-    - `StartMessageId` ([]byte) - The message ID from which the dump starts; typically the salvage checkpoint from `GetReplicateInfo`.
-    - `StartTimetick` (*uint64*) - The starting time tick of the dump window.
-    - `EndTimetick` (*uint64*) - The ending time tick of the dump window.
+    - `Pchannel` (*string*)
+
+        The physical channel whose messages to dump.
+
+    - `StartMessageId` ([]byte)
+
+        The message ID from which the dump starts; typically the salvage checkpoint from `GetReplicateInfo`.
+
+    - `StartTimetick` (*uint64*)
+
+        The starting time tick of the dump window.
+
+    - `EndTimetick` (*uint64*)
+
+        The ending time tick of the dump window.
 
 - **opts** (*...grpc.CallOption*)
 

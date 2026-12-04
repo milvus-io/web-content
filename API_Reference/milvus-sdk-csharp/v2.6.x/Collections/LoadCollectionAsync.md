@@ -22,43 +22,43 @@ await client.LoadCollectionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to load.
 
-- `ReplicaNumber` (*int*) -
+- `ReplicaNumber` (*int*)
 
     The replica number to load. Defaults to 1.
 
-- `Sync` (*bool*) -
+- `Sync` (*bool*)
 
     Whether to wait until the collection is fully loaded. Defaults to `true`.
 
-- `TimeoutMs` (*long*) -
+- `TimeoutMs` (*long*)
 
     The maximum time in milliseconds to wait for the collection to load when `Sync` is enabled. Defaults to 60000. A value of 0 means wait forever.
 
-- `Refresh` (*bool*) -
+- `Refresh` (*bool*)
 
     When `true`, loads with refresh enabled, causing the server to reload the collection metadata.
 
-- `LoadFields` (*IReadOnlyList\<string\>*) -
+- `LoadFields` (*IReadOnlyList\<string\>*)
 
     When set, only the listed fields are loaded into memory (field partial loading).
 
-- `SkipLoadDynamicField` (*bool*) -
+- `SkipLoadDynamicField` (*bool*)
 
     When `true`, dynamic fields are not loaded even when partial loading is not otherwise requested.
 
-- `TargetResourceGroups` (*IReadOnlyList\<string\>*) -
+- `TargetResourceGroups` (*IReadOnlyList\<string\>*)
 
     The resource groups to load the collection replicas into.
 
-- `Priority` (*string?*) -
+- `Priority` (*string?*)
 
     The load priority, e.g. `"Low"`, `"Medium"` or `"High"`. When set, it is sent to the server as the `load_priority` load parameter (normalized to lower case).
 

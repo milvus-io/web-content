@@ -39,7 +39,7 @@ ListSnapshotsResponse
 
 **METHODS:**
 
-- `snapshots()` (*&[String]*) -
+- `snapshots()` (*&[String]*)
 
     The names of the snapshots.
 

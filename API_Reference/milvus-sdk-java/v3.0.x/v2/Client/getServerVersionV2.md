@@ -28,23 +28,23 @@ getServerVersionV2(GetServerVersionReq.builder()
 
 A **GetServerVersionResp** object that contains the version information of the connected Milvus server.
 
-- `getVersion()` (*String*) -
+- `getVersion()` (*String*)
 
     The version of the Milvus server.
 
-- `getBuildTime()` (*String*) -
+- `getBuildTime()` (*String*)
 
     The build time of the server.
 
-- `getGitCommit()` (*String*) -
+- `getGitCommit()` (*String*)
 
     The git commit of the server build.
 
-- `getGoVersion()` (*String*) -
+- `getGoVersion()` (*String*)
 
     The Go version used to build the server.
 
-- `getDeployMode()` (*String*) -
+- `getDeployMode()` (*String*)
 
     The deployment mode of the server.
 

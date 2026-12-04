@@ -38,9 +38,9 @@ auto request = milvus::ListRestoreSnapshotJobsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The restore job list is carried in the response object.
 
-- **response** (*ListRestoreSnapshotJobsResponse*) -
+- **response** (*ListRestoreSnapshotJobsResponse*)
 
-    - **Jobs** (*const std::vector<RestoreSnapshotJobInfo>&*) -
+    - **Jobs** (*const std::vector<RestoreSnapshotJobInfo>&*)
 
         Get the restore jobs.
         See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).

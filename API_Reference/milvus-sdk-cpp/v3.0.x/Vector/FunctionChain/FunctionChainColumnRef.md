@@ -31,7 +31,9 @@ Creates a column reference for use in a function-chain expression.
 FunctionChainColumnRef col(const std::string& name);
 ```
 
-- **name** (*std::string*) — The referenced field name.
+- **name** (*std::string*)
+
+    The referenced field name.
 
 ## Example
 

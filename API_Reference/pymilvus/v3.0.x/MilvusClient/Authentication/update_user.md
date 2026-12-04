@@ -14,19 +14,19 @@ client.update_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing user.
 
-- **description** (*str*) -
+- **description** (*str*)
 
     **[REQUIRED]**
 
     The new description of the user.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

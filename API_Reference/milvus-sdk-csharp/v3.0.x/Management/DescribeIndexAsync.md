@@ -23,23 +23,23 @@ DescribeIndexResp result = await client.DescribeIndexAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The field name the index is built on. Optional: the proxy forwards only the collection id, index name and timestamp to the data coordinator and never reads `field_name`, so leaving it empty describes all indexes (or the specific `IndexName`) of the collection.
 
-- `IndexName` (*string?*) -
+- `IndexName` (*string?*)
 
     The index name. When unset, the empty name is sent, which the proxy treats as "all indexes of the collection". Only set it to describe a specific named index.
 
-- `Timestamp` (*ulong*) -
+- `Timestamp` (*ulong*)
 
     Only checks index state at this timestamp. All segments are checked when zero.
 
@@ -58,17 +58,17 @@ DescribeIndexResp
 
 **PARAMETERS:**
 
-- **Indexes** (*IReadOnlyList\<IndexDesc\>*) -
+- **Indexes** (*IReadOnlyList\<IndexDesc\>*)
 
     The descriptions of the indexes on the field. Each entry is an [IndexDesc](IndexDesc.md).
 
 **METHODS:**
 
-- `GetIndexDescByFieldName(string fieldName)` -
+- `GetIndexDescByFieldName(string fieldName)`
 
     Finds the index description built on the given field, or `null` when the response has no index on that field.
 
-- `GetIndexDescByIndexName(string indexName)` -
+- `GetIndexDescByIndexName(string indexName)`
 
     Finds the index description with the given name, or `null` when the response has no index with that name.
 

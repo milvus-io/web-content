@@ -19,25 +19,25 @@ await milvusClient.transferNode({
 
 **PARAMETERS:**
 
-- **source_resource_group** (*string*) -
+- **source_resource_group** (*string*)
 
     **[REQUIRED]**
 
     The name of the source resource group.
 
-- **target_resource_group** (*string*) -
+- **target_resource_group** (*string*)
 
     **[REQUIRED]**
 
     The name of the target resource group.
 
-- **num_node** (*number*) -
+- **num_node** (*number*)
 
     **[REQUIRED]**
 
     The number of nodes to transfer.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 

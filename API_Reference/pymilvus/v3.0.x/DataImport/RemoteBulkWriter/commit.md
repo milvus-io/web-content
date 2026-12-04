@@ -18,7 +18,7 @@ commit(
 
 **PARAMETERS:**
 
-- **kwargs** -
+- **kwargs**
 
     - **call_back** (function)
 

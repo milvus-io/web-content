@@ -18,7 +18,7 @@ BFloat16Vec(List<Float> data)
 
 **PARAMETERS:**
 
-- **data** (*ByteBuffer* | *byte[]* | *List\<Float\>*) -
+- **data** (*ByteBuffer* | *byte[]* | *List\<Float\>*)
 
     The bfloat16 vector data.
 
@@ -32,9 +32,13 @@ A BFloat16Vec instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the vector data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the vector data.
 
 ## Example
 

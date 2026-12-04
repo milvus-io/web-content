@@ -49,7 +49,7 @@ restoreSnapshot(RestoreSnapshotReq.builder()
 
 A **RestoreSnapshotResp** object containing the restore snapshot job ID.
 
-- `getJobId()` (*Long*) -
+- `getJobId()` (*Long*)
 
     The ID of the restore job.
 

@@ -12,11 +12,11 @@ public readonly struct Ids : IEquatable<Ids>
 
 **PARAMETERS:**
 
-- `LongIds` (*IReadOnlyList\<long\>?*) -
+- `LongIds` (*IReadOnlyList\<long\>?*)
 
     The long IDs, or `null` when the primary key is a string.
 
-- `StringIds` (*IReadOnlyList\<string\>?*) -
+- `StringIds` (*IReadOnlyList\<string\>?*)
 
     The string IDs, or `null` when the primary key is an integer.
 

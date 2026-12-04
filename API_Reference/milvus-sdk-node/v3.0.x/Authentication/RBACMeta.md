@@ -13,19 +13,19 @@ export type RBACMeta = {
 
 **FIELDS:**
 
-- **users** (**[User](User.md)[]**) -
+- **users** (**[User](User.md)[]**)
 
     All users. See [User](User.md).
 
-- **roles** (**[RoleEntity](RoleEntity.md)[]**) -
+- **roles** (**[RoleEntity](RoleEntity.md)[]**)
 
     All roles. See [RoleEntity](RoleEntity.md).
 
-- **grants** (**[GrantEntity](GrantEntity.md)[]**) -
+- **grants** (**[GrantEntity](GrantEntity.md)[]**)
 
     All privilege grants. See [GrantEntity](GrantEntity.md).
 
-- **privilege_groups** (**[PrivelegeGroup](PrivelegeGroup.md)[]**) -
+- **privilege_groups** (**[PrivelegeGroup](PrivelegeGroup.md)[]**)
 
     All privilege groups. See [PrivelegeGroup](PrivelegeGroup.md).
 

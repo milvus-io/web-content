@@ -13,7 +13,7 @@ drop_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 

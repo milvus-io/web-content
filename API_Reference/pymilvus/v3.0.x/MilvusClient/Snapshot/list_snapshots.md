@@ -15,13 +15,13 @@ list_snapshots(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 An optional collection name to filter snapshots. If empty, all snapshots are listed.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 An optional database name to filter snapshots. If empty, the default database is used.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 An optional duration of time in seconds to allow for the RPC.
 
 **RETURN TYPE:**

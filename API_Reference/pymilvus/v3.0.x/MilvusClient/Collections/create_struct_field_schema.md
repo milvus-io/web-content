@@ -16,11 +16,11 @@ This is a class method. You should call this method like this: `MilvusClient.cre
 
 **PARAMETERS:**
 
-- **nullable** (*bool*) -
+- **nullable** (*bool*)
 
     Whether null values are allowed for the struct field. The value defaults to **False**.
 
-- **description** (*str*) -
+- **description** (*str*)
 
     The description of the struct field. The value defaults to an empty string.
 

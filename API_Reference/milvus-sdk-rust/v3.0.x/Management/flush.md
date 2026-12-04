@@ -45,15 +45,15 @@ FlushResponse
 
 **METHODS:**
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that holds the flushed collection.
 
-- `segment_ids()` (*&HashMap<String, Vec<i64>>*) -
+- `segment_ids()` (*&HashMap<String, Vec<i64>>*)
 
     The segment IDs produced for each flushed collection.
 
-- `flush_timestamps()` (*&HashMap<String, u64>*) -
+- `flush_timestamps()` (*&HashMap<String, u64>*)
 
     The flush timestamps per collection.
 

@@ -24,10 +24,21 @@ MilvusClientV2(ConnectConfig connectConfig);
 
 The following methods are deprecated.
 
-- `alterDatabase(AlterDatabaseReq)` - Deprecated since SDK v2.5.3. Use `alterDatabaseProperties(AlterDatabasePropertiesReq)`.
-- `createSchema()` - Deprecated since SDK v2.5.9. Use the static `CreateSchema()` method.
-- `alterCollection(AlterCollectionReq)` - Deprecated since SDK v2.5.3. Use `alterCollectionProperties(AlterCollectionPropertiesReq)`.
-- `alterIndex(AlterIndexReq)` - Deprecated since SDK v2.5.3. Use `alterIndexProperties(AlterIndexPropertiesReq)`.
+- `alterDatabase(AlterDatabaseReq)`
+
+    Deprecated since SDK v2.5.3. Use `alterDatabaseProperties(AlterDatabasePropertiesReq)`.
+
+- `createSchema()`
+
+    Deprecated since SDK v2.5.9. Use the static `CreateSchema()` method.
+
+- `alterCollection(AlterCollectionReq)`
+
+    Deprecated since SDK v2.5.3. Use `alterCollectionProperties(AlterCollectionPropertiesReq)`.
+
+- `alterIndex(AlterIndexReq)`
+
+    Deprecated since SDK v2.5.3. Use `alterIndexProperties(AlterIndexPropertiesReq)`.
 
 ## [ConnectConfig](ConnectConfig.md)
 

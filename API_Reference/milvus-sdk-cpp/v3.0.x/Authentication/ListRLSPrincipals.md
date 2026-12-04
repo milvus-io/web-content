@@ -38,9 +38,9 @@ auto request = milvus::ListRLSPrincipalsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded.
 
-- **response** (*ListRLSPrincipalsResponse*) -
+- **response** (*ListRLSPrincipalsResponse*)
 
-    - **PrincipalNames** (*const std::vector<std::string>&*) -
+    - **PrincipalNames** (*const std::vector<std::string>&*)
 
         Returns the principal names.
 

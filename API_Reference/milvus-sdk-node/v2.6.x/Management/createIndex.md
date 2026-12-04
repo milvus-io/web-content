@@ -34,45 +34,45 @@ await milvusClient.createIndex([
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target collection belongs.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the field in which to create an index.
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the index to create.
 
-- **index_type** (*string*) -
+- **index_type** (*string*)
 
     The type of the index to create. See [IndexType](IndexType.md).
 
-- **metric_type** (*string*) -
+- **metric_type** (*string*)
 
     The metric type used to measure vector distance. Possible values: `IP`, `L2`, `COSINE`, `HAMMING`, `JACCARD`, `BM25` (used only for full text search). See [MetricType](MetricType.md).
 
     This is available only when the specified field is a vector field.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Other index-specific parameters.
 
-- **extra_params** (*[CreateIndexParam](CreateIndexParam.md)*) -
+- **extra_params** (*[CreateIndexParam](CreateIndexParam.md)*)
 
     Extra index-related parameters in key-value pairs. See [CreateIndexParam](CreateIndexParam.md).
 
-- **timeout** (number) -
+- **timeout** (number)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
@@ -92,15 +92,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

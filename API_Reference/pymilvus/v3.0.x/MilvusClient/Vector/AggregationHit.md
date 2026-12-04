@@ -8,19 +8,19 @@ class pymilvus.AggregationHit
 
 ## Properties and methods
 
-- **pk** (*int | str | None*) -
+- **pk** (*int | str | None*)
 
     The entity primary key.
 
-- **score** (*float*) -
+- **score** (*float*)
 
     The vector similarity score or distance returned for the entity.
 
-- **fields** (*dict[str, Any]*) -
+- **fields** (*dict[str, Any]*)
 
     The requested output fields keyed by field name.
 
-- **field_ids()** (*dict[str, int]*) -
+- **field_ids()** (*dict[str, int]*)
 
     Returns a mapping from each returned field name to its numeric schema field ID.
 

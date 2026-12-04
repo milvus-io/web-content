@@ -23,7 +23,7 @@ await client.UpdateResourceGroupsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `ResourceGroups` (*IReadOnlyDictionary\<string, ResourceGroupConfig\>*) -
+- `ResourceGroups` (*IReadOnlyDictionary\<string, ResourceGroupConfig\>*)
 
     The resource group names and their updated configurations. See [ResourceGroupConfig](ResourceGroupConfig.md).
 

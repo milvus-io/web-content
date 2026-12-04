@@ -19,7 +19,7 @@ GetMetricsResp result = await client.GetMetricsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `Request` (*string*) -
+- `Request` (*string*)
 
     The metric request string, e.g. `{"metric_type":"system_info"}` (the server requires a JSON object carrying a `metric_type` or `req_type` key).
 
@@ -39,11 +39,11 @@ GetMetricsResp
 
 **PARAMETERS:**
 
-- **Response** (*string*) -
+- **Response** (*string*)
 
     The metrics payload, in the server's configured metrics format.
 
-- **ComponentName** (*string*) -
+- **ComponentName** (*string*)
 
     The name of the component that produced the metrics.
 

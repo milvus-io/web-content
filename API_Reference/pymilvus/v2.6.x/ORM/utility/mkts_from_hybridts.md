@@ -14,7 +14,7 @@ mkts_from_hybridts(
 
 **PARAMETERS:**
 
-- **hybridts** (*int*) -
+- **hybridts** (*int*)
 
     **[REQUIRED]**
 
@@ -22,10 +22,10 @@ mkts_from_hybridts(
 
     A hybrid timestamp is a non-negative integer ranging from **0** to **18446744073709551615**.
 
-- **milliseconds** (*float*) -
+- **milliseconds** (*float*)
 An incremental time interval in milliseconds.
 
-- **delta** (*Optional[timedelta]*) -
+- **delta** (*Optional[timedelta]*)
 
     A **datetime.timedelta** object that represents the duration expressing the difference between two [`date`](https://docs.python.org/3/library/datetime.html#datetime.date), [`time`](https://docs.python.org/3/library/datetime.html#datetime.time), or [`datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) instances to microsecond resolution.
 

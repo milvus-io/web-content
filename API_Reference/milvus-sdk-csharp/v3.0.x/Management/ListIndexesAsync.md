@@ -21,15 +21,15 @@ ListIndexesResp result = await client.ListIndexesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `FieldName` (*string?*) -
+- `FieldName` (*string?*)
 
     An optional field name to filter the listed indexes to those built on that field. When empty, all indexes of the collection are returned.
 
@@ -49,11 +49,11 @@ ListIndexesResp
 
 **PARAMETERS:**
 
-- **Indexes** (*IReadOnlyList\<IndexDesc\>*) -
+- **Indexes** (*IReadOnlyList\<IndexDesc\>*)
 
     The descriptions of the indexes on the collection. Each entry is an [IndexDesc](IndexDesc.md).
 
-- **IndexNames** (*IReadOnlyList\<string\>*) -
+- **IndexNames** (*IReadOnlyList\<string\>*)
 
     The names of the indexes on the collection, in the same order as `Indexes`.
 

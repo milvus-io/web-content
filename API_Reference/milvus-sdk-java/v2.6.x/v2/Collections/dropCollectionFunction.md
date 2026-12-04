@@ -19,17 +19,17 @@ dropCollectionFunction(DropCollectionFunctionReq.builder()
 
 **BUILDER METHODS:**
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `functionName(String functionName)` -
+- `functionName(String functionName)`
 
     **[REQUIRED]**
 

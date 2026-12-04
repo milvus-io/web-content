@@ -19,7 +19,7 @@ DescribeDatabaseResp response = await client.DescribeDatabaseAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database to describe.
 
@@ -41,19 +41,19 @@ DescribeDatabaseResp
 
 **PARAMETERS:**
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The name of the database.
 
-- **DbId** (*long*) -
+- **DbId** (*long*)
 
     The ID of the database.
 
-- **CreatedTimestamp** (*ulong*) -
+- **CreatedTimestamp** (*ulong*)
 
     The timestamp at which the database was created.
 
-- **Properties** (*IReadOnlyDictionary\<string, string\>*) -
+- **Properties** (*IReadOnlyDictionary\<string, string\>*)
 
     The properties of the database, keyed by property name.
 

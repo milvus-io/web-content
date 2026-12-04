@@ -21,23 +21,23 @@ refreshLoad(RefreshLoadReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `async(Boolean async)` -
+- `async(Boolean async)`
 
     Whether to run the operation asynchronously. Defaults to `Boolean.TRUE`.
 
-- `sync(Boolean sync)` -
+- `sync(Boolean sync)`
 
     Whether to wait synchronously until the operation completes. Defaults to `Boolean.TRUE`.
 
-- `timeout(Long timeout)` -
+- `timeout(Long timeout)`
 
     The timeout duration in milliseconds. Defaults to `60000L`.
 

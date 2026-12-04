@@ -29,17 +29,17 @@ auto request = GetCompactionPlansRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the GetCompactionPlansResponse carries the plans of the compaction job.
 
-- **response** (*GetCompactionPlansResponse*) -
+- **response** (*GetCompactionPlansResponse*)
 
-    - **Plans** (*const std::vector<CompactionPlan>&*) -
+    - **Plans** (*const std::vector<CompactionPlan>&*)
 
         Get plans of the compaction. Each entry is a `CompactionPlan` with the following members.
 
-        - **SourceSegments** (*const std::vector<int64_t>&*) -
+        - **SourceSegments** (*const std::vector<int64_t>&*)
 
             Segment id array to be merged.
 
-        - **DestinySegemnt** (*int64_t*) -
+        - **DestinySegemnt** (*int64_t*)
 
             New generated segment id after merging.
 

@@ -16,19 +16,19 @@ create_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the user to create.
 
-- **password** (*str*) -
+- **password** (*str*)
 
     **[REQUIRED]**
 
     The password of the user to create.
 
-- **description** (*Optional[str]*) -
+- **description** (*Optional[str]*)
 
     The description of the user to create.
 

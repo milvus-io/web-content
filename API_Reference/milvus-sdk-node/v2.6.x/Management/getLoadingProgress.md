@@ -19,21 +19,21 @@ await milvusClient.getLoadingProgress({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the target collection.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The name of the target partitions.
 
-- **timeout** (number) -
+- **timeout** (number)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
@@ -52,21 +52,21 @@ This method returns a promise that resolves to a **GetLoadingProgressResponse** 
 
 **PARAMETERS:**
 
-- **progress** (*string*) -
+- **progress** (*string*)
 The completion percentage of the load operation as an integer between **"0"** and **"100"**. The collection is fully loaded once this value reaches **"100"**.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -22,7 +22,7 @@ construct_from_dataframe(
 
 **PARAMETERS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     **[REQUIRED]**
 
@@ -49,9 +49,9 @@ construct_from_dataframe(
     })
     ```
 
-- **kwargs** -
+- **kwargs**
 
-    - **primary_field** (*string*) -
+    - **primary_field** (*string*)
 
         **[REQUIRED]**
 

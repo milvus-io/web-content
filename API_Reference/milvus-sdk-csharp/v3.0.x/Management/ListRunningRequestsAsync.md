@@ -23,19 +23,19 @@ ListRunningRequestsResp result = await client.ListRunningRequestsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The database name to match exactly. When empty (default), requests of every database are listed.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The collection name to match exactly. When empty (default), requests of every collection are listed.
 
-- `User` (*string*) -
+- `User` (*string*)
 
     The user whose requests to list. When empty (default), every user's requests are listed. A caller without the `ListRunningRequests` privilege may only see their own requests: empty then means the caller, and any other name is denied.
 
-- `MinElapsedMs` (*long*) -
+- `MinElapsedMs` (*long*)
 
     The minimum time, in milliseconds, a request has been running. A non-positive value (the default zero) means no constraint.
 
@@ -55,11 +55,11 @@ ListRunningRequestsResp
 
 **PARAMETERS:**
 
-- **Requests** (*IReadOnlyList\<RunningRequestInfo\>*) -
+- **Requests** (*IReadOnlyList\<RunningRequestInfo\>*)
 
     The running requests reported by the proxies that answered. A proxy that did not answer contributes nothing here; it is reported in `NodeResults` instead. See [RunningRequestInfo](RunningRequestInfo.md).
 
-- **NodeResults** (*IReadOnlyList\<RunningRequestNodeResult\>*) -
+- **NodeResults** (*IReadOnlyList\<RunningRequestNodeResult\>*)
 
     The outcome on each proxy: one entry per proxy the call was sent to. A proxy that did not answer has a non-zero `RunningRequestNodeResult.ErrorCode` and its requests are missing from `Requests`. See [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

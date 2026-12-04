@@ -8,39 +8,39 @@ class io.milvus.v2.service.utility.response.RefreshExternalCollectionJobInfo
 
 **METHODS:**
 
-- **getJobId()** (*long*) -
+- **getJobId()** (*long*)
 
     The ID of the refresh job.
 
-- **getCollectionName()** (*String*) -
+- **getCollectionName()** (*String*)
 
     The name of the external collection being refreshed.
 
-- **getState()** (*String*) -
+- **getState()** (*String*)
 
     The refresh job state. Possible values are `RefreshPending`, `RefreshInProgress`, `RefreshCompleted`, and `RefreshFailed`. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`.
 
-- **getProgress()** (*int*) -
+- **getProgress()** (*int*)
 
     The refresh progress percentage.
 
-- **getReason()** (*String*) -
+- **getReason()** (*String*)
 
     The failure reason when the refresh failed.
 
-- **getExternalSource()** (*String*) -
+- **getExternalSource()** (*String*)
 
     The external source the collection is refreshed from.
 
-- **getExternalSpec()** (*String*) -
+- **getExternalSpec()** (*String*)
 
     The external specification of the collection.
 
-- **getStartTime()** (*long*) -
+- **getStartTime()** (*long*)
 
     The start timestamp of the refresh job.
 
-- **getEndTime()** (*long*) -
+- **getEndTime()** (*long*)
 
     The end timestamp of the refresh job.
 

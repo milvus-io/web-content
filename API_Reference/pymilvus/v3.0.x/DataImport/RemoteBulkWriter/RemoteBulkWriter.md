@@ -31,25 +31,25 @@ writer = RemoteBulkWriter(
 
 **PARAMETERS:**
 
-- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*) -
+- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*)
 
     **[REQUIRED]**
 
     The schema of a target collection to which the rewritten data is to be imported.
 
-- **remote_path** (*str*) -
+- **remote_path** (*str*)
 
     **[REQUIRED]**
 
     The path to the directory that is to hold the rewritten data.
 
-- **connect_param** (*[ConnectParam](S3ConnectParam.md)*) -
+- **connect_param** (*[ConnectParam](S3ConnectParam.md)*)
 
     **[REQUIRED]**
 
     The parameters used to connect to a remote bucket. This can be either an **S3ConnectParam** or an **AzureConnectParam** object.
 
-- **chunk_size** (*int*) -
+- **chunk_size** (*int*)
 
     The maximum size of a file segment.
 
@@ -65,7 +65,7 @@ writer = RemoteBulkWriter(
 
     </div>
 
-- **file_type** (*[BulkFileType](../BulkFileType.md)*) -
+- **file_type** (*[BulkFileType](../BulkFileType.md)*)
 
     The type of the output file.
 
@@ -108,11 +108,11 @@ A **RemoteBulkWriter** object.
 
 ## Properties
 
-- **data_path** (*pathlib.PosixPath*) -
+- **data_path** (*pathlib.PosixPath*)
 
     The path to the output directory.
 
-- **batch_files** (*list*) -
+- **batch_files** (*list*)
 
     A list of the generated file names.
 

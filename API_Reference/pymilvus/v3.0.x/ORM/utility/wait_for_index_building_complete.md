@@ -23,7 +23,7 @@ wait_for_index_building_complete(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -31,7 +31,7 @@ wait_for_index_building_complete(
 
     Setting this to a non-existing collection leads to a **CollectionNotExistException**.
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     The name of the target index of this operation.
 
@@ -39,7 +39,7 @@ wait_for_index_building_complete(
 
     Setting this to a non-existing index leads to an **IndexNotExistException**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -19,21 +19,21 @@ await milvusClient.getLoadState({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The names of one or more partitions.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
@@ -52,21 +52,21 @@ This method returns a promise that resolves to a **GetLoadStateResponse** object
 
 **PARAMETERS:**
 
-- **state** (*LoadState*) -
+- **state** (*LoadState*)
 The current load state. Possible values are **LoadStateNotExist**, **LoadStateNotLoad**, **LoadStateLoading**, and **LoadStateLoaded**.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

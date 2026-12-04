@@ -12,11 +12,11 @@ export interface FunctionScore {
 
 **FIELDS:**
 
-- **functions** (*FunctionObject[]*) -
+- **functions** (*FunctionObject[]*)
 
     The functions applied to the search results. See [FunctionObject](../Collections/FunctionObject.md).
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Extra parameters for the function-score reranking.
 

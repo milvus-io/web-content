@@ -14,11 +14,11 @@ def list_refresh_external_collection_jobs(
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     The name of the target collection. If this parameter is left unspecified, the refresh jobs of all external collections are turned.
 
-- **timeout** (*float*) - 
+- **timeout** (*float*)
 
     The timeout duration for this operation. 
 
@@ -47,15 +47,15 @@ A list of **RefreshExternalCollectionJobInfo** objects, each recording the detai
 
 **PARAMETERS:**
 
-- **job_id** (*int*) -
+- **job_id** (*int*)
 
     The job ID specified in the current request.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     The name of the external collection specified in `refresh_external_collection()`.
 
-- **state** (*string*) -
+- **state** (*string*)
 
     The current state of the specified job. A refresh job transitions from `RefreshInProgress` to `RefreshCompleted` or `RefreshFailed`. Possible values are:
 
@@ -67,27 +67,27 @@ A list of **RefreshExternalCollectionJobInfo** objects, each recording the detai
 
     - RefreshCompleted
 
-- **progress** (*int*) -
+- **progress** (*int*)
 
     The current progress of the specified job. The value is an integer ranging from 0 to 100.
 
-- **external_source** (*str*) -
+- **external_source** (*str*)
 
     The external source URI specified in `refresh_external_collection()`.
 
-- **external_specs** (*str*) -
+- **external_specs** (*str*)
 
     The external specs specified in `refresh_external_collection()`.
 
-- **reason** (*str*) -
+- **reason** (*str*)
 
     The error prompt if the refresh operation failed. It is an empty string in normal cases.
 
-- **start_time** (*int*) -
+- **start_time** (*int*)
 
     The timestamp in milliseconds at which the specified job starts.
 
-- **end_time** (*int*) -  
+- **end_time** (*int*)
 
     The timestamp in milliseconds at which the specified job ends.
 

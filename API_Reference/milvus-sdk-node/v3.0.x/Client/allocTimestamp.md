@@ -17,11 +17,11 @@ await milvusClient.allocTimestamp({
 
 **PARAMETERS:**
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 
     An optional, caller-supplied ID for request tracking and log or trace correlation. The SDK sends it as the `client-request-id` gRPC metadata header and never generates one. Use a unique value per request, such as a UUID. A value in OpenTelemetry trace-ID form (32 lowercase hexadecimal characters) is also used by client telemetry as a trace ID.
 
@@ -40,7 +40,7 @@ This method returns a promise that resolves to an **AllocTimestampResponse** obj
 
 **PARAMETERS:**
 
-- **timestamp** (*string*) -
+- **timestamp** (*string*)
 
     The Milvus hybrid logical timestamp, returned as a decimal string by default.
 
@@ -48,15 +48,15 @@ This method returns a promise that resolves to an **AllocTimestampResponse** obj
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

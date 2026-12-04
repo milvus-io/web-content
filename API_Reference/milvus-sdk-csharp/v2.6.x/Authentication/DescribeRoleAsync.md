@@ -20,11 +20,11 @@ DescribeRoleResp resp = await client.DescribeRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to describe.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     The database to describe the role in. When empty, the server resolves the `default` database.
 
@@ -46,43 +46,43 @@ DescribeRoleResp
 
 **PARAMETERS:**
 
-- **RoleName** (*string*) -
+- **RoleName** (*string*)
 
     The name of the role.
 
-- **Users** (*IReadOnlyList\<string\>*) -
+- **Users** (*IReadOnlyList\<string\>*)
 
     The users assigned to the role.
 
-- **Description** (*string*) -
+- **Description** (*string*)
 
     The role description, as set via `AlterRoleAsync`.
 
-- **Grants** (*IReadOnlyList\<GrantItem\>*) -
+- **Grants** (*IReadOnlyList\<GrantItem\>*)
 
     The privilege grants of the role. A **GrantItem** that contains the following members:
 
-    - **ObjectType** (*string*) -
+    - **ObjectType** (*string*)
 
         The object type (e.g. `Global`, `Collection`, `User`).
 
-    - **ObjectName** (*string*) -
+    - **ObjectName** (*string*)
 
         The object name the privilege applies to.
 
-    - **DbName** (*string*) -
+    - **DbName** (*string*)
 
         The database in which the grant takes effect.
 
-    - **RoleName** (*string*) -
+    - **RoleName** (*string*)
 
         The role the grant is assigned to.
 
-    - **Grantor** (*string*) -
+    - **Grantor** (*string*)
 
         The grantor user.
 
-    - **Privilege** (*string*) -
+    - **Privilege** (*string*)
 
         The granted privilege.
 

@@ -17,7 +17,7 @@ err := cli.DropRole(ctx, option)
 
 **PARAMETERS:**
 
-- **opt** (*DropRoleOption*) -
+- **opt** (*DropRoleOption*)
 
     The options for dropping the role.
 

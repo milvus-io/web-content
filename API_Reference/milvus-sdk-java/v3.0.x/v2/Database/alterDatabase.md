@@ -28,23 +28,23 @@ alterDatabase(AlterDatabaseReq.builder()
 
     The properties to modify and their expected values. Note that the property values should be strings. Available database properties are as follows:
 
-    - **database.max.replica.num** -
+    - **database.max.replica.num**
 
         The maximum number of replicas allowed for collections in this database.
 
-    - **database.resource_groups** -
+    - **database.resource_groups**
 
         The resource groups that the database can use.
 
-    - **database.disk_quota** -
+    - **database.disk_quota**
 
         The maximum disk space that the database can use.
 
-    - **database.force_deny_reading** -
+    - **database.force_deny_reading**
 
         Whether to deny read operations on this database.
 
-    - **database.force_deny_writing** -
+    - **database.force_deny_writing**
 
         Whether to deny write operations on this database.
 

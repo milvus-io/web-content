@@ -22,13 +22,13 @@ truncate_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     Name of the collection to be truncated.
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 

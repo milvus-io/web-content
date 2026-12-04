@@ -13,11 +13,11 @@ drop_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) - 
+- **name** (*str*)
 
     Name of the resource group to drop.
 
-- **timeout** (*float* | *None*) - 
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -31,7 +31,9 @@ None
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

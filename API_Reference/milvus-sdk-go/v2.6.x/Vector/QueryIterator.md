@@ -21,33 +21,33 @@ client.QueryIterator(ctx, milvusclient.NewQueryIteratorOption(collectionName).
 
 **BUILDER METHODS:**
 
-- `NewQueryIteratorOption(collectionName string)` -
+- `NewQueryIteratorOption(collectionName string)`
 
     **[REQUIRED]**
 
     Creates a new query iterator option for the specified collection.
 
-- `WithBatchSize(batchSize int)` -
+- `WithBatchSize(batchSize int)`
 
     The number of entities to return per iteration batch. Default: `1000`.
 
-- `WithPartitions(partitionNames ...string)` -
+- `WithPartitions(partitionNames ...string)`
 
     The partitions to query. If not specified, all partitions are queried.
 
-- `WithFilter(expr string)` -
+- `WithFilter(expr string)`
 
     A boolean expression to filter entities. Only entities matching the expression are returned.
 
-- `WithOutputFields(fieldNames ...string)` -
+- `WithOutputFields(fieldNames ...string)`
 
     The fields to include in the returned entities. If not specified, only the primary key field is returned.
 
-- `WithConsistencyLevel(consistencyLevel [entity.ConsistencyLevel](../Collection/ConsistencyLevel.md))` -
+- `WithConsistencyLevel(consistencyLevel [entity.ConsistencyLevel](../Collection/ConsistencyLevel.md))`
 
     The consistency level for the query. Default: `Bounded`.
 
-- `WithIteratorLimit(limit int64)` -
+- `WithIteratorLimit(limit int64)`
 
     The maximum total number of entities to iterate over. A negative value means unlimited. Default: `Unlimited` (-1).
 
@@ -61,7 +61,9 @@ The QueryIterator interface provides paginated access to query results. Call `Ne
 
 **ERROR HANDLING:**
 
-- **error** - The specified collection does not exist, invalid parameters, or the server is unreachable.
+- **error**
+
+    The specified collection does not exist, invalid parameters, or the server is unreachable.
 
 ## Example
 
@@ -102,6 +104,6 @@ for {
 
 The QueryIterator interface returned by the `QueryIterator()` method. It has a single method:
 
-- `Next(ctx context.Context)` -
+- `Next(ctx context.Context)`
 
     Returns the next batch of query results as a [ResultSet](ResultSet.md). When all results have been consumed, returns `io.EOF` as the error.

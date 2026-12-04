@@ -539,87 +539,87 @@ See [FunctionScore](FunctionScore.md).
 
 Returns a [Status](../Client/Status.md) and hands back a SearchIteratorPtr (the iterator) whose Next() fetches successive batches of matching entities until exhausted.
 
-- **response** (*SearchIteratorPtr*) -
+- **response** (*SearchIteratorPtr*)
 
-    - **Next** (*Status*) -
+    - **Next** (*Status*)
 
         Get next batch of results. Note: this method is not designed to be called in multi-thread, it is not thread-safe.
         See [Status](../Client/Status.md).
 
-        - **Scores** (*const std::vector<float>&*) -
+        - **Scores** (*const std::vector<float>&*)
 
             Distances/scores array of one target vector.
 
-        - **Ids** (*IDArray*) -
+        - **Ids** (*IDArray*)
 
             Topk id array of one target vector. Note: the returned IDArray is a temporary object copied from [FieldData](FieldData.md). It is recommended to use OutputField() method like this: FieldDataPtr ids = result.OutputField(result.PrimaryKeyName());.
 
-            - **IsIntegerID** (*bool*) -
+            - **IsIntegerID** (*bool*)
 
                 Indicate this is an integer id array.
 
-            - **IntIDArray** (*const std::vector<int64_t>&*) -
+            - **IntIDArray** (*const std::vector<int64_t>&*)
 
                 Return integer id array.
 
-            - **StrIDArray** (*const std::vector<std::string>&*) -
+            - **StrIDArray** (*const std::vector<std::string>&*)
 
                 Return string id array.
 
-            - **GetRowCount** (*uint64_t*) -
+            - **GetRowCount** (*uint64_t*)
 
                 Get row count.
 
-        - **PrimaryKeyName** (*const std::string&*) -
+        - **PrimaryKeyName** (*const std::string&*)
 
             The primary key name. Sometimes the caller of Search() doesn't know the pk name, the server returns this name, so that you don't need to describe the collection again.
 
-        - **ScoreName** (*const std::string&*) -
+        - **ScoreName** (*const std::string&*)
 
             Score field name in search result. Note: the default score name is "score", but if your collection schema already has a "score" field, and the "score" field is an output field, the score name will be changed to "_score". If "_score" is also duplicated, then the score name will be changed to "__score", etc.
 
-        - **OutputFields** (*const std::vector<FieldDataPtr>&*) -
+        - **OutputFields** (*const std::vector<FieldDataPtr>&*)
 
             Output fields data.
             See [FieldData](FieldData.md).
 
-        - **OutputField** (*FieldDataPtr*) -
+        - **OutputField** (*FieldDataPtr*)
 
             Get an output field by name.
             See [FieldData](FieldData.md).
 
-        - **OutputFieldNames** (*const std::set<std::string>&*) -
+        - **OutputFieldNames** (*const std::set<std::string>&*)
 
             Output field names specified by search().
 
-        - **OutputRows** (*Status*) -
+        - **OutputRows** (*Status*)
 
             Get all output rows.
             See [Status](../Client/Status.md).
 
-        - **OutputRow** (*Status*) -
+        - **OutputRow** (*Status*)
 
             Get row data. Returns INVALID_ARGUMENT status if the i is out of bound.
             See [Status](../Client/Status.md).
 
-        - **OutputHighlightResult** (*Status*) -
+        - **OutputHighlightResult** (*Status*)
 
             Get highlight results of one row. Returns INVALID_ARGUMENT status if the i is out of bound.
             See [Status](../Client/Status.md).
 
-            - **field_name** (*std::string*) -
+            - **field_name** (*std::string*)
 
                 Name of the highlighted field.
 
-            - **fragments** (*std::vector<std::string>*) -
+            - **fragments** (*std::vector<std::string>*)
 
                 Highlighted fragments of the field value.
 
-            - **scores** (*std::vector<float>*) -
+            - **scores** (*std::vector<float>*)
 
                 Highlight scores for each fragment.
 
-        - **GetRowCount** (*uint64_t*) -
+        - **GetRowCount** (*uint64_t*)
 
             Get row count of the result.
 

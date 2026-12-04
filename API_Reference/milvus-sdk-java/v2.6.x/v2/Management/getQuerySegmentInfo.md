@@ -34,59 +34,59 @@ getQuerySegmentInfo(GetQuerySegmentInfoReq.builder()
 
 A **GetQuerySegmentInfoResp** object that contains detailed information about the persisted segments in the specified collection, including the number of entities in each of these segments. The object has the following getters:
 
-- `getSegmentInfos()` (*List<QuerySegmentInfo>*) -
+- `getSegmentInfos()` (*List<QuerySegmentInfo>*)
 
     A list of segments, each represented by a **QuerySegmentInfo** object, which exposes the following getters
 
-    - `getSegmentID()` (*Long*) -
+    - `getSegmentID()` (*Long*)
 
         The ID of the current segment.
 
-    - `getCollectionID()` (*Long*) -
+    - `getCollectionID()` (*Long*)
 
         The ID of the collection to which the current segment belongs.
 
-    - `getCollectionName()` (*String*) -
+    - `getCollectionName()` (*String*)
 
         The name of the collection to which the current segment belongs. Available in v2.6.25 or later.
 
-    - `getPartitionID()` (*Long*) -
+    - `getPartitionID()` (*Long*)
 
         The ID of the partition to which the current segment belongs.
 
-    - `getMemSize()` (*Long*) -
+    - `getMemSize()` (*Long*)
 
         The size that the current segment takes up in memory.
 
-    - `getNumOfRows()` (*Long*) -
+    - `getNumOfRows()` (*Long*)
 
         The number of entities in the current segment.
 
-    - `getIndexName()` (*String*) -
+    - `getIndexName()` (*String*)
 
         The name of the index that is related to the current segment.
 
-    - `getIndexID()` (*Long*) -
+    - `getIndexID()` (*Long*)
 
         The ID of the index that is related to the current segment.
 
-    - `getState()` (*String*) -
+    - `getState()` (*String*)
 
         The state of the current segment. Possible values are: "Growing", "Sealed", "Flushed", "Flushing", "Dropped", "Importing".
 
-    - `getLevel()` (*String*) -
+    - `getLevel()` (*String*)
 
         The compaction level of the current segment. Possible values are : "Legacy", "L0", "L1", "L2".
 
-    - `getNodeIDs()` (*List<Long>*) -
+    - `getNodeIDs()` (*List<Long>*)
 
         A list of query node IDs.
 
-    - `getStorageVersion()` (*Long*) -
+    - `getStorageVersion()` (*Long*)
 
         The storage version of the current segment.
 
-    - `getIsSorted()` (*Boolean*) -
+    - `getIsSorted()` (*Boolean*)
 
         Whether the entities in the current segment are sorted.
 

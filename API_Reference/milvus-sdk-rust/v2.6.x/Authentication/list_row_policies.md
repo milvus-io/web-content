@@ -43,7 +43,7 @@ ListRowPoliciesResponse
 
 **METHODS:**
 
-- `policies()` (*&[RowPolicy]*) -
+- `policies()` (*&[RowPolicy]*)
 
     The row policies attached to the collection.
 
@@ -55,39 +55,39 @@ ListRowPoliciesResponse
 
     **METHODS:**
 
-    - `get_policy_name()` (*&str*) -
+    - `get_policy_name()` (*&str*)
 
         The policy name.
 
-    - `get_actions()` (*&[RowPolicyAction]*) -
+    - `get_actions()` (*&[RowPolicyAction]*)
 
         Operations governed by the policy. See [RowPolicyAction](RowPolicyAction.md).
 
-    - `get_using_expr()` (*&str*) -
+    - `get_using_expr()` (*&str*)
 
         Expression that filters readable rows.
 
-    - `get_check_expr()` (*&str*) -
+    - `get_check_expr()` (*&str*)
 
         Expression that checks writable rows.
 
-    - `get_description()` (*&str*) -
+    - `get_description()` (*&str*)
 
         Policy description.
 
-    - `get_created_at()` (*i64*) -
+    - `get_created_at()` (*i64*)
 
         Server creation timestamp; `0` means unavailable.
 
-    - `get_policy_type()` (*RowPolicyType*) -
+    - `get_policy_type()` (*RowPolicyType*)
 
         Policy combination mode. See [RowPolicyType](RowPolicyType.md).
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that contains the collection.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection whose policies were listed.
 

@@ -14,13 +14,13 @@ grant_role(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing user.
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 

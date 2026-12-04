@@ -20,15 +20,15 @@ HasPartitionResp response = await client.HasPartitionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection that the partition belongs to.
 
-- `PartitionName` (*string*) -
+- `PartitionName` (*string*)
 
     The name of the partition to check.
 
@@ -47,7 +47,7 @@ HasPartitionResp
 
 **PARAMETERS:**
 
-- **Has** (*bool*) -
+- **Has** (*bool*)
 
     Whether the partition exists in the collection.
 

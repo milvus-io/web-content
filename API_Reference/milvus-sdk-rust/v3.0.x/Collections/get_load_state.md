@@ -44,7 +44,7 @@ GetLoadStateResponse
 
 **METHODS:**
 
-- `state()` (*LoadState*) -
+- `state()` (*LoadState*)
 
     The load state of the collection or partition.
 
@@ -82,7 +82,7 @@ GetLoadStateResponse
 
         The load state could not be determined.
 
-- `progress()` (*i64*) -
+- `progress()` (*i64*)
 
     The loading progress as a percentage.
 

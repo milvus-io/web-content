@@ -22,13 +22,13 @@ Function(
 
 **PARAMETERS:**
 
-- `name` (*str*) -
+- `name` (*str*)
 
     **[REQUIRED]**
 
     The name of the function. This identifier is used to reference the function within queries and collections.
 
-- `function_type` (*[FunctionType](../FunctionType.md)*) -
+- `function_type` (*[FunctionType](../FunctionType.md)*)
 
     **[REQUIRED]**
 
@@ -42,13 +42,13 @@ Function(
 
 - `FunctionType.RERANK`: Applies reranking strategies to the search results.
 
-- `input_field_names` (*Union[str, List[str]]*) -
+- `input_field_names` (*Union[str, List[str]]*)
 
     **[REQUIRED]**
 
     The name of the VARCHAR or TEXT field containing the raw data that requires conversion to a vector representation. For FunctionType.BM25 and FunctionType.TEXTEMBEDDING, this parameter accepts only one field name.
 
-- `output_field_names` (*Union[str, List[str]]*) -
+- `output_field_names` (*Union[str, List[str]]*)
 
     The name of the field where the generated embeddings will be stored. This should correspond to a vector field defined in the collection schema. This parameter accepts only one field name.
 
@@ -58,7 +58,7 @@ Function(
 
     </div>
 
-- `params` (*dict*) -
+- `params` (*dict*)
 
     A configuration dictionary for the embedding/ranking function. Supported keys vary by `function_type`:
 
@@ -66,7 +66,7 @@ Function(
 
     - `FunctionType.TEXTEMBEDDING`:
 
-        - `provider` (*str*) -
+        - `provider` (*str*)
 
             The embedding model provider. Possible values are as follows:
 
@@ -88,11 +88,11 @@ Function(
 
             - `TEI` ([Hugging Face Text Embedding Inference](https://milvus.io/docs/hugging-face-tei.md))
 
-        - `model_name` (*str*) -
+        - `model_name` (*str*)
 
             The name of the embedding model to use. The value varies with the provider. For details, refer to their respective document page.
 
-        - `credential` (*str*) -
+        - `credential` (*str*)
 
             The label of a credential defined in the top-level `credential:` section of `milvus.yaml`. 
 
@@ -102,7 +102,7 @@ Function(
 
             - If the label is unknown or the referenced key is missing, the call fails.
 
-        - `dim` (*str*) -
+        - `dim` (*str*)
 
             The number of dimensions for the output embeddings. For OpenAI's third-generation models, you can shorten the full vector to reduce cost and latency without a significant loss of semantic information. For more information, refer to [OpenAI announcement blog post](https://openai.com/blog/new-embedding-models-and-api-updates).
 
@@ -267,7 +267,7 @@ Function(
 
             - `overlap_tokens`  *(int)*: **[SiliconFlow only]** Number of token overlaps between adjacent chunks when documents are chunked. For details, refer to [SiliconFLow Ranker](https://milvus.io/docs/siliconflow-ranker.md).
 
-- `description` (*str*) -
+- `description` (*str*)
 
     **[OPTIONAL]**
 

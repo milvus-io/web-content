@@ -26,35 +26,35 @@ BGEM3EmbeddingFunction(
 
 **PARAMETERS:**
 
-- **model_name** (*string*) -
+- **model_name** (*string*)
 
     The name of the model to use for encoding. The value defaults to **BAAI/bge-m3**.
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The batch size used for the computation.
 
-- **device** (*string*) -
+- **device** (*string*)
 
     The device to use, with **cpu** for the CPU and **cuda:n** for the nth GPU device.
 
-- **normalize_embeddings** (*bool*) -
+- **normalize_embeddings** (*bool*)
 
     Whether to normalize embedding vectors to unit length.
 
-- **use_fp16** (*bool*) -
+- **use_fp16** (*bool*)
 
     Whether to utilize 16-bit floating-point precision (fp16). Specify **False** when **device** is **cpu**.
 
-- **return_dense** (*bool*) -
+- **return_dense** (*bool*)
 
     Whether to return dense embedding vectors. 
 
-- **return_sparse** (*bool*) -
+- **return_sparse** (*bool*)
 
     Whether to return sparse embedding vectors.
 
-- **return_colbert_vecs** (*bool*) -
+- **return_colbert_vecs** (*bool*)
 
     Whether to return ColBERT-style contextualized embedding vectors.
 

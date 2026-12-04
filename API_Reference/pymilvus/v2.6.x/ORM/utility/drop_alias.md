@@ -22,7 +22,7 @@ drop_alias(
 
 **PARAMETERS:**
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 
@@ -34,7 +34,7 @@ drop_alias(
 
     </div>
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -16,7 +16,7 @@ await milvusClient.useDatabase({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to use.
 
@@ -37,11 +37,11 @@ This method returns a promise that resolves to an object carrying the result sta
 
 **PARAMETERS:**
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -13,13 +13,13 @@ client.get_flush_all_state(
 
 **PARAMETERS:**
 
-- **flush_all_ts** (*int*) -
+- **flush_all_ts** (*int*)
 
     **[REQUIRED]**
 
     The timestamp returned by the flush-all operation that identifies the target flush-all round.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

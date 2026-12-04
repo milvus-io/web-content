@@ -38,61 +38,61 @@ auto request = GetReplicateInfoRequest()
 
 Returns a status indicating whether the operation succeeded, with the replication checkpoints carried in the response.
 
-- **response** (*GetReplicateInfoResponse*) -
+- **response** (*GetReplicateInfoResponse*)
 
-    - **Checkpoint** (*const ReplicateCheckpoint&*) -
+    - **Checkpoint** (*const ReplicateCheckpoint&*)
 
         Get the replication checkpoint. The following members belong to `ReplicateCheckpoint`.
 
-        - **ClusterID** (*const std::string&*) -
+        - **ClusterID** (*const std::string&*)
 
             Get the cluster identifier.
 
-        - **PChannel** (*const std::string&*) -
+        - **PChannel** (*const std::string&*)
 
             Get the Pulsar channel name.
 
-        - **MessageID** (*const ReplicateMessageID&*) -
+        - **MessageID** (*const ReplicateMessageID&*)
 
             Get the message identifier of the checkpoint. The following members belong to `ReplicateMessageID`.
 
-            - **ID** (*const std::string&*) -
+            - **ID** (*const std::string&*)
 
                 Get the message identifier.
 
-            - **WalName** (*const std::string&*) -
+            - **WalName** (*const std::string&*)
 
                 Get the WAL (write-ahead log) backend name of the message.
 
-        - **TimeTick** (*uint64_t*) -
+        - **TimeTick** (*uint64_t*)
 
             Get the time tick of the checkpoint.
 
-    - **SalvageCheckpoint** (*const ReplicateCheckpoint&*) -
+    - **SalvageCheckpoint** (*const ReplicateCheckpoint&*)
 
         Get the salvage checkpoint. The following members belong to `ReplicateCheckpoint`.
 
-        - **ClusterID** (*const std::string&*) -
+        - **ClusterID** (*const std::string&*)
 
             Get the cluster identifier.
 
-        - **PChannel** (*const std::string&*) -
+        - **PChannel** (*const std::string&*)
 
             Get the Pulsar channel name.
 
-        - **MessageID** (*const ReplicateMessageID&*) -
+        - **MessageID** (*const ReplicateMessageID&*)
 
             Get the message identifier of the checkpoint. The following members belong to `ReplicateMessageID`.
 
-            - **ID** (*const std::string&*) -
+            - **ID** (*const std::string&*)
 
                 Get the message identifier.
 
-            - **WalName** (*const std::string&*) -
+            - **WalName** (*const std::string&*)
 
                 Get the WAL (write-ahead log) backend name of the message.
 
-        - **TimeTick** (*uint64_t*) -
+        - **TimeTick** (*uint64_t*)
 
             Get the time tick of the checkpoint.
 

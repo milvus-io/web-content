@@ -18,33 +18,33 @@ compact(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the target collection.
 
-- **is_clustering** (*bool*) -
+- **is_clustering** (*bool*)
 
     Whether to perform a clustering compaction. Defaults to **False**.
 
-- **is_l0** (*bool*) -
+- **is_l0** (*bool*)
 
     Whether to perform an L0 compaction, which specifically handles L0 segments by merging delete operations into existing data segments. Defaults to **False**.
 
-- **target_size** (*int*) -
+- **target_size** (*int*)
 
     Target segment size after compaction. Must be a positive integer. The unit is specified by **target_size_unit** (default MB). If not provided, the server uses its default target size.
 
-- **target_size_unit** (*str*) -
+- **target_size_unit** (*str*)
 
 Unit for target_size. Supported values: "b", "kb", "mb" (default), "gb", "tb", "pb". The value is converted to MB before being sent to the server.
 
-- **timeout** (*float*) -
+- **timeout** (*float*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Optional request context parameters.
 

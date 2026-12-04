@@ -38,21 +38,21 @@ auto request = DescribeAliasRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the DescribeAliasResponse carries the description of the alias.
 
-- **response** (*DescribeAliasResponse*) -
+- **response** (*DescribeAliasResponse*)
 
-    - **Desc** (*const AliasDesc&*) -
+    - **Desc** (*const AliasDesc&*)
 
         Get alias description.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Alias name.
 
-        - **DatabaseName** (*const std::string&*) -
+        - **DatabaseName** (*const std::string&*)
 
             Database name which the alias belongs to.
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             Collection name with which the alias is associated.
 

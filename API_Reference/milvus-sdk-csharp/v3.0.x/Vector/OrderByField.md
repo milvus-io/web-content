@@ -13,17 +13,17 @@ public sealed class OrderByField
 
 **PARAMETERS:**
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The name of the field to order by.
 
-- `Direction` (*AggregationDirection*) -
+- `Direction` (*AggregationDirection*)
 
     The sort direction. Defaults to `AggregationDirection.Asc`. See [SearchAggregation](SearchAggregation.md) for the `AggregationDirection` values.
 
 **METHODS:**
 
-- `OrderByField(string fieldName, AggregationDirection direction = AggregationDirection.Asc)` (*constructor*) -
+- `OrderByField(string fieldName, AggregationDirection direction = AggregationDirection.Asc)` (*constructor*)
 
     Creates a new ordering rule.
 

@@ -19,34 +19,34 @@ type Collection struct {
 
 **PARAMETERS:**
 
-- **ID** (*int64*) -
+- **ID** (*int64*)
 The unique identifier of the collection.
 
-- **Name** (*string*) -
+- **Name** (*string*)
 The name of the collection.
 
-- **Schema** (*[Schema](Schema.md)*) -
+- **Schema** (*[Schema](Schema.md)*)
 The collection schema, with field definitions and the primary key.
 
-- **PhysicalChannels** (*[]string*) -
+- **PhysicalChannels** (*[]string*)
 The physical message channels the collection uses.
 
-- **VirtualChannels** (*[]string*) -
+- **VirtualChannels** (*[]string*)
 The virtual message channels the collection uses.
 
-- **Loaded** (*bool*) -
+- **Loaded** (*bool*)
 Whether the collection is currently loaded.
 
-- **ConsistencyLevel** (*[ConsistencyLevel](ConsistencyLevel.md)*) -
+- **ConsistencyLevel** (*[ConsistencyLevel](ConsistencyLevel.md)*)
 The consistency level of the collection.
 
-- **ShardNum** (*int32*) -
+- **ShardNum** (*int32*)
 The number of shards in the collection.
 
-- **Properties** (*map[string]string*) -
+- **Properties** (*map[string]string*)
 The collection properties (e.g., TTL settings).
 
-- **UpdateTimestamp** (*uint64*) -
+- **UpdateTimestamp** (*uint64*)
 The collection update timestamp, usually used for internal change detection.
 
 ## Example

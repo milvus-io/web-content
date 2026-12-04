@@ -20,11 +20,11 @@ await client.UpdateUserAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to update.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     The new remark of the user. When left `null`, the server preserves the user's existing remark (the field is optional on the wire); set a non-null value (including `""`) to change or clear it.
 

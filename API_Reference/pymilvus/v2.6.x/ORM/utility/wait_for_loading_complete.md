@@ -23,19 +23,19 @@ wait_for_loading_complete(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to wait on.
 
-- **partition_names** (*list[str]*) -
+- **partition_names** (*list[str]*)
 
     A list of partition names.
 
     If any partition names are specified, this operation blocks the current progress until the specified partitions have been loaded.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

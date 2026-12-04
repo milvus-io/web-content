@@ -28,11 +28,25 @@ Configured on a [ConnectConfig](ConnectConfig.md) through its `telemetry` field.
 
 Each field has a consuming setter, a mutable setter, and a getter.
 
-- `enabled(mut self, enabled: bool) -> Self` — enables or disables telemetry at connection startup. `set_enabled(&mut self, enabled)` and `is_enabled() -> bool` are also available.
-- `heartbeat_interval(mut self, interval: Duration) -> Self` — sets the heartbeat interval. `set_heartbeat_interval(&mut self, interval)` and `get_heartbeat_interval() -> Duration` are also available.
-- `sampling_rate(mut self, rate: f64) -> Self` — sets the operation sampling rate, clamped to `0.0..=1.0`. `set_sampling_rate(&mut self, rate)` and `get_sampling_rate() -> f64` are also available.
-- `error_max_count(mut self, count: usize) -> Self` — sets the maximum number of retained recent errors. `set_error_max_count(&mut self, count)` and `get_error_max_count() -> usize` are also available.
-- `client_id(mut self, client_id: impl Into<String>) -> Self` — pins a stable client identifier. `set_client_id(&mut self, client_id)` and `get_client_id() -> &str` are also available.
+- `enabled(mut self, enabled: bool) -> Self`
+
+    Enables or disables telemetry at connection startup. `set_enabled(&mut self, enabled)` and `is_enabled() -> bool` are also available.
+
+- `heartbeat_interval(mut self, interval: Duration) -> Self`
+
+    Sets the heartbeat interval. `set_heartbeat_interval(&mut self, interval)` and `get_heartbeat_interval() -> Duration` are also available.
+
+- `sampling_rate(mut self, rate: f64) -> Self`
+
+    Sets the operation sampling rate, clamped to `0.0..=1.0`. `set_sampling_rate(&mut self, rate)` and `get_sampling_rate() -> f64` are also available.
+
+- `error_max_count(mut self, count: usize) -> Self`
+
+    Sets the maximum number of retained recent errors. `set_error_max_count(&mut self, count)` and `get_error_max_count() -> usize` are also available.
+
+- `client_id(mut self, client_id: impl Into<String>) -> Self`
+
+    Pins a stable client identifier. `set_client_id(&mut self, client_id)` and `get_client_id() -> &str` are also available.
 
 ## Example
 

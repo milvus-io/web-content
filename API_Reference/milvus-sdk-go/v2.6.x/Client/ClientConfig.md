@@ -35,43 +35,43 @@ type ClientConfig struct {
 
 Configuration for creating a Milvus client, including address, authentication, TLS, database, and gRPC options.
 
-- **Address** (*string*) -
+- **Address** (*string*)
 
     Remote address, "localhost:19530".
 
-- **Username** (*string*) -
+- **Username** (*string*)
 
     Username for auth.
 
-- **Password** (*string*) -
+- **Password** (*string*)
 
     Password for auth.
 
-- **DBName** (*string*) -
+- **DBName** (*string*)
 
     DBName for this client.
 
-- **EnableTLSAuth** (*bool*) -
+- **EnableTLSAuth** (*bool*)
 
     Enable TLS Auth for transport security.
 
-- **APIKey** (*string*) -
+- **APIKey** (*string*)
 
     API key.
 
-- **DialOptions** (*[]grpc.DialOption*) -
+- **DialOptions** (*[]grpc.DialOption*)
 
     Dial options for GRPC.
 
-- **RetryRateLimit** (**RetryRateLimitOption*) -
+- **RetryRateLimit** (**RetryRateLimitOption*)
 
     option for retry on rate limit inteceptor.
 
-- **DisableConn** (*bool*) -
+- **DisableConn** (*bool*)
 
     This prevents the client from establishing the gRPC connection when set to true.
 
-- **ServerVersion** (*string*) -
+- **ServerVersion** (*string*)
 
     ServerVersion.
 

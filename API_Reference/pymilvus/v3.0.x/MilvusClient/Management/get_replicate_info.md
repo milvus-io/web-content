@@ -14,19 +14,19 @@ client.get_replicate_info(
 
 **PARAMETERS:**
 
-- **source_cluster_id** (*str*) -
+- **source_cluster_id** (*str*)
 
     **[REQUIRED]**
 
     The ID of the source cluster.
 
-- **target_pchannel** (*str*) -
+- **target_pchannel** (*str*)
 
     **[REQUIRED]**
 
     The pchannel that belongs to the source cluster. The proto field naming is historical and misleading; the value expected here is the pchannel of the cluster specified by **source_cluster_id**.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The RPC timeout in seconds.
 
@@ -38,29 +38,29 @@ client.get_replicate_info(
 
 A dictionary with the following members:
 
-- **checkpoint** (*dict* | *None*) -
+- **checkpoint** (*dict* | *None*)
 
     The current replication position, or **None** when no checkpoint exists.
 
-- **salvage_checkpoint** (*dict* | *None*) -
+- **salvage_checkpoint** (*dict* | *None*)
 
     The last-known position from a prior force promote, or **None** when no force promote occurred.
 
 Each non-**None** checkpoint dictionary has the following keys:
 
-- **cluster_id** (*str*) -
+- **cluster_id** (*str*)
 
     The ID of the cluster.
 
-- **pchannel** (*str*) -
+- **pchannel** (*str*)
 
     The physical channel name.
 
-- **message_id** (*dict* | *None*) -
+- **message_id** (*dict* | *None*)
 
     The message position in the WAL. Contains the keys **id** (*str*) and **wal_name** (*str*).
 
-- **time_tick** (*int*) -
+- **time_tick** (*int*)
 
     The time tick of the checkpoint.
 

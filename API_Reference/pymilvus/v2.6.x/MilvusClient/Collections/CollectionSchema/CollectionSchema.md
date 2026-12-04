@@ -16,23 +16,23 @@ CollectionSchema(
 
 **PARAMETERS:**
 
-- **fields** (*List[[FieldSchema](../FieldSchema/FieldSchema.md)]*) -
+- **fields** (*List[[FieldSchema](../FieldSchema/FieldSchema.md)]*)
 **[REQUIRED]**
 The field schemas in the collection.
 
-- **description** (*str*) -
+- **description** (*str*)
 Default: `""`
 The description of the collection.
 
-- **struct_fields** (*Optional[List[[StructFieldSchema](../StructFieldSchema/StructFieldSchema.md)]]*) -
+- **struct_fields** (*Optional[List[[StructFieldSchema](../StructFieldSchema/StructFieldSchema.md)]]*)
 Default: `None`
 The optional struct-field schemas in the collection.
 
-- **functions** (*Optional[List[[Function](../Function/Function.md)]]*) -
+- **functions** (*Optional[List[[Function](../Function/Function.md)]]*)
 Default: `None`
 The optional function definitions attached to the collection schema.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional collection options, including dynamic-field, namespace, key, auto-ID, and field-validation settings.
 
 **RETURN TYPE:**

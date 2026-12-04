@@ -46,19 +46,19 @@ GetCompactionPlansResponse
 
 **METHODS:**
 
-- `compaction_id()` (*i64*) -
+- `compaction_id()` (*i64*)
 
     The compaction ID echoed from the request. It is `0` when retained tasks are selected by collection name.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection name used to select retained tasks, or an empty string when the request selected one compaction ID.
 
-- `state()` (*CompactionStateCode*) -
+- `state()` (*CompactionStateCode*)
 
     The aggregate state of the compaction action. See [CompactionStateCode](CompactionStateCode.md).
 
-- `merges()` (*&[CompactionMerge]*) -
+- `merges()` (*&[CompactionMerge]*)
 
     The compaction tasks or merge plans produced by the action. See [CompactionMerge](CompactionMerge.md).
 

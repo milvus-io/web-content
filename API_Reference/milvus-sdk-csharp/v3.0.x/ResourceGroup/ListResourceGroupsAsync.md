@@ -33,7 +33,7 @@ ListResourceGroupsResp
 
 **PARAMETERS:**
 
-- **ResourceGroups** (*IReadOnlyList\<string\>*) -
+- **ResourceGroups** (*IReadOnlyList\<string\>*)
 
     The names of the resource groups.
 

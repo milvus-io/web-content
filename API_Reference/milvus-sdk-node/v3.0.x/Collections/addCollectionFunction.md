@@ -27,23 +27,23 @@ await milvusClient.addCollectionFunction({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to add the function to.
 
-- **function** (*[FunctionObject](FunctionObject.md)*) -
+- **function** (*[FunctionObject](FunctionObject.md)*)
 
     **[REQUIRED]**
 
     The function to add to the collection. See [FunctionObject](FunctionObject.md).
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database where the collection resides.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 

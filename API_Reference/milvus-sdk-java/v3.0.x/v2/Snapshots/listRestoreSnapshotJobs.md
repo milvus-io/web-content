@@ -34,7 +34,7 @@ listRestoreSnapshotJobs(ListRestoreSnapshotJobsReq.builder()
 
 A **ListRestoreSnapshotJobsResp** object containing the restore snapshot jobs that match the request filter.
 
-- `getJobs()` (*List\<RestoreSnapshotJobInfo\>*) -
+- `getJobs()` (*List\<RestoreSnapshotJobInfo\>*)
 
     The restore jobs that match the request filter. Each **RestoreSnapshotJobInfo** has the getters listed in [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).
 

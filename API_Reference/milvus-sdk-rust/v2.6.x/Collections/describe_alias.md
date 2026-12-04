@@ -41,15 +41,15 @@ DescribeAliasResponse
 
 **METHODS:**
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that holds the alias.
 
-- `alias()` (*&str*) -
+- `alias()` (*&str*)
 
     The alias name.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection the alias points to.
 

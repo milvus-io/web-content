@@ -8,23 +8,23 @@ class pymilvus.AggregationBucket
 
 ## Properties
 
-- **key** (*list[dict[str, Any]]*) -
+- **key** (*list[dict[str, Any]]*)
 
     The bucket key components. Each item contains `field_name`, `field_id`, and `value`.
 
-- **count** (*int*) -
+- **count** (*int*)
 
     The number of ANN-retrieved entities assigned to the bucket.
 
-- **metrics** (*dict[str, Any]*) -
+- **metrics** (*dict[str, Any]*)
 
     Metric values keyed by the aliases defined in `SearchAggregation.metrics`.
 
-- **hits** (*list[[AggregationHit](AggregationHit.md)]*) -
+- **hits** (*list[[AggregationHit](AggregationHit.md)]*)
 
     Representative entities selected by `TopHits`. The list is empty when `top_hits` is not configured at this level.
 
-- **sub_groups** (*list[AggregationBucket]*) -
+- **sub_groups** (*list[AggregationBucket]*)
 
     Nested buckets produced by `sub_aggregation`. The list is empty at a leaf level.
 

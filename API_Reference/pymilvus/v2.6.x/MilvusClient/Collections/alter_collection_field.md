@@ -22,23 +22,23 @@ alter_collection_field(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of the target field.
 
-- **field_params** (*dict*) -
+- **field_params** (*dict*)
 
     The field parameters to change. The properties not mentioned remain unchanged. Possible parameters vary with the field type. 
 
-    - **mmap_enabled** (*bool*) -
+    - **mmap_enabled** (*bool*)
 
         Whether Milvus maps the field data into memory instead of fully loading it. For details, refer to MMap-enabled Data Storage.
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

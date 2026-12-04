@@ -8,47 +8,47 @@ class io.milvus.v2.common.CompactionPlan
 
 **METHODS:**
 
-- `getPlanId()` (*Long*) -
+- `getPlanId()` (*Long*)
 
     The ID of the compaction plan.
 
-- `getTriggerId()` (*Long*) -
+- `getTriggerId()` (*Long*)
 
     The ID of the compaction that triggered this plan.
 
-- `getCollectionId()` (*Long*) -
+- `getCollectionId()` (*Long*)
 
     The ID of the collection being compacted.
 
-- `getPartitionId()` (*Long*) -
+- `getPartitionId()` (*Long*)
 
     The ID of the partition being compacted.
 
-- `getChannel()` (*String*) -
+- `getChannel()` (*String*)
 
     The channel on which the compaction was scheduled.
 
-- `getCompactionType()` (*CompactionType*) -
+- `getCompactionType()` (*CompactionType*)
 
     The type of the compaction task.
 
-- `getState()` (*CompactionTaskState*) -
+- `getState()` (*CompactionTaskState*)
 
     The state of the compaction task.
 
-- `getFailureReason()` (*String*) -
+- `getFailureReason()` (*String*)
 
     The failure reason of the compaction task, empty when it did not fail.
 
-- `getTarget()` (*Long*) -
+- `getTarget()` (*Long*)
 
     The ID of the target segment produced by the compaction.
 
-- `getTargets()` (*List\<Long\>*) -
+- `getTargets()` (*List\<Long\>*)
 
     The complete set of target segments produced by the compaction, which may be larger than the single legacy `getTarget()`.
 
-- `getSources()` (*List\<Long\>*) -
+- `getSources()` (*List\<Long\>*)
 
     The IDs of the source segments that are compacted.
 

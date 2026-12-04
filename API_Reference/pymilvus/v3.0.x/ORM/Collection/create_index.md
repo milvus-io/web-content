@@ -28,27 +28,27 @@ create_index(
 
 **PARAMETERS:**
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The name of the field for which an index is to be created.
 
-- **index_params** (*dict*) - 
+- **index_params** (*dict*)
 
     The parameters that apply to the index-building process.
 
-    - **index_type** (string) -
+    - **index_type** (string)
 
         The algorithm used to build the index.
 
         Possible values are **FLAT**, **IVF_FLAT**, **GPU_IVF_FLAT**, **IVF_SQ8**, **IVF_PQ**, **GPU_IVF_PQ**, **HNSW**, **SCANN**, **BIN_FLAT**, **BIN_IVF_FLAT**, **DISKANN**, **GPU_CAGRA**, and **GPU_BRUTE_FORCE**. For details on these index types, refer to [In-memory Index](https://milvus.io/docs/index.md), [On-disk Index](https://milvus.io/docs/disk_index.md), and [GPU Index](https://milvus.io/docs/gpu_index.md).
 
-    - **metric_type** (*string*) - 
+    - **metric_type** (*string*)
 
         The similarity metric type used to build the index.
 
         Possible values for float vector embeddings are **L2**, **IP**, and **COSINE**, and those for binary vector embeddings are **Jaccard** and **Hamming**. Read [Similarity Metrics](https://milvus.io/docs/metric.md) to get more.
 
-    - **params** (*dict*) -
+    - **params** (*dict*)
 
         Index-building parameters corresponding to the selected index type.
 

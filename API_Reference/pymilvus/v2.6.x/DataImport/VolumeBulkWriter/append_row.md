@@ -13,7 +13,7 @@ VolumeBulkWriter.append_row(
 
 **PARAMETERS:**
 
-- **row** (*Dict[str, Any]*) -
+- **row** (*Dict[str, Any]*)
 
     **[REQUIRED]**
 

@@ -17,7 +17,7 @@ result, err := cli.ListSnapshots(ctx, option)
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     The name of the target collection.
 

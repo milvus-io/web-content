@@ -33,11 +33,11 @@ alterCollection(AlterCollectionReq.builder()
 
     The properties to modify and their expected values. Note that the property values should be strings. Available database properties are as follows:
 
-    - **collection.ttl.seconds** -
+    - **collection.ttl.seconds**
 
         The time-to-live (TTL) of a collection in seconds.
 
-    - **mmap.enabled** -
+    - **mmap.enabled**
 
         Whether to enable mmap for the raw data and indexes of all fields in the collection.
 

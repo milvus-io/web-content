@@ -41,111 +41,111 @@ await milvusClient.hybridSearch({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to search.
 
-- **data** (*HybridSearchSingleReq[]*) -
+- **data** (*HybridSearchSingleReq[]*)
 
     **[REQUIRED]**
 
     A list of sub-search requests, one per vector field. Each element defines the query vector and target field for a single-vector sub-search. For the full field reference, see the HybridSearchSingleReq section below.
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     The total number of entities to return. The sum of this value and `offset` must be less than or equal to 16,384.
 
-- **topk** (*number*) -
+- **topk** (*number*)
 
     An alias of **limit**.
 
-- **offset** (*number*) -
+- **offset** (*number*)
 
     The number of records to skip in the search result. The sum of this value and `limit` must be less than or equal to 16,384.
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each returned entity. Only the primary field is included by default.
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     A top-level scalar filtering condition applied after the hybrid search results are merged. Defaults to an empty string.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Additional search parameters as key-value pairs.
 
-- **metric_type** (*string*) -
+- **metric_type** (*string*)
 
     The metric type used to measure similarity between vectors.
 
-- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*) -
+- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*)
 
     A reranking strategy for combining results from multiple sub-searches. See `search()` for the full rerank parameter schema.
 
-- **function_score** (*[FunctionScore](FunctionScore.md)*) -
+- **function_score** (*[FunctionScore](FunctionScore.md)*)
 
     A function-based reranker. Also accepted through **rerank**. See [FunctionScore](FunctionScore.md).
 
-- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*)
 
     Optional server-side chains applied after the sub-search results are merged. A hybrid search can also set chains on individual ANN requests.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The names of the partitions to search.
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level of the target collection. Options: `Strong` (0), `Session` (1), `Bounded` (2), `Eventually` (3). Defaults to `Bounded`. See [ConsistencyLevelEnum](../Collections/ConsistencyLevelEnum.md).
 
-- **ignore_growing** (*boolean*) -
+- **ignore_growing** (*boolean*)
 
     Whether to skip growing segments during the search.
 
-- **group_by_field** (*string*) -
+- **group_by_field** (*string*)
 
     Groups search results by the specified field to ensure diversity and avoid returning multiple results from the same group.
 
-- **group_size** (*number*) -
+- **group_size** (*number*)
 
     The target number of entities to return within each group in a grouping search.
 
-- **strict_group_size** (*boolean*) -
+- **strict_group_size** (*boolean*)
 
     Whether to strictly enforce `group_size`. When `true`, the system attempts to fill each group with exactly `group_size` results.
 
-- **hints** (*string*) -
+- **hints** (*string*)
 
     A hints string to improve search performance.
 
-- **round_decimal** (*number*) -
+- **round_decimal** (*number*)
 
     The number of decimal places to keep in the final scores.
 
-- **transformers** (*[OutputTransformers](OutputTransformers.md)*) -
+- **transformers** (*[OutputTransformers](OutputTransformers.md)*)
 
     Custom transformers for special vector data types such as BFloat16Vector and Float16Vector.
 
-- **nq** (*number*) -
+- **nq** (*number*)
 
     The number of query vectors.
 
-- **ids** (*number[]* | *string[]*) -
+- **ids** (*number[]* | *string[]*)
 
     Primary keys for search-by-PK queries.
 
-- **highlighter** (*Highlighter*) -
+- **highlighter** (*Highlighter*)
 
     A highlighter for the search results. See [Highlighter](Highlighter.md).
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database containing the collection.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation in milliseconds.
 
@@ -167,43 +167,43 @@ Each element in the `data` array is a **HybridSearchSingleReq** object that defi
 
 **PARAMETERS:**
 
-- **data** (*[SearchData](SearchData.md)*) -
+- **data** (*[SearchData](SearchData.md)*)
 
     **[REQUIRED]**
 
     The query vector for this sub-search. Can be a dense vector (`number[]`), a sparse vector (`SparseVectorDic`), or a text string for text-based search.
 
-- **anns_field** (*string*) -
+- **anns_field** (*string*)
 
     **[REQUIRED]**
 
     The name of the vector field to search within this sub-request.
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     A scalar filtering condition applied only to this sub-search.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     Template values for the filter expression in key-value pairs.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Index-specific search parameters in key-value pairs.
 
-- **ignore_growing** (*boolean*) -
+- **ignore_growing** (*boolean*)
 
     Whether to skip growing segments during this sub-search.
 
-- **group_by_field** (*string*) -
+- **group_by_field** (*string*)
 
     Groups results by the specified field to ensure diversity within this sub-search.
 
-- **transformers** (*[OutputTransformers](OutputTransformers.md)*) -
+- **transformers** (*[OutputTransformers](OutputTransformers.md)*)
 
     Custom transformers for special vector types such as BFloat16Vector and Float16Vector.
 
-- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*)
 
     Optional server-side chains for this ANN request.
 

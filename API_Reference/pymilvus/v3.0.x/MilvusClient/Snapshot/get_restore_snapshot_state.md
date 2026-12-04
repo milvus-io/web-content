@@ -14,11 +14,11 @@ get_restore_snapshot_state(
 
 **PARAMETERS:**
 
-- **job_id** (*int*) -
+- **job_id** (*int*)
 **[REQUIRED]**
 The restore job ID returned by `restore_snapshot()`.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 An optional duration of time in seconds to allow for the RPC.
 
 **RETURN TYPE:**
@@ -45,39 +45,39 @@ A dataclass containing restore job information with the following fields:
 
 **PARAMETERS:**
 
-- **job_id** (*int*) -
+- **job_id** (*int*)
 
     The restore job ID.
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 
     The snapshot name being restored.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The target database name.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The target collection name.
 
-- **state** (*str*) -
+- **state** (*str*)
 
     Current state. Possible values: *RestoreSnapshotNone*, *RestoreSnapshotPending*, *RestoreSnapshotExecuting*, *RestoreSnapshotCompleted*, *RestoreSnapshotFailed*.
 
-- **progress** (*int*) -
+- **progress** (*int*)
 
     Progress percentage (0-100).
 
-- **reason** (*str*) -
+- **reason** (*str*)
 
     Error reason if the job failed.
 
-- **start_time** (*int*) -
+- **start_time** (*int*)
 
     Start timestamp in milliseconds.
 
-- **time_cost** (*int*) -
+- **time_cost** (*int*)
 
     Time cost in milliseconds.
 

@@ -136,31 +136,35 @@ QueryReq.builder()
 
 A **QueryResp** object that contains query rows ordered according to `orderByFields` when provided, along with execution metrics.
 
-- `getQueryResults()` (*List\<QueryResult\>*) -
+- `getQueryResults()` (*List\<QueryResult\>*)
 
     The query result rows. Each **QueryResult** has the following getters:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the row.
+    - `getEntity()` (*Map<String, Object>*)
 
-    - `getElementOffset()` (*Long*) - The index of the matched element within a struct-array field for element-level queries; `null` for ordinary queries.
+        The output field names and values for the row.
 
-- `getSessionTs()` (*long*) -
+    - `getElementOffset()` (*Long*)
+
+        The index of the matched element within a struct-array field for element-level queries; `null` for ordinary queries.
+
+- `getSessionTs()` (*long*)
 
     The session timestamp used for the query.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the query operation, in milliseconds.
 
-- `getScannedRemoteBytes()` (*Long*) -
+- `getScannedRemoteBytes()` (*Long*)
 
     The number of bytes scanned from remote storage.
 
-- `getScannedTotalBytes()` (*Long*) -
+- `getScannedTotalBytes()` (*Long*)
 
     The total number of bytes scanned during the query.
 
-- `getCacheHitRatio()` (*Float*) -
+- `getCacheHitRatio()` (*Float*)
 
     The cache hit ratio of the query.
 

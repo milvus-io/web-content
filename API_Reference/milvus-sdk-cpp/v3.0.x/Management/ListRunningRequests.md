@@ -58,13 +58,13 @@ auto request = ListRunningRequestsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The running requests and per-proxy outcomes are carried in the response object.
 
-- **response** (*ListRunningRequestsResponse*) -
+- **response** (*ListRunningRequestsResponse*)
 
-    - **Requests** (*const RunningRequestInfos&*) -
+    - **Requests** (*const RunningRequestInfos&*)
 
         The requests running on the proxies that answered. Each entry is a `RunningRequestInfo`; its members are documented on [RunningRequestInfo](RunningRequestInfo.md).
 
-    - **NodeResults** (*const RunningRequestNodeResults&*) -
+    - **NodeResults** (*const RunningRequestNodeResults&*)
 
         The outcome on each proxy. Each entry is a `RunningRequestNodeResult`; its members are documented on [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

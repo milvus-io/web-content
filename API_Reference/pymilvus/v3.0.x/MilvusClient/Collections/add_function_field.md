@@ -22,19 +22,19 @@ client.add_function_field(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to modify.
 
-- **field_schema** (*[FieldSchema](FieldSchema/FieldSchema.md)*) -
+- **field_schema** (*[FieldSchema](FieldSchema/FieldSchema.md)*)
 
     **[REQUIRED]**
 
     The schema of the new output field produced by the function. For example, a **SPARSE_FLOAT_VECTOR** field for BM25 or a **BINARY_VECTOR** field for MinHash.
 
-- **func** (*[Function](Function/Function.md)*) -
+- **func** (*[Function](Function/Function.md)*)
 
     **[REQUIRED]**
 
@@ -42,13 +42,13 @@ client.add_function_field(
 
     The supported combinations are `FunctionType.BM25` with `DataType.SPARSE_FLOAT_VECTOR` and `FunctionType.MINHASH` with `DataType.BINARY_VECTOR`.
 
-- **index_params** (*[IndexParams](../Management/prepare_index_params.md)*) -
+- **index_params** (*[IndexParams](../Management/prepare_index_params.md)*)
 
     **[REQUIRED]**
 
     The index definition bound to the new output field. It must contain exactly one entry with an explicit **index_type** (for example, `SPARSE_INVERTED_INDEX`/`BM25` or `MINHASH_LSH`/`MHJACCARD`).
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout in seconds for the schema-change RPC. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

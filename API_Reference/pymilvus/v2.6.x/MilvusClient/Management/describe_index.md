@@ -14,7 +14,7 @@ describe_index(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -22,7 +22,7 @@ describe_index(
 
     Setting this to a non-existing collection results in **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     **[REQUIRED]**
 
@@ -58,39 +58,39 @@ A dictionary that contains the details of the specified index.
 
 **PARAMETERS:**
 
-- **index_type** (*str*) -
+- **index_type** (*str*)
 
     The algorithm that is used to build the index. 
 
     For details, refer to [In-memory Index](https://milvus.io/docs/index.md), [On-disk Index](https://milvus.io/docs/disk_index.md) and [Scalar Index](https://milvus.io/docs/scalar_index.md).
 
-- **metric_type** (*str*) -
+- **metric_type** (*str*)
 
     The algorithm that is used to measure similarity between vectors. Possible values are **IP**, **L2**, and **COSINE**.
 
     This is available only when the specified field is a vector field. 
 
-- **total_rows** (*int*) -
+- **total_rows** (*int*)
 
     The number of rows in the target field of this index.
 
-- **indexed_rows** (*int*) -
+- **indexed_rows** (*int*)
 
     The number of indexed rows in the target field of this index.
 
-- **pending_index_rows** (*int*) -
+- **pending_index_rows** (*int*)
 
     The number of rows to be indexed in the specified field.
 
-- **state** (*str*) -
+- **state** (*str*)
 
     The state of the index-building process.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of the field on which the index has been created.
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     The name of the created index.
 

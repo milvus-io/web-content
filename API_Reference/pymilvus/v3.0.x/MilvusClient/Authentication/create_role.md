@@ -14,17 +14,17 @@ create_role(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role to create.
 
-- **timeout** (*float*) -
+- **timeout** (*float*)
 
     The timeout duration for this operation.
 
-- **description** (*str*) -
+- **description** (*str*)
 
     The description of the role to create. Defaults to an empty string.
 

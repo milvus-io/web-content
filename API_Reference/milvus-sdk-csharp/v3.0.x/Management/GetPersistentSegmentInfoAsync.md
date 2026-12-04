@@ -20,15 +20,15 @@ GetPersistentSegmentInfoResp result = await client.GetPersistentSegmentInfoAsync
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection whose persistent segment info to retrieve.
 
-- `States` (*IReadOnlyList\<SegmentState\>?*) -
+- `States` (*IReadOnlyList\<SegmentState\>?*)
 
     Optional segment states to filter by. When empty, the server returns persistent segments of every state (legacy behavior). See [SegmentState](SegmentState.md).
 
@@ -47,43 +47,43 @@ GetPersistentSegmentInfoResp
 
 **PARAMETERS:**
 
-- **Infos** (*IReadOnlyList\<PersistentSegmentInfo\>*) -
+- **Infos** (*IReadOnlyList\<PersistentSegmentInfo\>*)
 
     The persistent segments of the collection. Each **PersistentSegmentInfo** has the following members:
 
-    - **CollectionName** (*string*) -
+    - **CollectionName** (*string*)
 
         The name of the collection that owns the segment (from the request; the server reports only the id).
 
-    - **SegmentId** (*long*) -
+    - **SegmentId** (*long*)
 
         The segment id.
 
-    - **CollectionId** (*long*) -
+    - **CollectionId** (*long*)
 
         The id of the collection that owns the segment.
 
-    - **PartitionId** (*long*) -
+    - **PartitionId** (*long*)
 
         The id of the partition that owns the segment.
 
-    - **NumRows** (*long*) -
+    - **NumRows** (*long*)
 
         The number of rows stored in the segment.
 
-    - **State** (*SegmentState*) -
+    - **State** (*SegmentState*)
 
         The state of the segment. See [SegmentState](SegmentState.md).
 
-    - **Level** (*SegmentLevel*) -
+    - **Level** (*SegmentLevel*)
 
         The level of the segment (sealed, growing, etc.).
 
-    - **IsSorted** (*bool*) -
+    - **IsSorted** (*bool*)
 
         Whether the segment is sorted.
 
-    - **StorageVersion** (*long*) -
+    - **StorageVersion** (*long*)
 
         The storage format version of the segment.
 

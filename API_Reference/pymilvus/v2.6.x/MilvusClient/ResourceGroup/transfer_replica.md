@@ -16,31 +16,31 @@ transfer_replica(
 
 **PARAMETERS:**
 
-- **source_group** (*str*) -
+- **source_group** (*str*)
 
     **[REQUIRED]**
 
     Name of the source resource group of this operation.
 
-- **target_group** (*str*) -
+- **target_group** (*str*)
 
     **[REQUIRED]**
 
     Name of the target resource group of this operation.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     Name of the collection whose replicas will be transferred.
 
-- **num_replicas** (*int*) -
+- **num_replicas** (*int*)
 
     **[REQUIRED]**
 
     Number of replicas to transfer.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 

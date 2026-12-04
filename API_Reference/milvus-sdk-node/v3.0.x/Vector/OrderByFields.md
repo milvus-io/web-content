@@ -8,15 +8,15 @@ export type OrderByFields = string | OrderByField[];
 
 **FIELDS:**
 
-- **OrderByField** (*OrderByField*) -
+- **OrderByField** (*OrderByField*)
 
     One order-by field entry. It can be either a field name string or an object with the following members:
 
-    - **field** (*string*) -
+    - **field** (*string*)
 
         The name of the field to sort by.
 
-    - **order** (*OrderByOrder*) -
+    - **order** (*OrderByOrder*)
 
         The sort order. Possible values are `asc`, `desc`, `ascending`, and `descending`.
 

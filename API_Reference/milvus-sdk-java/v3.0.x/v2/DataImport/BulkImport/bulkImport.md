@@ -17,11 +17,11 @@ bulkImport.bulkImport(
 
 **PARAMETERS:**
 
-- **url** (*String*) -
+- **url** (*String*)
 
     The endpoint of the connected Milvus instance.
 
-- **request** (*[BaseImportRequest](bulkImport.md)*) -
+- **request** (*[BaseImportRequest](bulkImport.md)*)
 
     A **BaseImportRequest** instance.
 

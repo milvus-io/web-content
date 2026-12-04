@@ -19,7 +19,7 @@ DescribeUserResp resp = await client.DescribeUserAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to describe.
 
@@ -38,19 +38,19 @@ DescribeUserResp
 
 **PARAMETERS:**
 
-- **User** (*UserResult?*) -
+- **User** (*UserResult?*)
 
     The described user, or `null` when the user does not exist. A **UserResult** that contains the following members:
 
-    - **User** (*string*) -
+    - **User** (*string*)
 
         The name of the user.
 
-    - **Roles** (*IReadOnlyList\<string\>*) -
+    - **Roles** (*IReadOnlyList\<string\>*)
 
         The names of the roles granted to the user.
 
-    - **Description** (*string*) -
+    - **Description** (*string*)
 
         The user description, as set via `UpdateUserAsync`.
 

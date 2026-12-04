@@ -19,21 +19,21 @@ getPkFieldType({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the collection.
 
-- **cache** (*boolean*) -
+- **cache** (*boolean*)
 
     Whether to use the collection cache. When `true`, the cached schema is returned.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 

@@ -19,23 +19,23 @@ BulkImportResp response = await bulkImport.GetImportProgressAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The database the job was created in. Defaults to `"default"`; carried on the `DB-Name` header because the progress endpoint derives the database from there rather than the body.
 
-- `JobId` (*string*) -
+- `JobId` (*string*)
 
     The import job ID.
 
-- `ClusterId` (*string?*) -
+- `ClusterId` (*string?*)
 
     The cloud deployment target (Zilliz Cloud only).
 
-- `ProjectId` (*string?*) -
+- `ProjectId` (*string?*)
 
     The cloud project ID (Zilliz Cloud only).
 
-- `RegionId` (*string?*) -
+- `RegionId` (*string?*)
 
     The cloud region ID (Zilliz Cloud only).
 

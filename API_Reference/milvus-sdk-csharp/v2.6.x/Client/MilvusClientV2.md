@@ -16,7 +16,7 @@ Creates a new `MilvusClientV2`, connecting to the given Milvus instance. Dispose
 
 **PARAMETERS:**
 
-- `config` (*ConnectConfig*) -
+- `config` (*ConnectConfig*)
 
     The connection parameters, mirroring the `ConnectParam` of the C++ SDK and the `ConnectConfig` of the Java SDK. See [ConnectConfig](#connectconfig).
 
@@ -44,51 +44,51 @@ public sealed class ConnectConfig
 
 **PARAMETERS:**
 
-- `Uri` (*string*) -
+- `Uri` (*string*)
 
     The URI to connect to. This can be a cloud instance endpoint or an address such as `"http://localhost:19530"`. If the scheme is omitted, `http://` is assumed.
 
-- `Username` (*string?*) -
+- `Username` (*string?*)
 
     The username to authenticate with.
 
-- `Password` (*string?*) -
+- `Password` (*string?*)
 
     The password to authenticate with.
 
-- `ApiKey` (*string?*) -
+- `ApiKey` (*string?*)
 
     An API key to authenticate with, instead of a username and password.
 
-- `Database` (*string?*) -
+- `Database` (*string?*)
 
     The database to connect to. Defaults to the default Milvus database.
 
-- `ConnectTimeout` (*TimeSpan?*) -
+- `ConnectTimeout` (*TimeSpan?*)
 
     An optional timeout applied to all gRPC calls made by the client. When set, it is used as the gRPC call deadline.
 
-- `KeepAliveTime` (*TimeSpan?*) -
+- `KeepAliveTime` (*TimeSpan?*)
 
     The keepalive ping delay applied to the gRPC channel (default 10 seconds). Ignored when `ChannelOptions` is set.
 
-- `KeepAliveTimeout` (*TimeSpan?*) -
+- `KeepAliveTimeout` (*TimeSpan?*)
 
     The keepalive ping timeout (default 5 seconds). Ignored when `ChannelOptions` is set.
 
-- `KeepAliveWithoutCalls` (*bool?*) -
+- `KeepAliveWithoutCalls` (*bool?*)
 
     Whether keepalive pings are sent even when there are no active calls (default true). Ignored when `ChannelOptions` is set.
 
-- `LoggerFactory` (*ILoggerFactory?*) -
+- `LoggerFactory` (*ILoggerFactory?*)
 
     An optional logger factory through which the Milvus client will log.
 
-- `ChannelOptions` (*GrpcChannelOptions?*) -
+- `ChannelOptions` (*GrpcChannelOptions?*)
 
     Optional gRPC channel options used when creating the internal channel. When unset, a default channel with keepalive pings is created.
 
-- `Retry` (*RetryConfig?*) -
+- `Retry` (*RetryConfig?*)
 
     The retry policy applied to RPC calls. When `null`, a default [RetryConfig](#retryconfig) is used.
 
@@ -110,27 +110,27 @@ public sealed class RetryConfig
 
 **PARAMETERS:**
 
-- `MaxRetryTimes` (*int*) -
+- `MaxRetryTimes` (*int*)
 
     The maximum number of total attempts (the initial call plus its retries). A value of 1 disables retrying.
 
-- `InitialBackOff` (*TimeSpan*) -
+- `InitialBackOff` (*TimeSpan*)
 
     The initial backoff before the first retry.
 
-- `MaxBackOff` (*TimeSpan*) -
+- `MaxBackOff` (*TimeSpan*)
 
     The maximum backoff between retries.
 
-- `BackOffMultiplier` (*int*) -
+- `BackOffMultiplier` (*int*)
 
     The multiplier applied to the backoff after each attempt (exponential backoff).
 
-- `RetryOnRateLimit` (*bool*) -
+- `RetryOnRateLimit` (*bool*)
 
     Whether to retry on `RateLimit` server errors. Defaults to `true`.
 
-- `MaxRetryTimeout` (*TimeSpan?*) -
+- `MaxRetryTimeout` (*TimeSpan?*)
 
     An optional overall timeout for the whole retry loop. `null` (or `TimeSpan.Zero`) means no overall cap; only `MaxRetryTimes` applies.
 

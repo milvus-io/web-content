@@ -20,25 +20,25 @@ await milvusClient.updateUser({
 
 **PARAMETERS:**
 
-- **username** (*string*) -
+- **username** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing user.
 
-- **oldPassword** (*string*) -
+- **oldPassword** (*string*)
 
     The original password of the user. Required when changing the password.
 
-- **newPassword** (*string*) -
+- **newPassword** (*string*)
 
     The new password of the user. Required when changing the password.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     The description of the user.
 
-- **timeout** (*number*) -  
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -60,15 +60,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

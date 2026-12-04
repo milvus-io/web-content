@@ -15,13 +15,13 @@ insert(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **data** (*dict* | *list[dict]*) -
+- **data** (*dict* | *list[dict]*)
 
     **[REQUIRED]**
 
@@ -75,7 +75,7 @@ insert(
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_name** (*string* | *None*) -
+- **partition_name** (*string* | *None*)
 
     The name of a partition in the current collection. 
 

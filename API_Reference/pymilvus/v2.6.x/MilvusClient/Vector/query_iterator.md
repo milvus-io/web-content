@@ -19,21 +19,21 @@ query_iterator(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The number of entities to return each iteration. The default value is 1000.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return. The parameter value should be less than or equal to 16,384. 
 
-- **filter** (*str*) -
+- **filter** (*str*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -41,7 +41,7 @@ query_iterator(
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **output_fields** (*list[str]* | *None*) -
+- **output_fields** (*list[str]* | *None*)
 
     A list of field names to include in each entity in return.
 
@@ -55,11 +55,11 @@ query_iterator(
     
     </div>
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_names** (*list[str]* | *None*) -
+- **partition_names** (*list[str]* | *None*)
 
     A list of partition names.
 
@@ -67,9 +67,9 @@ query_iterator(
 
     This parameter is not applicable to Milvus Lite. For more information on Milvus Lite limits, refer to [Run Milvus Lite](https://milvus.io/docs/milvus_lite.md). 
 
-- **kwargs** -
+- **kwargs**
 
-    - **consistency_level** (*str* | *int*) -
+    - **consistency_level** (*str* | *int*)
 
         The consistency level of the target collection.
 
@@ -85,7 +85,7 @@ query_iterator(
 
         </div>
 
-    - **guarantee_timestamp** (*int*) -
+    - **guarantee_timestamp** (*int*)
 
         A valid timestamp. 
 
@@ -97,7 +97,7 @@ query_iterator(
 
         </div>
 
-    - **graceful_time** (*int*) -
+    - **graceful_time** (*int*)
 
         A period of time in seconds.
 
@@ -109,7 +109,7 @@ query_iterator(
 
         </div>
 
-    - **offset** (*int*) -
+    - **offset** (*int*)
 
         The number of records to skip in the query result. 
 

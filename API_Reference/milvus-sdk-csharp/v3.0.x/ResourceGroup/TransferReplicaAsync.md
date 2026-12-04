@@ -23,23 +23,23 @@ await client.TransferReplicaAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `SourceResourceGroup` (*string*) -
+- `SourceResourceGroup` (*string*)
 
     The name of the resource group to transfer replicas from.
 
-- `TargetResourceGroup` (*string*) -
+- `TargetResourceGroup` (*string*)
 
     The name of the resource group to transfer replicas to.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection whose replicas are to be transferred.
 
-- `NumReplica` (*long*) -
+- `NumReplica` (*long*)
 
     The number of replicas to transfer.
 

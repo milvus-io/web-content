@@ -22,19 +22,19 @@ await client.GrantPrivilegeV2Async(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to which the privilege is granted.
 
-- `Privilege` (*string*) -
+- `Privilege` (*string*)
 
     The privilege to grant, e.g. `"Search"` or `"CreateIndex"`.
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database the privilege applies to.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the privilege applies to.
 

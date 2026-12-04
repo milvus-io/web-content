@@ -14,7 +14,7 @@ class io.milvus.common.resourcegroup.ResourceGroupTransfer
 
 **METHODS:**
 
-- `getResourceGroupName()` (*String*) -
+- `getResourceGroupName()` (*String*)
 
     The resource group name.
 

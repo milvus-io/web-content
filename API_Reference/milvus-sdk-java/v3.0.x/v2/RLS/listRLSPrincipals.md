@@ -18,11 +18,11 @@ listRLSPrincipals(ListRLSPrincipalsReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
@@ -36,7 +36,7 @@ listRLSPrincipals(ListRLSPrincipalsReq.builder()
 
 A **ListRLSPrincipalsResp** object that contains the principal names.
 
-- `getPrincipalNames()` (*List\<String\>*) -
+- `getPrincipalNames()` (*List\<String\>*)
 
     The names of the RLS principals configured on the collection.
 

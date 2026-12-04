@@ -17,17 +17,17 @@ public static class CacheConfig
 
 **PARAMETERS:**
 
-- `DefaultCapacity` (*int*) -
+- `DefaultCapacity` (*int*)
 
     The default maximum number of cached entries for both caches, matching PyMilvus's `DEFAULT_CAPACITY` (4096).
 
-- `Capacity` (*int*) -
+- `Capacity` (*int*)
 
     The current maximum number of cached collection schemas and timestamps. Both caches share the same capacity: they default to the same value and `SetCapacity` always configures them together.
 
 **METHODS:**
 
-- `SetCapacity(int capacity)` (*static*) -
+- `SetCapacity(int capacity)` (*static*)
 
     Sets the maximum number of cached collection schemas and timestamps for both process-wide caches. `capacity` must be greater than zero; shrinking below the current size evicts entries immediately. Call it before heavy workloads to raise or lower the bound.
 

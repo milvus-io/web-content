@@ -36,89 +36,89 @@ searchIteratorV2(SearchIteratorReqV2.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `vectorFieldName(String vectorFieldName)` -
+- `vectorFieldName(String vectorFieldName)`
 
     The name of the vector field to search.
 
-- `metricType(IndexParam.MetricType metricType)` -
+- `metricType(IndexParam.MetricType metricType)`
 
     The metric type used to measure similarity between vectors. See [MetricType](../Management/MetricType.md).
 
-- `topK(int topK)` -
+- `topK(int topK)`
 
     **Deprecated.** Use `limit(long limit)` instead.
 
     The number of top results to return.
 
-- `limit(long limit)` -
+- `limit(long limit)`
 
     The maximum number of results to return.
 
-- `filter(String filter)` -
+- `filter(String filter)`
 
     A boolean expression to filter results.
 
-- `outputFields(List<String> outputFields)` -
+- `outputFields(List<String> outputFields)`
 
     A list of field names to include in the output.
 
-- `vectors(List<BaseVector> vectors)` -
+- `vectors(List<BaseVector> vectors)`
 
     A list of vectors to search with. See [BaseVector](BaseVector/BaseVector.md).
 
-- `roundDecimal(int roundDecimal)` -
+- `roundDecimal(int roundDecimal)`
 
     The number of decimal places for distance/score rounding.
 
-- `searchParams(Map<String, Object> searchParams)` -
+- `searchParams(Map<String, Object> searchParams)`
 
     Additional search parameters as key-value pairs.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `ignoreGrowing(boolean ignoreGrowing)` -
+- `ignoreGrowing(boolean ignoreGrowing)`
 
     Whether to ignore growing segments during the operation.
 
-- `timezone(String timezone)` -
+- `timezone(String timezone)`
 
     The timezone string for time-related filters.
 
-- `groupByFieldName(String groupByFieldName)` -
+- `groupByFieldName(String groupByFieldName)`
 
     The field name to group search results by.
 
-- `batchSize(long batchSize)` -
+- `batchSize(long batchSize)`
 
     The batch size for iterator operations.
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `externalFilterFunc(Function<List<SearchResp.SearchResult>, List<SearchResp.SearchResult>> externalFilterFunc)` -
+- `externalFilterFunc(Function<List<SearchResp.SearchResult>, List<SearchResp.SearchResult>> externalFilterFunc)`
 
     A function used to filter the search results before returning them.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the search iterator runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the search iterator explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -128,11 +128,11 @@ searchIteratorV2(SearchIteratorReqV2.builder()
 
 A **SearchIteratorV2** object to iterate search results, which offers the following methods:
 
-- `next()` (*List<SearchResp.SearchResult>*) -
+- `next()` (*List<SearchResp.SearchResult>*)
 
     Returns the next batch of search results, or an empty list when iteration is complete.
 
-- `close()` (*void*) -
+- `close()` (*void*)
 
     Closes the iterator and releases the underlying resources.
 

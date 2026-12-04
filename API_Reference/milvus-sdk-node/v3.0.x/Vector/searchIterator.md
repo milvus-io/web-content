@@ -44,123 +44,123 @@ await milvusClient.searchIterator({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to search.
 
-- **data** (*[SearchData](SearchData.md) | SearchData[]*) -
+- **data** (*[SearchData](SearchData.md) | SearchData[]*)
 
     The query vector(s). Supported types include FloatVector (number[]), BFloat16Vector (Uint8Array), Float16Vector (Uint8Array), BinaryVector (number[]), and SparseFloatVector. Provide either **data** or **vector**.
 
-- **vector** (*[SearchData](SearchData.md) | SearchData[]*) -
+- **vector** (*[SearchData](SearchData.md) | SearchData[]*)
 
     An alias of **data** for the query vector(s).
 
-- **batchSize** (*number*) -
+- **batchSize** (*number*)
 
     **[REQUIRED]**
 
     The number of results to return per iteration. Cannot exceed 16,384.
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     The maximum total number of results across all iterations. Defaults to the total count of matching entities (no limit).
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     A scalar filtering condition to filter matching entities before the search. Defaults to an empty string (no filter).
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     An alias of **filter**. Provide either **filter** or **expr**, not both.
 
-- **anns_field** (*string*) -
+- **anns_field** (*string*)
 
     The name of the target vector field. Required when the collection has multiple vector fields.
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each returned entity. Only the primary field is included by default.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The names of the partitions to search.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Additional search parameters as key-value pairs, such as `radius` and `range_filter` for range searches.
 
-- **metric_type** (*string*) -
+- **metric_type** (*string*)
 
     The metric type used to measure similarity between vectors. Defaults to the metric type of the indexed field.
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level for this operation. Options: Strong (0), Session (1), Bounded (2), Eventually (3). Defaults to Bounded. See [ConsistencyLevelEnum](../Collections/ConsistencyLevelEnum.md).
 
-- **ignore_growing** (*boolean*) -
+- **ignore_growing** (*boolean*)
 
     Whether to skip growing segments during the search.
 
-- **group_by_field** (*string*) -
+- **group_by_field** (*string*)
 
     Groups search results by the specified field to ensure diversity.
 
-- **group_size** (*number*) -
+- **group_size** (*number*)
 
     The target number of entities to return within each group in a grouping search.
 
-- **strict_group_size** (*boolean*) -
+- **strict_group_size** (*boolean*)
 
     Whether **group_size** is strictly enforced in a grouping search.
 
-- **order_by_fields** (*[OrderByFields](OrderByFields.md)*) -
+- **order_by_fields** (*[OrderByFields](OrderByFields.md)*)
 
     The fields to order the search results by.
 
-- **hints** (*string*) -
+- **hints** (*string*)
 
     A hints string to improve search performance.
 
-- **round_decimal** (*number*) -
+- **round_decimal** (*number*)
 
     The number of decimal places to keep in the final results.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     Placeholder values for a templated filter expression.
 
-- **nq** (*number*) -
+- **nq** (*number*)
 
     The number of query vectors.
 
-- **ids** (*number[]* | *string[]*) -
+- **ids** (*number[]* | *string[]*)
 
     Primary keys for search-by-PK queries.
 
-- **highlighter** (*Highlighter*) -
+- **highlighter** (*Highlighter*)
 
     A highlighter for the search results. See [Highlighter](Highlighter.md).
 
-- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*) -
+- **rerank** (*[RerankerObj](RerankerObj.md)* | *[FunctionObject](../Collections/FunctionObject.md)* | *[FunctionScore](FunctionScore.md)*)
 
     A reranking strategy and its parameters. See `search()` for details on supported reranker types.
 
-- **transformers** (*[OutputTransformers](OutputTransformers.md)*) -
+- **transformers** (*[OutputTransformers](OutputTransformers.md)*)
 
     Custom transformers for special vector data types such as BFloat16Vector and Float16Vector.
 
-- **external_filter_fn** (*(row: SearchResultData) => boolean*) -
+- **external_filter_fn** (*(row: SearchResultData) => boolean*)
 
     An optional client-side filter function applied to each batch of results. Entities for which this function returns `false` are excluded from the yielded batch.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database containing the collection.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

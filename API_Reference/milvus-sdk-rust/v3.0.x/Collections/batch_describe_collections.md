@@ -43,7 +43,7 @@ BatchDescribeCollectionsResponse
 
 **METHODS:**
 
-- `descriptions()` (*&[CollectionDesc]*) -
+- `descriptions()` (*&[CollectionDesc]*)
 
     The descriptions of the collections. See [CollectionDesc](CollectionDesc.md).
 

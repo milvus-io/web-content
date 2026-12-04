@@ -43,7 +43,7 @@ GetFlushAllStateResponse
 
 **METHODS:**
 
-- `is_flushed()` (*bool*) -
+- `is_flushed()` (*bool*)
 
     Whether all data has been flushed.
 

@@ -17,7 +17,7 @@ BinaryVec(byte[] data)
 
 **PARAMETERS:**
 
-- **data** (*ByteBuffer* | *byte[]*) -
+- **data** (*ByteBuffer* | *byte[]*)
 
     The binary vector data.
 
@@ -31,9 +31,13 @@ A BinaryVec instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the vector data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the vector data.
 
 ## Example
 

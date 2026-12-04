@@ -22,7 +22,7 @@ flush_all(
 
 **PARAMETERS:**
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
@@ -32,15 +32,15 @@ flush_all(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **db** (*str*) -
+    - **db** (*str*)
 
         The database to flush.
 
-    - **_async** (*bool*) -
+    - **_async** (*bool*)
 
         Whether to invoke the flush asynchronously. The value defaults to **False**.
 

@@ -13,7 +13,7 @@ describe_alias(
 
 **PARAMETERS:**
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 
@@ -45,15 +45,15 @@ A dictionary containing the alias details.
 
 **PARAMETERS:**
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     The specified alias. 
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the bound collection. 
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The database to which the bound collection belongs. 
 

@@ -19,7 +19,7 @@ await client.DropDatabaseAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database to drop.
 

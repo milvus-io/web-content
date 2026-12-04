@@ -23,11 +23,11 @@ UpdateReplicateConfigurationResp result = await client.UpdateReplicateConfigurat
 
 **REQUEST PARAMETERS:**
 
-- `ReplicateConfiguration` (*ReplicateConfiguration*) -
+- `ReplicateConfiguration` (*ReplicateConfiguration*)
 
     The replication configuration to apply. See [ReplicateConfiguration](ReplicateConfiguration.md).
 
-- `ForcePromote` (*bool*) -
+- `ForcePromote` (*bool*)
 
     When set, the current cluster is promoted to primary forcefully. Intended for failover scenarios.
 

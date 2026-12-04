@@ -20,15 +20,15 @@ await client.ReleasePartitionsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection that contains the partitions to release.
 
-- `PartitionNames` (*IReadOnlyList\<string\>*) -
+- `PartitionNames` (*IReadOnlyList\<string\>*)
 
     The names of the partitions to release.
 

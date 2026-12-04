@@ -57,9 +57,9 @@ auto request = BatchDescribeCollectionsRequest()
 
 Returns one collection description ([CollectionDesc](CollectionDesc.md)) per requested collection name or ID in the response, each carrying that collection's schema and runtime details.
 
-- **response** (*BatchDescribeCollectionsResponse*) -
+- **response** (*BatchDescribeCollectionsResponse*)
 
-    - **Descs** (*const std::vector<CollectionDesc>&*) -
+    - **Descs** (*const std::vector<CollectionDesc>&*)
 
         Get collection descriptions.
         See [CollectionDesc](CollectionDesc.md).

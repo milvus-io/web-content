@@ -20,19 +20,19 @@ MilvusException(
 
 **PARAMETERS:**
 
-- **code** (*int*) -
+- **code** (*int*)
 
     The numeric error code of this exception.
 
     The value defaults to **ErrorCode.UNEXPECTED_ERROR**.
 
-- **message** (*str*) -
+- **message** (*str*)
 
     A description of the error.
 
     The value defaults to an empty string.
 
-- **compatible_code** (*int*) -
+- **compatible_code** (*int*)
 
     A legacy-compatible error code.
 
@@ -40,15 +40,15 @@ MilvusException(
 
 ## Properties
 
-- **code** (*int*) -
+- **code** (*int*)
 
     The numeric error code of this exception.
 
-- **message** (*str*) -
+- **message** (*str*)
 
     The description of the error.
 
-- **compatible_code** (*int*) -
+- **compatible_code** (*int*)
 
     A legacy-compatible error code.
 
@@ -71,103 +71,103 @@ A **MilvusException** uses the following client-side error codes. When the error
 
 The following exception classes derive from **MilvusException**:
 
-- **ParamError** -
+- **ParamError**
 
     Raised when parameters are incorrect.
 
-- **ConnectError** -
+- **ConnectError**
 
     Raised when the client fails to connect to the server.
 
-- **MilvusUnavailableException** -
+- **MilvusUnavailableException**
 
     Raised when the server is unavailable.
 
-- **CollectionNotExistException** -
+- **CollectionNotExistException**
 
     Raised when the collection does not exist.
 
-- **DescribeCollectionException** -
+- **DescribeCollectionException**
 
     Raised when the client fails to describe a collection.
 
-- **PartitionAlreadyExistException** -
+- **PartitionAlreadyExistException**
 
     Raised when creating an existing partition.
 
-- **IndexNotExistException** -
+- **IndexNotExistException**
 
     Raised when the index does not exist.
 
-- **AmbiguousIndexName** -
+- **AmbiguousIndexName**
 
     Raised when multiple indexes exist and an index name must be specified.
 
-- **CannotInferSchemaException** -
+- **CannotInferSchemaException**
 
     Raised when the client cannot convert a dataframe to a schema.
 
-- **SchemaNotReadyException** -
+- **SchemaNotReadyException**
 
     Raised when the schema is invalid.
 
-- **DataTypeNotMatchException** -
+- **DataTypeNotMatchException**
 
     Raised when data types do not match.
 
-- **DataTypeNotSupportException** -
+- **DataTypeNotSupportException**
 
     Raised when a data type is not supported.
 
-- **DataNotMatchException** -
+- **DataNotMatchException**
 
     Raised when the inserted data does not match the schema.
 
-- **SchemaMismatchRetryableException** -
+- **SchemaMismatchRetryableException**
 
     Raised when the server returns a schema-mismatch error, indicating that the cached schema is stale and needs to be refreshed.
 
-- **ConnectionNotExistException** -
+- **ConnectionNotExistException**
 
     Raised when the connection does not exist.
 
-- **ConnectionConfigException** -
+- **ConnectionConfigException**
 
     Raised when the connection configuration is invalid.
 
-- **PrimaryKeyException** -
+- **PrimaryKeyException**
 
     Raised when a primary key is invalid.
 
-- **PartitionKeyException** -
+- **PartitionKeyException**
 
     Raised when a partition key is invalid.
 
-- **ClusteringKeyException** -
+- **ClusteringKeyException**
 
     Raised when a clustering key is invalid.
 
-- **FieldsTypeException** -
+- **FieldsTypeException**
 
     Raised when the fields are invalid.
 
-- **FunctionsTypeException** -
+- **FunctionsTypeException**
 
     Raised when the functions are invalid.
 
-- **FieldTypeException** -
+- **FieldTypeException**
 
     Raised when a field is invalid.
 
-- **AutoIDException** -
+- **AutoIDException**
 
     Raised when the autoID setting is invalid.
 
-- **InvalidConsistencyLevel** -
+- **InvalidConsistencyLevel**
 
     Raised when the consistency level is invalid.
 
-- **ServerVersionIncompatibleException** -
+- **ServerVersionIncompatibleException**
 
     Raised when the server version is incompatible.
 

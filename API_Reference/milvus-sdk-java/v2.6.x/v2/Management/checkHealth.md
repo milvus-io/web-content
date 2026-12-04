@@ -24,15 +24,15 @@ None
 
 A **CheckHealthResp** object that contains detailed information about the current Milvus instance. The object has the following fields:
 
-- `getIsHealthy()` (*Boolean*) -
+- `getIsHealthy()` (*Boolean*)
 
     Whether the current Milvus instance is in a healthy state.
 
-- `getReasons()` (*List<String>*) -
+- `getReasons()` (*List<String>*)
 
     Return the unhealthy reasons if the server is in an unhealthy state.
 
-- `getQuotaStates()` (*List<String>*) -
+- `getQuotaStates()` (*List<String>*)
 
     The names of unhealthy states. The following names could be in the list: "*ReadLimited*", "*WriteLimited*", "*DenyToRead*", "*DenyToWrite*", "*DenyToDDL*".
 

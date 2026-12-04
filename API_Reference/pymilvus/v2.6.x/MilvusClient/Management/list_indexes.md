@@ -14,13 +14,13 @@ list_indexes(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of a field. Leaving this unspecified makes this operation list all indexes.
 

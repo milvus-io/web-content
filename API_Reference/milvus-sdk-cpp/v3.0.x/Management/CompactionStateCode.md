@@ -12,11 +12,17 @@ enum class CompactionStateCode {
 
 **Constants:**
 
-- **UNKNOWN** (0) - The compaction state is unknown.
+- **UNKNOWN** (0)
 
-- **EXECUTING** (1) - The compaction job is executing.
+    The compaction state is unknown.
 
-- **COMPLETED** (2) - The compaction job completed.
+- **EXECUTING** (1)
+
+    The compaction job is executing.
+
+- **COMPLETED** (2)
+
+    The compaction job completed.
 
 ## Example
 

@@ -17,31 +17,31 @@ public sealed class DecayRerank : FunctionReranker<DecayRerank>
 
 **METHODS:**
 
-- `DecayRerank(string name)` (*constructor*) -
+- `DecayRerank(string name)` (*constructor*)
 
     Creates a decay reranker.
 
-- `WithInputField(string field)` -
+- `WithInputField(string field)`
 
     Sets the field the decay applies to; the server requires exactly one input field for decay functions.
 
-- `WithFunction(string function)` -
+- `WithFunction(string function)`
 
     Sets the decay function: `"gauss"`, `"exp"` or `"linear"`.
 
-- `WithOrigin<T>(T origin)` -
+- `WithOrigin<T>(T origin)`
 
     Sets the reference point (origin) of the decay curve.
 
-- `WithOffset<T>(T offset)` -
+- `WithOffset<T>(T offset)`
 
     Sets the no-decay zone around the origin.
 
-- `WithScale<T>(T scale)` -
+- `WithScale<T>(T scale)`
 
     Sets the scale: the position at which relevance drops to the decay value.
 
-- `WithDecay(float decay)` -
+- `WithDecay(float decay)`
 
     Sets the decay value (the score at the scale position).
 

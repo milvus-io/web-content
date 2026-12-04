@@ -26,7 +26,7 @@ listResourceGroups(ListResourceGroupsReq.builder()
 
 A **ListResourceGroupsResp** object that contains a list of group names.
 
-- `getGroupNames()` (*List\<String\>*) -
+- `getGroupNames()` (*List\<String\>*)
 
     The names of all resource groups.
 

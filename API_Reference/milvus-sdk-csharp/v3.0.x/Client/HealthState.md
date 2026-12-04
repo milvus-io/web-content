@@ -13,23 +13,23 @@ public sealed record HealthState(
 
 **PARAMETERS:**
 
-- `IsHealthy` (*bool*) -
+- `IsHealthy` (*bool*)
 
     Whether the server reported itself as healthy.
 
-- `Reason` (*string*) -
+- `Reason` (*string*)
 
     The reason reported by the server when unhealthy.
 
-- `ErrorCode` (*MilvusErrorCode*) -
+- `ErrorCode` (*MilvusErrorCode*)
 
     The error code reported by the server. For the values of the `MilvusErrorCode` enumeration, refer to [MilvusErrorCode](MilvusErrorCode.md).
 
-- `Reasons` (*IReadOnlyList\<string\>?*) -
+- `Reasons` (*IReadOnlyList\<string\>?*)
 
     The detailed reasons reported by the server when unhealthy.
 
-- `QuotaStates` (*IReadOnlyList\<QuotaState\>?*) -
+- `QuotaStates` (*IReadOnlyList\<QuotaState\>?*)
 
     The quota states reported by the server.
 

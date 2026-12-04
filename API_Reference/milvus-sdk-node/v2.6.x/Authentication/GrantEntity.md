@@ -14,35 +14,35 @@ export type GrantEntity = {
 
 **FIELDS:**
 
-- **role** (*[RoleEntity](RoleEntity.md)*) -
+- **role** (*[RoleEntity](RoleEntity.md)*)
 
     The role the privilege is granted to. See [RoleEntity](RoleEntity.md).
 
-- **object** (*ObjectEntity*) -
+- **object** (*ObjectEntity*)
 
     The protected object type. The following members belong to `ObjectEntity`.
 
-    - **name** (*RbacObjects*) -
+    - **name** (*RbacObjects*)
 
         The object type (an `RbacObjects` value, e.g. `Collection`, `Global`, `User`).
 
-- **object_name** (*string*) -
+- **object_name** (*string*)
 
     The name of the object the privilege applies to.
 
-- **grantor** (*Grantor*) -
+- **grantor** (*Grantor*)
 
     Who granted the privilege. The following members belong to `Grantor`.
 
-    - **user** (*[User](User.md)*) -
+    - **user** (*[User](User.md)*)
 
         The grantor. See [User](User.md).
 
-    - **privilege** (*[PrivilegeEntity](PrivilegeEntity.md)*) -
+    - **privilege** (*[PrivilegeEntity](PrivilegeEntity.md)*)
 
         The granted privilege. See [PrivilegeEntity](PrivilegeEntity.md).
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The database the object belongs to.
 

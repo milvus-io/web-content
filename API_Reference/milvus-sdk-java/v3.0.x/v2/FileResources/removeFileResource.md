@@ -17,7 +17,7 @@ removeFileResource(RemoveFileResourceReq.builder()
 
 **BUILDER METHODS:**
 
-- `name(String name)` -
+- `name(String name)`
 
     **[REQUIRED]**
 

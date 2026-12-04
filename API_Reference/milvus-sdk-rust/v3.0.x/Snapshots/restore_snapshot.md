@@ -55,7 +55,7 @@ RestoreSnapshotResponse
 
 **METHODS:**
 
-- `job_id()` (*i64*) -
+- `job_id()` (*i64*)
 
     The ID of the restore job.
 

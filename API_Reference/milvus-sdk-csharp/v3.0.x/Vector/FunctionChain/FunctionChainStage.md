@@ -17,19 +17,33 @@ public enum FunctionChainStage
 
 **Constants:**
 
-- **Unspecified** (0) - The stage is unspecified; the request is rejected.
+- **Unspecified** (0)
 
-- **Ingestion** (1) - The chain runs at ingestion time.
+    The stage is unspecified; the request is rejected.
 
-- **PreProcess** (2) - The chain runs before the vector search.
+- **Ingestion** (1)
 
-- **L0Rerank** (3) - The chain reranks L0 candidates.
+    The chain runs at ingestion time.
 
-- **L1Rerank** (4) - The chain reranks L1 candidates.
+- **PreProcess** (2)
 
-- **L2Rerank** (5) - The chain reranks L2 candidates.
+    The chain runs before the vector search.
 
-- **PostProcess** (6) - The chain runs after all reranking.
+- **L0Rerank** (3)
+
+    The chain reranks L0 candidates.
+
+- **L1Rerank** (4)
+
+    The chain reranks L1 candidates.
+
+- **L2Rerank** (5)
+
+    The chain reranks L2 candidates.
+
+- **PostProcess** (6)
+
+    The chain runs after all reranking.
 
 ## Example
 

@@ -34,7 +34,7 @@ GetReplicateConfigurationResp
 
 **PARAMETERS:**
 
-- **Configuration** (*ReplicateConfiguration*) -
+- **Configuration** (*ReplicateConfiguration*)
 
     The current replication configuration of the cluster. See [ReplicateConfiguration](ReplicateConfiguration.md).
 

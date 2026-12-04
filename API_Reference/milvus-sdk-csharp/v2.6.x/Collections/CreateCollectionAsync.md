@@ -28,35 +28,35 @@ await client.CreateCollectionAsync(new CreateCollectionReq
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to create.
 
-- `Schema` (*CollectionSchema?*) -
+- `Schema` (*CollectionSchema?*)
 
     The schema definition for the collection. See [CollectionSchema](CollectionSchema.md).
 
-- `ConsistencyLevel` (*ConsistencyLevel*) -
+- `ConsistencyLevel` (*ConsistencyLevel*)
 
     The consistency level to be used by the collection. Defaults to `ConsistencyLevel.Bounded`. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- `ShardsNum` (*int*) -
+- `ShardsNum` (*int*)
 
     The number of shards for the collection to create. Defaults to 1; 0 means the server default.
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     Collection-level properties (e.g. TTL, consistency override, timezone, warmup), applied at creation time.
 
-- `NumPartitions` (*long?*) -
+- `NumPartitions` (*long?*)
 
     The number of default physical partitions, only used in partition-key mode. Must be at least 1 when set.
 
-- `Indexes` (*IReadOnlyList\<IndexParam\>*) -
+- `Indexes` (*IReadOnlyList\<IndexParam\>*)
 
     Optional indexes to create immediately after the collection is created. When set, the collection is also loaded automatically after the indexes are built. See [IndexParam](../Management/IndexParam.md).
 
@@ -95,47 +95,47 @@ await client.CreateCollectionAsync(request);
 
 **PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to create.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `PrimaryFieldName` (*string*) -
+- `PrimaryFieldName` (*string*)
 
     The name of the primary-key field. Defaults to `"id"`.
 
-- `PrimaryFieldType` (*DataType*) -
+- `PrimaryFieldType` (*DataType*)
 
     The data type of the primary-key field: `DataType.Int64` (default) or `DataType.VarChar`. See [DataType](DataType.md).
 
-- `MaxLength` (*int*) -
+- `MaxLength` (*int*)
 
     The maximum length of the primary-key field when `PrimaryFieldType` is `DataType.VarChar`. Defaults to 65535.
 
-- `VectorFieldName` (*string*) -
+- `VectorFieldName` (*string*)
 
     The name of the vector field. Defaults to `"vector"`.
 
-- `Dimension` (*int*) -
+- `Dimension` (*int*)
 
     The dimensionality of the vector field. Must be specified (non-zero).
 
-- `ConsistencyLevel` (*ConsistencyLevel*) -
+- `ConsistencyLevel` (*ConsistencyLevel*)
 
     The consistency level of the collection. Defaults to `ConsistencyLevel.Bounded`. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- `MetricType` (*MetricType*) -
+- `MetricType` (*MetricType*)
 
     The metric type used for the vector index and search. Defaults to `MetricType.Cosine`. See [MetricType](../Vector/MetricType.md).
 
-- `AutoID` (*bool*) -
+- `AutoID` (*bool*)
 
     Whether primary-key values are automatically generated. Defaults to `false`.
 
-- `EnableDynamicFields` (*bool*) -
+- `EnableDynamicFields` (*bool*)
 
     Whether to enable dynamic fields. Defaults to `true`.
 

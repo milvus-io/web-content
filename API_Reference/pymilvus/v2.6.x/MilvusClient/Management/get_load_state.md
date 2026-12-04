@@ -14,17 +14,17 @@ get_load_state(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     The name of a partition.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 

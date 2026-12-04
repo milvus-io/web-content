@@ -22,12 +22,12 @@ has_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
     The name of an existing collection.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

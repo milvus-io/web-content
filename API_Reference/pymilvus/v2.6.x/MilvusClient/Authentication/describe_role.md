@@ -14,15 +14,15 @@ describe_role(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 **[REQUIRED]**
 The name of the role to describe.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC to complete.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request context options.
 
 **RETURN TYPE:**

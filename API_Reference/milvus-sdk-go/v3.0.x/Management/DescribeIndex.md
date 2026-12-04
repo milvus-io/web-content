@@ -52,17 +52,29 @@ type IndexDescription struct {
 
     The current index state. Possible values are:
 
-    - **IndexStateNone** (0) - The index state is unknown.
+    - **IndexStateNone** (0)
 
-    - **Unissued** (1) - The index creation task has been submitted but not yet started.
+        The index state is unknown.
 
-    - **InProgress** (2) - Index building is in progress.
+    - **Unissued** (1)
 
-    - **Finished** (3) - Index building completed successfully.
+        The index creation task has been submitted but not yet started.
 
-    - **Failed** (4) - Index building failed.
+    - **InProgress** (2)
 
-    - **Retry** (5) - Index building is being retried.
+        Index building is in progress.
+
+    - **Finished** (3)
+
+        Index building completed successfully.
+
+    - **Failed** (4)
+
+        Index building failed.
+
+    - **Retry** (5)
+
+        Index building is being retried.
 
 - **PendingIndexRows** (*int64*)
 

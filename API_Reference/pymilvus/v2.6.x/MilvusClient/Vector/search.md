@@ -25,13 +25,13 @@ search(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **data** (*Optional[Union[List[list], list]]*) -
+- **data** (*Optional[Union[List[list], list]]*)
 
     A list of vector embeddings.
 
@@ -41,7 +41,7 @@ search(
 
     This parameter is mutually exclusive with **ids**.
 
-- **ids** (*Optional[Union[List[int], List[str], str, int]]*) -
+- **ids** (*Optional[Union[List[int], List[str], str, int]]*)
 
     A list of primary keys.
 
@@ -51,11 +51,11 @@ search(
 
     This parameter is mutually exclusive with **data**.
 
-- **anns_field** (*str*) -
+- **anns_field** (*str*)
 
     The name of the target vector field of the current search.
 
-- **filter** (*str*) -
+- **filter** (*str*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -63,11 +63,11 @@ search(
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **filter_params** (*dict*) -
+- **filter_params** (*dict*)
 
     If you choose to use placeholders in `filter` as stated in [Filtering Templating](https://milvus.io/docs/filtering-templating.md), then you can specify the actual values for these placeholders as key-value pairs as the value of this parameter.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -77,27 +77,27 @@ search(
 
     In a grouping search, however, `limit` specifies the maximum number of groups to return, rather than individual entities. Each group is formed based on the specified `group_by_field`.
 
-- **output_fields** (*list[str]*) -
+- **output_fields** (*list[str]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **search_params** (*dict*) -
+- **search_params** (*dict*)
 
     The parameter settings specific to this operation.
 
-    - **metric_type** (*str*) -
+    - **metric_type** (*str*)
 
         The metric type applied to this operation. This should be the same as the one used when you index the vector field specified above. 
 
         Possible values are **L2**, **IP**, and **COSINE**.
 
-    - **radius** (float) -
+    - **radius** (float)
 
         Determines the threshold of least similarity. When setting `metric_type` to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-    - **range_filter**  (float) -  
+    - **range_filter**  (float)
 
         Refines the search to vectors within a specific similarity range. When setting `metric_type` to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -107,7 +107,7 @@ search(
 
         During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-    - **params** (dict) -
+    - **params** (dict)
 
         Additional parameters.
 
@@ -117,11 +117,11 @@ search(
 
         </div>
 
-        - **radius** (float) -
+        - **radius** (float)
 
             Determines the threshold of least similarity. When setting `metric_type` to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-        - **range_filter**  (float) -  
+        - **range_filter**  (float)
 
             Refines the search to vectors within a specific similarity range. When setting `metric_type` to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -131,7 +131,7 @@ search(
 
             During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-    - **ignore_growing** (*str*) -
+    - **ignore_growing** (*str*)
 
         This option, when set, instructs the search to exclude data from growing segments. Utilizing this setting can potentially enhance search performance by focusing only on indexed and fully processed data.
 
@@ -149,11 +149,11 @@ search(
 
     This Boolean parameter dictates whether `group_size` should be strictly enforced. When `strict_group_size=True`, the system will attempt to fill each group with exactly `group_size` results, as long as sufficient data exists within each group. If there is an insufficient number of entities in a group, it will return only the available entities, ensuring that groups with adequate data meet the specified `group_size`.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_names** (*list*) -
+- **partition_names** (*list*)
 
     A list of partition names.
 
@@ -161,19 +161,19 @@ search(
 
     This parameter is not applicable to Milvus Lite. For more information on Milvus Lite limits, refer to [Run Milvus Lite](https://milvus.io/docs/milvus_lite.md).
 
-- **ranker** (*[Function](../Collections/Function/Function.md)* | *[FunctionScore](FunctionScore.md)*) -
+- **ranker** (*[Function](../Collections/Function/Function.md)* | *[FunctionScore](FunctionScore.md)*)
 
     The ranker to use for the search.
 
     For details, refer to [Decay Ranker Overview](https://milvus.io/docs/decay-ranker-overview.md) and [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md).
 
-- **highlighter** (*[LexicalHighlighter](Highlighter/LexicalHighlighter.md)* | *[SemanticHighlighter](Highlighter/SemanticHighlighter.md)*) -
+- **highlighter** (*[LexicalHighlighter](Highlighter/LexicalHighlighter.md)* | *[SemanticHighlighter](Highlighter/SemanticHighlighter.md)*)
 
     The highlighter to highlight matched terms in search operations. For details, refer to [Lexical Highlighter](https://milvus.io/docs/text-highlighter.md).
 
-- **kwargs** -
+- **kwargs**
 
-    - **offset** (int) -
+    - **offset** (int)
 
         The number of records to skip in the search result. 
 
@@ -181,7 +181,7 @@ search(
 
         The sum of this value and `limit` should be less than or equal to 16,384. 
 
-    - **round_decimal** (int) -
+    - **round_decimal** (int)
 
         The number of decimal places that Milvus rounds the calculated distances to.
 

@@ -65,9 +65,9 @@ auto request = DescribeIndexRequest()
 
 Returns a [Status](../Client/Status.md), with the DescribeIndexResponse output parameter populated with the index descriptions that match the request.
 
-- **response** (*DescribeIndexResponse*) -
+- **response** (*DescribeIndexResponse*)
 
-    - **Descs** (*const std::vector<IndexDesc>&*) -
+    - **Descs** (*const std::vector<IndexDesc>&*)
 
         Get index description.
         See [IndexDesc](IndexDesc.md).

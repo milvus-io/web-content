@@ -8,13 +8,13 @@ func (c *Client) Upsert(ctx context.Context, option UpsertOption, callOptions ..
 
 **PARAMETERS:**
 
-- **collName** (*string*) -
+- **collName** (*string*)
 
     **[REQUIRED]**
 
     The name of the target collection.
 
-- **rows** (*...any*) -
+- **rows** (*...any*)
 
     **[REQUIRED]**
 

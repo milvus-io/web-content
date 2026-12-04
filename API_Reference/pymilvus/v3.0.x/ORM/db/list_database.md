@@ -21,7 +21,7 @@ list_database(
 
 **PARAMETERS:**
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 

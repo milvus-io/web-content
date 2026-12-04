@@ -20,19 +20,19 @@ await milvusClient.getFlushAllState({
 
 **PARAMETERS:**
 
-- **flush_all_ts** (*number*) -
+- **flush_all_ts** (*number*)
 The flush-all timestamp. Optional and deprecated.
 
-- **flush_all_tss** (*Record\<string, number\>*) -
+- **flush_all_tss** (*Record\<string, number\>*)
 A map of database names to flush-all timestamps. Optional.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 The name of the database. Optional and deprecated.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 An optional duration of time in milliseconds to allow for the RPC. If it is set to undefined, the client keeps waiting until the server responds or an error occurs. Default is undefined.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 An optional, caller-supplied ID for request tracking and log or trace correlation. The SDK sends it as the `client-request-id` gRPC metadata header and never generates one. Use a unique value per request, such as a UUID. A value in OpenTelemetry trace-ID form (32 lowercase hexadecimal characters) is also used by client telemetry as a trace ID.
 
 **RETURNS:**
@@ -50,21 +50,21 @@ This method returns a promise that resolves to a **GetFlushAllStateResponse** ob
 
 **PARAMETERS:**
 
-- **flushed** (*boolean*) -
+- **flushed** (*boolean*)
 Whether the flush-all operation identified by the supplied timestamps has fully completed. It is **true** when every channel reaches the requested flush timestamp, otherwise **false**.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -59,10 +59,21 @@ let request = UpsertRequest::builder()
 
     **METHODS:**
 
-    - `new()` - Creates a value initialized with its SDK defaults.
-    - `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field name.
-    - `op_type(value)` / `set_op_type(value)` / `get_op_type()` - Sets or returns the operation type.
-    - `path(value)` / `set_path(value)` / `get_path()` - Sets or returns the replacement path.
+    - `new()`
+
+        Creates a value initialized with its SDK defaults.
+
+    - `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+        Sets or returns the field name.
+
+    - `op_type(value)` / `set_op_type(value)` / `get_op_type()`
+
+        Sets or returns the operation type.
+
+    - `path(value)` / `set_path(value)` / `get_path()`
+
+        Sets or returns the replacement path.
 
     **FieldPartialUpdateOpType**
 
@@ -126,39 +137,39 @@ DmlResponse
 
 **METHODS:**
 
-- `ids()` (*&Ids*) -
+- `ids()` (*&Ids*)
 
     The primary keys assigned to the mutated rows. See [Ids](Ids.md).
 
-- `succeeded_indices()` (*&[u32]*) -
+- `succeeded_indices()` (*&[u32]*)
 
     The row indices that succeeded.
 
-- `failed_indices()` (*&[u32]*) -
+- `failed_indices()` (*&[u32]*)
 
     The row indices that failed.
 
-- `is_acknowledged()` (*bool*) -
+- `is_acknowledged()` (*bool*)
 
     Whether the mutation was acknowledged by the server.
 
-- `insert_count()` (*i64*) -
+- `insert_count()` (*i64*)
 
     The number of rows inserted.
 
-- `delete_count()` (*i64*) -
+- `delete_count()` (*i64*)
 
     The number of rows deleted.
 
-- `upsert_count()` (*i64*) -
+- `upsert_count()` (*i64*)
 
     The number of rows upserted.
 
-- `timestamp()` (*u64*) -
+- `timestamp()` (*u64*)
 
     The mutation timestamp.
 
-- `cost()` (*i64*) -
+- `cost()` (*i64*)
 
     The execution cost reported by the server.
 

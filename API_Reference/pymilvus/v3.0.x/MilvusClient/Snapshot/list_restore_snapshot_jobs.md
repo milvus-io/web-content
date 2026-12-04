@@ -15,13 +15,13 @@ list_restore_snapshot_jobs(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 An optional collection name to filter restore jobs. If empty, all restore jobs are listed.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 An optional database name to filter restore jobs. If empty, the default database is used.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 An optional duration of time in seconds to allow for the RPC.
 
 **RETURN TYPE:**
@@ -48,39 +48,39 @@ A list of RestoreSnapshotJobInfo objects, each containing restore job informatio
 
 **PARAMETERS:**
 
-- **job_id** (*int*) -
+- **job_id** (*int*)
 
     The restore job ID.
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 
     The snapshot name being restored.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The target database name.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The target collection name.
 
-- **state** (*str*) -
+- **state** (*str*)
 
     Current state. Possible values: *RestoreSnapshotNone*, *RestoreSnapshotPending*, *RestoreSnapshotExecuting*, *RestoreSnapshotCompleted*, *RestoreSnapshotFailed*.
 
-- **progress** (*int*) -
+- **progress** (*int*)
 
     Progress percentage (0-100).
 
-- **reason** (*str*) -
+- **reason** (*str*)
 
     Error reason if the job failed.
 
-- **start_time** (*int*) -
+- **start_time** (*int*)
 
     Start timestamp in milliseconds.
 
-- **time_cost** (*int*) -
+- **time_cost** (*int*)
 
     Time cost in milliseconds.
 

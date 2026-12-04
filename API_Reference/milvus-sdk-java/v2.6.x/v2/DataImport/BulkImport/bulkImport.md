@@ -25,30 +25,30 @@ MilvusImportRequest.builder()
 
 **PARAMETERS:**
 
-- **apiKey** (*String*) -
+- **apiKey** (*String*)
 Milvus authentication in `username:password` form.
 
-- **dbName** (*String*) -
+- **dbName** (*String*)
 Default: `default`
 Target database name.
 
-- **collectionName** (*String*) -
+- **collectionName** (*String*)
 Target collection name.
 
-- **partitionName** (*String*) -
+- **partitionName** (*String*)
 Default: `default`
 Target partition name when the collection does not use a partition key.
 
-- **files** (*List<List<String>>*) -
+- **files** (*List<List<String>>*)
 Files or file groups stored in the bucket accessible to Milvus.
 
-- **options** (*Map<String, Object>*) -
+- **options** (*Map<String, Object>*)
 Additional import options passed to the server.
 
-- **rlsPrincipal** (*String*) -
+- **rlsPrincipal** (*String*)
 The name of the RLS principal the import runs as. Required for imports against an RLS-enabled collection unless `skipRls` is set.
 
-- **skipRls** (*Boolean*) -
+- **skipRls** (*Boolean*)
 Whether the import explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
 **RETURN TYPE:**

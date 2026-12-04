@@ -17,31 +17,31 @@ public sealed class SearchAggregation
 
 **PARAMETERS:**
 
-- `Fields` (*IList\<string\>*) -
+- `Fields` (*IList\<string\>*)
 
     The group-by field names. At least one is required. Entries are added via the collection-initializer syntax `Fields = { ... }`.
 
-- `Size` (*long*) -
+- `Size` (*long*)
 
     The number of buckets to return.
 
-- `Metrics` (*IDictionary\<string, AggregationMetricSpec\>*) -
+- `Metrics` (*IDictionary\<string, AggregationMetricSpec\>*)
 
     Metric aggregations keyed by alias. Entries are added via the collection-initializer syntax `Metrics = { ... }`.
 
-- `Order` (*IList\<AggregationOrder\>*) -
+- `Order` (*IList\<AggregationOrder\>*)
 
     Ordering rules for the returned buckets; a key can be a metric alias, `_count`, or `_key`. Entries are added via the collection-initializer syntax `Order = { ... }`.
 
-- `TopHits` (*AggregationTopHits?*) -
+- `TopHits` (*AggregationTopHits?*)
 
     Top-hit documents returned per bucket.
 
-- `SubAggregation` (*SearchAggregation?*) -
+- `SubAggregation` (*SearchAggregation?*)
 
     A nested sub-aggregation (up to four levels).
 
-- `SearchSize` (*long*) -
+- `SearchSize` (*long*)
 
     The candidate buckets searched at this level; `0` means `Size`.
 
@@ -118,11 +118,11 @@ public sealed class AggregationMetricSpec
 
 **PARAMETERS:**
 
-- `Op` (*AggregationMetricOp*) -
+- `Op` (*AggregationMetricOp*)
 
     The aggregation operator.
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The aggregated field name.
 
@@ -141,15 +141,15 @@ public sealed class AggregationOrder
 
 **PARAMETERS:**
 
-- `Key` (*string*) -
+- `Key` (*string*)
 
     A metric alias, `_count`, or `_key`.
 
-- `Direction` (*AggregationDirection*) -
+- `Direction` (*AggregationDirection*)
 
     The sort direction.
 
-- `NullFirst` (*bool*) -
+- `NullFirst` (*bool*)
 
     Whether buckets with a null key sort first. Defaults to `false`.
 
@@ -167,11 +167,11 @@ public sealed class AggregationTopHits
 
 **PARAMETERS:**
 
-- `Size` (*long*) -
+- `Size` (*long*)
 
     The number of hits to return per bucket.
 
-- `Sort` (*IList\<AggregationSort\>*) -
+- `Sort` (*IList\<AggregationSort\>*)
 
     Optional sort rules for the top hits. Entries are added via the collection-initializer syntax `Sort = { ... }`.
 
@@ -190,15 +190,15 @@ public sealed class AggregationSort
 
 **PARAMETERS:**
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The field used to sort top hits.
 
-- `Direction` (*AggregationDirection*) -
+- `Direction` (*AggregationDirection*)
 
     The sort direction.
 
-- `NullFirst` (*bool*) -
+- `NullFirst` (*bool*)
 
     Whether hits with a null field value sort first. Defaults to `false`.
 

@@ -20,15 +20,15 @@ await client.AlterAliasAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the alias should point to.
 
-- `Alias` (*string*) -
+- `Alias` (*string*)
 
     The name of the alias to alter.
 

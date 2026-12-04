@@ -17,23 +17,23 @@ public sealed class RunningRequestNodeResult
 
 **PARAMETERS:**
 
-- `NodeId` (*long*) -
+- `NodeId` (*long*)
 
     The node id of the proxy.
 
-- `ErrorCode` (*int*) -
+- `ErrorCode` (*int*)
 
     The error code of the proxy's answer; 0 means the proxy answered.
 
-- `Reason` (*string*) -
+- `Reason` (*string*)
 
     The error message when the proxy did not answer.
 
-- `Unimplemented` (*bool*) -
+- `Unimplemented` (*bool*)
 
     Whether the proxy is too old to serve the call, as during a rolling upgrade. Such a proxy holds no listable requests.
 
-- `IsSuccess` (*bool*) -
+- `IsSuccess` (*bool*)
 
     Whether the proxy answered the call.
 

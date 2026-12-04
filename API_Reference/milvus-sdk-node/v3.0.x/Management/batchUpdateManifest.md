@@ -20,35 +20,35 @@ await milvusClient.batchUpdateManifest({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **items** (*BatchUpdateManifestItem[]*) -
+- **items** (*BatchUpdateManifestItem[]*)
 
     **[REQUIRED]**
 
     The segments whose manifest versions to publish. Each item has the following members:
 
-    - **segment_id** (*number* | *string*) -
+    - **segment_id** (*number* | *string*)
 
         The segment ID. Pass int64 values as decimal strings when they exceed JavaScript's safe integer range.
 
-    - **manifest_version** (*number* | *string*) -
+    - **manifest_version** (*number* | *string*)
 
         The manifest version to publish.
 
-- **field_names** (*string[]*) -
+- **field_names** (*string[]*)
 
     The field names to publish manifests for. Optional.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the collection. Defaults to the client's active database.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
@@ -68,15 +68,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -12,7 +12,7 @@ list_resource_groups(
 
 **PARAMETERS:**
 
-- **timeout** (*float* | *None*) - 
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -26,7 +26,9 @@ A list of resource group names.
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

@@ -95,11 +95,11 @@ CompactResponse
 
 **METHODS:**
 
-- `compaction_id()` (*i64*) -
+- `compaction_id()` (*i64*)
 
     The ID of the compaction action.
 
-- `plan_count()` (*i64*) -
+- `plan_count()` (*i64*)
 
     The number of compaction plans produced.
 

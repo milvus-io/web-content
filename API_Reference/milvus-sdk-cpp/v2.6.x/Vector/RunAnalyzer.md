@@ -87,37 +87,37 @@ auto request = RunAnalyzerRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the RunAnalyzerResponse carries the analyzer results for the input texts.
 
-- **response** (*RunAnalyzerResponse*) -
+- **response** (*RunAnalyzerResponse*)
 
-    - **Results** (*const std::vector<AnalyzerResult>&*) -
+    - **Results** (*const std::vector<AnalyzerResult>&*)
 
         Get results of analyzer. The following members belong to `AnalyzerResults`.
 
-        - **Tokens** (*const std::vector<AnalyzerToken>&*) -
+        - **Tokens** (*const std::vector<AnalyzerToken>&*)
 
             Get tokens of the analyzer result. Each entry is an `AnalyzerToken` with the following members.
 
-            - **token_** (*std::string*) -
+            - **token_** (*std::string*)
 
                 The token string, such as a word or sub-word.
 
-            - **start_offset_** (*int64_t*) -
+            - **start_offset_** (*int64_t*)
 
                 Byte offset in the original text where the token starts.
 
-            - **end_offset_** (*int64_t*) -
+            - **end_offset_** (*int64_t*)
 
                 Byte offset in the original text where the token ends.
 
-            - **position_** (*int64_t*) -
+            - **position_** (*int64_t*)
 
                 Position index of the token in the token sequence.
 
-            - **position_length_** (*int64_t*) -
+            - **position_length_** (*int64_t*)
 
                 Number of positions the token spans. This is usually 1.
 
-            - **hash_** (*uint32_t*) -
+            - **hash_** (*uint32_t*)
 
                 32-bit hash of the token string.
 

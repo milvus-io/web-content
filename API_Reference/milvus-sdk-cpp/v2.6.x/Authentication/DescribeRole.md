@@ -38,45 +38,45 @@ auto request = DescribeRoleRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded; on success, the output DescribeRoleResponse carries the role's details, including its name, description, and the privilege grants assigned to it.
 
-- **response** (*DescribeRoleResponse*) -
+- **response** (*DescribeRoleResponse*)
 
-    - **Desc** (*const RoleDesc&*) -
+    - **Desc** (*const RoleDesc&*)
 
         Get role description. The following members belong to `RoleDesc`.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Get name of the role.
 
-        - **Description** (*const std::string&*) -
+        - **Description** (*const std::string&*)
 
             Description of the role, can be empty.
 
-        - **GrantItems** (*const std::vector<GrantItem>&*) -
+        - **GrantItems** (*const std::vector<GrantItem>&*)
 
             List of privilege grants assigned to this role. Each entry is a `GrantItem` plain struct with the following fields.
 
-            - **object_type_** (*std::string*) -
+            - **object_type_** (*std::string*)
 
                 privilege type.
 
-            - **object_name_** (*std::string*) -
+            - **object_name_** (*std::string*)
 
                 privilege name.
 
-            - **db_name_** (*std::string*) -
+            - **db_name_** (*std::string*)
 
                 in which database take effect.
 
-            - **role_name_** (*std::string*) -
+            - **role_name_** (*std::string*)
 
                 grant to which role.
 
-            - **privilege_** (*std::string*) -
+            - **privilege_** (*std::string*)
 
                 privilege.
 
-            - **grantor_name_** (*std::string*) -
+            - **grantor_name_** (*std::string*)
 
                 grantor name.
 

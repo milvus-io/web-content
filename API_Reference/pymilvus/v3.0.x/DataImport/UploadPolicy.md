@@ -30,7 +30,7 @@ class UploadPolicy(str, Enum):
 
 ## Methods
 
-- **should_skip()** -
+- **should_skip()**
 
     Determines whether the upload of an object should be skipped based on this policy and the given file attributes.
 

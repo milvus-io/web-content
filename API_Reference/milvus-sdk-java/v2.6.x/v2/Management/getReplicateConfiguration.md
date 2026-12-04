@@ -14,39 +14,39 @@ public GetReplicateConfigurationResp getReplicateConfiguration()
 
 A **GetReplicateConfigurationResp** object that contains the current replication configuration.
 
-- `getReplicateConfiguration()` (*ReplicateConfiguration*) -
+- `getReplicateConfiguration()` (*ReplicateConfiguration*)
 
     The current replication configuration. It has the following getters:
 
-    - `getClusters()` (*List\<MilvusCluster\>*) -
+    - `getClusters()` (*List\<MilvusCluster\>*)
 
         The Milvus clusters in the replication topology. Each **MilvusCluster** object has the following getters:
 
-        - `getClusterId()` (*String*) -
+        - `getClusterId()` (*String*)
 
             The ID of the cluster.
 
-        - `getUri()` (*String*) -
+        - `getUri()` (*String*)
 
             The URI of the cluster.
 
-        - `getToken()` (*String*) -
+        - `getToken()` (*String*)
 
             The access token of the cluster.
 
-        - `getPchannels()` (*List\<String\>*) -
+        - `getPchannels()` (*List\<String\>*)
 
             The physical channels of the cluster.
 
-    - `getCrossClusterTopologies()` (*List\<CrossClusterTopology\>*) -
+    - `getCrossClusterTopologies()` (*List\<CrossClusterTopology\>*)
 
         The cross-cluster topologies. Each **CrossClusterTopology** object has the following getters:
 
-        - `getSourceClusterId()` (*String*) -
+        - `getSourceClusterId()` (*String*)
 
             The ID of the source cluster.
 
-        - `getTargetClusterId()` (*String*) -
+        - `getTargetClusterId()` (*String*)
 
             The ID of the target cluster.
 

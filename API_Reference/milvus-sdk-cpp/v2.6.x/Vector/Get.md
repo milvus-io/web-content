@@ -111,41 +111,41 @@ auto request = GetRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded, and on success populates the response with the fetched records.
 
-- **response** (*GetResponse*) -
+- **response** (*GetResponse*)
 
-    - **Results** (*const QueryResults&*) -
+    - **Results** (*const QueryResults&*)
 
         Get result of query operation. The following members belong to `QueryResults`.
 
-        - **OutputField** (*FieldDataPtr*) -
+        - **OutputField** (*FieldDataPtr*)
 
             Get an output field by name.
             See [FieldData](FieldData.md).
 
-        - **OutputFields** (*const std::vector<FieldDataPtr>&*) -
+        - **OutputFields** (*const std::vector<FieldDataPtr>&*)
 
             Get all output fields data.
             See [FieldData](FieldData.md).
 
-        - **OutputFieldNames** (*const std::set<std::string>&*) -
+        - **OutputFieldNames** (*const std::set<std::string>&*)
 
             Get output field names specified by query().
 
-        - **OutputRows** (*Status*) -
+        - **OutputRows** (*Status*)
 
             Get all output rows.
             See [Status](../Client/Status.md).
 
-        - **OutputRow** (*Status*) -
+        - **OutputRow** (*Status*)
 
             Get row data. Throw exception if the i is out of bound.
             See [Status](../Client/Status.md).
 
-        - **GetRowCount** (*uint64_t*) -
+        - **GetRowCount** (*uint64_t*)
 
             Get row count of the result. Return the value of count(*) when you query with count(*).
 
-    - **SessionTs** (*uint64_t*) -
+    - **SessionTs** (*uint64_t*)
 
 Field payloads are instances of [FieldData](FieldData.md).
 

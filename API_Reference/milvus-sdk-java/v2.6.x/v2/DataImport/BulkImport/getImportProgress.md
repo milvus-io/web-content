@@ -19,10 +19,10 @@ MilvusDescribeImportRequest.builder()
 
 **PARAMETERS:**
 
-- **apiKey** (*String*) -
+- **apiKey** (*String*)
 Milvus authentication in `username:password` form.
 
-- **jobId** (*String*) -
+- **jobId** (*String*)
 Identifier of the import job to inspect.
 
 **RETURN TYPE:**

@@ -14,13 +14,13 @@ drop_database(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database to drop.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -34,7 +34,9 @@ drop_database(
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

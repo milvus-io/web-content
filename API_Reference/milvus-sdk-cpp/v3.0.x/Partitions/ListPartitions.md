@@ -38,33 +38,33 @@ auto request = ListPartitionsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The list of partitions and their brief information are carried in the response object.
 
-- **response** (*ListPartitionsResponse*) -
+- **response** (*ListPartitionsResponse*)
 
-    - **PartitionInfos** (*const std::vector<PartitionInfo>&*) -
+    - **PartitionInfos** (*const std::vector<PartitionInfo>&*)
 
         Get information of partitions. Each entry is a `PartitionInfo` with the following members.
 
-        - **Name** (*std::string*) -
+        - **Name** (*std::string*)
 
             Name of this partition.
 
-        - **Id** (*int64_t*) -
+        - **Id** (*int64_t*)
 
             Internal ID of this partition.
 
-        - **CreatedUtcTimestamp** (*uint64_t*) -
+        - **CreatedUtcTimestamp** (*uint64_t*)
 
             UTC timestamp calculated by created_timestamp.
 
-        - **InMemoryPercentage** (*int64_t*) -
+        - **InMemoryPercentage** (*int64_t*)
 
             **Deprecated.** Always returns `0`. Use `GetLoadState()` for the load state.
 
-        - **Loaded** (*bool*) -
+        - **Loaded** (*bool*)
 
             **Deprecated.** Always returns `false`. Use `GetLoadState()` for the load state.
 
-    - **PartitionsNames** (*const std::vector<std::string>&*) -
+    - **PartitionsNames** (*const std::vector<std::string>&*)
 
         Get partition names.
 

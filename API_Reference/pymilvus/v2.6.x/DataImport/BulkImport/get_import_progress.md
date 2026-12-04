@@ -36,49 +36,49 @@ get_import_progress(
 
 **PARAMETERS:**
 
-- **url** (*str*) -
+- **url** (*str*)
 **[REQUIRED]**
 
     The Milvus server endpoint, such as `http://localhost:19530`.
 
-- **job_id** (*str*) -
+- **job_id** (*str*)
 **[REQUIRED]**
 The ID of the import job to inspect.
 
-- **cluster_id** (*str*) -
+- **cluster_id** (*str*)
 Default: `""`
 The ID of a Milvus instance on Zilliz Cloud.
 
-- **project_id** (*str*) -
+- **project_id** (*str*)
 Default: `""`
 The ID of the project on Zilliz Cloud, for project databases.
 
-- **region_id** (*str*) -
+- **region_id** (*str*)
 Default: `""`
 The ID of the region on Zilliz Cloud, for project databases.
 
-- **api_key** (*str*) -
+- **api_key** (*str*)
 Default: `""`
 
     The Milvus authentication token, such as `root:Milvus`.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 Default: `""`
 The database name sent in the `DB-Name` header for role-based access control.
 
-- **verify** (*Optional[Union[bool, str]]*) -
+- **verify** (*Optional[Union[bool, str]]*)
 Default: `True`
 The TLS verification setting. Use `True` to verify with the default trust store or provide a CA certificate path.
 
-- **cert** (*Optional[Union[str, tuple]]*) -
+- **cert** (*Optional[Union[str, tuple]]*)
 Default: `None`
 The client certificate path, or a certificate and private-key pair for mutual TLS.
 
-- **headers** (*Optional[Dict[str, str]]*) -
+- **headers** (*Optional[Dict[str, str]]*)
 Default: `None`
 Extra HTTP headers merged into the request; a caller's value overrides the SDK default for the same name.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional options forwarded to the HTTP request.
 
 **RETURN TYPE:**

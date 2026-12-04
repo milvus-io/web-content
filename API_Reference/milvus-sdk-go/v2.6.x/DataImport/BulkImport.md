@@ -24,10 +24,10 @@ resp, err := bulkwriter.BulkImport(ctx, option)
 
 **PARAMETERS:**
 
-- **ctx** (*context.Context*) -
+- **ctx** (*context.Context*)
 The context for cancellation and deadlines. The HTTP request inherits this context, so canceling it aborts the in-flight call.
 
-- **option** (*BulkImportOption*) -
+- **option** (*BulkImportOption*)
 The fully populated import option created with `NewBulkImportOption()` for self-hosted Milvus or `NewCloudBulkImportOption()` for Zilliz Cloud. Required.
 
 ```go
@@ -45,34 +45,34 @@ type BulkImportOption struct {
 }
 ```
 
-- **URL** (*string*) -
+- **URL** (*string*)
 The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the function appends `/v2/vectordb/jobs/import/create` automatically.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 The name of the target collection. Required.
 
-- **Files** (*[][]string*) -
+- **Files** (*[][]string*)
 The list of file paths to import. Each inner slice represents a batch of files that will be imported together. Used with `NewBulkImportOption()`. Optional for cloud imports.
 
-- **PartitionName** (*string*) -
+- **PartitionName** (*string*)
 The target partition within the collection. Optional; if omitted, data lands in the default partition.
 
-- **APIKey** (*string*) -
+- **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
 
-- **ObjectURL** (*string*) -
+- **ObjectURL** (*string*)
 The S3 or compatible object URL for cloud imports. Used with `NewCloudBulkImportOption()`. Optional.
 
-- **ClusterID** (*string*) -
+- **ClusterID** (*string*)
 The Zilliz Cloud cluster ID. Used with `NewCloudBulkImportOption()`. Optional.
 
-- **AccessKey** (*string*) -
+- **AccessKey** (*string*)
 The access key for the object store. Optional.
 
-- **SecretKey** (*string*) -
+- **SecretKey** (*string*)
 The secret key for the object store. Optional.
 
-- **Options** (*map[string]string*) -
+- **Options** (*map[string]string*)
 Extra key-value parameters forwarded to the import API. Use `WithOption()` to add entries.
 
 **BUILDER METHODS:**
@@ -113,13 +113,13 @@ type BulkImportResponse struct {
 
 **PARAMETERS:**
 
-- **Status** (*int*) -
+- **Status** (*int*)
 Inherited from `ResponseBase`. A value of `0` indicates success; any other value indicates an error.
 
-- **Message** (*string*) -
+- **Message** (*string*)
 Inherited from `ResponseBase`. Human-readable error description when `Status` is non-zero.
 
-- **Data.JobID** (*string*) -
+- **Data.JobID** (*string*)
 The unique identifier assigned to the submitted bulk import job. Pass this to `GetImportProgress()` to track completion.
 
 **METHODS:**

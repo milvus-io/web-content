@@ -39,79 +39,79 @@ DescribeCollectionReq.builder()
 
 A **DescribeCollectionResp** object that contains detailed information about the specified collection.
 
-- `getCollectionName()` (*String*) -
+- `getCollectionName()` (*String*)
 
     The name of the current collection.
 
-- `getCollectionID()` (*Long*) -
+- `getCollectionID()` (*Long*)
 
     The ID of the collection.
 
-- `getDatabaseName()` (*String*) -
+- `getDatabaseName()` (*String*)
 
     The name of the database to which the current collection belongs.
 
-- `getDescription()` (*String*) -
+- `getDescription()` (*String*)
 
     The description of the current collection.
 
-- `getNumOfPartitions()` (*Long*) -
+- `getNumOfPartitions()` (*Long*)
 
     The number of partitions in the current collection.
 
-- `getFieldNames()` (*List\<String\>*) -
+- `getFieldNames()` (*List\<String\>*)
 
     A list of fields in the current collection.
 
-- `getVectorFieldNames()` (*List\<String\>*) -
+- `getVectorFieldNames()` (*List\<String\>*)
 
     The names of the vector fields.
 
-- `getPrimaryFieldName()` (*String*) -
+- `getPrimaryFieldName()` (*String*)
 
     The name of the primary field.
 
-- `getEnableDynamicField()` (*Boolean*) -
+- `getEnableDynamicField()` (*Boolean*)
 
     Whether to use the reserved JSON field **&#36;meta** to save non-schema-defined fields and their values as key-value pairs.
 
-- `getAutoID()` (*Boolean*) -
+- `getAutoID()` (*Boolean*)
 
     Whether Milvus automatically generates the primary key for the collection.
 
-- `getCollectionSchema()` (*CreateCollectionReq.CollectionSchema*) -
+- `getCollectionSchema()` (*CreateCollectionReq.CollectionSchema*)
 
     The scheme of the collection. See [CollectionSchema](CollectionSchema/CollectionSchema.md).
 
-- `getCreateTime()` (*Long*) -
+- `getCreateTime()` (*Long*)
 
     The time when the collection was created.
 
-- `getCreateUtcTime()` (*Long*) -
+- `getCreateUtcTime()` (*Long*)
 
     The time when the collection was created in UTC.
 
-- `getConsistencyLevel()` (*ConsistencyLevel*) -
+- `getConsistencyLevel()` (*ConsistencyLevel*)
 
     The consistency level of the collection. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- `getUpdateTimestamp()` (*Long*) -
+- `getUpdateTimestamp()` (*Long*)
 
     The timestamp of the last metadata update of the collection. Available in v2.6.25 or later.
 
-- `getConsistencyLevelName()` (*String*) -
+- `getConsistencyLevelName()` (*String*)
 
     The name of the consistency level of the collection. Available in v2.6.25 or later.
 
-- `getAliases()` (*List\<String\>*) -
+- `getAliases()` (*List\<String\>*)
 
     A list of aliases of the collection. Available in v2.6.25 or later.
 
-- `getShardsNum()` (*Integer*) -
+- `getShardsNum()` (*Integer*)
 
     The number of shards in the collection.
 
-- `getProperties()` (*Map<String, String>*) -
+- `getProperties()` (*Map<String, String>*)
 
     The properties of the current collection.
 

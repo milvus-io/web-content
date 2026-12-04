@@ -101,20 +101,61 @@ pub struct IndexDesc
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `index_name(value)` / `set_index_name(value)` / `get_index_name()` - Sets or returns the index name.
-- `index_id(value)` / `set_index_id(value)` / `get_index_id()` - Sets or returns the index ID.
-- `field_name(value)` / `set_field_name(value)` / `get_field_name()` - Sets or returns the field name.
-- `index_type(value)` / `set_index_type(value)` / `get_index_type()` - Sets or returns the index type.
-- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()` - Sets or returns the metric type.
-- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()` - Sets or returns the extra params.
-- `indexed_rows(value)` / `set_indexed_rows(value)` / `get_indexed_rows()` - Sets or returns the indexed rows.
-- `total_rows(value)` / `set_total_rows(value)` / `get_total_rows()` - Sets or returns the total rows.
-- `pending_rows(value)` / `set_pending_rows(value)` / `get_pending_rows()` - Sets or returns the pending rows.
-- `state(value)` / `set_state(value)` / `get_state()` - Sets or returns the build state.
-- `failure_reason(value)` / `set_failure_reason(value)` / `get_failure_reason()` - Sets or returns the failure reason.
-- `min_version(value)` / `set_min_version(value)` / `get_min_version()` - Sets or returns the minimum version.
-- `max_version(value)` / `set_max_version(value)` / `get_max_version()` - Sets or returns the maximum version.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `index_name(value)` / `set_index_name(value)` / `get_index_name()`
+
+    Sets or returns the index name.
+
+- `index_id(value)` / `set_index_id(value)` / `get_index_id()`
+
+    Sets or returns the index ID.
+
+- `field_name(value)` / `set_field_name(value)` / `get_field_name()`
+
+    Sets or returns the field name.
+
+- `index_type(value)` / `set_index_type(value)` / `get_index_type()`
+
+    Sets or returns the index type.
+
+- `metric_type(value)` / `set_metric_type(value)` / `get_metric_type()`
+
+    Sets or returns the metric type.
+
+- `extra_params(value)` / `set_extra_params(value)` / `get_extra_params()`
+
+    Sets or returns the extra params.
+
+- `indexed_rows(value)` / `set_indexed_rows(value)` / `get_indexed_rows()`
+
+    Sets or returns the indexed rows.
+
+- `total_rows(value)` / `set_total_rows(value)` / `get_total_rows()`
+
+    Sets or returns the total rows.
+
+- `pending_rows(value)` / `set_pending_rows(value)` / `get_pending_rows()`
+
+    Sets or returns the pending rows.
+
+- `state(value)` / `set_state(value)` / `get_state()`
+
+    Sets or returns the build state.
+
+- `failure_reason(value)` / `set_failure_reason(value)` / `get_failure_reason()`
+
+    Sets or returns the failure reason.
+
+- `min_version(value)` / `set_min_version(value)` / `get_min_version()`
+
+    Sets or returns the minimum version.
+
+- `max_version(value)` / `set_max_version(value)` / `get_max_version()`
+
+    Sets or returns the maximum version.
 
 ## Example
 

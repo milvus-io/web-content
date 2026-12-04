@@ -20,15 +20,15 @@ await client.AlterDatabasePropertiesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database.
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     The properties to set or update on the database. Entries are added via the collection-initializer syntax `Properties = { ... }`.
 
-- `DeleteKeys` (*IReadOnlyList\<string\>?*) -
+- `DeleteKeys` (*IReadOnlyList\<string\>?*)
 
     The names of the properties to remove from the database.
 

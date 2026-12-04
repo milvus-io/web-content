@@ -14,17 +14,17 @@ get_collection_stats(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
-- **\&ast;\&ast;kwargs** -
+- **\&ast;\&ast;kwargs**
 
     Additional keyword arguments for future extensibility.
 

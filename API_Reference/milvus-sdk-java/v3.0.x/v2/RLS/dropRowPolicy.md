@@ -19,17 +19,17 @@ dropRowPolicy(DropRowPolicyReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection the row policy belongs to.
 
-- `policyName(String policyName)` -
+- `policyName(String policyName)`
 
     **[REQUIRED]**
 

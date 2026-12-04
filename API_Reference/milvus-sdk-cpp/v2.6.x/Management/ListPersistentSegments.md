@@ -38,47 +38,47 @@ auto request = ListPersistentSegmentsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListPersistentSegmentsResponse carries the persisted segment information.
 
-- **response** (*ListPersistentSegmentsResponse*) -
+- **response** (*ListPersistentSegmentsResponse*)
 
-    - **Result** (*const std::vector<SegmentInfo>&*) -
+    - **Result** (*const std::vector<SegmentInfo>&*)
 
         Get information of segments. Each entry is a `SegmentInfo` with the following members.
 
-        - **CollectionID** (*int64_t*) -
+        - **CollectionID** (*int64_t*)
 
             The collection id which this segment belongs to.
 
-        - **PartitionID** (*int64_t*) -
+        - **PartitionID** (*int64_t*)
 
             The partition id which this segment belongs to.
 
-        - **SegmentID** (*int64_t*) -
+        - **SegmentID** (*int64_t*)
 
             ID of the segment.
 
-        - **RowCount** (*int64_t*) -
+        - **RowCount** (*int64_t*)
 
             Row count of the segment.
 
-        - **State** (*SegmentState*) -
+        - **State** (*SegmentState*)
 
             Current state of the segment.
             See [SegmentState](SegmentState.md).
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             The collection name which this segment belongs to.
 
-        - **Level** (*SegmentLevel*) -
+        - **Level** (*SegmentLevel*)
 
             Level of the segment.
             See [SegmentLevel](SegmentLevel.md).
 
-        - **StorageVersion** (*int64_t*) -
+        - **StorageVersion** (*int64_t*)
 
             Storage version of the segment.
 
-        - **IsSorted** (*bool*) -
+        - **IsSorted** (*bool*)
 
             Whether the segment is sorted.
 

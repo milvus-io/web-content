@@ -24,35 +24,35 @@ runAnalyzer(RunAnalyzerReq.builder()
 
 **BUILDER METHODS:**
 
-- `texts(List<String> texts)` -
+- `texts(List<String> texts)`
 
     A list of text strings to analyze.
 
-- `analyzerParams(Map<String, Object> analyzerParams)` -
+- `analyzerParams(Map<String, Object> analyzerParams)`
 
     A map of analyzer parameters.
 
-- `withDetail(Boolean withDetail)` -
+- `withDetail(Boolean withDetail)`
 
     Whether to include detailed token information.
 
-- `withHash(Boolean withHash)` -
+- `withHash(Boolean withHash)`
 
     Whether to include hash values in the output.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `fieldName(String fieldName)` -
+- `fieldName(String fieldName)`
 
     The name of the target field.
 
-- `analyzerNames(List<String> analyzerNames)` -
+- `analyzerNames(List<String> analyzerNames)`
 
     A list of analyzer names to use.
 
@@ -64,35 +64,35 @@ runAnalyzer(RunAnalyzerReq.builder()
 
 A **RunAnalyzerResp** object that contains the analyzer output.
 
-- `getResults()` (*List\<AnalyzerResult\>*) -
+- `getResults()` (*List\<AnalyzerResult\>*)
 
     The analysis results for the input texts. Each **AnalyzerResult** has the following getters:
 
-    - `getTokens()` (*List\<AnalyzerToken\>*) -
+    - `getTokens()` (*List\<AnalyzerToken\>*)
 
         The tokens produced by the analyzer. Each **AnalyzerToken** has the following getters:
 
-        - `getToken()` (*String*) -
+        - `getToken()` (*String*)
 
             The token text.
 
-        - `getStartOffset()` (*Long*) -
+        - `getStartOffset()` (*Long*)
 
             The start offset of the token in the input text.
 
-        - `getEndOffset()` (*Long*) -
+        - `getEndOffset()` (*Long*)
 
             The end offset of the token in the input text.
 
-        - `getPosition()` (*Long*) -
+        - `getPosition()` (*Long*)
 
             The position of the token in the token sequence.
 
-        - `getPositionLength()` (*Long*) -
+        - `getPositionLength()` (*Long*)
 
             The number of positions the token spans.
 
-        - `getHash()` (*Long*) -
+        - `getHash()` (*Long*)
 
             The hash value of the token.
 

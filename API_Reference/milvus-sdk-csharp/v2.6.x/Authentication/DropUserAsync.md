@@ -19,7 +19,7 @@ await client.DropUserAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to drop.
 

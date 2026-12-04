@@ -17,11 +17,11 @@ await milvusClient.getImportState({
 
 **PARAMETERS:**
 
-- **task** (*number*) -
+- **task** (*number*)
 
     **[REQUIRED]** The ID of the import task returned by `bulkInsert()`.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC.
 
@@ -47,35 +47,35 @@ This method returns a promise that resolves to a **GetImportStateResponse** obje
 
 **PARAMETERS:**
 
-- **state** (*[ImportState](ImportState.md)*) -
+- **state** (*[ImportState](ImportState.md)*)
 
     The current state of the import task. Possible values include **ImportPending**, **ImportStarted**, **ImportPersisted**, **ImportCompleted**, **ImportFailed**, and **ImportFailedAndCleaned**.
 
-- **row_count** (*number*) -
+- **row_count** (*number*)
 
     The number of rows that have been imported or parsed.
 
-- **id_list** (*number[]*) -
+- **id_list** (*number[]*)
 
     A list of auto-generated IDs if the primary key uses autoID.
 
-- **infos** (*KeyValuePair[]*) -
+- **infos** (*KeyValuePair[]*)
 
     Additional information about the import task, such as progress, file path, or failure reason.
 
-- **id** (*number*) -
+- **id** (*number*)
 
     The ID of the import task.
 
-- **collection_id** (*number*) -
+- **collection_id** (*number*)
 
     The collection ID associated with the import task.
 
-- **segment_ids** (*number[]*) -
+- **segment_ids** (*number[]*)
 
     Segment IDs created by the import task.
 
-- **create_ts** (*number*) -
+- **create_ts** (*number*)
 
     The timestamp when the import task was created.
 
@@ -83,15 +83,15 @@ This method returns a promise that resolves to a **GetImportStateResponse** obje
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

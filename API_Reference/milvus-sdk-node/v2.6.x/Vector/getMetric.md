@@ -17,13 +17,13 @@ await milvusClient.getMetric({
 
 **PARAMETERS:**
 
-- **request** (*object*) -
+- **request** (*object*)
 
     **[REQUIRED]**
 
     An object containing `metric_type` which can be `"system_info"`, `"system_statistics"`, or `"system_log"`.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -43,25 +43,25 @@ This method returns a promise that resolves to a **GetMetricsResponse** object.
 
 **PARAMETERS:**
 
-- **response** (*any*) -
+- **response** (*any*)
 The metrics payload returned by the targeted component. The shape depends on the requested **metric_type** (for example, **system_info**, **system_statistics**, **system_log**); parse this value as JSON.
 
-- **component_name** (*string*) -
+- **component_name** (*string*)
 The component that produced the metrics (for example, **rootcoord**, **querynode**, **datanode**).
 
 - **status** (*ResStatus*)
 
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

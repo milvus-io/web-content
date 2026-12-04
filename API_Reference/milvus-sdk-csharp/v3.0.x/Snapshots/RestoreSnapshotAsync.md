@@ -21,23 +21,23 @@ RestoreSnapshotResp result = await client.RestoreSnapshotAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot to restore.
 
-- `SourceCollectionName` (*string*) -
+- `SourceCollectionName` (*string*)
 
     The name of the source collection the snapshot belongs to.
 
-- `TargetCollectionName` (*string*) -
+- `TargetCollectionName` (*string*)
 
     The name of the target collection to restore into.
 
-- `SourceDbName` (*string?*) -
+- `SourceDbName` (*string?*)
 
     An optional database name of the source collection. When empty, the client's currently selected database is used.
 
-- `TargetDbName` (*string?*) -
+- `TargetDbName` (*string?*)
 
     An optional database name of the target collection. When empty, the client's currently selected database is used.
 
@@ -49,7 +49,7 @@ RestoreSnapshotResp result = await client.RestoreSnapshotAsync(request);
 
 A **RestoreSnapshotResp** object.
 
-- **JobId** (*long*) -
+- **JobId** (*long*)
 
     The restore job ID, which can be passed to `GetRestoreSnapshotStateAsync()` to poll progress.
 

@@ -36,19 +36,19 @@ GetCompactionPlansResponse
 
 **METHODS:**
 
-- `state()` (*CompactionStateCode*) -
+- `state()` (*CompactionStateCode*)
 
     The state of the compaction action. See [CompactionStateCode](CompactionStateCode.md).
 
-- `merges()` (*&[CompactionMerge]*) -
+- `merges()` (*&[CompactionMerge]*)
 
     The compaction merge plans produced by the action.
 
-    - `get_source_segment_ids()` (*&[i64]*) -
+    - `get_source_segment_ids()` (*&[i64]*)
 
         The IDs of the source segments being merged.
 
-    - `get_target_segment_id()` (*i64*) -
+    - `get_target_segment_id()` (*i64*)
 
         The ID of the target segment produced by the merge.
 

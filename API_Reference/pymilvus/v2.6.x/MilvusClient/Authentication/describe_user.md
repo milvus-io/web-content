@@ -14,15 +14,15 @@ describe_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 **[REQUIRED]**
 Name of the user account to describe.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 Maximum time, in seconds, to wait for the RPC to complete.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 Additional request context options.
 
 **RETURN TYPE:**
@@ -33,13 +33,13 @@ Additional request context options.
 
 Dictionary with `user_name`, `roles`, and `description`. Returns an empty dictionary when the user is not found.
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 Name of the described user account.
 
-- **roles** (*list[str]*) -
+- **roles** (*list[str]*)
 Roles assigned to the user account.
 
-- **description** (*str*) -
+- **description** (*str*)
 Description stored for the user account.
 
 **EXCEPTIONS:**

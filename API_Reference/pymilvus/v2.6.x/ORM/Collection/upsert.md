@@ -29,7 +29,7 @@ upsert(
 
 **PARAMETERS:**
 
-- **data** (*list* | *dict* | *pandas.DataFrame*) -
+- **data** (*list* | *dict* | *pandas.DataFrame*)
 
     **[REQUIRED]**
 
@@ -89,7 +89,7 @@ upsert(
         data = {"id": 15, "vector": [0.3,0.1,-0.2,-0.6,-0.7]},
         ```
 
-- **partition_name** (*string* | *None*) -
+- **partition_name** (*string* | *None*)
 
     The name of a partition in the current collection. 
 
@@ -99,11 +99,11 @@ upsert(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **partial_update** (*bool*) -
+    - **partial_update** (*bool*)
 
         Whether this is a partial update operation. When set to **True**, only the specified fields are updated while the other fields remain unchanged. The value defaults to **False**.
 

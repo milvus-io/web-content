@@ -24,43 +24,43 @@ createRowPolicy(CreateRowPolicyReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection to create the row policy for.
 
-- `policyName(String policyName)` -
+- `policyName(String policyName)`
 
     **[REQUIRED]**
 
     The name of the row policy to create.
 
-- `policyType(RowPolicyType policyType)` -
+- `policyType(RowPolicyType policyType)`
 
     **[REQUIRED]**
 
     The type of the row policy: permissive or restrictive. See [RowPolicyType](RowPolicyType.md).
 
-- `actions(List<RowPolicyAction> actions)` -
+- `actions(List<RowPolicyAction> actions)`
 
     **[REQUIRED]**
 
     The actions governed by the policy. See [RowPolicyAction](RowPolicyAction.md).
 
-- `usingExpr(String usingExpr)` -
+- `usingExpr(String usingExpr)`
 
     The expression used to filter the rows visible to a principal. Defaults to an empty string.
 
-- `checkExpr(String checkExpr)` -
+- `checkExpr(String checkExpr)`
 
     The expression used to validate the rows written by a principal. Defaults to an empty string.
 
-- `description(String description)` -
+- `description(String description)`
 
     The policy description. Defaults to an empty string.
 

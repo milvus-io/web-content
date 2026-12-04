@@ -67,15 +67,15 @@ A dictionary that contains detailed information about the specified collection.
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the current collection.
 
-- **auto_id** (*bool*) -
+- **auto_id** (*bool*)
 
     Whether Milvus automatically generates the primary key for the collection.
 
-- **num_shards** (*int*) -
+- **num_shards** (*int*)
 
     The number of shards the current collection has.
 

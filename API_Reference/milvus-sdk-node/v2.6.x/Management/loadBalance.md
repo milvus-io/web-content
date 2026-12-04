@@ -21,29 +21,29 @@ await milvusClient.loadBalance({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     The name of the collection to balance. Optional.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection. Optional.
 
-- **src_nodeID** (*number*) -
+- **src_nodeID** (*number*)
 
     **[REQUIRED]**
 
     The ID of the source query node to balance.
 
-- **dst_nodeIDs** (*number[]*) -
+- **dst_nodeIDs** (*number[]*)
 
     The IDs of the destination query nodes. Optional.
 
-- **sealed_segmentIDs** (*number[]*) -
+- **sealed_segmentIDs** (*number[]*)
 
     The IDs of sealed segments to balance. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -55,15 +55,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

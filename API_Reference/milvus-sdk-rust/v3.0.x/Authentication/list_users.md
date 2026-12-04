@@ -32,7 +32,7 @@ ListUsersResponse
 
 **METHODS:**
 
-- `usernames()` (*&[String]*) -
+- `usernames()` (*&[String]*)
 
     The names of the users.
 

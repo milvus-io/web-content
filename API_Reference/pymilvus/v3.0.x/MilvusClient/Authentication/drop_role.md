@@ -15,17 +15,17 @@ drop_role(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role to drop.
 
-- **force_drop** (*bool*) -
+- **force_drop** (*bool*)
 
     Whether to forcefully drop the role even if it has privileges or users assigned. Defaults to **False**.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

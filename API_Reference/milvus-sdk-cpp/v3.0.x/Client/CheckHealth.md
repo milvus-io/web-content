@@ -22,17 +22,17 @@ This request has no builder methods.
 
 Returns a status indicating whether the operation succeeded; the response carries the health flag and, if unhealthy, the reasons.
 
-- **response** (*CheckHealthResponse*) -
+- **response** (*CheckHealthResponse*)
 
-    - **IsHealthy** (*bool*) -
+    - **IsHealthy** (*bool*)
 
         Get whether the Milvus server is healthy.
 
-    - **Reasons** (*const std::vector<std::string>&*) -
+    - **Reasons** (*const std::vector<std::string>&*)
 
         Get the reasons why the Milvus server is unhealthy.
 
-    - **QuotaStates** (*const std::vector<std::string>&*) -
+    - **QuotaStates** (*const std::vector<std::string>&*)
 
         Get the quota states that prevent the Milvus server from providing service.
 

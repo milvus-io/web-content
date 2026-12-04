@@ -48,17 +48,49 @@ pub struct Function
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` / `set_name(value)` / `get_name()` - Sets or returns the function name.
-- `description(value)` / `set_description(value)` / `get_description()` - Sets or returns the description.
-- `function_type(value)` / `set_function_type(value)` / `get_function_type()` - Sets or returns the function type.
-- `input_fields(values)` / `set_input_fields(values)` / `get_input_fields()` - Sets or returns the input fields.
-- `output_fields(values)` / `set_output_fields(values)` / `get_output_fields()` - Sets or returns the output fields.
-- `get_id()` - Returns the function ID.
-- `params(value)` / `set_params(value)` / `get_params()` - Sets or returns the function parameters.
-- `add_input_field(value)` - Adds one input field.
-- `add_output_field(value)` - Adds one output field.
-- `param(key, value)` - Sets one function parameter.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    Sets or returns the function name.
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    Sets or returns the description.
+
+- `function_type(value)` / `set_function_type(value)` / `get_function_type()`
+
+    Sets or returns the function type.
+
+- `input_fields(values)` / `set_input_fields(values)` / `get_input_fields()`
+
+    Sets or returns the input fields.
+
+- `output_fields(values)` / `set_output_fields(values)` / `get_output_fields()`
+
+    Sets or returns the output fields.
+
+- `get_id()`
+
+    Returns the function ID.
+
+- `params(value)` / `set_params(value)` / `get_params()`
+
+    Sets or returns the function parameters.
+
+- `add_input_field(value)`
+
+    Adds one input field.
+
+- `add_output_field(value)`
+
+    Adds one output field.
+
+- `param(key, value)`
+
+    Sets one function parameter.
 
 ## Related types
 

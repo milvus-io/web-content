@@ -19,7 +19,7 @@ DescribeResourceGroupResp response = await client.DescribeResourceGroupAsync(req
 
 **REQUEST PARAMETERS:**
 
-- `ResourceGroupName` (*string*) -
+- `ResourceGroupName` (*string*)
 
     The name of the resource group to describe.
 
@@ -45,67 +45,67 @@ DescribeResourceGroupResp
 
 **PARAMETERS:**
 
-- **Name** (*string*) -
+- **Name** (*string*)
 
     The name of the resource group.
 
-- **Capacity** (*int*) -
+- **Capacity** (*int*)
 
     The number of query nodes in the resource group.
 
-- **NumAvailableNode** (*int*) -
+- **NumAvailableNode** (*int*)
 
     The number of available query nodes in the resource group.
 
-- **NumLoadedReplica** (*IReadOnlyDictionary\<string, int\>*) -
+- **NumLoadedReplica** (*IReadOnlyDictionary\<string, int\>*)
 
     The number of loaded replicas per collection in the resource group.
 
-- **NumOutgoingNode** (*IReadOnlyDictionary\<string, int\>*) -
+- **NumOutgoingNode** (*IReadOnlyDictionary\<string, int\>*)
 
     The number of nodes outgoing to other resource groups, keyed by collection name.
 
-- **NumIncomingNode** (*IReadOnlyDictionary\<string, int\>*) -
+- **NumIncomingNode** (*IReadOnlyDictionary\<string, int\>*)
 
     The number of nodes incoming from other resource groups, keyed by collection name.
 
-- **Config** (*ResourceGroupConfigData*) -
+- **Config** (*ResourceGroupConfigData*)
 
     The configuration of the resource group, in the same shape as [ResourceGroupConfig](ResourceGroupConfig.md).
 
-    - **RequestsNodeNum** (*int?*) -
+    - **RequestsNodeNum** (*int?*)
 
         The requested number of query nodes for the resource group.
 
-    - **LimitsNodeNum** (*int?*) -
+    - **LimitsNodeNum** (*int?*)
 
         The maximum number of query nodes for the resource group.
 
-    - **TransferFrom** (*IReadOnlyList\<string\>*) -
+    - **TransferFrom** (*IReadOnlyList\<string\>*)
 
         The names of the resource groups that can have nodes transferred from.
 
-    - **TransferTo** (*IReadOnlyList\<string\>*) -
+    - **TransferTo** (*IReadOnlyList\<string\>*)
 
         The names of the resource groups that can have nodes transferred to.
 
-    - **NodeFilterLabels** (*IReadOnlyList\<KeyValuePair\<string, string\>\>*) -
+    - **NodeFilterLabels** (*IReadOnlyList\<KeyValuePair\<string, string\>\>*)
 
         The node filter labels used to match query nodes for the resource group.
 
-- **Nodes** (*IReadOnlyList\<NodeInfoData\>*) -
+- **Nodes** (*IReadOnlyList\<NodeInfoData\>*)
 
     The query nodes in the resource group.
 
-    - **NodeId** (*long*) -
+    - **NodeId** (*long*)
 
         The ID of the query node.
 
-    - **Address** (*string*) -
+    - **Address** (*string*)
 
         The address of the query node.
 
-    - **Hostname** (*string*) -
+    - **Hostname** (*string*)
 
         The hostname of the query node.
 

@@ -38,9 +38,9 @@ auto request = milvus::ListRefreshExternalCollectionJobsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The refresh job list is carried in the response object.
 
-- **response** (*ListRefreshExternalCollectionJobsResponse*) -
+- **response** (*ListRefreshExternalCollectionJobsResponse*)
 
-    - **Jobs** (*const std::vector<RefreshExternalCollectionJobInfo>&*) -
+    - **Jobs** (*const std::vector<RefreshExternalCollectionJobInfo>&*)
 
         Get the refresh jobs. Each entry is a `RefreshExternalCollectionJobInfo` with the members documented on its own page.
         See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).

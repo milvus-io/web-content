@@ -12,11 +12,11 @@ StructFieldSchema(
 
 **PARAMETERS:**
 
-- **nullable** (*bool*) -
+- **nullable** (*bool*)
 Default: `False`
 The flag that allows the struct field to contain null values.
 
-- **description** (*str*) -
+- **description** (*str*)
 Default: `""`
 The description of the struct field.
 

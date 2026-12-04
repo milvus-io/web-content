@@ -8,13 +8,33 @@ pub struct ModelRerank
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` - Sets the name and returns the updated value.
-- `provider(value)` - Sets the model provider and returns the updated value.
-- `queries(value)` - Sets the queries and returns the updated value.
-- `endpoint(value)` - Sets the model endpoint and returns the updated value.
-- `max_client_batch_size(value)` - Sets the maximum client batch size and returns the updated value.
-- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)`
+
+    Sets the name and returns the updated value.
+
+- `provider(value)`
+
+    Sets the model provider and returns the updated value.
+
+- `queries(value)`
+
+    Sets the queries and returns the updated value.
+
+- `endpoint(value)`
+
+    Sets the model endpoint and returns the updated value.
+
+- `max_client_batch_size(value)`
+
+    Sets the maximum client batch size and returns the updated value.
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    Sets or returns the underlying function.
 
 ## Example
 

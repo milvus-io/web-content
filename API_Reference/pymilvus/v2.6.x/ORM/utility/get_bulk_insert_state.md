@@ -23,12 +23,12 @@ get_bulk_insert_state(
 
 **PARAMETERS:**
 
-- **task_id** (*int*) -
+- **task_id** (*int*)
 **[REQUIRED]**
 
     A task ID returned by the do_bulk_insert() function.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

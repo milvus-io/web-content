@@ -20,15 +20,15 @@ FlushResp result = await client.FlushAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionNames` (*IReadOnlyList\<string\>*) -
+- `CollectionNames` (*IReadOnlyList\<string\>*)
 
     The names of the collections to flush.
 
-- `WaitFlushedMs` (*long*) -
+- `WaitFlushedMs` (*long*)
 
     The maximum time in milliseconds to wait for the flush to complete. When zero (default), the flush waits forever until all segments are flushed. When greater than zero and the deadline elapses before all segments are flushed, `FlushAsync` throws `TimeoutException`.
 
@@ -51,23 +51,23 @@ FlushResp
 
 **PARAMETERS:**
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The database that contains the flushed collections.
 
-- **CollSegIDs** (*IReadOnlyDictionary\<string, IReadOnlyList\<long\>\>*) -
+- **CollSegIDs** (*IReadOnlyDictionary\<string, IReadOnlyList\<long\>\>*)
 
     The segment IDs per collection.
 
-- **FlushCollSegIDs** (*IReadOnlyDictionary\<string, IReadOnlyList\<long\>\>*) -
+- **FlushCollSegIDs** (*IReadOnlyDictionary\<string, IReadOnlyList\<long\>\>*)
 
     The set of segments actually flushed by this flush, per collection.
 
-- **CollSealTimes** (*IReadOnlyDictionary\<string, long\>*) -
+- **CollSealTimes** (*IReadOnlyDictionary\<string, long\>*)
 
     The physical seal time per collection, used by backup tooling.
 
-- **CollFlushTs** (*IReadOnlyDictionary\<string, ulong\>*) -
+- **CollFlushTs** (*IReadOnlyDictionary\<string, ulong\>*)
 
     The hybrid timestamp per collection, used to poll the flush state.
 

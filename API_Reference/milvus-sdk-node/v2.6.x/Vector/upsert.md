@@ -30,47 +30,47 @@ await milvusClient.upsert({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the existing collection.
 
-- **data** ([RowData](RowData.md)[]) -
+- **data** ([RowData](RowData.md)[])
 
     **[REQUIRED]**
 
     The entities to insert or update. Each object uses collection field names as keys.
 
-- **fields_data** (*[RowData](RowData.md)[]*) -
+- **fields_data** (*[RowData](RowData.md)[]*)
 
     An alias of **data**. Provide either **data** or **fields_data**, not both.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The database containing the collection.
 
-- **hash_keys** (*number[]*) -
+- **hash_keys** (*number[]*)
 
     Hash values generated from primary keys. Leave this unset unless the deployment requires explicit hash keys.
 
-- **partial_update** (*boolean*) -
+- **partial_update** (*boolean*)
 
     Default: `false`
 
     Whether to update only the fields included in each entity. Supplying field_ops also enables partial-update request handling.
 
-- **field_ops** (*FieldPartialUpdateOp[]*) -
+- **field_ops** (*FieldPartialUpdateOp[]*)
 
     The partial-update operations to apply to array fields. Each entry identifies one collection field and its operation.
 
-    - **field_name** (*string*) -
+    - **field_name** (*string*)
 
         **[REQUIRED]**
 
         The name of the array field to update.
 
-    - **op** (*FieldPartialUpdateOpType | 'REPLACE' | 'ARRAY_APPEND' | 'ARRAY_REMOVE'*) -
+    - **op** (*FieldPartialUpdateOpType | 'REPLACE' | 'ARRAY_APPEND' | 'ARRAY_REMOVE'*)
 
         **[REQUIRED]**
 
@@ -78,19 +78,19 @@ await milvusClient.upsert({
 
         Constraints: Use REPLACE, ARRAY_APPEND, or ARRAY_REMOVE.
 
-- **partition_name** (*string*) -
+- **partition_name** (*string*)
 
     The partition into which the entities are upserted.
 
-- **transformers** (*[InsertTransformers](InsertTransformers.md)*) -
+- **transformers** (*[InsertTransformers](InsertTransformers.md)*)
 
     Custom transformers for special vector data types such as BFloat16Vector and Float16Vector. See [InsertTransformers](InsertTransformers.md).
 
-- **skip_check_schema** (*boolean*) -
+- **skip_check_schema** (*boolean*)
 
     Whether to skip the schema check before the upsert.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The RPC timeout in milliseconds. When omitted, the client waits until the operation completes or fails.
 
@@ -116,35 +116,35 @@ This method returns a promise that resolves to a **MutationResult** object, incl
 
 **PARAMETERS:**
 
-- **succ_index** (*number[]*) -
+- **succ_index** (*number[]*)
 
     The zero-based positions in the input data of rows that were successfully upserted.
 
-- **err_index** (*number[]*) -
+- **err_index** (*number[]*)
 
     The zero-based positions of rows that were rejected. When all rows succeed, this list is empty.
 
-- **acknowledged** (*boolean*) -
+- **acknowledged** (*boolean*)
 
     Whether the write was acknowledged by Milvus.
 
-- **insert_cnt** (*string*) -
+- **insert_cnt** (*string*)
 
     The number of rows inserted, formatted as a string.
 
-- **delete_cnt** (*string*) -
+- **delete_cnt** (*string*)
 
     The number of rows deleted by this operation. For `upsert()` this remains **"0"**.
 
-- **upsert_cnt** (*string*) -
+- **upsert_cnt** (*string*)
 
     The number of rows upserted by this operation.
 
-- **timestamp** (*string*) -
+- **timestamp** (*string*)
 
     The hybrid timestamp at which the write became visible. Use this value for time-travel queries.
 
-- **IDs** (*[StringArrayId](StringArrayId.md)* | *[NumberArrayId](NumberArrayId.md)*) -
+- **IDs** (*[StringArrayId](StringArrayId.md)* | *[NumberArrayId](NumberArrayId.md)*)
 
     The primary keys assigned to the upserted rows.
 
@@ -152,15 +152,15 @@ This method returns a promise that resolves to a **MutationResult** object, incl
 
     A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

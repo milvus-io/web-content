@@ -65,54 +65,54 @@ auto request = OptimizeRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded: in synchronous mode it carries the final optimization outcome, and in asynchronous mode it is OK once the task has started (task progress and the final result are obtained from the OptimizeTask output parameter).
 
-- **response** (*OptimizeTaskPtr*) -
+- **response** (*OptimizeTaskPtr*)
 
-    - **GetResult** (*Status*) -
+    - **GetResult** (*Status*)
 
         Wait for task result. Timeout zero means wait forever.
         See [Status](../Client/Status.md).
 
-        - **StatusText** (*const std::string&*) -
+        - **StatusText** (*const std::string&*)
 
             Get status text.
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             Get collection name.
 
-        - **CompactionID** (*int64_t*) -
+        - **CompactionID** (*int64_t*)
 
             Get compaction ID.
 
-        - **TargetSize** (*const std::string&*) -
+        - **TargetSize** (*const std::string&*)
 
             Get normalized target size.
 
-        - **ProgressHistory** (*const std::vector<std::string>&*) -
+        - **ProgressHistory** (*const std::vector<std::string>&*)
 
             Get progress history.
 
-    - **Cancel** (*bool*) -
+    - **Cancel** (*bool*)
 
         Cancel the task cooperatively.
 
-    - **IsDone** (*bool*) -
+    - **IsDone** (*bool*)
 
         Whether the task is done.
 
-    - **IsCancelled** (*bool*) -
+    - **IsCancelled** (*bool*)
 
         Whether the task is cancelled.
 
-    - **CurrentProgress** (*std::string*) -
+    - **CurrentProgress** (*std::string*)
 
         Current progress message.
 
-    - **ProgressHistory** (*std::vector<std::string>*) -
+    - **ProgressHistory** (*std::vector<std::string>*)
 
         Progress message history.
 
-    - **TaskStatus** (*Status*) -
+    - **TaskStatus** (*Status*)
 
         Final task status if done, otherwise OK.
         See [Status](../Client/Status.md).

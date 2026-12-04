@@ -16,7 +16,7 @@ This is a class method. You should call this method like this: `MilvusClient.cre
 
 **PARAMETERS:**
 
-- **kwargs** -
+- **kwargs**
 
     - **auto_id** (*bool*)
 

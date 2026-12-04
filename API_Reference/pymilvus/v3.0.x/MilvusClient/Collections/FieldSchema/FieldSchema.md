@@ -15,19 +15,19 @@ FieldSchema(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 **[REQUIRED]**
 Name of the field.
 
-- **dtype** ([DataType](../DataType.md)) -
+- **dtype** ([DataType](../DataType.md))
 **[REQUIRED]**
 Data type of the field.
 
-- **description** (*str*) -
+- **description** (*str*)
 Default: `""`
 Description of the field.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 Additional field options.
 
 **RETURN TYPE:**

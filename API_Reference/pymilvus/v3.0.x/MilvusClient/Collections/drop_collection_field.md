@@ -17,23 +17,23 @@ drop_collection_field(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The field name to remove. Provide this when you identify the field by name.
 
-- **field_id** (*int*) -
+- **field_id** (*int*)
 
     The field ID to remove. Use this when your workflow tracks schema by field ID.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout for this operation in seconds.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Additional request options passed to the underlying RPC.
 

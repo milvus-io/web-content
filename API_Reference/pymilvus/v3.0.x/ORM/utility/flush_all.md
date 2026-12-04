@@ -22,7 +22,7 @@ flush_all(
 
 **PARAMETERS:**
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

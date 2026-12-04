@@ -16,23 +16,23 @@ create_user(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 **[REQUIRED]**
 The name of the user account to create.
 
-- **password** (*str*) -
+- **password** (*str*)
 **[REQUIRED]**
 The password for the new user account.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC to complete.
 
-- **description** (*Optional[str]*) -
+- **description** (*Optional[str]*)
 Default: `None`
 The optional description of the user account.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request context options.
 
 **RETURN TYPE:**

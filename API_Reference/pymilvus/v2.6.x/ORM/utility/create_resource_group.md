@@ -33,7 +33,7 @@ create_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
@@ -41,7 +41,7 @@ create_resource_group(
 
     Setting this to the name of an existing resource group results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
@@ -55,7 +55,7 @@ create_resource_group(
 
     Optional parameters. Currently, you can set **config** to specify the configuration of the resource group.
 
-    - **config** (*[ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)*) -
+    - **config** (*[ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)*)
 
         A [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md) object that represents the configuration of the resource group.
 

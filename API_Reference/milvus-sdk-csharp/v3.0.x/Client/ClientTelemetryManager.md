@@ -23,49 +23,49 @@ public sealed class ClientTelemetryManager : IDisposable
 
 **PARAMETERS:**
 
-- `Operations` (*static readonly IReadOnlyList\<string\>*) -
+- `Operations` (*static readonly IReadOnlyList\<string\>*)
 
     The logical operations recorded by the telemetry manager, matching the Java/C++/Rust SDKs: `Insert`, `Delete`, `Upsert`, `Search`, `HybridSearch`, `Query` and `RunAnalyzer`.
 
-- `Config` (*TelemetryConfig*) -
+- `Config` (*TelemetryConfig*)
 
     The telemetry configuration in effect. See [TelemetryConfig](TelemetryConfig.md).
 
-- `ClientId` (*string*) -
+- `ClientId` (*string*)
 
     The client id reported to the server.
 
-- `IsReady` (*bool*) -
+- `IsReady` (*bool*)
 
     Whether the telemetry manager is ready (the heartbeat loop has started).
 
-- `IsSupported` (*bool*) -
+- `IsSupported` (*bool*)
 
     Whether the server supports the telemetry heartbeat protocol. `false` once an `UNIMPLEMENTED` response is observed.
 
-- `ConfigHash` (*string?*) -
+- `ConfigHash` (*string?*)
 
     The config hash reported to the server (a SHA-256 digest over the persistent commands), or `null` before any persistent command has been applied.
 
-- `LastHeartbeatError` (*string?*) -
+- `LastHeartbeatError` (*string?*)
 
     The error of the last heartbeat, or `null` when the last heartbeat succeeded.
 
 **METHODS:**
 
-- `RecentErrors(int maxCount = 100)` -
+- `RecentErrors(int maxCount = 100)`
 
     Returns the most recent telemetry errors, newest first.
 
-- `MetricsSnapshots()` -
+- `MetricsSnapshots()`
 
     Returns the retained metrics snapshots (one per heartbeat window), newest first, bounded to one hour of history.
 
-- `RegisterCommandHandler(string commandType, Func<ClientTelemetryCommand, ClientTelemetryCommandReply> handler)` -
+- `RegisterCommandHandler(string commandType, Func<ClientTelemetryCommand, ClientTelemetryCommandReply> handler)`
 
     Registers a handler for a server-pushed command type. The handler receives the command and returns a reply that is delivered on the next heartbeat. A handler registered for a built-in type (`push_config`, `collection_metrics`, `show_errors`, `show_latency_history`, `get_config`) overrides the built-in behavior.
 
-- `Dispose()` -
+- `Dispose()`
 
     Stops the heartbeat loop and releases the manager. Idempotent; the owning client also disposes it.
 
@@ -87,27 +87,27 @@ public sealed class TelemetrySnapshot
 
 **PARAMETERS:**
 
-- `Operation` (*string*) -
+- `Operation` (*string*)
 
     The logical operation, e.g. `"Search"`.
 
-- `WindowStart` (*DateTimeOffset*) -
+- `WindowStart` (*DateTimeOffset*)
 
     The start of the window this snapshot covers.
 
-- `WindowEnd` (*DateTimeOffset*) -
+- `WindowEnd` (*DateTimeOffset*)
 
     The end of the window this snapshot covers.
 
-- `Global` (*MetricsInfo*) -
+- `Global` (*MetricsInfo*)
 
     The operation's metrics aggregated across all collections. See [MetricsInfo](MetricsInfo.md).
 
-- `CollectionMetrics` (*IReadOnlyDictionary\<string, MetricsInfo\>*) -
+- `CollectionMetrics` (*IReadOnlyDictionary\<string, MetricsInfo\>*)
 
     The operation's metrics per collection, keyed by collection name. See [MetricsInfo](MetricsInfo.md).
 
-- `GlobalLatencySamplesMicros` (*IReadOnlyList\<double\>*) -
+- `GlobalLatencySamplesMicros` (*IReadOnlyList\<double\>*)
 
     The raw global-bucket latency samples (microseconds) retained by this snapshot's ring, used to compute an exact aggregate p99 across windows.
 
@@ -128,23 +128,23 @@ public sealed class TelemetryError
 
 **PARAMETERS:**
 
-- `Timestamp` (*DateTimeOffset*) -
+- `Timestamp` (*DateTimeOffset*)
 
     When the error was observed.
 
-- `Operation` (*string*) -
+- `Operation` (*string*)
 
     The logical operation that failed.
 
-- `Collection` (*string?*) -
+- `Collection` (*string?*)
 
     The collection the failed operation targeted, when known.
 
-- `ErrorMessage` (*string*) -
+- `ErrorMessage` (*string*)
 
     The error message.
 
-- `RequestId` (*string?*) -
+- `RequestId` (*string?*)
 
     An optional client request id.
 
@@ -166,27 +166,27 @@ public sealed class ClientTelemetryCommand
 
 **PARAMETERS:**
 
-- `CommandId` (*string*) -
+- `CommandId` (*string*)
 
     The command id.
 
-- `CommandType` (*string*) -
+- `CommandType` (*string*)
 
     The command type (e.g. `"push_config"`, `"show_errors"`).
 
-- `Payload` (*byte[]*) -
+- `Payload` (*byte[]*)
 
     The command payload (typically a JSON document).
 
-- `CreateTime` (*long*) -
+- `CreateTime` (*long*)
 
     The server creation timestamp of the command.
 
-- `Persistent` (*bool*) -
+- `Persistent` (*bool*)
 
     Whether the command is persistent (affects the config hash).
 
-- `TargetScope` (*string?*) -
+- `TargetScope` (*string?*)
 
     The target scope of the command.
 
@@ -207,19 +207,19 @@ public sealed class ClientTelemetryCommandReply
 
 **PARAMETERS:**
 
-- `CommandId` (*string*) -
+- `CommandId` (*string*)
 
     The id of the command being replied to.
 
-- `Success` (*bool*) -
+- `Success` (*bool*)
 
     Whether the command was handled successfully.
 
-- `ErrorMessage` (*string*) -
+- `ErrorMessage` (*string*)
 
     The error message when `Success` is `false`.
 
-- `Payload` (*byte[]?*) -
+- `Payload` (*byte[]?*)
 
     The reply payload (typically a JSON document).
 

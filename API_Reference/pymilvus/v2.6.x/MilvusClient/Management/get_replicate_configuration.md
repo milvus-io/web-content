@@ -13,11 +13,11 @@ get_replicate_configuration(
 
 **PARAMETERS:**
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request arguments.
 
 **RETURN TYPE:**

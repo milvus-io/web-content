@@ -21,13 +21,13 @@ manager = VolumeManager(
 
 **PARAMETERS:**
 
-- **cloud_endpoint** (*str*) -
+- **cloud_endpoint** (*str*)
 
     **[REQUIRED]**
 
     The fixed cloud endpoint URL. For international regions, use `https://api.cloud.zilliz.com`; for regions in China, use `https://api.cloud.zilliz.com.cn`.
 
-- **api_key** (*str*) -
+- **api_key** (*str*)
 
     **[REQUIRED]**
 
@@ -43,86 +43,86 @@ A **VolumeManager** object.
 
 ## Methods
 
-- **create_volume()** -
+- **create_volume()**
 
     Creates a volume under the specified project and region.
 
     **PARAMETERS:**
 
-    - **project_id** (*str*) -
+    - **project_id** (*str*)
 
         **[REQUIRED]**
 
         The ID of the project.
 
-    - **region_id** (*str*) -
+    - **region_id** (*str*)
 
         **[REQUIRED]**
 
         The ID of the region.
 
-    - **volume_name** (*str*) -
+    - **volume_name** (*str*)
 
         **[REQUIRED]**
 
         The name of the volume.
 
-    - **volume_type** (*str*) -
+    - **volume_type** (*str*)
 
         The type of the volume. Possible values are **MANAGED** or **EXTERNAL**. The value defaults to **MANAGED** when not set.
 
-    - **storage_integration_id** (*str*) -
+    - **storage_integration_id** (*str*)
 
         The storage integration ID, required for the **EXTERNAL** volume type.
 
-    - **path** (*str*) -
+    - **path** (*str*)
 
         The storage path for the **EXTERNAL** volume type. If not set, the value defaults to the storage integration root directory. If set, the path must end with `/`.
 
-- **delete_volume()** -
+- **delete_volume()**
 
     Deletes a volume.
 
     **PARAMETERS:**
 
-    - **volume_name** (*str*) -
+    - **volume_name** (*str*)
 
         **[REQUIRED]**
 
         The name of the volume to delete.
 
-- **describe_volume()** -
+- **describe_volume()**
 
     Gets detailed information about a specific volume.
 
     **PARAMETERS:**
 
-    - **volume_name** (*str*) -
+    - **volume_name** (*str*)
 
         **[REQUIRED]**
 
         The name of the volume to describe.
 
-- **list_volumes()** -
+- **list_volumes()**
 
     Queries the list of volumes under a specified project in pages.
 
     **PARAMETERS:**
 
-    - **project_id** (*str*) -
+    - **project_id** (*str*)
 
         **[REQUIRED]**
 
         The ID of the project.
 
-    - **current_page** (*int*) -
+    - **current_page** (*int*)
 
         The current page. The value defaults to **1**.
 
-    - **page_size** (*int*) -
+    - **page_size** (*int*)
 
         The size of each page. The value defaults to **10**.
 
-    - **volume_type** (*str*) -
+    - **volume_type** (*str*)
 
         A filter by volume type. Possible values are **MANAGED** or **EXTERNAL**.

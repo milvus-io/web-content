@@ -20,11 +20,11 @@ ListGrantsForRoleResp resp = await client.ListGrantsForRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role whose grants to list.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     The database to list the role's grants in. When empty, the server resolves the `default` database.
 
@@ -43,31 +43,31 @@ ListGrantsForRoleResp
 
 **PARAMETERS:**
 
-- **Grants** (*IReadOnlyList\<GrantEntity\>*) -
+- **Grants** (*IReadOnlyList\<GrantEntity\>*)
 
     The privilege grants of the role. A **GrantEntity** that contains the following members:
 
-    - **RoleName** (*string*) -
+    - **RoleName** (*string*)
 
         The name of the role the privilege is granted to.
 
-    - **ObjectName** (*string*) -
+    - **ObjectName** (*string*)
 
         The name of the object the privilege applies to.
 
-    - **ObjectType** (*string*) -
+    - **ObjectType** (*string*)
 
         The type of the object the privilege applies to (e.g. `Collection`, `Global`).
 
-    - **DbName** (*string*) -
+    - **DbName** (*string*)
 
         The database in which the object is defined.
 
-    - **Privilege** (*string*) -
+    - **Privilege** (*string*)
 
         The granted privilege (e.g. `Search`, `Query`, `Insert`).
 
-    - **Grantor** (*string*) -
+    - **Grantor** (*string*)
 
         The user who granted the privilege.
 

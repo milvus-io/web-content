@@ -78,13 +78,13 @@ auto request = CompactRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The compaction ID and plan count are carried in the response object.
 
-- **response** (*CompactResponse*) -
+- **response** (*CompactResponse*)
 
-    - **CompactionID** (*int64_t*) -
+    - **CompactionID** (*int64_t*)
 
         Get ID of the compaction action.
 
-    - **CompactionPlanCount** (*int64_t*) -
+    - **CompactionPlanCount** (*int64_t*)
 
         Get number of plans of the compaction.
 

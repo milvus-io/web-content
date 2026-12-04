@@ -21,23 +21,23 @@ await milvusClient.createImportJobs({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     Specifies the target collection name.
 
-- **files** (*string[][]*) -
+- **files** (*string[][]*)
 
     **[REQUIRED]**
 
     Specifies file groups to import. Each inner array represents files that belong to one import group.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     Specifies the database name.
 
-- **options** (*object*) -
+- **options** (*object*)
 
     Specifies import options such as timeout.
 
@@ -49,15 +49,15 @@ This method returns a promise that resolves to a **HttpImportCreateResponse** ob
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     Specifies the HTTP API response code.
 
-- **data.jobId** (*string*) -
+- **data.jobId** (*string*)
 
     Specifies the created import job ID.
 
-- **message** (*string*) -
+- **message** (*string*)
 
     Specifies the response message.
 

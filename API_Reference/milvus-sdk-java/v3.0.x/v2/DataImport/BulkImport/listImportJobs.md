@@ -17,11 +17,11 @@ bulkImport.listImportJobs(
 
 **PARAMETERS:**
 
-- **url** (*String*) -
+- **url** (*String*)
 
     The endpoint of the connected Milvus instance.
 
-- **request** (*[BaseListImportRequest](listImportJobs.md)*) -
+- **request** (*[BaseListImportRequest](listImportJobs.md)*)
 
     A **BaseImportRequest** instance.
 

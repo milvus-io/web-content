@@ -16,7 +16,7 @@ result, err := client.GetRefreshExternalCollectionProgress(option)
 
 **PARAMETERS:**
 
-- **jobID** (*int64*) -
+- **jobID** (*int64*)
 
     The job ID returned by `refresh_external_collection()`.
 

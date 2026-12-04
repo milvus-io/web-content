@@ -17,13 +17,13 @@ await milvusClient.createReplicateStream({
 
 **PARAMETERS:**
 
-- **cluster_id** (*string*) -
+- **cluster_id** (*string*)
 
     **[REQUIRED]**
 
     The target cluster ID, which is forwarded in the gRPC metadata.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 

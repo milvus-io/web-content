@@ -23,19 +23,19 @@ list_bulk_insert_tasks(
 
 **PARAMETERS:**
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The number of tasks to return.
 
     The value defaults to **0**, indicating that no limit applies. 
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of a collection.
 
     The value defaults to **None**, indicating that this operation lists tasks of all collections.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

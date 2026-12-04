@@ -27,7 +27,7 @@ delete(
 
 **PARAMETERS:**
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     **[REQUIRED]** 
 

@@ -19,23 +19,23 @@ await milvusClient.computePhraseMatchSlop({
 
 **PARAMETERS:**
 
-- **analyzer_params** (*Record<string, any>*) -
+- **analyzer_params** (*Record<string, any>*)
 
     The analyzer settings to use. An empty object uses the server's default analyzer.
 
-- **query_text** (*string*) -
+- **query_text** (*string*)
 
     **[REQUIRED]**
 
     The phrase text to match against each data text.
 
-- **data_texts** (*string[]*) -
+- **data_texts** (*string[]*)
 
     **[REQUIRED]**
 
     The texts to compare the phrase against.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
@@ -55,11 +55,11 @@ This method returns a promise that resolves to a **ComputePhraseMatchSlopRespons
 
 **PARAMETERS:**
 
-- **is_match** (*boolean[]*) -
+- **is_match** (*boolean[]*)
 
     For each data text, whether the query phrase matched.
 
-- **slops** (*string[]*) -
+- **slops** (*string[]*)
 
     The minimum slop for each data text, returned as a decimal string. A value of **-1** means no match.
 
@@ -67,15 +67,15 @@ This method returns a promise that resolves to a **ComputePhraseMatchSlopRespons
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

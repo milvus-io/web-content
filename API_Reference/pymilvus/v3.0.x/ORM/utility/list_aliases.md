@@ -22,7 +22,7 @@ list_aliases(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -32,7 +32,7 @@ list_aliases(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation times out when any response arrives or any error occurs.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

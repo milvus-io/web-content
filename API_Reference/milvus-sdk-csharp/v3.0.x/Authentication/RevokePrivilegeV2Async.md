@@ -22,19 +22,19 @@ await client.RevokePrivilegeV2Async(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role from which the privilege is revoked.
 
-- `Privilege` (*string*) -
+- `Privilege` (*string*)
 
     The privilege to revoke, e.g. `"Search"` or `"CreateIndex"`.
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database the privilege applies to.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the privilege applies to.
 

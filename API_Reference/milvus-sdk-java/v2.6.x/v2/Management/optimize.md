@@ -51,23 +51,41 @@ An **OptimizeTask** that tracks progress and provides the optimization result.
 
 **METHODS:**
 
-- `void start()` — Starts the optimization task.
+- `void start()`
 
-- `boolean isDone()` — Returns whether the optimization has completed.
+    Starts the optimization task.
 
-- `boolean isCancelled()` — Returns whether the optimization was cancelled.
+- `boolean isDone()`
 
-- `ProgressStage getProgress()` — Returns the current progress stage.
+    Returns whether the optimization has completed.
 
-- `List<ProgressStage> getProgressHistory()` — Returns the full progress history as a list of progress stages.
+- `boolean isCancelled()`
 
-- `List<String> getProgressHistoryAsStrings()` — Returns the progress history as strings.
+    Returns whether the optimization was cancelled.
 
-- `boolean cancel()` — Attempts to cancel the optimization.
+- `ProgressStage getProgress()`
 
-- `void checkCancelled()` — Throws an exception if the optimization was cancelled.
+    Returns the current progress stage.
 
-- `OptimizeResp getResult(Long timeoutMs)` — Blocks until the result is available or the timeout elapses, then returns the `OptimizeResp`.
+- `List<ProgressStage> getProgressHistory()`
+
+    Returns the full progress history as a list of progress stages.
+
+- `List<String> getProgressHistoryAsStrings()`
+
+    Returns the progress history as strings.
+
+- `boolean cancel()`
+
+    Attempts to cancel the optimization.
+
+- `void checkCancelled()`
+
+    Throws an exception if the optimization was cancelled.
+
+- `OptimizeResp getResult(Long timeoutMs)`
+
+    Blocks until the result is available or the timeout elapses, then returns the `OptimizeResp`.
 
 **ProgressStage** values: `INITIALIZING`, `WAITING_FOR_INDEXES`, `COMPACTING`, `WAITING_FOR_COMPACTION`, `WAITING_FOR_INDEX_REBUILD`, `REFRESHING_LOAD`, `CANCELLED`.
 
@@ -75,15 +93,25 @@ An **OptimizeTask** that tracks progress and provides the optimization result.
 
 **METHODS:**
 
-- `String getStatus()` — Returns the operation status.
+- `String getStatus()`
 
-- `String getCollectionName()` — Returns the name of the optimized collection.
+    Returns the operation status.
 
-- `Long getCompactionId()` — Returns the compaction ID.
+- `String getCollectionName()`
 
-- `String getTargetSize()` — Returns the target segment size.
+    Returns the name of the optimized collection.
 
-- `List<String> getProgress()` — Returns the progress messages.
+- `Long getCompactionId()`
+
+    Returns the compaction ID.
+
+- `String getTargetSize()`
+
+    Returns the target segment size.
+
+- `List<String> getProgress()`
+
+    Returns the progress messages.
 
 **EXCEPTIONS:**
 

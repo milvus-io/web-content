@@ -21,19 +21,19 @@ PinSnapshotDataResp result = await client.PinSnapshotDataAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot to pin.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the snapshot belongs to.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `TtlSeconds` (*long*) -
+- `TtlSeconds` (*long*)
 
     The time-to-live of the pin in seconds. 0 means no expiry (uses the server default).
 
@@ -45,7 +45,7 @@ PinSnapshotDataResp result = await client.PinSnapshotDataAsync(request);
 
 A **PinSnapshotDataResp** object.
 
-- **PinId** (*long*) -
+- **PinId** (*long*)
 
     The pin ID, which can be passed to `UnpinSnapshotDataAsync()` to release the pin.
 

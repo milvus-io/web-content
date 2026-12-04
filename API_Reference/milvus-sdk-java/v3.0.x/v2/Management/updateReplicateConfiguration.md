@@ -18,7 +18,7 @@ updateReplicateConfiguration(UpdateReplicateConfigurationReq.builder()
 
 **BUILDER METHODS:**
 
-- `replicateConfiguration(ReplicateConfiguration config)` -
+- `replicateConfiguration(ReplicateConfiguration config)`
 
     **[REQUIRED]**
 

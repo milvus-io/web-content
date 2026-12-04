@@ -21,29 +21,29 @@ await milvusClient.loadBalance({
 
 **PARAMETERS:**
 
-- **src_nodeID** (*number*) -
+- **src_nodeID** (*number*)
 
     **[REQUIRED]**
 
     The ID of the source query node to balance.
 
-- **dst_nodeIDs** (*number[]*) -
+- **dst_nodeIDs** (*number[]*)
 
     The IDs of the destination query nodes. Optional.
 
-- **sealed_segmentIDs** (*number[]*) -
+- **sealed_segmentIDs** (*number[]*)
 
     The IDs of sealed segments to balance. Optional.
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     The name of the collection to balance. Optional.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 

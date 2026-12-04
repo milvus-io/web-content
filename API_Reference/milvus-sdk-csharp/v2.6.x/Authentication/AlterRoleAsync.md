@@ -20,11 +20,11 @@ await client.AlterRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to alter.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     The new description of the role.
 

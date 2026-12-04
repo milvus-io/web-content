@@ -31,11 +31,11 @@ dropCollectionProperties(DropCollectionPropertiesReq.builder()
 
     The properties to reset to their default values. Possible properties are as follows:
 
-    - **collection.ttl.seconds** -
+    - **collection.ttl.seconds**
 
         The time-to-live (TTL) of a collection in seconds.
 
-    - **mmap.enabled** -
+    - **mmap.enabled**
 
         Whether to enable mmap for the raw data and indexes of all fields in the collection.
 

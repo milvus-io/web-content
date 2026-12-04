@@ -166,175 +166,175 @@ SearchResponse
 
 **METHODS:**
 
-- `results()` (*&SearchResults*) -
+- `results()` (*&SearchResults*)
 
     The ranked hits, one group per query vector.
 
-    - `get_results()` (*&[SingleResult]*) -
+    - `get_results()` (*&[SingleResult]*)
 
         The hits, one per query vector.
 
-        - `get_ids()` (*&Ids*) -
+        - `get_ids()` (*&Ids*)
 
             The IDs of the hits for one query vector. See [Ids](Ids.md).
 
-        - `get_scores()` (*&[f32]*) -
+        - `get_scores()` (*&[f32]*)
 
             The similarity scores of the hits.
 
-        - `get_element_indices()` (*Option<&[i64]>*) -
+        - `get_element_indices()` (*Option<&[i64]>*)
 
             The element indices of the hits, when present.
 
-        - `get_output_fields()` (*&[FieldData]*) -
+        - `get_output_fields()` (*&[FieldData]*)
 
             The output field values of the hits. See [FieldData](FieldData.md).
 
-        - `get_output_field_names()` (*&[String]*) -
+        - `get_output_field_names()` (*&[String]*)
 
             The names of the output fields.
 
-        - `get_primary_field_name()` (*&str*) -
+        - `get_primary_field_name()` (*&str*)
 
             The name of the primary-key field.
 
-        - `get_score_field_name()` (*&str*) -
+        - `get_score_field_name()` (*&str*)
 
             The name of the score field.
 
-        - `get_highlight_results()` (*&[HashMap<String, HighlightResult>]*) -
+        - `get_highlight_results()` (*&[HashMap<String, HighlightResult>]*)
 
             The text-highlighting results per hit, when full-text search highlighting was requested.
 
-            - `get_field_name()` (*&str*) -
+            - `get_field_name()` (*&str*)
 
                 The name of the highlighted field.
 
-            - `get_fragments()` (*&[String]*) -
+            - `get_fragments()` (*&[String]*)
 
                 The highlighted text fragments.
 
-            - `get_scores()` (*&[f32]*) -
+            - `get_scores()` (*&[f32]*)
 
                 The relevance scores of the fragments.
 
-        - `len()` (*usize*) -
+        - `len()` (*usize*)
 
             The number of hits for one query vector.
 
-        - `is_empty()` (*bool*) -
+        - `is_empty()` (*bool*)
 
             Whether no hits were returned for the query vector.
 
-        - `get_output_field()` (*Option<&FieldData>*) -
+        - `get_output_field()` (*Option<&FieldData>*)
 
             The value of the named output field for the hit, when present. See [FieldData](FieldData.md).
 
-        - `get_output_rows()` (*Result<Vec<EntityRow>>*) -
+        - `get_output_rows()` (*Result<Vec<EntityRow>>*)
 
             The hits as entity rows. See [EntityRow](EntityRow.md).
 
-        - `get_output_row()` (*Result<EntityRow>*) -
+        - `get_output_row()` (*Result<EntityRow>*)
 
             The hit at the given index as an entity row. See [EntityRow](EntityRow.md).
 
-        - `rows()` (*Result<ResultRowIter>*) -
+        - `rows()` (*Result<ResultRowIter>*)
 
             Returns a borrowing iterator over the matched rows, reading values directly from the column-oriented result data. See [ResultRowIter](ResultRowIter.md).
 
-    - `get_recalls()` (*&[f32]*) -
+    - `get_recalls()` (*&[f32]*)
 
         The recall rate per query vector.
 
-    - `len()` (*usize*) -
+    - `len()` (*usize*)
 
         The number of hit groups returned.
 
-    - `is_empty()` (*bool*) -
+    - `is_empty()` (*bool*)
 
         Whether no hits were returned.
 
-    - `iter()` (*std::slice::Iter<SingleResult>*) -
+    - `iter()` (*std::slice::Iter<SingleResult>*)
 
         Iterates over the result associated with each query vector.
 
-    - `get_agg_buckets()` (*&[Vec<AggregationBucket>]*) -
+    - `get_agg_buckets()` (*&[Vec<AggregationBucket>]*)
 
         The aggregation buckets produced by the search.
 
-        - `get_key()` (*&[BucketKeyEntry]*) -
+        - `get_key()` (*&[BucketKeyEntry]*)
 
             The bucket keys, one entry per grouped field.
 
-            - `get_field_id()` (*i64*) -
+            - `get_field_id()` (*i64*)
 
                 The ID of the field the key belongs to.
 
-            - `get_field_name()` (*&str*) -
+            - `get_field_name()` (*&str*)
 
                 The name of the field the key belongs to.
 
-            - `get_value()` (*&AggregationBucketValue*) -
+            - `get_value()` (*&AggregationBucketValue*)
 
                 The value of the bucket key. See [AggregationBucketValue](AggregationBucketValue.md).
 
-        - `get_count()` (*i64*) -
+        - `get_count()` (*i64*)
 
             The number of rows in the bucket.
 
-        - `get_metrics()` (*&HashMap<String, AggregationMetricValue>*) -
+        - `get_metrics()` (*&HashMap<String, AggregationMetricValue>*)
 
             The metric values computed for the bucket. See [AggregationMetricValue](AggregationMetricValue.md).
 
-        - `get_hits()` (*&[AggregationHit]*) -
+        - `get_hits()` (*&[AggregationHit]*)
 
             The representative hits of the bucket.
 
-            - `get_pk()` (*Option<&AggregationHitPk>*) -
+            - `get_pk()` (*Option<&AggregationHitPk>*)
 
                 The primary key of the representative hit.
 
-            - `get_score()` (*f32*) -
+            - `get_score()` (*f32*)
 
                 The score of the representative hit.
 
-            - `get_fields()` (*&[AggregationHitField]*) -
+            - `get_fields()` (*&[AggregationHitField]*)
 
                 The field values of the representative hit.
 
-                - `get_field_id()` (*i64*) -
+                - `get_field_id()` (*i64*)
 
                     The ID of the field.
 
-                - `get_field_name()` (*&str*) -
+                - `get_field_name()` (*&str*)
 
                     The name of the field.
 
-                - `get_value()` (*&AggregationHitFieldValue*) -
+                - `get_value()` (*&AggregationHitFieldValue*)
 
                     The value of the field. See [AggregationHitFieldValue](AggregationHitFieldValue.md).
 
-        - `get_sub_groups()` (*&[AggregationBucket]*) -
+        - `get_sub_groups()` (*&[AggregationBucket]*)
 
             The nested sub-buckets of the bucket.
 
-- `session_timestamp()` (*u64*) -
+- `session_timestamp()` (*u64*)
 
     The session timestamp of the search.
 
-- `cost()` (*i64*) -
+- `cost()` (*i64*)
 
     The execution cost reported by the server.
 
-- `scanned_remote_bytes()` (*i64*) -
+- `scanned_remote_bytes()` (*i64*)
 
     The number of bytes scanned from remote storage.
 
-- `scanned_total_bytes()` (*i64*) -
+- `scanned_total_bytes()` (*i64*)
 
     The total number of bytes scanned.
 
-- `cache_hit_ratio()` (*f32*) -
+- `cache_hit_ratio()` (*f32*)
 
     The ratio of scanned bytes served from the cache.
 

@@ -62,11 +62,11 @@ MetricSpec.builder()
     .build();
 ```
 
-- `op` (*MetricOps*) -
+- `op` (*MetricOps*)
 
     The aggregation operation.
 
-- `fieldName` (*String*) -
+- `fieldName` (*String*)
 
     The target field name. Use `"*"` with `MetricOps.COUNT` to count entities.
 
@@ -80,15 +80,15 @@ OrderSpec.builder()
     .build();
 ```
 
-- `key` (*String*) -
+- `key` (*String*)
 
     The metric alias, `"_count"`, or `"_key"`.
 
-- `direction` (*AggDirection*) -
+- `direction` (*AggDirection*)
 
     The sort direction.
 
-- `nullFirst` (*Boolean*) -
+- `nullFirst` (*Boolean*)
 
     Whether groups with a null value sort first. Default: `false`.
 
@@ -102,15 +102,15 @@ TopHitsSpec.builder()
     .build();
 ```
 
-- `size` (*long*) -
+- `size` (*long*)
 
     The number of hits to return per group. Must be greater than `0`.
 
-- `sort` (*List\<SortSpec\>*) -
+- `sort` (*List\<SortSpec\>*)
 
     The sort rules applied to the hits in each group.
 
-- `addSort(SortSpec sort)` -
+- `addSort(SortSpec sort)`
 
     Adds one sort rule.
 
@@ -124,35 +124,49 @@ SortSpec.builder()
     .build();
 ```
 
-- `fieldName` (*String*) -
+- `fieldName` (*String*)
 
     The field used to sort top hits.
 
-- `direction` (*AggDirection*) -
+- `direction` (*AggDirection*)
 
     The sort direction.
 
-- `nullFirst` (*Boolean*) -
+- `nullFirst` (*Boolean*)
 
     Whether documents with a null value sort first. Default: `false`.
 
 ## AggDirection
 
-- **ASC** - Ascending order.
+- **ASC**
 
-- **DESC** - Descending order.
+    Ascending order.
+
+- **DESC**
+
+    Descending order.
 
 ## MetricOps
 
-- **AVG** - Average of the field values.
+- **AVG**
 
-- **SUM** - Sum of the field values.
+    Average of the field values.
 
-- **COUNT** - Count of entities. Typically use `fieldName = "*"`.
+- **SUM**
 
-- **MIN** - Minimum field value.
+    Sum of the field values.
 
-- **MAX** - Maximum field value.
+- **COUNT**
+
+    Count of entities. Typically use `fieldName = "*"`.
+
+- **MIN**
+
+    Minimum field value.
+
+- **MAX**
+
+    Maximum field value.
 
 ## Example
 

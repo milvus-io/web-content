@@ -19,21 +19,21 @@ RefreshExternalCollectionResp result = await client.RefreshExternalCollectionAsy
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the external collection to refresh.
 
-- `ExternalSource` (*string?*) -
+- `ExternalSource` (*string?*)
 
     An optional new external data source path (e.g. an S3 path). When empty, the collection's existing external source is kept.
 
     Provide `ExternalSource` and `ExternalSpec` together, or omit both; when both are omitted, the refresh reuses the persisted source and spec.
 
-- `ExternalSpec` (*string?*) -
+- `ExternalSpec` (*string?*)
 
     An optional new external spec configuration (as a JSON string). When empty, the collection's existing external spec is kept.
 
@@ -47,7 +47,7 @@ RefreshExternalCollectionResp result = await client.RefreshExternalCollectionAsy
 
 A **RefreshExternalCollectionResp** object.
 
-- **JobId** (*long*) -
+- **JobId** (*long*)
 
     The refresh job ID, which can be passed to `GetRefreshExternalCollectionProgressAsync()` to poll progress.
 

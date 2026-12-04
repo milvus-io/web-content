@@ -22,7 +22,7 @@ describe_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
@@ -30,7 +30,7 @@ describe_resource_group(
 
     If the specified resource group does not exist, a **[MilvusException](../../Exceptions/MilvusException.md)** will be raised.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
@@ -102,11 +102,17 @@ A **ResourceGroupInfo** object contains the following fields:
 
     A list of NodeInfo objects, each containing:
 
-    - **node_id** (*int*) - The ID of the node.
+    - **node_id** (*int*)
 
-    - **address** (*str*) - The address of the node.
+        The ID of the node.
 
-    - **hostname** (*str*) - The hostname of the node.
+    - **address** (*str*)
+
+        The address of the node.
+
+    - **hostname** (*str*)
+
+        The hostname of the node.
 
 **EXCEPTIONS:**
 

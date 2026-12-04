@@ -21,27 +21,27 @@ QueryIterator iterator = client.QueryIteratorAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to query.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `Expression` (*string?*) -
+- `Expression` (*string?*)
 
     The boolean expression identifying the rows to return. When omitted, the iterator returns all rows ordered by primary key.
 
-- `Parameters` (*QueryParameters?*) -
+- `Parameters` (*QueryParameters?*)
 
     The optional query parameters. See [QueryParameters](QueryParameters.md).
 
-- `BatchSize` (*int*) -
+- `BatchSize` (*int*)
 
     The number of rows to fetch per batch. Defaults to 1000.
 
-- `ReduceStopForBest` (*bool*) -
+- `ReduceStopForBest` (*bool*)
 
     When true (default), the server stops reducing results once the top-K best results are found, which can improve performance at the cost of exactness. When false, the server performs a full reduction.
 
@@ -57,7 +57,7 @@ The **QueryIterator** exposes the following members:
 
 **METHODS:**
 
-- `GetAsyncEnumerator(CancellationToken cancellationToken = default)` -
+- `GetAsyncEnumerator(CancellationToken cancellationToken = default)`
 
     Returns an async enumerator that yields each page of query results as a batch of `FieldData`. See [FieldData](FieldData.md).
 

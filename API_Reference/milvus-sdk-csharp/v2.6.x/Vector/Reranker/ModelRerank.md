@@ -14,19 +14,19 @@ public sealed class ModelRerank : FunctionReranker<ModelRerank>
 
 **METHODS:**
 
-- `ModelRerank(string name)` (*constructor*) -
+- `ModelRerank(string name)` (*constructor*)
 
     Creates a model reranker.
 
-- `WithProvider(string provider)` -
+- `WithProvider(string provider)`
 
     Sets the model service provider.
 
-- `WithQueries(IEnumerable<string> queries)` -
+- `WithQueries(IEnumerable<string> queries)`
 
     Sets the query strings used by the model to compute relevance; the count must equal the number of queries in the search.
 
-- `WithEndpoint(string endpoint)` -
+- `WithEndpoint(string endpoint)`
 
     Sets the model service endpoint URL.
 

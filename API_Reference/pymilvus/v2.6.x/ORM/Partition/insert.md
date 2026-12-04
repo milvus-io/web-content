@@ -27,7 +27,7 @@ insert(
 
 **PARAMETERS:**
 
-- **data** (*list* | *dict* | *pandas.DataFrame*) -
+- **data** (*list* | *dict* | *pandas.DataFrame*)
 
     **[REQUIRED]**
 

@@ -20,11 +20,11 @@ await client.CreateDatabaseAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database to create.
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     Database-level properties applied at creation time. Entries are added via the collection-initializer syntax `Properties = { ... }`.
 

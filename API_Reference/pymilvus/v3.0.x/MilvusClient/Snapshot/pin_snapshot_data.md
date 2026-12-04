@@ -18,27 +18,27 @@ pin_snapshot_data(
 
 **PARAMETERS:**
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 
     The snapshot name to pin.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The collection that owns the snapshot.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The database name. Leave empty to use the active database.
 
-- **ttl_seconds** (*int*) -
+- **ttl_seconds** (*int*)
 
     Pin lifetime in seconds. `0` uses the server default TTL.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout for this operation in seconds.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Additional request options passed to the underlying RPC.
 

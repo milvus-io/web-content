@@ -38,9 +38,9 @@ auto request = milvus::FlushAllRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the flush-all operation was triggered successfully. On success, the FlushAllResponse carries the flush-all timestamp.
 
-- **response** (*FlushAllResponse*) -
+- **response** (*FlushAllResponse*)
 
-    - **FlushAllTs** (*uint64_t*) -
+    - **FlushAllTs** (*uint64_t*)
 
         Get flush-all timestamp.
 

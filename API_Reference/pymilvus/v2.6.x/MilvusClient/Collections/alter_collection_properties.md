@@ -16,31 +16,31 @@ alter_collection_properties(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **properties** (*dict*) -
+- **properties** (*dict*)
 
     The properties and their new values in a dictionary. Possible dictionary keys are as follows:
 
-    - **collection.ttl.seconds** (*int*) -
+    - **collection.ttl.seconds** (*int*)
 
         The time-to-live (TTL) of a collection in seconds.
 
-    - **mmap.enabled** (*bool*) -
+    - **mmap.enabled** (*bool*)
 
         Whether to enable mmap for the raw data and indexes of all fields in the collection. For details, refer to [Mmap-enabled Data Storage](https://milvus.io/docs/mmap.md).
 
-    - **partitionkey.isolation** (bool) -
+    - **partitionkey.isolation** (bool)
 
         Whether to enable partition key isolation. For details, refer to [Use Partition Key](https://milvus.io/docs/use-partition-key.md).
 
-    - **dynamicfield.enabled** (bool) -
+    - **dynamicfield.enabled** (bool)
 
         Whether to enable the dynamic field. For details, refer to [Dynamic Field](https://milvus.io/docs/enable-dynamic-field.md).
 
-    - **allow_insert_auto_id** (*str*) -
+    - **allow_insert_auto_id** (*str*)
 
         Whether to allow a collection to accept user-provided primary key values when AutoID has been enabled for the collection.
 
@@ -48,11 +48,11 @@ alter_collection_properties(
 
         - When set to **"false"**: User-provided primary key values are rejected or ignored and primary key values are always auto-generated. The default is **"false"**.
 
-    - **timezone** (*str*) -
+    - **timezone** (*str*)
 
         Sets a default time zone for your collection. The value must be a valid [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) (for example, **Asia/Shanghai**, **America/Chicago**, or **UTC**). For more information, refer to [TIMESTAMPZ Field](https://milvus.io/docs/timestamptz-field.md) and [Query](https://milvus.io/docs/get-and-scalar-query.md).
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

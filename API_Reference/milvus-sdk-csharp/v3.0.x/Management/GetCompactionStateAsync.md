@@ -20,7 +20,7 @@ GetCompactionStateResp result = await client.GetCompactionStateAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CompactionId` (*long*) -
+- `CompactionId` (*long*)
 
     The id of the compaction whose state to retrieve.
 
@@ -43,23 +43,23 @@ GetCompactionStateResp
 
 **PARAMETERS:**
 
-- **State** (*CompactionState*) -
+- **State** (*CompactionState*)
 
     The overall state of the compaction. See [CompactionState](CompactionState.md).
 
-- **ExecutingPlanNo** (*long*) -
+- **ExecutingPlanNo** (*long*)
 
     The number of merge plans currently executing.
 
-- **TimeoutPlanNo** (*long*) -
+- **TimeoutPlanNo** (*long*)
 
     The number of merge plans that timed out.
 
-- **CompletedPlanNo** (*long*) -
+- **CompletedPlanNo** (*long*)
 
     The number of merge plans that completed.
 
-- **FailedPlanNo** (*long*) -
+- **FailedPlanNo** (*long*)
 
     The number of merge plans that failed.
 

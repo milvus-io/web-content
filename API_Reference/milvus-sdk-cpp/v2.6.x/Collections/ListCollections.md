@@ -38,13 +38,13 @@ auto request = ListCollectionsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListCollectionsResponse carries the list of collections and brief information for each.
 
-- **response** (*ListCollectionsResponse*) -
+- **response** (*ListCollectionsResponse*)
 
-    - **CollectionNames** (*const std::vector<std::string>&*) -
+    - **CollectionNames** (*const std::vector<std::string>&*)
 
         Get collections names.
 
-    - **CollectionInfos** (*const std::vector<CollectionInfo>&*) -
+    - **CollectionInfos** (*const std::vector<CollectionInfo>&*)
 
         Get brief information of collections. See the `### CollectionInfo` section below.
 

@@ -19,21 +19,21 @@ await milvusClient.getImportJobProgress({
 
 **PARAMETERS:**
 
-- **jobId** (*string*) -
+- **jobId** (*string*)
 
     **[REQUIRED]**
 
     Specifies the import job ID returned by `createImportJobs()`.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     Specifies the database name.
 
-- **projectId** (*string*) -
+- **projectId** (*string*)
 
     The ID of the Zilliz Cloud project. Optional.
 
-- **regionId** (*string*) -
+- **regionId** (*string*)
 
     The ID of the Zilliz Cloud region. Optional.
 
@@ -45,47 +45,47 @@ This method returns a promise that resolves to a **HttpImportProgressResponse** 
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     Specifies the HTTP API response code.
 
-- **data.jobId** (*string*) -
+- **data.jobId** (*string*)
 
     Specifies the import job ID.
 
-- **data.progress** (*number*) -
+- **data.progress** (*number*)
 
     Specifies the job progress.
 
-- **data.state** (*string*) -
+- **data.state** (*string*)
 
     Specifies the current job state.
 
-- **data.totalRows** (*number*) -
+- **data.totalRows** (*number*)
 
     Specifies the total row count when available.
 
-- **data.importedRows** (*number*) -
+- **data.importedRows** (*number*)
 
     Specifies the imported row count when available.
 
-- **data.fileSize** (*number*) -
+- **data.fileSize** (*number*)
 
     Specifies the total file size in bytes when available.
 
-- **data.completeTime** (*string*) -
+- **data.completeTime** (*string*)
 
     Specifies the completion time when the job is finished.
 
-- **data.collectionName** (*string*) -
+- **data.collectionName** (*string*)
 
     Specifies the target collection name.
 
-- **data.details** (*ImportJobDetailType[]*) -
+- **data.details** (*ImportJobDetailType[]*)
 
     Lists per-file import progress details when available.
 
-- **data.reason** (*string*) -
+- **data.reason** (*string*)
 
     Specifies the failure reason when the job fails.
 

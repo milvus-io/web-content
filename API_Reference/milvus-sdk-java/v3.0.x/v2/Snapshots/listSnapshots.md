@@ -34,21 +34,29 @@ listSnapshots(ListSnapshotsReq.builder()
 
 A **ListSnapshotsResp** object containing the snapshot names that match the request filter, plus lightweight snapshot summaries when the server provides them.
 
-- `getSnapshots()` (*List\<String\>*) -
+- `getSnapshots()` (*List\<String\>*)
 
     The names of the snapshots that match the request filter.
 
-- `getSnapshotSummaries()` (*List\<SnapshotSummaryInfo\>*) -
+- `getSnapshotSummaries()` (*List\<SnapshotSummaryInfo\>*)
 
     The lightweight snapshot summaries in server-provided order (`createTs` descending, then `name` ascending). Each **SnapshotSummaryInfo** has the following getters:
 
-    - `getName()` (*String*) - The name of the snapshot.
+    - `getName()` (*String*)
 
-    - `getCreateTs()` (*Long*) - The Milvus hybrid creation timestamp of the snapshot, matching what `describeSnapshot()` returns.
+        The name of the snapshot.
 
-    - `getDescription()` (*String*) - The snapshot description.
+    - `getCreateTs()` (*Long*)
 
-    - `getCreateUtcTs()` (*Long*) - The physical Unix time in milliseconds extracted from `createTs` (the WAL boundary time, not the snapshot completion time); `0` means unknown or unsupported by the server.
+        The Milvus hybrid creation timestamp of the snapshot, matching what `describeSnapshot()` returns.
+
+    - `getDescription()` (*String*)
+
+        The snapshot description.
+
+    - `getCreateUtcTs()` (*Long*)
+
+        The physical Unix time in milliseconds extracted from `createTs` (the WAL boundary time, not the snapshot completion time); `0` means unknown or unsupported by the server.
 
     When connected to an older server that returns snapshot names only, this list is empty.
 

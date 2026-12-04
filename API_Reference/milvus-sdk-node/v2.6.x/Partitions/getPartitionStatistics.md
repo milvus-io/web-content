@@ -19,17 +19,17 @@ await milvusClient.getPartitionStatistics({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **partition_name** (*string*) -
+- **partition_name** (*string*)
 
     **[REQUIRED]**
 
@@ -57,24 +57,24 @@ This method returns a promise that resolves to a **StatisticsResponse** object.
 
 **PARAMETERS:**
 
-- **stats** (*KeyValuePair[]*) -
+- **stats** (*KeyValuePair[]*)
 The raw statistics list returned by Milvus. Each entry has a **key** (for example, **row_count**) and a **value** as a string.
 
-- **data** (*Record<string, any>*) -
+- **data** (*Record<string, any>*)
 A flattened, key-indexed view of **stats** for convenience. For example, `data.row_count` returns the partition row count as a string.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

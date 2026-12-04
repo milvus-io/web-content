@@ -8,39 +8,39 @@ class io.milvus.v2.service.snapshot.response.RestoreSnapshotJobInfo
 
 **METHODS:**
 
-- **getJobId()** (*Long*) -
+- **getJobId()** (*Long*)
 
     The ID of the restore job.
 
-- **getSnapshotName()** (*String*) -
+- **getSnapshotName()** (*String*)
 
     The name of the snapshot being restored.
 
-- **getDbName()** (*String*) -
+- **getDbName()** (*String*)
 
     The name of the database the snapshot belongs to.
 
-- **getCollectionName()** (*String*) -
+- **getCollectionName()** (*String*)
 
     The name of the collection being restored.
 
-- **getState()** (*String*) -
+- **getState()** (*String*)
 
     The restore state. One of the `RestoreSnapshotJobInfo.STATE_*` constants: `RestoreSnapshotNone`, `RestoreSnapshotPending`, `RestoreSnapshotExecuting`, `RestoreSnapshotCompleted`, or `RestoreSnapshotFailed`.
 
-- **getProgress()** (*Integer*) -
+- **getProgress()** (*Integer*)
 
     The restore progress percentage.
 
-- **getReason()** (*String*) -
+- **getReason()** (*String*)
 
     The failure reason when the restore failed.
 
-- **getStartTime()** (*Long*) -
+- **getStartTime()** (*Long*)
 
     The start timestamp of the restore job.
 
-- **getTimeCost()** (*Long*) -
+- **getTimeCost()** (*Long*)
 
     The elapsed time of the restore job.
 

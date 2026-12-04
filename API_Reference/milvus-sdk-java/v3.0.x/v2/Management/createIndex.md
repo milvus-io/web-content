@@ -21,23 +21,23 @@ createIndex(CreateIndexReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `indexParams(List<IndexParam> indexParams)` -
+- `indexParams(List<IndexParam> indexParams)`
 
     A list of IndexParam objects defining the index configuration. See [IndexParam](IndexParam.md).
 
-- `sync(Boolean sync)` -
+- `sync(Boolean sync)`
 
     Whether to wait synchronously until the operation completes. Defaults to `Boolean.TRUE`.
 
-- `timeout(Long timeout)` -
+- `timeout(Long timeout)`
 
     The timeout duration in milliseconds. Defaults to `60000L`.
 

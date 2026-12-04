@@ -44,59 +44,59 @@ GetReplicateInfoResponse
 
 **METHODS:**
 
-- `checkpoint()` (*&ReplicateCheckpoint*) -
+- `checkpoint()` (*&ReplicateCheckpoint*)
 
     The replication checkpoint.
 
-    - `get_cluster_id()` (*&str*) -
+    - `get_cluster_id()` (*&str*)
 
         The cluster ID of the checkpoint.
 
-    - `get_physical_channel()` (*&str*) -
+    - `get_physical_channel()` (*&str*)
 
         The physical channel of the checkpoint.
 
-    - `get_message_id()` (*&ReplicateMessageId*) -
+    - `get_message_id()` (*&ReplicateMessageId*)
 
         The message ID of the checkpoint.
 
-        - `get_id()` (*&str*) -
+        - `get_id()` (*&str*)
 
             The message ID.
 
-        - `get_wal_name()` (*WalName*) -
+        - `get_wal_name()` (*WalName*)
 
             The WAL name of the message. See [WalName](WalName.md).
 
-    - `get_time_tick()` (*u64*) -
+    - `get_time_tick()` (*u64*)
 
         The time tick of the checkpoint.
 
-- `salvage_checkpoint()` (*Option<&ReplicateCheckpoint>*) -
+- `salvage_checkpoint()` (*Option<&ReplicateCheckpoint>*)
 
     The salvage checkpoint, when present.
 
-    - `get_cluster_id()` (*&str*) -
+    - `get_cluster_id()` (*&str*)
 
         The cluster ID of the checkpoint.
 
-    - `get_physical_channel()` (*&str*) -
+    - `get_physical_channel()` (*&str*)
 
         The physical channel of the checkpoint.
 
-    - `get_message_id()` (*&ReplicateMessageId*) -
+    - `get_message_id()` (*&ReplicateMessageId*)
 
         The message ID of the checkpoint.
 
-        - `get_id()` (*&str*) -
+        - `get_id()` (*&str*)
 
             The message ID.
 
-        - `get_wal_name()` (*WalName*) -
+        - `get_wal_name()` (*WalName*)
 
             The WAL name of the message. See [WalName](WalName.md).
 
-    - `get_time_tick()` (*u64*) -
+    - `get_time_tick()` (*u64*)
 
         The time tick of the checkpoint.
 

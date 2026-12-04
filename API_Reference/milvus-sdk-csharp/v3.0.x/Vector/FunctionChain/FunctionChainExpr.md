@@ -13,15 +13,15 @@ public sealed class FunctionChainExpr
 
 **PARAMETERS:**
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The function implementation name, e.g. `"expr"`, `"sum"` or `"rerank_model"`.
 
-- `Args` (*IList\<FunctionChainArg\>*) -
+- `Args` (*IList\<FunctionChainArg\>*)
 
     The ordered expression arguments, interpreted by the function implementation by position. See [FunctionChainArg](FunctionChainArg.md).
 
-- `Params` (*IDictionary\<string, FunctionParamValue\>*) -
+- `Params` (*IDictionary\<string, FunctionParamValue\>*)
 
     The expression-level keyword parameters. See [FunctionParamValue](FunctionParamValue.md).
 

@@ -22,13 +22,13 @@ delete(
 
 **PARAMETERS:**
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     **[REQUIRED]** 
 
     A boolean expression to filter the entities to delete.
 
-- **partition_name** (*string*) -
+- **partition_name** (*string*)
 
     The name of partitions from which the matched entities are to be deleted.
 
@@ -38,11 +38,11 @@ delete(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **consistency_level** (*str* | *int*) -
+    - **consistency_level** (*str* | *int*)
 
         The consistency level to use when deleting entities from the collection. Possible values are **Strong** (**0**), **Session** (**1**), **Bounded** (**2**), and **Eventually** (**3**).
 

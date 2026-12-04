@@ -21,7 +21,7 @@ list_resource_groups(
 
 **PARAMETERS:**
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

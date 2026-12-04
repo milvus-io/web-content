@@ -38,51 +38,51 @@ describeReplicas(DescribeReplicasReq.builder()
 
 A DescribeReplicasResp that contains detailed information about the replicas in the specified collection.
 
-- `getReplicas()` (*List<ReplicaInfo>*) -
+- `getReplicas()` (*List<ReplicaInfo>*)
 
     A list of replicas, each of which contains the following getters:
 
-    - `getReplicaID()` (*Long*) -
+    - `getReplicaID()` (*Long*)
 
         The ID of a replica.
 
-    - `getCollectionID()` (*Long*) -
+    - `getCollectionID()` (*Long*)
 
         The ID of the specified collection.
 
-    - `getPartitionIDs()` (*List<Long>*) -
+    - `getPartitionIDs()` (*List<Long>*)
 
         The IDs of partitions associated with the current replica.
 
-    - `getShardReplicas()` (*List\<ShardReplica\>*) -
+    - `getShardReplicas()` (*List\<ShardReplica\>*)
 
         The shards associated with the current replica. Each of the shards contains the following information:
 
-        - `getLeaderID()` (*Long*) -
+        - `getLeaderID()` (*Long*)
 
             The ID of the leader shard
 
-        - `getLeaderAddress()` (*String*) -
+        - `getLeaderAddress()` (*String*)
 
             The address of the leader shard in the form of `IP:PORT`.
 
-        - `getChannelName()` (*String*) -
+        - `getChannelName()` (*String*)
 
             The name of the channel associated with the current shard.
 
-        - `getNodeIDs()` (*List<Long>*) -
+        - `getNodeIDs()` (*List<Long>*)
 
             The IDs of the query nodes associated with the current shard.
 
-    - `getNodeIDs()` (*List<Long>*) -
+    - `getNodeIDs()` (*List<Long>*)
 
         The IDs of the query nodes associated with the current replica.
 
-    - `getResourceGroupName()` (*String*) -
+    - `getResourceGroupName()` (*String*)
 
         The name of the resource group associated with the current replica.
 
-    - `getNumOutboundNode()` (*Map<String, Integer>*) -
+    - `getNumOutboundNode()` (*Map<String, Integer>*)
 
         The number of outbound query nodes.
 

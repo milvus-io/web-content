@@ -19,7 +19,7 @@ await client.RemoveFileResourceAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The name of the file resource to remove.
 

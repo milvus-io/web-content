@@ -22,13 +22,13 @@ create_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to create.
 
-- **dimension** (*int*) -
+- **dimension** (*int*)
 
     The dimension of the collection field to hold vector embeddings.
 
@@ -36,7 +36,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will be ignored if **schema** is not **None** and a field in the schema has its **dim** set to a positive integer.
 
-- **primary_field_name** (*str*) -
+- **primary_field_name** (*str*)
 
     The name of the primary field in this collection.
 
@@ -44,7 +44,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will ignored if the **schema** is not **None** and a field in the schema has its **is_primary** set to **True**.
 
-- **id_type** (*[DataType](DataType.md)*) -
+- **id_type** (*[DataType](DataType.md)*)
 
     The data type of the primary field in this collection.
 
@@ -52,7 +52,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will be ignored if **schema** is not **None**.
 
-- **vector_field_name** (*str*) -
+- **vector_field_name** (*str*)
 
     The name of the collection field to hold vector embeddings.
 
@@ -60,7 +60,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will be ignored if **schema** is not **None**.
 
-- **metric_type** (*str*) -
+- **metric_type** (*str*)
 
     The algorithm used for this collection to measure similarities between vector embeddings.
 
@@ -68,7 +68,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will be ignored if **schema** is not **None**.
 
-- **auto_id** (*bool*) -
+- **auto_id** (*bool*)
 
     Whether the primary field automatically increments upon data insertions into this collection.
 
@@ -76,7 +76,7 @@ create_collection(
 
     This parameter is designed for the quick setup of a collection and will be ignored if **schema** is not **None**.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
@@ -94,9 +94,9 @@ create_collection(
 
     You should at least add an index for the vector field in this collection. You can also skip this parameter if you prefer to set up the index parameters later on.
 
-- **kwargs** -
+- **kwargs**
 
-    - **enable_dynamic_field** (*bool*) -
+    - **enable_dynamic_field** (*bool*)
 
         Whether to use a reserved JSON field named **&#36;meta** to store undefined fields and their values in key-value pairs.
 
@@ -104,7 +104,7 @@ create_collection(
 
         This parameter is ignored if **schema** is not **None**.
 
-    - **num_shards** (*int*) -
+    - **num_shards** (*int*)
 
         The number of shards to create along with the creation of this collection. 
 
@@ -120,7 +120,7 @@ create_collection(
 
         </div>
 
-    - **partition_key_field** (*str*) -
+    - **partition_key_field** (*str*)
 
         The name of the field that serves as the partition key. Each collection can have one partition key.
 
@@ -138,11 +138,11 @@ create_collection(
 
         </div>
 
-    - **partition_key_isolation** (*bool*) -
+    - **partition_key_isolation** (*bool*)
 
         Whether to enable partition key isolation to improve further search performance in scalar filtering on the partition key. For details, refer to [Use Partition Key Isolation](https://milvus.io/docs/use-partition-key.md#Use-Partition-Key-Isolation).
 
-    - **num_partitions** (*int*) -
+    - **num_partitions** (*int*)
 
         The number of partitions to create for the partition key feature.
 
@@ -166,7 +166,7 @@ create_collection(
 
         </div>
 
-    - **properties** (*dict*) -
+    - **properties** (*dict*)
 
         Additional properties in key-value pairs.
 
@@ -178,11 +178,11 @@ create_collection(
 
             Name of the `TIMESTAMPTZ` field to use as the logical timestamp for entity-level TTL expiration.
 
-        - **mmap.enabled** (*bool*) -
+        - **mmap.enabled** (*bool*)
 
             Whether to enable mmap for the raw data and indexes of all fields in the collection.
 
-        - **partitionkey.isolation** (bool) -
+        - **partitionkey.isolation** (bool)
 
             Whether to enable partition key isolation. For details, refer to [Use Partition Key](https://milvus.io/docs/use-partition-key.md).
 

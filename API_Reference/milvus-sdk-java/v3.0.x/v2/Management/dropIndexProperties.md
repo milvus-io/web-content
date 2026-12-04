@@ -36,7 +36,7 @@ dropIndexProperties(DropIndexPropertiesReq.builder()
 
     The properties to drop. Note that the property values should be strings. Available database properties are as follows:
 
-    - **mmap.enabled** -
+    - **mmap.enabled**
 
         Whether to enable mmap for the current index.
 

@@ -10,7 +10,7 @@ FieldOp.path_replace(path: str) -> FieldPartialUpdateOp
 
 **PARAMETERS:**
 
-- **path** (*str*) -
+- **path** (*str*)
 
     **[REQUIRED]**
 

@@ -19,35 +19,35 @@ export interface RefreshExternalCollectionJobInfo {
 
 **FIELDS:**
 
-- **job_id** (*string*) -
+- **job_id** (*string*)
 
     The refresh job identifier.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     The name of the external collection being refreshed.
 
-- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*) -
+- **state** (*RefreshExternalCollectionState | keyof typeof RefreshExternalCollectionState*)
 
     The refresh job state. Possible values are **RefreshPending**, **RefreshInProgress**, **RefreshCompleted**, and **RefreshFailed**. A refresh job transitions from **RefreshInProgress** to **RefreshCompleted** or **RefreshFailed**.
 
-- **progress** (*string*) -
+- **progress** (*string*)
 
     The refresh progress.
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     The failure reason when the refresh failed.
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     The external data source of the collection.
 
-- **start_time** (*string*) -
+- **start_time** (*string*)
 
     The start time of the refresh job.
 
-- **end_time** (*string*) -
+- **end_time** (*string*)
 
     The end time of the refresh job.
 

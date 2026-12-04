@@ -26,13 +26,13 @@ search_iterator(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **data** (*List[list], list]*) -
+- **data** (*List[list], list]*)
 
     **[REQUIRED]**
 
@@ -40,11 +40,11 @@ search_iterator(
 
     Milvus searches for the most similar vector embeddings to the specified ones.
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The number of entities to return each iteration. The default value is 1000.
 
-- **filter** (*str*) -
+- **filter** (*str*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -52,7 +52,7 @@ search_iterator(
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -66,25 +66,25 @@ search_iterator(
 
     The `offset` parameter is not supported by this operation.
 
-- **output_fields** (*list[str]*) -
+- **output_fields** (*list[str]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **search_params** (*dict*) -
+- **search_params** (*dict*)
 
     The parameter settings specific to this operation.
 
-    - **params** (dict) -
+    - **params** (dict)
 
         Additional parameters
 
-        - **radius** (float) -
+        - **radius** (float)
 
             Determines the threshold of least similarity. When the collection's metric type is set to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-        - **range_filter**  (float) -  
+        - **range_filter**  (float)
 
             Refines the search to vectors within a specific similarity range. When the collection's metric type to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -94,7 +94,7 @@ search_iterator(
 
             During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-    - **ignore_growing** (*str*) -
+    - **ignore_growing** (*str*)
 
         This option, when set, instructs the search to exclude data from growing segments. Utilizing this setting can potentially enhance search performance by focusing only on indexed and fully processed data.
 
@@ -104,11 +104,11 @@ search_iterator(
 
     Groups search results by a specified field to ensure diversity and avoid returning multiple results from the same group.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_names** (*list*) -
+- **partition_names** (*list*)
 
     A list of partition names.
 
@@ -116,21 +116,21 @@ search_iterator(
 
     This parameter is not applicable to Milvus Lite. For more information on Milvus Lite limits, refer to [Run Milvus Lite](https://milvus.io/docs/milvus_lite.md).
 
-- **anns_field** (*string*) -
+- **anns_field** (*string*)
 
     The name of the target vector field. This parameter is optional if there is only one vector field in the target collection.
 
-- **round_decimal** (*int*) -
+- **round_decimal** (*int*)
 
     The number of decimal places for distance values. The default value is -1, which indicates that no rounding is applied.
 
-- **external_filter_func** (*Callable*) -
+- **external_filter_func** (*Callable*)
 
     A client-side callback that filters each page of search hits.
 
     The callback receives the `Hits` object of a page and returns the filtered `Hits` object or a list of `Hit` objects. This argument is keyword-only and is supported by Search Iterator V2.
 
-- **kwargs** -
+- **kwargs**
 
     Additional arguments to pass to the search operation.
 

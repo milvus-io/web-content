@@ -22,13 +22,13 @@ alter_index(
 
 **PARAMETERS:**
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the index to alter.
 
-- **extra_params** (*dict*) -
+- **extra_params** (*dict*)
 
     **[REQUIRED]**
 

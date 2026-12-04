@@ -33,7 +33,7 @@ getFlushAllState(GetFlushAllStateReq.builder()
 
 A **GetFlushAllStateResp** object that indicates whether the flush-all operation has completed.
 
-- `getFlushed()` (*Boolean*) -
+- `getFlushed()` (*Boolean*)
 
     Whether the flush-all operation has completed.
 

@@ -143,35 +143,35 @@ entity.NewSchema()
 
 Represents the schema of a collection, including field definitions, functions, and dynamic field settings.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     This stores the collection name.
 
-- **Description** (*string*) -
+- **Description** (*string*)
 
     This stores the collection description.
 
-- **AutoID** (*bool*) -
+- **AutoID** (*bool*)
 
     This indicates whether Milvus automatically generates primary keys.
 
-- **Fields** (*[]*[Field](Field.md)*) -
+- **Fields** (*[]*[Field](Field.md)*)
 
     This contains the collection field definitions.
 
-- **EnableDynamicField** (*bool*) -
+- **EnableDynamicField** (*bool*)
 
     This indicates whether the dynamic field is enabled.
 
-- **Functions** (*[]*[Function](Function.md)*) -
+- **Functions** (*[]*[Function](Function.md)*)
 
     This contains the built-in function definitions.
 
-- **ExternalSource** (*string*) -
+- **ExternalSource** (*string*)
 
     External data source (e.g., "s3://bucket/path").
 
-- **ExternalSpec** (*string*) -
+- **ExternalSpec** (*string*)
 
     External source config (JSON).
 

@@ -25,37 +25,37 @@ export interface LexicalHighlighter {
 
 **FIELDS:**
 
-- **type** (*HighlightType.Lexical*) -
+- **type** (*HighlightType.Lexical*)
 
     **[REQUIRED]**
 
     Sets the highlighter type to **Lexical**.
 
-- **pre_tags** (*string[]*) -
+- **pre_tags** (*string[]*)
 
     The tags that prepend the highlighted tokens in the output.
 
-- **post_tags** (*string[]*) -
+- **post_tags** (*string[]*)
 
     The tags that follow the highlighted tokens in the output.
 
-- **fragment_offset** (*number*) -
+- **fragment_offset** (*number*)
 
     The offset of the fragments to return.
 
-- **fragment_size** (*number*) -
+- **fragment_size** (*number*)
 
     The size of each fragment to return.
 
-- **num_of_fragments** (*number*) -
+- **num_of_fragments** (*number*)
 
     The number of fragments to return.
 
-- **highlight_query** (*{ type: string; field: string; text: string }[]*) -
+- **highlight_query** (*{ type: string; field: string; text: string }[]*)
 
     The queries whose terms should also be highlighted.
 
-- **highlight_search_text** (*boolean*) -
+- **highlight_search_text** (*boolean*)
 
     Whether to highlight the search terms in the output.
 
@@ -79,45 +79,45 @@ export interface SemanticHighlighter {
 
 **FIELDS:**
 
-- **type** (*HighlightType.Semantic*) -
+- **type** (*HighlightType.Semantic*)
 
     **[REQUIRED]**
 
     Sets the highlighter type to **Semantic**.
 
-- **queries** (*string[]*) -
+- **queries** (*string[]*)
 
     **[REQUIRED]**
 
     The queries used to find semantically relevant passages.
 
-- **input_fields** (*string[]*) -
+- **input_fields** (*string[]*)
 
     **[REQUIRED]**
 
     The text fields to run semantic highlighting on.
 
-- **pre_tags** (*string[]*) -
+- **pre_tags** (*string[]*)
 
     The tags that prepend the highlighted passages in the output.
 
-- **post_tags** (*string[]*) -
+- **post_tags** (*string[]*)
 
     The tags that follow the highlighted passages in the output.
 
-- **threshold** (*number*) -
+- **threshold** (*number*)
 
     The similarity threshold a passage must reach to be highlighted.
 
-- **highlight_only** (*boolean*) -
+- **highlight_only** (*boolean*)
 
     Whether to return only the highlighted passages.
 
-- **model_deployment_id** (*string*) -
+- **model_deployment_id** (*string*)
 
     The ID of the deployed embedding model used for semantic highlighting.
 
-- **max_client_batch_size** (*number*) -
+- **max_client_batch_size** (*number*)
 
     The maximum number of queries sent to the model at once.
 

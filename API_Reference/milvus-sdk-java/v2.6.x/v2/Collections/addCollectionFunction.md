@@ -19,17 +19,17 @@ addCollectionFunction(AddCollectionFunctionReq.builder()
 
 **BUILDER METHODS:**
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `function(CreateCollectionReq.Function function)` -
+- `function(CreateCollectionReq.Function function)`
 
     **[REQUIRED]**
 

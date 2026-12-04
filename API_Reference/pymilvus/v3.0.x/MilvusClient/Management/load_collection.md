@@ -14,13 +14,13 @@ load_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **replica_number** (*int*) -
+- **replica_number** (*int*)
 
     The number of replicas to create on query nodes upon collection loading.
 
@@ -36,29 +36,29 @@ load_collection(
 
     </div>
 
-- **resource_groups** (*str[]*) -
+- **resource_groups** (*str[]*)
 
     The target resource groups of this operation.
 
-- **load_fields** (*str[]*) -
+- **load_fields** (*str[]*)
 
     The names of the fields to load. 
 
     If this parameter is left unspecified, Milvus loads all vector field indexes plus all scalar field data into memory. Setting this parameter makes Milvus load the data of the specified fields into memory, reducing memory usage and improving search performance.
 
-- **skip_load_dynamic_field** (*bool*) - 
+- **skip_load_dynamic_field** (*bool*)
 
     Setting this to true makes Milvus skip loading the dynamic field, making it unavailable for filtering conditions and output fields for searches and queries.
 
-- **priority** (*string*) -
+- **priority** (*string*)
 
     The load priority of the current collection. The value may impact CPU usage during the load process. Possible values are `low` and `high`.
 
-- **warmup** (*string*) -
+- **warmup** (*string*)
 
     The load warmup mode. The value `sync` makes the server warm up the data on disk after loading. Available in PyMilvus v3.0.3 or later.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. 
 

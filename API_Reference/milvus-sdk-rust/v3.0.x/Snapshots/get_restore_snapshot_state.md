@@ -35,7 +35,7 @@ GetRestoreSnapshotStateResponse
 
 **METHODS:**
 
-- `job_info()` (*&RestoreSnapshotJobInfo*) -
+- `job_info()` (*&RestoreSnapshotJobInfo*)
 
     The restore job information. See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).
 

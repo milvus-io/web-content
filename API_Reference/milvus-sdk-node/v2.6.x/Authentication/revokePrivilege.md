@@ -20,13 +20,13 @@ await milvusClient.revokePrivilege({
 
 **PARAMETERS:**
 
-- **roleName** (*string*) -
+- **roleName** (*string*)
 
     **[REQUIRED]**
 
     The name of the role to revoke privileges from.
 
-- **object** (*string*) -
+- **object** (*string*)
 
     **[REQUIRED]**
 
@@ -46,7 +46,7 @@ await milvusClient.revokePrivilege({
 
         Objects related to user management that allow the user to manage credentials and roles for database users, such as updating user credentials or viewing user details.
 
-- **objectName** (*string*) -
+- **objectName** (*string*)
 
     **[REQUIRED]**
 
@@ -54,7 +54,7 @@ await milvusClient.revokePrivilege({
 
     When **object** is set to **Global**, set **objectName** to the wildcard (**&ast;**), indicating all objects of the specified type. For details, refer to the Relevant API column in the table on page [Users and Roles](https://milvus.io/docs/users_and_roles.md).
 
-- **privilegeName** (*PrivilegesTypes*) -
+- **privilegeName** (*PrivilegesTypes*)
 
     **[REQUIRED]**
 
@@ -81,7 +81,7 @@ await milvusClient.revokePrivilege({
 
     For details, refer to the **Privilege name** column in the table on page [Users and Roles](https://milvus.io/docs/users_and_roles.md).
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database the privileges apply to.
 
@@ -107,15 +107,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

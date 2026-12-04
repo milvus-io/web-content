@@ -20,31 +20,31 @@ MutationResp result = await client.DeleteAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to delete from.
 
-- `Expression` (*string*) -
+- `Expression` (*string*)
 
     The boolean expression identifying the rows to delete (e.g. `"id in [1, 2, 3]"`).
 
-- `Ids` (*IReadOnlyList\<object\>?*) -
+- `Ids` (*IReadOnlyList\<object\>?*)
 
     The primary key values identifying the rows to delete. Mutually exclusive with `Expression`; when set, an expression is generated from the collection's primary key field.
 
-- `PartitionName` (*string?*) -
+- `PartitionName` (*string?*)
 
     An optional partition to delete from.
 
-- `ConsistencyLevel` (*ConsistencyLevel?*) -
+- `ConsistencyLevel` (*ConsistencyLevel?*)
 
     The consistency level to use for the delete. When `null`, the server applies the collection's configured level. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `FilterTemplates` (*IDictionary\<string, object\>*) -
+- `FilterTemplates` (*IDictionary\<string, object\>*)
 
     Named expression-template values used by the delete expression, for parameterized expressions. Entries are added via the collection-initializer syntax `FilterTemplates = { ... }`.
 
@@ -72,43 +72,43 @@ MutationResp
 
 **PARAMETERS:**
 
-- **LongIds** (*IReadOnlyList\<long\>?*) -
+- **LongIds** (*IReadOnlyList\<long\>?*)
 
     The ids of the mutated rows when the primary key is an integer, or `null` for string keys.
 
-- **StringIds** (*IReadOnlyList\<string\>?*) -
+- **StringIds** (*IReadOnlyList\<string\>?*)
 
     The ids of the mutated rows when the primary key is a string, or `null` for integer keys.
 
-- **InsertCount** (*long*) -
+- **InsertCount** (*long*)
 
     The number of inserted rows.
 
-- **DeleteCount** (*long*) -
+- **DeleteCount** (*long*)
 
     The number of deleted rows.
 
-- **UpsertCount** (*long*) -
+- **UpsertCount** (*long*)
 
     The number of upserted rows.
 
-- **Timestamp** (*ulong*) -
+- **Timestamp** (*ulong*)
 
     The hybrid timestamp of the mutation, used by the `CollectionTsCache` for Session consistency.
 
-- **SuccessIndex** (*IReadOnlyList\<long\>?*) -
+- **SuccessIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that were successfully written, or `null` when the server reports no partial-failure information.
 
-- **ErrorIndex** (*IReadOnlyList\<long\>?*) -
+- **ErrorIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that failed, or `null` when the server reports no partial-failure information. An empty-but-non-null list means all rows succeeded.
 
-- **Cost** (*long*) -
+- **Cost** (*long*)
 
     The cost of the mutation in milliseconds, as reported by the server's `report_value` extra info, or 0 when the server does not report a cost.
 
-- **Acknowledged** (*bool*) -
+- **Acknowledged** (*bool*)
 
     Whether the mutation was acknowledged by the server. The current server does not populate the flag.
 

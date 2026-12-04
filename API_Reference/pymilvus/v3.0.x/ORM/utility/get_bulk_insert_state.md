@@ -23,7 +23,7 @@ get_bulk_insert_state(
 
 **PARAMETERS:**
 
-- **task_id** (*int*) -
+- **task_id** (*int*)
 
     **[REQUIRED]**
 
@@ -33,7 +33,7 @@ get_bulk_insert_state(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

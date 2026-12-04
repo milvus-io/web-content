@@ -21,19 +21,19 @@ drop_partition(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the partition to drop.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

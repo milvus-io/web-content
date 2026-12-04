@@ -38,37 +38,37 @@ auto request = ListRowPoliciesRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListRowPoliciesResponse carries the row policy definitions of the collection.
 
-- **response** (*ListRowPoliciesResponse*) -
+- **response** (*ListRowPoliciesResponse*)
 
-    - **Policies** (*const std::vector<RowPolicy>&*) -
+    - **Policies** (*const std::vector<RowPolicy>&*)
 
         Get the row policies. Each `RowPolicy` has the following members.
 
-        - **PolicyName** (*const std::string&*) -
+        - **PolicyName** (*const std::string&*)
 
             The name of the policy.
 
-        - **PolicyType** (*RowPolicyType*) -
+        - **PolicyType** (*RowPolicyType*)
 
             The type of the policy, such as [RowPolicyType](RowPolicyType.md)::PERMISSIVE or [RowPolicyType](RowPolicyType.md)::RESTRICTIVE.
 
-        - **Actions** (*const std::vector<RowPolicyAction>&*) -
+        - **Actions** (*const std::vector<RowPolicyAction>&*)
 
             The row-bearing actions the policy applies to. See [RowPolicyAction](RowPolicyAction.md).
 
-        - **UsingExpr** (*const std::string&*) -
+        - **UsingExpr** (*const std::string&*)
 
             The filter expression that restricts which rows are visible to the action.
 
-        - **CheckExpr** (*const std::string&*) -
+        - **CheckExpr** (*const std::string&*)
 
             The expression that restricts which rows may be written by the action.
 
-        - **Description** (*const std::string&*) -
+        - **Description** (*const std::string&*)
 
             The description of the policy.
 
-        - **CreatedAt** (*int64_t*) -
+        - **CreatedAt** (*int64_t*)
 
             The creation time of the policy in milliseconds; zero means unavailable.
 

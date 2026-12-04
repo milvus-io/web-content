@@ -18,17 +18,17 @@ await milvusClient.createRole({
 
 **PARAMETERS:**
 
-- **roleName** (*string*) -
+- **roleName** (*string*)
 
     **[REQUIRED]**
 
     The name of the role to create.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     The description of the role to create.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -50,15 +50,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

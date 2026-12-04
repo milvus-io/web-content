@@ -22,23 +22,23 @@ await client.AddFunctionFieldAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to add the function field to.
 
-- `Field` (*FieldSchema*) -
+- `Field` (*FieldSchema*)
 
     The schema of the function's output field. The data type must match the output type required by the function's type. See [FieldSchema](FieldSchema.md).
 
-- `Function` (*Function*) -
+- `Function` (*Function*)
 
     The function to add, e.g. a BM25 function whose output field is `Field`. See [Function](Function.md).
 
-- `IndexParam` (*IndexParam*) -
+- `IndexParam` (*IndexParam*)
 
     The index to bind to the function's output field. An explicit, non-`IndexType.Invalid` index type is required. See [IndexParam](../Management/IndexParam.md).
 

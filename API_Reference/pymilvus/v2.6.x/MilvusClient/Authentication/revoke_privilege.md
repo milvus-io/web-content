@@ -23,35 +23,35 @@ client.revoke_privilege(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role from which to revoke the privilege.
 
-- **object_type** (*str*) -
+- **object_type** (*str*)
 
     **[REQUIRED]**
 
     The type of the object on which the privilege was granted. Valid values include `"Collection"`, `"Global"`, and `"User"`.
 
-- **privilege** (*str*) -
+- **privilege** (*str*)
 
     **[REQUIRED]**
 
     The name of the privilege to revoke. Refer to the Milvus documentation for a full list of supported privileges.
 
-- **object_name** (*str*) -
+- **object_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the object on which the privilege was granted. Use `"*"` to denote all objects of the specified type.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of the database. Defaults to the current database if not specified.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

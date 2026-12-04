@@ -29,21 +29,21 @@ auto request = DescribeUserRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded; on success, the response object carries the user's details, including the roles granted to the user.
 
-- **response** (*DescribeUserResponse*) -
+- **response** (*DescribeUserResponse*)
 
-    - **Desc** (*const UserDesc&*) -
+    - **Desc** (*const UserDesc&*)
 
         Get user description. The following members belong to `UserDesc`.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Get the name of the user.
 
-        - **Description** (*const std::string&*) -
+        - **Description** (*const std::string&*)
 
             Description of the user, can be empty.
 
-        - **Roles** (*const std::vector<std::string>&*) -
+        - **Roles** (*const std::vector<std::string>&*)
 
             Get role names of the user.
 

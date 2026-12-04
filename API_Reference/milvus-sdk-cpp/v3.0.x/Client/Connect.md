@@ -58,21 +58,21 @@ ConnectParam(std::string host, uint16_t port, std::string username, std::string 
 
     Sets the authorization header value. Use `"username:password"` for a self-hosted instance, or a Zilliz Cloud API key.
 
-- **host** (*std::string*) — *deprecated, use* `uri` *instead*
+- **host** (*std::string*)
 
-    Sets the IP address or hostname of the Milvus proxy.
+    Sets the IP address or hostname of the Milvus proxy. *Deprecated, use* `uri` *instead*.
 
-- **port** (*uint16_t*) — *deprecated, use* `uri` *instead*
+- **port** (*uint16_t*)
 
-    Sets the port of the Milvus proxy.
+    Sets the port of the Milvus proxy. *Deprecated, use* `uri` *instead*.
 
-- **username** (*std::string*) — *deprecated, use* `token` *instead*
+- **username** (*std::string*)
 
-    Sets the username for authentication.
+    Sets the username for authentication. *Deprecated, use* `token` *instead*.
 
-- **password** (*std::string*) — *deprecated, use* `token` *instead*
+- **password** (*std::string*)
 
-    Sets the password for authentication.
+    Sets the password for authentication. *Deprecated, use* `token` *instead*.
 
 **METHODS:**
 

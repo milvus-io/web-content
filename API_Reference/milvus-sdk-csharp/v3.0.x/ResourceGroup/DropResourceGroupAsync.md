@@ -19,7 +19,7 @@ await client.DropResourceGroupAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `ResourceGroupName` (*string*) -
+- `ResourceGroupName` (*string*)
 
     The name of the resource group to drop.
 

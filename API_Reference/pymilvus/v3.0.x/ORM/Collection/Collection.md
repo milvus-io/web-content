@@ -28,13 +28,13 @@ Collection(
 
 **PARAMETERS:**
 
-- **name** (*string*) - 
+- **name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to create.
 
-- **schema** (*[CollectionSchema](../CollectionSchema/CollectionSchema.md)*) - 
+- **schema** (*[CollectionSchema](../CollectionSchema/CollectionSchema.md)*)
 
     The schema used to create the collection. 
 
@@ -46,13 +46,13 @@ Collection(
 
     </div>
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 
     The default value is **default**, indicating that this operation employs the default connection.
 
-- **num_shards** (*int*) -
+- **num_shards** (*int*)
 
     The number of shards to create along with the creation of this collection. 
 

@@ -15,23 +15,23 @@ public sealed class BoostRerank : FunctionReranker<BoostRerank>
 
 **METHODS:**
 
-- `BoostRerank(string name)` (*constructor*) -
+- `BoostRerank(string name)` (*constructor*)
 
     Creates a boost reranker.
 
-- `WithFilter(string filter)` -
+- `WithFilter(string filter)`
 
     Sets the filter expression; results matching it get the boost.
 
-- `WithWeight(float weight)` -
+- `WithWeight(float weight)`
 
     Sets the boost weight applied to matching results.
 
-- `WithRandomScoreField(string field)` -
+- `WithRandomScoreField(string field)`
 
     Sets the field used to generate a random score.
 
-- `WithRandomScoreSeed(long seed)` -
+- `WithRandomScoreSeed(long seed)`
 
     Sets the seed for the random score.
 

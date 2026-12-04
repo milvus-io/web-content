@@ -49,19 +49,19 @@ GetRLSPrincipalTagsResponse
 
 **METHODS:**
 
-- `tags()` (*&Value*) -
+- `tags()` (*&Value*)
 
     The stored tags as a JSON object.
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that contains the collection.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection associated with the tags.
 
-- `principal_name()` (*&str*) -
+- `principal_name()` (*&str*)
 
     The principal whose tags were returned.
 

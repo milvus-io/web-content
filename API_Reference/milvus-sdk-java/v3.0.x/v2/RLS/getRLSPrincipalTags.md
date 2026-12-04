@@ -19,17 +19,17 @@ getRLSPrincipalTags(GetRLSPrincipalTagsReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection the principal tags belong to.
 
-- `principalName(String principalName)` -
+- `principalName(String principalName)`
 
     **[REQUIRED]**
 
@@ -43,7 +43,7 @@ getRLSPrincipalTags(GetRLSPrincipalTagsReq.builder()
 
 A **GetRLSPrincipalTagsResp** object that contains the principal's tags.
 
-- `getTags()` (*Map\<String, Object\>*) -
+- `getTags()` (*Map\<String, Object\>*)
 
     The principal's tag keys and values.
 

@@ -20,27 +20,27 @@ CompactResp result = await client.CompactAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to compact.
 
-- `IsMajorCompaction` (*bool*) -
+- `IsMajorCompaction` (*bool*)
 
     Whether to perform a major compaction, merging all segments regardless of their size.
 
-- `IsL0Compaction` (*bool*) -
+- `IsL0Compaction` (*bool*)
 
     When true, compacts only the L0 delta segments (unindexed, unsorted recent writes) into sealed segments.
 
-- `TargetSize` (*long?*) -
+- `TargetSize` (*long?*)
 
     The target segment size for the compaction. When set, the server aims to produce segments of at most this size. The value is interpreted in `TargetSizeUnit` units (default `"mb"`) and converted to MB before being sent to the server.
 
-- `TargetSizeUnit` (*string?*) -
+- `TargetSizeUnit` (*string?*)
 
     The unit of `TargetSize`: `"b"`, `"kb"`, `"mb"` (default), `"gb"`, `"tb"` or `"pb"`.
 
@@ -60,11 +60,11 @@ CompactResp
 
 **PARAMETERS:**
 
-- **CompactionId** (*long*) -
+- **CompactionId** (*long*)
 
     The id of the compaction, used to poll its state and plans.
 
-- **CompactionPlanCount** (*int*) -
+- **CompactionPlanCount** (*int*)
 
     The number of compaction plans created for this compaction.
 

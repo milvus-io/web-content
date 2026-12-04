@@ -16,27 +16,27 @@ public sealed class MetricsInfo
 
 **PARAMETERS:**
 
-- `RequestCount` (*long*) -
+- `RequestCount` (*long*)
 
     The number of requests observed.
 
-- `SuccessCount` (*long*) -
+- `SuccessCount` (*long*)
 
     The number of successful requests.
 
-- `ErrorCount` (*long*) -
+- `ErrorCount` (*long*)
 
     The number of failed requests.
 
-- `AvgLatencyMs` (*double*) -
+- `AvgLatencyMs` (*double*)
 
     The average request latency in milliseconds.
 
-- `P99LatencyMs` (*double*) -
+- `P99LatencyMs` (*double*)
 
     The p99 request latency in milliseconds.
 
-- `MaxLatencyMs` (*double*) -
+- `MaxLatencyMs` (*double*)
 
     The maximum request latency in milliseconds.
 
@@ -55,15 +55,15 @@ public sealed class OperationMetricsInfo
 
 **PARAMETERS:**
 
-- `Operation` (*string*) -
+- `Operation` (*string*)
 
     The operation name, e.g. `"Search"` or `"Insert"`.
 
-- `Global` (*MetricsInfo*) -
+- `Global` (*MetricsInfo*)
 
     The operation's metrics aggregated across all collections.
 
-- `CollectionMetrics` (*IReadOnlyDictionary\<string, MetricsInfo\>*) -
+- `CollectionMetrics` (*IReadOnlyDictionary\<string, MetricsInfo\>*)
 
     The operation's metrics per collection, keyed by collection name.
 

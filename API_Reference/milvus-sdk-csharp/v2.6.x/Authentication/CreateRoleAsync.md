@@ -20,11 +20,11 @@ await client.CreateRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to create.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     An optional description for the role.
 

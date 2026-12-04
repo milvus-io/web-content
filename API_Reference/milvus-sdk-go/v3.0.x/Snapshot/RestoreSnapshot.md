@@ -18,15 +18,15 @@ jobID, err := client.RestoreSnapshot(option)
 
 **PARAMETERS:**
 
-- **snapshotName** (*string*) -
+- **snapshotName** (*string*)
 
     The name of the snapshot to restore.
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     The name of the source collection the snapshot was taken from.
 
-- **targetCollectionName** (*string*) -
+- **targetCollectionName** (*string*)
 
     The name for the restored collection. This must differ from the source collection name.
 

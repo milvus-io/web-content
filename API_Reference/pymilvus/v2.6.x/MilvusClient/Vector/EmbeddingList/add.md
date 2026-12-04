@@ -13,7 +13,7 @@ add(
 
 **PARAMETERS:**
 
-- **embedding** (*np.ndarray, bytes, List[Any]*) - 
+- **embedding** (*np.ndarray, bytes, List[Any]*)
 
     The vector embedding that is to be added to the current **[EmbeddingList](EmbeddingList.md)** instance.
 

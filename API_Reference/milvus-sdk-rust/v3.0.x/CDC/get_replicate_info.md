@@ -44,83 +44,107 @@ GetReplicateInfoResponse
 
 **METHODS:**
 
-- `checkpoint()` (*&ReplicateCheckpoint*) -
+- `checkpoint()` (*&ReplicateCheckpoint*)
 
     The replication checkpoint.
 
-    - `get_cluster_id()` (*&str*) -
+    - `get_cluster_id()` (*&str*)
 
         The cluster ID of the checkpoint.
 
-    - `get_physical_channel()` (*&str*) -
+    - `get_physical_channel()` (*&str*)
 
         The physical channel of the checkpoint.
 
-    - `get_message_id()` (*&ReplicateMessageId*) -
+    - `get_message_id()` (*&ReplicateMessageId*)
 
         The message ID of the checkpoint.
 
-        - `get_id()` (*&str*) -
+        - `get_id()` (*&str*)
 
             The message ID.
 
-        - `get_wal_name()` (*WalName*) -
+        - `get_wal_name()` (*WalName*)
 
             The WAL name of the message. Possible values are:
 
-            - **Unknown** - The WAL implementation is unknown.
+            - **Unknown**
 
-            - **RocksMq** - RocksMQ-based WAL.
+                The WAL implementation is unknown.
 
-            - **Pulsar** - Pulsar-backed WAL.
+            - **RocksMq**
 
-            - **Kafka** - Kafka-backed WAL.
+                RocksMQ-based WAL.
 
-            - **WoodPecker** - Woodpecker cloud-native object-storage WAL (zero local-disk dependency).
+            - **Pulsar**
 
-            - **Test** - Test WAL implementation used by unit and integration tests.
+                Pulsar-backed WAL.
 
-    - `get_time_tick()` (*u64*) -
+            - **Kafka**
+
+                Kafka-backed WAL.
+
+            - **WoodPecker**
+
+                Woodpecker cloud-native object-storage WAL (zero local-disk dependency).
+
+            - **Test**
+
+                Test WAL implementation used by unit and integration tests.
+
+    - `get_time_tick()` (*u64*)
 
         The time tick of the checkpoint.
 
-- `salvage_checkpoint()` (*Option<&ReplicateCheckpoint>*) -
+- `salvage_checkpoint()` (*Option<&ReplicateCheckpoint>*)
 
     The salvage checkpoint, when present.
 
-    - `get_cluster_id()` (*&str*) -
+    - `get_cluster_id()` (*&str*)
 
         The cluster ID of the checkpoint.
 
-    - `get_physical_channel()` (*&str*) -
+    - `get_physical_channel()` (*&str*)
 
         The physical channel of the checkpoint.
 
-    - `get_message_id()` (*&ReplicateMessageId*) -
+    - `get_message_id()` (*&ReplicateMessageId*)
 
         The message ID of the checkpoint.
 
-        - `get_id()` (*&str*) -
+        - `get_id()` (*&str*)
 
             The message ID.
 
-        - `get_wal_name()` (*WalName*) -
+        - `get_wal_name()` (*WalName*)
 
             The WAL name of the message. Possible values are:
 
-            - **Unknown** - The WAL implementation is unknown.
+            - **Unknown**
 
-            - **RocksMq** - RocksMQ-based WAL.
+                The WAL implementation is unknown.
 
-            - **Pulsar** - Pulsar-backed WAL.
+            - **RocksMq**
 
-            - **Kafka** - Kafka-backed WAL.
+                RocksMQ-based WAL.
 
-            - **WoodPecker** - Woodpecker cloud-native object-storage WAL (zero local-disk dependency).
+            - **Pulsar**
 
-            - **Test** - Test WAL implementation used by unit and integration tests.
+                Pulsar-backed WAL.
 
-    - `get_time_tick()` (*u64*) -
+            - **Kafka**
+
+                Kafka-backed WAL.
+
+            - **WoodPecker**
+
+                Woodpecker cloud-native object-storage WAL (zero local-disk dependency).
+
+            - **Test**
+
+                Test WAL implementation used by unit and integration tests.
+
+    - `get_time_tick()` (*u64*)
 
         The time tick of the checkpoint.
 

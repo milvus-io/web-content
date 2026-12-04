@@ -47,7 +47,7 @@ HasPartitionResponse
 
 **METHODS:**
 
-- `exists()` (*bool*) -
+- `exists()` (*bool*)
 
     Whether the partition exists.
 

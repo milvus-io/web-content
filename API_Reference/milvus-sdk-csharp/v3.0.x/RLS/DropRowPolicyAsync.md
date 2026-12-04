@@ -20,15 +20,15 @@ await client.DropRowPolicyAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the row policy belongs to.
 
-- `PolicyName` (*string*) -
+- `PolicyName` (*string*)
 
     The name of the row policy to drop.
 

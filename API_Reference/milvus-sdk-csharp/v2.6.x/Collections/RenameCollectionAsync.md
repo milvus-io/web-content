@@ -20,19 +20,19 @@ await client.RenameCollectionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The current name of the collection.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name containing the collection to rename. When empty, the client's currently selected database is used.
 
-- `NewCollectionName` (*string*) -
+- `NewCollectionName` (*string*)
 
     The new name of the collection.
 
-- `TargetDatabaseName` (*string?*) -
+- `TargetDatabaseName` (*string?*)
 
     An optional target database to move the collection into. When empty, the collection is renamed in its current database.
 

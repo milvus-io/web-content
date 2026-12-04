@@ -14,13 +14,13 @@ get_partition_stats(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     **[REQUIRED]**
 

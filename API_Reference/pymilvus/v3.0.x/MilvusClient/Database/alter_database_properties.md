@@ -15,45 +15,45 @@ alter_database_properties(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database whose properties are to be modified.
 
-- **properties** (*dict* | *None*) -
+- **properties** (*dict* | *None*)
 
     Properties to modify and their values after the modification. Possible database properties are as follows:
 
-    - **database.replica.number** (*int*) -
+    - **database.replica.number** (*int*)
 
         Number of replicas for the database.
 
-    - **database.resource_groups** (*[]str*) -
+    - **database.resource_groups** (*[]str*)
 
         Resource groups dedicated to the database.
 
-    - **database.diskQuota.mb** (*int*) -
+    - **database.diskQuota.mb** (*int*)
 
         Disk quota allocated to the database in megabytes (**MB**).
 
-    - **database.max.collections** (*int*) -
+    - **database.max.collections** (*int*)
 
         Maximum number of collections allowed in the database.
 
-    - **database.force.deny.writing** (*bool*) -
+    - **database.force.deny.writing** (*bool*)
 
         Whether to deny all write operations in the database.
 
-    - **database.force.deny.reading** (*bool*) -
+    - **database.force.deny.reading** (*bool*)
 
         Whether to deny all read operations in the database.
 
-    - **timezone** (*str*) -
+    - **timezone** (*str*)
 
         Sets a default time zone for your database. The value must be a valid [IANA time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) (for example, **Asia/Shanghai**, **America/Chicago**, or **UTC**). For more information, refer to TIMESTAMPZ Field.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that this operation timeouts when any response or error occurs.
 
@@ -67,7 +67,9 @@ alter_database_properties(
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

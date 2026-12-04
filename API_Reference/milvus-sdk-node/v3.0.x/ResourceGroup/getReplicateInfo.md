@@ -18,17 +18,17 @@ await milvusClient.getReplicateInfo({
 
 **PARAMETERS:**
 
-- **target_pchannel** (*string*) -
+- **target_pchannel** (*string*)
 
     **[REQUIRED]**
 
     The physical channel (pChannel) to query.
 
-- **source_cluster_id** (*string*) -
+- **source_cluster_id** (*string*)
 
     The ID of the source cluster. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
@@ -47,27 +47,27 @@ This method returns a promise that resolves to a **GetReplicateInfoResponse** ob
 
 **PARAMETERS:**
 
-- **checkpoint** (*ReplicateCheckpoint* | *null*) -
+- **checkpoint** (*ReplicateCheckpoint* | *null*)
 
     The secondary's live replication checkpoint for the channel. Each **ReplicateCheckpoint** has the following members:
 
-    - **cluster_id** (*string*) -
+    - **cluster_id** (*string*)
 
         The ID of the cluster that produced the checkpoint.
 
-    - **pchannel** (*string*) -
+    - **pchannel** (*string*)
 
         The physical channel the checkpoint belongs to.
 
-    - **message_id** (*ReplicateMessageId* | *null*) -
+    - **message_id** (*ReplicateMessageId* | *null*)
 
         The WAL message ID of the checkpoint. Each **ReplicateMessageId** has **id** (*string*) and **WAL_name** members, where **WAL_name** is one of **Unknown**, **RocksMQ**, **Pulsar**, **Kafka**, **WoodPecker**, or **Test**.
 
-    - **time_tick** (*string*) -
+    - **time_tick** (*string*)
 
         The source time tick, returned as a decimal string by default.
 
-- **salvage_checkpoint** (*ReplicateCheckpoint* | *null*) -
+- **salvage_checkpoint** (*ReplicateCheckpoint* | *null*)
 
     The salvage checkpoint used for post-failover recovery, when one exists.
 

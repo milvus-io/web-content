@@ -21,23 +21,23 @@ describeIndex(DescribeIndexReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `fieldName(String fieldName)` -
+- `fieldName(String fieldName)`
 
     The name of the target field.
 
-- `indexName(String indexName)` -
+- `indexName(String indexName)`
 
     The name of the target index.
 
-- `timestamp(Long timestamp)` -
+- `timestamp(Long timestamp)`
 
     A timestamp for time-travel queries. Defaults to `0L`.
 
@@ -49,51 +49,87 @@ describeIndex(DescribeIndexReq.builder()
 
 A **DescribeIndexResp** object that contains the details of the specified index.
 
-- `getIndexDescriptions()` (*List\<IndexDesc\>*) -
+- `getIndexDescriptions()` (*List\<IndexDesc\>*)
 
     Each **IndexDesc** has the following getters:
 
-    - `getFieldName()` (*String*) - The name of the indexed field.
+    - `getFieldName()` (*String*)
 
-    - `getIndexName()` (*String*) - The name of the index.
+        The name of the indexed field.
 
-    - `getId()` (*long*) - The ID of the index.
+    - `getIndexName()` (*String*)
 
-    - `getIndexType()` (*IndexParam.IndexType*) - The index type.
+        The name of the index.
 
-    - `getMetricType()` (*IndexParam.MetricType*) - The metric type used by the index.
+    - `getId()` (*long*)
 
-    - `getExtraParams()` (*Map\<String, String\>*) - The extra index parameters.
+        The ID of the index.
 
-    - `getIndexedRows()` (*long*) - The number of rows that have been indexed.
+    - `getIndexType()` (*IndexParam.IndexType*)
 
-    - `getTotalRows()` (*long*) - The total number of rows known to the index.
+        The index type.
 
-    - `getPendingIndexRows()` (*long*) - The number of rows waiting to be indexed.
+    - `getMetricType()` (*IndexParam.MetricType*)
 
-    - `getIndexState()` (*IndexBuildState*) - The current index-building state. Possible values are:
+        The metric type used by the index.
 
-        - **IndexStateNone** - The index build state is not set.
+    - `getExtraParams()` (*Map\<String, String\>*)
 
-        - **Unissued** - The index build task has not been issued yet.
+        The extra index parameters.
 
-        - **InProgress** - The index build task is in progress.
+    - `getIndexedRows()` (*long*)
 
-        - **Finished** - The index build task has finished successfully.
+        The number of rows that have been indexed.
 
-        - **Failed** - The index build task has failed.
+    - `getTotalRows()` (*long*)
 
-        - **Retry** - The index build task will be retried.
+        The total number of rows known to the index.
 
-    - `getIndexFailedReason()` (*String*) - The reason why index building failed.
+    - `getPendingIndexRows()` (*long*)
 
-    - `getProperties()` (*Map\<String, String\>*) - **Deprecated.** The index properties, as set at creation time.
+        The number of rows waiting to be indexed.
 
-- `getIndexDescByFieldName(String fieldName)` (*IndexDesc*) -
+    - `getIndexState()` (*IndexBuildState*)
+
+        The current index-building state. Possible values are:
+
+        - **IndexStateNone**
+
+            The index build state is not set.
+
+        - **Unissued**
+
+            The index build task has not been issued yet.
+
+        - **InProgress**
+
+            The index build task is in progress.
+
+        - **Finished**
+
+            The index build task has finished successfully.
+
+        - **Failed**
+
+            The index build task has failed.
+
+        - **Retry**
+
+            The index build task will be retried.
+
+    - `getIndexFailedReason()` (*String*)
+
+        The reason why index building failed.
+
+    - `getProperties()` (*Map\<String, String\>*)
+
+        **Deprecated.** The index properties, as set at creation time.
+
+- `getIndexDescByFieldName(String fieldName)` (*IndexDesc*)
 
     Returns the index description for the specified field name, or `null` if none is found. Throws `IllegalArgumentException` if the field name is `null`.
 
-- `getIndexDescByIndexName(String indexName)` (*IndexDesc*) -
+- `getIndexDescByIndexName(String indexName)` (*IndexDesc*)
 
     Returns the index description for the specified index name, or `null` if none is found. Throws `IllegalArgumentException` if the index name is `null`.
 

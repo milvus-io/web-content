@@ -12,7 +12,7 @@ hybridts_to_unixtime(
 
 **PARAMETERS:**
 
-- **hybridts** (*int*) -
+- **hybridts** (*int*)
 
     **[REQUIRED]**
 

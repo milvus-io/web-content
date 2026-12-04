@@ -15,41 +15,41 @@ create_database(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database to create.
 
-- **properties** (*dict* | *None*) -
+- **properties** (*dict* | *None*)
 
     Properties of the database to be created. Possible database properties are as follows:
 
-    - **database.replica.number** (*int*) -
+    - **database.replica.number** (*int*)
 
         Number of replicas for the database.
 
-    - **database.resource_groups** (*[]str*) -
+    - **database.resource_groups** (*[]str*)
 
         Resource groups dedicated to the database.
 
-    - **database.diskQuota.mb** (*int*) -
+    - **database.diskQuota.mb** (*int*)
 
         Disk quota allocated to the database in megabytes (**MB**).
 
-    - **database.max.collections** (*int*) -
+    - **database.max.collections** (*int*)
 
         Maximum number of collections allowed in the database.
 
-    - **database.force.deny.writing** (*bool*) -
+    - **database.force.deny.writing** (*bool*)
 
         Whether to deny all write operations in the database.
 
-    - **database.force.deny.reading** (*bool*) -
+    - **database.force.deny.reading** (*bool*)
 
         Whether to deny all read operations in the database.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -63,7 +63,9 @@ create_database(
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

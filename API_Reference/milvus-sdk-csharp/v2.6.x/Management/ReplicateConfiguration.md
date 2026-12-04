@@ -13,17 +13,17 @@ public sealed class ReplicateConfiguration
 
 **PARAMETERS:**
 
-- `Clusters` (*IReadOnlyList\<MilvusCluster\>*) -
+- `Clusters` (*IReadOnlyList\<MilvusCluster\>*)
 
     The clusters participating in replication. See [MilvusCluster](#milvuscluster).
 
-- `CrossClusterTopologies` (*IReadOnlyList\<CrossClusterTopology\>*) -
+- `CrossClusterTopologies` (*IReadOnlyList\<CrossClusterTopology\>*)
 
     The cross-cluster topology entries. See [CrossClusterTopology](#crossclustertopology).
 
 **METHODS:**
 
-- `ReplicateConfiguration(IEnumerable<MilvusCluster> clusters, IEnumerable<CrossClusterTopology>? crossClusterTopologies = null)` (*constructor*) -
+- `ReplicateConfiguration(IEnumerable<MilvusCluster> clusters, IEnumerable<CrossClusterTopology>? crossClusterTopologies = null)` (*constructor*)
 
     Creates a new replication configuration.
 
@@ -44,25 +44,25 @@ public sealed class MilvusCluster
 
 **PARAMETERS:**
 
-- `ClusterId` (*string*) -
+- `ClusterId` (*string*)
 
     The ID of the cluster.
 
-- `Uri` (*string*) -
+- `Uri` (*string*)
 
     The connection URI of the cluster.
 
-- `Token` (*string*) -
+- `Token` (*string*)
 
     The connection token of the cluster.
 
-- `Pchannels` (*IReadOnlyList\<string\>*) -
+- `Pchannels` (*IReadOnlyList\<string\>*)
 
     The physical channels replicated from this cluster.
 
 **METHODS:**
 
-- `MilvusCluster(string clusterId, string uri, string token = "", IEnumerable<string>? pchannels = null)` (*constructor*) -
+- `MilvusCluster(string clusterId, string uri, string token = "", IEnumerable<string>? pchannels = null)` (*constructor*)
 
     Creates a new cluster definition.
 
@@ -81,17 +81,17 @@ public sealed class CrossClusterTopology
 
 **PARAMETERS:**
 
-- `SourceClusterId` (*string*) -
+- `SourceClusterId` (*string*)
 
     The ID of the source cluster.
 
-- `TargetClusterId` (*string*) -
+- `TargetClusterId` (*string*)
 
     The ID of the target cluster.
 
 **METHODS:**
 
-- `CrossClusterTopology(string sourceClusterId, string targetClusterId)` (*constructor*) -
+- `CrossClusterTopology(string sourceClusterId, string targetClusterId)` (*constructor*)
 
     Creates a new topology entry.
 

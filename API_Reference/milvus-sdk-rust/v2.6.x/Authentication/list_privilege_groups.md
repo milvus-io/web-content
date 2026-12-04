@@ -32,15 +32,15 @@ ListPrivilegeGroupsResponse
 
 **METHODS:**
 
-- `groups()` (*&[PrivilegeGroupInfo]*) -
+- `groups()` (*&[PrivilegeGroupInfo]*)
 
     The privilege groups defined in the cluster.
 
-    - `get_group_name()` (*&str*) -
+    - `get_group_name()` (*&str*)
 
         The name of the privilege group.
 
-    - `get_privileges()` (*&[String]*) -
+    - `get_privileges()` (*&[String]*)
 
         The privileges in the group.
 

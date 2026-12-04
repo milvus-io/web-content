@@ -20,11 +20,11 @@ await client.DropRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to drop.
 
-- `ForceDrop` (*bool*) -
+- `ForceDrop` (*bool*)
 
     When true, drops the role even if it still has privilege grants. The server otherwise refuses to drop a role that has any grants.
 

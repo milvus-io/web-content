@@ -14,23 +14,23 @@ export interface ReplicateCluster {
 
 **FIELDS:**
 
-- **cluster_id** (*string*) -
+- **cluster_id** (*string*)
 
     The ID of the cluster.
 
-- **connection_param** (*ReplicateConnectionParam*) -
+- **connection_param** (*ReplicateConnectionParam*)
 
     The connection parameters of the cluster. A **ReplicateConnectionParam** has the following members:
 
-    - **uri** (*string*) -
+    - **uri** (*string*)
 
         The connection URI of the cluster.
 
-    - **token** (*string*) -
+    - **token** (*string*)
 
         An optional access token for the cluster.
 
-- **pchannels** (*string[]*) -
+- **pchannels** (*string[]*)
 
     The physical channels to replicate, when restricted.
 

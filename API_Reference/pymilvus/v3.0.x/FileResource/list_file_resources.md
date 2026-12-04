@@ -19,7 +19,7 @@ list_file_resources(
 
 **PARAMETERS:**
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
  The timeout duration (in seconds) for this operation. A value of `None` indicates that no timeout is applied.
 
 **RETURN TYPE:**
@@ -32,10 +32,10 @@ list_file_resources(
 
 Each element of the returned list exposes the following attributes:
 
-- **name** (*str*) -
+- **name** (*str*)
  The name under which the resource was registered.
 
-- **path** (*str*) -
+- **path** (*str*)
  The object-store key of the registered file, including the `rootPath` prefix.
 
 ## Example

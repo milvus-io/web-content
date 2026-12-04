@@ -18,17 +18,17 @@ await milvusClient.getQuerySegmentInfo({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     The name of the database. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -47,73 +47,73 @@ This method returns a promise that resolves to a **GetQuerySegmentInfoResponse**
 
 **PARAMETERS:**
 
-- **infos** (*QuerySegmentInfo[]*) -
+- **infos** (*QuerySegmentInfo[]*)
 A list of segment-level descriptors for the segments currently held by query nodes.
 
-    - **segmentID** (*number*) -
+    - **segmentID** (*number*)
 
         The segment identifier.
 
-    - **collectionID** (*number*) -
+    - **collectionID** (*number*)
 
         The collection that owns the segment.
 
-    - **partitionID** (*number*) -
+    - **partitionID** (*number*)
 
         The partition that owns the segment.
 
-    - **mem_size** (*number*) -
+    - **mem_size** (*number*)
 
         The in-memory footprint of the segment in bytes.
 
-    - **num_rows** (*number*) -
+    - **num_rows** (*number*)
 
         The number of rows in the segment.
 
-    - **index_name** (*string*) -
+    - **index_name** (*string*)
 
         The index loaded over this segment, when one exists.
 
-    - **indexID** (*number*) -
+    - **indexID** (*number*)
 
         The internal identifier of the loaded index.
 
-    - **state** (*[SegmentState](SegmentState.md)*) -
+    - **state** (*[SegmentState](SegmentState.md)*)
 
         The segment state. Possible values are **SegmentStateNone**, **NotExist**, **Growing**, **Sealed**, **Flushed**, **Flushing**, **Dropped**, and **Importing**.
 
-    - **nodeID** (*number*) -
+    - **nodeID** (*number*)
 
         Deprecated. The query node that holds this segment. Use **nodeIds** instead.
 
-    - **nodeIds** (*number[]*) -
+    - **nodeIds** (*number[]*)
 
         The query nodes that hold this segment.
 
-    - **level** (*[SegmentLevel](SegmentLevel.md)*) -
+    - **level** (*[SegmentLevel](SegmentLevel.md)*)
 
         The segment level. Possible values are **Legacy**, **L0**, **L1**, and **L2**.
 
-    - **is_sorted** (*boolean*) -
+    - **is_sorted** (*boolean*)
 
         Whether the segment data is sorted by primary key.
 
-    - **storage_version** (*number*) -
+    - **storage_version** (*number*)
 
         The storage format version of the segment.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

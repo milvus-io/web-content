@@ -20,7 +20,7 @@ GetCompactionPlansResp result = await client.GetCompactionPlansAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CompactionId` (*long*) -
+- `CompactionId` (*long*)
 
     The id of the compaction whose plans to retrieve.
 
@@ -40,19 +40,19 @@ GetCompactionPlansResp
 
 **PARAMETERS:**
 
-- **State** (*CompactionState*) -
+- **State** (*CompactionState*)
 
     The state of the compaction. See [CompactionState](CompactionState.md).
 
-- **MergeInfos** (*IReadOnlyList\<CompactionMergeInfo\>*) -
+- **MergeInfos** (*IReadOnlyList\<CompactionMergeInfo\>*)
 
     The merge plans for the compaction: each entry maps the source segments onto a target segment. Each **CompactionMergeInfo** has the following members:
 
-    - **Sources** (*IReadOnlyList\<long\>*) -
+    - **Sources** (*IReadOnlyList\<long\>*)
 
         The segment IDs that are merged as part of this plan.
 
-    - **Target** (*long*) -
+    - **Target** (*long*)
 
         The target segment ID produced by this merge.
 

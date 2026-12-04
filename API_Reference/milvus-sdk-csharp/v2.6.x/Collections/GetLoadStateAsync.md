@@ -19,15 +19,15 @@ GetLoadStateResp result = await client.GetLoadStateAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `PartitionNames` (*IReadOnlyList\<string\>*) -
+- `PartitionNames` (*IReadOnlyList\<string\>*)
 
     Optional partition names to check the load state of. When empty, the state of the whole collection is returned.
 
@@ -47,11 +47,11 @@ GetLoadStateResp
 
 **PARAMETERS:**
 
-- **State** (*LoadState*) -
+- **State** (*LoadState*)
 
     The load state of the collection. See [LoadState](LoadState.md).
 
-- **Progress** (*long*) -
+- **Progress** (*long*)
 
     The loading progress of the collection as a percentage (0-100), populated when the state is `LoadState.Loading` (via the `GetLoadingProgress` RPC) or `LoadState.Loaded` (100). Otherwise 0.
 

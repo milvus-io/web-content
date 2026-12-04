@@ -26,7 +26,7 @@ get_compaction_plans(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **is_clustering** (*bool*) -
+- **is_clustering** (*bool*)
 
     Whether to fetch the plans of a clustering compaction. Defaults to **False**.
 
@@ -38,67 +38,67 @@ get_compaction_plans(
 
 A `CompactionPlans` object with the following members:
 
-- **compaction_id** (*int*) -
+- **compaction_id** (*int*)
 
     The ID of the compaction job.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the collection that the compaction job runs on. Available in PyMilvus v3.0.2 or later. When retrieved through `get_compaction_plans()`, this member is empty; use `list_compaction_tasks()` to obtain it.
 
-- **state** (*State*) -
+- **state** (*State*)
 
     The overall state of the compaction job. Possible values are **UndefiedState**, **Executing**, and **Completed**.
 
-- **plans** (*List[Plan]*) -
+- **plans** (*List[Plan]*)
 
     The merge plans of the compaction job. Each `Plan` object has the following members:
 
-    - **plan_id** (*int*) -
+    - **plan_id** (*int*)
 
         The ID of this compaction plan.
 
-    - **task_id** (*int*) -
+    - **task_id** (*int*)
 
         An alias of **plan_id**.
 
-    - **trigger_id** (*int*) -
+    - **trigger_id** (*int*)
 
         The ID of the compaction trigger.
 
-    - **collection_id** (*int*) -
+    - **collection_id** (*int*)
 
         The ID of the collection being compacted.
 
-    - **partition_id** (*int*) -
+    - **partition_id** (*int*)
 
         The ID of the partition being compacted.
 
-    - **channel** (*str*) -
+    - **channel** (*str*)
 
         The insert channel that the segments belong to.
 
-    - **compaction_type** (*[CompactionType](../../MilvusClient/Collections/CompactionType.md)*) -
+    - **compaction_type** (*[CompactionType](../../MilvusClient/Collections/CompactionType.md)*)
 
         The type of this compaction.
 
-    - **state** (*[CompactionTaskState](../../MilvusClient/Collections/CompactionTaskState.md)*) -
+    - **state** (*[CompactionTaskState](../../MilvusClient/Collections/CompactionTaskState.md)*)
 
         The state of this compaction plan.
 
-    - **failure_reason** (*str*) -
+    - **failure_reason** (*str*)
 
         The reason why this plan failed, or an empty string.
 
-    - **sources** (*list*) -
+    - **sources** (*list*)
 
         The IDs of the source segments to merge.
 
-    - **target** (*int*) -
+    - **target** (*int*)
 
         The ID of the target segment.
 
-    - **targets** (*List[int]*) -
+    - **targets** (*List[int]*)
 
         The IDs of the target segments. Falls back to **target** when the server does not return multiple targets.
 

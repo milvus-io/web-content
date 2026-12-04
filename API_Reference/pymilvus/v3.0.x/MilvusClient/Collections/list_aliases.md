@@ -13,7 +13,7 @@ list_aliases(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -45,15 +45,15 @@ A dictionary containing the list of aliases assigned to the specified collection
 
 **PARAMETERS:**
 
-- **aliases** (*list*) -
+- **aliases** (*list*)
 
     A list of aliases assigned to the specified collection.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The specified collection name.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of the database to which the specified collection belongs to.
 

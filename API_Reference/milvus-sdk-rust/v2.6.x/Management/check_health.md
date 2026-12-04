@@ -34,15 +34,15 @@ CheckHealthResponse
 
 **METHODS:**
 
-- `is_healthy()` (*bool*) -
+- `is_healthy()` (*bool*)
 
     Whether the server is healthy.
 
-- `reasons()` (*&[String]*) -
+- `reasons()` (*&[String]*)
 
     The health-check reasons, including any failures.
 
-- `quota_states()` (*&[String]*) -
+- `quota_states()` (*&[String]*)
 
     The current quota states reported by the server.
 

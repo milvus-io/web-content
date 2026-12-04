@@ -18,7 +18,7 @@ remove_connection(alias: str)
 
 **PARAMETERS:**
 
-- **alias** (*string*) -
+- **alias** (*string*)
 
     **[REQUIRED]**
 

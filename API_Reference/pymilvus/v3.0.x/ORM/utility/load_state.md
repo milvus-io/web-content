@@ -23,19 +23,19 @@ load_state(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **partition_names** (*list[str]*) -
+- **partition_names** (*list[str]*)
 
     A list of partition names.
 
     If any partition names are specified, releasing any of these partitions results in the return of a **NotLoad** state.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

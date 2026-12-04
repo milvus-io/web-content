@@ -16,7 +16,7 @@ connect({
 
 **PARAMETERS:**
 
-- **sdkVersion** (*string*) -
+- **sdkVersion** (*string*)
 
     **[REQUIRED]**
 

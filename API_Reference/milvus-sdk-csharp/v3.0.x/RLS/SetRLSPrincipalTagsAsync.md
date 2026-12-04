@@ -24,19 +24,19 @@ await client.SetRLSPrincipalTagsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the principal tags belong to.
 
-- `PrincipalName` (*string*) -
+- `PrincipalName` (*string*)
 
     The name of the principal whose tags are upserted.
 
-- `Tags` (*IDictionary\<string, object?\>*) -
+- `Tags` (*IDictionary\<string, object?\>*)
 
     The tag keys and values to upsert.
 

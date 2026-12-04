@@ -17,11 +17,11 @@ bulkImport.getImportProgress(
 
 **PARAMETERS:**
 
-- **url** (*String*) -
+- **url** (*String*)
 
     The endpoint of the connected Milvus instance.
 
-- **request** (*[BaseDescribeImportRequest](getImportProgress.md)*) -
+- **request** (*[BaseDescribeImportRequest](getImportProgress.md)*)
 
     A **BaseImportRequest** instance.
 

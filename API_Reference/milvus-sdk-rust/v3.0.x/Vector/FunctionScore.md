@@ -18,10 +18,21 @@ pub struct FunctionScore
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `functions(value)` / `set_functions(value)` / `get_functions()` - Sets or returns the functions.
-- `add_function(value)` - Adds one function to the existing values.
-- `params(value)` / `set_params(value)` / `get_params()` - Sets or returns the params.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `functions(value)` / `set_functions(value)` / `get_functions()`
+
+    Sets or returns the functions.
+
+- `add_function(value)`
+
+    Adds one function to the existing values.
+
+- `params(value)` / `set_params(value)` / `get_params()`
+
+    Sets or returns the params.
 
 ## Example
 

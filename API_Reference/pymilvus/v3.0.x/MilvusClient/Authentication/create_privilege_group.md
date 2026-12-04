@@ -15,11 +15,11 @@ create_privilege_group(
 
 **PARAMETERS:**
 
-- **group_name** (*str*) -
+- **group_name** (*str*)
 
     The name of the target privilege group.
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

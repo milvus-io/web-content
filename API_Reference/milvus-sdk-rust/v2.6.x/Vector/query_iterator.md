@@ -57,11 +57,11 @@ QueryIterator
 
 **METHODS:**
 
-- `next()` (*Result<Option<response::dql::QueryResponse>>*) -
+- `next()` (*Result<Option<response::dql::QueryResponse>>*)
 
     Fetches the next batch of query results, or `None` when exhausted.
 
-- `close()` (*Result<()>*) -
+- `close()` (*Result<()>*)
 
     Closes the iterator and releases server resources.
 

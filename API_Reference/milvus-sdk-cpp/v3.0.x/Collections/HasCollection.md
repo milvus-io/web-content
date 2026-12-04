@@ -38,9 +38,9 @@ auto request = HasCollectionRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. Whether the collection exists is carried in the response object.
 
-- **response** (*HasCollectionResponse*) -
+- **response** (*HasCollectionResponse*)
 
-    - **Has** (*bool*) -
+    - **Has** (*bool*)
 
         Get whether the collection exists or not.
 

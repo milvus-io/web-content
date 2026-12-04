@@ -52,11 +52,11 @@ ListIndexesResponse
 
 **METHODS:**
 
-- `index_names()` (*&[String]*) -
+- `index_names()` (*&[String]*)
 
     The names of the indexes.
 
-- `indexes()` (*&[IndexDesc]*) -
+- `indexes()` (*&[IndexDesc]*)
 
     The index descriptions. See [IndexDesc](IndexDesc.md).
 

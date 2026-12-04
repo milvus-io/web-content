@@ -20,11 +20,11 @@ await client.AddPrivilegesToGroupAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `GroupName` (*string*) -
+- `GroupName` (*string*)
 
     The name of the privilege group.
 
-- `Privileges` (*IReadOnlyList\<string\>*) -
+- `Privileges` (*IReadOnlyList\<string\>*)
 
     The privileges to add to the group.
 

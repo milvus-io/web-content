@@ -39,7 +39,7 @@ ModelRanker.builder()
 
     A set of key-value pairs that configures the function properties.
 
-    - `max_client_batch_size`(int) -
+    - `max_client_batch_size`(int)
 
         The maximum number of documents to process in a single batch. Larger values increase throughput but require more memory. The value defaults to `32`.
 

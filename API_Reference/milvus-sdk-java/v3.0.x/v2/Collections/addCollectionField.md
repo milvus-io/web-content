@@ -40,99 +40,99 @@ client.addCollectionField(AddCollectionFieldReq.builder()
 
 **BUILDER METHODS:**
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `fieldName(String fieldName)` -
+- `fieldName(String fieldName)`
 
     The name of the field to add.
 
-- `description(String description)` -
+- `description(String description)`
 
     A human-readable description for the field.
 
-- `dataType(DataType dataType)` -
+- `dataType(DataType dataType)`
 
     The data type of the field. Scalar, vector, array, JSON, and struct-related field types follow the same `DataType` values used when creating a collection. See [DataType](DataType.md).
 
-- `maxLength(Integer maxLength)` -
+- `maxLength(Integer maxLength)`
 
     The maximum number of characters for a `DataType.VarChar` field. This is required for VarChar fields unless the value is supplied through `typeParams`.
 
-- `isPrimaryKey(Boolean isPrimaryKey)` -
+- `isPrimaryKey(Boolean isPrimaryKey)`
 
     Whether the added field is the primary key.
 
-- `isPartitionKey(Boolean isPartitionKey)` -
+- `isPartitionKey(Boolean isPartitionKey)`
 
     Whether the added field is a partition key.
 
-- `isClusteringKey(Boolean isClusteringKey)` -
+- `isClusteringKey(Boolean isClusteringKey)`
 
     Whether the added field is a clustering key.
 
-- `autoID(Boolean autoID)` -
+- `autoID(Boolean autoID)`
 
     Whether the primary key field uses auto-generated IDs. Defaults to `Boolean.FALSE`.
 
-- `dimension(Integer dimension)` -
+- `dimension(Integer dimension)`
 
     The vector dimension. This is required for fixed-dimension vector fields such as `DataType.FloatVector`.
 
-- `elementType(DataType elementType)` -
+- `elementType(DataType elementType)`
 
     The element type for an array field. See [DataType](DataType.md).
 
-- `maxCapacity(Integer maxCapacity)` -
+- `maxCapacity(Integer maxCapacity)`
 
     The maximum number of elements allowed in an array field.
 
-- `isNullable(Boolean isNullable)` -
+- `isNullable(Boolean isNullable)`
 
     Whether the added field accepts `null` values. For v3.0.1 and later, vector fields added to an existing collection must set this to `true`; otherwise the SDK raises `MilvusClientException`.
 
-- `elementNullable(Boolean elementNullable)` -
+- `elementNullable(Boolean elementNullable)`
 
     Whether the inner elements of an Array or ArrayOfVector struct sub-field can be null. Defaults to `false`.
 
-- `defaultValue(Object defaultValue)` -
+- `defaultValue(Object defaultValue)`
 
     The default value for the added field. The runtime type must match `dataType`.
 
-- `enableDefaultValue(boolean enableDefaultValue)` -
+- `enableDefaultValue(boolean enableDefaultValue)`
 
     Whether the default value is passed to the server. Set by `defaultValue(Object)` automatically; use it to control the behavior explicitly.
 
-- `enableAnalyzer(Boolean enableAnalyzer)` -
+- `enableAnalyzer(Boolean enableAnalyzer)`
 
     Whether to enable text analysis for a `DataType.VarChar` field.
 
-- `analyzerParams(Map<String, Object> analyzerParams)` -
+- `analyzerParams(Map<String, Object> analyzerParams)`
 
     Analyzer configuration for a VarChar field, such as tokenizer and filter settings.
 
-- `enableMatch(Boolean enableMatch)` -
+- `enableMatch(Boolean enableMatch)`
 
     Whether to enable keyword matching for a VarChar field.
 
-- `typeParams(Map<String, String> typeParams)` -
+- `typeParams(Map<String, String> typeParams)`
 
     Additional field type parameters. Dedicated builder methods such as `dimension` or `maxLength` override corresponding entries in this map.
 
-- `multiAnalyzerParams(Map<String, Object> multiAnalyzerParams)` -
+- `multiAnalyzerParams(Map<String, Object> multiAnalyzerParams)`
 
     Multi-language analyzer configuration for a text field.
 
-- `structFields(List<CreateCollectionReq.FieldSchema> structFields)` -
+- `structFields(List<CreateCollectionReq.FieldSchema> structFields)`
 
     Nested field schemas for a struct field. See [FieldSchema](FieldSchema.md).
 
-- `externalField(String externalField)` -
+- `externalField(String externalField)`
 
     The external source field that maps to this Milvus field when the collection is backed by an external source.
 

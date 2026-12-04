@@ -23,15 +23,15 @@ CancelRequestsResp result = await client.CancelRequestsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RequestIds` (*IReadOnlyList\<string\>*) -
+- `RequestIds` (*IReadOnlyList\<string\>*)
 
     The ids of the requests to cancel, exactly as returned by `ListRunningRequestsAsync`. Must not be empty; request ids are opaque strings such as `"25-to03zu-rs"`.
 
-- `Reason` (*string*) -
+- `Reason` (*string*)
 
     A free-text reason, recorded in the server's audit log and returned to the client whose request is canceled.
 
-- `User` (*string*) -
+- `User` (*string*)
 
     When set, only requests issued by this user are canceled; the ids of other users' requests are reported as not found. A caller without the `CancelRequests` privilege may only cancel their own requests: empty then means the caller, and any other name is denied.
 
@@ -53,19 +53,19 @@ CancelRequestsResp
 
 **PARAMETERS:**
 
-- **Canceled** (*IReadOnlyList\<RunningRequestInfo\>*) -
+- **Canceled** (*IReadOnlyList\<RunningRequestInfo\>*)
 
     One entry per canceled request, describing it as it was at the moment of cancellation: `ElapsedMs` is how long it had been running when it was stopped, and `State` is the state it was in before it was canceled (queued or running), or `Canceling` when this call repeated an earlier cancel. See [RunningRequestInfo](RunningRequestInfo.md).
 
-- **NotFound** (*IReadOnlyList\<string\>*) -
+- **NotFound** (*IReadOnlyList\<string\>*)
 
     The ids that no proxy holds, known because every proxy answered: the request already finished, never existed, or (when `User` is set) was issued by another user. A proxy too old to serve this call counts as having answered, since it registers no requests. Empty whenever some proxy did not answer; those ids are reported in `Undetermined` instead.
 
-- **Undetermined** (*IReadOnlyList\<string\>*) -
+- **Undetermined** (*IReadOnlyList\<string\>*)
 
     The ids not canceled while some proxy did not answer (see `NodeResults`): the cancel is sent to every proxy, so each of these may be running on a proxy that was not reached, or may have finished. Retry the cancel, or list again, once that proxy is back.
 
-- **NodeResults** (*IReadOnlyList\<RunningRequestNodeResult\>*) -
+- **NodeResults** (*IReadOnlyList\<RunningRequestNodeResult\>*)
 
     The outcome on each proxy: one entry per proxy the call was sent to. A proxy that did not answer has a non-zero `RunningRequestNodeResult.ErrorCode`. See [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

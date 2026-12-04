@@ -39,7 +39,7 @@ ListRefreshExternalCollectionJobsResponse
 
 **METHODS:**
 
-- `jobs()` (*&[RefreshExternalCollectionJobInfo]*) -
+- `jobs()` (*&[RefreshExternalCollectionJobInfo]*)
 
     The refresh jobs. See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).
 

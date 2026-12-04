@@ -14,7 +14,7 @@ new MilvusClient(config: ClientConfig)
 
 **PARAMETERS:**
 
-- **configOrAddress** (*string*) -
+- **configOrAddress** (*string*)
 
     **[REQUIRED]**
 
@@ -26,7 +26,7 @@ new MilvusClient(config: ClientConfig)
 
 - **configOrAddress** (*ClientConfig*)
 
-    - **address** (*string*) -
+    - **address** (*string*)
 
         **[REQUIRED]**
 
@@ -36,23 +36,23 @@ new MilvusClient(config: ClientConfig)
         http://localhost:19530
         ```
 
-    - **__SKIP_CONNECT__** (*boolean*) -
+    - **__SKIP_CONNECT__** (*boolean*)
 
         A boolean value indicating whether to skip the connection or not. 
 
-    - **channelOptions** (*channelOptions*) -
+    - **channelOptions** (*channelOptions*)
 
         Additional channel options for gRPC.
 
-    - **database** (*string*) -
+    - **database** (*string*)
 
         The name of the cluster database to connect.
 
-    - **id** (*string*) -
+    - **id** (*string*)
 
         The ID of the cluster to connect.
 
-    - **loaderOptions** (*Options*) -
+    - **loaderOptions** (*Options*)
 
         The option that converts int64 to Long format. Possible values are:
 
@@ -68,7 +68,7 @@ new MilvusClient(config: ClientConfig)
 
             This converts int64 to a string. This is the default behavior.
 
-    - **logLevel** (*string*) -
+    - **logLevel** (*string*)
 
         The level of the log. Available options include: `debug`, `info`, `warn`, `error`, `panic`, and `fatal`. 
 
@@ -76,127 +76,127 @@ new MilvusClient(config: ClientConfig)
 
         It is recommended to use `debug` level under test and development environments, and `info` level in the production environment.
 
-    - **logPrefix** (*string*) -
+    - **logPrefix** (*string*)
 
         The prefix of each log entry.
 
-    - **maxRetries** (*number*) -
+    - **maxRetries** (*number*)
 
         The number of attempts to retry the connection if the connection is not successful.
 
-    - **option** (*Record<string, string>*) -
+    - **option** (*Record<string, string>*)
 
         Reserved connection options sent in the `ConnectRequest` client info. Use this to pass arbitrary key-value pairs to the server during the initial handshake.
 
-    - **password** (*string*) -
+    - **password** (*string*)
 
         The user password that is used to authenticate the connection.
 
-    - **pool** (*Options*) -
+    - **pool** (*Options*)
 
         A generic poll option, which abides by the rules specified in [this repo](https://github.com/coopernurse/node-pool).
 
-    - **retryDelay** (*number*) -
+    - **retryDelay** (*number*)
 
         The interval between retry attempts.
 
-    - **ssl** (*boolean*) -
+    - **ssl** (*boolean*)
 
         <!-- doc:block:start id="node-milvus-client-ssl-config" -->
         A boolean value indicating whether to use SSL or not. Set this to `true` if you have configured Milvus to work at a TLS endpoint. For details, refer to [Encryption in Transit](https://milvus.io/docs/tls.md).
         <!-- doc:block:end id="node-milvus-client-ssl-config" -->
 
-    - **timeout** (*string* | *number*) -
+    - **timeout** (*string* | *number*)
 
         The timeout duration for this operation. 
 
         Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-    - **tls** (*tls*) -
+    - **tls** (*tls*)
 
-        - **certChain** (*Buffer*) -
+        - **certChain** (*Buffer*)
 
             The certificate chain in the buffer.
 
-        - **certChainPath** (*string*) -
+        - **certChainPath** (*string*)
 
             The file path of the certificate chain.
 
-        - **privateKey** (*Buffer*) -
+        - **privateKey** (*Buffer*)
 
             The private key in the buffer.
 
-        - **privateKeyPath** (*string*) -
+        - **privateKeyPath** (*string*)
 
             The file path of the private key.
 
-        - **rootCert** (*Buffer*) -
+        - **rootCert** (*Buffer*)
 
             The root certificate in the buffer.
 
-        - **rootCertPath** (*string*) -
+        - **rootCertPath** (*string*)
 
             The file path of the root certificate.
 
-        - **serverName** (*string*) -
+        - **serverName** (*string*)
 
             The name of the server.
 
-        - **skipCertCheck** (*boolean*) -
+        - **skipCertCheck** (*boolean*)
 
             Whether to skip the checks against the provided certificates. Setting it `true` indicates a skip.
 
-        - **verifyOptions** (*Record<string, any>*) -
+        - **verifyOptions** (*Record<string, any>*)
 
             The verification options.
 
-    - **token** (*string*) -
+    - **token** (*string*)
 
         The token used for connection. The token can be either an API key or a username and password pair combined with a colon in between.
 
-    - **trace** (*boolean*) -
+    - **trace** (*boolean*)
 
         Whether to enable tracing. 
 
-    - **telemetry** (*TelemetryConfig*) -
+    - **telemetry** (*TelemetryConfig*)
 
         Configuration for client metrics, heartbeat, and server-pushed commands. A **TelemetryConfig** has the following members:
 
-        - **enabled** (*boolean*) -
+        - **enabled** (*boolean*)
 
             Whether client telemetry is enabled.
 
-        - **heartbeatIntervalMs** (*number*) -
+        - **heartbeatIntervalMs** (*number*)
 
             The heartbeat interval in milliseconds.
 
-        - **samplingRate** (*number*) -
+        - **samplingRate** (*number*)
 
             The sampling rate for operations (0.0-1.0).
 
-        - **errorMaxCount** (*number*) -
+        - **errorMaxCount** (*number*)
 
             The maximum number of errors to keep.
 
-        - **clientId** (*string*) -
+        - **clientId** (*string*)
 
             Pins the telemetry identity across process restarts.
 
-    - **isGlobal** (*boolean*) -
+    - **isGlobal** (*boolean*)
 
         Whether to enable global-cluster mode. When **true**, the SDK fetches the cluster topology from the endpoint and routes to the primary cluster. When omitted, the mode is auto-detected from the address URI.
 
-    - **username** (*string*) -
+    - **username** (*string*)
 
         The username used for connection.
 
-- **ssl** (*boolean*) -
+- **ssl** (*boolean*)
 
     <!-- doc:block:start id="node-milvus-client-ssl" -->
     A boolean value indicating whether to use SSL or not. Set this to `true` if you have configured Milvus to work at a TLS endpoint. For details, refer to [Encryption in Transit](https://milvus.io/docs/tls.md).
     <!-- doc:block:end id="node-milvus-client-ssl" -->
 
-- **username** (*string*) -
+- **username** (*string*)
 
     A valid username used to connect to the specified Milvus instance.
 
@@ -204,7 +204,7 @@ new MilvusClient(config: ClientConfig)
 
     This should be used along with **password**.
 
-- **password** (*string*) -
+- **password** (*string*)
 
     A valid password used to connect to the specified Milvus instance.
 
@@ -212,7 +212,7 @@ new MilvusClient(config: ClientConfig)
 
     This should be used along with **username**.
 
-- **channelOptions** (*channelOptions*) -
+- **channelOptions** (*channelOptions*)
 
     Additional channel options for gRPC.
 

@@ -10,7 +10,7 @@ export interface NumberArrayId {
 
 **FIELDS:**
 
-- **int_id** (*NumberArray*) -
+- **int_id** (*NumberArray*)
 
     The numeric primary key values.
 

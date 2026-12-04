@@ -22,7 +22,7 @@ LocalBulkWriter(LocalBulkWriterParam bulkWriterParam)
 
 **PARAMETERS:**
 
-- **bulkWriterParam** (*LocalBulkWriterParam*) -
+- **bulkWriterParam** (*LocalBulkWriterParam*)
 
     A [LocalBulkWriterParam](LocalBulkWriter.md) instance.
 
@@ -72,11 +72,11 @@ LocalBulkWriterParam.newBuilder()
 
     A dictionary specifying optional configurations for processing CSV files. This parameter applies only when you set `fileType` to `CSV` in `withFileType()`. The dictionary contains the following getters:
 
-    - **sep** (*string*) -
+    - **sep** (*string*)
 
         The delimiter of CSV file. The value must be a string of length 1, which defaults to `","`. The following strings are not allowed: `"\0"`, `"\n"`, `"\r"`, `"""`.
 
-    - **nullkey** (*string*) -
+    - **nullkey** (*string*)
 
         Special string representing null value. The value defaults to empty string: `""`.
 

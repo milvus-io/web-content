@@ -25,7 +25,7 @@ connect(
 
 **PARAMETERS:**
 
-- **alias** (*string*) -
+- **alias** (*string*)
 
     **[REQUIRED]**
 
@@ -39,7 +39,7 @@ connect(
     
     </div>
 
-- **user** (*string*) -
+- **user** (*string*)
 
     A valid username used to connect to the specified Milvus instance.
 
@@ -47,7 +47,7 @@ connect(
 
     This should be used along with **password**.
 
-- **password** (*string*) -
+- **password** (*string*)
 
     A valid password used to connect to the specified Milvus instance.
 
@@ -55,11 +55,11 @@ connect(
 
     This should be used along with **user**.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target Milvus instance belongs.
 
-- **token** (*string*) -
+- **token** (*string*)
 
     A valid access token to access the specified Milvus instance. This can be used as an alternative to setting **user** and **password** separately.
 
@@ -69,31 +69,31 @@ connect(
 
     Use this if authentication has been enabled on the target Milvus instance. To enable authentication, refer to [Authenticate User Access](https://milvus.io/docs/authenticate.md).
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Keyword arguments for configuring the connection. The following keys are supported:
 
-    - **address** (*string*) -
+    - **address** (*string*)
 
         The actual address to connect. Example address: **localhost:19530**.
 
-    - **uri** (*string*) -
+    - **uri** (*string*)
 
         The URI of the Milvus instance. For example: **http://localhost:19530**.
 
-    - **host** (*string*) -
+    - **host** (*string*)
 
         The host of the Milvus instance. The value defaults to **localhost**, and PyMilvus will fill in the default host if only **port** is provided.
 
-    - **port** (*string | int*) -
+    - **port** (*string | int*)
 
         The port that Milvus instance listens to. The value defaults to **19530**, and PyMilvus will fill in the default port if only **host** is provided.
 
-    - **secure** (*bool*) -
+    - **secure** (*bool*)
 
         A boolean value indicating whether TLS is employed in the connection.
 
-    - **client_key_path** (*string*) -
+    - **client_key_path** (*string*)
 
         A path to a valid **client.key** file for the TLS certificate verification on the client side.
 
@@ -101,7 +101,7 @@ connect(
 
         This parameter should work with **client_pem_path**, **ca_pem_path**, **server_pem_path**, and **server_name** if applicable.
 
-    - **client_pem_path** (*string*) -
+    - **client_pem_path** (*string*)
 
         A path to a valid **client.pem** file for the TLS certificate verification on the client side.
 
@@ -109,7 +109,7 @@ connect(
 
         This parameter should work with **client_key_path**, **ca_pem_path**, **server_pem_path**, and **server_name** if applicable.
 
-    - **ca_pem_path** (*string*) -
+    - **ca_pem_path** (*string*)
 
         A path to a valid **ca.pem** file for the TLS certificate verification.
 
@@ -117,7 +117,7 @@ connect(
 
         This parameter should work with **client_key_path**, **client_pem_path**, **server_pem_path**, and **server_name** if applicable.
 
-    - **server_pem_path** (*string*) -
+    - **server_pem_path** (*string*)
 
         A path to a valid **server.pem** file for the TLS certificate verification on the server side.
 
@@ -125,7 +125,7 @@ connect(
 
         This parameter should work with **client_key_path**, **client_pem_path**, **ca_pem_path**, and **server_name** if applicable.
 
-    - **server_name** (*string*) -
+    - **server_name** (*string*)
 
         A path to a valid server name for the TLS certificate verification on the server side.
 

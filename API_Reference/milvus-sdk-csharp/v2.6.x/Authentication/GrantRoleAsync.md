@@ -20,11 +20,11 @@ await client.GrantRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to grant the role to.
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to grant.
 

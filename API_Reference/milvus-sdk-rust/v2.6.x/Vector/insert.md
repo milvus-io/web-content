@@ -76,35 +76,35 @@ DmlResponse
 
 **METHODS:**
 
-- `ids()` (*&Ids*) -
+- `ids()` (*&Ids*)
 
     The primary keys assigned to the mutated rows. See [Ids](Ids.md).
 
-- `succeeded_indices()` (*&[u32]*) -
+- `succeeded_indices()` (*&[u32]*)
 
     The row indices that succeeded.
 
-- `failed_indices()` (*&[u32]*) -
+- `failed_indices()` (*&[u32]*)
 
     The row indices that failed.
 
-- `is_acknowledged()` (*bool*) -
+- `is_acknowledged()` (*bool*)
 
     Whether the mutation was acknowledged by the server.
 
-- `insert_count()` (*i64*) -
+- `insert_count()` (*i64*)
 
     The number of rows inserted.
 
-- `delete_count()` (*i64*) -
+- `delete_count()` (*i64*)
 
     The number of rows deleted.
 
-- `upsert_count()` (*i64*) -
+- `upsert_count()` (*i64*)
 
     The number of rows upserted.
 
-- `timestamp()` (*u64*) -
+- `timestamp()` (*u64*)
 
     The mutation timestamp.
 

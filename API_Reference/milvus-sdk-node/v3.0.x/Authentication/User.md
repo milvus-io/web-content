@@ -8,7 +8,7 @@ export type User = { name: string };
 
 **FIELDS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The user name.
 

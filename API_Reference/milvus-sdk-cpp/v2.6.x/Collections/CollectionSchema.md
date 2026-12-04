@@ -87,9 +87,17 @@ using CollectionSchemaPtr = std::shared_ptr<CollectionSchema>;
 
 **Deprecated compatibility methods.**
 
-- `Name()` / `SetName()` - Deprecated. Pass the collection name through `CreateCollectionRequest::WithCollectionName()`.
-- `Description()` / `SetDescription()` - Deprecated. Pass the description through `CreateCollectionRequest::WithDescription()`.
-- `ShardsNum()` / `SetShardsNum()` - Deprecated. Pass the shard count through `CreateCollectionRequest::WithNumShards()`.
+- `Name()` / `SetName()`
+
+    Deprecated. Pass the collection name through `CreateCollectionRequest::WithCollectionName()`.
+
+- `Description()` / `SetDescription()`
+
+    Deprecated. Pass the description through `CreateCollectionRequest::WithDescription()`.
+
+- `ShardsNum()` / `SetShardsNum()`
+
+    Deprecated. Pass the shard count through `CreateCollectionRequest::WithNumShards()`.
 
 ## Example
 

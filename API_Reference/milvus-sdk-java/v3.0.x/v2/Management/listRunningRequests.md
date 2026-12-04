@@ -44,99 +44,99 @@ listRunningRequests(ListRunningRequestsReq.builder()
 
 A **ListRunningRequestsResp** object that contains the requests running on the proxies that answered. The call succeeds as long as at least one proxy answered; a proxy that did not answer is reported in `getNodeResults()`, and its requests are missing from the result.
 
-- `getRequests()` (*List\<RunningRequestInfo\>*) -
+- `getRequests()` (*List\<RunningRequestInfo\>*)
 
     The requests running on the proxies that answered. Each **RunningRequestInfo** has the following getters:
 
-    - `getRequestId()` (*String*) -
+    - `getRequestId()` (*String*)
 
         The request id, an opaque string such as `"25-to03zu-rs"`. Pass it to `cancelRequests()` unchanged.
 
-    - `getProxyId()` (*Long*) -
+    - `getProxyId()` (*Long*)
 
         The node id of the proxy that holds the request.
 
-    - `getType()` (*String*) -
+    - `getType()` (*String*)
 
         The request type: `Search`, `HybridSearch`, or `Query`.
 
-    - `getDatabaseName()` (*String*) -
+    - `getDatabaseName()` (*String*)
 
         The name of the database.
 
-    - `getCollectionName()` (*String*) -
+    - `getCollectionName()` (*String*)
 
         The name of the collection.
 
-    - `getUser()` (*String*) -
+    - `getUser()` (*String*)
 
         The user who issued the request.
 
-    - `getClientAddr()` (*String*) -
+    - `getClientAddr()` (*String*)
 
         The client address seen by the proxy.
 
-    - `getNq()` (*Long*) -
+    - `getNq()` (*Long*)
 
         The number of query vectors.
 
-    - `getTopK()` (*Long*) -
+    - `getTopK()` (*Long*)
 
         The top-k of the request.
 
-    - `getExpr()` (*String*) -
+    - `getExpr()` (*String*)
 
         The leading part (at most 256 bytes) of the filter expression.
 
-    - `getStartTimeMs()` (*Long*) -
+    - `getStartTimeMs()` (*Long*)
 
         The time the request started, in milliseconds since the Unix epoch.
 
-    - `getQueuedMs()` (*Long*) -
+    - `getQueuedMs()` (*Long*)
 
         How long the request's first task waited in the proxy queue, in milliseconds; `0` until that task starts.
 
-    - `getElapsedMs()` (*Long*) -
+    - `getElapsedMs()` (*Long*)
 
         How long the request has been running, in milliseconds.
 
-    - `getState()` (*String*) -
+    - `getState()` (*String*)
 
         The request state: `Queued`, `Running`, or `Canceling`.
 
-    - `getTaskIds()` (*List\<Long\>*) -
+    - `getTaskIds()` (*List\<Long\>*)
 
         The ids of the proxy tasks the request has created.
 
-    - `getTraceId()` (*String*) -
+    - `getTraceId()` (*String*)
 
         The trace id of the request.
 
-    - `getCancellable()` (*Boolean*) -
+    - `getCancellable()` (*Boolean*)
 
         Whether the request can be canceled.
 
-- `getNodeResults()` (*List\<RunningRequestNodeResult\>*) -
+- `getNodeResults()` (*List\<RunningRequestNodeResult\>*)
 
     The outcome on each proxy. Each **RunningRequestNodeResult** has the following getters:
 
-    - `getNodeId()` (*Long*) -
+    - `getNodeId()` (*Long*)
 
         The node id of the proxy.
 
-    - `getErrorCode()` (*Integer*) -
+    - `getErrorCode()` (*Integer*)
 
         The error code of the proxy's answer; `0` means the proxy answered.
 
-    - `getReason()` (*String*) -
+    - `getReason()` (*String*)
 
         The error message when the proxy did not answer.
 
-    - `getUnimplemented()` (*Boolean*) -
+    - `getUnimplemented()` (*Boolean*)
 
         Whether the proxy is too old to serve the call, as during a rolling upgrade. Such a proxy holds no listable requests.
 
-    - `isSuccess()` (*boolean*) -
+    - `isSuccess()` (*boolean*)
 
         Whether the proxy answered the call. Returns `true` when `getErrorCode()` is `0`.
 

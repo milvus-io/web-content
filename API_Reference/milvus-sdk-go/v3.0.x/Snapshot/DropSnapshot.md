@@ -17,11 +17,11 @@ err := client.DropSnapshot(option)
 
 **PARAMETERS:**
 
-- **snapshotName** (*string*) - 
+- **snapshotName** (*string*)
 
     The name of the snapshot to drop.
 
-- **collectionName** (*string*) - 
+- **collectionName** (*string*)
 
     The name of the collection the snapshot belongs to.
 

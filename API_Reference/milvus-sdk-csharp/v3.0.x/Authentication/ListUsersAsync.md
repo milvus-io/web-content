@@ -29,7 +29,7 @@ ListUsersResp
 
 **PARAMETERS:**
 
-- **Users** (*IReadOnlyList\<string\>*) -
+- **Users** (*IReadOnlyList\<string\>*)
 
     The names of the users.
 

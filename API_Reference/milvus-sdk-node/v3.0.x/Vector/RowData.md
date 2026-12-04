@@ -10,7 +10,7 @@ export interface RowData {
 
 **FIELDS:**
 
-- **[field: string]** (*FieldData*) -
+- **[field: string]** (*FieldData*)
 
     The field value, keyed by the field name.
 

@@ -17,13 +17,13 @@ await milvusClient.listImportJobs({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection the import jobs belong to.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     Specifies the database name.
 
@@ -35,31 +35,31 @@ This method returns a promise that resolves to a **HttpImportListResponse** obje
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     Specifies the HTTP API response code.
 
-- **data.records** (*ImportJobType[]*) -
+- **data.records** (*ImportJobType[]*)
 
     Lists import jobs. Each entry provides the following fields:
 
-    - **collectionName** (*string*) -
+    - **collectionName** (*string*)
 
         The name of the collection the import job belongs to.
 
-    - **jobId** (*string*) -
+    - **jobId** (*string*)
 
         The ID of the import job.
 
-    - **progress** (*number*) -
+    - **progress** (*number*)
 
         The import progress.
 
-    - **state** (*string*) -
+    - **state** (*string*)
 
         The current state of the import job.
 
-- **message** (*string*) -
+- **message** (*string*)
 
     Specifies the response message.
 

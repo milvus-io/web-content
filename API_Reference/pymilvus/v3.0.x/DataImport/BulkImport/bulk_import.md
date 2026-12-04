@@ -44,83 +44,83 @@ bulk_import(
 
 **PARAMETERS:**
 
-- **url** (*str*) -
+- **url** (*str*)
 **[REQUIRED]**
 
     The Milvus server endpoint, such as `http://localhost:19530`.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the target collection.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 Default: `""`
 The name of the target database.
 
-- **files** (*Optional[List[List[str]]]*) -
+- **files** (*Optional[List[List[str]]]*)
 Default: `None`
 The local import files. Each nested list contains one JSON or Parquet file, or a related set of NumPy files.
 
-- **object_url** (*str*) -
+- **object_url** (*str*)
 Default: `""`
 The object URL of the file to import from object storage. This parameter is deprecated; use **object_urls** instead.
 
-- **object_urls** (*Optional[List[List[str]]]*) -
+- **object_urls** (*Optional[List[List[str]]]*)
 Default: `None`
 The object URLs that contain the data to import. Each nested list contains a single object URL or folder.
 
-- **cluster_id** (*str*) -
+- **cluster_id** (*str*)
 Default: `""`
 The ID of a Milvus instance on Zilliz Cloud.
 
-- **project_id** (*str*) -
+- **project_id** (*str*)
 Default: `""`
 The ID of the project on Zilliz Cloud, for project databases.
 
-- **region_id** (*str*) -
+- **region_id** (*str*)
 Default: `""`
 The ID of the region on Zilliz Cloud, for project databases.
 
-- **api_key** (*str*) -
+- **api_key** (*str*)
 Default: `""`
 
     The Milvus authentication token, such as `root:Milvus`.
 
-- **access_key** (*str*) -
+- **access_key** (*str*)
 Default: `""`
 The access key used to access the object storage.
 
-- **secret_key** (*str*) -
+- **secret_key** (*str*)
 Default: `""`
 The secret key used to access the object storage.
 
-- **token** (*str*) -
+- **token** (*str*)
 Default: `""`
 The access token used to access the object storage, for short-term credentials.
 
-- **volume_name** (*str*) -
+- **volume_name** (*str*)
 Default: `""`
 The name of the volume on Zilliz Cloud whose data is to be imported.
 
-- **data_paths** (*Optional[List[List[str]]]*) -
+- **data_paths** (*Optional[List[List[str]]]*)
 Default: `None`
 The paths of the files to import from a volume. Each nested list contains one file or folder path.
 
-- **verify** (*Optional[Union[bool, str]]*) -
+- **verify** (*Optional[Union[bool, str]]*)
 Default: `True`
 The TLS verification setting. Use `True` to verify with the default trust store or provide a CA certificate path.
 
-- **cert** (*Optional[Union[str, tuple]]*) -
+- **cert** (*Optional[Union[str, tuple]]*)
 Default: `None`
 The client certificate path, or a certificate and private-key pair for mutual TLS.
 
-- **headers** (*Optional[Dict[str, str]]*) -
+- **headers** (*Optional[Dict[str, str]]*)
 Default: `None`
 Extra HTTP headers merged into the request; a caller's value overrides the SDK default for the same name.
 
     The `pymilvus.bulk_writer.IDEMPOTENCY_KEY_HEADER` constant (`"Idempotency-Key"`) can be used as a header key. Passing the same idempotency key on a retry resolves the request to the original import job instead of creating a second one.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional options forwarded to the HTTP request.
 
 **RETURN TYPE:**

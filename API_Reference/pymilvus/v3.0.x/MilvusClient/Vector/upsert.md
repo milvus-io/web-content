@@ -16,30 +16,30 @@ upsert(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the collection into which entities are upserted.
 
-- **data** (*Union[Dict, List[Dict]]*) -
+- **data** (*Union[Dict, List[Dict]]*)
 **[REQUIRED]**
 The entities to upsert. Iterable input is converted to a list when necessary.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC. This value overrides the client default.
 
-- **partition_name** (*Optional[str]*) -
+- **partition_name** (*Optional[str]*)
 Default: `""`
 The name of the partition into which entities are upserted.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional upsert options.
 
-    - **partial_update** (*bool*) -
+    - **partial_update** (*bool*)
 Default: `False`
 The flag that controls whether only specified fields are updated. When `True`, unspecified fields remain unchanged.
 
-    - **field_ops** (*Optional[Dict[str, Any]]*) -
+    - **field_ops** (*Optional[Dict[str, Any]]*)
 Default: `None`
 The per-field merge operations applied during a partial update. Each value can be a `FieldOp` factory result (`replace`, `path_replace`, `array_append`, or `array_remove`), or a `FieldPartialUpdateOp` message. Any operation other than `replace` enables partial updates.
 

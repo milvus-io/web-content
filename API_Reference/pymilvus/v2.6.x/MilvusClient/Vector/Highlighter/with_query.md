@@ -14,13 +14,13 @@ with_query(
 
 **PARAMETERS:**
 
-- **field** (*str*) -
+- **field** (*str*)
 The target text field name whose content should be annotated when matches are found by the filtering expression. Must correspond to a **VARCHAR** text field in the collection schema.
 
-- **text** (*str*) -
+- **text** (*str*)
 The terms or phrase to highlight from the filtering expression. For example, **"my doc"** will highlight matches of **"my"** and **"doc"** in the specified field.
 
-- **query_type** (*str*) -
+- **query_type** (*str*)
 The filtering type that provides the terms to highlight. For text-based filtering, use **"TextMatch"** to correspond to the **TEXT_MATCH** condition.
 
 **RETURN TYPE:**

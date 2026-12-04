@@ -25,7 +25,7 @@ get_compaction_plans(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **is_clustering** (*bool*) -
+- **is_clustering** (*bool*)
 
     Whether to get the plans of the clustering compaction job. The value defaults to **False**.
 
@@ -37,23 +37,23 @@ get_compaction_plans(
 
 A `CompactionPlans` object with the following members:
 
-- **compaction_id** (*int*) -
+- **compaction_id** (*int*)
 
     The ID of the compaction job.
 
-- **state** (*State*) -
+- **state** (*State*)
 
     The overall state of the compaction job. Possible values are **UndefiedState**, **Executing**, and **Completed**.
 
-- **plans** (*List[Plan]*) -
+- **plans** (*List[Plan]*)
 
     The merge plans of the compaction job. Each `Plan` object has the following members:
 
-    - **sources** (*list*) -
+    - **sources** (*list*)
 
         The IDs of the source segments to merge.
 
-    - **target** (*int*) -
+    - **target** (*int*)
 
         The ID of the target segment.
 

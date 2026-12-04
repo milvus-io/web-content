@@ -34,15 +34,15 @@ MilvusClientV2.listAliases(ListAliasesReq.builder()
 
 A **ListAliasResp** object containing a list of aliases for the specified collection. If the collection has no aliases, an empty list will be returned.
 
-- `getAlias()` (*List\<String\>*) -
+- `getAlias()` (*List\<String\>*)
 
     A list of strings containing the aliases.
 
-- `getCollectionName()` (*String*) -
+- `getCollectionName()` (*String*)
 
     The name of the collection.
 
-- `getDbName()` (*String*) -
+- `getDbName()` (*String*)
 
     The name of the database that contains the collection. Available in v2.6.25 or later.
 

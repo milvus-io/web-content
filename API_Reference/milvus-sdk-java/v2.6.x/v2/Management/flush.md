@@ -19,15 +19,15 @@ flush(FlushReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionNames(List<String> collectionNames)` -
+- `collectionNames(List<String> collectionNames)`
 
     A list of collection names.
 
-- `waitFlushedTimeoutMs(Long waitFlushedTimeoutMs)` -
+- `waitFlushedTimeoutMs(Long waitFlushedTimeoutMs)`
 
     The timeout in milliseconds to wait for flush completion.
 
