@@ -21,27 +21,27 @@ QueryResp results = await client.QueryAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to query.
 
-- `Expression` (*string*) -
+- `Expression` (*string*)
 
     The boolean expression identifying the rows to return (e.g. `"id in [1, 2, 3]"`). When empty, all rows are fetched.
 
-- `Parameters` (*QueryParameters?*) -
+- `Parameters` (*QueryParameters?*)
 
     The optional query parameters. See [QueryParameters](QueryParameters.md).
 
-- `RlsPrincipal` (*string?*) -
+- `RlsPrincipal` (*string?*)
 
     The row-level security (RLS) principal for the operation. When set, Milvus applies the row policies of the collection to this operation.
 
-- `SkipRls` (*bool?*) -
+- `SkipRls` (*bool?*)
 
     Whether the operation should skip row-level security (RLS) enforcement. When `null`, the server default applies.
 
@@ -68,39 +68,39 @@ QueryResp
 
 **PARAMETERS:**
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the queried collection.
 
-- **FieldsData** (*IReadOnlyList\<FieldData\>*) -
+- **FieldsData** (*IReadOnlyList\<FieldData\>*)
 
     The returned fields data. See [FieldData](FieldData.md).
 
-- **PrimaryKeyName** (*string?*) -
+- **PrimaryKeyName** (*string?*)
 
     The name of the primary-key field of the queried collection, as reported by the server, so callers can identify the pk column in `FieldsData` without re-describing the collection.
 
-- **SessionTs** (*ulong*) -
+- **SessionTs** (*ulong*)
 
     The server-side timestamp at which the query was executed, used for session-like operations such as iterators (read-your-writes consistency).
 
-- **Cost** (*long*) -
+- **Cost** (*long*)
 
     The cost of the query in milliseconds, as reported by the server's `report_value` extra info, or 0 when the server does not report a cost.
 
-- **ScannedRemoteBytes** (*long*) -
+- **ScannedRemoteBytes** (*long*)
 
     The number of bytes scanned from remote storage, or 0 when the server does not report it.
 
-- **ScannedTotalBytes** (*long*) -
+- **ScannedTotalBytes** (*long*)
 
     The total number of bytes scanned, or 0 when the server does not report it.
 
-- **CacheHitRatio** (*float?*) -
+- **CacheHitRatio** (*float?*)
 
     The cache hit ratio, or `null` when the server does not report it.
 
-- **RowCount** (*int*) -
+- **RowCount** (*int*)
 
     The number of rows in the result, equal to the row count of the first `FieldData`.
 

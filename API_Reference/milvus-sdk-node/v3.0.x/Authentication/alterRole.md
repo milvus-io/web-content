@@ -18,19 +18,19 @@ await milvusClient.alterRole({
 
 **PARAMETERS:**
 
-- **roleName** (*string*) -
+- **roleName** (*string*)
 
     **[REQUIRED]**
 
     The name of the role to alter.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     **[REQUIRED]**
 
     The new description of the role.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 

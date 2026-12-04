@@ -47,9 +47,9 @@ auto request = HasPartitionRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. Whether the partition exists is carried in the response object.
 
-- **response** (*HasPartitionResponse*) -
+- **response** (*HasPartitionResponse*)
 
-    - **Has** (*bool*) -
+    - **Has** (*bool*)
 
         Get whether the partition exists or not.
 

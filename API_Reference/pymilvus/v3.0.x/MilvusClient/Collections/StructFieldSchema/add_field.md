@@ -13,13 +13,13 @@ add_field(
 
 **PARAMETERS:**
 
-- **field_name** (*string*) - 
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the field.
 
-- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*) - 
+- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*)
 
     **[REQUIRED]**
 
@@ -29,29 +29,29 @@ add_field(
 
     An `DataType.ARRAY` sub-field requires a scalar `element_type` and `max_capacity`. Available in PyMilvus v3.0.3 or later.
 
-- **max_length** (*int*) -
+- **max_length** (*int*)
 
     The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
     This is mandatory for a **DataType.VARCHAR** field.
 
-- **element_type** (*[DataType](../DataType.md)*) -
+- **element_type** (*[DataType](../DataType.md)*)
 
     The data type of the elements in an `DataType.ARRAY` sub-field. The value must be a scalar type. Available in PyMilvus v3.0.3 or later.
 
-- **element_nullable** (*bool*) -
+- **element_nullable** (*bool*)
 
     Whether the scalar leaves of an `DataType.ARRAY` sub-field can be null. Available in PyMilvus v3.0.3 or later.
 
-- **max_capacity** (*int*) -
+- **max_capacity** (*int*)
 
     The maximum number of elements in an `DataType.ARRAY` sub-field. Available in PyMilvus v3.0.3 or later.
 
-- **dim** (*int*) -
+- **dim** (*int*)
 
     The dimension of the vector embeddings. The value should be an integer greater than 1.
 
-- **mmap_enabled** (*bool*) -
+- **mmap_enabled** (*bool*)
 
     Whether Milvus maps the field data into memory instead of fully loading it. For details settings, refer to MMap-enabled Data Storage.
 

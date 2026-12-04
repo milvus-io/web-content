@@ -33,13 +33,13 @@ Calling the constructor alone does not create the role. You have to explicitly c
 
 **PARAMETERS:**
 
-- **name** (*string*) - 
+- **name** (*string*)
 
     **[REQUIRED]**
 
     The name of the role to create.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

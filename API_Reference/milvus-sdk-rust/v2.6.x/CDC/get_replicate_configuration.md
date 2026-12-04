@@ -30,39 +30,39 @@ GetReplicateConfigurationResponse
 
 **METHODS:**
 
-- `configuration()` (*&ReplicateConfiguration*) -
+- `configuration()` (*&ReplicateConfiguration*)
 
     The replication configuration.
 
-    - `get_clusters()` (*&[ReplicateCluster]*) -
+    - `get_clusters()` (*&[ReplicateCluster]*)
 
         The replication clusters.
 
-        - `get_cluster_id()` (*&str*) -
+        - `get_cluster_id()` (*&str*)
 
             The ID of the cluster.
 
-        - `get_uri()` (*&str*) -
+        - `get_uri()` (*&str*)
 
             The URI of the cluster.
 
-        - `get_token()` (*&str*) -
+        - `get_token()` (*&str*)
 
             The authentication token for the cluster.
 
-        - `get_physical_channels()` (*&[String]*) -
+        - `get_physical_channels()` (*&[String]*)
 
             The physical channels replicated from the cluster.
 
-    - `get_topology()` (*&[CrossClusterTopology]*) -
+    - `get_topology()` (*&[CrossClusterTopology]*)
 
         The cross-cluster replication topology.
 
-        - `get_source_cluster_id()` (*&str*) -
+        - `get_source_cluster_id()` (*&str*)
 
             The ID of the source cluster.
 
-        - `get_target_cluster_id()` (*&str*) -
+        - `get_target_cluster_id()` (*&str*)
 
             The ID of the target cluster.
 

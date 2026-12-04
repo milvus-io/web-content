@@ -12,11 +12,11 @@ export type RerankerObj = {
 
 **FIELDS:**
 
-- **strategy** (*RANKER_TYPE | string*) -
+- **strategy** (*RANKER_TYPE | string*)
 
     The rerank strategy.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     The rerank parameters.
 

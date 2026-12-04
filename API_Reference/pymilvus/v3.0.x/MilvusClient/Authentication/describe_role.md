@@ -13,7 +13,7 @@ describe_role(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
@@ -52,29 +52,29 @@ A dictionary containing the role name, its description, and the permissions assi
 
 **PARAMETERS:**
 
-- **object_type** (*str*) -
+- **object_type** (*str*)
 
     The type of the resource object granted to the role. 
 
     Possible values are **[Collection](../../ORM/Collection/Collection.md)**, **Global**, and **User**.
 
-- **object_name** (*str*) -
+- **object_name** (*str*)
 
     The name of the resource object granted to the role. You are advised to use an asterisk (*).
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of the database to which the role has access.
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     The name of the specified role.
 
-- **privilege** (*str*) -
+- **privilege** (*str*)
 
     The name of a privilege granted to the role. For details, refer to [Users & Roles](https://milvus.io/docs/users_and_roles.md) for more.
 
-- **grantor_name** (*str*) - 
+- **grantor_name** (*str*)
 
     The name of the user who has granted the above permission to the specified role.
 

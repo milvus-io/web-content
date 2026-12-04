@@ -17,13 +17,13 @@ await milvusClient.getCompactionState({
 
 **PARAMETERS:**
 
-- **compactionID** (*string | number*) -
+- **compactionID** (*string | number*)
 
     **[REQUIRED]**
 
     The ID of a compaction job that is returned by a call to [`compact()`](compact.md).
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -48,34 +48,34 @@ This method returns a promise that resolves to a **GetCompactionStateResponse** 
 
 **PARAMETERS:**
 
-- **state** ([CompactionState](CompactionState.md)) -
+- **state** ([CompactionState](CompactionState.md))
 
 The aggregate state of the compaction. Possible values are **UndefiedState**, **Executing**, and **Completed**.
 
-- **executingPlanNo** (*string*) -
+- **executingPlanNo** (*string*)
 The number of plans still executing.
 
-- **timeoutPlanNo** (*string*) -
+- **timeoutPlanNo** (*string*)
 The number of plans that timed out.
 
-- **completedPlanNo** (*string*) -
+- **completedPlanNo** (*string*)
 The number of plans that completed successfully.
 
-- **failedPlanNo** (*string*) -
+- **failedPlanNo** (*string*)
 The number of plans that failed.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

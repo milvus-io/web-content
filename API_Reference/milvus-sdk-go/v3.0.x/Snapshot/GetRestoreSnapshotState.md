@@ -16,7 +16,7 @@ result, err := client.GetRestoreSnapshotState(option)
 
 **PARAMETERS:**
 
-- **JobId** (*int64*) -
+- **JobId** (*int64*)
 
     The job ID returned by `RestoreSnapshot()`.
 
@@ -48,35 +48,35 @@ type RestoreSnapshotInfo struct {
 
     The restore job ID.
 
-- **SnapshotName** (*string*) -
+- **SnapshotName** (*string*)
 
     The snapshot name being restored.
 
-- **DbName** (*string*) -
+- **DbName** (*string*)
 
     The target database name.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The target collection name.
 
-- **State** (*RestoreSnapshotState*) -
+- **State** (*RestoreSnapshotState*)
 
     Current state. Possible values: *RestoreSnapshotNone*, *RestoreSnapshotPending*, *RestoreSnapshotExecuting*, *RestoreSnapshotCompleted*, *RestoreSnapshotFailed*.
 
-- **Progress** (*int64*) -
+- **Progress** (*int64*)
 
     Progress percentage (0-100).
 
-- **Reason** (*string*) -
+- **Reason** (*string*)
 
     Error reason if the job failed.
 
-- **StartTime** (*int64*) -
+- **StartTime** (*int64*)
 
     Start timestamp in milliseconds.
 
-- **TimeCost** (*int64*) -
+- **TimeCost** (*int64*)
 
     Time cost in milliseconds.
 

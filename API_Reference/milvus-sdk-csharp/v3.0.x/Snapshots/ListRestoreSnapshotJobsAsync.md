@@ -19,11 +19,11 @@ ListRestoreSnapshotJobsResp result = await client.ListRestoreSnapshotJobsAsync(r
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the target collection to filter jobs for. When empty, all restore jobs are listed.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
@@ -35,7 +35,7 @@ ListRestoreSnapshotJobsResp result = await client.ListRestoreSnapshotJobsAsync(r
 
 A **ListRestoreSnapshotJobsResp** object.
 
-- **Jobs** (*IReadOnlyList\<RestoreSnapshotJobInfo\>*) -
+- **Jobs** (*IReadOnlyList\<RestoreSnapshotJobInfo\>*)
 
     The list of restore jobs matching the collection filter. Each entry is a [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).
 

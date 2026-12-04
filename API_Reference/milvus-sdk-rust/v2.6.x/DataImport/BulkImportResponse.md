@@ -8,35 +8,35 @@ pub struct BulkImportResponse
 
 **METHODS:**
 
-- `code()` (*i64*) -
+- `code()` (*i64*)
 
     The response status code.
 
-- `message()` (*&str*) -
+- `message()` (*&str*)
 
     The response message.
 
-- `data()` (*&Value*) -
+- `data()` (*&Value*)
 
     The raw response data payload.
 
-- `get_data_field()` (*Option<&Value>*) -
+- `get_data_field()` (*Option<&Value>*)
 
     A named field from the response data, when present.
 
-- `job_id()` (*Option<&str>*) -
+- `job_id()` (*Option<&str>*)
 
     The job ID reported by the endpoint, when present.
 
-- `state()` (*Option<&str>*) -
+- `state()` (*Option<&str>*)
 
     The job state reported by the endpoint, when present.
 
-- `progress()` (*Option<i64>*) -
+- `progress()` (*Option<i64>*)
 
     The job progress reported by the endpoint, when present.
 
-- `reason()` (*Option<&str>*) -
+- `reason()` (*Option<&str>*)
 
     The failure reason reported by the endpoint, when present.
 

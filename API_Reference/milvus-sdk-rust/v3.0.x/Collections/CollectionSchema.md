@@ -46,20 +46,61 @@ pub struct CollectionSchema
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `description(value)` / `set_description(value)` / `get_description()` - Sets or returns the description.
-- `enable_dynamic_field(value)` / `set_enable_dynamic_field(value)` / `is_dynamic_field_enabled()` - Sets or returns whether dynamic fields are enabled.
-- `get_schema_version()` - Returns the schema version.
-- `fields(value)` / `set_fields(value)` / `get_fields()` - Sets or returns the fields.
-- `struct_fields(value)` / `set_struct_fields(value)` / `get_struct_fields()` - Sets or returns the struct fields.
-- `functions(value)` / `set_functions(value)` / `get_functions()` - Sets or returns the functions.
-- `properties(value)` / `set_properties(value)` / `get_properties()` - Sets or returns the properties.
-- `add_field(field)` - Adds one field to the existing values.
-- `add_struct_field(field)` - Adds one struct field to the existing values.
-- `add_function(function)` - Adds one function to the existing values.
-- `property(key, value)` - Sets one property.
-- `external_source(value)` / `set_external_source(value)` / `get_external_source()` - Sets or returns the external source name.
-- `external_spec(value)` / `set_external_spec(value)` / `get_external_spec()` - Sets or returns the external-source specification.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    Sets or returns the description.
+
+- `enable_dynamic_field(value)` / `set_enable_dynamic_field(value)` / `is_dynamic_field_enabled()`
+
+    Sets or returns whether dynamic fields are enabled.
+
+- `get_schema_version()`
+
+    Returns the schema version.
+
+- `fields(value)` / `set_fields(value)` / `get_fields()`
+
+    Sets or returns the fields.
+
+- `struct_fields(value)` / `set_struct_fields(value)` / `get_struct_fields()`
+
+    Sets or returns the struct fields.
+
+- `functions(value)` / `set_functions(value)` / `get_functions()`
+
+    Sets or returns the functions.
+
+- `properties(value)` / `set_properties(value)` / `get_properties()`
+
+    Sets or returns the properties.
+
+- `add_field(field)`
+
+    Adds one field to the existing values.
+
+- `add_struct_field(field)`
+
+    Adds one struct field to the existing values.
+
+- `add_function(function)`
+
+    Adds one function to the existing values.
+
+- `property(key, value)`
+
+    Sets one property.
+
+- `external_source(value)` / `set_external_source(value)` / `get_external_source()`
+
+    Sets or returns the external source name.
+
+- `external_spec(value)` / `set_external_spec(value)` / `get_external_spec()`
+
+    Sets or returns the external-source specification.
 
 ## Example
 

@@ -29,23 +29,23 @@ MutationResp result = await client.InsertAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to insert into.
 
-- `ColumnsData` (*IReadOnlyList\<FieldData\>*) -
+- `ColumnsData` (*IReadOnlyList\<FieldData\>*)
 
     The column-based data to insert; each field contains one value per row. Mutually exclusive with `RowsData`. See [FieldData](FieldData.md).
 
-- `RowsData` (*IReadOnlyList\<IDictionary\<string, object?\>\>*) -
+- `RowsData` (*IReadOnlyList\<IDictionary\<string, object?\>\>*)
 
     Optional row-based data to insert: one dictionary per row mapping field names to values. Mutually exclusive with `ColumnsData`. Values are encoded according to the collection schema.
 
-- `PartitionName` (*string?*) -
+- `PartitionName` (*string?*)
 
     An optional partition to insert into.
 
@@ -73,43 +73,43 @@ MutationResp
 
 **PARAMETERS:**
 
-- **LongIds** (*IReadOnlyList\<long\>?*) -
+- **LongIds** (*IReadOnlyList\<long\>?*)
 
     The ids of the mutated rows when the primary key is an integer, or `null` for string keys.
 
-- **StringIds** (*IReadOnlyList\<string\>?*) -
+- **StringIds** (*IReadOnlyList\<string\>?*)
 
     The ids of the mutated rows when the primary key is a string, or `null` for integer keys.
 
-- **InsertCount** (*long*) -
+- **InsertCount** (*long*)
 
     The number of inserted rows.
 
-- **DeleteCount** (*long*) -
+- **DeleteCount** (*long*)
 
     The number of deleted rows.
 
-- **UpsertCount** (*long*) -
+- **UpsertCount** (*long*)
 
     The number of upserted rows.
 
-- **Timestamp** (*ulong*) -
+- **Timestamp** (*ulong*)
 
     The hybrid timestamp of the mutation, used by the `CollectionTsCache` for Session consistency.
 
-- **SuccessIndex** (*IReadOnlyList\<long\>?*) -
+- **SuccessIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that were successfully written, or `null` when the server reports no partial-failure information.
 
-- **ErrorIndex** (*IReadOnlyList\<long\>?*) -
+- **ErrorIndex** (*IReadOnlyList\<long\>?*)
 
     The zero-based indexes of the rows that failed, or `null` when the server reports no partial-failure information. An empty-but-non-null list means all rows succeeded.
 
-- **Cost** (*long*) -
+- **Cost** (*long*)
 
     The cost of the mutation in milliseconds, as reported by the server's `report_value` extra info, or 0 when the server does not report a cost.
 
-- **Acknowledged** (*bool*) -
+- **Acknowledged** (*bool*)
 
     Whether the mutation was acknowledged by the server. The current server does not populate the flag.
 

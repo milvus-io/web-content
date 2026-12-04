@@ -22,13 +22,13 @@ delete(
 
 **PARAMETERS:**
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     **[REQUIRED]** 
 
     A boolean expression to filter the entities to delete.
 
-- **partition_name** (*string*) -
+- **partition_name** (*string*)
 
     The name of partitions from which the matched entities are to be deleted.
 

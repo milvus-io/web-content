@@ -20,13 +20,13 @@ MilvusListImportJobsRequest.builder()
 
 **PARAMETERS:**
 
-- **apiKey** (*String*) -
+- **apiKey** (*String*)
 Milvus authentication in `username:password` form.
 
-- **collectionName** (*String*) -
+- **collectionName** (*String*)
 Collection whose import jobs should be listed.
 
-- **dbName** (*String*) -
+- **dbName** (*String*)
 Database containing the collection.
 
 **RETURN TYPE:**

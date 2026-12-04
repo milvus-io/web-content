@@ -47,13 +47,13 @@ auto request = milvus::GetRLSPrincipalTagsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded.
 
-- **response** (*GetRLSPrincipalTagsResponse*) -
+- **response** (*GetRLSPrincipalTagsResponse*)
 
-    - **Tags** (*const nlohmann::json&*) -
+    - **Tags** (*const nlohmann::json&*)
 
         Returns the principal tag object.
 
-    - **PrincipalName** (*const std::string&*) -
+    - **PrincipalName** (*const std::string&*)
 
         Returns the principal name.
 

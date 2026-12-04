@@ -25,55 +25,55 @@ await milvusClient.queryIterator({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **batchSize** (*number*) -
+- **batchSize** (*number*)
 
     **[REQUIRED]**
 
     The number of entities to return per iteration. Cannot exceed 16,384.
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     A scalar filtering condition to filter matching entities. Set to an empty string to return all entities. To build a scalar filtering condition, refer to Boolean Expression Rules. You can use `expr` as an alias of this parameter.
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     An alias of **filter**. Provide either **filter** or **expr**, not both.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     Placeholder values for a templated filter expression.
 
-- **transformers** ([OutputTransformers](OutputTransformers.md)) -
+- **transformers** ([OutputTransformers](OutputTransformers.md))
 
     Custom transformers for special vector data types such as BFloat16Vector and Float16Vector.
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     The maximum total number of entities to return across all iterations. Defaults to the total count of matching entities (no limit).
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each returned entity. All fields are returned by default.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The names of the partitions to query.
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level for this operation. Options: Strong (0), Session (1), Bounded (2), Eventually (3). Defaults to the consistency level set when the collection was created.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database containing the collection.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation in milliseconds.
 

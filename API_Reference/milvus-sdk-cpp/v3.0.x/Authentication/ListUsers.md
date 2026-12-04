@@ -22,9 +22,9 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The list of user names is carried in the response object.
 
-- **response** (*ListUsersResponse*) -
+- **response** (*ListUsersResponse*)
 
-    - **UserNames** (*const std::vector<std::string>&*) -
+    - **UserNames** (*const std::vector<std::string>&*)
 
         Get names of users.
 

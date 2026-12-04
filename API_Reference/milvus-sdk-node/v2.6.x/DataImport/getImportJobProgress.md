@@ -17,13 +17,13 @@ await milvusClient.getImportJobProgress({
 
 **PARAMETERS:**
 
-- **jobId** (*string*) -
+- **jobId** (*string*)
 
     **[REQUIRED]**
 
     Specifies the import job ID returned by `createImportJobs()`.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     Specifies the database name.
 
@@ -35,79 +35,79 @@ This method returns a promise that resolves to a **HttpImportProgressResponse** 
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     Specifies the HTTP API response code.
 
-- **message** (*string*) -
+- **message** (*string*)
 
     Specifies the response message.
 
-- **data.jobId** (*string*) -
+- **data.jobId** (*string*)
 
     Specifies the import job ID.
 
-- **data.fileSize** (*number*) -
+- **data.fileSize** (*number*)
 
     Specifies the file size.
 
-- **data.completeTime** (*string*) -
+- **data.completeTime** (*string*)
 
     Specifies the completion time.
 
-- **data.collectionName** (*string*) -
+- **data.collectionName** (*string*)
 
     Specifies the collection name.
 
-- **data.progress** (*number*) -
+- **data.progress** (*number*)
 
     Specifies the job progress.
 
-- **data.state** (*string*) -
+- **data.state** (*string*)
 
     Specifies the current job state.
 
-- **data.totalRows** (*number*) -
+- **data.totalRows** (*number*)
 
     Specifies the total row count when available.
 
-- **data.importedRows** (*number*) -
+- **data.importedRows** (*number*)
 
     Specifies the imported row count when available.
 
-- **data.details** (*ImportJobDetailType[]*) -
+- **data.details** (*ImportJobDetailType[]*)
 
     Lists per-file import progress details when available. Each entry provides the following fields:
 
-    - **completeTime** (*string*) -
+    - **completeTime** (*string*)
 
         The time when the file import completed.
 
-    - **fileName** (*string*) -
+    - **fileName** (*string*)
 
         The name of the imported file.
 
-    - **fileSize** (*number*) -
+    - **fileSize** (*number*)
 
         The size of the imported file.
 
-    - **importedRows** (*number*) -
+    - **importedRows** (*number*)
 
         The number of rows imported from the file.
 
-    - **progress** (*number*) -
+    - **progress** (*number*)
 
         The import progress.
 
-    - **state** (*string*) -
+    - **state** (*string*)
 
         The current state of the file import.
 
-    - **totalRows** (*number*) -
+    - **totalRows** (*number*)
 
         The total number of rows in the file.
 
-- **data.reason** (*string*) -
+- **data.reason** (*string*)
 
     Specifies the failure reason when the job fails.
 

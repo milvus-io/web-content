@@ -23,13 +23,13 @@ using_database(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database to be set as the default database.
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 

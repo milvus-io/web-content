@@ -22,41 +22,41 @@ This request has no builder methods.
 
 Returns a status indicating whether the operation succeeded; on success, the response carries the retrieved replication configuration.
 
-- **response** (*GetReplicateConfigurationResponse*) -
+- **response** (*GetReplicateConfigurationResponse*)
 
-    - **Configuration** (*const ReplicateConfiguration&*) -
+    - **Configuration** (*const ReplicateConfiguration&*)
 
         Get the replication configuration. The following members belong to `ReplicateConfiguration`.
 
-        - **Clusters** (*const std::vector<MilvusCluster>&*) -
+        - **Clusters** (*const std::vector<MilvusCluster>&*)
 
             Get the clusters of the replication topology. Each entry is a `MilvusCluster` with the following members.
 
-            - **ClusterID** (*const std::string&*) -
+            - **ClusterID** (*const std::string&*)
 
                 Get the cluster identifier.
 
-            - **Uri** (*const std::string&*) -
+            - **Uri** (*const std::string&*)
 
                 Get the cluster endpoint URI.
 
-            - **Token** (*const std::string&*) -
+            - **Token** (*const std::string&*)
 
                 Get the access token of the cluster.
 
-            - **PChannels** (*const std::vector<std::string>&*) -
+            - **PChannels** (*const std::vector<std::string>&*)
 
                 Get the Pulsar channels of the cluster.
 
-        - **CrossClusterTopologies** (*const std::vector<CrossClusterTopology>&*) -
+        - **CrossClusterTopologies** (*const std::vector<CrossClusterTopology>&*)
 
             Get the cross-cluster forwarding edges of the topology. Each entry is a `CrossClusterTopology` with the following members.
 
-            - **SourceClusterID** (*const std::string&*) -
+            - **SourceClusterID** (*const std::string&*)
 
                 Get the source cluster identifier.
 
-            - **TargetClusterID** (*const std::string&*) -
+            - **TargetClusterID** (*const std::string&*)
 
                 Get the target cluster identifier.
 

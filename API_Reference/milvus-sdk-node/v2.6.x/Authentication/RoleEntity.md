@@ -8,7 +8,7 @@ export type RoleEntity = { name: string };
 
 **FIELDS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The role name.
 

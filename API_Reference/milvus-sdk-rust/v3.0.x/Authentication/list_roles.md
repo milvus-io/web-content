@@ -32,7 +32,7 @@ ListRolesResponse
 
 **METHODS:**
 
-- `role_names()` (*&[String]*) -
+- `role_names()` (*&[String]*)
 
     The names of the roles.
 

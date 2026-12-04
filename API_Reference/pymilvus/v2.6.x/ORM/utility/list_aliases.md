@@ -22,13 +22,13 @@ list_aliases(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection whose aliases are to be listed.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

@@ -20,11 +20,11 @@ GetQuerySegmentInfoResp result = await client.GetQuerySegmentInfoAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection whose query segment info to retrieve.
 
@@ -43,59 +43,59 @@ GetQuerySegmentInfoResp
 
 **PARAMETERS:**
 
-- **Infos** (*IReadOnlyList\<QuerySegmentInfo\>*) -
+- **Infos** (*IReadOnlyList\<QuerySegmentInfo\>*)
 
     The loaded query segments of the collection. Each **QuerySegmentInfo** has the following members:
 
-    - **CollectionName** (*string*) -
+    - **CollectionName** (*string*)
 
         The name of the collection that owns the segment (from the request; the server reports only the id).
 
-    - **SegmentId** (*long*) -
+    - **SegmentId** (*long*)
 
         The segment id.
 
-    - **CollectionId** (*long*) -
+    - **CollectionId** (*long*)
 
         The id of the collection that owns the segment.
 
-    - **PartitionId** (*long*) -
+    - **PartitionId** (*long*)
 
         The id of the partition that owns the segment.
 
-    - **MemSize** (*long*) -
+    - **MemSize** (*long*)
 
         The memory size of the segment in bytes.
 
-    - **NumRows** (*long*) -
+    - **NumRows** (*long*)
 
         The number of rows stored in the segment.
 
-    - **IndexName** (*string*) -
+    - **IndexName** (*string*)
 
         The name of the index built on the segment.
 
-    - **IndexId** (*long*) -
+    - **IndexId** (*long*)
 
         The id of the index built on the segment.
 
-    - **State** (*SegmentState*) -
+    - **State** (*SegmentState*)
 
         The state of the segment. See [SegmentState](SegmentState.md).
 
-    - **NodeIds** (*IReadOnlyList\<long\>*) -
+    - **NodeIds** (*IReadOnlyList\<long\>*)
 
         The query nodes serving the segment.
 
-    - **Level** (*SegmentLevel*) -
+    - **Level** (*SegmentLevel*)
 
         The level of the segment (sealed, growing, etc.).
 
-    - **IsSorted** (*bool*) -
+    - **IsSorted** (*bool*)
 
         Whether the segment is sorted.
 
-    - **StorageVersion** (*long*) -
+    - **StorageVersion** (*long*)
 
         The storage format version of the segment.
 

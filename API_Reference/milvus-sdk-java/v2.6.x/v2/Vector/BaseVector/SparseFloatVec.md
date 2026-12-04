@@ -16,7 +16,7 @@ SparseFloatVec(SortedMap<Long, Float> data)
 
 **PARAMETERS:**
 
-- **data** (*SortedMap\<Long, Float\>*) -
+- **data** (*SortedMap\<Long, Float\>*)
 
     The sparse vector data, mapping each dimension index to its value.
 
@@ -30,9 +30,13 @@ A SparseFloatVec instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the vector data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the vector data.
 
 ## Example
 

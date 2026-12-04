@@ -13,13 +13,13 @@ release_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. 
 

@@ -8,7 +8,7 @@ public StructFieldSchema addField(AddFieldReq addFieldReq)
 
 **PARAMETERS:**
 
-- **addFieldReq** (*AddFieldReq*) -
+- **addFieldReq** (*AddFieldReq*)
 
     An AddFieldReq object defining the sub-field properties.
 

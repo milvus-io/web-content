@@ -41,15 +41,15 @@ ListAliasesResponse
 
 **METHODS:**
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The database that holds the aliased collection.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection the aliases refer to.
 
-- `aliases()` (*&[String]*) -
+- `aliases()` (*&[String]*)
 
     The aliases of the collection.
 

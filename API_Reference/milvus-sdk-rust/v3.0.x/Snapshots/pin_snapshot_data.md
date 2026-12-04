@@ -51,7 +51,7 @@ PinSnapshotDataResponse
 
 **METHODS:**
 
-- `pin_id()` (*i64*) -
+- `pin_id()` (*i64*)
 
     The ID of the pin.
 

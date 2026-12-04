@@ -14,15 +14,25 @@ enum class RestoreSnapshotStateCode {
 
 **Constants:**
 
-- **UNKNOWN** (0) - The restore job state is unknown.
+- **UNKNOWN** (0)
 
-- **PENDING** (1) - The restore job is pending.
+    The restore job state is unknown.
 
-- **EXECUTING** (2) - The restore job is running.
+- **PENDING** (1)
 
-- **COMPLETED** (3) - The restore job completed.
+    The restore job is pending.
 
-- **FAILED** (4) - The restore job failed.
+- **EXECUTING** (2)
+
+    The restore job is running.
+
+- **COMPLETED** (3)
+
+    The restore job completed.
+
+- **FAILED** (4)
+
+    The restore job failed.
 
 ## Example
 

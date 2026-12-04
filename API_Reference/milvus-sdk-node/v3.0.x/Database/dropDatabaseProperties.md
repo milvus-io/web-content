@@ -18,41 +18,41 @@ await milvusClient.dropDatabaseProperties({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database whose properties are to be dropped.
 
     There should be a database with the specified name. Otherwise, exceptions will occur.
 
-- **properties** (*string[]*) -
+- **properties** (*string[]*)
 
     Names of the properties to drop in an array. Possible database properties are as follows:
 
-    - **database.replica.number** (*number*) -
+    - **database.replica.number** (*number*)
 
         Number of replicas for the database.
 
-    - **database.resource_groups** (*string[]*) -
+    - **database.resource_groups** (*string[]*)
 
         Resource groups dedicated to the database.
 
-    - **database.diskQuota.mb** (*number*) -
+    - **database.diskQuota.mb** (*number*)
 
         Disk quota allocated to the database in megabytes (**MB**).
 
-    - **database.max.collections** (*number*) -
+    - **database.max.collections** (*number*)
 
         Maximum number of collections allowed in the database.
 
-    - **database.force.deny.writing** (*boolean*) -
+    - **database.force.deny.writing** (*boolean*)
 
         Whether to deny all write operations in the database.
 
-    - **database.force.deny.reading** (*boolean*) -
+    - **database.force.deny.reading** (*boolean*)
 
         Whether to deny all read operations in the database.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -74,15 +74,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

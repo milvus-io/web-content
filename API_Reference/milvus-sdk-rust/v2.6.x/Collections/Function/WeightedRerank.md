@@ -8,9 +8,17 @@ pub struct WeightedRerank
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults (the weighted reranker with empty weights).
-- `weights(value)` - Sets the per-sub-request weights and returns the updated value.
-- `function(value)` / `set_function(value)` / `get_function()` - Sets or returns the underlying function.
+- `new()`
+
+    Creates a value initialized with its SDK defaults (the weighted reranker with empty weights).
+
+- `weights(value)`
+
+    Sets the per-sub-request weights and returns the updated value.
+
+- `function(value)` / `set_function(value)` / `get_function()`
+
+    Sets or returns the underlying function.
 
 ## Example
 

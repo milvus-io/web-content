@@ -38,19 +38,19 @@ DescribeDatabaseResponse
 
 **METHODS:**
 
-- `database_name()` (*&str*) -
+- `database_name()` (*&str*)
 
     The name of the database.
 
-- `database_id()` (*i64*) -
+- `database_id()` (*i64*)
 
     The ID of the database.
 
-- `created_timestamp()` (*u64*) -
+- `created_timestamp()` (*u64*)
 
     The timestamp when the database was created.
 
-- `properties()` (*&HashMap<String, String>*) -
+- `properties()` (*&HashMap<String, String>*)
 
     The properties of the database.
 

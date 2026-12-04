@@ -20,15 +20,15 @@ await client.AddCollectionFunctionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to add the function to.
 
-- `Function` (*FunctionSchema*) -
+- `Function` (*FunctionSchema*)
 
     The schema of the function to add. See [FunctionSchema](FunctionSchema.md).
 

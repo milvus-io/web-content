@@ -22,13 +22,13 @@ create_database(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database to be created.
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 

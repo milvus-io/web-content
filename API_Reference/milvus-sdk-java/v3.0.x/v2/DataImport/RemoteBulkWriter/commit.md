@@ -16,7 +16,7 @@ remoteBulkWriter.commit(
 
 **PARAMETERS:**
 
-- **async** (*boolean*) -
+- **async** (*boolean*)
 
     Whether the commit operation returns immediately after being called.
 

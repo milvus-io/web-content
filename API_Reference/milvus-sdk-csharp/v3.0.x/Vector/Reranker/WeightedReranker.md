@@ -12,13 +12,13 @@ public sealed class WeightedReranker : IReranker
 
 **PARAMETERS:**
 
-- `Weights` (*IReadOnlyList\<float\>*) -
+- `Weights` (*IReadOnlyList\<float\>*)
 
     The weights to apply to each input search. The number of weights must match the number of ANN search requests.
 
 **METHODS:**
 
-- `WeightedReranker(params float[] weights)` (*constructor*) -
+- `WeightedReranker(params float[] weights)` (*constructor*)
 
     Creates a new weighted reranker with the specified weights.
 

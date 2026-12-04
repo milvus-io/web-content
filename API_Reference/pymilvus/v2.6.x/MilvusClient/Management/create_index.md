@@ -15,23 +15,23 @@ create_index(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **index_params** (*IndexParams*) -
+- **index_params** (*IndexParams*)
 
     **[REQUIRED]**
 
     An **IndexParams** object containing a list of **IndexParam** objects.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     - **sync** (*bool*)
 

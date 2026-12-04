@@ -14,41 +14,65 @@ drop_database_properties(
 
 **PARAMETERS:**
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     **[REQUIRED]**
 
     Name of the database whose properties are to be dropped.
 
-- **property_keys** (*list[str]*) -
+- **property_keys** (*list[str]*)
 
     **[REQUIRED]**
 
     Names of the properties to drop. Possible database properties are as follows:
 
-    - **database.replica.number** (*int*) - Number of replicas for the database.
+    - **database.replica.number** (*int*)
 
-    - **database.resource_groups** (*list[str]*) - Resource groups dedicated to the database.
+        Number of replicas for the database.
 
-    - **database.diskQuota.mb** (*int*) - Disk quota allocated to the database in megabytes (**MB**).
+    - **database.resource_groups** (*list[str]*)
 
-    - **database.max.collections** (*int*) - Maximum number of collections allowed in the database.
+        Resource groups dedicated to the database.
 
-    - **database.force.deny.writing** (*bool*) - Whether to deny all write operations in the database.
+    - **database.diskQuota.mb** (*int*)
 
-    - **database.force.deny.reading** (*bool*) - Whether to deny all read operations in the database.
+        Disk quota allocated to the database in megabytes (**MB**).
 
-    - **database.replica.number** (*int*) - Number of replicas for the database.
+    - **database.max.collections** (*int*)
 
-    - **database.resource_groups** (*list[str]*) - Resource groups dedicated to the database.
+        Maximum number of collections allowed in the database.
 
-    - **database.diskQuota.mb** (*int*) - Disk quota allocated to the database in megabytes (**MB**).
+    - **database.force.deny.writing** (*bool*)
 
-    - **database.max.collections** (*int*) - Maximum number of collections allowed in the database.
+        Whether to deny all write operations in the database.
 
-    - **database.force.deny.writing** (*bool*) - Whether to deny all write operations in the database.
+    - **database.force.deny.reading** (*bool*)
 
-    - **database.force.deny.reading** (*bool*) - Whether to deny all read operations in the database.
+        Whether to deny all read operations in the database.
+
+    - **database.replica.number** (*int*)
+
+        Number of replicas for the database.
+
+    - **database.resource_groups** (*list[str]*)
+
+        Resource groups dedicated to the database.
+
+    - **database.diskQuota.mb** (*int*)
+
+        Disk quota allocated to the database in megabytes (**MB**).
+
+    - **database.max.collections** (*int*)
+
+        Maximum number of collections allowed in the database.
+
+    - **database.force.deny.writing** (*bool*)
+
+        Whether to deny all write operations in the database.
+
+    - **database.force.deny.reading** (*bool*)
+
+        Whether to deny all read operations in the database.
 
 **RETURN TYPE:**
 

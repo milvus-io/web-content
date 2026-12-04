@@ -19,7 +19,7 @@ await client.UnpinSnapshotDataAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `PinId` (*long*) -
+- `PinId` (*long*)
 
     The ID of the pin to release, as returned by `PinSnapshotDataAsync()`.
 

@@ -8,7 +8,7 @@ public CreateCollectionReq.StructFieldSchema getStructField(String fieldName)
 
 **PARAMETERS:**
 
-- **fieldName** (*String*) -
+- **fieldName** (*String*)
 
     The name of the struct field.
 

@@ -29,11 +29,11 @@ describeDatabase(DescribeDatabaseReq.builder()
 
 A **DescribeDatabaseResp** object that contains detailed information about the specified database.
 
-- `getDatabaseName()` (*String*) -
+- `getDatabaseName()` (*String*)
 
     The name of the database.
 
-- `getProperties()` (*Map\<String, String\>*) -
+- `getProperties()` (*Map\<String, String\>*)
 
     The properties of the database.
 

@@ -58,21 +58,21 @@ auto request = CancelRequestsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The cancellation outcome is carried in the response object.
 
-- **response** (*CancelRequestsResponse*) -
+- **response** (*CancelRequestsResponse*)
 
-    - **Canceled** (*const RunningRequestInfos&*) -
+    - **Canceled** (*const RunningRequestInfos&*)
 
         The canceled requests, each as it was at the moment it was canceled. Each entry is a `RunningRequestInfo`; its members are documented on [RunningRequestInfo](RunningRequestInfo.md).
 
-    - **NotFound** (*const std::vector<std::string>&*) -
+    - **NotFound** (*const std::vector<std::string>&*)
 
         The ids no proxy holds, known because every proxy answered: the request already finished, never existed, or was issued by another user.
 
-    - **Undetermined** (*const std::vector<std::string>&*) -
+    - **Undetermined** (*const std::vector<std::string>&*)
 
         The ids not canceled while some proxy did not answer: each may be running on that proxy or may have finished. Retry the cancel, or list again, once the proxy is back.
 
-    - **NodeResults** (*const RunningRequestNodeResults&*) -
+    - **NodeResults** (*const RunningRequestNodeResults&*)
 
         The outcome on each proxy. Each entry is a `RunningRequestNodeResult`; its members are documented on [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

@@ -22,7 +22,7 @@ drop_alias(
 
 **PARAMETERS:**
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 
@@ -38,7 +38,7 @@ drop_alias(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

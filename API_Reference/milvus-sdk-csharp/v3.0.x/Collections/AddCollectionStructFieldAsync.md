@@ -20,15 +20,15 @@ await client.AddCollectionStructFieldAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to add the struct field to.
 
-- `StructField` (*StructFieldSchema*) -
+- `StructField` (*StructFieldSchema*)
 
     The struct field to add to the existing collection, mirroring the Java/C++/Rust SDKs. See [StructFieldSchema](StructFieldSchema.md).
 

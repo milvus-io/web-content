@@ -19,11 +19,11 @@ ListCollectionsResp result = await client.ListCollectionsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `OnlyShowLoaded` (*bool*) -
+- `OnlyShowLoaded` (*bool*)
 
     When `true`, only loaded collections are returned. When `false` (default), all collections are returned.
 
@@ -47,27 +47,27 @@ ListCollectionsResp
 
 **PARAMETERS:**
 
-- **CollectionNames** (*IReadOnlyList\<string\>*) -
+- **CollectionNames** (*IReadOnlyList\<string\>*)
 
     The names of the collections.
 
-- **CollectionIds** (*IReadOnlyList\<long\>*) -
+- **CollectionIds** (*IReadOnlyList\<long\>*)
 
     The IDs of the collections.
 
-- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*) -
+- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*)
 
     The hybrid timestamps at which the collections were created, aligned with `CollectionNames`.
 
-- **CreatedUtcTimestamps** (*IReadOnlyList\<ulong\>*) -
+- **CreatedUtcTimestamps** (*IReadOnlyList\<ulong\>*)
 
     The UTC timestamps at which the collections were created, aligned with `CollectionNames`.
 
-- **InMemoryPercentages** (*IReadOnlyList\<long\>*) -
+- **InMemoryPercentages** (*IReadOnlyList\<long\>*)
 
     The percentage of each collection loaded into memory, aligned with `CollectionNames`.
 
-- **ShardsNums** (*IReadOnlyList\<int\>*) -
+- **ShardsNums** (*IReadOnlyList\<int\>*)
 
     The number of shards of each collection, aligned with `CollectionNames`. A value of zero means the collection predates stored shard counts; the server derives the value from its virtual channels.
 

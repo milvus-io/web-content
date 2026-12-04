@@ -19,41 +19,41 @@ public sealed class EmbeddingList
 
 **PARAMETERS:**
 
-- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*) -
+- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*)
 
     The float vectors in the list (empty when the list carries binary or int8 vectors).
 
-- `BinaryVectors` (*IReadOnlyList\<ReadOnlyMemory\<byte\>\>*) -
+- `BinaryVectors` (*IReadOnlyList\<ReadOnlyMemory\<byte\>\>*)
 
     The binary vectors in the list (empty when the list carries float or int8 vectors).
 
-- `Int8Vectors` (*IReadOnlyList\<ReadOnlyMemory\<sbyte\>\>*) -
+- `Int8Vectors` (*IReadOnlyList\<ReadOnlyMemory\<sbyte\>\>*)
 
     The int8 vectors in the list (empty when the list carries float or binary vectors).
 
-- `Count` (*int*) -
+- `Count` (*int*)
 
     The number of vectors in the list.
 
 **METHODS:**
 
-- `EmbeddingList()` (*constructor*) -
+- `EmbeddingList()` (*constructor*)
 
     Creates an empty embedding list.
 
-- `EmbeddingList(IEnumerable<ReadOnlyMemory<float>> vectors)` (*constructor*) -
+- `EmbeddingList(IEnumerable<ReadOnlyMemory<float>> vectors)` (*constructor*)
 
     Creates an embedding list from the given float vectors.
 
-- `Add(ReadOnlyMemory<float> vector)` -
+- `Add(ReadOnlyMemory<float> vector)`
 
     Adds a float vector to the list and returns this instance.
 
-- `AddBinary(ReadOnlyMemory<byte> vector)` -
+- `AddBinary(ReadOnlyMemory<byte> vector)`
 
     Adds a binary vector to the list and returns this instance.
 
-- `AddInt8(ReadOnlyMemory<sbyte> vector)` -
+- `AddInt8(ReadOnlyMemory<sbyte> vector)`
 
     Adds an int8 vector to the list and returns this instance.
 

@@ -33,37 +33,37 @@ getReplicateInfo(GetReplicateInfoReq.builder()
 
 A **GetReplicateInfoResp** object that contains the checkpoint and salvage checkpoint information.
 
-- `getCheckpoint()` (*ReplicateCheckpoint*) -
+- `getCheckpoint()` (*ReplicateCheckpoint*)
 
     The current replication checkpoint. Each **ReplicateCheckpoint** has the following getters:
 
-    - `getClusterId()` (*String*) -
+    - `getClusterId()` (*String*)
 
         The ID of the cluster.
 
-    - `getPchannel()` (*String*) -
+    - `getPchannel()` (*String*)
 
         The physical channel.
 
-    - `getMessageID()` (*MessageID*) -
+    - `getMessageID()` (*MessageID*)
 
         The message ID of the checkpoint.
 
         This nested type has the following getters:
 
-        - `getId()` (*String*) -
+        - `getId()` (*String*)
 
             The ID of the message.
 
-        - `getWalName()` (*String*) -
+        - `getWalName()` (*String*)
 
             The name of the WAL. Supports `RocksMQ`, `Pulsar`, `Kafka`, and `WoodPecker`.
 
-    - `getTimeTick()` (*Long*) -
+    - `getTimeTick()` (*Long*)
 
         The timetick of the checkpoint.
 
-- `getSalvageCheckpoint()` (*ReplicateCheckpoint*) -
+- `getSalvageCheckpoint()` (*ReplicateCheckpoint*)
 
     The salvage checkpoint captured during a force promote, representing the last synced position from the old primary. Has the same fields as `checkpoint`.
 

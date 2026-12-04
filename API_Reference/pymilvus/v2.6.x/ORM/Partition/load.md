@@ -36,7 +36,7 @@ load(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **resource_groups** (*list*) -
+- **resource_groups** (*list*)
 
     A specific set of resource groups into which the current collection is to be loaded.
 
@@ -50,25 +50,25 @@ load(
 
     </div>
 
-- **load_fields** (*str[]*) -
+- **load_fields** (*str[]*)
 
     The names of the fields to load. 
 
     If this parameter is left unspecified, Milvus loads all vector field indexes plus all scalar field data into memory. Setting this parameter makes Milvus load the data of the specified fields into memory, reducing memory usage and improving search performance.
 
-- **skip_load_dynamic_field** (*bool*) - 
+- **skip_load_dynamic_field** (*bool*)
 
     Setting this to true makes Milvus skip loading the dynamic field, making it unavailable for filtering conditions and output fields for searches and queries.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **_async** (*bool*) -
+    - **_async** (*bool*)
 
         Whether to invoke the load asynchronously. The value defaults to **False**.
 
-    - **refresh** (*bool*) -
+    - **refresh** (*bool*)
 
         Whether to renew the segment list of this collection before loading. The value defaults to **False**.
 

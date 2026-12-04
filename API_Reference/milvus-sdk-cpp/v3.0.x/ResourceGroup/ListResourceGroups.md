@@ -22,9 +22,9 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The list of resource group names is carried in the response object.
 
-- **response** (*ListResourceGroupsResponse*) -
+- **response** (*ListResourceGroupsResponse*)
 
-    - **GroupNames** (*const std::vector<std::string>&*) -
+    - **GroupNames** (*const std::vector<std::string>&*)
 
         Get names of resource groups.
 

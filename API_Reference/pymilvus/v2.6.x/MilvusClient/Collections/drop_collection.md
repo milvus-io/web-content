@@ -14,13 +14,13 @@ drop_collection(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

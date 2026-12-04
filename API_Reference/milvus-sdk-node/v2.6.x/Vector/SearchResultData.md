@@ -13,19 +13,19 @@ export interface SearchResultData {
 
 **FIELDS:**
 
-- **score** (*number*) -
+- **score** (*number*)
 
     The similarity score of the search result.
 
-- **id** (*string*) -
+- **id** (*string*)
 
     The primary key of the matched row.
 
-- **highlight** (*[HighlightResult](HighlightResult.md)*) -
+- **highlight** (*[HighlightResult](HighlightResult.md)*)
 
     Set when a [Highlighter](Highlighter.md) was supplied on the request; carries the highlighted fragments for matching fields.
 
-- **&lt;output-field&gt;** (*any*) -
+- **&lt;output-field&gt;** (*any*)
 
     The value of any output field requested through `output_fields`.
 

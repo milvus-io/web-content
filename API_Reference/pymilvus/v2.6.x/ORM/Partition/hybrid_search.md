@@ -26,7 +26,7 @@ hybrid_search(
 
 **PARAMETERS:**
 
-- **reqs** (*List[AnnSearchRequest]*) -
+- **reqs** (*List[AnnSearchRequest]*)
 
     A list of search requests, where each request is an **ANNSearchRequest** object. Each request corresponds to a different vector field and a different set of search parameters.
 
@@ -51,7 +51,7 @@ hybrid_search(
 
         - **expr** (*str*): (Optional) The expression to filter the results.
 
-- **rerank** (*BaseRanker*) -
+- **rerank** (*BaseRanker*)
 
     The reranking strategy to use for hybrid search. Pass a [BaseRanker](../../MilvusClient/Vector/BaseRanker.md) subclass — `WeightedRanker` or `RRFRanker`.
 
@@ -59,7 +59,7 @@ hybrid_search(
 
     - `RRFRanker`: The RRF reranking strategy, which merges results from multiple searches, favoring items that consistently appear.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -69,23 +69,23 @@ hybrid_search(
 
     The sum of this value and the top-level `offset` should be less than or equal to 16,384.
 
-- **output_fields** (*List[str]*) -
+- **output_fields** (*List[str]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **timeout** (*float*) -
+- **timeout** (*float*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **round_decimal** (int) -
+- **round_decimal** (int)
 
     The number of decimal places that Milvus rounds the calculated distances to.
 
     The value defaults to **-1**, indicating that Milvus skips rounding the calculated distances and returns the raw value.
 
-- **kwargs** -
+- **kwargs**
 
     Additional search options, including the top-level `offset` for pagination and the `consistency_level` for the search.
 

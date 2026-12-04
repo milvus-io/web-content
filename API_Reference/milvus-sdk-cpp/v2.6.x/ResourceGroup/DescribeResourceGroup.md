@@ -29,9 +29,9 @@ auto request = DescribeResourceGroupRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the DescribeResourceGroupResponse carries the resource group description.
 
-- **response** (*DescribeResourceGroupResponse*) -
+- **response** (*DescribeResourceGroupResponse*)
 
-    - **Desc** (*const ResourceGroupDesc&*) -
+    - **Desc** (*const ResourceGroupDesc&*)
 
         Get resource group description. See the `### ResourceGroupDesc` section below.
 

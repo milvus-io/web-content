@@ -26,19 +26,19 @@ ListFileResourcesResp result = await client.ListFileResourcesAsync(request);
 
 A **ListFileResourcesResp** object.
 
-- **Resources** (*IReadOnlyList\<FileResourceInfo\>*) -
+- **Resources** (*IReadOnlyList\<FileResourceInfo\>*)
 
     The file resources attached to the collection. Each **FileResourceInfo** exposes:
 
-    - **Id** (*long*) -
+    - **Id** (*long*)
 
         The ID of the file resource.
 
-    - **Name** (*string*) -
+    - **Name** (*string*)
 
         The name of the file resource.
 
-    - **Path** (*string*) -
+    - **Path** (*string*)
 
         The path of the file resource.
 

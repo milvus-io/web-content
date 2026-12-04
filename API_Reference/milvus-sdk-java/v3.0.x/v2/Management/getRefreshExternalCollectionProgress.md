@@ -17,7 +17,7 @@ getRefreshExternalCollectionProgress(GetRefreshExternalCollectionProgressReq.bui
 
 **BUILDER METHODS:**
 
-- `jobId(long jobId)` -
+- `jobId(long jobId)`
 
     **[REQUIRED]**
 
@@ -31,7 +31,7 @@ getRefreshExternalCollectionProgress(GetRefreshExternalCollectionProgressReq.bui
 
 A **GetRefreshExternalCollectionProgressResp** object that wraps a single **RefreshExternalCollectionJobInfo** accessible via `getJobInfo()`.
 
-- `getJobInfo()` (*[RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md)*) -
+- `getJobInfo()` (*[RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md)*)
 
     The refresh job information. See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md) for its getters.
 

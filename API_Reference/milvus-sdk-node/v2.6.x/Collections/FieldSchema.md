@@ -27,107 +27,107 @@ export type FieldSchema = {
 
 **FIELDS:**
 
-- **type_params** (*KeyValuePair[]*) -
+- **type_params** (*KeyValuePair[]*)
 
     The type parameters of the field.
 
-- **index_params** (*KeyValuePair[]*) -
+- **index_params** (*KeyValuePair[]*)
 
     The index parameters of the field.
 
-- **fieldID** (*string* | *number*) -
+- **fieldID** (*string* | *number*)
 
     The ID of the field.
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The name of the field.
 
-- **is_primary_key** (*boolean*) -
+- **is_primary_key** (*boolean*)
 
     Whether the field serves as the primary key.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     The description of the field.
 
-- **data_type** (*keyof typeof DataType*) -
+- **data_type** (*keyof typeof DataType*)
 
     The data type of the field, expressed as the key of the **DataType** enum.
 
-- **autoID** (*boolean*) -
+- **autoID** (*boolean*)
 
     Whether the primary field automatically increments upon data insertions.
 
-- **state** (*string*) -
+- **state** (*string*)
 
     The state of the field.
 
-- **element_type** (*keyof typeof DataType*) -
+- **element_type** (*keyof typeof DataType*)
 
     The element type of the field, set when the field is an **Array** field.
 
-- **default_value** (*number* | *string* | *null*) -
+- **default_value** (*number* | *string* | *null*)
 
     The default value of the field, when one is declared.
 
-- **dataType** (*DataType*) -
+- **dataType** (*DataType*)
 
     The data type of the field, expressed as a **DataType** enum value.
 
-- **is_partition_key** (*boolean*) -
+- **is_partition_key** (*boolean*)
 
     Whether the field serves as the partition key.
 
-- **is_dynamic** (*boolean*) -
+- **is_dynamic** (*boolean*)
 
     Whether the field is a dynamic field.
 
-- **is_clustering_key** (*boolean*) -
+- **is_clustering_key** (*boolean*)
 
     Whether the field serves as the clustering key.
 
-- **nullable** (*boolean*) -
+- **nullable** (*boolean*)
 
     Whether the field allows NULL values.
 
-- **is_function_output** (*boolean*) -
+- **is_function_output** (*boolean*)
 
     Whether the field is the output of a function.
 
-- **fields** (*FieldSchema[]*) -
+- **fields** (*FieldSchema[]*)
 
     The nested fields of the field, set when the field is a **Struct** field.
 
-- **dim** (*TypeParam*) -
+- **dim** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **max_length** (*TypeParam*) -
+- **max_length** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **max_capacity** (*TypeParam*) -
+- **max_capacity** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **analyzer_params** (*TypeParam*) -
+- **analyzer_params** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **enable_analyzer** (*TypeParam*) -
+- **enable_analyzer** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **enable_match** (*TypeParam*) -
+- **enable_match** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **multi_analyzer_params** (*TypeParam*) -
+- **multi_analyzer_params** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 
-- **mmap.enabled** (*TypeParam*) -
+- **mmap.enabled** (*TypeParam*)
 
     Shorthand type_params key accepted directly on the field.
 

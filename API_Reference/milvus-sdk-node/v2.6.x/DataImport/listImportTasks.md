@@ -19,21 +19,21 @@ await milvusClient.listImportTasks({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     Maximum number of tasks to return. Set to `0` for all tasks. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -52,53 +52,53 @@ This method returns a promise that resolves to a **ListImportTasksResponse** obj
 
 **PARAMETERS:**
 
-- **tasks** (*GetImportStateResponse[]*) -
+- **tasks** (*GetImportStateResponse[]*)
 A list of import-task descriptors. Each entry carries the task's state, row count, segment IDs, and creation timestamp.
 
-    - **state** ([ImportState](ImportState.md)) -
+    - **state** ([ImportState](ImportState.md))
 
         The task state. Possible values are **ImportPending**, **ImportFailed**, **ImportStarted**, **ImportPersisted**, **ImportCompleted**, and **ImportFailedAndCleaned**.
 
-    - **row_count** (*number*) -
+    - **row_count** (*number*)
 
         The number of rows imported by the task.
 
-    - **id_list** (*number[]*) -
+    - **id_list** (*number[]*)
 
         The auto-generated primary keys assigned to imported rows, when available.
 
-    - **infos** (*KeyValuePair[]*) -
+    - **infos** (*KeyValuePair[]*)
 
         Diagnostic key-value pairs (for example, **failed_reason**).
 
-    - **id** (*number*) -
+    - **id** (*number*)
 
         The task identifier.
 
-    - **collection_id** (*number*) -
+    - **collection_id** (*number*)
 
         The collection that received the import.
 
-    - **segment_ids** (*number[]*) -
+    - **segment_ids** (*number[]*)
 
         The segment IDs produced by the task.
 
-    - **create_ts** (*number*) -
+    - **create_ts** (*number*)
 
         The creation timestamp of the task.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

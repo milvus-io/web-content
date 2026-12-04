@@ -19,7 +19,7 @@ listCollections({
 
 **PARAMETERS:**
 
-- **collection_names** (*string[]*) -
+- **collection_names** (*string[]*)
 
     A list of collection names to filter by. If left unspecified, all collections are returned.
 
@@ -27,11 +27,11 @@ listCollections({
 
     The scope of this operation. Possible values are **All** or **Loaded**.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to list collections from.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -54,27 +54,27 @@ This method returns a promise that resolves to a **ShowCollectionsResponse** obj
 
 **PARAMETERS:**
 
-- **data** (*CollectionData[]*) -
+- **data** (*CollectionData[]*)
 A list of collection data objects. Each entry contains the collection name, ID, timestamp, and loaded percentage.
 
-- **created_timestamps** (*string[]*) -
+- **created_timestamps** (*string[]*)
 A list of hybrid timestamps indicating when each collection was created.
 
-- **created_utc_timestamps** (*string[]*) -
+- **created_utc_timestamps** (*string[]*)
 A list of UTC timestamps indicating when each collection was created.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

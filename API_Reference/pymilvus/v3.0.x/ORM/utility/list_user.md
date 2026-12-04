@@ -23,19 +23,19 @@ list_user(
 
 **PARAMETERS:**
 
-- **username** (*string*) - 
+- **username** (*string*)
 
     **[REQUIRED]**
 
     The name of the user to list.
 
-- **include_role_info** (*bool*) - 
+- **include_role_info** (*bool*)
 
     **[REQUIRED]**
 
     Whether Milvus lists the roles granted to the specified user.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

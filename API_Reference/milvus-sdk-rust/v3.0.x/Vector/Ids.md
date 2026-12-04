@@ -21,11 +21,11 @@ pub enum Ids {
 
 **METHODS:**
 
-- `len()` (*usize*) -
+- `len()` (*usize*)
 
     Returns the number of IDs.
 
-- `is_empty()` (*bool*) -
+- `is_empty()` (*bool*)
 
     Whether there are no IDs.
 

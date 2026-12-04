@@ -152,49 +152,49 @@ Column payloads are concrete instances of [FieldData](FieldData.md).
 
 Returns a [Status](../Client/Status.md) indicating whether the insert succeeded; on success, the InsertResponse out-parameter carries the number of inserted rows and the IDs of the inserted entities, including any auto-generated primary keys.
 
-- **response** (*InsertResponse*) -
+- **response** (*InsertResponse*)
 
-    - **Results** (*const DmlResults&*) -
+    - **Results** (*const DmlResults&*)
 
         Get result of dml operation. The following members belong to `DmlResults`.
 
-        - **IdArray** (*const IDArray&*) -
+        - **IdArray** (*const IDArray&*)
 
             The id array for entities which are inserted or deleted.
 
-            - **IsIntegerID** (*bool*) -
+            - **IsIntegerID** (*bool*)
 
                 Indicate this is an integer id array.
 
-            - **IntIDArray** (*const std::vector<int64_t>&*) -
+            - **IntIDArray** (*const std::vector<int64_t>&*)
 
                 Return integer id array.
 
-            - **StrIDArray** (*const std::vector<std::string>&*) -
+            - **StrIDArray** (*const std::vector<std::string>&*)
 
                 Return string id array.
 
-            - **GetRowCount** (*uint64_t*) -
+            - **GetRowCount** (*uint64_t*)
 
                 Get row count.
 
-        - **Timestamp** (*uint64_t*) -
+        - **Timestamp** (*uint64_t*)
 
             The operation timestamp marked by server side.
 
-        - **InsertCount** (*uint64_t*) -
+        - **InsertCount** (*uint64_t*)
 
             The number of inserted rows.
 
-        - **DeleteCount** (*uint64_t*) -
+        - **DeleteCount** (*uint64_t*)
 
             The number of deleted rows.
 
-        - **UpsertCount** (*uint64_t*) -
+        - **UpsertCount** (*uint64_t*)
 
             The number of upserted rows.
 
-        - **Cost** (*int64_t*) -
+        - **Cost** (*int64_t*)
 
             The cost of the operation in vcus, -1 if the server did not report it.
 

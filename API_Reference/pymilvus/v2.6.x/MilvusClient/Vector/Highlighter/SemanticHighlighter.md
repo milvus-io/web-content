@@ -25,35 +25,35 @@ SemanticHighlighter(
 
 **PARAMETERS:**
 
-- **queries** (*list[str]*) - 
+- **queries** (*list[str]*)
 
     A list of search queries to match against the document. The highlighter uses these queries to identify semantically relevant text segments in the results.
 
-- **input_fields** (*list[str]*) - 
+- **input_fields** (*list[str]*)
 
     The schema fields to highlight. Specifies which text fields in the search results should be processed for semantic highlighting.
 
-- **pre_tags** (*list[str]*) - 
+- **pre_tags** (*list[str]*)
 
     Tags inserted before each matched segment in the returned highlight. Supports plain strings (e.g., `{`) or HTML-safe markers (e.g., `<em>`, `<mark>`). If multiple tags are provided, tags rotate by match sequence.
 
-- **post_tags** (*list[str]*) - 
+- **post_tags** (*list[str]*)
 
     Tags inserted after each matched segment, paired with `pre_tags`. Rotation follows the same order as `pre_tags` when multiple tags are provided.
 
-- **threshold** (*float*) - 
+- **threshold** (*float*)
 
     The minimum confidence score (0.0 to 1.0) that defines "sufficient match" for highlighting. Semantic highlighting is applied per item after top-k retrieval—only segments that semantically match the query above this threshold will return highlighted fragments with `pre_tags`/`post_tags`. If unset, segments below the threshold return empty results (`fragments=[], scores=[]`)
 
-- **highlight_only** (*bool*) - 
+- **highlight_only** (*bool*)
 
     If `True` (default), only the sentence-level fragments that are semantically related to the query are returned, which helps focus on the most relevant context. If set to `False`, the full paragraph containing those fragments is returned instead, as long as its length does not exceed the model’s context limit. However, when full paragraphs are returned, the `scores` field is no longer meaningful.
 
-- **model_deployment_id** (*str*) - 
+- **model_deployment_id** (*str*)
 
     The ID of the deployed highlight model used for semantic inference. This model determines how semantic similarity is computed between queries and document segments.
 
-- **max_client_batch_size** (*int*) - 
+- **max_client_batch_size** (*int*)
 
     Limits the number of items processed in a single batch. Useful for controlling memory usage and processing throughput.
 

@@ -8,13 +8,13 @@ func (c *Client) CreateCollection(ctx context.Context, option CreateCollectionOp
 
 **PARAMETERS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to create.
 
-- **collectionSchema** (*[entity.Schema](Schema.md)*) -
+- **collectionSchema** (*[entity.Schema](Schema.md)*)
 
     **[REQUIRED]**
 

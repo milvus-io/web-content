@@ -21,19 +21,19 @@ await client.DeleteRLSPrincipalTagsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the principal tags belong to.
 
-- `PrincipalName` (*string*) -
+- `PrincipalName` (*string*)
 
     The name of the principal whose tags are deleted.
 
-- `TagKeys` (*IReadOnlyList\<string\>?*) -
+- `TagKeys` (*IReadOnlyList\<string\>?*)
 
     The tag keys to delete. An empty or null list deletes all tags of the principal.
 

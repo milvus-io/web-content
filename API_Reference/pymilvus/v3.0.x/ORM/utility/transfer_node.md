@@ -24,7 +24,7 @@ transfer_node(
 
 **PARAMETERS:**
 
-- **source_group** (*str*) -
+- **source_group** (*str*)
 
     **[REQUIRED]**
 
@@ -32,7 +32,7 @@ transfer_node(
 
     Setting this to a resource group that does not exist results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **target_group** (*str*) -
+- **target_group** (*str*)
 
     **[REQUIRED]**
 
@@ -40,7 +40,7 @@ transfer_node(
 
     Setting this to a resource group that does not exist results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **num_nodes** (*int*) -
+- **num_nodes** (*int*)
 
     **[REQUIRED]**
 
@@ -48,7 +48,7 @@ transfer_node(
 
     Setting this to an integer greater than the actual number of query nodes in the current Milvus instance results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

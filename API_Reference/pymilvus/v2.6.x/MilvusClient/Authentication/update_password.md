@@ -18,31 +18,31 @@ update_password(
 
 **PARAMETERS:**
 
-- **user_name** (*str*) -
+- **user_name** (*str*)
 **[REQUIRED]**
 The name of the user whose password is changed.
 
-- **old_password** (*str*) -
+- **old_password** (*str*)
 **[REQUIRED]**
 The current password of the user.
 
-- **new_password** (*str*) -
+- **new_password** (*str*)
 **[REQUIRED]**
 The new password for the user.
 
-- **reset_connection** (*Optional[bool]*) -
+- **reset_connection** (*Optional[bool]*)
 Default: `False`
 The flag that reconnects the client with the new password after the update.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC to complete.
 
-- **description** (*Optional[str]*) -
+- **description** (*Optional[str]*)
 Default: `None`
 The optional updated description of the user account.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request context options.
 
 **RETURN TYPE:**

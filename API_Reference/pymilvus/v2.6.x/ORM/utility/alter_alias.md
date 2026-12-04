@@ -23,13 +23,13 @@ alter_alias(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the target collection to reassign an alias to.
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 
@@ -57,7 +57,7 @@ alter_alias(
     
     </div>
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

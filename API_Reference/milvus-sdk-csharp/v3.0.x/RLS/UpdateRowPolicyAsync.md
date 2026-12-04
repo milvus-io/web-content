@@ -25,35 +25,35 @@ await client.UpdateRowPolicyAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the row policy belongs to.
 
-- `PolicyName` (*string*) -
+- `PolicyName` (*string*)
 
     The name of the row policy to update.
 
-- `PolicyType` (*RowPolicyType?*) -
+- `PolicyType` (*RowPolicyType?*)
 
     The type of the row policy: permissive or restrictive. See [RowPolicyType](RowPolicyType.md). Must be set explicitly: unlike `CreateRowPolicyReq`, the update wire contract carries no "omitted" policy type, and the server rejects an invalid type rather than defaulting it, so an unset value fails fast instead of silently re-typing the policy.
 
-- `Actions` (*IReadOnlyList\<RowPolicyAction\>*) -
+- `Actions` (*IReadOnlyList\<RowPolicyAction\>*)
 
     The actions governed by the policy. See [RowPolicyAction](RowPolicyAction.md).
 
-- `UsingExpr` (*string*) -
+- `UsingExpr` (*string*)
 
     The expression used to filter rows visible to a principal.
 
-- `CheckExpr` (*string*) -
+- `CheckExpr` (*string*)
 
     The expression used to validate rows written by a principal.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     The policy description.
 

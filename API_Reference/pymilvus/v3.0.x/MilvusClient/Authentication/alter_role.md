@@ -14,19 +14,19 @@ client.alter_role(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role to alter.
 
-- **description** (*str*) -
+- **description** (*str*)
 
     **[REQUIRED]**
 
     The new description of the role.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

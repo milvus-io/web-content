@@ -19,39 +19,39 @@ public sealed class RefreshExternalCollectionJobInfo
 
 **PARAMETERS:**
 
-- `JobId` (*long*) -
+- `JobId` (*long*)
 
     The job identifier.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection being refreshed.
 
-- `State` (*RefreshExternalCollectionState*) -
+- `State` (*RefreshExternalCollectionState*)
 
     The current state of the refresh job.
 
-- `Progress` (*long*) -
+- `Progress` (*long*)
 
     The refresh progress in percent (0 to 100).
 
-- `Reason` (*string*) -
+- `Reason` (*string*)
 
     The failure reason of the job, empty when the job has not failed.
 
-- `ExternalSource` (*string*) -
+- `ExternalSource` (*string*)
 
     The external source used for this job.
 
-- `StartTime` (*long*) -
+- `StartTime` (*long*)
 
     The start timestamp of the job (Unix epoch in milliseconds), 0 if not started.
 
-- `EndTime` (*long*) -
+- `EndTime` (*long*)
 
     The end timestamp of the job (Unix epoch in milliseconds), 0 if not completed.
 
-- `ExternalSpec` (*string*) -
+- `ExternalSpec` (*string*)
 
     The external spec used for this job.
 

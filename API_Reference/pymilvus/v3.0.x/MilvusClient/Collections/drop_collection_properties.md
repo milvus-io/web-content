@@ -22,11 +22,11 @@ drop_collection_properties(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **property_keys** (*List[str]*) -
+- **property_keys** (*List[str]*)
 
     The names of the properties to drop in a list. Possible values are as follows:
 
@@ -38,7 +38,7 @@ drop_collection_properties(
 
     - `partitionkey.isolation`
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

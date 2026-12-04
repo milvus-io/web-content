@@ -21,27 +21,27 @@ await milvusClient.transferReplica({
 
 **PARAMETERS:**
 
-- **source_resource_group** (*string*) - 
+- **source_resource_group** (*string*)
 
     Name of the source resource group of this operation.
 
-- **target_resource_group** (*string*) - 
+- **target_resource_group** (*string*)
 
     Name of the target resource group of this operation.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     Name of the collection whose replicas will be transferred.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection. Optional.
 
-- **num_replica** (*number*) -
+- **num_replica** (*number*)
 
     Number of replicas to transfer.
 
-- **timeout** (*number*) - 
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -63,15 +63,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

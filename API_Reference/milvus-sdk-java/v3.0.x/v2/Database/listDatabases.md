@@ -18,7 +18,7 @@ public ListDatabasesResp listDatabases()
 
 A **ListDatabasesResp** object contains a list of all database names.
 
-- `getDatabaseNames()` (*List\<String\>*) -
+- `getDatabaseNames()` (*List\<String\>*)
 
     The names of all databases in the cluster.
 

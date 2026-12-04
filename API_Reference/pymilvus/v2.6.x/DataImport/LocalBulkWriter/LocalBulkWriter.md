@@ -30,19 +30,19 @@ writer = LocalBulkWriter(
 
 **PARAMETERS:**
 
-- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*) -
+- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*)
 
     **[REQUIRED]**
 
     The schema of a target collection to which the rewritten data is to be imported.
 
-- **local_path** (*str*) -
+- **local_path** (*str*)
 
     **[REQUIRED]**
 
     The path to the directory that is to hold the rewritten data.
 
-- **chunk_size** (*int*) -
+- **chunk_size** (*int*)
 
     The maximum size of a file segment.
 
@@ -58,7 +58,7 @@ writer = LocalBulkWriter(
 
     </div>
 
-- **file_type** (*[BulkFileType](../BulkFileType.md)*) -
+- **file_type** (*[BulkFileType](../BulkFileType.md)*)
 
     The type of the output file.
 
@@ -101,15 +101,15 @@ A **LocalBulkWriter** object.
 
 ## Properties
 
-- **uuid** (*str*) -
+- **uuid** (*str*)
 
     A randomly generated UUID, used to name the output file or directory, with JSON, Parquet, and NumPy formats supported.
 
-- **data_path** (*pathlib.PosixPath*) -
+- **data_path** (*pathlib.PosixPath*)
 
     The path to the output directory.
 
-- **batch_files** (*list*) -
+- **batch_files** (*list*)
 
     A list of the generated file names.
 

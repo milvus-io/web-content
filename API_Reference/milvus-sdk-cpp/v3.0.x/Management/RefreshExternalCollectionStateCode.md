@@ -13,13 +13,21 @@ enum class RefreshExternalCollectionStateCode {
 
 **Constants:**
 
-- **PENDING** (0) - The refresh job is pending.
+- **PENDING** (0)
 
-- **IN_PROGRESS** (1) - The refresh job is running.
+    The refresh job is pending.
 
-- **COMPLETED** (2) - The refresh job completed.
+- **IN_PROGRESS** (1)
 
-- **FAILED** (3) - The refresh job failed.
+    The refresh job is running.
+
+- **COMPLETED** (2)
+
+    The refresh job completed.
+
+- **FAILED** (3)
+
+    The refresh job failed.
 
 ## Example
 

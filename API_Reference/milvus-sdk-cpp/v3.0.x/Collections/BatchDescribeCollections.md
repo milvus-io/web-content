@@ -57,9 +57,9 @@ auto request = BatchDescribeCollectionsRequest()
 
 Returns a status indicating whether the operation succeeded. The response carries the full descriptions of the requested collections.
 
-- **response** (*BatchDescribeCollectionsResponse*) -
+- **response** (*BatchDescribeCollectionsResponse*)
 
-    - **Descs** (*const std::vector<CollectionDesc>&*) -
+    - **Descs** (*const std::vector<CollectionDesc>&*)
 
         Get collection descriptions. Each entry is a `CollectionDesc` with the members documented on its own page.
         See [CollectionDesc](CollectionDesc.md).

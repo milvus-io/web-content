@@ -19,7 +19,7 @@ await client.CreatePrivilegeGroupAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `GroupName` (*string*) -
+- `GroupName` (*string*)
 
     The name of the privilege group to create.
 

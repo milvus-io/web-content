@@ -8,29 +8,35 @@ class io.milvus.v2.service.vector.response.aggregation.AggregationBucket
 
 **METHODS:**
 
-- **getKey()** (*List<KeyEntry>*) -
+- **getKey()** (*List<KeyEntry>*)
 
     The group-by key entries. Each **KeyEntry** has the following getters:
 
-    - `getFieldId()` (*Long*) - The ID of the grouped field.
+    - `getFieldId()` (*Long*)
 
-    - `getFieldName()` (*String*) - The name of the grouped field.
+        The ID of the grouped field.
 
-    - `getValue()` (*Object*) - The grouped field value.
+    - `getFieldName()` (*String*)
 
-- **getCount()** (*long*) -
+        The name of the grouped field.
+
+    - `getValue()` (*Object*)
+
+        The grouped field value.
+
+- **getCount()** (*long*)
 
     The number of entities in this bucket.
 
-- **getMetrics()** (*Map<String, Object>*) -
+- **getMetrics()** (*Map<String, Object>*)
 
     The computed metric values keyed by alias (for example `avg_price`).
 
-- **getHits()** (*List<AggregationHit>*) -
+- **getHits()** (*List<AggregationHit>*)
 
     The top hits of this bucket when `top_hits` was configured. See [AggregationHit](AggregationHit.md).
 
-- **getSubGroups()** (*List<AggregationBucket>*) -
+- **getSubGroups()** (*List<AggregationBucket>*)
 
     The nested sub-aggregation buckets, when the request configured a `sub_aggregation`.
 

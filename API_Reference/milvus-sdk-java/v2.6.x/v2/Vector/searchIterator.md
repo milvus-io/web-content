@@ -33,75 +33,75 @@ searchIterator(SearchIteratorReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `vectorFieldName(String vectorFieldName)` -
+- `vectorFieldName(String vectorFieldName)`
 
     The name of the vector field.
 
-- `metricType(IndexParam.MetricType metricType)` -
+- `metricType(IndexParam.MetricType metricType)`
 
     The metric type used to measure similarity between vectors. See [MetricType](../Management/MetricType.md).
 
-- `topK(int topK)` -
+- `topK(int topK)`
 
     **Deprecated.** The number of top results to return.
 
-- `limit(long limit)` -
+- `limit(long limit)`
 
     The maximum number of results to return.
 
-- `expr(String expr)` -
+- `expr(String expr)`
 
     A boolean expression to filter results.
 
-- `outputFields(List<String> outputFields)` -
+- `outputFields(List<String> outputFields)`
 
     A list of field names to include in the output.
 
-- `vectors(List<BaseVector> vectors)` -
+- `vectors(List<BaseVector> vectors)`
 
     A list of vectors to search with. See [BaseVector](BaseVector/BaseVector.md).
 
-- `roundDecimal(int roundDecimal)` -
+- `roundDecimal(int roundDecimal)`
 
     The number of decimal places for distance/score rounding.
 
-- `params(String params)` -
+- `params(String params)`
 
     Additional search parameters as a JSON string.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `ignoreGrowing(boolean ignoreGrowing)` -
+- `ignoreGrowing(boolean ignoreGrowing)`
 
     Whether to ignore growing segments during the operation.
 
-- `groupByFieldName(String groupByFieldName)` -
+- `groupByFieldName(String groupByFieldName)`
 
     The field name to group search results by.
 
-- `batchSize(long batchSize)` -
+- `batchSize(long batchSize)`
 
     The batch size for iterator operations.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the search iterator runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the search iterator explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -111,19 +111,27 @@ searchIterator(SearchIteratorReq.builder()
 
 A *SearchIterator* object to iterate search results, which offers the following methods:
 
-- `next()` (*List<QueryResultsWrapper.RowRecord>*) -
+- `next()` (*List<QueryResultsWrapper.RowRecord>*)
 
     Returns the next batch of search results, or an empty list when iteration is complete. Each **RowRecord** has the following methods:
 
-    - `getFieldValues()` (*Map<String, Object>*) - All field values of the record, keyed by field name.
+    - `getFieldValues()` (*Map<String, Object>*)
 
-    - `put(String keyName, Object obj)` (*boolean*) - Puts a field value into the record if the key is not already present. Returns `true` if the value was inserted, or `false` if the key already exists.
+        All field values of the record, keyed by field name.
 
-    - `get(String keyName)` (*Object*) - Gets the value of a field or a dynamic-field key. Throws `ParamException` if the key does not exist.
+    - `put(String keyName, Object obj)` (*boolean*)
 
-    - `contains(String keyName)` (*boolean*) - Tests whether a field or dynamic-field key exists in the record.
+        Puts a field value into the record if the key is not already present. Returns `true` if the value was inserted, or `false` if the key already exists.
 
-- `close()` (*void*) -
+    - `get(String keyName)` (*Object*)
+
+        Gets the value of a field or a dynamic-field key. Throws `ParamException` if the key does not exist.
+
+    - `contains(String keyName)` (*boolean*)
+
+        Tests whether a field or dynamic-field key exists in the record.
+
+- `close()` (*void*)
 
     Closes the iterator and releases the underlying resources.
 

@@ -8,11 +8,11 @@ export type RoleEntity = { name: string; description?: string };
 
 **FIELDS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The role name.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     Optional description of the role.
 

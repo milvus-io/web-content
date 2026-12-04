@@ -13,11 +13,11 @@ export interface CrossClusterTopology {
 
 **FIELDS:**
 
-- **source_cluster_id** (*string*) -
+- **source_cluster_id** (*string*)
 
     The ID of the source cluster.
 
-- **target_cluster_id** (*string*) -
+- **target_cluster_id** (*string*)
 
     The ID of the target cluster.
 

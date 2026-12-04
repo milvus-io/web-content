@@ -20,47 +20,47 @@ await client.LoadPartitionsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection that contains the partitions to load.
 
-- `PartitionNames` (*IReadOnlyList\<string\>*) -
+- `PartitionNames` (*IReadOnlyList\<string\>*)
 
     The names of the partitions to load.
 
-- `ReplicaNumber` (*int*) -
+- `ReplicaNumber` (*int*)
 
     The number of replicas to create for the loaded partitions. Defaults to 1.
 
-- `Sync` (*bool*) -
+- `Sync` (*bool*)
 
     Whether to wait until the partitions are fully loaded. Defaults to `true`.
 
-- `TimeoutMs` (*long*) -
+- `TimeoutMs` (*long*)
 
     The maximum time in milliseconds to wait for the partitions to load when `Sync` is enabled. Defaults to 60000. A value of 0 means wait forever.
 
-- `Refresh` (*bool*) -
+- `Refresh` (*bool*)
 
     When true, loads with refresh enabled, causing the server to reload the partition metadata.
 
-- `LoadFields` (*IReadOnlyList\<string\>*) -
+- `LoadFields` (*IReadOnlyList\<string\>*)
 
     When set, only the listed fields are loaded into memory (field partial loading).
 
-- `SkipLoadDynamicField` (*bool*) -
+- `SkipLoadDynamicField` (*bool*)
 
     When true, dynamic fields are not loaded even when partial loading is not otherwise requested.
 
-- `TargetResourceGroups` (*IReadOnlyList\<string\>*) -
+- `TargetResourceGroups` (*IReadOnlyList\<string\>*)
 
     The resource groups to load the partition replicas into.
 
-- `Priority` (*string?*) -
+- `Priority` (*string?*)
 
     The load priority, e.g. `"Low"`, `"Medium"` or `"High"`. When set, it is sent to the server as the `load_priority` load parameter (normalized to lower case).
 

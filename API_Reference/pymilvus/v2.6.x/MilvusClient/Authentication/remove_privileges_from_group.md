@@ -16,15 +16,15 @@ remove_privileges_from_group(
 
 **PARAMETERS:**
 
-- **group_name** (*str*) -
+- **group_name** (*str*)
 
     The name of the target privilege group.
 
-- **privileges** (*List[str]*) -
+- **privileges** (*List[str]*)
 
     The privileges to remove in a list.
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

@@ -16,7 +16,7 @@ await milvusClient.use({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to use.
 

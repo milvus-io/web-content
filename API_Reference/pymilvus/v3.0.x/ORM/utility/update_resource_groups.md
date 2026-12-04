@@ -22,13 +22,13 @@ update_resource_groups(
 
 **PARAMETERS:**
 
-- **configs** (*Mapping[str, [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)]*) -
+- **configs** (*Mapping[str, [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)]*)
 
     **[REQUIRED]**
 
     A mapping of resource group names to their [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md) configurations.
 
-- **using** (*str*) -
+- **using** (*str*)
 
     Alias of the connection. Defaults to **default**.
 

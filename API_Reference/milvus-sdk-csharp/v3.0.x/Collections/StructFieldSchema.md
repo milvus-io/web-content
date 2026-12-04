@@ -19,37 +19,37 @@ public sealed class StructFieldSchema
 
 **PARAMETERS:**
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The struct field's name.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     An optional description of the struct field.
 
-- `MaxCapacity` (*int*) -
+- `MaxCapacity` (*int*)
 
     The maximum number of struct elements a single row may hold.
 
-- `Nullable` (*bool*) -
+- `Nullable` (*bool*)
 
     Whether the struct field is nullable (row-level nullability: a whole struct row may be null). A struct field added to an existing collection (via `AddCollectionStructFieldAsync`) must be nullable. The nullable flag is propagated to every sub-field's wire `nullable` flag; a sub-field's own element-level nullability travels independently on the wire `element_nullable`, see [FieldSchema](FieldSchema.md).
 
-- `ExternalField` (*string?*) -
+- `ExternalField` (*string?*)
 
     The external field name this struct field maps to. On an external collection, this maps the struct-array field to a source Struct column of the collection's external source; the server matches each sub-field's name within that column. It only applies when the collection declares an external source and is `null` when unset (sent as an empty string on the wire).
 
-- `TypeParams` (*IDictionary\<string, string\>*) -
+- `TypeParams` (*IDictionary\<string, string\>*)
 
     Additional per-struct `type_params` to send on the wire, mirroring the Java SDK's `StructFieldSchema.typeParams`. Supported keys include `warmup` and `mmap.enabled`.
 
-- `Fields` (*IList\<FieldSchema\>*) -
+- `Fields` (*IList\<FieldSchema\>*)
 
     The sub-fields of the struct. Sub-fields can be scalar, vector, or nested Array types. A scalar/vector sub-field uses its own `FieldSchema.Nullable` to allow null element values; a nested Array sub-field additionally uses `FieldSchema.ElementNullable` to allow null values inside each inner array and requires `FieldSchema.MaxCapacity` for the inner array capacity. Sub-fields cannot be primary/partition/clustering keys, auto-id, or have a default value. See [FieldSchema](FieldSchema.md).
 
 **METHODS:**
 
-- `StructFieldSchema(string name, string description = "")` -
+- `StructFieldSchema(string name, string description = "")`
 
     Initializes a new struct field schema.
 

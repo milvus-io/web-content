@@ -24,7 +24,7 @@ index(
 
     Additional keyword arguments.
 
-    - **index_name** (*str*) -
+    - **index_name** (*str*)
 
         The name of the index. If no index is specified, the default index name is used.
 

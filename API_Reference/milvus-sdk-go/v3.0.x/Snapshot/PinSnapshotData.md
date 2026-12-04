@@ -18,7 +18,7 @@ pinID, err := cli.PinSnapshotData(ctx, option)
 
 **PARAMETERS:**
 
-- **opt** (*PinSnapshotDataOption*) -
+- **opt** (*PinSnapshotDataOption*)
 
     The options for pinning snapshot data.
 

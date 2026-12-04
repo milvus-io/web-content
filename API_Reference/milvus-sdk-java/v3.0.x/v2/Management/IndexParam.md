@@ -13,19 +13,19 @@ IndexParam.builder()
 
 **BUILDER METHODS:**
 
-- `fieldName(String fieldName)` -
+- `fieldName(String fieldName)`
 
     The name of the field to index.
 
-- `indexType(IndexType indexType)` -
+- `indexType(IndexType indexType)`
 
     The type of index to build on the field. For available index types, refer to IndexType. See [IndexType](IndexType.md).
 
-- `metricType(MetricType metricType)` -
+- `metricType(MetricType metricType)`
 
     The metric type for vector similarity measurement. For available metric types, refer to MetricType. See [MetricType](MetricType.md).
 
-- `extraParams(Map<String, Object> extraParams)` -
+- `extraParams(Map<String, Object> extraParams)`
 
     Additional index-specific parameters as key-value pairs. For example, `{"M": 16, "efConstruction": 256}` for HNSW indexes.
 

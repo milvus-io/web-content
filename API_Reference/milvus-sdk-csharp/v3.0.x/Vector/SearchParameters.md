@@ -40,123 +40,123 @@ public sealed class SearchParameters
 
 **PARAMETERS:**
 
-- `Ef` (*int?*) -
+- `Ef` (*int?*)
 
     The `ef` search parameter for HNSW-style indexes.
 
-- `Nprobe` (*int?*) -
+- `Nprobe` (*int?*)
 
     The `nprobe` search parameter for IVF-style indexes.
 
-- `DropRatioSearch` (*double?*) -
+- `DropRatioSearch` (*double?*)
 
     The `drop_ratio_search` parameter for sparse or vector indexes. Valid range: [0, 1).
 
-- `AnalyzerName` (*string?*) -
+- `AnalyzerName` (*string?*)
 
     The analyzer name for full-text search.
 
-- `Hints` (*string?*) -
+- `Hints` (*string?*)
 
     Search hints passed to the server.
 
-- `JsonPath` (*string?*) -
+- `JsonPath` (*string?*)
 
     The JSON path to search within a JSON field.
 
-- `JsonType` (*string?*) -
+- `JsonType` (*string?*)
 
     The JSON type hint for the searched path.
 
-- `PageRetainOrder` (*bool?*) -
+- `PageRetainOrder` (*bool?*)
 
     Whether to preserve the JSON array element order when retrieving elements by `JsonPath`. Sent as the `"page_retain_order"` search param.
 
-- `Offset` (*int?*) -
+- `Offset` (*int?*)
 
     The number of entities to skip during the search. Must be non-negative; the server enforces the offset+limit bound itself (16,384 by default, 1,000,000 for collections with `query_mode=large_topk`).
 
-- `ConsistencyLevel` (*ConsistencyLevel?*) -
+- `ConsistencyLevel` (*ConsistencyLevel?*)
 
     The consistency level to be used in the search. Defaults to the consistency level configured for the collection. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `GuaranteeTimestamp` (*ulong?*) -
+- `GuaranteeTimestamp` (*ulong?*)
 
     If set, guarantees that the search is performed after any updates up to the provided timestamp.
 
-- `TimeTravelTimestamp` (*ulong?*) -
+- `TimeTravelTimestamp` (*ulong?*)
 
     Specifies an optional time travel timestamp; the search gets results based on the data at that point in time.
 
-- `Expression` (*string?*) -
+- `Expression` (*string?*)
 
     A boolean expression to filter the search results.
 
-- `RoundDecimal` (*long?*) -
+- `RoundDecimal` (*long?*)
 
     The number of decimal places to round the scores to. Must be between -1 and 6: `-1` (the server default) disables rounding, `0` rounds to integer, and positive values round to that many decimals. The server rejects values outside this range.
 
-- `ExtraParameters` (*IDictionary\<string, string\>*) -
+- `ExtraParameters` (*IDictionary\<string, string\>*)
 
     Additional search parameters passed through to the server. Entries are added via the collection-initializer syntax `ExtraParameters = { ... }`.
 
-- `IgnoreGrowing` (*bool?*) -
+- `IgnoreGrowing` (*bool?*)
 
     Whether to ignore the growing segments during the search.
 
-- `GroupByField` (*string?*) -
+- `GroupByField` (*string?*)
 
     The field to group the search results by.
 
-- `OrderByFields` (*IList\<OrderByField\>*) -
+- `OrderByFields` (*IList\<OrderByField\>*)
 
     The ordered list of fields to sort the search results by, carried on the wire `order_by_fields` key. Entries are added via the collection-initializer syntax `OrderByFields = { ... }`. See [OrderByField](OrderByField.md).
 
-- `GroupSize` (*int?*) -
+- `GroupSize` (*int?*)
 
     The maximum number of results per group when grouping is used.
 
-- `StrictGroupSize` (*bool?*) -
+- `StrictGroupSize` (*bool?*)
 
     Whether the group size is strict.
 
-- `OutputFields` (*IList\<string\>*) -
+- `OutputFields` (*IList\<string\>*)
 
     The names of the fields to be returned from the search. Entries are added via the collection-initializer syntax `OutputFields = { "title" }`.
 
-- `PartitionNames` (*IList\<string\>*) -
+- `PartitionNames` (*IList\<string\>*)
 
     An optional list of partitions to be searched in the collection. Entries are added via the collection-initializer syntax `PartitionNames = { ... }`.
 
-- `Timezone` (*string?*) -
+- `Timezone` (*string?*)
 
     The timezone used for the search, e.g. `"+08:00"` or `"America/New_York"`.
 
-- `Radius` (*string?*) -
+- `Radius` (*string?*)
 
     The search radius for range searches on binary/float vectors, used together with `RangeFilter` to bound the distance/similarity of the returned hits. The value is sent as a plain numeric string, e.g. `Radius = "0.6"`.
 
-- `RangeFilter` (*string?*) -
+- `RangeFilter` (*string?*)
 
     The range filter for range searches on binary/float vectors, combined with `Radius` to define the accepted distance interval. The value is sent as a plain numeric string, e.g. `RangeFilter = "0.2"`.
 
-- `Rerank` (*string?*) -
+- `Rerank` (*string?*)
 
     The reranker to apply to the search results (e.g. `"rrf"`), which causes the request conversion to throw an `ArgumentException` when the search is issued. Use `FunctionScoreReranker` or an `IReranker` such as `RrfReranker` instead.
 
-- `FunctionScoreReranker` (*IReranker?*) -
+- `FunctionScoreReranker` (*IReranker?*)
 
     A structured function-score reranker (boost / decay / model) to apply to the search, mapped to the proto `schema.FunctionScore`. Takes precedence over `Rerank` when set. See [Reranker](Reranker/Reranker.md).
 
-- `FilterTemplates` (*IDictionary\<string, object\>*) -
+- `FilterTemplates` (*IDictionary\<string, object\>*)
 
     Named expression-template values used by the `Expression` filter, for parameterized filters. Entries are added via the collection-initializer syntax `FilterTemplates = { ... }`.
 
-- `Highlighter` (*IDictionary\<string, string\>*) -
+- `Highlighter` (*IDictionary\<string, string\>*)
 
     The highlighter settings (key-value pairs) used to highlight matched terms in the results. Entries are added via the collection-initializer syntax `Highlighter = { ... }`.
 
-- `HighlightType` (*HighlightType?*) -
+- `HighlightType` (*HighlightType?*)
 
     The type of highlighter to apply (lexical or semantic). When `null`, the server applies its default (lexical).
 

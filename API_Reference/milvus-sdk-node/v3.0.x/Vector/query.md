@@ -30,45 +30,45 @@ await milvusClient.query(data)
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     The name of the partitions to query.
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, all fields are selected as the output fields.
 
-- **ids** (*string[]* | *number[]*) - 
+- **ids** (*string[]* | *number[]*)
 
     The IDs of the entities to query.
 
-- **filter** (*string*) -
+- **filter** (*string*)
 
     A scalar filtering condition to filter matching entities. 
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **expr** (*string*) -
+- **expr** (*string*)
 
     An alias of **filter**. Provide either **filter** or **expr**, not both.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     If you choose to use placeholders in `filter` as stated in [Filtering Templating](https://milvus.io/docs/filtering-templating.md), then you can specify the actual values for these placeholders as key-value pairs as the value of this parameter.
 
-- **offset** (*number*) -
+- **offset** (*number*)
 
     The number of records to skip in the query result. 
 
@@ -76,7 +76,7 @@ await milvusClient.query(data)
 
     The sum of this value and `limit` should be less than or equal to 16,384. 
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     The number of records to return in the query result.
 
@@ -84,7 +84,7 @@ await milvusClient.query(data)
 
     The sum of this value and `offset` should be less than or equal to 16,384. 
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level of the target collection. See [ConsistencyLevelEnum](../Collections/ConsistencyLevelEnum.md).
 
@@ -100,31 +100,31 @@ await milvusClient.query(data)
 
     </div>
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **order_by_fields** (*[OrderByFields](OrderByFields.md)*) -
+- **order_by_fields** (*[OrderByFields](OrderByFields.md)*)
 
     The fields to order the query results by. Optional.
 
-- **order_by** (*[OrderByFields](OrderByFields.md)*) -
+- **order_by** (*[OrderByFields](OrderByFields.md)*)
 
     Alias for order_by_fields. Optional.
 
-- **group_by_fields** (*string[]*) -
+- **group_by_fields** (*string[]*)
 
     The scalar fields used to group the aggregation results. Optional.
 
-- **transformers** (*[OutputTransformers](OutputTransformers.md)*) -
+- **transformers** (*[OutputTransformers](OutputTransformers.md)*)
 
     A custom function to convert data for specific data types. Optional.
 
-- **params** (*keyValueObj*) -
+- **params** (*keyValueObj*)
 
     Additional query parameters in key-value pairs. Optional.
 
-- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*) -
+- **function_chains** (*[FunctionChain](FunctionChain.md)* | *FunctionChainSpec* | *readonly (FunctionChain | FunctionChainSpec)[]*)
 
     An optional server-side **QUERY_SCAN** chain applied to the query results. Only one chain is supported, and it must contain at least one operation.
 
@@ -143,21 +143,21 @@ This method returns a promise that resolves to a **QueryResults** object.
 
 **PARAMETERS:**
 
-- **data** (*Record<string, any>[]*) -
+- **data** (*Record<string, any>[]*)
 The matched rows. Each entry is keyed by field name and carries the value for every requested **output_fields** entry plus the primary key. When **enable_dynamic_field** is **true** on the collection, dynamic-field values appear inline alongside declared fields.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

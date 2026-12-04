@@ -25,31 +25,31 @@ SpladeEmbeddingFunction(
 
 **PARAMETERS:**
 
-- **model_name** (*string*) -
+- **model_name** (*string*)
 
     The name of the SPLADE model to use for encoding. Valid options are **naver/splade-cocondenser-ensembledistil** (default), **naver/splade_v2_max**, **naver/splade_v2_distil**, and **naver/splade-cocondenser-selfdistil**. For more information, refer to [Play with models](https://github.com/naver/splade?tab=readme-ov-file#playing-with-the-model).
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The batch size used for the computation.
 
-- **query_instruction** (*string*) -
+- **query_instruction** (*string*)
 
     The query to use for encoding.
 
-- **doc_instruction** (*string*) -
+- **doc_instruction** (*string*)
 
     The document to use for encoding.
 
-- **device** (*string*) -
+- **device** (*string*)
 
     The device to use, with **cpu** for the CPU and **cuda:n** for the nth GPU device.
 
-- **k_tokens_query** (*int*) -
+- **k_tokens_query** (*int*)
 
     The number of top tokens to use for query encodings. If not specified, it will use all non-zero tokens.
 
-- **k_tokens_document** (*int*) -
+- **k_tokens_document** (*int*)
 
     The number of top tokens to use for document encodings. If not specified, it will use all non-zero tokens.
 

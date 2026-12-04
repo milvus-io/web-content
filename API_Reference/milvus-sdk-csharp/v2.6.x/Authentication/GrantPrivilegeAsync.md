@@ -23,23 +23,23 @@ await client.GrantPrivilegeAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to grant the privilege to.
 
-- `Object` (*string*) -
+- `Object` (*string*)
 
     The type of the object to grant the privilege on (e.g. `Collection`, `Global`).
 
-- `ObjectName` (*string*) -
+- `ObjectName` (*string*)
 
     The name of the object to grant the privilege on.
 
-- `Privilege` (*string*) -
+- `Privilege` (*string*)
 
     The privilege to grant (e.g. `Search`, `Query`, `Insert`).
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     The database in which the object is defined. When empty, the server resolves the `default` database.
 

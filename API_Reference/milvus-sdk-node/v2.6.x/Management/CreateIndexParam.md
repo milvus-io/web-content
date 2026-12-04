@@ -12,17 +12,17 @@ export interface CreateIndexParam {
 
 **FIELDS:**
 
-- **index_type** (*string*) -
+- **index_type** (*string*)
 
     The type of the index to create, for example `IndexType.HNSW`. Optional when the index type is inferred elsewhere.
 
-- **metric_type** (*string*) -
+- **metric_type** (*string*)
 
     **[REQUIRED]**
 
     The metric type used to measure similarity, for example `MetricType.L2`.
 
-- **params** (*string*) -
+- **params** (*string*)
 
     Optional index parameters, for example `{ M: 5, efConstruction: 8 }`.
 

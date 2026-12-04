@@ -43,7 +43,7 @@ resultSets, err := cli.Search(ctx, option)
 
 **PARAMETERS:**
 
-- **option** (*SearchOption*) -
+- **option** (*SearchOption*)
 
     The search options. Use `NewSearchOption` for vector search or `NewSearchByIDsOption` for PK-based search.
 

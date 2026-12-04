@@ -44,19 +44,19 @@ GetCompactionPlansResponse
 
 **METHODS:**
 
-- `compaction_id()` (*i64*) -
+- `compaction_id()` (*i64*)
 
     Always `0` for this operation.
 
-- `collection_name()` (*&str*) -
+- `collection_name()` (*&str*)
 
     The collection whose tasks were listed.
 
-- `state()` (*CompactionStateCode*) -
+- `state()` (*CompactionStateCode*)
 
     The aggregate compaction state. See [CompactionStateCode](CompactionStateCode.md).
 
-- `merges()` (*&[CompactionMerge]*) -
+- `merges()` (*&[CompactionMerge]*)
 
     The retained compaction tasks. See [CompactionMerge](CompactionMerge.md).
 

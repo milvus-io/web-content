@@ -17,13 +17,13 @@ grant_privilege(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role to assign privileges to.
 
-- **object_type** (*str*) -
+- **object_type** (*str*)
 
     **[REQUIRED]**
 
@@ -37,7 +37,7 @@ grant_privilege(
 
     - **User**: Objects related to user management, allowing the user to manage credentials and roles for database users, such as updating user credentials or viewing user details.
 
-- **privilege** (*str*) -
+- **privilege** (*str*)
 
     **[REQUIRED]**
 
@@ -45,7 +45,7 @@ grant_privilege(
 
     For details, refer to the **Privilege name** column in the table on page [Users and Roles](https://milvus.io/docs/users_and_roles.md).
 
-- **object_name** (*str*) - 
+- **object_name** (*str*)
 
     **[REQUIRED]**
 
@@ -53,7 +53,7 @@ grant_privilege(
 
     When **object_type** is set to **Global**, set **object_name** to the wildcard (**&ast;**), indicating all objects of the specified type. For details, refer to the Relevant API column in the table on page [Users and Roles](https://milvus.io/docs/users_and_roles.md).
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of a database. 
 

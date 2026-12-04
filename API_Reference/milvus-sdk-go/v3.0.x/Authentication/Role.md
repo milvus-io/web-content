@@ -19,27 +19,27 @@ type Role struct {
 
     The list of granted privileges. Each **GrantItem** has the following members:
 
-    - **Object** (*string*) -
+    - **Object** (*string*)
 
         The object type of the grant, such as `Collection`.
 
-    - **ObjectName** (*string*) -
+    - **ObjectName** (*string*)
 
         The name of the object the grant applies to.
 
-    - **RoleName** (*string*) -
+    - **RoleName** (*string*)
 
         The role that holds this grant.
 
-    - **Grantor** (*string*) -
+    - **Grantor** (*string*)
 
         The name of the grantor.
 
-    - **Privilege** (*string*) -
+    - **Privilege** (*string*)
 
         The granted privilege, such as `Search` or `Insert`.
 
-    - **DbName** (*string*) -
+    - **DbName** (*string*)
 
         The database of the granted object.
 

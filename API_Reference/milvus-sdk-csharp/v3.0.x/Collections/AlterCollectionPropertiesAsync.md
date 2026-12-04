@@ -20,19 +20,19 @@ await client.AlterCollectionPropertiesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     The properties to set or update on the collection. Entries are added via the collection-initializer syntax `Properties = { ... }`.
 
-- `DeleteKeys` (*IReadOnlyList\<string\>?*) -
+- `DeleteKeys` (*IReadOnlyList\<string\>?*)
 
     The names of properties to remove from the collection.
 

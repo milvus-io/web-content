@@ -39,23 +39,23 @@ GetCompactionStateResponse
 
 **METHODS:**
 
-- `state()` (*CompactionStateCode*) -
+- `state()` (*CompactionStateCode*)
 
     The state of the compaction action. See [CompactionStateCode](CompactionStateCode.md).
 
-- `executing_plans()` (*i64*) -
+- `executing_plans()` (*i64*)
 
     The number of compaction plans still executing.
 
-- `timed_out_plans()` (*i64*) -
+- `timed_out_plans()` (*i64*)
 
     The number of compaction plans that timed out.
 
-- `completed_plans()` (*i64*) -
+- `completed_plans()` (*i64*)
 
     The number of compaction plans completed.
 
-- `failed_plans()` (*i64*) -
+- `failed_plans()` (*i64*)
 
     The number of compaction plans that failed.
 

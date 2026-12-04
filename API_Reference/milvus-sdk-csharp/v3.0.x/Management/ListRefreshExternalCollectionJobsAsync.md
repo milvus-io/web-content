@@ -19,11 +19,11 @@ ListRefreshExternalCollectionJobsResp result = await client.ListRefreshExternalC
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string?*) -
+- `CollectionName` (*string?*)
 
     An optional collection name to filter the refresh jobs of. When empty, the refresh jobs of all collections are listed.
 
@@ -35,7 +35,7 @@ ListRefreshExternalCollectionJobsResp result = await client.ListRefreshExternalC
 
 A **ListRefreshExternalCollectionJobsResp** object.
 
-- **Jobs** (*IReadOnlyList\<RefreshExternalCollectionJobInfo\>*) -
+- **Jobs** (*IReadOnlyList\<RefreshExternalCollectionJobInfo\>*)
 
     The list of external-collection refresh jobs. Each entry is a [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).
 

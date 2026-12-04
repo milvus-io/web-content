@@ -18,7 +18,7 @@ client.use_database(
 
 **PARAMETERS:**
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     **[REQUIRED]**
 

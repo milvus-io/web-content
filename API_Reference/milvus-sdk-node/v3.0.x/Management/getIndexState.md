@@ -29,25 +29,25 @@ await milvusClient.getIndexState({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the target index. This parameter and `field_name` are mutually exclusive. 
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The name of the target field. This parameter and `index_name` are mutually exclusive. When you use this parameter, ensure that an index has been built upon the specified field.
 
-- **timeout** (number) -
+- **timeout** (number)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
@@ -66,21 +66,21 @@ This method returns a promise that resolves to a **GetIndexStateResponse** objec
 
 **PARAMETERS:**
 
-- **state** (*IndexState*) -
+- **state** (*IndexState*)
 The current build state of the index. Possible values are **IndexStateNone**, **Unissued**, **InProgress**, **Finished**, and **Failed**.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

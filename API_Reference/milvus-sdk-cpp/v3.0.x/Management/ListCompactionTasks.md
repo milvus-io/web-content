@@ -38,23 +38,23 @@ auto request = ListCompactionTasksRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The response is the same `GetCompactionPlansResponse` envelope used by `GetCompactionPlans()`; its `Plans()` members are documented on [CompactionPlan](CompactionPlan.md).
 
-- **response** (*GetCompactionPlansResponse*) -
+- **response** (*GetCompactionPlansResponse*)
 
-    - **Plans** (*const CompactionPlans&*) -
+    - **Plans** (*const CompactionPlans&*)
 
         Get the compaction plans.
         See [CompactionPlan](CompactionPlan.md).
 
-    - **CompactionID** (*int64_t*) -
+    - **CompactionID** (*int64_t*)
 
         Get the id of the compaction.
 
-    - **State** (*CompactionStateCode*) -
+    - **State** (*CompactionStateCode*)
 
         Get the state of the compaction.
         See [CompactionStateCode](CompactionStateCode.md).
 
-    - **CollectionName** (*const std::string&*) -
+    - **CollectionName** (*const std::string&*)
 
         Returns the collection name to which the tasks belong.
 

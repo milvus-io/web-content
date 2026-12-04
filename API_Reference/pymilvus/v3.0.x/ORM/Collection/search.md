@@ -32,7 +32,7 @@ search(
 
 **PARAMETERS:**
 
-- **data** (*list[list[float]]*) - 
+- **data** (*list[list[float]]*)
 
     **[REQUIRED]**
 
@@ -40,29 +40,29 @@ search(
 
     Milvus searches for the most similar vector embeddings to the specified ones.
 
-- **anns_field** (str) -
+- **anns_field** (str)
 
     **[REQUIRED]**
 
     The name of the vector field in the current collection
 
-- **param** (dict) -
+- **param** (dict)
 
     **[REQUIRED]**
 
     The parameter settings specific to this operation.
 
-    - **metric_type** (*str*) -
+    - **metric_type** (*str*)
 
         The metric type applied to this operation. This should be the same as the one used when you index the vector field specified above. 
 
         Possible values are **L2**, **IP**, and **COSINE**.
 
-    - **params** (dict) -
+    - **params** (dict)
 
         Additional parameters
 
-        - **offset** (int) -
+        - **offset** (int)
 
             The number of records to skip in the search result. 
 
@@ -70,17 +70,17 @@ search(
 
             The sum of this value and `limit` should be less than or equal to 16,384. 
 
-        - **radius** (float) -
+        - **radius** (float)
 
             Determines the threshold of least similarity. When setting `metric_type` to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-        - **range_filter**  (float) -  
+        - **range_filter**  (float)
 
             Refines the search to vectors within a specific similarity range. When setting `metric_type` to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
     For details on other applicable search parameters, refer to [In-memory Index](https://milvus.io/docs/index.md) and [On-disk Index](https://milvus.io/docs/disk_index.md).
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -88,51 +88,51 @@ search(
 
     The sum of this value and `offset` in **param** should be less than or equal to 16,384. 
 
-- **expr** (*str*) -
+- **expr** (*str*)
 
     A scalar filtering condition to filter matching entities.
 
     The value defaults to **None**, indicating that scalar filtering is ignored. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md).
 
-- **output_fields** (*list*) -
+- **output_fields** (*list*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **partition_names** (*list*) -
+- **partition_names** (*list*)
 
     A list of partition names.
 
     The value defaults to **None**. If specified, only the specified partitions are involved in queries.
 
-- **timeout** (*float*)  -
+- **timeout** (*float*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **round_decimal** (*int*) -
+- **round_decimal** (*int*)
 
     The number of decimal places that Milvus rounds the calculated distances to.
 
     The value defaults to **-1**, indicating that Milvus skips rounding the calculated distances and returns the raw value.
 
-- **ranker** (*[Function](../../MilvusClient/Collections/Function/Function.md)* | *[FunctionScore](../../MilvusClient/Vector/FunctionScore.md)* | *None*) -
+- **ranker** (*[Function](../../MilvusClient/Collections/Function/Function.md)* | *[FunctionScore](../../MilvusClient/Vector/FunctionScore.md)* | *None*)
 
     The ranker used to reorder the search results. See [Function](../../MilvusClient/Collections/Function/Function.md) for details.
 
-- **function_chains** (*[FunctionChain](../../MilvusClient/Vector/FunctionChain.md)* | *list[[FunctionChain](../../MilvusClient/Vector/FunctionChain.md)]* | *None*) -
+- **function_chains** (*[FunctionChain](../../MilvusClient/Vector/FunctionChain.md)* | *list[[FunctionChain](../../MilvusClient/Vector/FunctionChain.md)]* | *None*)
 
     One or more function chains to apply during the search. See [FunctionChain](../../MilvusClient/Vector/FunctionChain.md) for details.
 
-- **highlighter** (*Highlighter* | *None*) -
+- **highlighter** (*Highlighter* | *None*)
 
     The highlighter used to annotate matching terms in the returned text fields. See [LexicalHighlighter](../../MilvusClient/Vector/Highlighter/LexicalHighlighter.md) and [SemanticHighlighter](../../MilvusClient/Vector/Highlighter/SemanticHighlighter.md) for details.
 
-- **search_aggregation** (*Optional[[SearchAggregation](../../MilvusClient/Vector/SearchAggregation.md)]*) -
+- **search_aggregation** (*Optional[[SearchAggregation](../../MilvusClient/Vector/SearchAggregation.md)]*)
 
     Hierarchical bucket aggregation spec. Mutually exclusive with **group_by_field**. When set, **limit** is ignored and the root `SearchAggregation.size` controls the top-level bucket count.
 
-- **consistency_level** (*str*) -
+- **consistency_level** (*str*)
 
     The consistency level used when Milvus searches within the specified collection.
 
@@ -140,13 +140,13 @@ search(
 
     Possible values are **Strong**, **Bounded**, **Eventually**, **Session**, and **Customized**.
 
-- **guarantee_timestamp** (*int*) -
+- **guarantee_timestamp** (*int*)
 
     The timestamp that Milvus uses as a reference during the search.
 
     If this parameter is left unspecified, Milvus searches within all flushed entities. Setting this value makes Milvus searches within the entities flushed before the specified timestamp.
 
-- **graceful_time** (*int*) -
+- **graceful_time** (*int*)
 
     A graceful period in seconds for the search.
 

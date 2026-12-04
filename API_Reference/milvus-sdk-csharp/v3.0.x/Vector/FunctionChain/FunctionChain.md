@@ -13,15 +13,15 @@ public sealed class FunctionChain
 
 **PARAMETERS:**
 
-- `Stage` (*FunctionChainStage*) -
+- `Stage` (*FunctionChainStage*)
 
     The execution stage where this function chain runs. Must be set to a non-unspecified stage (e.g. `FunctionChainStage.L2Rerank`). See [FunctionChainStage](FunctionChainStage.md).
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     An optional SDK/debug name of this function chain.
 
-- `Ops` (*IList\<FunctionChainOp\>*) -
+- `Ops` (*IList\<FunctionChainOp\>*)
 
     The ordered operations of this function chain, executed by the server in this order. See [FunctionChainOp](FunctionChainOp.md).
 

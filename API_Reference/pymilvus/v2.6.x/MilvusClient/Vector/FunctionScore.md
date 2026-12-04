@@ -19,15 +19,15 @@ FunctionScore(
 
 **PARAMETERS:**
 
-- **functions** (*[Function](../Collections/Function/Function.md)*, *List[[Function](../Collections/Function/Function.md)]*) -
+- **functions** (*[Function](../Collections/Function/Function.md)*, *List[[Function](../Collections/Function/Function.md)]*)
 
     A [Function](../Collections/Function/Function.md) instance or a list of [Function](../Collections/Function/Function.md) instances that are to be combined in the current FunctionScore instance.
 
-- **params** (*Dict*) -  
+- **params** (*Dict*)
 
     Specifies how the above [Function](../Collections/Function/Function.md) instances are to be combined. It provides the following settings:
 
-    - **boost_mode** (*str*) - 
+    - **boost_mode** (*str*)
 
         Specifies how the specified weights influence the scores of any matching entities. Possible values are:
 
@@ -41,7 +41,7 @@ FunctionScore(
 
             Indicates that the weighted value is equal to the sum of the original score of a matching entity and the specified weight
 
-    - **function_mode** (*str*) -
+    - **function_mode** (*str*)
 
         Specifies how the weighted values from various Boost Rankers are processed. Possible values are:
 

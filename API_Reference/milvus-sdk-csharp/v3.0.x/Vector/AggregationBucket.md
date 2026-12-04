@@ -15,23 +15,23 @@ public sealed class AggregationBucket
 
 **PARAMETERS:**
 
-- `Key` (*IReadOnlyList\<AggregationBucketKey\>*) -
+- `Key` (*IReadOnlyList\<AggregationBucketKey\>*)
 
     The bucket key values, aligned with the group-by fields.
 
-- `Count` (*long*) -
+- `Count` (*long*)
 
     The number of documents in the bucket.
 
-- `Metrics` (*IReadOnlyDictionary\<string, object?\>*) -
+- `Metrics` (*IReadOnlyDictionary\<string, object?\>*)
 
     The metric values keyed by metric alias. Values are a `long`, `double`, `string` or `bool`.
 
-- `Hits` (*IReadOnlyList\<AggregationHit\>*) -
+- `Hits` (*IReadOnlyList\<AggregationHit\>*)
 
     The top hits of the bucket.
 
-- `SubGroups` (*IReadOnlyList\<AggregationBucket\>*) -
+- `SubGroups` (*IReadOnlyList\<AggregationBucket\>*)
 
     The nested sub-buckets.
 
@@ -50,15 +50,15 @@ public sealed class AggregationBucketKey
 
 **PARAMETERS:**
 
-- `FieldId` (*long*) -
+- `FieldId` (*long*)
 
     The ID of the field.
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The name of the field.
 
-- `Value` (*object?*) -
+- `Value` (*object?*)
 
     The group-by field value of the bucket (a `long`, `string` or `bool`).
 
@@ -77,15 +77,15 @@ public sealed class AggregationHit
 
 **PARAMETERS:**
 
-- `Id` (*object?*) -
+- `Id` (*object?*)
 
     The primary key of the document.
 
-- `Score` (*float*) -
+- `Score` (*float*)
 
     The relevance score of the document.
 
-- `Fields` (*IReadOnlyList\<AggregationHitField\>*) -
+- `Fields` (*IReadOnlyList\<AggregationHitField\>*)
 
     The field values of the document.
 
@@ -104,15 +104,15 @@ public sealed class AggregationHitField
 
 **PARAMETERS:**
 
-- `FieldId` (*long*) -
+- `FieldId` (*long*)
 
     The ID of the field.
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The name of the field.
 
-- `Value` (*object?*) -
+- `Value` (*object?*)
 
     The field value (a `long`, `bool`, `float`, `double`, `string` or `byte[]`).
 

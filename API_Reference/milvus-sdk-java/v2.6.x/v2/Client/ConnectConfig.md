@@ -31,93 +31,93 @@ ConnectConfig.builder()
 
 **BUILDER METHODS:**
 
-- `uri(String uri)` -
+- `uri(String uri)`
 
     **[REQUIRED]**
 
     The server endpoint URI. Accepts `http://host:port` for a local Milvus instance or an HTTPS URL for Zilliz Cloud.
 
-- `token(String token)` -
+- `token(String token)`
 
     API key or `"username:password"` string for authentication. Use this for Zilliz Cloud API keys or as a shorthand for username/password auth. Default: `null`.
 
-- `username(String username)` -
+- `username(String username)`
 
     Username for authentication. Use together with `password()`. Ignored if `token()` is set. Default: `null`.
 
-- `password(String password)` -
+- `password(String password)`
 
     Password for authentication. Use together with `username()`. Default: `null`.
 
-- `dbName(String dbName)` -
+- `dbName(String dbName)`
 
     The default database name to use after connecting. Default: `null` (uses the server default).
 
-- `connectTimeoutMs(long connectTimeoutMs)` -
+- `connectTimeoutMs(long connectTimeoutMs)`
 
     Timeout in milliseconds to wait for the gRPC channel to reach the READY state during connection. Default: `10000`.
 
-- `keepAliveTimeMs(long keepAliveTimeMs)` -
+- `keepAliveTimeMs(long keepAliveTimeMs)`
 
     Interval in milliseconds between keepalive pings sent to the server. Default: `10000`.
 
-- `keepAliveTimeoutMs(long keepAliveTimeoutMs)` -
+- `keepAliveTimeoutMs(long keepAliveTimeoutMs)`
 
     Timeout in milliseconds to wait for a keepalive ping acknowledgement before closing the connection. Default: `5000`.
 
-- `keepAliveWithoutCalls(boolean keepAliveWithoutCalls)` -
+- `keepAliveWithoutCalls(boolean keepAliveWithoutCalls)`
 
     When `true`, keepalive pings are sent even when there are no active RPCs. Default: `true`.
 
-- `rpcDeadlineMs(long rpcDeadlineMs)` -
+- `rpcDeadlineMs(long rpcDeadlineMs)`
 
     Maximum duration in milliseconds allowed for a single RPC call. A value of `0` disables the deadline. Default: `0`.
 
-- `secure(Boolean secure)` -
+- `secure(Boolean secure)`
 
     Enables TLS encryption. When the URI starts with `https`, TLS is always enabled regardless of this setting. Default: `false`.
 
-- `enablePrecheck(boolean enablePrecheck)` -
+- `enablePrecheck(boolean enablePrecheck)`
 
     When `true`, performs a connectivity check before returning the client. Default: `false`.
 
-- `idleTimeoutMs(long idleTimeoutMs)` -
+- `idleTimeoutMs(long idleTimeoutMs)`
 
     Time in milliseconds after which an idle connection is closed. Default: `86400000` (24 hours).
 
-- `clientKeyPath(String clientKeyPath)` -
+- `clientKeyPath(String clientKeyPath)`
 
     Path to the client private key file for mutual TLS (mTLS). Default: `null`.
 
-- `clientPemPath(String clientPemPath)` -
+- `clientPemPath(String clientPemPath)`
 
     Path to the client certificate file for mutual TLS (mTLS). Default: `null`.
 
-- `caPemPath(String caPemPath)` -
+- `caPemPath(String caPemPath)`
 
     Path to the CA certificate file for TLS verification. Default: `null`.
 
-- `serverPemPath(String serverPemPath)` -
+- `serverPemPath(String serverPemPath)`
 
     Path to the server certificate file for one-way TLS. Default: `null`.
 
-- `serverName(String serverName)` -
+- `serverName(String serverName)`
 
     The server name override for TLS certificate verification. Default: `null`.
 
-- `proxyAddress(String proxyAddress)` -
+- `proxyAddress(String proxyAddress)`
 
     HTTP proxy address for the gRPC connection. Default: `null`.
 
-- `sslContext(SSLContext sslContext)` -
+- `sslContext(SSLContext sslContext)`
 
     A custom SSL context for TLS connections.
 
-- `clientRequestId(ThreadLocal<String> clientRequestId)` -
+- `clientRequestId(ThreadLocal<String> clientRequestId)`
 
     The ID of a client request. You can use this parameter to maintain a map of threads, with each thread mapping to a specific request ID.
 
-- `option(Map<String, String> option)` -
+- `option(Map<String, String> option)`
 
     Optional key-value metadata sent to the server during connection initialization.
 

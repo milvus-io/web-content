@@ -13,13 +13,13 @@ hybridts_to_datetime(
 
 **PARAMETERS:**
 
-- **hybridts** (*int*) -
+- **hybridts** (*int*)
 
     **[REQUIRED]**
 
     A hybrid timestamp.
 
-- **tz** (*datetime.timezone*) -
+- **tz** (*datetime.timezone*)
 
     A **datetime.timezone** object.
 

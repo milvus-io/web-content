@@ -25,39 +25,39 @@ delete(DeleteReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionName(String partitionName)` -
+- `partitionName(String partitionName)`
 
     The name of the target partition.
 
-- `filter(String filter)` -
+- `filter(String filter)`
 
     A boolean expression to filter results.
 
-- `ids(List<Object> ids)` -
+- `ids(List<Object> ids)`
 
     A list of primary key values to identify specific entities.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. Available in v2.6.25 or later. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the delete runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the delete explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -69,11 +69,11 @@ delete(DeleteReq.builder()
 
 A **DeleteResp** object contains the number of deleted entities and the operation cost.
 
-- `getDeleteCnt()` (*long*) -
+- `getDeleteCnt()` (*long*)
 
     The number of deleted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The cost of the operation in milliseconds. Available in v2.6.25 or later.
 

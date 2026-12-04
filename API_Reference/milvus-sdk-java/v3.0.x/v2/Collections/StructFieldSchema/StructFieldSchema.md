@@ -30,35 +30,35 @@ CreateCollectionReq.StructFieldSchema.builder()
 
 **BUILDER METHODS:**
 
-- `name(String name)` -
+- `name(String name)`
 
     The name of the struct field.
 
-- `description(String description)` -
+- `description(String description)`
 
     The description of the struct field.
 
-- `fields(List<CreateCollectionReq.FieldSchema> fields)` -
+- `fields(List<CreateCollectionReq.FieldSchema> fields)`
 
     The scalar or vector fields contained in each struct element. See [FieldSchema](../FieldSchema.md).
 
-- `maxCapacity(Integer maxCapacity)` -
+- `maxCapacity(Integer maxCapacity)`
 
     The maximum number of struct elements allowed in each row.
 
-- `nullable(Boolean nullable)` -
+- `nullable(Boolean nullable)`
 
     Whether the struct field can be null.
 
-- `typeParams(Map<String, String> typeParams)` -
+- `typeParams(Map<String, String> typeParams)`
 
     Additional type parameters passed to the server for the struct field.
 
-- `typeParam(String key, String value)` -
+- `typeParam(String key, String value)`
 
     Adds a single type parameter to the struct field.
 
-- `externalField(String externalField)` -
+- `externalField(String externalField)`
 
     The external source field that maps to this struct-array field when the collection is backed by an external source. Only applies when the collection declares an external source.
 

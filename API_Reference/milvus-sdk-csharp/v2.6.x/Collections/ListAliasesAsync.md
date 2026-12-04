@@ -19,11 +19,11 @@ ListAliasesResp result = await client.ListAliasesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string?*) -
+- `CollectionName` (*string?*)
 
     The name of the collection whose aliases to list. When `null`, the aliases of all collections are returned.
 
@@ -44,15 +44,15 @@ ListAliasesResp
 
 **PARAMETERS:**
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the collection whose aliases are listed.
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The database that contains the collection.
 
-- **Aliases** (*IReadOnlyList\<string\>*) -
+- **Aliases** (*IReadOnlyList\<string\>*)
 
     The aliases of the requested collection or collections.
 

@@ -18,13 +18,13 @@ updateReplicateConfiguration(UpdateReplicateConfigurationReq.builder()
 
 **BUILDER METHODS:**
 
-- `replicateConfiguration(ReplicateConfiguration config)` -
+- `replicateConfiguration(ReplicateConfiguration config)`
 
     **[REQUIRED]**
 
     The replication configuration containing cluster definitions and topology.
 
-- `forcePromote(boolean forcePromote)` -
+- `forcePromote(boolean forcePromote)`
 
     Whether to force-promote the local cluster as the primary cluster.
 

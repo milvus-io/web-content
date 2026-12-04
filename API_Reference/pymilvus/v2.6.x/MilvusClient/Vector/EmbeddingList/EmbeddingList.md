@@ -20,7 +20,7 @@ EmbeddingList(
 
 **PARAMETERS:**
 
-- **embeddings** (*Optional[Union[np.ndarray, List[np.ndarray]]]*) -
+- **embeddings** (*Optional[Union[np.ndarray, List[np.ndarray]]]*)
 
     A list of vector embeddings, which can be either of the following types:
 
@@ -30,13 +30,13 @@ EmbeddingList(
 
     - **List[np.ndarray]**, indicating a list of vector embedding arrays
 
-- **dim** (*int*) -
+- **dim** (*int*)
 
     The dimensionality of the vector embeddings that are specified in the **embedding** parameter, for validation purposes. 
 
     If provided, all specified vector embeddings must adhere to the dimensionality restriction.
 
-- **dtype** (*np.dtype, str, [DataType](../../Collections/DataType.md)*) -  
+- **dtype** (*np.dtype, str, [DataType](../../Collections/DataType.md)*)
 
     - **np.dtype**, such as `np.float32`, `np.float16`, or `np.uint8`
 

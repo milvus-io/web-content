@@ -21,7 +21,7 @@ CollectionSchema(
 
 **PARAMETERS:**
 
-- **fields** (*list*) -
+- **fields** (*list*)
 
     **[REQUIRED]**
 
@@ -33,101 +33,101 @@ CollectionSchema(
 
     </div>
 
-- **description** (*string*) -
+- **description** (*string*)
 
     The description of the schema.
 
     If a description is not provided, it will be set to an empty string.
 
-- **struct_fields** (*list[[StructFieldSchema](../StructFieldSchema/StructFieldSchema.md)]* | *None*) -
+- **struct_fields** (*list[[StructFieldSchema](../StructFieldSchema/StructFieldSchema.md)]* | *None*)
 
     A list of **[StructFieldSchema](../StructFieldSchema/StructFieldSchema.md)** objects that define the struct fields of the collection schema.
 
-- **functions** (*list[[Function](../Function/Function.md)]* | *None*) -
+- **functions** (*list[[Function](../Function/Function.md)]* | *None*)
 
     A list of **[Function](../Function/Function.md)** objects that define the functions of the collection schema.
 
-- **external_source** (*str*) -
+- **external_source** (*str*)
 
     The external source URI, which is similar to an AWS S3 object path.
 
-- **external_spec** (*str*) -
+- **external_spec** (*str*)
 
     The external source specifications, which are a set of secondary parameters:
 
-    - **format** (*str*) - 
+    - **format** (*str*)
 
         The format of the target source data files.
 
         Possible values are `parquet`, `vortex`, `lance-table`, `iceberg-table`, and `milvus-table`. For `milvus-table`, set `external_source` to a Milvus snapshot metadata JSON path, for example `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`.
 
-    - **snapshot_id** (*str*) -
+    - **snapshot_id** (*str*)
 
         The ID of an Iceberg table. This applies only when `format` is `iceberg-table`.
 
-    - **extfs** (*string*) -  
+    - **extfs** (*string*)
 
         External file system settings in a stringified JSON structure.
 
         Possible options are as follows:
 
-        - **access_key_id** (*string*) -
+        - **access_key_id** (*string*)
 
             The access key ID of your object storage service.
 
-        - **access_key_val** (*string*) -
+        - **access_key_val** (*string*)
 
             The access key value of your object storage service.
 
-        - **cloud_provider** (*string*) -
+        - **cloud_provider** (*string*)
 
             The cloud provider of your object storage service.
 
-        - **region** (*string*) -
+        - **region** (*string*)
 
             The region of your object storage service.
 
-        - **use_iam** (*string*) -
+        - **use_iam** (*string*)
 
             Whether to use AWS IAM for bucket access authentication. 
 
             Possible values are `"true"` or `"false"`.
 
-        - **iam_endpoint** (*string*) -
+        - **iam_endpoint** (*string*)
 
             The AWS IAM STS endpoint.
 
-        - **use_ssl** (*string*) -
+        - **use_ssl** (*string*)
 
             Whether to use SSL to access your object storage bucket.
 
             Possible values are `"true"` or `"false"`.
 
-        - **use_virtual_host** (*string*) -
+        - **use_virtual_host** (*string*)
 
             Whether to use virtual hosting for bucket access. 
 
             For details, refer to [this article](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html).
 
-        - **storage_type** (*string*) -
+        - **storage_type** (*string*)
 
             The storage type. Possible values is `remote`.
 
-        - **role_arn** (*string*) -
+        - **role_arn** (*string*)
 
             The AWS IAM Role ARN that is obtained from the bucket owner.
 
-        - **external_id** (*string*) -
+        - **external_id** (*string*)
 
             The external ID obtained from the bucket owner.
 
-        - **load_frequency** (*string*) -
+        - **load_frequency** (*string*)
 
             The interval at which Milvus retrieves temporary authentication credentials in seconds.
 
-- **kwargs** -
+- **kwargs**
 
-    - **auto_id** (*bool*) -
+    - **auto_id** (*bool*)
 
         Whether allows the primary field to automatically increment.
 
@@ -135,7 +135,7 @@ CollectionSchema(
 
         This parameter does not apply to external collections.
 
-    - **enable_dynamic_field** (*bool*) -
+    - **enable_dynamic_field** (*bool*)
 
         Whether allows Milvus saves the values of undefined fields in a dynamic field if the data being inserted into the target collection includes fields that are not defined in the collection's schema.
 
@@ -149,7 +149,7 @@ CollectionSchema(
 
         </div>
 
-    - **primary_field** (*str*) -
+    - **primary_field** (*str*)
 
         The name of the primary field.
 
@@ -159,7 +159,7 @@ CollectionSchema(
 
         This parameter does not apply to external collections.
 
-    - **partition_key_field** (*str*) -
+    - **partition_key_field** (*str*)
 
         The name of the field that serves as the partition key.
 
@@ -181,7 +181,7 @@ CollectionSchema(
 
         </div>
 
-    - **partition_key_isolation** (*bool*) -
+    - **partition_key_isolation** (*bool*)
 
         Whether to enable partition key isolation to improve further search performance in scalar filtering on the partition key. For details, refer to [Use Partition Key Isolation](https://milvus.io/docs/use-partition-key.md#Use-Partition-Key-Isolation).
 

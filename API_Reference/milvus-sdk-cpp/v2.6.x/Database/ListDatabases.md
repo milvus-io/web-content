@@ -22,9 +22,9 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListDatabasesResponse carries the list of database names.
 
-- **response** (*ListDatabasesResponse*) -
+- **response** (*ListDatabasesResponse*)
 
-    - **DatabaseNames** (*const std::vector<std::string>&*) -
+    - **DatabaseNames** (*const std::vector<std::string>&*)
 
         Get database names.
 

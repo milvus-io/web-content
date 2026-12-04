@@ -23,15 +23,15 @@ listCollections({
 
     The scope of this operation. Possible values are **All** or **Loaded**.
 
-- **collection_names** (*string[]*) -
+- **collection_names** (*string[]*)
 
     A list of collection names to check. When empty, all collections in the scope defined by **type** are returned.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collections. When omitted, the default database is used.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -54,43 +54,43 @@ This method returns a promise that resolves to a **ShowCollectionsResponse** obj
 
 **PARAMETERS:**
 
-- **data** (*CollectionData[]*) -
+- **data** (*CollectionData[]*)
 A list of collection data objects. Each entry provides the following fields:
 
-    - **name** (*string*) -
+    - **name** (*string*)
 
         The collection name.
 
-    - **id** (*string*) -
+    - **id** (*string*)
 
         The collection ID.
 
-    - **timestamp** (*string*) -
+    - **timestamp** (*string*)
 
         A hybrid timestamp indicating when the collection was created.
 
-    - **loadedPercentage** (*string*) -
+    - **loadedPercentage** (*string*)
 
         The percentage of the collection's data that is loaded.
 
-- **created_timestamps** (*string[]*) -
+- **created_timestamps** (*string[]*)
 A list of hybrid timestamps indicating when each collection was created.
 
-- **created_utc_timestamps** (*string[]*) -
+- **created_utc_timestamps** (*string[]*)
 A list of UTC timestamps indicating when each collection was created.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

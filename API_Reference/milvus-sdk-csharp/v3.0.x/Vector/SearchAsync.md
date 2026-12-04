@@ -24,79 +24,79 @@ SearchResp results = await client.SearchAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to search in.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `VectorFieldName` (*string*) -
+- `VectorFieldName` (*string*)
 
     The name of the vector field to search in.
 
-- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*) -
+- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*)
 
     The query vectors to search for (dense float vectors). Exactly one of `Vectors`, `SparseVectors`, `Float16Vectors`, `BFloat16Vectors`, `BinaryVectors`, `Int8Vectors`, `Texts`, `EmbeddingLists` or `Ids` must be set.
 
-- `SparseVectors` (*IReadOnlyList\<SparseVector\<float\>\>?*) -
+- `SparseVectors` (*IReadOnlyList\<SparseVector\<float\>\>?*)
 
     The sparse query vectors to search for. When set, `Vectors` must be empty. See [SparseVector](SparseVector.md).
 
-- `Float16Vectors` (*IReadOnlyList\<ReadOnlyMemory\<ushort\>\>?*) -
+- `Float16Vectors` (*IReadOnlyList\<ReadOnlyMemory\<ushort\>\>?*)
 
     The float16 query vectors to search for. When set, `Vectors` must be empty.
 
-- `BFloat16Vectors` (*IReadOnlyList\<ReadOnlyMemory\<ushort\>\>?*) -
+- `BFloat16Vectors` (*IReadOnlyList\<ReadOnlyMemory\<ushort\>\>?*)
 
     The bfloat16 query vectors to search for. When set, `Vectors` must be empty.
 
-- `BinaryVectors` (*IReadOnlyList\<ReadOnlyMemory\<byte\>\>?*) -
+- `BinaryVectors` (*IReadOnlyList\<ReadOnlyMemory\<byte\>\>?*)
 
     The binary query vectors to search for (raw bytes). When set, `Vectors` must be empty.
 
-- `Int8Vectors` (*IReadOnlyList\<ReadOnlyMemory\<sbyte\>\>?*) -
+- `Int8Vectors` (*IReadOnlyList\<ReadOnlyMemory\<sbyte\>\>?*)
 
     The int8 query vectors to search for. When set, `Vectors` must be empty.
 
-- `Texts` (*IReadOnlyList\<string\>?*) -
+- `Texts` (*IReadOnlyList\<string\>?*)
 
     The text query strings to search for (embedded-text / BM25 targets). When set, `Vectors` must be empty.
 
-- `EmbeddingLists` (*IReadOnlyList\<EmbeddingList\>?*) -
+- `EmbeddingLists` (*IReadOnlyList\<EmbeddingList\>?*)
 
     The embedding lists to search for, used for Array-of-Struct vector sub-fields (e.g. searching `"clips[vector]"` with a MAX_SIM metric). When set, `VectorFieldName` must name a struct sub-field. See [EmbeddingList](EmbeddingList.md).
 
-- `Ids` (*IReadOnlyList\<object\>?*) -
+- `Ids` (*IReadOnlyList\<object\>?*)
 
     The primary keys to search for, as an alternative to query vectors. When set, `Vectors`, `SparseVectors` and `Float16Vectors` must be empty.
 
-- `MetricType` (*MetricType*) -
+- `MetricType` (*MetricType*)
 
     The metric type used to measure the distance between vectors. See [MetricType](MetricType.md).
 
-- `Limit` (*int*) -
+- `Limit` (*int*)
 
     The maximum number of results to return, also known as `topk`. Must be positive; the server enforces the topK and offset+limit bounds itself (16,384 by default, 1,000,000 for collections with `query_mode=large_topk`).
 
-- `Parameters` (*SearchParameters?*) -
+- `Parameters` (*SearchParameters?*)
 
     The optional search parameters. See [SearchParameters](SearchParameters.md).
 
-- `FunctionChains` (*IReadOnlyList\<FunctionChain\>*) -
+- `FunctionChains` (*IReadOnlyList\<FunctionChain\>*)
 
     Function chains applied to the search results. See [FunctionChain](FunctionChain/FunctionChain.md).
 
-- `SearchAggregation` (*SearchAggregation?*) -
+- `SearchAggregation` (*SearchAggregation?*)
 
     Hierarchical bucket aggregation for the search. See [SearchAggregation](SearchAggregation.md).
 
-- `RlsPrincipal` (*string?*) -
+- `RlsPrincipal` (*string?*)
 
     The row-level security (RLS) principal for the operation. When set, Milvus applies the row policies of the collection to this operation.
 
-- `SkipRls` (*bool?*) -
+- `SkipRls` (*bool?*)
 
     Whether the operation should skip row-level security (RLS) enforcement. When `null`, the server default applies.
 
@@ -133,79 +133,79 @@ SearchResp
 
 **PARAMETERS:**
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the searched collection.
 
-- **FieldsData** (*IReadOnlyList\<FieldData\>*) -
+- **FieldsData** (*IReadOnlyList\<FieldData\>*)
 
     The returned fields data. See [FieldData](FieldData.md).
 
-- **Ids** (*Ids*) -
+- **Ids** (*Ids*)
 
     The IDs of the returned rows. When the server returns no results, this is the default [Ids](Ids.md), whose `LongIds`/`StringIds` are both `null`.
 
-- **NumQueries** (*long*) -
+- **NumQueries** (*long*)
 
     The number of queries executed.
 
-- **Scores** (*IReadOnlyList\<float\>*) -
+- **Scores** (*IReadOnlyList\<float\>*)
 
     The scores of the returned rows.
 
-- **Limit** (*long*) -
+- **Limit** (*long*)
 
     The limit used for the search.
 
-- **Limits** (*IReadOnlyList\<long\>*) -
+- **Limits** (*IReadOnlyList\<long\>*)
 
     The per-query limits.
 
-- **GroupByFieldValue** (*FieldData?*) -
+- **GroupByFieldValue** (*FieldData?*)
 
     The group-by field value for each returned row, populated when the search used `SearchParameters.GroupByField`. This is `null` when the search matched no rows, even if `SearchParameters.GroupByField` was set. See [FieldData](FieldData.md).
 
-- **AllSearchCount** (*long?*) -
+- **AllSearchCount** (*long?*)
 
     The total number of rows matching the search (across all groups), populated when the search used `SearchParameters.GroupByField`. `null` only when the server returned no results.
 
-- **SessionTs** (*ulong*) -
+- **SessionTs** (*ulong*)
 
     The server-side timestamp at which the search was executed, used for session-like operations such as iterators (read-your-writes consistency).
 
-- **Recalls** (*IReadOnlyList\<float\>?*) -
+- **Recalls** (*IReadOnlyList\<float\>?*)
 
     The recall rates reported by the server, when it reports them. This is a flat per-returned-row array; `null` otherwise.
 
-- **Cost** (*long*) -
+- **Cost** (*long*)
 
     The cost of the search in milliseconds, as reported by the server's `report_value` extra info, or 0 when the server does not report a cost.
 
-- **ScannedRemoteBytes** (*long*) -
+- **ScannedRemoteBytes** (*long*)
 
     The number of bytes scanned from remote storage during the search, when reported by the server.
 
-- **ScannedTotalBytes** (*long*) -
+- **ScannedTotalBytes** (*long*)
 
     The total number of bytes scanned during the search, when reported by the server.
 
-- **CacheHitRatio** (*float?*) -
+- **CacheHitRatio** (*float?*)
 
     The cache hit ratio of the search (0–1), when reported by the server. `null` when not reported.
 
-- **SingleResults** (*IReadOnlyList\<SingleResult\>?*) -
+- **SingleResults** (*IReadOnlyList\<SingleResult\>?*)
 
     The per-query-vector results, sliced out of the flat response. One [SingleResult](SingleResult.md) per query vector, each holding that query's top-K scores, primary keys and output fields.
 
-- **HighlightResults** (*IReadOnlyList\<HighlightResult\>?*) -
+- **HighlightResults** (*IReadOnlyList\<HighlightResult\>?*)
 
     The highlight results per field, populated when the search used full-text or hybrid highlighting, one entry per highlighted field. See [HighlightResult](HighlightResult.md). `null` when the server reported none.
 
-- **ElementIndices** (*IReadOnlyList\<long\>?*) -
+- **ElementIndices** (*IReadOnlyList\<long\>?*)
 
     The element indices, populated for matched sub-struct elements when the search operated on array/struct fields. `null` when the server reported none.
 
-- **AggregationBuckets** (*IReadOnlyList\<IReadOnlyList\<AggregationBucket\>\>?*) -
+- **AggregationBuckets** (*IReadOnlyList\<IReadOnlyList\<AggregationBucket\>\>?*)
 
     The bucket-aggregation results, one inner list per query vector, populated when the request used `SearchAggregation`. See [AggregationBucket](AggregationBucket.md).
 

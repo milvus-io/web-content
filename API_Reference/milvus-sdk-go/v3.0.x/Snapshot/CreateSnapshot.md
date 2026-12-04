@@ -18,11 +18,11 @@ err := client.CreateSnapshot(option)
 
 **PARAMETERS:**
 
-- **snapshotName** (*string*) - 
+- **snapshotName** (*string*)
 
     The name of the snapshot to create. This must be unique within the collection.
 
-- **collectionName** (*string*) - 
+- **collectionName** (*string*)
 
     The name of the collection to snapshot.
 

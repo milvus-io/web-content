@@ -17,10 +17,10 @@ await milvusClient.flushAll({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 The name of the database. Optional and deprecated.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 An optional duration of time in milliseconds to allow for the RPC. If it is set to undefined, the client keeps waiting until the server responds or an error occurs. Default is undefined.
 
 **RETURNS:**
@@ -31,42 +31,42 @@ This method returns a promise that resolves to a **FlushAllResponse** object.
 
 **PARAMETERS:**
 
-- **flush_all_ts** (*number*) -
+- **flush_all_ts** (*number*)
 The flush-all timestamp. Deprecated.
 
-- **flush_all_tss** (*Record<string, number>*) -
+- **flush_all_tss** (*Record<string, number>*)
 A record of flush-all timestamps, keyed by cluster.
 
-- **flush_all_msgs** (*Record<string, any>*) -
+- **flush_all_msgs** (*Record<string, any>*)
 A record of flush-all messages, keyed by cluster.
 
-- **cluster_info** (*FlushClusterInfo*) -
+- **cluster_info** (*FlushClusterInfo*)
 The cluster information. Each entry is a **FlushClusterInfo** with the following members.
 
-    - **cluster_id** (*string*) -
+    - **cluster_id** (*string*)
 
         The ID of the cluster.
 
-    - **cchannel** (*string*) -
+    - **cchannel** (*string*)
 
         The channel through which the flush-all request was delivered.
 
-    - **pchannels** (*string[]*) -
+    - **pchannels** (*string[]*)
 
         The physical channels flushed for the cluster.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -39,7 +39,7 @@ HasCollectionResponse
 
 **METHODS:**
 
-- `exists()` (*bool*) -
+- `exists()` (*bool*)
 
     Whether the collection exists.
 

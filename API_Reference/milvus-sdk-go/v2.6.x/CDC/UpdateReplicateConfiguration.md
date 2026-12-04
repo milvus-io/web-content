@@ -24,9 +24,17 @@ err := cli.UpdateReplicateConfiguration(ctx, req)
 
     The replicate configuration request. Build it with `milvusclient.NewReplicateConfigurationBuilder()`, which exposes the following methods:
 
-    - `WithCluster(cluster *commonpb.MilvusCluster)` - Adds a cluster configuration. Use `milvusclient.NewMilvusClusterBuilder(clusterID)` to create a `MilvusCluster` with `WithURI`, `WithToken`, and `WithPchannels`.
-    - `WithTopology(sourceClusterID, targetClusterID string)` - Adds a cross-cluster replication topology.
-    - `WithForcePromote()` - Enables force promote for failover scenarios.
+    - `WithCluster(cluster *commonpb.MilvusCluster)`
+
+        Adds a cluster configuration. Use `milvusclient.NewMilvusClusterBuilder(clusterID)` to create a `MilvusCluster` with `WithURI`, `WithToken`, and `WithPchannels`.
+
+    - `WithTopology(sourceClusterID, targetClusterID string)`
+
+        Adds a cross-cluster replication topology.
+
+    - `WithForcePromote()`
+
+        Enables force promote for failover scenarios.
 
 - **opts** (*...grpc.CallOption*)
 

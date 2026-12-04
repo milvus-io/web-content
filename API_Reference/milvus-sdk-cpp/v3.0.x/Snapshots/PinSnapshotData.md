@@ -56,9 +56,9 @@ auto request = milvus::PinSnapshotDataRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The pin ID is carried in the response object.
 
-- **response** (*PinSnapshotDataResponse*) -
+- **response** (*PinSnapshotDataResponse*)
 
-    - **PinID** (*int64_t*) -
+    - **PinID** (*int64_t*)
 
         Get the pin identifier of the pinned data.
 

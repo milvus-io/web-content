@@ -30,14 +30,14 @@ rename_collection(
 
 **PARAMETERS:**
 
-- **old_collection_name** (*str*) -
+- **old_collection_name** (*str*)
 
     **[REQUIRED]**
     The original name of the target collection.
 
     Setting this to a non-existing collection results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **new_collection_name** (*str*) -
+- **new_collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -45,7 +45,7 @@ rename_collection(
 
     Setting this to the value of **old_collection_name** results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **new_db_name** (*str*) -
+- **new_db_name** (*str*)
 
     The name of the database to which the collection belongs after this operation.
 
@@ -53,7 +53,7 @@ rename_collection(
 
     Setting this to a non-existing database results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

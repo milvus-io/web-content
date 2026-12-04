@@ -20,11 +20,11 @@ await client.RemovePrivilegesFromGroupAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `GroupName` (*string*) -
+- `GroupName` (*string*)
 
     The name of the privilege group.
 
-- `Privileges` (*IReadOnlyList\<string\>*) -
+- `Privileges` (*IReadOnlyList\<string\>*)
 
     The privileges to remove from the group.
 

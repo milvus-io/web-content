@@ -19,39 +19,39 @@ public sealed class RestoreSnapshotJobInfo
 
 **PARAMETERS:**
 
-- `JobId` (*long*) -
+- `JobId` (*long*)
 
     The ID of the restore job.
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot being restored.
 
-- `DbName` (*string*) -
+- `DbName` (*string*)
 
     The database being restored into.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The collection being restored into.
 
-- `State` (*RestoreSnapshotState*) -
+- `State` (*RestoreSnapshotState*)
 
     The current state of the restore job.
 
-- `Progress` (*int*) -
+- `Progress` (*int*)
 
     The progress percentage of the restore job (0-100).
 
-- `Reason` (*string*) -
+- `Reason` (*string*)
 
     The reason for failure, when the job failed.
 
-- `StartTime` (*ulong*) -
+- `StartTime` (*ulong*)
 
     The start timestamp of the restore job, in milliseconds.
 
-- `TimeCost` (*ulong*) -
+- `TimeCost` (*ulong*)
 
     The time cost of the restore job, in milliseconds.
 

@@ -19,11 +19,11 @@ ListRLSPrincipalsResp result = await client.ListRLSPrincipalsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to list the RLS principals of.
 
@@ -35,7 +35,7 @@ ListRLSPrincipalsResp result = await client.ListRLSPrincipalsAsync(request);
 
 A **ListRLSPrincipalsResp** object.
 
-- **PrincipalNames** (*IReadOnlyList\<string\>*) -
+- **PrincipalNames** (*IReadOnlyList\<string\>*)
 
     The names of the RLS principals configured on the collection.
 

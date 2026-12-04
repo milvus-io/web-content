@@ -15,25 +15,25 @@ public sealed class EmbeddingList
 
 **PARAMETERS:**
 
-- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*) -
+- `Vectors` (*IReadOnlyList\<ReadOnlyMemory\<float\>\>*)
 
     The vectors in the list.
 
-- `Count` (*int*) -
+- `Count` (*int*)
 
     The number of vectors in the list.
 
 **METHODS:**
 
-- `EmbeddingList()` (*constructor*) -
+- `EmbeddingList()` (*constructor*)
 
     Creates an empty embedding list.
 
-- `EmbeddingList(IEnumerable<ReadOnlyMemory<float>> vectors)` (*constructor*) -
+- `EmbeddingList(IEnumerable<ReadOnlyMemory<float>> vectors)` (*constructor*)
 
     Creates an embedding list from the given vectors.
 
-- `Add(ReadOnlyMemory<float> vector)` -
+- `Add(ReadOnlyMemory<float> vector)`
 
     Adds a vector to the list and returns this instance.
 

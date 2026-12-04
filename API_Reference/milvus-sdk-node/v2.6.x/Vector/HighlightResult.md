@@ -8,7 +8,7 @@ export type HighlightResult = Record<string, HighlightData>;
 
 **FIELDS:**
 
-- **&lt;field&gt;** (*[HighlightData](#highlightdata)*) -
+- **&lt;field&gt;** (*[HighlightData](#highlightdata)*)
 
     The highlight data for the named field.
 
@@ -25,11 +25,11 @@ export interface HighlightData {
 
 **FIELDS:**
 
-- **fragments** (*string[]*) -
+- **fragments** (*string[]*)
 
     The matched fragments for the field.
 
-- **scores** (*number[]*) -
+- **scores** (*number[]*)
 
     The scores of the matched fragments.
 

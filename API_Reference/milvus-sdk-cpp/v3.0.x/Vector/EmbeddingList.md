@@ -48,7 +48,7 @@ EmbeddingList list;
 
     Appends one float16 vector. The float-vector overload converts values to float16.
 
-- `Status AddFloat16Vector(const std::vector<float>& vector)` — auto-converts float to float16
+- `Status AddFloat16Vector(const std::vector<float>& vector)`
 
     Appends one float16 vector. The float-vector overload converts values to float16.
 
@@ -56,7 +56,7 @@ EmbeddingList list;
 
     Appends one bfloat16 vector. The float-vector overload converts values to bfloat16.
 
-- `Status AddBFloat16Vector(const std::vector<float>& vector)` — auto-converts float to bfloat16
+- `Status AddBFloat16Vector(const std::vector<float>& vector)`
 
     Appends one bfloat16 vector. The float-vector overload converts values to bfloat16.
 
@@ -64,7 +64,7 @@ EmbeddingList list;
 
     Appends one dense int8 vector.
 
-- `Status AddEmbeddedText(const std::string& text)` — for BM25 text-embedding
+- `Status AddEmbeddedText(const std::string& text)`
 
     Appends text for a supported text-embedding function such as BM25.
 
@@ -94,7 +94,7 @@ EmbeddingList list;
 
     Replaces the current list with float16 vectors; float input is converted when applicable.
 
-- `Status SetFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — auto-converts
+- `Status SetFloat16Vectors(const std::vector<std::vector<float>>& vectors)`
 
     Replaces the current list with float16 vectors; float input is converted when applicable.
 
@@ -102,7 +102,7 @@ EmbeddingList list;
 
     Replaces the current list with bfloat16 vectors; float input is converted when applicable.
 
-- `Status SetBFloat16Vectors(const std::vector<std::vector<float>>& vectors)` — auto-converts
+- `Status SetBFloat16Vectors(const std::vector<std::vector<float>>& vectors)`
 
     Replaces the current list with bfloat16 vectors; float input is converted when applicable.
 
@@ -110,7 +110,7 @@ EmbeddingList list;
 
     Replaces the current list with dense int8 vectors.
 
-- `Status SetEmbeddedTexts(std::vector<std::string>&& texts)` — for BM25 text-embedding
+- `Status SetEmbeddedTexts(std::vector<std::string>&& texts)`
 
     Replaces the current list with text input for a supported embedding function.
 

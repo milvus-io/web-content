@@ -22,17 +22,17 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The list of registered file resources is carried in the response object.
 
-- **response** (*ListFileResourcesResponse*) -
+- **response** (*ListFileResourcesResponse*)
 
-    - **Resources** (*const std::vector<FileResourceInfo>&*) -
+    - **Resources** (*const std::vector<FileResourceInfo>&*)
 
         Get the file resources. Each entry is a `FileResourceInfo` with the following members.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Name of the resource.
 
-        - **Path** (*const std::string&*) -
+        - **Path** (*const std::string&*)
 
             File path of the resource.
 

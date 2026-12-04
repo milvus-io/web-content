@@ -18,11 +18,11 @@ listRowPolicies(ListRowPoliciesReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
@@ -36,39 +36,39 @@ listRowPolicies(ListRowPoliciesReq.builder()
 
 A **ListRowPoliciesResp** object that contains the collection name and its row policy definitions.
 
-- `getDbName()` (*String*) -
+- `getDbName()` (*String*)
 
     The name of the database holding the collection.
 
-- `getCollectionName()` (*String*) -
+- `getCollectionName()` (*String*)
 
     The name of the collection the policies belong to.
 
-- `getPolicies()` (*List\<RowPolicyInfo\>*) -
+- `getPolicies()` (*List\<RowPolicyInfo\>*)
 
     The row policy definitions. Each **RowPolicyInfo** has the following getters:
 
-    - `getPolicyName()` (*String*) -
+    - `getPolicyName()` (*String*)
 
         The name of the row policy.
 
-    - `getPolicyType()` (*RowPolicyType*) -
+    - `getPolicyType()` (*RowPolicyType*)
 
         The type of the row policy: permissive or restrictive. See [RowPolicyType](RowPolicyType.md).
 
-    - `getActions()` (*List\<RowPolicyAction\>*) -
+    - `getActions()` (*List\<RowPolicyAction\>*)
 
         The actions governed by the policy. See [RowPolicyAction](RowPolicyAction.md).
 
-    - `getUsingExpr()` (*String*) -
+    - `getUsingExpr()` (*String*)
 
         The expression used to filter the rows visible to a principal.
 
-    - `getCheckExpr()` (*String*) -
+    - `getCheckExpr()` (*String*)
 
         The expression used to validate the rows written by a principal.
 
-    - `getDescription()` (*String*) -
+    - `getDescription()` (*String*)
 
         The policy description.
 

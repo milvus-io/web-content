@@ -14,7 +14,7 @@ useDatabase(String dbName)
 
 **PARAMETERS:**
 
-- **dbName** (*String*) -
+- **dbName** (*String*)
 
     The name of the target database.
 

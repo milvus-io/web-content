@@ -25,10 +25,10 @@ resp, err := bulkwriter.ListImportJobs(ctx, option)
 
 **PARAMETERS:**
 
-- **ctx** (*context.Context*) -
+- **ctx** (*context.Context*)
 The context for cancellation and deadlines. The HTTP request inherits this context, so canceling it aborts the in-flight call.
 
-- **option** (*ListImportJobsOption*) -
+- **option** (*ListImportJobsOption*)
 The list option created with `NewListImportJobsOption()`. Defaults to `CurrentPage: 1, PageSize: 10` if not modified by `WithCurrentPage()` or `WithPageSize()`. Required.
 
 ```go
@@ -42,22 +42,22 @@ type ListImportJobsOption struct {
 }
 ```
 
-- **URL** (*string*) -
+- **URL** (*string*)
 The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the function appends `/v2/vectordb/jobs/import/list` automatically.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 The name of the collection whose import jobs should be listed. Required.
 
-- **ClusterID** (*string*) -
+- **ClusterID** (*string*)
 The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
 
-- **APIKey** (*string*) -
+- **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
 
-- **PageSize** (*int*) -
+- **PageSize** (*int*)
 The number of jobs to return per page. Default is `10`. Use `WithPageSize()` to override.
 
-- **CurrentPage** (*int*) -
+- **CurrentPage** (*int*)
 The page index, starting from `1`. Default is `1`. Use `WithCurrentPage()` to override.
 
 **BUILDER METHODS:**
@@ -106,30 +106,30 @@ type ImportJobRecord struct {
 
 **PARAMETERS:**
 
-- **Status** (*int*) -
+- **Status** (*int*)
 Inherited from `ResponseBase`. A value of `0` indicates success.
 
-- **Message** (*string*) -
+- **Message** (*string*)
 Inherited from `ResponseBase`. Error description when `Status` is non-zero.
 
-- **Data.Records** (*[]\*ImportJobRecord*) -
+- **Data.Records** (*[]\*ImportJobRecord*)
 The slice of job records returned for the current page. May be empty when no jobs match the filter.
 
 **ImportJobRecord fields:**
 
-- **JobID** (*string*) -
+- **JobID** (*string*)
 The unique identifier of the import job.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 The collection the job targets.
 
-- **State** (*string*) -
+- **State** (*string*)
 The current job state. Common values include `Pending`, `Importing`, `Completed`, and `Failed`.
 
-- **Progress** (*int64*) -
+- **Progress** (*int64*)
 The completion percentage in the range `[0, 100]`.
 
-- **Reason** (*string*) -
+- **Reason** (*string*)
 Failure reason when `State == "Failed"`; empty otherwise.
 
 **ERROR HANDLING:**

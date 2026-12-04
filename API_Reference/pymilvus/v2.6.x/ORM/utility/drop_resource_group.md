@@ -22,13 +22,13 @@ drop_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
     The name of the resource group to drop.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

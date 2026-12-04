@@ -19,21 +19,21 @@ await milvusClient.updateReplicateConfiguration({
 
 **PARAMETERS:**
 
-- **clusters** (*ReplicateCluster[]*) -
+- **clusters** (*ReplicateCluster[]*)
 
     **[REQUIRED]**
 
     Cluster connection and channel configuration used by replication. See [ReplicateCluster](ReplicateCluster.md).
 
-- **cross_cluster_topology** (*CrossClusterTopology[]*) -
+- **cross_cluster_topology** (*CrossClusterTopology[]*)
 
     Replication links between source and target clusters. See [CrossClusterTopology](CrossClusterTopology.md).
 
-- **force_promote** (*boolean*) -
+- **force_promote** (*boolean*)
 
     Whether to force promote the current cluster as primary.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     Optional RPC timeout in milliseconds.
 

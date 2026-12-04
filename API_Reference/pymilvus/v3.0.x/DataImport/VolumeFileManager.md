@@ -22,25 +22,25 @@ manager = VolumeFileManager(
 
 **PARAMETERS:**
 
-- **cloud_endpoint** (*str*) -
+- **cloud_endpoint** (*str*)
 
     **[REQUIRED]**
 
     The fixed cloud endpoint URL. For international regions, use `https://api.cloud.zilliz.com`; for regions in China, use `https://api.cloud.zilliz.com.cn`.
 
-- **api_key** (*str*) -
+- **api_key** (*str*)
 
     **[REQUIRED]**
 
     The API key associated with your organization.
 
-- **volume_name** (*str*) -
+- **volume_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the volume.
 
-- **connect_type** (*ConnectType*) -
+- **connect_type** (*ConnectType*)
 
     The connection type used to access the volume.
 
@@ -56,49 +56,49 @@ A **VolumeFileManager** object.
 
 ## Methods
 
-- **upload_file_to_volume()** -
+- **upload_file_to_volume()**
 
     Uploads a local file or directory to the volume using paginated existence checks.
 
     **PARAMETERS:**
 
-    - **source_file_path** (*str*) -
+    - **source_file_path** (*str*)
 
         **[REQUIRED]**
 
         The path of the local file or directory to upload.
 
-    - **target_volume_path** (*str*) -
+    - **target_volume_path** (*str*)
 
         **[REQUIRED]**
 
         The target path in the volume. Paths containing a `..` segment are rejected.
 
-    - **upload_concurrency** (*int*) -
+    - **upload_concurrency** (*int*)
 
         The maximum number of files uploaded at the same time. The value defaults to **5**.
 
-    - **max_retries** (*int*) -
+    - **max_retries** (*int*)
 
         The number of additional attempts on retryable failures. A value of **0** disables retry. The value defaults to **5**.
 
-    - **retry_interval** (*float*) -
+    - **retry_interval** (*float*)
 
         The number of seconds to wait between retries. The value defaults to **5.0**.
 
-    - **progress_callback** (*Callable[[UploadProgress], None]*) -
+    - **progress_callback** (*Callable[[UploadProgress], None]*)
 
         An optional callback that receives throttled [UploadProgress](UploadProgress.md) snapshots during the upload. The value defaults to **None**.
 
-    - **part_size** (*int*) -
+    - **part_size** (*int*)
 
         The multipart upload part size in bytes. A value of **0** selects the part size automatically. The value defaults to **0**.
 
-    - **upload_policy** (*[UploadPolicy](UploadPolicy.md)*) -
+    - **upload_policy** (*[UploadPolicy](UploadPolicy.md)*)
 
         The policy used to decide whether a target object can be skipped. The value defaults to **UploadPolicy.SKIP_IF_SAME_SIZE**.
 
-    - **temporary_directory** (*str*) -
+    - **temporary_directory** (*str*)
 
         The directory used for temporary upload manifests. The value defaults to **None**, which uses the system temporary directory.
 

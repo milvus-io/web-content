@@ -54,7 +54,7 @@ compact(CompactReq.builder()
 
 A **CompactResp** object that contains a compaction ID.
 
-- `getCompactionID()` (*Long*) -
+- `getCompactionID()` (*Long*)
 
     The ID of the compaction.
 

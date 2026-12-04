@@ -20,15 +20,15 @@ await client.DropSnapshotAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot to drop.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the snapshot belongs to.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 

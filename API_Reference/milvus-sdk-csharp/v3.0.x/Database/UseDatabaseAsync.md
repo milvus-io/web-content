@@ -19,7 +19,7 @@ await client.UseDatabaseAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database to switch to.
 

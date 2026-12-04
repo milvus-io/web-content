@@ -21,71 +21,71 @@ BulkImportResp response = await bulkImport.BulkImportAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The database to import into. Defaults to `"default"`.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The target collection name.
 
-- `PartitionName` (*string?*) -
+- `PartitionName` (*string?*)
 
     An optional partition to import into.
 
-- `Files` (*IReadOnlyList\<IReadOnlyList\<string\>\>*) -
+- `Files` (*IReadOnlyList\<IReadOnlyList\<string\>\>*)
 
     The data files to import, grouped: each inner list is one file group. Open-source Milvus only uses this import mode, and exactly one import source (`Files`, object URLs, or a volume) must be set.
 
-- `ClusterId` (*string?*) -
+- `ClusterId` (*string?*)
 
     The cloud deployment target (Zilliz Cloud only).
 
-- `ProjectId` (*string?*) -
+- `ProjectId` (*string?*)
 
     The cloud project ID (Zilliz Cloud only).
 
-- `RegionId` (*string?*) -
+- `RegionId` (*string?*)
 
     The cloud region ID (Zilliz Cloud only).
 
-- `ObjectUrl` (*string?*) -
+- `ObjectUrl` (*string?*)
 
     A singular object URL (Zilliz Cloud only; deprecated, prefer `ObjectUrls`).
 
-- `ObjectUrls` (*IReadOnlyList\<IReadOnlyList\<string\>\>*) -
+- `ObjectUrls` (*IReadOnlyList\<IReadOnlyList\<string\>\>*)
 
     The object URLs to import, grouped (Zilliz Cloud only).
 
-- `AccessKey` (*string?*) -
+- `AccessKey` (*string?*)
 
     The access key for object-URL import mode (Zilliz Cloud only).
 
-- `SecretKey` (*string?*) -
+- `SecretKey` (*string?*)
 
     The secret key for object-URL import mode (Zilliz Cloud only).
 
-- `Token` (*string?*) -
+- `Token` (*string?*)
 
     The token for object-URL import mode (Zilliz Cloud only).
 
-- `VolumeName` (*string?*) -
+- `VolumeName` (*string?*)
 
     The volume name for volume import mode (Zilliz Cloud only).
 
-- `DataPaths` (*IReadOnlyList\<IReadOnlyList\<string\>\>*) -
+- `DataPaths` (*IReadOnlyList\<IReadOnlyList\<string\>\>*)
 
     The data paths for volume import mode (Zilliz Cloud only; requires `VolumeName`).
 
-- `Options` (*IDictionary\<string, string\>*) -
+- `Options` (*IDictionary\<string, string\>*)
 
     The import options, e.g. `["format"] = "json"`. Entries are added via the collection-initializer syntax `Options = { ... }`.
 
-- `RlsPrincipal` (*string?*) -
+- `RlsPrincipal` (*string?*)
 
     The row-level security (RLS) principal for the import operation.
 
-- `SkipRls` (*bool?*) -
+- `SkipRls` (*bool?*)
 
     Whether the import operation should skip row-level security (RLS) enforcement. When `null`, the server default applies.
 

@@ -22,13 +22,13 @@ create_database(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database to be created.
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 
@@ -36,11 +36,11 @@ create_database(
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **properties** (*dict*) -
+    - **properties** (*dict*)
 
         Database properties. The value defaults to **None**. You can use this to configure the database replica number with the `database.replica.number` key.
 

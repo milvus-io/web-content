@@ -14,19 +14,19 @@ public abstract class FunctionReranker<T> : IReranker where T : FunctionReranker
 
 **PARAMETERS:**
 
-- `Type` (*FunctionType*) -
+- `Type` (*FunctionType*)
 
     The function type (always `FunctionType.Rerank` for rerankers). See [FunctionType](../../Collections/FunctionType.md).
 
-- `RerankerName` (*string*) -
+- `RerankerName` (*string*)
 
     The rerank strategy name (`"boost"` / `"decay"` / `"model"`) the server identifies the function by.
 
-- `Params` (*IDictionary\<string, string\>*) -
+- `Params` (*IDictionary\<string, string\>*)
 
     The rerank function's parameters (boost/decay/model settings).
 
-- `InputFieldNames` (*IList\<string\>*) -
+- `InputFieldNames` (*IList\<string\>*)
 
     The input field names the rerank function operates on; decay/model require one.
 

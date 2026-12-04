@@ -19,11 +19,11 @@ ListPartitionsResp response = await client.ListPartitionsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to list the partitions of.
 
@@ -46,23 +46,23 @@ ListPartitionsResp
 
 **PARAMETERS:**
 
-- **PartitionNames** (*IReadOnlyList\<string\>*) -
+- **PartitionNames** (*IReadOnlyList\<string\>*)
 
     The names of the partitions in the collection.
 
-- **PartitionIds** (*IReadOnlyList\<long\>*) -
+- **PartitionIds** (*IReadOnlyList\<long\>*)
 
     The IDs of the partitions in the collection.
 
-- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*) -
+- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*)
 
     The hybrid timestamps at which the partitions were created, aligned with `PartitionNames`.
 
-- **CreatedUtcTimestamps** (*IReadOnlyList\<ulong\>*) -
+- **CreatedUtcTimestamps** (*IReadOnlyList\<ulong\>*)
 
     The UTC timestamps at which the partitions were created, aligned with `PartitionNames`.
 
-- **InMemoryPercentages** (*IReadOnlyList\<long\>*) -
+- **InMemoryPercentages** (*IReadOnlyList\<long\>*)
 
     The percentage of each partition loaded into memory, aligned with `PartitionNames`.
 

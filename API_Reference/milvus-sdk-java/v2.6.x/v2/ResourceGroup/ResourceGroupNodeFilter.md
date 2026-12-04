@@ -14,7 +14,7 @@ class io.milvus.common.resourcegroup.ResourceGroupNodeFilter
 
 **METHODS:**
 
-- `getNodeLabels()` (*Map\<String, String\>*) -
+- `getNodeLabels()` (*Map\<String, String\>*)
 
     The node labels as a key-value map.
 

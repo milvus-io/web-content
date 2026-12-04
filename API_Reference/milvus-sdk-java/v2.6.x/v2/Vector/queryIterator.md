@@ -30,63 +30,63 @@ queryIterator(QueryIteratorReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `outputFields(List<String> outputFields)` -
+- `outputFields(List<String> outputFields)`
 
     A list of field names to include in the output.
 
-- `expr(String expr)` -
+- `expr(String expr)`
 
     A boolean expression to filter results.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `offset(long offset)` -
+- `offset(long offset)`
 
     The number of results to skip before returning.
 
-- `limit(long limit)` -
+- `limit(long limit)`
 
     The maximum number of results to return.
 
-- `ignoreGrowing(boolean ignoreGrowing)` -
+- `ignoreGrowing(boolean ignoreGrowing)`
 
     Whether to ignore growing segments during the operation.
 
-- `timezone(String timezone)` -
+- `timezone(String timezone)`
 
     The timezone string for time-related filters.
 
-- `batchSize(long batchSize)` -
+- `batchSize(long batchSize)`
 
     The batch size for iterator operations.
 
-- `reduceStopForBest(boolean reduceStopForBest)` -
+- `reduceStopForBest(boolean reduceStopForBest)`
 
     Whether to stop iteration when the best result is found. Defaults to `true` in v2.6.25 or later; in earlier versions it defaults to `false`.
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the query iterator runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the query iterator explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -96,19 +96,27 @@ queryIterator(QueryIteratorReq.builder()
 
 A **QueryIterator** object to iterate query results, which offers the following methods:
 
-- `next()` (*List<QueryResultsWrapper.RowRecord>*) -
+- `next()` (*List<QueryResultsWrapper.RowRecord>*)
 
     Returns the next batch of query results, or an empty list when iteration is complete. Each **RowRecord** has the following methods:
 
-    - `getFieldValues()` (*Map<String, Object>*) - All field values of the record, keyed by field name.
+    - `getFieldValues()` (*Map<String, Object>*)
 
-    - `put(String keyName, Object obj)` (*boolean*) - Puts a field value into the record if the key is not already present. Returns `true` if the value was inserted, or `false` if the key already exists.
+        All field values of the record, keyed by field name.
 
-    - `get(String keyName)` (*Object*) - Gets the value of a field or a dynamic-field key. Throws `ParamException` if the key does not exist.
+    - `put(String keyName, Object obj)` (*boolean*)
 
-    - `contains(String keyName)` (*boolean*) - Tests whether a field or dynamic-field key exists in the record.
+        Puts a field value into the record if the key is not already present. Returns `true` if the value was inserted, or `false` if the key already exists.
 
-- `close()` (*void*) -
+    - `get(String keyName)` (*Object*)
+
+        Gets the value of a field or a dynamic-field key. Throws `ParamException` if the key does not exist.
+
+    - `contains(String keyName)` (*boolean*)
+
+        Tests whether a field or dynamic-field key exists in the record.
+
+- `close()` (*void*)
 
     Closes the iterator and releases the underlying resources.
 

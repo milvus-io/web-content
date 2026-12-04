@@ -16,7 +16,7 @@ rename_collection(
 
 **PARAMETERS:**
 
-- **old_name** (*str*) -
+- **old_name** (*str*)
 
     **[REQUIRED]**
 
@@ -24,7 +24,7 @@ rename_collection(
 
     Setting this to a non-existing collection results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **new_name** (*str*) -
+- **new_name** (*str*)
 
     **[REQUIRED]**
 
@@ -32,11 +32,11 @@ rename_collection(
 
     Setting this to the value of **old_name** results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **target_db** (*Optional[str]*) -
+- **target_db** (*Optional[str]*)
 
     The name of the target database to which the collection will be moved. Defaults to an empty string, which means the collection stays in the current database.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

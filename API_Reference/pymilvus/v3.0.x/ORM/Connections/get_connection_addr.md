@@ -18,7 +18,7 @@ get_connection_addr(alias: str)
 
 **PARAMETERS:**
 
-- **alias** (*string*) -
+- **alias** (*string*)
 
     **[REQUIRED]**
 

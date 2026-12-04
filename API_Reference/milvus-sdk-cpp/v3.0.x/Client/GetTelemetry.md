@@ -88,23 +88,23 @@ The telemetry manager reports client metrics and heartbeats and handles server-p
 
     Returns the most recent recorded errors, oldest first. Each entry is a `TelemetryError` with the following members.
 
-    - **timestamp** (*int64_t*) -
+    - **timestamp** (*int64_t*)
 
         Timestamp when the error occurred.
 
-    - **operation** (*std::string*) -
+    - **operation** (*std::string*)
 
         Operation name that produced the error.
 
-    - **error_message** (*std::string*) -
+    - **error_message** (*std::string*)
 
         Error message.
 
-    - **collection** (*std::string*) -
+    - **collection** (*std::string*)
 
         Target collection, empty when not applicable.
 
-    - **request_id** (*std::string*) -
+    - **request_id** (*std::string*)
 
         Client request ID of the failing call, empty when not available.
 
@@ -112,51 +112,51 @@ The telemetry manager reports client metrics and heartbeats and handles server-p
 
     Returns the telemetry windows available for the current configuration window. Each entry is a `TelemetrySnapshot` with the following members.
 
-    - **timestamp** (*int64_t*) -
+    - **timestamp** (*int64_t*)
 
         Start timestamp of the window.
 
-    - **end_time** (*int64_t*) -
+    - **end_time** (*int64_t*)
 
         End timestamp of the window.
 
-    - **metrics** (*std::vector<TelemetryOperationMetrics>*) -
+    - **metrics** (*std::vector<TelemetryOperationMetrics>*)
 
         Per-operation metrics within this window. Each entry is a `TelemetryOperationMetrics` with the following members.
 
-        - **operation** (*std::string*) -
+        - **operation** (*std::string*)
 
             Operation name, for example `Insert` or `Search`.
 
-        - **global** (*TelemetryMetric*) -
+        - **global** (*TelemetryMetric*)
 
             Metrics aggregated across all collections. A `TelemetryMetric` has the following members.
 
-            - **request_count** (*int64_t*) -
+            - **request_count** (*int64_t*)
 
                 Number of RPC attempts issued.
 
-            - **success_count** (*int64_t*) -
+            - **success_count** (*int64_t*)
 
                 Number of RPC attempts that succeeded.
 
-            - **error_count** (*int64_t*) -
+            - **error_count** (*int64_t*)
 
                 Number of RPC attempts that failed.
 
-            - **avg_latency_ms** (*double*) -
+            - **avg_latency_ms** (*double*)
 
                 Average latency in milliseconds.
 
-            - **p99_latency_ms** (*double*) -
+            - **p99_latency_ms** (*double*)
 
                 P99 latency in milliseconds.
 
-            - **max_latency_ms** (*double*) -
+            - **max_latency_ms** (*double*)
 
                 Maximum latency in milliseconds.
 
-        - **collection_metrics** (*std::unordered_map<std::string, TelemetryMetric>*) -
+        - **collection_metrics** (*std::unordered_map<std::string, TelemetryMetric>*)
 
             Metrics aggregated per collection name, each value a `TelemetryMetric` with the members listed above.
 
@@ -164,19 +164,19 @@ The telemetry manager reports client metrics and heartbeats and handles server-p
 
     Returns command replies not yet delivered back to the server. Each entry is a `TelemetryCommandReply` with the following members.
 
-    - **command_id** (*std::string*) -
+    - **command_id** (*std::string*)
 
         Identifier of the command being replied to.
 
-    - **success** (*bool*) -
+    - **success** (*bool*)
 
         Whether the command was handled successfully.
 
-    - **error_message** (*std::string*) -
+    - **error_message** (*std::string*)
 
         Error message when the command failed.
 
-    - **payload** (*std::string*) -
+    - **payload** (*std::string*)
 
         Reply payload as a JSON string.
 
@@ -184,27 +184,27 @@ The telemetry manager reports client metrics and heartbeats and handles server-p
 
     Processes server-pushed commands and generates replies. Each `TelemetryCommand` has the following members.
 
-    - **command_id** (*std::string*) -
+    - **command_id** (*std::string*)
 
         Unique command identifier.
 
-    - **command_type** (*std::string*) -
+    - **command_type** (*std::string*)
 
         Command type, for example `push_config` or `get_config`.
 
-    - **payload** (*std::string*) -
+    - **payload** (*std::string*)
 
         Command payload as a JSON string.
 
-    - **create_time** (*int64_t*) -
+    - **create_time** (*int64_t*)
 
         Creation timestamp of the command.
 
-    - **persistent** (*bool*) -
+    - **persistent** (*bool*)
 
         Whether the command must survive a client reconnect.
 
-    - **target_scope** (*std::string*) -
+    - **target_scope** (*std::string*)
 
         Scope the command targets, for example `config` or `collections`.
 

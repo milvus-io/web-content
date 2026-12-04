@@ -38,9 +38,9 @@ auto request = milvus::ListSnapshotsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The snapshot names are carried in the response object.
 
-- **response** (*ListSnapshotsResponse*) -
+- **response** (*ListSnapshotsResponse*)
 
-    - **Snapshots** (*const std::vector<std::string>&*) -
+    - **Snapshots** (*const std::vector<std::string>&*)
 
         Get the snapshot names.
 

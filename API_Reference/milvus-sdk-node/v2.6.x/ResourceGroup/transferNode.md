@@ -19,25 +19,25 @@ await milvusClient.transferNode({
 
 **PARAMETERS:**
 
-- **source_resource_group** (*string*) -
+- **source_resource_group** (*string*)
 
     **[REQUIRED]**
 
     The name of the source resource group.
 
-- **target_resource_group** (*string*) -
+- **target_resource_group** (*string*)
 
     **[REQUIRED]**
 
     The name of the target resource group.
 
-- **num_node** (*number*) -
+- **num_node** (*number*)
 
     **[REQUIRED]**
 
     The number of nodes to transfer.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -57,15 +57,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-- **reason** (*string*) -
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

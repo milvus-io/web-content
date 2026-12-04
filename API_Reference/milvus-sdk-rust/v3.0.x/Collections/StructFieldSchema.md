@@ -38,16 +38,45 @@ pub struct StructFieldSchema
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` / `set_name(value)` / `get_name()` - Sets or returns the struct field name.
-- `description(value)` / `set_description(value)` / `get_description()` - Sets or returns the description.
-- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()` - Sets or returns the maximum capacity.
-- `fields(value)` / `set_fields(value)` / `get_fields()` - Sets or returns the sub-fields.
-- `add_field(field)` - Adds one sub-field to the existing values.
-- `nullable(value)` / `set_nullable(value)` / `is_nullable()` - Sets or returns whether the struct field accepts null values.
-- `type_params(value)` / `set_type_params(value)` / `get_type_params()` - Sets or returns the type params.
-- `type_param(key, value)` - Sets one type param.
-- `external_field(value)` / `set_external_field(value)` / `get_external_field()` - Sets or returns the external field mapping name.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    Sets or returns the struct field name.
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    Sets or returns the description.
+
+- `max_capacity(value)` / `set_max_capacity(value)` / `get_max_capacity()`
+
+    Sets or returns the maximum capacity.
+
+- `fields(value)` / `set_fields(value)` / `get_fields()`
+
+    Sets or returns the sub-fields.
+
+- `add_field(field)`
+
+    Adds one sub-field to the existing values.
+
+- `nullable(value)` / `set_nullable(value)` / `is_nullable()`
+
+    Sets or returns whether the struct field accepts null values.
+
+- `type_params(value)` / `set_type_params(value)` / `get_type_params()`
+
+    Sets or returns the type params.
+
+- `type_param(key, value)`
+
+    Sets one type param.
+
+- `external_field(value)` / `set_external_field(value)` / `get_external_field()`
+
+    Sets or returns the external field mapping name.
 
 ## Example
 

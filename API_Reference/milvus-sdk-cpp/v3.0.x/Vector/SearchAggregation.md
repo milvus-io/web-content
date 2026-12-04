@@ -29,21 +29,35 @@ struct AggregationSort {
 
 ## AggregationDirection
 
-- **ASC** - Sort ascending.
+- **ASC**
 
-- **DESC** - Sort descending.
+    Sort ascending.
+
+- **DESC**
+
+    Sort descending.
 
 ## AggregationMetricOp
 
-- **AVG** - Average of the field values.
+- **AVG**
 
-- **SUM** - Sum of the field values.
+    Average of the field values.
 
-- **COUNT** - Count of entities. Use `field_name = "*"` to count all fields.
+- **SUM**
 
-- **MIN** - Minimum field value.
+    Sum of the field values.
 
-- **MAX** - Maximum field value.
+- **COUNT**
+
+    Count of entities. Use `field_name = "*"` to count all fields.
+
+- **MIN**
+
+    Minimum field value.
+
+- **MAX**
+
+    Maximum field value.
 
 ## AggregationTopHits
 

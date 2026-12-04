@@ -8,13 +8,13 @@ interface BulkWriterSchema
 
 **FIELDS:**
 
-- **fields** (*FieldType[]*) -
+- **fields** (*FieldType[]*)
 
     **[REQUIRED]**
 
     Specifies collection fields. Fields marked as `autoID` or `is_function_output` are excluded from generated import files.
 
-- **enable_dynamic_field** (*boolean*) -
+- **enable_dynamic_field** (*boolean*)
 
     Specifies whether dynamic fields are collected into the `$meta` column.
 

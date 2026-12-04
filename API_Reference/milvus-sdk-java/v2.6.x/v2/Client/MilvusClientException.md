@@ -18,41 +18,41 @@ MilvusClientException(ErrorCode errorCode, String message, int serverErrCode, in
 
 **PARAMETERS:**
 
-- **errorCode** (*ErrorCode*) -
+- **errorCode** (*ErrorCode*)
 
     The error code of this exception. Possible values are `SUCCESS`, `COLLECTION_NOT_FOUND`, `SERVER_ERROR`, `INVALID_PARAMS`, `CLIENT_ERROR`, `RPC_ERROR`, and `TIMEOUT`.
 
-- **message** (*String*) -
+- **message** (*String*)
 
     The detail message of this exception.
 
-- **e** (*Throwable*) -
+- **e** (*Throwable*)
 
     The underlying cause of this exception.
 
-- **serverErrCode** (*int*) -
+- **serverErrCode** (*int*)
 
     The error code returned by the Milvus server.
 
-- **legacyServerCode** (*int*) -
+- **legacyServerCode** (*int*)
 
     The legacy error code returned by older Milvus server versions.
 
 ## Methods
 
-- **getErrorCode()** (*ErrorCode*) -
+- **getErrorCode()** (*ErrorCode*)
 
     Returns the error code of this exception.
 
-- **getServerErrCode()** (*int*) -
+- **getServerErrCode()** (*int*)
 
     Returns the error code returned by the Milvus server, or `0` if not set.
 
-- **getLegacyServerCode()** (*int*) -
+- **getLegacyServerCode()** (*int*)
 
     Returns the legacy error code returned by older Milvus server versions, or `0` if not set.
 
-- **toString()** (*String*) -
+- **toString()** (*String*)
 
     Returns a string representation of this exception, which includes the error code name and the server error code when one is set.
 

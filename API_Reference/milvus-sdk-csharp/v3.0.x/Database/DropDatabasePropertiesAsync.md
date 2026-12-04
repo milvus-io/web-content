@@ -20,11 +20,11 @@ await client.DropDatabasePropertiesAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The name of the database.
 
-- `DeleteKeys` (*IReadOnlyList\<string\>*) -
+- `DeleteKeys` (*IReadOnlyList\<string\>*)
 
     The names of the properties to remove from the database.
 

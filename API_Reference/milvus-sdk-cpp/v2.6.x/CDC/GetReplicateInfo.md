@@ -38,61 +38,61 @@ auto request = GetReplicateInfoRequest()
 
 Returns a status indicating whether the operation succeeded; on success, the response object is filled with the replication progress for the requested channel, including the current replication checkpoint and the salvage checkpoint.
 
-- **response** (*GetReplicateInfoResponse*) -
+- **response** (*GetReplicateInfoResponse*)
 
-    - **Checkpoint** (*const ReplicateCheckpoint&*) -
+    - **Checkpoint** (*const ReplicateCheckpoint&*)
 
         Get the replication checkpoint. The following members belong to `ReplicateCheckpoint`.
 
-        - **ClusterID** (*const std::string&*) -
+        - **ClusterID** (*const std::string&*)
 
             ID of the Milvus cluster that owns the channel.
 
-        - **PChannel** (*const std::string&*) -
+        - **PChannel** (*const std::string&*)
 
             Name of the physical channel.
 
-        - **MessageID** (*const ReplicateMessageID&*) -
+        - **MessageID** (*const ReplicateMessageID&*)
 
             Get the message identifier of the checkpoint. The following members belong to `ReplicateMessageID`.
 
-            - **ID** (*const std::string&*) -
+            - **ID** (*const std::string&*)
 
                 ID of the replicated message.
 
-            - **WalName** (*const std::string&*) -
+            - **WalName** (*const std::string&*)
 
                 Name of the WAL (write-ahead log) entry for the message.
 
-        - **TimeTick** (*uint64_t*) -
+        - **TimeTick** (*uint64_t*)
 
             Timestamp (timetick) recorded at the checkpoint.
 
-    - **SalvageCheckpoint** (*const ReplicateCheckpoint&*) -
+    - **SalvageCheckpoint** (*const ReplicateCheckpoint&*)
 
         Get the salvage checkpoint. The following members belong to `ReplicateCheckpoint`.
 
-        - **ClusterID** (*const std::string&*) -
+        - **ClusterID** (*const std::string&*)
 
             ID of the Milvus cluster that owns the channel.
 
-        - **PChannel** (*const std::string&*) -
+        - **PChannel** (*const std::string&*)
 
             Name of the physical channel.
 
-        - **MessageID** (*const ReplicateMessageID&*) -
+        - **MessageID** (*const ReplicateMessageID&*)
 
             Get the message identifier of the checkpoint. The following members belong to `ReplicateMessageID`.
 
-            - **ID** (*const std::string&*) -
+            - **ID** (*const std::string&*)
 
                 ID of the replicated message.
 
-            - **WalName** (*const std::string&*) -
+            - **WalName** (*const std::string&*)
 
                 Name of the WAL (write-ahead log) entry for the message.
 
-        - **TimeTick** (*uint64_t*) -
+        - **TimeTick** (*uint64_t*)
 
             Timestamp (timetick) recorded at the checkpoint.
 

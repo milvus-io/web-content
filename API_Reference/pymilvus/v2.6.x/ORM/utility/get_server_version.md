@@ -21,7 +21,7 @@ get_server_version(
 
 **PARAMETERS:**
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

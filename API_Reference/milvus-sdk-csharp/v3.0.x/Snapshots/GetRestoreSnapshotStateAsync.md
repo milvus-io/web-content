@@ -19,7 +19,7 @@ GetRestoreSnapshotStateResp result = await client.GetRestoreSnapshotStateAsync(r
 
 **REQUEST PARAMETERS:**
 
-- `JobId` (*long*) -
+- `JobId` (*long*)
 
     The ID of the restore job to query, as returned by `RestoreSnapshotAsync()`.
 
@@ -31,7 +31,7 @@ GetRestoreSnapshotStateResp result = await client.GetRestoreSnapshotStateAsync(r
 
 A **GetRestoreSnapshotStateResp** object.
 
-- **JobInfo** (*RestoreSnapshotJobInfo*) -
+- **JobInfo** (*RestoreSnapshotJobInfo*)
 
     The restore job information, including state, progress, and failure reason. See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).
 

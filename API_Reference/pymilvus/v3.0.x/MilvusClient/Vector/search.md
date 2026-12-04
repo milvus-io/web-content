@@ -27,13 +27,13 @@ search(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **data** (*List[list], list]*) -
+- **data** (*List[list], list]*)
 
     **[REQUIRED]**
 
@@ -43,7 +43,7 @@ search(
 
     This parameter is mutually exclusive with **ids**.
 
-- **ids** (*Union[List[str], List[int]]*) -
+- **ids** (*Union[List[str], List[int]]*)
 
     A list of primary keys.
 
@@ -51,11 +51,11 @@ search(
 
     This parameter is mutually exclusive with **data**.
 
-- **anns_field** (*str*) -
+- **anns_field** (*str*)
 
     The name of the target vector field of the current search.
 
-- **filter** (*str*) -
+- **filter** (*str*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -63,11 +63,11 @@ search(
 
     You can set this parameter to an empty string to skip scalar filtering. To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **filter_params** (*dict*) -
+- **filter_params** (*dict*)
 
     If you choose to use placeholders in `filter` as stated in [Filtering Templating](https://milvus.io/docs/filtering-templating.md), then you can specify the actual values for these placeholders as key-value pairs as the value of this parameter.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -83,21 +83,21 @@ search(
 
     </div>
 
-- **output_fields** (*list[str]*) -
+- **output_fields** (*list[str]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **search_params** (*dict*) -
+- **search_params** (*dict*)
 
     The parameter settings specific to this operation.
 
-    - **radius** (float) -
+    - **radius** (float)
 
         Determines the threshold of least similarity. When the collection's metric type is set to L2, ensure this value is greater than **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-    - **range_filter**  (float) -  
+    - **range_filter**  (float)
 
         Refines the search to vectors within a specific similarity range. When the collection's metric type is set to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -107,7 +107,7 @@ search(
 
         During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-    - **params** (dict) -
+    - **params** (dict)
 
         Additional parameters.
 
@@ -117,11 +117,11 @@ search(
 
         </div>
 
-        - **radius** (float) -
+        - **radius** (float)
 
             Determines the threshold of least similarity. When the collection's metric type is set to `L2`, ensure that this value is greater than that of **range_filter**. Otherwise, this value should be lower than that of **range_filter**. 
 
-        - **range_filter**  (float) -  
+        - **range_filter**  (float)
 
             Refines the search to vectors within a specific similarity range. When the collection's metric type is set to `IP` or `COSINE`, ensure that this value is greater than that of **radius**. Otherwise, this value should be lower than that of **radius**.
 
@@ -131,7 +131,7 @@ search(
 
             During range search, the search process terminates early if the number of buckets with no valid range search results reaches the specified value. Increasing this parameter improves range search recall.
 
-    - **ignore_growing** (*str*) -
+    - **ignore_growing** (*str*)
 
         This option, when set, instructs the search to exclude data from growing segments. Utilizing this setting can potentially enhance search performance by focusing only on indexed and fully processed data.
 
@@ -151,17 +151,17 @@ search(
 
     This Boolean parameter dictates whether `group_size` should be strictly enforced. When `strict_group_size=True`, the system will attempt to fill each group with exactly `group_size` results, as long as sufficient data exists within each group. If there is an insufficient number of entities in a group, it will return only the available entities, ensuring that groups with adequate data meet the specified `group_size`.
 
-- **order_by_fields** (*list[dict] | None*) -
+- **order_by_fields** (*list[dict] | None*)
 
     A list of order-by specifications for sorting search results by supported scalar fields.
 
     Each dictionary in the list has the following keys:
 
-    - **field** (*str*) -
+    - **field** (*str*)
 
         The name of the scalar field to sort by.
 
-    - **order** (*str*) -
+    - **order** (*str*)
 
         The sort direction. Possible values are `"asc"` and `"desc"`. If you omit this key, Milvus sorts the field in ascending order.
 
@@ -169,11 +169,11 @@ search(
 
     In a grouping search, Milvus orders groups by the specified scalar field value of each group's top entity. The `limit` parameter still controls the number of groups, and `group_size` controls the number of entities per group.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_names** (*list*) -
+- **partition_names** (*list*)
 
     A list of partition names.
 
@@ -181,27 +181,27 @@ search(
 
     This parameter is not applicable to Milvus Lite. For more information on Milvus Lite limits, refer to [Run Milvus Lite](https://milvus.io/docs/milvus_lite.md).
 
-- **ranker** (*[Function](../Collections/Function/Function.md)* | *[FunctionScore](FunctionScore.md)*) -
+- **ranker** (*[Function](../Collections/Function/Function.md)* | *[FunctionScore](FunctionScore.md)*)
 
     The ranker to use for the search.
 
     For details, refer to [Decay Ranker Overview](https://milvus.io/docs/decay-ranker-overview.md) and [Model Ranker Overview](https://milvus.io/docs/model-ranker-overview.md).
 
-- **function_chains** (*[FunctionChain](FunctionChain.md)* | *list[[FunctionChain](FunctionChain.md)]*) -
+- **function_chains** (*[FunctionChain](FunctionChain.md)* | *list[[FunctionChain](FunctionChain.md)]*)
 
     The function chain or function chains to apply to the search. This parameter is mutually exclusive with **ranker**.
 
-- **highlighter** (*Highlighter*) -
+- **highlighter** (*Highlighter*)
 
     The highlighter to highlight matched terms in search operations. For details, refer to [Lexical Highlighter](https://milvus.io/docs/text-highlighter.md).
 
-- **search_aggregation** (*Optional[[SearchAggregation](SearchAggregation.md)]*) -
+- **search_aggregation** (*Optional[[SearchAggregation](SearchAggregation.md)]*)
 
     Available in PyMilvus 3.0.1 or later. Defines a hierarchical bucket aggregation. Do not use this parameter together with `group_by_field`. When set, `limit` is ignored and the root `SearchAggregation.size` controls the number of top-level buckets.
 
-- **kwargs** -
+- **kwargs**
 
-    - **offset** (int) -
+    - **offset** (int)
 
         The number of records to skip in the search result. 
 
@@ -209,7 +209,7 @@ search(
 
         The sum of this value and `limit` should be less than or equal to 16,384. 
 
-    - **round_decimal** (int) -
+    - **round_decimal** (int)
 
         The number of decimal places that Milvus rounds the calculated distances to.
 

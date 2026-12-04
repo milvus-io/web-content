@@ -17,13 +17,13 @@ delete(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **ids** (*list* | *str* | *int*) -
+- **ids** (*list* | *str* | *int*)
 
     **[REQUIRED]**
 
@@ -31,13 +31,13 @@ delete(
 
     The value defaults to **None**, indicating that a scalar filtering condition applies. Setting both **ids** and **filter** results in a **ParamError** exception.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. 
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **filter** (*str* | *None*) -
+- **filter** (*str* | *None*)
 
     A scalar filtering condition to filter matching entities. 
 
@@ -51,7 +51,7 @@ delete(
 
     </div>
 
-- **partition_name** (*str* | *None*) -
+- **partition_name** (*str* | *None*)
 
     The name of the partition to delete entities from.
 

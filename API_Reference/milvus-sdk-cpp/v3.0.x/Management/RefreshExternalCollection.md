@@ -58,9 +58,9 @@ auto request = milvus::RefreshExternalCollectionRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The refresh job ID is carried in the response object.
 
-- **response** (*RefreshExternalCollectionResponse*) -
+- **response** (*RefreshExternalCollectionResponse*)
 
-    - **JobID** (*int64_t*) -
+    - **JobID** (*int64_t*)
 
         Get the refresh job identifier.
 

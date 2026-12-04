@@ -17,11 +17,11 @@ TopHits(
 
 **PARAMETERS:**
 
-- **size** (*int*) **[REQUIRED]** -
+- **size** (*int*) **[REQUIRED]**
 
     The maximum number of representative entities returned from each bucket. The value must be a positive integer.
 
-- **sort** (*list[dict[str, str]] | None*) -
+- **sort** (*list[dict[str, str]] | None*)
 
     Hit ordering rules evaluated in list order. Each item is a single-key dictionary mapping a scalar field name or `_score` to `"asc"` or `"desc"`. If omitted, the server uses its default hit order.
 
@@ -31,7 +31,9 @@ TopHits(
 
 **EXCEPTIONS:**
 
-- **ParamError** - Raised when `size` is not a positive integer or `sort` is not a list of single-key dictionaries with valid directions.
+- **ParamError**
+
+    Raised when `size` is not a positive integer or `sort` is not a list of single-key dictionaries with valid directions.
 
 ## Example
 

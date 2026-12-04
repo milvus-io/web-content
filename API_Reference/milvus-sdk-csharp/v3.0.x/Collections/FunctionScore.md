@@ -12,11 +12,11 @@ public sealed class FunctionScore
 
 **PARAMETERS:**
 
-- `Functions` (*IList\<Function\>*) -
+- `Functions` (*IList\<Function\>*)
 
     The rerank functions, each a `Function` of type `FunctionType.Rerank`. See [Function](Function.md).
 
-- `Params` (*IDictionary\<string, string\>*) -
+- `Params` (*IDictionary\<string, string\>*)
 
     Function-score-level parameters (sent as the proto `FunctionScore.params` key-value pairs).
 

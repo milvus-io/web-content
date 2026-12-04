@@ -22,19 +22,19 @@ GetFlushStateResp result = await client.GetFlushStateAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `SegmentIds` (*IReadOnlyList\<long\>*) -
+- `SegmentIds` (*IReadOnlyList\<long\>*)
 
     The segment IDs to check.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The collection name the segments belong to.
 
-- `FlushTs` (*ulong*) -
+- `FlushTs` (*ulong*)
 
     The hybrid flush timestamp of the collection, from `FlushResp.CollFlushTs`. When set, the datacoord waits for the WAL channel checkpoint to catch up before reporting flushed; passing 0 skips that gate.
 
@@ -53,7 +53,7 @@ GetFlushStateResp
 
 **PARAMETERS:**
 
-- **Flushed** (*bool*) -
+- **Flushed** (*bool*)
 
     Whether all the checked segments have been flushed.
 

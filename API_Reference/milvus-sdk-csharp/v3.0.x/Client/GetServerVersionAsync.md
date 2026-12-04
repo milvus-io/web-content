@@ -19,7 +19,7 @@ GetServerVersionResp version = await client.GetServerVersionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `Detail` (*bool*) -
+- `Detail` (*bool*)
 
     Whether to return detailed version information (build time, git commit, Go version, deploy mode) in addition to the version string. Defaults to `false`.
 
@@ -42,23 +42,23 @@ GetServerVersionResp
 
 **PARAMETERS:**
 
-- **Version** (*string*) -
+- **Version** (*string*)
 
     The Milvus server version.
 
-- **BuildTime** (*string?*) -
+- **BuildTime** (*string?*)
 
     The build time of the server. Only populated when `Detail` is `true`.
 
-- **GitCommit** (*string?*) -
+- **GitCommit** (*string?*)
 
     The git commit of the server build. Only populated when `Detail` is `true`.
 
-- **GoVersion** (*string?*) -
+- **GoVersion** (*string?*)
 
     The Go version used to build the server. Only populated when `Detail` is `true`.
 
-- **DeployMode** (*string?*) -
+- **DeployMode** (*string?*)
 
     The deploy mode of the server. Only populated when `Detail` is `true`.
 

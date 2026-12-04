@@ -21,23 +21,23 @@ This is a class method. You should call this method like this: `MilvusClient.cre
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
     The name of the field.
 
-- **data_type** (*[DataType](DataType.md)*) -
+- **data_type** (*[DataType](DataType.md)*)
 
     **[REQUIRED]**
 
     The data type of the field.
 
-- **desc** (*str*) -
+- **desc** (*str*)
 
     The description of the field.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Additional keyword arguments forwarded to the underlying `FieldSchema`, such as **is_primary** for the primary key, **auto_id** for automatic ID generation, **dim** for vector fields, and **max_length** for VARCHAR fields.
 

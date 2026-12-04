@@ -13,13 +13,13 @@ add_field(
 
 **PARAMETERS:**
 
-- **field_name** (*string*) - 
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the field.
 
-- **[datatype](../../MilvusClient/Collections/DataType.md)** (*[DataType](../../MilvusClient/Collections/DataType.md)*) - 
+- **[datatype](../../MilvusClient/Collections/DataType.md)** (*[DataType](../../MilvusClient/Collections/DataType.md)*)
 
     **[REQUIRED]**
 
@@ -61,7 +61,7 @@ add_field(
 
     - Vector fields: Select **DataType.BINARY_VECTOR**, **DataType.FLOAT_VECTOR**, **DataType.FLOAT16_VECTOR**, **DataType.BFLOAT16_VECTOR**, or **DataType.SPARSE_FLOAT_VECTOR**.
 
-- **is_primary** (*bool*) -
+- **is_primary** (*bool*)
 
     Whether the current field is the primary field in a collection.
 
@@ -73,31 +73,31 @@ add_field(
     
     </div>
 
-- **max_length** (*int*) -
+- **max_length** (*int*)
 
     The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
     This is mandatory for a **DataType.VARCHAR** field.
 
-- **element_type** (*str*) -
+- **element_type** (*str*)
 
     The data type of the elements in the field value.
 
     This is mandatory for a **DataType.ARRAY** field.
 
-- **max_capacity** (*int*) -
+- **max_capacity** (*int*)
 
     The number of elements in an Array field value.
 
     This is mandatory for a **DataType.ARRAY** field.
 
-- **dim** (*int*) -
+- **dim** (*int*)
 
     The dimension of the vector embeddings. The value should be an integer greater than 1.
 
     This is mandatory for a field of the **DataType.FLOAT_VECTOR**, **DataType.BINARY_VECTOR**, **DataType.FLOAT16_VECTOR**, or **DataType.BFLOAT16_VECTOR** type. If you use **DataType.SPARSE_FLOAT_VECTOR**, omit this parameter.
 
-- **is_partition_key** (*bool*) -
+- **is_partition_key** (*bool*)
 
     Whether the current field serves as the partition key. Each collection can have one partition key.
 
@@ -113,11 +113,11 @@ add_field(
 
     </div>
 
-- **is_clustering_key** (*bool*) -
+- **is_clustering_key** (*bool*)
 
     Whether the current field serves as the clustering key. Each collection can have one partition key. You can also use the partition key as the clustering key. For details, refer to Clustering Compaction.
 
-- **mmap_enabled** (*bool*) -
+- **mmap_enabled** (*bool*)
 
     Whether Milvus maps the field data into memory instead of fully loading it. For details settings, refer to MMap-enabled Data Storage.
 

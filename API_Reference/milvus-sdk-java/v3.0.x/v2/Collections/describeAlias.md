@@ -18,11 +18,11 @@ describeAlias(DescribeAliasReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `alias(String alias)` -
+- `alias(String alias)`
 
     The alias name.
 
@@ -34,15 +34,15 @@ describeAlias(DescribeAliasReq.builder()
 
 A **DescribeAliasResp** object that contains the alias details.
 
-- `getDatabaseName()` (*String*) -
+- `getDatabaseName()` (*String*)
 
     The name of the database.
 
-- `getCollectionName()` (*String*) -
+- `getCollectionName()` (*String*)
 
     The name of the collection the alias refers to.
 
-- `getAlias()` (*String*) -
+- `getAlias()` (*String*)
 
     The name of the alias.
 

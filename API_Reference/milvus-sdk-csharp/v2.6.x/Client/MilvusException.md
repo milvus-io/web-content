@@ -23,33 +23,33 @@ public MilvusException(MilvusErrorCode errorCode, string reason, Grpc.Core.Statu
 
 **PARAMETERS:**
 
-- `message` (*string*) -
+- `message` (*string*)
 
     The error message.
 
-- `innerException` (*Exception*) -
+- `innerException` (*Exception*)
 
     The exception that caused this exception.
 
-- `errorCode` (*MilvusErrorCode*) -
+- `errorCode` (*MilvusErrorCode*)
 
     The error code. See [MilvusErrorCode](MilvusErrorCode.md).
 
-- `reason` (*string*) -
+- `reason` (*string*)
 
     The reason reported by the server.
 
-- `grpcStatusCode` (*Grpc.Core.StatusCode*) -
+- `grpcStatusCode` (*Grpc.Core.StatusCode*)
 
     The underlying gRPC status code.
 
 ## Properties
 
-- `ErrorCode` (*MilvusErrorCode*) -
+- `ErrorCode` (*MilvusErrorCode*)
 
     The error code. See [MilvusErrorCode](MilvusErrorCode.md).
 
-- `GrpcStatusCode` (*Grpc.Core.StatusCode?*) -
+- `GrpcStatusCode` (*Grpc.Core.StatusCode?*)
 
     The underlying gRPC status code, when this exception wraps a transport-level `RpcException`. `null` for server-returned errors.
 

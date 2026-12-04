@@ -33,7 +33,7 @@ create_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 
     **[REQUIRED]**
 
@@ -41,7 +41,7 @@ create_resource_group(
 
     Setting this to the name of an existing resource group results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
@@ -55,7 +55,7 @@ create_resource_group(
 
     Optional parameters. Currently, you can set **config** to specify the configuration of the resource group.
 
-    - **config** (*[ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)*) -
+    - **config** (*[ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md)*)
 
         A [ResourceGroupConfig](../../MilvusClient/ResourceGroup/ResourceGroupConfig.md) object that represents the configuration of the resource group.
 
@@ -67,17 +67,21 @@ create_resource_group(
         │       └── node_num
 ```
 
-        - **requests** (*dict*) -
+        - **requests** (*dict*)
 
             A dictionary specifying the number of query nodes that the resource group should hold. This key should include:
 
-            - **node_num** (*int*) - The number of query nodes requested for the resource group.
+            - **node_num** (*int*)
 
-        - **limits** (*dict*) -
+                The number of query nodes requested for the resource group.
+
+        - **limits** (*dict*)
 
             A dictionary specifying the maximum number of query nodes that the resource group can hold. This key should include:
 
-            - **node_num** (*int*) - The maximum number of query nodes allowed for the resource group.
+            - **node_num** (*int*)
+
+                The maximum number of query nodes allowed for the resource group.
 
 **RETURN TYPE:**
 

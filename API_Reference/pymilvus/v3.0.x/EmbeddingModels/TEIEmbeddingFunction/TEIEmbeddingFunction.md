@@ -19,7 +19,7 @@ TEIEmbeddingFunction(
 
 **PARAMETERS:**
 
-- **api_url** (*string*) -
+- **api_url** (*string*)
 
     **[REQUIRED]**
 
@@ -27,7 +27,7 @@ TEIEmbeddingFunction(
 
     The class appends `/v1/embeddings` to the specified URL to form the encoding endpoint.
 
-- **dimensions** (*int*) -
+- **dimensions** (*int*)
 
     The number of dimensions the resulting output embeddings should have.
 

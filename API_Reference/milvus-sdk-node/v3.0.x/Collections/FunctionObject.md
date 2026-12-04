@@ -15,27 +15,27 @@ export type FunctionObject = {
 
 **FIELDS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The function name.
 
-- **description** (*string*) -
+- **description** (*string*)
 
     Optional description of the function.
 
-- **type** (*FunctionType | FunctionTypeName*) -
+- **type** (*FunctionType | FunctionTypeName*)
 
     The function type.
 
-- **input_field_names** (*string[]*) -
+- **input_field_names** (*string[]*)
 
     The input field names of the function.
 
-- **output_field_names** (*string[]*) -
+- **output_field_names** (*string[]*)
 
     The output field names of the function.
 
-- **params** (*Record<string, any>*) -
+- **params** (*Record<string, any>*)
 
     Function parameters.
 

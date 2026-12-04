@@ -21,41 +21,41 @@ public sealed class FunctionSchema
 
 **PARAMETERS:**
 
-- `Id` (*long*) -
+- `Id` (*long*)
 
     The ID of the function.
 
-- `Name` (*string*) -
+- `Name` (*string*)
 
     The name of the function.
 
-- `Type` (*FunctionType*) -
+- `Type` (*FunctionType*)
 
     The type of the function. See [FunctionType](FunctionType.md).
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     A description of the function.
 
-- `InputFieldNames` (*IList\<string\>*) -
+- `InputFieldNames` (*IList\<string\>*)
 
     The names of the input fields.
 
-- `OutputFieldNames` (*IList\<string\>*) -
+- `OutputFieldNames` (*IList\<string\>*)
 
     The names of the output fields.
 
-- `Params` (*IDictionary\<string, string\>?*) -
+- `Params` (*IDictionary\<string, string\>?*)
 
     Optional function parameters sent to the server, e.g. BM25 settings. Defaults to `null`.
 
 **METHODS:**
 
-- `FunctionSchema(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)` -
+- `FunctionSchema(string name, FunctionType type, IEnumerable<string> inputFieldNames, IEnumerable<string> outputFieldNames, string description = "", long id = 0)`
 
     Initializes a new instance of the `FunctionSchema` class.
 
-- `CreateBm25(string name, string inputFieldName, string outputFieldName, string description = "", IDictionary<string, string>? @params = null)` (*static*) -
+- `CreateBm25(string name, string inputFieldName, string outputFieldName, string description = "", IDictionary<string, string>? @params = null)` (*static*)
 
     Creates a BM25 full-text-search function. `inputFieldName` is the name of the input field and `outputFieldName` is the name of the output field.
 

@@ -29,21 +29,21 @@ client.optimize(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to optimize.
 
-- **target_size** (*Optional[str]*) -
+- **target_size** (*Optional[str]*)
 
     Target segment size. Format: `"1000MB"`, `"1GB"`, `"1.2gb"`. If not provided, the system default is used.
 
-- **wait** (*bool*) -
+- **wait** (*bool*)
 
     Whether to wait for optimization to complete. Defaults to **True**. If **False**, returns an `OptimizeTask` for async tracking.
 
-- **timeout** (*float*) -
+- **timeout** (*float*)
 
     Maximum time in seconds to wait for optimization. Only applies when `wait=True`.
 
@@ -56,23 +56,23 @@ Returns an `OptimizeResult` when `wait=True`, or an `OptimizeTask` when `wait=Fa
 
 When `wait=True`, returns an **OptimizeResult** with the following members:
 
-- **status** (*str*) -
+- **status** (*str*)
 
     The status of the optimization, for example `"success"`.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the optimized collection.
 
-- **compaction_id** (*int*) -
+- **compaction_id** (*int*)
 
     The ID of the compaction triggered by the optimization.
 
-- **target_size** (*str* | *None*) -
+- **target_size** (*str* | *None*)
 
     The target segment size used for the optimization.
 
-- **progress** (*list*) -
+- **progress** (*list*)
 
     The list of progress stages completed.
 

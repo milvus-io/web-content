@@ -22,15 +22,15 @@ This request takes no parameters.
 
 A **ListFileResourcesResp** object that contains the result of this operation.
 
-- `getResources()` (*List\<FileResourceInfo\>*) -
+- `getResources()` (*List\<FileResourceInfo\>*)
 
     The list of file resources. Each **FileResourceInfo** has the following getters:
 
-    - `getName()` (*String*) -
+    - `getName()` (*String*)
 
         The unique name of the resource.
 
-    - `getPath()` (*String*) -
+    - `getPath()` (*String*)
 
         The original local path that was uploaded.
 

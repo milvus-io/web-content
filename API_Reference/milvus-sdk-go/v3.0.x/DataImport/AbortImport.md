@@ -23,10 +23,10 @@ resp, err := bulkwriter.AbortImport(ctx, option)
 
 **PARAMETERS:**
 
-- **ctx** (*context.Context*) -
+- **ctx** (*context.Context*)
 The context for cancellation and deadlines. The HTTP request inherits this context, so canceling it aborts the in-flight call.
 
-- **option** (*AbortImportOption*) -
+- **option** (*AbortImportOption*)
 The abort option created with `NewAbortImportOption()` for self-hosted Milvus or `NewCloudAbortImportOption()` for Zilliz Cloud. The job ID returned by `BulkImport()` is required.
 
 ```go
@@ -38,16 +38,16 @@ type AbortImportOption struct {
 }
 ```
 
-- **URL** (*string*) -
+- **URL** (*string*)
 The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the function appends `/v2/vectordb/jobs/import/abort` automatically.
 
-- **JobID** (*string*) -
+- **JobID** (*string*)
 The unique identifier of the import job to abort. Pass the value returned by `BulkImport()`. Required.
 
-- **ClusterID** (*string*) -
+- **ClusterID** (*string*)
 The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
 
-- **APIKey** (*string*) -
+- **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
 
 **BUILDER METHODS:**
@@ -80,10 +80,10 @@ type AbortImportResponse struct {
 
 **PARAMETERS:**
 
-- **Status** (*int*) -
+- **Status** (*int*)
 Inherited from `ResponseBase`. A value of `0` indicates success; any other value indicates an error.
 
-- **Message** (*string*) -
+- **Message** (*string*)
 Inherited from `ResponseBase`. Human-readable error description when `Status` is non-zero.
 
 **METHODS:**

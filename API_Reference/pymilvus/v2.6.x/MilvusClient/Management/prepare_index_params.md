@@ -13,13 +13,13 @@ pymilvus.MilvusClient.prepare_index_params(
 
 **PARAMETERS:**
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of the field for which to prepare the index parameters.
 
     The value defaults to an empty string, indicating that no field is specified.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments accepted by this operation.
 

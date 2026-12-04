@@ -22,7 +22,7 @@ set_properties(
 
 **PARAMETERS:**
 
-- **properties** (dict) -
+- **properties** (dict)
 
     A set of collection properties in the form of a dictionary. Currently, you can set the following properties:
 
@@ -34,7 +34,7 @@ set_properties(
 
         Whether to enable memory-mapped storage at the collection level. For more information, refer to [Configure memory mapping](https://milvus.io/docs/mmap.md#Configure-memory-mapping).
 
-- **timeout** (*float*)  -
+- **timeout** (*float*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

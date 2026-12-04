@@ -23,27 +23,27 @@ set_properties(
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     **[REQUIRED]**
 
     Name of the database.
 
-- **properties** (*dict*) -
+- **properties** (*dict*)
 
     **[REQUIRED]**
 
     The database properties to set. Supported keys are as follows:
 
-    - **database.replica.number** (*int*) -
+    - **database.replica.number** (*int*)
 
         The number of replicas for the database.
 
-    - **database.resource_groups** (*list[str]*) -
+    - **database.resource_groups** (*list[str]*)
 
         The resource groups to which the database belongs.
 
-- **using** (*string*) -
+- **using** (*string*)
 
     Alias of the connection. Defaults to **default**.
 

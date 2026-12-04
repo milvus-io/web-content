@@ -32,7 +32,7 @@ ListDatabasesResponse
 
 **METHODS:**
 
-- `database_names()` (*&[String]*) -
+- `database_names()` (*&[String]*)
 
     The names of the databases.
 

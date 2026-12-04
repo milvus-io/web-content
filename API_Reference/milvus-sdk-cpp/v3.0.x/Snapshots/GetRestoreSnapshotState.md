@@ -29,9 +29,9 @@ auto request = milvus::GetRestoreSnapshotStateRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The restore job information is carried in the response object.
 
-- **response** (*GetRestoreSnapshotStateResponse*) -
+- **response** (*GetRestoreSnapshotStateResponse*)
 
-    - **JobInfo** (*const RestoreSnapshotJobInfo&*) -
+    - **JobInfo** (*const RestoreSnapshotJobInfo&*)
 
         Get the restore job information.
         See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).

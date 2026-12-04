@@ -30,7 +30,7 @@ MilvusClient(
 
 **PARAMETERS:**
 
-- **uri** (*string*) -
+- **uri** (*string*)
 
     The URI of the Milvus instance. For example:
 
@@ -38,7 +38,7 @@ MilvusClient(
     http://localhost:19530
     ```
 
-- **user** (*string*) -
+- **user** (*string*)
 
     A valid username used to connect to the specified Milvus instance.
 
@@ -46,7 +46,7 @@ MilvusClient(
 
     This should be used along with **password**.
 
-- **password** (*string*) -
+- **password** (*string*)
 
     A valid password used to connect to the specified Milvus instance.
 
@@ -54,11 +54,11 @@ MilvusClient(
 
     This should be used along with **user**.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target Milvus instance belongs.
 
-- **token** (*string*) -
+- **token** (*string*)
 
     A valid access token to access the specified Milvus instance. 
 

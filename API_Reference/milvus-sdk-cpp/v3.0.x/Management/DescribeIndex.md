@@ -65,9 +65,9 @@ auto request = DescribeIndexRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The index description is carried in the DescribeIndexResponse object passed as the response parameter, where Descs() exposes the list of [IndexDesc](IndexDesc.md) entries.
 
-- **response** (*DescribeIndexResponse*) -
+- **response** (*DescribeIndexResponse*)
 
-    - **Descs** (*const std::vector<IndexDesc>&*) -
+    - **Descs** (*const std::vector<IndexDesc>&*)
 
         Get index description. Each entry is an `IndexDesc` with the members documented on its own page.
         See [IndexDesc](IndexDesc.md).

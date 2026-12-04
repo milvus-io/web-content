@@ -19,13 +19,13 @@ FunctionChain(
 
 **PARAMETERS:**
 
-- **stage** (*[FunctionChainStage](FunctionChainStage.md)*) -
+- **stage** (*[FunctionChainStage](FunctionChainStage.md)*)
 
     **[REQUIRED]**
 
     The execution stage where the chain should run. Accepts a **FunctionChainStage** value or an integer value that can be converted to one.
 
-- **name** (*str*) -
+- **name** (*str*)
 
     The optional name of the chain.
 
@@ -121,23 +121,23 @@ class FunctionChainExpr:
 
 ## Methods
 
-- **merge(strategy, weights=None, norm_score=None, k=None)** -
+- **merge(strategy, weights=None, norm_score=None, k=None)**
 
     Appends a Hybrid Search merge operation. `rrf` accepts `k` and optional per-input `weights`; `weighted` requires `weights`; `max`, `sum`, and `avg` optionally normalize scores. Available in PyMilvus v3.0.3 or later.
 
-- **map(output, expr)** -
+- **map(output, expr)**
 
     Appends a map operation that writes an expression result to an output field.
 
-- **sort(by, desc=True, tie_break_col=None)** -
+- **sort(by, desc=True, tie_break_col=None)**
 
     Appends a sort operation by column, optionally with a tie-break column.
 
-- **limit(limit, offset=0)** -
+- **limit(limit, offset=0)**
 
     Appends a limit operation with an optional offset.
 
-- **to_proto()** -
+- **to_proto()**
 
     Serializes this chain into a `schema_pb2.FunctionChain` protobuf message.
 

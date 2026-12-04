@@ -26,23 +26,23 @@ await foreach (DumpMessageInfo message in messages)
 
 **REQUEST PARAMETERS:**
 
-- `Pchannel` (*string*) -
+- `Pchannel` (*string*)
 
     The physical channel name to dump from.
 
-- `StartMessageId` (*MessageID*) -
+- `StartMessageId` (*MessageID*)
 
     The start position in the WAL (required). Typically taken from the replication checkpoint's message ID. See [MessageID](MessageID.md).
 
-- `StartTimetick` (*ulong?*) -
+- `StartTimetick` (*ulong?*)
 
     An optional start timetick filter: only messages with a timetick greater than or equal to this value are dumped.
 
-- `EndTimetick` (*ulong*) -
+- `EndTimetick` (*ulong*)
 
     An optional end timetick filter: only messages with a timetick less than or equal to this value are dumped. `0` means no limit (stream until cancelled).
 
-- `IncludeStartMessage` (*bool*) -
+- `IncludeStartMessage` (*bool*)
 
     If `true`, dumping starts from `StartMessageId` inclusively; otherwise it starts after it.
 
@@ -60,15 +60,15 @@ DumpMessagesResp  // -> IAsyncEnumerable<DumpMessageInfo>
 
 Each **DumpMessageInfo** has the following members:
 
-- **MessageId** (*MessageID?*) -
+- **MessageId** (*MessageID?*)
 
     The ID of the message, or `null` if the message has no ID. See [MessageID](MessageID.md).
 
-- **Payload** (*ReadOnlyMemory\<byte\>*) -
+- **Payload** (*ReadOnlyMemory\<byte\>*)
 
     The message body.
 
-- **Properties** (*IReadOnlyDictionary\<string, string\>*) -
+- **Properties** (*IReadOnlyDictionary\<string, string\>*)
 
     The message properties.
 

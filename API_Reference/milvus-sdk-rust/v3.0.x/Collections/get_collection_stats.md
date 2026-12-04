@@ -41,15 +41,15 @@ GetCollectionStatsResponse
 
 **METHODS:**
 
-- `name()` (*&str*) -
+- `name()` (*&str*)
 
     The name of the collection the statistics describe.
 
-- `row_count()` (*Option<i64>*) -
+- `row_count()` (*Option<i64>*)
 
     The server-reported row count, when present.
 
-- `statistics()` (*&HashMap<String, String>*) -
+- `statistics()` (*&HashMap<String, String>*)
 
     The full key-value statistics map, including the server-reported row count when present.
 

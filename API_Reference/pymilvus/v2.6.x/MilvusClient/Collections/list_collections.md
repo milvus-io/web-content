@@ -10,9 +10,9 @@ list_collections(**kwargs) -> Name
 
 **PARAMETERS:**
 
-- **kwargs** -
+- **kwargs**
 
-    - **timeout** (*float* | *None*) -
+    - **timeout** (*float* | *None*)
 
         The timeout duration for this operation. 
 

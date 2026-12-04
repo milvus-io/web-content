@@ -66,35 +66,35 @@ RunAnalyzerResponse
 
 **METHODS:**
 
-- `results()` (*&[AnalyzerResult]*) -
+- `results()` (*&[AnalyzerResult]*)
 
     The analyzer results, one per input text.
 
-    - `get_tokens()` (*&[AnalyzerToken]*) -
+    - `get_tokens()` (*&[AnalyzerToken]*)
 
         The tokens produced by the analyzer.
 
-        - `get_text()` (*&str*) -
+        - `get_text()` (*&str*)
 
             The token text.
 
-        - `get_start_offset()` (*i64*) -
+        - `get_start_offset()` (*i64*)
 
             The start offset of the token in the input text.
 
-        - `get_end_offset()` (*i64*) -
+        - `get_end_offset()` (*i64*)
 
             The end offset of the token in the input text.
 
-        - `get_position()` (*i64*) -
+        - `get_position()` (*i64*)
 
             The position of the token.
 
-        - `get_position_length()` (*i64*) -
+        - `get_position_length()` (*i64*)
 
             The number of positions the token spans.
 
-        - `get_hash()` (*u32*) -
+        - `get_hash()` (*u32*)
 
             The hash of the token.
 

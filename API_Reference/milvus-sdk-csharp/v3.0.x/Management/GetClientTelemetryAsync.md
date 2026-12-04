@@ -24,19 +24,19 @@ GetClientTelemetryResp result = await client.GetClientTelemetryAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `Database` (*string?*) -
+- `Database` (*string?*)
 
     An optional database name to filter the reported clients by. When empty, all databases are reported.
 
-- `ClientId` (*string?*) -
+- `ClientId` (*string?*)
 
     An optional client id to limit the report to a single connected client.
 
-- `IncludeMetrics` (*bool*) -
+- `IncludeMetrics` (*bool*)
 
     Whether to include per-operation metrics in the report.
 
-- `CommandId` (*string?*) -
+- `CommandId` (*string?*)
 
     When set, only the reply to this command is returned, instead of every reply the matching clients have accumulated.
 
@@ -56,43 +56,55 @@ GetClientTelemetryResp
 
 **PARAMETERS:**
 
-- **Clients** (*IReadOnlyList\<ClientTelemetryInfo\>*) -
+- **Clients** (*IReadOnlyList\<ClientTelemetryInfo\>*)
 
     The telemetry of each connected client. Each **ClientTelemetryInfo** has the following members:
 
-    - **ClientInfo** (*ClientInfo*) -
+    - **ClientInfo** (*ClientInfo*)
 
         The identifying information of the client (SDK type/version, user, host, local time, reserved fields). A **ClientInfo** has the following members:
 
-        - `SdkType` (*string*) - The SDK type, e.g. `"CSharp"`.
+        - `SdkType` (*string*)
 
-        - `SdkVersion` (*string*) - The SDK version.
+            The SDK type, e.g. `"CSharp"`.
 
-        - `LocalTime` (*string*) - The client's local time.
+        - `SdkVersion` (*string*)
 
-        - `User` (*string*) - The authenticated user.
+            The SDK version.
 
-        - `Host` (*string*) - The client host.
+        - `LocalTime` (*string*)
 
-        - `Reserved` (*IReadOnlyDictionary\<string, string\>*) - Additional reserved client fields.
+            The client's local time.
 
-    - **LastHeartbeatTime** (*long*) -
+        - `User` (*string*)
+
+            The authenticated user.
+
+        - `Host` (*string*)
+
+            The client host.
+
+        - `Reserved` (*IReadOnlyDictionary\<string, string\>*)
+
+            Additional reserved client fields.
+
+    - **LastHeartbeatTime** (*long*)
 
         The time of the client's last heartbeat.
 
-    - **Status** (*string*) -
+    - **Status** (*string*)
 
         The client's status.
 
-    - **Databases** (*IReadOnlyList\<string\>*) -
+    - **Databases** (*IReadOnlyList\<string\>*)
 
         The databases the client is connected to.
 
-    - **Metrics** (*IReadOnlyList\<OperationMetricsInfo\>*) -
+    - **Metrics** (*IReadOnlyList\<OperationMetricsInfo\>*)
 
         The per-operation metrics reported by the client, when `IncludeMetrics` was set on the request. See [MetricsInfo](../Client/MetricsInfo.md).
 
-- **Aggregated** (*MetricsInfo*) -
+- **Aggregated** (*MetricsInfo*)
 
     The metrics aggregated across all reported clients. See [MetricsInfo](../Client/MetricsInfo.md).
 

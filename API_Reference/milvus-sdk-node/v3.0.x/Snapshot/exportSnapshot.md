@@ -22,37 +22,37 @@ await milvusClient.exportSnapshot({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection that owns the snapshot.
 
-- **snapshot_name** (*string*) -
+- **snapshot_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the snapshot to export.
 
-- **target_s3_path** (*string*) -
+- **target_s3_path** (*string*)
 
     **[REQUIRED]**
 
     The destination root for the self-contained export bundle.
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     An optional JSON external storage configuration.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 
     A trace ID for request tracking. Optional.
 
@@ -71,7 +71,7 @@ This method returns a promise that resolves to an **ExportSnapshotResponse** obj
 
 **PARAMETERS:**
 
-- **job_id** (*string*) -
+- **job_id** (*string*)
 
     The identifier of the asynchronous export job. Pass this value to `getExportSnapshotState()` to poll for completion.
 
@@ -79,15 +79,15 @@ This method returns a promise that resolves to an **ExportSnapshotResponse** obj
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

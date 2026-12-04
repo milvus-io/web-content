@@ -22,19 +22,19 @@ await client.DropIndexAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `FieldName` (*string?*) -
+- `FieldName` (*string?*)
 
     The field name the index is built on. Optional: Milvus identifies the index by `IndexName` and ignores the field name, so it only needs to be set when a server version requires it.
 
-- `IndexName` (*string?*) -
+- `IndexName` (*string?*)
 
     The index name. When unset, the empty name is sent, which the proxy treats as "all indexes of the collection". Only set it to drop a specific named index.
 

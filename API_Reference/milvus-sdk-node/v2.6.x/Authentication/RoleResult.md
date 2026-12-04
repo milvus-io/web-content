@@ -12,15 +12,15 @@ export type RoleResult = {
 
 **FIELDS:**
 
-- **users** ([User](User.md)[]) -
+- **users** ([User](User.md)[])
 
     The users assigned to the role.
 
-- **role** ([RoleEntity](RoleEntity.md)) -
+- **role** ([RoleEntity](RoleEntity.md))
 
     The role.
 
-- **entities** ([GrantEntity](GrantEntity.md)[]) -
+- **entities** ([GrantEntity](GrantEntity.md)[])
 
     The grants attached to the role, each describing a granted privilege on an object.
 

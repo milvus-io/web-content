@@ -12,7 +12,7 @@ client.flush_all(
 
 **PARAMETERS:**
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

@@ -14,7 +14,7 @@ const session = milvusClient.session('cluster-a')
 
 **PARAMETERS:**
 
-- **clusterId** (*string*) -
+- **clusterId** (*string*)
 
     **[REQUIRED]**
 

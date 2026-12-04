@@ -220,49 +220,63 @@ SearchReq.builder()
 
 A **SearchResp** object that contains search results, recalls, cost, scanned byte counts, cache hit ratio, and aggregation buckets. See [AggregationBucket](AggregationBucket.md).
 
-- `getSearchResults()` (*List\<List\<SearchResult\>\>*) -
+- `getSearchResults()` (*List\<List\<SearchResult\>\>*)
 
     The search results, one list per query vector. Each **SearchResult** has the following getters:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the result.
+    - `getEntity()` (*Map<String, Object>*)
 
-    - `getScore()` (*Float*) - The similarity score of the result.
+        The output field names and values for the result.
 
-    - `getId()` (*Object*) - The primary-key value of the result.
+    - `getScore()` (*Float*)
 
-    - `getPrimaryKey()` (*String*) - The name of the primary-key field.
+        The similarity score of the result.
 
-    - `getHighlightResults()` (*Map<String, HighlightResult>*) - The highlight results keyed by field name. Each **HighlightResult** has `getFieldName()` (*String*), `getFragments()` (*List<String>*), and `getScores()` (*List<Float>*).
+    - `getId()` (*Object*)
 
-    - `getHighlightResult(String fieldName)` (*HighlightResult*) - The highlight result for the specified field, or `null` if none exists.
+        The primary-key value of the result.
 
-    - `getElementOffset()` (*Long*) - The offset of the matched element in a struct-array element query, or `null` for an ordinary query.
+    - `getPrimaryKey()` (*String*)
 
-- `getSessionTs()` (*long*) -
+        The name of the primary-key field.
+
+    - `getHighlightResults()` (*Map<String, HighlightResult>*)
+
+        The highlight results keyed by field name. Each **HighlightResult** has `getFieldName()` (*String*), `getFragments()` (*List<String>*), and `getScores()` (*List<Float>*).
+
+    - `getHighlightResult(String fieldName)` (*HighlightResult*)
+
+        The highlight result for the specified field, or `null` if none exists.
+
+    - `getElementOffset()` (*Long*)
+
+        The offset of the matched element in a struct-array element query, or `null` for an ordinary query.
+
+- `getSessionTs()` (*long*)
 
     The session timestamp used for the search.
 
-- `getRecalls()` (*List\<Float\>*) -
+- `getRecalls()` (*List\<Float\>*)
 
     The recall values of the search, one per query vector.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the search operation, in milliseconds.
 
-- `getScannedRemoteBytes()` (*Long*) -
+- `getScannedRemoteBytes()` (*Long*)
 
     The number of bytes scanned from remote storage.
 
-- `getScannedTotalBytes()` (*Long*) -
+- `getScannedTotalBytes()` (*Long*)
 
     The total number of bytes scanned during the search.
 
-- `getCacheHitRatio()` (*Float*) -
+- `getCacheHitRatio()` (*Float*)
 
     The cache hit ratio of the search.
 
-- `getAggregationBuckets()` (*List\<List\<AggregationBucket\>\>*) -
+- `getAggregationBuckets()` (*List\<List\<AggregationBucket\>\>*)
 
     The aggregation buckets, one list per query vector. See [AggregationBucket](AggregationBucket.md).
 

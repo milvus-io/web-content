@@ -16,19 +16,33 @@ enum class SegmentState {
 
 **Constants:**
 
-- **UNKNOWN** (0) - The segment state is unknown.
+- **UNKNOWN** (0)
 
-- **NOT_EXIST** (1) - The segment does not exist.
+    The segment state is unknown.
 
-- **GROWING** (2) - The segment is growing and accepting writes.
+- **NOT_EXIST** (1)
 
-- **SEALED** (3) - The segment is sealed and no longer accepts writes.
+    The segment does not exist.
 
-- **FLUSHED** (4) - The segment has been flushed to storage.
+- **GROWING** (2)
 
-- **FLUSHING** (5) - The segment is being flushed to storage.
+    The segment is growing and accepting writes.
 
-- **DROPPED** (6) - The segment has been dropped.
+- **SEALED** (3)
+
+    The segment is sealed and no longer accepts writes.
+
+- **FLUSHED** (4)
+
+    The segment has been flushed to storage.
+
+- **FLUSHING** (5)
+
+    The segment is being flushed to storage.
+
+- **DROPPED** (6)
+
+    The segment has been dropped.
 
 ## Example
 

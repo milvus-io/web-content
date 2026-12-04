@@ -16,25 +16,25 @@ IndexParams.add_index(
 
 **PARAMETERS:**
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of the field on which to build the index.
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     The name of the index file generated after this object has been applied.
 
-- **index_type** (*str*) -
+- **index_type** (*str*)
 
     The name of the algorithm used to arrange data in the specific field. For applicable algorithms, refer to [In-memory Index](https://milvus.io/docs/index.md) and [On-disk Index](https://milvus.io/docs/disk_index.md).
 
-- **metric_type** (*str*) -
+- **metric_type** (*str*)
 
     The algorithm that is used to measure similarity between vectors. Possible values: `IP`, `L2`, `COSINE`, `HAMMING`, `JACCARD`, `BM25` (used only for full text search). For more information, refer to [Metric Types](https://milvus.io/docs/metric.md).
 
     This is available only when the specified field is a vector field.
 
-- **params** (*dict*) -
+- **params** (*dict*)
 
     The fine-tuning parameters for the specified index type. For details on possible keys and value ranges, refer to  [In-memory Index](https://milvus.io/docs/index.md).
 

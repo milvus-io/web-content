@@ -20,11 +20,11 @@ await client.RevokeRoleAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user to revoke the role from.
 
-- `RoleName` (*string*) -
+- `RoleName` (*string*)
 
     The name of the role to revoke.
 

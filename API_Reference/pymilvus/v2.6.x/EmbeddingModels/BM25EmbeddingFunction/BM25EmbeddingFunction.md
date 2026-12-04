@@ -23,23 +23,23 @@ BM25EmbeddingFunction(
 
 **PARAMETERS:**
 
-- **analyzer** (*object*) -
+- **analyzer** (*object*)
 
     An Analyzer object used to tokenize texts. If not specified, a built-in English language analyzer is used.
 
-- **corpus** (*list*) -
+- **corpus** (*list*)
 
     A list of strings representing the corpus of documents used to fit the model. 
 
-- **k1** (*float*) -
+- **k1** (*float*)
 
     The BM25 k1 parameter, a float defaulting to **1.5**. This controls document term normalization.
 
-- **b** (*float*) -
+- **b** (*float*)
 
     The BM25 b parameter, a float defaulting to **0.75**. This controls field length normalization. 
 
-- **epsilon** (*float*) -
+- **epsilon** (*float*)
 
     A float defaulting to **0.25**. This is used to smooth idf values.
 

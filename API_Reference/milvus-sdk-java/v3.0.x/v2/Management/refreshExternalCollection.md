@@ -20,23 +20,23 @@ refreshExternalCollection(RefreshExternalCollectionReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection to refresh.
 
-- `externalSource(String externalSource)` -
+- `externalSource(String externalSource)`
 
     The external source URI.
 
     Provide `externalSource` and `externalSpec` together, or omit both; when both are omitted, the refresh reuses the persisted source and spec.
 
-- `externalSpec(JsonObject externalSpec)` -
+- `externalSpec(JsonObject externalSpec)`
 
     A JSON object that carries the external source specifications, such as `format`. Possible `format` values are `parquet`, `vortex`, `lance-table`, `iceberg-table`, and `milvus-table`. For `milvus-table`, set `externalSource` to a Milvus snapshot metadata JSON path, for example `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`.
 
@@ -48,7 +48,7 @@ refreshExternalCollection(RefreshExternalCollectionReq.builder()
 
 A **RefreshExternalCollectionResp** object that carries the newly started refresh job ID.
 
-- `getJobId()` (*long*) -
+- `getJobId()` (*long*)
 
     The numeric ID of the newly started refresh job. Persist this value to query progress with `getRefreshExternalCollectionProgress()`.
 

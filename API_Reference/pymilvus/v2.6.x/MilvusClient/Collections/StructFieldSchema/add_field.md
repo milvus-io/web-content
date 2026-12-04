@@ -14,13 +14,13 @@ add_field(
 
 **PARAMETERS:**
 
-- **field_name** (*string*) - 
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the field.
 
-- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*) - 
+- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*)
 
     **[REQUIRED]**
 
@@ -28,17 +28,17 @@ add_field(
 
     You can choose from the following options when selecting a data type for different fields. For details, refer to [Array of Structs](https://milvus.io/docs/array-of-structs.md).
 
-- **max_length** (*int*) -
+- **max_length** (*int*)
 
     The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
     This is mandatory for a **DataType.VARCHAR** field.
 
-- **dim** (*int*) -
+- **dim** (*int*)
 
     The dimension of the vector embeddings. The value should be an integer greater than 1.
 
-- **mmap_enabled** (*bool*) -
+- **mmap_enabled** (*bool*)
 
     Whether Milvus maps the field data into memory instead of fully loading it. For details settings, refer to MMap-enabled Data Storage.
 

@@ -39,7 +39,7 @@ GetCollectionStatsResponse
 
 **METHODS:**
 
-- `statistics()` (*&HashMap<String, String>*) -
+- `statistics()` (*&HashMap<String, String>*)
 
     The full key-value statistics map, including the server-reported row count when present.
 

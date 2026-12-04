@@ -19,11 +19,11 @@ ListSnapshotsResp result = await client.ListSnapshotsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to list snapshots for. When empty, all snapshots are listed.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
@@ -35,7 +35,7 @@ ListSnapshotsResp result = await client.ListSnapshotsAsync(request);
 
 A **ListSnapshotsResp** object.
 
-- **Snapshots** (*IReadOnlyList\<string\>*) -
+- **Snapshots** (*IReadOnlyList\<string\>*)
 
     The names of the snapshots of the collection (or all snapshots when no collection filter is given).
 

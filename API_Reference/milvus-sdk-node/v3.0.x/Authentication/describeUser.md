@@ -18,13 +18,13 @@ await milvusClient.describeUser({
 
 **PARAMETERS:**
 
-- **username** (*string*) -
+- **username** (*string*)
 
     **[REQUIRED]**
 
     The name of the user to describe.
 
-- **includeRoleInfo** (*boolean*) -
+- **includeRoleInfo** (*boolean*)
 
     A boolean value indicating whether to include role information.
 
@@ -49,33 +49,33 @@ This method returns a promise that resolves to a **SelectUserResponse** object.
 
 **PARAMETERS:**
 
-- **results** (*UserResult[]*) -
+- **results** (*UserResult[]*)
 A list of **UserResult** objects. For `describeUser()`, this list contains a single entry describing the requested user.
 
-    - **user** (*[User](User.md)*) -
+    - **user** (*[User](User.md)*)
 
         A **[User](User.md)** object identifying the user.
 
-    - **roles** (*[RoleEntity](RoleEntity.md)[]*) -
+    - **roles** (*[RoleEntity](RoleEntity.md)[]*)
 
         A list of roles assigned to this user.
 
-    - **description** (*string*) -
+    - **description** (*string*)
 
         The description of the user.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

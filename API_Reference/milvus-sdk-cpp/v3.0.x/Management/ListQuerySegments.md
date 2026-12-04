@@ -38,67 +38,67 @@ auto request = ListQuerySegmentsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The loaded segment information is carried in the response object.
 
-- **response** (*ListQuerySegmentsResponse*) -
+- **response** (*ListQuerySegmentsResponse*)
 
-    - **Result** (*const std::vector<QuerySegmentInfo>&*) -
+    - **Result** (*const std::vector<QuerySegmentInfo>&*)
 
         Get information of segments. Each entry is a `QuerySegmentInfo` with the following members.
 
-        - **CollectionID** (*int64_t*) -
+        - **CollectionID** (*int64_t*)
 
             Collection ID which the segment belongs to.
 
-        - **CollectionName** (*const std::string&*) -
+        - **CollectionName** (*const std::string&*)
 
             Collection name which the segment belongs to.
 
-        - **IndexID** (*int64_t*) -
+        - **IndexID** (*int64_t*)
 
             Index ID of the segment.
 
-        - **IndexName** (*std::string*) -
+        - **IndexName** (*std::string*)
 
             Index name of the segment.
 
-        - **IsSorted** (*bool*) -
+        - **IsSorted** (*bool*)
 
             Whether the segment is sorted.
 
-        - **Level** (*SegmentLevel*) -
+        - **Level** (*SegmentLevel*)
 
             Level of the segment.
             See [SegmentLevel](SegmentLevel.md).
 
-        - **MemSize** (*int64_t*) -
+        - **MemSize** (*int64_t*)
 
             Memory size of the segment.
 
-        - **NodeID** (*int64_t*) -
+        - **NodeID** (*int64_t*)
 
             **Deprecated.** Since v2.4 a segment can load on multiple nodes. Use `NodeIDs()` instead.
 
-        - **NodeIDs** (*const std::vector<int64_t>&*) -
+        - **NodeIDs** (*const std::vector<int64_t>&*)
 
             Node ID list of the segment.
 
-        - **PartitionID** (*int64_t*) -
+        - **PartitionID** (*int64_t*)
 
             Partition ID which the segment belongs to.
 
-        - **RowCount** (*int64_t*) -
+        - **RowCount** (*int64_t*)
 
             Row count of the segment.
 
-        - **SegmentID** (*int64_t*) -
+        - **SegmentID** (*int64_t*)
 
             ID of the segment.
 
-        - **State** (*SegmentState*) -
+        - **State** (*SegmentState*)
 
             Current state of the segment.
             See [SegmentState](SegmentState.md).
 
-        - **StorageVersion** (*int64_t*) -
+        - **StorageVersion** (*int64_t*)
 
             Storage version of the segment.
 

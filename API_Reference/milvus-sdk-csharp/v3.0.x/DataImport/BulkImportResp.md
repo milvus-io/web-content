@@ -18,37 +18,37 @@ public sealed class BulkImportResp : IDisposable
 
 **PARAMETERS:**
 
-- `Code` (*int*) -
+- `Code` (*int*)
 
     The server response code (0 on success).
 
-- `Message` (*string*) -
+- `Message` (*string*)
 
     The server response message.
 
-- `Data` (*JsonElement*) -
+- `Data` (*JsonElement*)
 
     The endpoint-specific response payload.
 
-- `JobId` (*string?*) -
+- `JobId` (*string?*)
 
     The created or described import job id, when supplied in `Data`.
 
-- `State` (*string?*) -
+- `State` (*string?*)
 
     The import state, when supplied by the describe/progress endpoint.
 
-- `Progress` (*long?*) -
+- `Progress` (*long?*)
 
     The import progress percentage, when supplied by the describe/progress endpoint.
 
-- `Reason` (*string?*) -
+- `Reason` (*string?*)
 
     The import failure reason, when supplied by the describe/progress endpoint.
 
 **METHODS:**
 
-- `GetDataField(string name)` -
+- `GetDataField(string name)`
 
     Returns one field from the endpoint-specific `Data` payload.
 

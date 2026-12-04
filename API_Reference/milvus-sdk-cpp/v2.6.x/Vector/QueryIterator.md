@@ -184,38 +184,38 @@ auto request = QueryIteratorRequest()
 
 Returns a [Status](../Client/Status.md), and on success assigns the output parameter with a QueryIteratorPtr whose Next() call fetches successive batches of QueryResults until all matching results are exhausted.
 
-- **response** (*QueryIteratorPtr*) -
+- **response** (*QueryIteratorPtr*)
 
-    - **Next** (*Status*) -
+    - **Next** (*Status*)
 
         Get next batch of results. Note: this method is not designed to be called in multi-thread, it is not thread-safe.
         See [Status](../Client/Status.md).
 
-        - **OutputField** (*FieldDataPtr*) -
+        - **OutputField** (*FieldDataPtr*)
 
             Get an output field by name. See [FieldData](FieldData.md).
             See [FieldData](FieldData.md).
 
-        - **OutputFields** (*const std::vector<FieldDataPtr>&*) -
+        - **OutputFields** (*const std::vector<FieldDataPtr>&*)
 
             Get all output fields data.
             See [FieldData](FieldData.md).
 
-        - **OutputFieldNames** (*const std::set<std::string>&*) -
+        - **OutputFieldNames** (*const std::set<std::string>&*)
 
             Get output field names specified by query().
 
-        - **OutputRows** (*Status*) -
+        - **OutputRows** (*Status*)
 
             Get all output rows.
             See [Status](../Client/Status.md).
 
-        - **OutputRow** (*Status*) -
+        - **OutputRow** (*Status*)
 
             Get row data. Throw exception if the i is out of bound.
             See [Status](../Client/Status.md).
 
-        - **GetRowCount** (*uint64_t*) -
+        - **GetRowCount** (*uint64_t*)
 
             Get row count of the result. Return the value of count(*) when you query with count(*).
 

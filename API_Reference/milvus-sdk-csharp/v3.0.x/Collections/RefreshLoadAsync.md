@@ -21,19 +21,19 @@ await client.RefreshLoadAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to refresh.
 
-- `Sync` (*bool*) -
+- `Sync` (*bool*)
 
     Whether to wait until the collection is fully loaded again. Defaults to `true`.
 
-- `TimeoutMilliseconds` (*long?*) -
+- `TimeoutMilliseconds` (*long?*)
 
     The timeout for waiting for the collection to be fully loaded, in milliseconds. Defaults to 60000.
 

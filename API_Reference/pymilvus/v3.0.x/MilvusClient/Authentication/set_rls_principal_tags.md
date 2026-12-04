@@ -17,27 +17,27 @@ set_rls_principal_tags(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the collection on which the tags are stored.
 
-- **principal_name** (*str*) -
+- **principal_name** (*str*)
 **[REQUIRED]**
 The name of the application principal to which the tags apply.
 
-- **tags** (*Mapping[str, Any]*) -
+- **tags** (*Mapping[str, Any]*)
 **[REQUIRED]**
 A non-empty mapping of principal tags. Values may be strings, finite numbers, or one-dimensional arrays of strings or numbers. Milvus checks homogeneity and numeric precision. Keys omitted from this call retain their previous values.
 
-- **db_name** (*str* | *None*) -
+- **db_name** (*str* | *None*)
 Default: `None`
 The name of the database that hosts the target collection. When omitted, the client's current database is used.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, to wait for the RPC to complete.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional request context options.
 
 **RETURN TYPE:**

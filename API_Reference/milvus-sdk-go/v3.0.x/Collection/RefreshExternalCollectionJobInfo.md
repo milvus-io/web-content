@@ -18,31 +18,31 @@ type RefreshExternalCollectionJobInfo struct {
 
 **PARAMETERS:**
 
-- **JobID** (*int64*) -
+- **JobID** (*int64*)
 The unique identifier of the refresh job.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 The name of the collection being refreshed.
 
-- **State** (*[RefreshExternalCollectionState](RefreshExternalCollectionState.md)*) -
+- **State** (*[RefreshExternalCollectionState](RefreshExternalCollectionState.md)*)
 The current state of the refresh job.
 
-- **Progress** (*int64*) -
+- **Progress** (*int64*)
 The progress percentage of the refresh job.
 
-- **Reason** (*string*) -
+- **Reason** (*string*)
 Additional information or reason for the current state.
 
-- **ExternalSource** (*string*) -
+- **ExternalSource** (*string*)
 The external data source identifier.
 
-- **ExternalSpec** (*string*) -
+- **ExternalSpec** (*string*)
 The external data source specification (JSON), describing the file format and object storage settings.
 
-- **StartTime** (*int64*) -
+- **StartTime** (*int64*)
 The Unix timestamp when the job started.
 
-- **EndTime** (*int64*) -
+- **EndTime** (*int64*)
 The Unix timestamp when the job completed.
 
 ## Example

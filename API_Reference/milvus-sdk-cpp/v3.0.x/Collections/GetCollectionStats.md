@@ -38,21 +38,21 @@ auto request = GetCollectionStatsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The collection statistics, currently the row count, are carried in the response object.
 
-- **response** (*GetCollectionStatsResponse*) -
+- **response** (*GetCollectionStatsResponse*)
 
-    - **Stats** (*const CollectionStat&*) -
+    - **Stats** (*const CollectionStat&*)
 
         Get collection stats. The following members belong to `CollectionStat`.
 
-        - **RowCount** (*uint64_t*) -
+        - **RowCount** (*uint64_t*)
 
             Return row count of this collection.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Get collection name.
 
-        - **Statistics** (*const std::unordered_map<std::string, std::string>&*) -
+        - **Statistics** (*const std::unordered_map<std::string, std::string>&*)
 
             Get the raw key/value statistics map of this collection.
 

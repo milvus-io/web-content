@@ -19,15 +19,15 @@ IReadOnlyList<DescribeCollectionResp> results = await client.BatchDescribeCollec
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionNames` (*IReadOnlyList\<string\>*) -
+- `CollectionNames` (*IReadOnlyList\<string\>*)
 
     The names of the collections to describe.
 
-- `CollectionIds` (*IReadOnlyList\<long\>*) -
+- `CollectionIds` (*IReadOnlyList\<long\>*)
 
     The IDs of the collections to describe.
 
@@ -51,27 +51,27 @@ DescribeCollectionResp
 
 **PARAMETERS:**
 
-- **CollectionId** (*long*) -
+- **CollectionId** (*long*)
 
     The collection ID.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The collection name.
 
-- **Schema** (*CollectionSchema*) -
+- **Schema** (*CollectionSchema*)
 
     The collection schema. See [CollectionSchema](CollectionSchema.md).
 
-- **ShardsNum** (*int*) -
+- **ShardsNum** (*int*)
 
     The number of shards.
 
-- **ConsistencyLevel** (*ConsistencyLevel*) -
+- **ConsistencyLevel** (*ConsistencyLevel*)
 
     The consistency level of the collection. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The database the collection belongs to, as reported by the server.
 

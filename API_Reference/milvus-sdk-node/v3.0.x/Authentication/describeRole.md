@@ -18,13 +18,13 @@ await milvusClient.describeRole({
 
 **PARAMETERS:**
 
-- **roleName** (*string*) -
+- **roleName** (*string*)
 
     **[REQUIRED]**
 
     The name of the role to describe.
 
-- **includeUserInfo** (*boolean*) -
+- **includeUserInfo** (*boolean*)
 
     A boolean value indicating whether to include user information.
 
@@ -49,33 +49,33 @@ This method returns a promise that resolves to a **SelectRoleResponse** object.
 
 **PARAMETERS:**
 
-- **results** (*RoleResult[]*) -
+- **results** (*RoleResult[]*)
 A list of **RoleResult** objects. For `describeRole()`, this list contains a single entry describing the requested role.
 
-    - **role** (*[RoleEntity](RoleEntity.md)*) -
+    - **role** (*[RoleEntity](RoleEntity.md)*)
 
         A **RoleEntity** object describing the role.
 
-    - **users** (*[User](User.md)[]*) -
+    - **users** (*[User](User.md)[]*)
 
         A list of users that hold this role.
 
-    - **entities** (*[GrantEntity](GrantEntity.md)[]*) -
+    - **entities** (*[GrantEntity](GrantEntity.md)[]*)
 
         A list of grants attached to this role. Each entry includes the granted privilege, the target object, and the user who granted it.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

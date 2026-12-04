@@ -23,25 +23,25 @@ create_user(
 
 **PARAMETERS:**
 
-- **user** (*str*) -
+- **user** (*str*)
 
     **[REQUIRED]**
 
     The name of the user to create.
 
-- **password** (*str*) -
+- **password** (*str*)
 
     **[REQUIRED]**
 
     The password for the user.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 
     The default value is **default**, indicating that this operation employs the default connection.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

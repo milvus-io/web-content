@@ -30,15 +30,15 @@ ListFileResourcesResponse
 
 **METHODS:**
 
-- `resources()` (*&[FileResourceInfo]*) -
+- `resources()` (*&[FileResourceInfo]*)
 
     The registered file resources.
 
-    - `get_name()` (*&str*) -
+    - `get_name()` (*&str*)
 
         The name of the file resource.
 
-    - `get_path()` (*&str*) -
+    - `get_path()` (*&str*)
 
         The storage path of the file resource.
 

@@ -47,15 +47,15 @@ UpsertReq.builder()
 
     Field-level operations. `ARRAY_APPEND` and `ARRAY_REMOVE` imply partial-update semantics. Each **FieldPartialUpdateOp** has the following builder methods:
 
-    - `fieldName(String fieldName)` -
+    - `fieldName(String fieldName)`
 
         The name of the field to update.
 
-    - `opType(OpType opType)` -
+    - `opType(OpType opType)`
 
         The operation to apply. The **OpType** values are `REPLACE`, `ARRAY_APPEND`, `ARRAY_REMOVE`, and `PATH_REPLACE`.
 
-    - `path(String path)` -
+    - `path(String path)`
 
         The path for a `PATH_REPLACE` operation. The path is relative to the parent field and uses `[index]` to replace one complete struct element or `[index][child]` to replace one child. Leave unset for non-path operations.
 
@@ -75,15 +75,15 @@ UpsertReq.builder()
 
 A **UpsertResp** object that contains the result of this operation.
 
-- `getUpsertCnt()` (*long*) -
+- `getUpsertCnt()` (*long*)
 
     The number of entities upserted.
 
-- `getPrimaryKeys()` (*List\<Object\>*) -
+- `getPrimaryKeys()` (*List\<Object\>*)
 
     The primary keys of the upserted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the upsert operation, in milliseconds.
 

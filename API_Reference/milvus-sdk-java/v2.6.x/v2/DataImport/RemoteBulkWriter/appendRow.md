@@ -8,7 +8,7 @@ public void appendRow(JsonObject rowData) throws IOException, InterruptedExcepti
 
 **PARAMETERS:**
 
-- **rowData** (*JsonObject*) -
+- **rowData** (*JsonObject*)
 
     A JSON object representing a single row of data.
 

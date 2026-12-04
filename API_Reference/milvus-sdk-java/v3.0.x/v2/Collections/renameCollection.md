@@ -20,19 +20,19 @@ renameCollection(RenameCollectionReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `newCollectionName(String newCollectionName)` -
+- `newCollectionName(String newCollectionName)`
 
     The new name for the collection.
 
-- `targetDbName(String targetDbName)` -
+- `targetDbName(String targetDbName)`
 
     The name of the target database. Set this when the renamed collection should be moved into another database.
 

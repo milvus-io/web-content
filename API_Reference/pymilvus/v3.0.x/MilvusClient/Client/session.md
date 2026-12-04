@@ -12,7 +12,7 @@ MilvusClient.session(
 
 **PARAMETERS:**
 
-- **cluster_id** (*str*) -
+- **cluster_id** (*str*)
 
     **[REQUIRED]**
 

@@ -19,15 +19,15 @@ batchDescribeCollection(BatchDescribeCollectionReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionNames(List<String> collectionNames)` -
+- `collectionNames(List<String> collectionNames)`
 
     A list of collection names to describe in batch.
 
-- `collectionIds(List<Long> collectionIds)` -
+- `collectionIds(List<Long> collectionIds)`
 
     A list of collection IDs to describe in batch.
 

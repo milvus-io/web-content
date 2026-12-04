@@ -44,7 +44,7 @@ pinSnapshotData(PinSnapshotDataReq.builder()
 
 A **PinSnapshotDataResp** object containing the pin ID for the pinned snapshot data.
 
-- `getPinId()` (*Long*) -
+- `getPinId()` (*Long*)
 
     The ID of the pin.
 

@@ -18,17 +18,17 @@ await milvusClient.getExportSnapshotState({
 
 **PARAMETERS:**
 
-- **job_id** (*number* | *string*) -
+- **job_id** (*number* | *string*)
 
     **[REQUIRED]**
 
     The export job ID returned by `exportSnapshot()`.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 
     A trace ID for request tracking. Optional.
 
@@ -47,59 +47,59 @@ This method returns a promise that resolves to a **GetExportSnapshotStateRespons
 
 **PARAMETERS:**
 
-- **info** (*ExportSnapshotJobInfo*) -
+- **info** (*ExportSnapshotJobInfo*)
 
     The current state of the export job. Each entry has the following members:
 
-    - **job_id** (*string*) -
+    - **job_id** (*string*)
 
         The job identifier.
 
-    - **snapshot_name** (*string*) -
+    - **snapshot_name** (*string*)
 
         The snapshot being exported.
 
-    - **db_name** (*string*) -
+    - **db_name** (*string*)
 
         The database that owns the snapshot.
 
-    - **collection_name** (*string*) -
+    - **collection_name** (*string*)
 
         The collection that owns the snapshot.
 
-    - **state** (*ExportSnapshotState*) -
+    - **state** (*ExportSnapshotState*)
 
         The current job state. Possible values are **ExportSnapshotNone**, **ExportSnapshotPending**, **ExportSnapshotExecuting**, **ExportSnapshotCompleted**, and **ExportSnapshotFailed**.
 
-    - **progress** (*number*) -
+    - **progress** (*number*)
 
         The completion percentage as an integer between **0** and **100**.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The failure reason when **state** is **ExportSnapshotFailed**, otherwise an empty string.
 
-    - **start_time** (*string*) -
+    - **start_time** (*string*)
 
         The time at which the job started.
 
-    - **time_cost** (*string*) -
+    - **time_cost** (*string*)
 
         The total elapsed time since the job started.
 
-    - **total_files** (*string*) -
+    - **total_files** (*string*)
 
         The total number of files in the export bundle.
 
-    - **copied_files** (*string*) -
+    - **copied_files** (*string*)
 
         The number of files copied so far.
 
-    - **total_bytes** (*string*) -
+    - **total_bytes** (*string*)
 
         The total size of the export bundle in bytes.
 
-    - **snapshot_metadata_uri** (*string*) -
+    - **snapshot_metadata_uri** (*string*)
 
         The metadata URI of the completed export bundle.
 
@@ -107,15 +107,15 @@ This method returns a promise that resolves to a **GetExportSnapshotStateRespons
 
     A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

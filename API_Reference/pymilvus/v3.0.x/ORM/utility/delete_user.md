@@ -22,13 +22,13 @@ delete_user(
 
 **PARAMETERS:**
 
-- **user** (*string*) - 
+- **user** (*string*)
 
     **[REQUIRED]**
 
     The name of the new user to delete.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

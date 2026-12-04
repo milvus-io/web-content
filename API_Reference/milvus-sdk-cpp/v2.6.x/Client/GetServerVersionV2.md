@@ -29,25 +29,25 @@ auto request = GetServerVersionRequest()
 
 Returns a [Status](Status.md) reporting whether the operation succeeded, and fills the response object with the Milvus server version, plus detailed build information when the detail option is enabled.
 
-- **response** (*GetServerVersionResponse*) -
+- **response** (*GetServerVersionResponse*)
 
-    - **Version** (*const std::string&*) -
+    - **Version** (*const std::string&*)
 
         Version of the Milvus server.
 
-    - **BuildTime** (*const std::string&*) -
+    - **BuildTime** (*const std::string&*)
 
         Build time of the Milvus server.
 
-    - **GitCommit** (*const std::string&*) -
+    - **GitCommit** (*const std::string&*)
 
         Git commit of the Milvus server build.
 
-    - **GoVersion** (*const std::string&*) -
+    - **GoVersion** (*const std::string&*)
 
         Go version used to build the Milvus server.
 
-    - **DeployMode** (*const std::string&*) -
+    - **DeployMode** (*const std::string&*)
 
         Deploy mode of the Milvus server.
 

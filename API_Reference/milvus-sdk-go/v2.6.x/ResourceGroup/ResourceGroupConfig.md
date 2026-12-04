@@ -36,7 +36,9 @@ type ResourceGroupConfig struct {
 
     A `ResourceGroupNodeFilter` selects nodes by label when the resource group is used. It has one field:
 
-    - **NodeLabels** (*map[string]string*) - The label keys and values that matching nodes must have.
+    - **NodeLabels** (*map[string]string*)
+
+        The label keys and values that matching nodes must have.
 
 ## Example
 

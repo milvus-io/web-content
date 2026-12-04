@@ -21,23 +21,23 @@ client.add_collection_function(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **[function](Function/Function.md)** (*[Function](Function/Function.md)*) -
+- **[function](Function/Function.md)** (*[Function](Function/Function.md)*)
 
     **[REQUIRED]**
 
     The function schema to add. This is a `Function` object that defines the function name, type, input fields, output fields, and parameters.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Optional additional parameters.
 

@@ -13,11 +13,11 @@ describe_resource_group(
 
 **PARAMETERS:**
 
-- **name** (*str*) - 
+- **name** (*str*)
 
     Name of the resource group to describe.
 
-- **timeout** (*float* | *None*) - 
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -58,33 +58,35 @@ transfer_to {
 
 **PARAMETERS:**
 
-- **name** (*str*) - 
+- **name** (*str*)
 
     Name of the specified resource group.
 
-- **capacity** (*number*) -
+- **capacity** (*number*)
 
     The number of query nodes that have been transferred to this resource group.
 
-- **num_available_replica** (*Object*) -
+- **num_available_replica** (*Object*)
 
     An object that contains collection-specific statistics on the number of available replicas, with the collection names as the keys and their numbers of replicas as the values.
 
-- **num_outgoing_node**: (*Object*) -
+- **num_outgoing_node**: (*Object*)
 
     An object that contains collection-specific statistics on the number of outgoing nodes accessed by the replicas loaded in this resource group, with the collection names as the keys and their numbers of outgoing nodes as the values.
 
-- **num_incoming_node**: (*Object*) -
+- **num_incoming_node**: (*Object*)
 
     An object that contains collection-specific statistics on the number of incoming nodes accessed by the replicas loaded in this resource group, with the collection names as the keys and their numbers of incoming nodes as the values.
 
-- **config** (*[ResourceGroupConfig](ResourceGroupConfig.md)*) -
+- **config** (*[ResourceGroupConfig](ResourceGroupConfig.md)*)
 
     The configurations of the specified resource group in a [ResourceGroupConfig](ResourceGroupConfig.md) instance.
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

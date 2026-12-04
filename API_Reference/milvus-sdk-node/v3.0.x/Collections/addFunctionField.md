@@ -22,39 +22,39 @@ await milvusClient.addFunctionField({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to add the function-backed field to.
 
-- **field** (*[FieldType](FieldType.md)*) -
+- **field** (*[FieldType](FieldType.md)*)
 
     **[REQUIRED]**
 
     The schema of the function output field. See [FieldType](FieldType.md).
 
-- **function** (*[FunctionObject](FunctionObject.md)*) -
+- **function** (*[FunctionObject](FunctionObject.md)*)
 
     **[REQUIRED]**
 
     The function schema. See [FunctionObject](FunctionObject.md).
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the bound index for the new field.
 
-- **extra_params** (*FunctionFieldIndexParams*) -
+- **extra_params** (*FunctionFieldIndexParams*)
 
     **[REQUIRED]**
 
     The bound-index metadata, which must provide an explicit `index_type`. `AUTOINDEX` is not supported.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database where the collection resides.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 

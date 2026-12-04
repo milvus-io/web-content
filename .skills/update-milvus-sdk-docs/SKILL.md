@@ -1184,7 +1184,7 @@ page must use a relative markdown link within the same API generation. Run a
 whole-tree bare-mention scan that skips code fences, inline code spans, existing
 links, headers, signatures, declarations, and inline source-like type
 expressions. A Markdown link must not alter the rendered source signature: keep
-`- **Schema** (*const CollectionSchema&*) -` verbatim and put
+`- **Schema** (*const CollectionSchema&*)` verbatim and put
 `See [CollectionSchema](CollectionSchema.md).` in the description beneath it.
 The same rule applies to request fields, response members, getters/accessors,
 constructor parameters, enum variants, and type-page declarations. Also run a
@@ -1452,9 +1452,9 @@ and fix:
   silently rely on indentation alone to convey this.
 - **Inline-expanded nested struct members must name their owning type**: when a
   request/response member expands a nested struct's members inline — a parent
-  bullet such as `- **Groups** (*const std::vector<PrivilegeGroupInfo>&*) -`
-  followed by that struct's member bullets (`- **Name** (*const std::string&*) -`,
-  `- **Privileges** (*const std::vector<std::string>&*) -`) — the parent
+  bullet such as `- **Groups** (*const std::vector<PrivilegeGroupInfo>&*)`
+  followed by that struct's member bullets (`- **Name** (*const std::string&*)`,
+  `- **Privileges** (*const std::vector<std::string>&*)`) — the parent
   description must name the nested type and state that the following bullets are
   its members, e.g. "Each entry is a `PrivilegeGroupInfo` with the following
   members." or "The following members belong to `SegmentInfo`." Naming the type
@@ -1462,8 +1462,8 @@ and fix:
   `See [Type](Type.md).` link does NOT satisfy the rule: a label-only parser (an
   LLM that reads bullet lists without tracking indentation depth) would otherwise
   attribute the nested bullets to the parent member or the response wrapper
-  instead of the declared type. Field-style bullets (`- **Name** (*Type*) -`)
-  are the most ambiguous; method-style bullets (`- Fields() (*Type*) -`) are
+  instead of the declared type. Field-style bullets (`- **Name** (*Type*)`)
+  are the most ambiguous; method-style bullets (`- Fields() (*Type*)`) are
   clearer but the ownership sentence is still required when the parent
   description does not already attribute them. The rule is satisfied by a
   `### <Type>`-style section that groups the members under the type's own heading
@@ -1656,6 +1656,28 @@ whose API semantics are uncertain from the source alone.
   runnable examples and `## Request Syntax` blocks, and `typescript` for
   type-declaration blocks (enum/interface/type/`const X = ... as const`), so an
   `interface`/`enum` declaration is never shown inside a `javascript` fence.
+- **Member-list entry format — signature on the bullet, description on the next
+  indented line. Unified across every member list — `**METHODS:**`,
+  `**REQUEST FIELDS:**`, `**REQUEST METHODS:**`, `**BUILDER METHODS:**`,
+  `**PARAMETERS:**`, `**RETURNS:**` member bullets, enum constants, and nested
+  members.** List each entry as `` - `name(args) -> Ret` ``, `` - `name()`
+  (*Type*) ``, `` - `NAME: Type` `` (constant/field), or `` - **Name** (*Type*) ``
+  on its own bullet line, leave a blank line, then indent the description by
+  four spaces on the following line(s). Do NOT inline the description on the
+  same line joined by an em-dash (` — `) — for example
+  `` - `set_capacity(capacity) -> Result<()>` — sets ... `` is the anti-form.
+  The Rust `Client/CacheConfig.md` type page is the model; any page whose method
+  descriptions sit on the same line as the signature (the rust
+  `Client/ConnectConfig.md` form before it was normalized) must be rewritten to
+  the CacheConfig form whenever a run touches it.
+- **No trailing hyphen on member signature bullets.** A bullet's signature line
+  must NOT end with a redundant hyphen (` -`). Write `` - `database_name()`
+  (*&str*) `` and `` - **Name** (*string*) ``, never `` - `database_name()`
+  (*&str*) - `` or `` - **Name** (*string*) - ``. This applies to method bullets
+  and field-style bullets alike, at every nesting depth. A page whose signature
+  bullets end with ` -` (as the rust `Collections/describe_alias.md` `**METHODS:**`
+  bullets did before they were normalized) must be fixed whenever a run touches
+  it.
 - Operation pages: `## Request Syntax` block shows a chained-builder example; the
   `**REQUEST METHODS:**` list uses `- \`WithXxx(...)\`` + a short description.
 - `**PARAMETERS:**` for constructor/type params; `**RETURNS:**` describes the
@@ -1770,10 +1792,10 @@ Every important reusable domain/model class, struct, interface, or enum gets
 its own dedicated type page, and every reference to it links to that page.
 Keep links in explanatory prose, not inside source-derived signatures or
 declarations. For a bullet such as
-`- **Schema** (*const CollectionSchema&*) -`, preserve the member declaration
+`- **Schema** (*const CollectionSchema&*)`, preserve the member declaration
 exactly and place `See [CollectionSchema](CollectionSchema.md).` in the indented
 description below it. Do not render
-`- **Schema** (*const [CollectionSchema](CollectionSchema.md)&*) -`. This
+`- **Schema** (*const [CollectionSchema](CollectionSchema.md)&*)`. This
 applies to request parameters, response members, getters/accessors, constructor
 parameters, enum variants, and type-page declarations across SDKs.
 Operation response/result wrappers and non-allowlisted nested request/response
@@ -1852,7 +1874,7 @@ to node unions.
   `create_collection` (links `DataType`/`CollectionSchema`) is the reference;
   do not leave a referenced enum/class as bare text when its page exists.
 - **Where the link goes**: keep the type as code in parameter/member *headers*
-  (`` - `field: Type` `` and `` - `member()` (*Type*) - ``) — do NOT wrap the
+  (`` - `field: Type` `` and `` - `member()` (*Type*) ``) — do NOT wrap the
   `` `field: Type` `` code span or the `` (*Type*) `` return-type header in a
   link. Add the link in the following description as "See [Type](relative.md)."
   (java `IndexParam` → "…See [IndexType](IndexType.md)" and pymilvus
@@ -1924,13 +1946,13 @@ the returned type exposes its state:**
 - **Directly exposed members — go, node, pymilvus, csharp**: the returned
   struct/class exposes its fields, interface members, dict keys, or `{ get; }`
   properties directly. Show the struct/object shape in a code block, then list
-  the members under `**PARAMETERS:**` as `- **<Member>** (*<type>*) -` bullets
+  the members under `**PARAMETERS:**` as `- **<Member>** (*<type>*)` bullets
   (go's `describeCollection` example is the model).
 - **Encapsulated — java, cpp, rust**: the returned struct/class hides its state
   behind member functions (getters/accessors). List the getters/accessors only —
   never the raw members/fields. For cpp/rust, show the struct plus its member
   functions in a code block, then list the functions under `**METHODS:**` as
-  `` - `<member>()` (*<type>*) - `` bullets. For java, list the `*Resp*` getter
+  `` - `<member>()` (*<type>*) `` bullets. For java, list the `*Resp*` getter
   methods directly under `**RETURNS:**` as `` `getXxx()` `` bullets (no
   `**METHODS:**` heading; see the java (V2) template below).
 
@@ -1966,11 +1988,11 @@ type Collection struct {
 
 **PARAMETERS:**
 
-- **ID** (*int64*) -
+- **ID** (*int64*)
 
     The unique identifier of the collection.
 
-- **Name** (*string*) -
+- **Name** (*string*)
 
     The name of the collection.
 ````
@@ -1996,27 +2018,27 @@ DescribeCollectionResponse
 
 **METHODS:**
 
-- `description()` (*&CollectionDesc*) -
+- `description()` (*&CollectionDesc*)
 
     The collection description.
 
-    - `get_collection_name()` (*&str*) -
+    - `get_collection_name()` (*&str*)
 
         The name of the collection.
 
-    - `get_schema()` (*&CollectionSchema*) -
+    - `get_schema()` (*&CollectionSchema*)
 
         The collection schema.
 
-        - `get_fields()` (*&[FieldSchema]*) -
+        - `get_fields()` (*&[FieldSchema]*)
 
             The fields declared on the collection.
 ````
 
 Rules:
-- Members under `**PARAMETERS:**` are field-style `- **<Member>** (*<type>*) -`
+- Members under `**PARAMETERS:**` are field-style `- **<Member>** (*<type>*)`
   bullets; functions under `**METHODS:**` are method-style
-  `` - `<member>()` (*<type>*) - `` bullets. Nested members/functions indent
+  `` - `<member>()` (*<type>*) `` bullets. Nested members/functions indent
   further. The type names match the SDK's own response class at the target tag.
 - **Expand nested struct/class members recursively** (the C++ `describeCollection`
   example is the model: `response` → `Desc`/`CollectionDesc` → `Schema`/`CollectionSchema`
@@ -2082,11 +2104,11 @@ Rules:
 
   **PARAMETERS:**
 
-  - **ID** (*int64*) -
+  - **ID** (*int64*)
 
       The unique identifier of the collection.
 
-  - **Name** (*string*) -
+  - **Name** (*string*)
 
       The name of the collection.
   ````
@@ -2106,11 +2128,11 @@ Rules:
 
   **PARAMETERS:**
 
-  - **schema** (*CollectionSchema*) -
+  - **schema** (*CollectionSchema*)
 
       The schema of the collection.
 
-  - **collectionID** (*string*) -
+  - **collectionID** (*string*)
 
       The internal collection ID assigned by Milvus.
   ````
@@ -2156,19 +2178,19 @@ Rules:
 
   **METHODS:**
 
-  - `Desc()` (*const CollectionDesc&*) -
+  - `Desc()` (*const CollectionDesc&*)
 
       Get collection description.
 
-      - `CollectionName()` (*const std::string&*) -
+      - `CollectionName()` (*const std::string&*)
 
           Get name of the collection.
 
-      - `Schema()` (*const CollectionSchema&*) -
+      - `Schema()` (*const CollectionSchema&*)
 
           Collection schema.
 
-          - `Fields()` (*const std::vector<FieldSchema>&*) -
+          - `Fields()` (*const std::vector<FieldSchema>&*)
 
               Fields schema array.
   ````
@@ -2188,19 +2210,19 @@ Rules:
 
   **METHODS:**
 
-  - `description()` (*&CollectionDesc*) -
+  - `description()` (*&CollectionDesc*)
 
       The collection description.
 
-      - `get_collection_name()` (*&str*) -
+      - `get_collection_name()` (*&str*)
 
           The name of the collection.
 
-      - `get_collection_id()` (*i64*) -
+      - `get_collection_id()` (*i64*)
 
           The numeric ID of the collection.
 
-      - `get_schema()` (*&CollectionSchema*) -
+      - `get_schema()` (*&CollectionSchema*)
 
           The collection schema, with field definitions and the primary key.
   ````

@@ -17,21 +17,21 @@ drop_index_properties(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the target collection.
 
-- **index_name** (*str*) -
+- **index_name** (*str*)
 
     The name of the index file to drop.
 
-- **property_keys** (*List[str]*) -
+- **property_keys** (*List[str]*)
 
     The names of the properties to drop in a list. Possible properties are as follows:
 
     - `mmap.enabled`
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

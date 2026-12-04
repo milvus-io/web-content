@@ -19,7 +19,7 @@ append_row(
 
 **PARAMETERS:**
 
-- **row** (*dict*) -
+- **row** (*dict*)
 
     A dictionary representing an entity to be appended.
 

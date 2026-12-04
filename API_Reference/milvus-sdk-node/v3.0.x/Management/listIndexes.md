@@ -20,21 +20,21 @@ await milvusClient.listIndexes({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The name of an existing field in the collection. 
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the index to describe.
 
@@ -57,21 +57,21 @@ This method returns a promise that resolves to a **ListIndexResponse** object.
 
 **PARAMETERS:**
 
-- **indexes** (*string[]*) -
+- **indexes** (*string[]*)
 A list of index names defined on the requested collection.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

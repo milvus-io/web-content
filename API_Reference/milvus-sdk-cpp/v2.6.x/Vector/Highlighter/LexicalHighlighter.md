@@ -48,11 +48,17 @@ LexicalHighlighter();
 
 A lexical highlight query: match `text` of the given `type` in a `field`.
 
-- **type** (*std::string*) — Query type, e.g. "term" or "phrase".
+- **type** (*std::string*)
 
-- **field** (*std::string*) — Field to highlight.
+    Query type, e.g. "term" or "phrase".
 
-- **text** (*std::string*) — Text to match.
+- **field** (*std::string*)
+
+    Field to highlight.
+
+- **text** (*std::string*)
+
+    Text to match.
 
 ## Example
 

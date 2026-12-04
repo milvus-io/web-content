@@ -49,19 +49,19 @@ CancelRequestsResponse
 
 **METHODS:**
 
-- `canceled()` (*&[RunningRequestInfo]*) -
+- `canceled()` (*&[RunningRequestInfo]*)
 
     The canceled requests, each as it was at the moment it was canceled. See [RunningRequestInfo](RunningRequestInfo.md).
 
-- `not_found()` (*&[String]*) -
+- `not_found()` (*&[String]*)
 
     The ids no proxy holds, known because every proxy answered: the request already finished, never existed, or was issued by another user.
 
-- `undetermined()` (*&[String]*) -
+- `undetermined()` (*&[String]*)
 
     The ids not canceled while some proxy did not answer: each may be running on that proxy or may have finished. Retry the cancel, or list again, once the proxy is back.
 
-- `node_results()` (*&[RunningRequestNodeResult]*) -
+- `node_results()` (*&[RunningRequestNodeResult]*)
 
     The outcome on each proxy. See [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

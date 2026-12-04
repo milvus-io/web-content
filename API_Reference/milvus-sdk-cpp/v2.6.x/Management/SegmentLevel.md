@@ -14,15 +14,25 @@ enum class SegmentLevel {
 
 **Constants:**
 
-- **UNKNOWN** (-1) - The segment level is unknown.
+- **UNKNOWN** (-1)
 
-- **LEGACY** (0) - Legacy segment.
+    The segment level is unknown.
 
-- **L0** (1) - Level-0 segment (delta log).
+- **LEGACY** (0)
 
-- **L1** (2) - Level-1 sealed segment.
+    Legacy segment.
 
-- **L2** (3) - Level-2 sealed segment.
+- **L0** (1)
+
+    Level-0 segment (delta log).
+
+- **L1** (2)
+
+    Level-1 sealed segment.
+
+- **L2** (3)
+
+    Level-2 sealed segment.
 
 ## Example
 

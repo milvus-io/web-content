@@ -8,13 +8,13 @@ func (c *Client) AddCollectionField(ctx context.Context, opt AddCollectionFieldO
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to which the field is added.
 
-- **field** (*[entity.Field](Field.md)*) -
+- **field** (*[entity.Field](Field.md)*)
 
     **[REQUIRED]**
 

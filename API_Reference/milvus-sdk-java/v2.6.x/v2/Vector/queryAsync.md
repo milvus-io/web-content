@@ -28,13 +28,15 @@ For the full list of `QueryReq` builder methods, refer to [query()](query.md).
 
 A future completed with a **QueryResp** object that contains query rows with the specified output fields, or completed exceptionally when the operation fails. The **QueryResp** object exposes the following getters:
 
-- `getQueryResults()` (*List\<QueryResult\>*) -
+- `getQueryResults()` (*List\<QueryResult\>*)
 
     The query result rows. Each **QueryResult** has the following getter:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the row.
+    - `getEntity()` (*Map<String, Object>*)
 
-- `getSessionTs()` (*long*) -
+        The output field names and values for the row.
+
+- `getSessionTs()` (*long*)
 
     The session timestamp used for the query.
 

@@ -14,13 +14,13 @@ create_alias(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to create an alias for.
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 

@@ -14,7 +14,7 @@ mkts_from_unixtime(
 
 **PARAMETERS:**
 
-- **epoch** (*float*) -
+- **epoch** (*float*)
 
     **[REQUIRED]**
 
@@ -22,11 +22,11 @@ mkts_from_unixtime(
 
     A UNIX epoch timestamp is an integer that represents the time elapsed since January 1, 1970 (midnight UTC/GMT) in seconds.
 
-- **milliseconds** (*float*) -
+- **milliseconds** (*float*)
 
     An incremental time interval in milliseconds.
 
-- **delta** (*Optional[timedelta]*) -
+- **delta** (*Optional[timedelta]*)
 
     A **datetime.timedelta** object that represents the duration expressing the difference between two [`date`](https://docs.python.org/3/library/datetime.html#datetime.date), [`time`](https://docs.python.org/3/library/datetime.html#datetime.time), or [`datetime`](https://docs.python.org/3/library/datetime.html#datetime.datetime) instances to microsecond resolution.
 

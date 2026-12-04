@@ -18,11 +18,11 @@ listRefreshExternalCollectionJobs(ListRefreshExternalCollectionJobsReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The collection name to filter by. If empty, jobs across all collections in the database are returned.
 
@@ -34,7 +34,7 @@ listRefreshExternalCollectionJobs(ListRefreshExternalCollectionJobsReq.builder()
 
 A **ListRefreshExternalCollectionJobsResp** object that wraps `List<RefreshExternalCollectionJobInfo>` accessible via `getJobs()`.
 
-- `getJobs()` (*List\<RefreshExternalCollectionJobInfo\>*) -
+- `getJobs()` (*List\<RefreshExternalCollectionJobInfo\>*)
 
     The refresh jobs that match the request filter. Each **RefreshExternalCollectionJobInfo** has the same shape as the entry returned by `getRefreshExternalCollectionProgress()`. See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).
 

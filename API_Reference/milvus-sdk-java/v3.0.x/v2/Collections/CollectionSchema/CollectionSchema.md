@@ -23,27 +23,27 @@ CreateCollectionReq.CollectionSchema.builder()
 
 **BUILDER METHODS:**
 
-- `fieldSchemaList(List<CreateCollectionReq.FieldSchema> fieldSchemaList)` -
+- `fieldSchemaList(List<CreateCollectionReq.FieldSchema> fieldSchemaList)`
 
     A list of **[FieldSchema](../FieldSchema.md)** objects that define the fields in the collection schema. A field schema represents and contains metadata for a single field, while **CollectionSchema** ties together a list of [FieldSchema](../FieldSchema.md) objects to define the full schema.
 
-- `structFields(List<CreateCollectionReq.StructFieldSchema> structFields)` -
+- `structFields(List<CreateCollectionReq.StructFieldSchema> structFields)`
 
     A list of struct fields (nested-object fields) for the schema. Use this when the collection contains fields whose values are themselves structured records. See [StructFieldSchema](../StructFieldSchema/StructFieldSchema.md).
 
-- `enableDynamicField(boolean enableDynamicField)` -
+- `enableDynamicField(boolean enableDynamicField)`
 
     When set to `true`, enables a hidden dynamic field (`$meta`) so inserts can carry arbitrary key-value attributes outside the declared schema. Default: `false`.
 
-- `functionList(List<CreateCollectionReq.Function> functionList)` -
+- `functionList(List<CreateCollectionReq.Function> functionList)`
 
     Attaches functions (e.g., BM25, JSON-path extraction) that derive values from existing fields at insert time. Each `Function` declares its inputs, outputs, and parameters. See [Function](../Function/Function.md).
 
-- `externalSource(String externalSource)` -
+- `externalSource(String externalSource)`
 
     Identifies the external source (e.g., a S3 bucket, a Lakehouse table) bound to this collection. Pairs with `externalSpec` to define an external collection that refreshes from outside Milvus.
 
-- `externalSpec(JsonObject externalSpec)` -
+- `externalSpec(JsonObject externalSpec)`
 
     Specification for the external source — typically JSON describing connection details and refresh policy. Used together with `externalSource`.
 

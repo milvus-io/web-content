@@ -20,41 +20,41 @@ await milvusClient.alterCollectionFieldProperties({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the target collection.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the target field name.
 
-- **properties** (*Properties*) -
+- **properties** (*Properties*)
 
     **[REQUIRED]**
 
     The properties to change and their expected values in a TypeScript **Record**. Possible values are as follows:
 
-    - **max_length** (*number*) -
+    - **max_length** (*number*)
 
         The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
         This is mandatory for a **DataType.VARCHAR** field. See [DataType](DataType.md).
 
-    - **max_capacity** (*number*) -
+    - **max_capacity** (*number*)
 
         The number of elements in an Array field value.
 
         This is mandatory for a **DataType.ARRAY** field. See [DataType](DataType.md).
 
-    - **mmap_enabled** (*bool*) -
+    - **mmap_enabled** (*bool*)
 
         Whether Milvus maps the field data into memory instead of fully loading it. For details, refer to MMap-enabled Data Storage.
 
@@ -80,15 +80,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

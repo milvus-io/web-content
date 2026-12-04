@@ -16,7 +16,7 @@ await milvusClient.listDatabases({
 
 **PARAMETERS:**
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -39,27 +39,27 @@ This method returns a promise that resolves to a **ListDatabasesResponse** objec
 
 **PARAMETERS:**
 
-- **db_names** (*string[]*) -
+- **db_names** (*string[]*)
 A list of database names defined in the current Milvus instance.
 
-- **db_ids** (*string[]*) -
+- **db_ids** (*string[]*)
 The internal database identifiers, in the same order as **db_names**.
 
-- **created_timestamp** (*string[]*) -
+- **created_timestamp** (*string[]*)
 The creation timestamps of the databases, in the same order as **db_names**.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

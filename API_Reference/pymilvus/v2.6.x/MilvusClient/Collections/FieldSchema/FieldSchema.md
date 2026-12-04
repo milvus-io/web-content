@@ -15,46 +15,46 @@ FieldSchema(
 
 **PARAMETERS:**
 
-- **name** (*str*) -
+- **name** (*str*)
 **[REQUIRED]**
 Name of the field.
 
-- **dtype** (*[DataType](../DataType.md)*) -
+- **dtype** (*[DataType](../DataType.md)*)
 **[REQUIRED]**
 Data type of the field.
 
-- **description** (*str*) -
+- **description** (*str*)
 Default: `""`
 Description of the field.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 Additional field options.
 
-    - **is_primary** (*bool*) -
+    - **is_primary** (*bool*)
 Whether the field is the collection primary key.
 
-    - **auto_id** (*bool*) -
+    - **auto_id** (*bool*)
 Whether Milvus automatically generates primary-key values.
 
-    - **nullable** (*bool*) -
+    - **nullable** (*bool*)
 Whether the field can contain null values.
 
-    - **default_value** (*Any*) -
+    - **default_value** (*Any*)
 Default value used when the field value is omitted.
 
-    - **dim** (*int*) -
+    - **dim** (*int*)
 Dimension of a dense vector field.
 
-    - **max_length** (*int*) -
+    - **max_length** (*int*)
 Maximum length of a VARCHAR field.
 
-    - **element_type** (*[DataType](../DataType.md)*) -
+    - **element_type** (*[DataType](../DataType.md)*)
 Data type of elements in an ARRAY field.
 
-    - **is_partition_key** (*bool*) -
+    - **is_partition_key** (*bool*)
 Whether the field is the partition key.
 
-    - **is_clustering_key** (*bool*) -
+    - **is_clustering_key** (*bool*)
 Whether the field is the clustering key.
 
 **RETURN TYPE:**

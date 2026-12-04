@@ -13,11 +13,11 @@ update_resource_groups(
 
 **PARAMETERS:**
 
-- **configs** (*Dict[str, [ResourceGroupConfig](ResourceGroupConfig.md)]*) - 
+- **configs** (*Dict[str, [ResourceGroupConfig](ResourceGroupConfig.md)]*)
 
     A dictionary containing the resource group name as the key and the configuration of the resource group after the update as the value. The value should be a **[ResourceGroupConfig](ResourceGroupConfig.md)** object.
 
-- **timeout** (*float* | *None*) - 
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to *None* indicates that it timeouts when a response arrives or an error occurs.
 
@@ -31,7 +31,9 @@ None
 
 **EXCEPTIONS:**
 
-- `MilvusException` - Raised if any error occurs during this operation.
+- `MilvusException`
+
+    Raised if any error occurs during this operation.
 
 ## Example
 

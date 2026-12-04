@@ -21,15 +21,15 @@ await client.TransferNodeAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SourceResourceGroup` (*string*) -
+- `SourceResourceGroup` (*string*)
 
     The name of the resource group to transfer nodes from.
 
-- `TargetResourceGroup` (*string*) -
+- `TargetResourceGroup` (*string*)
 
     The name of the resource group to transfer nodes to.
 
-- `NumNode` (*int*) -
+- `NumNode` (*int*)
 
     The number of query nodes to transfer.
 

@@ -33,11 +33,11 @@ GetCollectionStatsReq.builder()
 
 A **GetCollectionStatsResp** object that contains `numOfEntities` and the complete stats map returned by Milvus.
 
-- `getNumOfEntities()` (*Long*) -
+- `getNumOfEntities()` (*Long*)
 
     The number of entities in the collection.
 
-- `getStats()` (*Map\<String, String\>*) -
+- `getStats()` (*Map\<String, String\>*)
 
     The complete stats map returned by Milvus.
 

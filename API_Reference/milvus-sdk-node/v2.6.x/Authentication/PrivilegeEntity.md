@@ -8,7 +8,7 @@ export type PrivilegeEntity = { name: PrivilegesTypes };
 
 **FIELDS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     The privilege name (a `PrivilegesTypes` value, e.g. `Insert`, `Query`).
 

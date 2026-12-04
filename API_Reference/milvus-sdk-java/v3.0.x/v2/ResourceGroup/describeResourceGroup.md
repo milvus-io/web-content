@@ -35,87 +35,87 @@ describeResourceGroup(DescribeResourceGroupReq.builder()
 
 A **DescribeResourceGroupResp** object contains the following getters:.
 
-- `getGroupName()` (*String*) -
+- `getGroupName()` (*String*)
 
     The name of the current resource group.
 
-- `getCapacity()` (*Integer*) -
+- `getCapacity()` (*Integer*)
 
     The number of query nodes allocated to the current resource group.
 
-- `getNumberOfAvailableNode()` (*Integer*) -
+- `getNumberOfAvailableNode()` (*Integer*)
 
     The number of available query nodes.
 
-- `getNumberOfLoadedReplica()` (*Map<String, Integer>*) -
+- `getNumberOfLoadedReplica()` (*Map<String, Integer>*)
 
     The number of loaded replicas per query node.
 
-- `getNumberOfOutgoingNode()` (*Map<String, Integer>*) -
+- `getNumberOfOutgoingNode()` (*Map<String, Integer>*)
 
     The number of outgoing nodes.
 
-- `getNumberOfIncomingNode()` (*Map<String, Integer>*) -
+- `getNumberOfIncomingNode()` (*Map<String, Integer>*)
 
     The number of incoming nodes.
 
-- `getConfig()` (*ResourceGroupConfig*) -
+- `getConfig()` (*ResourceGroupConfig*)
 
     The configuration of the current resource group, which is a **ResourceGroupConfig** object as follows:
 
-    - `getRequests()` (*ResourceGroupLimit*) -
+    - `getRequests()` (*ResourceGroupLimit*)
 
         The number of nodes required by a resource group. A **ResourceGroupLimit** exposes one getter:
 
-        - `getNodeNum()` (*Integer*) -
+        - `getNodeNum()` (*Integer*)
 
             The number of nodes.
 
-    - `getLimits()` (*ResourceGroupLimit*) -
+    - `getLimits()` (*ResourceGroupLimit*)
 
         The maximum number of nodes required by a resource group. A **ResourceGroupLimit** exposes one getter:
 
-        - `getNodeNum()` (*Integer*) -
+        - `getNodeNum()` (*Integer*)
 
             The maximum number of nodes.
 
-    - `getFrom()` (*List\<ResourceGroupTransfer>*) -
+    - `getFrom()` (*List\<ResourceGroupTransfer>*)
 
         The source resource groups for necessary transfers. Each **ResourceGroupTransfer** exposes one getter:
 
-        - `getResourceGroupName()` (*String*) -
+        - `getResourceGroupName()` (*String*)
 
             The name of the source resource group.
 
-    - `getTo()` (*List\<ResourceGroupTransfer>*) -
+    - `getTo()` (*List\<ResourceGroupTransfer>*)
 
         The target resource groups for necessary transfers. Each **ResourceGroupTransfer** exposes one getter:
 
-        - `getResourceGroupName()` (*String*) -
+        - `getResourceGroupName()` (*String*)
 
             The name of the target resource group.
 
-    - `getNodeFilter()` (*ResourceGroupNodeFilter*) -
+    - `getNodeFilter()` (*ResourceGroupNodeFilter*)
 
         A filter used to filter the query nodes with specified node labels. A **ResourceGroupNodeFilter** exposes one getter:
 
-        - `getNodeLabels()` (*Map<String, String>*) -
+        - `getNodeLabels()` (*Map<String, String>*)
 
             The node labels that matching nodes must have.
 
-- `getNodes()` (*List\<NodeInfo>*) -
+- `getNodes()` (*List\<NodeInfo>*)
 
     A list of nodes, each of which is a **NodeInfo** object.
 
-    - `getNodeId()` (Long) -
+    - `getNodeId()` (Long)
 
         The ID of the current query node.
 
-    - `getAddress()` (String) -
+    - `getAddress()` (String)
 
         The address of the current query node.
 
-    - `getHostname()` (String) -
+    - `getHostname()` (String)
 
         The hostname of the current query node.
 

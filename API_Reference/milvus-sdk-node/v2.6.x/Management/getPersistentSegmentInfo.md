@@ -18,17 +18,17 @@ await milvusClient.getPersistentSegmentInfo({
 
 **PARAMETERS:**
 
-- **collectionName** (*string*) -
+- **collectionName** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **dbName** (*string*) -
+- **dbName** (*string*)
 
     The name of the database. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     RPC timeout in milliseconds. Optional.
 
@@ -47,53 +47,53 @@ This method returns a promise that resolves to a **GePersistentSegmentInfoRespon
 
 **PARAMETERS:**
 
-- **infos** (*PersistentSegmentInfo[]*) -
+- **infos** (*PersistentSegmentInfo[]*)
 A list of segment-level descriptors for segments persisted to object storage. Each entry is a `PersistentSegmentInfo` with the following members.
 
-    - **segmentID** (*number*) -
+    - **segmentID** (*number*)
 
         The segment identifier.
 
-    - **collectionID** (*number*) -
+    - **collectionID** (*number*)
 
         The collection that owns the segment.
 
-    - **partitionID** (*number*) -
+    - **partitionID** (*number*)
 
         The partition that owns the segment.
 
-    - **num_rows** (*number*) -
+    - **num_rows** (*number*)
 
         The number of rows in the segment.
 
-    - **state** ([SegmentState](SegmentState.md)) -
+    - **state** ([SegmentState](SegmentState.md))
 
         The segment state. For the full list of possible values, refer to the `getQuerySegmentInfo()` doc.
 
-    - **level** ([SegmentLevel](SegmentLevel.md)) -
+    - **level** ([SegmentLevel](SegmentLevel.md))
 
         The segment level. Possible values are **Legacy**, **L0**, **L1**, and **L2**.
 
-    - **is_sorted** (*boolean*) -
+    - **is_sorted** (*boolean*)
 
         Whether the segment data is sorted by primary key.
 
-    - **storage_version** (*number*) -
+    - **storage_version** (*number*)
 
         The storage format version of the segment.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

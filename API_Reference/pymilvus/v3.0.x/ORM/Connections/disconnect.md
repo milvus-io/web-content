@@ -18,7 +18,7 @@ disconnect(alias: str)
 
 **PARAMETERS:**
 
-- **alias** (*string*) -
+- **alias** (*string*)
 
     **[REQUIRED]**
 

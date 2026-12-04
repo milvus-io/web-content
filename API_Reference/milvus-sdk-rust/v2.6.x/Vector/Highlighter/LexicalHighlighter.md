@@ -38,17 +38,49 @@ pub struct LexicalHighlighter
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `highlight_queries(value)` / `set_highlight_queries(value)` / `get_highlight_queries()` - Sets or returns the highlight queries.
-- `add_highlight_query(value)` - Appends one highlight query.
-- `highlight_search_text(value)` / `set_highlight_search_text(value)` / `get_highlight_search_text()` - Sets or returns whether search terms are highlighted.
-- `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()` - Sets or returns the pre tags.
-- `add_pre_tag(value)` - Appends one pre tag.
-- `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()` - Sets or returns the post tags.
-- `add_post_tag(value)` - Appends one post tag.
-- `fragment_offset(value)` / `set_fragment_offset(value)` / `get_fragment_offset()` - Sets or returns the fragment offset.
-- `fragment_size(value)` / `set_fragment_size(value)` / `get_fragment_size()` - Sets or returns the fragment size.
-- `num_of_fragments(value)` / `set_num_of_fragments(value)` / `get_num_of_fragments()` - Sets or returns the maximum number of fragments.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `highlight_queries(value)` / `set_highlight_queries(value)` / `get_highlight_queries()`
+
+    Sets or returns the highlight queries.
+
+- `add_highlight_query(value)`
+
+    Appends one highlight query.
+
+- `highlight_search_text(value)` / `set_highlight_search_text(value)` / `get_highlight_search_text()`
+
+    Sets or returns whether search terms are highlighted.
+
+- `pre_tags(value)` / `set_pre_tags(value)` / `get_pre_tags()`
+
+    Sets or returns the pre tags.
+
+- `add_pre_tag(value)`
+
+    Appends one pre tag.
+
+- `post_tags(value)` / `set_post_tags(value)` / `get_post_tags()`
+
+    Sets or returns the post tags.
+
+- `add_post_tag(value)`
+
+    Appends one post tag.
+
+- `fragment_offset(value)` / `set_fragment_offset(value)` / `get_fragment_offset()`
+
+    Sets or returns the fragment offset.
+
+- `fragment_size(value)` / `set_fragment_size(value)` / `get_fragment_size()`
+
+    Sets or returns the fragment size.
+
+- `num_of_fragments(value)` / `set_num_of_fragments(value)` / `get_num_of_fragments()`
+
+    Sets or returns the maximum number of fragments.
 
 ### HighlightQuery
 
@@ -70,10 +102,21 @@ Each entry of `highlight_queries` identifies the terms to highlight for a text-b
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `query_type(value)` / `set_query_type(value)` / `get_query_type()` - Sets or returns the query type.
-- `field(value)` / `set_field(value)` / `get_field()` - Sets or returns the field name.
-- `text(value)` / `set_text(value)` / `get_text()` - Sets or returns the terms to highlight.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `query_type(value)` / `set_query_type(value)` / `get_query_type()`
+
+    Sets or returns the query type.
+
+- `field(value)` / `set_field(value)` / `get_field()`
+
+    Sets or returns the field name.
+
+- `text(value)` / `set_text(value)` / `get_text()`
+
+    Sets or returns the terms to highlight.
 
 ## Example
 

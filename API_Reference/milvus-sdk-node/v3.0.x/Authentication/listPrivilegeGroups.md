@@ -37,30 +37,30 @@ This method returns a promise that resolves to a **ListPrivilegeGroupsResponse**
 
 **PARAMETERS:**
 
-- **privilege_groups** (*[PrivelegeGroup](PrivelegeGroup.md)[]*) -
+- **privilege_groups** (*[PrivelegeGroup](PrivelegeGroup.md)[]*)
 
 A list of privilege groups defined in the current Milvus instance.
 
-    - **group_name** (*string*) -
+    - **group_name** (*string*)
 
         The name of the privilege group.
 
-    - **privileges** (*[PrivilegeEntity](PrivilegeEntity.md)[]*) -
+    - **privileges** (*[PrivilegeEntity](PrivilegeEntity.md)[]*)
 
         The privileges contained in the group.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

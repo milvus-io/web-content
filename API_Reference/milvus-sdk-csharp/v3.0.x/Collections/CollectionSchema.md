@@ -19,39 +19,39 @@ public sealed class CollectionSchema
 
 **PARAMETERS:**
 
-- `Name` (*string?*) -
+- `Name` (*string?*)
 
     The name of the collection.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     An optional description for the collection.
 
-- `Fields` (*IList\<FieldSchema\>*) -
+- `Fields` (*IList\<FieldSchema\>*)
 
     The fields defined in the schema. See [FieldSchema](FieldSchema.md).
 
-- `Functions` (*IList\<Function\>*) -
+- `Functions` (*IList\<Function\>*)
 
     The functions defined in the schema (e.g. BM25 full-text search functions). See [Function](Function.md).
 
-- `StructFields` (*IList\<StructFieldSchema\>*) -
+- `StructFields` (*IList\<StructFieldSchema\>*)
 
     The struct fields defined in the schema. See [StructFieldSchema](StructFieldSchema.md).
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     The properties of the collection, returned by describe.
 
-- `EnableDynamicFields` (*bool*) -
+- `EnableDynamicFields` (*bool*)
 
     Whether to enable dynamic fields for this schema. Defaults to `false`.
 
-- `ExternalSource` (*string?*) -
+- `ExternalSource` (*string?*)
 
     The external data source of an external collection, e.g. `"s3://bucket/path"`. Set together with `ExternalSpec` and the external-field mappings on `FieldSchema` to create an external collection. Mirrors the Java/C++/Rust SDKs' `externalSource`.
 
-- `ExternalSpec` (*string?*) -
+- `ExternalSpec` (*string?*)
 
     The external file specification of an external collection (a JSON string), e.g. `"{\"format\":\"parquet\"}"`. Mirrors the Java/C++/Rust SDKs' `externalSpec`.
 

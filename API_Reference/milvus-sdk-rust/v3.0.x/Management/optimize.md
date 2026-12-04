@@ -61,51 +61,51 @@ OptimizeTask
 
 **METHODS:**
 
-- `get_result()` (*Result<response::utility::OptimizeResponse>*) -
+- `get_result()` (*Result<response::utility::OptimizeResponse>*)
 
     Waits for the optimization result, blocking until it completes or the timeout elapses.
 
-    - `status_text()` (*&str*) -
+    - `status_text()` (*&str*)
 
         The status text of the completed optimization.
 
-    - `collection_name()` (*&str*) -
+    - `collection_name()` (*&str*)
 
         The name of the optimized collection.
 
-    - `compaction_id()` (*i64*) -
+    - `compaction_id()` (*i64*)
 
         The ID of the compaction action.
 
-    - `target_size()` (*&str*) -
+    - `target_size()` (*&str*)
 
         The target segment size used for the optimization.
 
-    - `progress_history()` (*&[String]*) -
+    - `progress_history()` (*&[String]*)
 
         The optimization progress messages recorded so far.
 
-- `cancel()` (*bool*) -
+- `cancel()` (*bool*)
 
     Requests cooperative cancellation of the optimization task.
 
-- `is_done()` (*bool*) -
+- `is_done()` (*bool*)
 
     Whether the optimization task has finished.
 
-- `is_cancelled()` (*bool*) -
+- `is_cancelled()` (*bool*)
 
     Whether cancellation of the task has been requested.
 
-- `current_progress()` (*Option<String>*) -
+- `current_progress()` (*Option<String>*)
 
     The latest optimization progress message.
 
-- `progress_history()` (*Vec<String>*) -
+- `progress_history()` (*Vec<String>*)
 
     All optimization progress messages recorded so far.
 
-- `task_status()` (*Result<()>*) -
+- `task_status()` (*Result<()>*)
 
     The final task status, or success while the task is still running.
 

@@ -21,8 +21,13 @@ resp, err := cli.GetReplicateInfo(ctx, &milvuspb.GetReplicateInfoRequest{
 
     The replicate-info request, with the following fields:
 
-    - `SourceClusterId` (*string*) - The ID of the source cluster.
-    - `TargetPchannel` (*string*) - The physical channel to query.
+    - `SourceClusterId` (*string*)
+
+        The ID of the source cluster.
+
+    - `TargetPchannel` (*string*)
+
+        The physical channel to query.
 
 - **opts** (*...grpc.CallOption*)
 

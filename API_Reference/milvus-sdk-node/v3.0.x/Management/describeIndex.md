@@ -20,21 +20,21 @@ await milvusClient.describeIndex(data)
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The name of an existing field in the collection. 
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the index to describe.
 
@@ -57,58 +57,58 @@ This method returns a promise that resolves to a **DescribeIndexResponse** objec
 
 **PARAMETERS:**
 
-- **index_descriptions** (*[IndexDescription](IndexDescription.md)[]*) -
+- **index_descriptions** (*[IndexDescription](IndexDescription.md)[]*)
 
 A list of index descriptions for the requested collection. When **field_name** or **index_name** is supplied, the list contains only the matching entry.
 
-    - **index_name** (*string*) -
+    - **index_name** (*string*)
 
         The index name.
 
-    - **indexID** (*number*) -
+    - **indexID** (*number*)
 
         The internal index identifier.
 
-    - **params** (*KeyValuePair[]*) -
+    - **params** (*KeyValuePair[]*)
 
         The index parameters captured at creation (for example, **index_type**, **metric_type**, **params**).
 
-    - **field_name** (*string*) -
+    - **field_name** (*string*)
 
         The field on which the index is built.
 
-    - **indexed_rows** (*string*) -
+    - **indexed_rows** (*string*)
 
         The number of rows that have been indexed so far.
 
-    - **total_rows** (*string*) -
+    - **total_rows** (*string*)
 
         The total number of rows the index covers.
 
-    - **state** (*string*) -
+    - **state** (*string*)
 
         The build state of the index. Possible values are **IndexStateNone**, **Unissued**, **InProgress**, **Finished**, and **Failed**.
 
-    - **index_state_fail_reason** (*string*) -
+    - **index_state_fail_reason** (*string*)
 
         The failure reason when **state** is **Failed**, otherwise an empty string.
 
-    - **pending_index_rows** (*string*) -
+    - **pending_index_rows** (*string*)
 
         The number of rows still waiting to be indexed.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

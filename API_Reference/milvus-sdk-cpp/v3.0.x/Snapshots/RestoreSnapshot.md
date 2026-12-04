@@ -65,9 +65,9 @@ auto request = milvus::RestoreSnapshotRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The restore job ID is carried in the response object.
 
-- **response** (*RestoreSnapshotResponse*) -
+- **response** (*RestoreSnapshotResponse*)
 
-    - **JobID** (*int64_t*) -
+    - **JobID** (*int64_t*)
 
         Get the restore job identifier.
 

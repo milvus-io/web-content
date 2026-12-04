@@ -16,19 +16,33 @@ enum class FunctionChainStage {
 
 **Constants:**
 
-- **UNSPECIFIED** (0) - Unset stage.
+- **UNSPECIFIED** (0)
 
-- **INGESTION** (1) - Runs during data ingestion.
+    Unset stage.
 
-- **PRE_PROCESS** (2) - Runs before the search.
+- **INGESTION** (1)
 
-- **L0_RERANK** (3) - First rerank stage on search results.
+    Runs during data ingestion.
 
-- **L1_RERANK** (4) - Second rerank stage on search results.
+- **PRE_PROCESS** (2)
 
-- **L2_RERANK** (5) - Third rerank stage on search results.
+    Runs before the search.
 
-- **POST_PROCESS** (6) - Runs after the search.
+- **L0_RERANK** (3)
+
+    First rerank stage on search results.
+
+- **L1_RERANK** (4)
+
+    Second rerank stage on search results.
+
+- **L2_RERANK** (5)
+
+    Third rerank stage on search results.
+
+- **POST_PROCESS** (6)
+
+    Runs after the search.
 
 ## Example
 

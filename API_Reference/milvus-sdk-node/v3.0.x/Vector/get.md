@@ -26,27 +26,27 @@ await milvusClient.get({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **ids** (*string[]* | *number[]*) -
+- **ids** (*string[]* | *number[]*)
 
     **[REQUIRED]**
 
     A specific entity ID or a list of entity IDs.
 
-- **consistency_level** (*ConsistencyLevelEnum*) -
+- **consistency_level** (*ConsistencyLevelEnum*)
 
     The consistency level of the target collection. See [ConsistencyLevelEnum](../Collections/ConsistencyLevelEnum.md).
 
-- **limit** (*number*) -
+- **limit** (*number*)
 
     The total number of entities to return.
 
@@ -54,7 +54,7 @@ await milvusClient.get({
 
     The sum of this value and **offset** in **param** should be less than or equal to 16,384. 
 
-- **offset** (*number*) -
+- **offset** (*number*)
 
     The number of records to skip in the search result. 
 
@@ -62,25 +62,25 @@ await milvusClient.get({
 
     The sum of this value and `limit` should be less than or equal to 16,384. 
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 
     A list of the names of the partitions in the target collection.
 
-- **output_fields** (*string[]*) -
+- **output_fields** (*string[]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, all fields are selected as the output fields.
 
-- **transformers** (*[OutputTransformers](OutputTransformers.md)*) -
+- **transformers** (*[OutputTransformers](OutputTransformers.md)*)
 
     A custom function to convert data for specific data types.
 
-- **exprValues** (*keyValueObj*) -
+- **exprValues** (*keyValueObj*)
 
     If you use placeholders in the filter expression, you can specify the actual values for these placeholders as key-value pairs.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. 
 
@@ -101,21 +101,21 @@ This method returns a promise that resolves to a **QueryResults** object.
 
 **PARAMETERS:**
 
-- **data** (*Record<string, any>[]*) -
+- **data** (*Record<string, any>[]*)
 The rows whose primary keys match the supplied **ids**. Each entry is keyed by field name and carries the value for every requested **output_fields** entry plus the primary key.
 
 - **ResStatus**
 A **ResStatus** object.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

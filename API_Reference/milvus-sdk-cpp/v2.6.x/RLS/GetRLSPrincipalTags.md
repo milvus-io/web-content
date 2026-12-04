@@ -47,13 +47,13 @@ auto request = GetRLSPrincipalTagsRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the GetRLSPrincipalTagsResponse carries the decoded tags of the principal.
 
-- **response** (*GetRLSPrincipalTagsResponse*) -
+- **response** (*GetRLSPrincipalTagsResponse*)
 
-    - **Tags** (*const nlohmann::json&*) -
+    - **Tags** (*const nlohmann::json&*)
 
         Get the decoded principal tags. Values preserve integer, float, and array types.
 
-    - **PrincipalName** (*const std::string&*) -
+    - **PrincipalName** (*const std::string&*)
 
         Get the application-level principal name.
 

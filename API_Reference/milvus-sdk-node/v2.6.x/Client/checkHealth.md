@@ -27,11 +27,11 @@ This method returns a promise that resolves to a **CheckHealthResponse** object.
 
 **PARAMETERS:**
 
-- **isHealthy** (*boolean*) -
+- **isHealthy** (*boolean*)
 
     A boolean that indicates whether all critical components of the Milvus deployment are healthy.
 
-- **reasons** (*string[]*) -
+- **reasons** (*string[]*)
 
     When **isHealthy** is **false**, a list of human-readable reasons explaining which components are unhealthy. The list is empty when **isHealthy** is **true**.
 

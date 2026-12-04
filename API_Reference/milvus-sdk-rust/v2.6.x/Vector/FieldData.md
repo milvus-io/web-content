@@ -148,45 +148,45 @@ Each variant carries the field `name` shared with the collection schema and the 
 
 **METHODS:**
 
-- `name()` (*&str*) -
+- `name()` (*&str*)
 
     Returns the field name shared with the collection schema.
 
-- `len()` (*usize*) -
+- `len()` (*usize*)
 
     Returns the number of values in the field.
 
-- `is_empty()` (*bool*) -
+- `is_empty()` (*bool*)
 
     Whether the field has no values.
 
-- `is_null(index: usize)` (*bool*) -
+- `is_null(index: usize)` (*bool*)
 
     Whether the value at the given index is null, per the `Nullable` validity bitmap. Returns `false` when the field is not `Nullable` or the index is out of bounds.
 
-- `inner()` (*&FieldData*) -
+- `inner()` (*&FieldData*)
 
     Returns the wrapped field data of a `Nullable` field.
 
-- `valid_data()` (*Option<&[bool]>*) -
+- `valid_data()` (*Option<&[bool]>*)
 
     Returns the per-row validity bitmap of a `Nullable` field.
 
-- `nullable()` / `with_validity()` -
+- `nullable()` / `with_validity()`
 
     Constructs or converts to a `Nullable` field with a validity bitmap.
 
 **TYPED ACCESSORS:**
 
-- `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()` -
+- `as_bool()`, `as_int8()`, `as_int16()`, `as_int32()`, `as_int64()`, `as_float()`, `as_double()`, `as_varchar()`, `as_json()`, `as_geometry()`, `as_timestamptz()`, `as_struct()`
 
     Each returns `Option<&[...]>` holding the scalar values when the field matches the corresponding variant, or `None` otherwise.
 
-- `as_array_bool()`, `as_array_int8()`, `as_array_int16()`, `as_array_int32()`, `as_array_int64()`, `as_array_float()`, `as_array_double()`, `as_array_varchar()` -
+- `as_array_bool()`, `as_array_int8()`, `as_array_int16()`, `as_array_int32()`, `as_array_int64()`, `as_array_float()`, `as_array_double()`, `as_array_varchar()`
 
     Each returns `Option<&[Vec<...>]>` holding the array values when the field matches the corresponding array variant, or `None` otherwise.
 
-- `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()` -
+- `as_float_vectors()`, `as_binary_vectors()`, `as_float16_vectors()`, `as_bfloat16_vectors()`, `as_sparse_float_vectors()`, `as_int8_vectors()`
 
     Each returns `Option<&[Vec<...>]>` holding the vectors when the field matches the corresponding vector variant, or `None` otherwise.
 

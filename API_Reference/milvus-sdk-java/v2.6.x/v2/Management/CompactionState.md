@@ -8,11 +8,11 @@ public enum CompactionState
 
 **METHODS:**
 
-- `getCode()` (*int*) -
+- `getCode()` (*int*)
 
     Returns the numeric compaction-state code.
 
-- **forNumber(int code)** (*CompactionState*) -
+- **forNumber(int code)** (*CompactionState*)
 
     Returns the `CompactionState` constant whose code matches the given value. The proto enum historically spells the undefined value `UndefiedState`; this lookup maps it to `UndefinedState` so consumers comparing against the corrected constant always match. Throws an `IllegalArgumentException` if no constant matches.
 

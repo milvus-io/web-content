@@ -18,13 +18,13 @@ addFileResource(AddFileResourceReq.builder()
 
 **BUILDER METHODS:**
 
-- `name(String name)` -
+- `name(String name)`
 
     **[REQUIRED]**
 
     The unique name of the file resource.
 
-- `path(String path)` -
+- `path(String path)`
 
     **[REQUIRED]**
 

@@ -14,11 +14,11 @@ get_replicate_configuration(
 
 **PARAMETERS:**
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout for this operation in seconds.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Additional request options passed to the underlying RPC.
 

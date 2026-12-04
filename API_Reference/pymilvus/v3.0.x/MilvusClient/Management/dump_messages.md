@@ -16,27 +16,27 @@ client.dump_messages(
 
 **PARAMETERS:**
 
-- **pchannel** (*str*) -
+- **pchannel** (*str*)
 
     **[REQUIRED]**
 
     The physical channel name to dump from.
 
-- **start_message_id** (*dict*) -
+- **start_message_id** (*dict*)
 
     **[REQUIRED]**
 
     The start position in the WAL. A dictionary with the keys **id** (*str*) and **wal_name** (*str*). This parameter accepts the value of `get_replicate_info()["salvage_checkpoint"]["message_id"]` directly.
 
-- **start_timetick** (*int*) -
+- **start_timetick** (*int*)
 
     Only dump messages with a timetick greater than or equal to this value. The value **0** means no lower bound.
 
-- **end_timetick** (*int*) -
+- **end_timetick** (*int*)
 
     Only dump messages with a timetick less than or equal to this value. The value **0** means no limit — the server keeps streaming until the RPC is cancelled; combined with no timeout, iteration blocks indefinitely.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout in seconds applied to the entire stream.
 
@@ -48,15 +48,15 @@ client.dump_messages(
 
 A generator yielding one dictionary per message with the following members:
 
-- **message_id** (*dict* | *None*) -
+- **message_id** (*dict* | *None*)
 
     The message position in the WAL, containing the keys **id** (*str*) and **wal_name** (*str*).
 
-- **payload** (*bytes*) -
+- **payload** (*bytes*)
 
     The raw payload of the message.
 
-- **properties** (*dict*) -
+- **properties** (*dict*)
 
     The properties of the message.
 

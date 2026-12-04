@@ -17,7 +17,7 @@ Int8Vec(byte[] data)
 
 **PARAMETERS:**
 
-- **data** (*ByteBuffer* | *byte[]*) -
+- **data** (*ByteBuffer* | *byte[]*)
 
     The int8 vector data.
 
@@ -31,9 +31,13 @@ An Int8Vec instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the vector data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the vector data.
 
 ## Example
 

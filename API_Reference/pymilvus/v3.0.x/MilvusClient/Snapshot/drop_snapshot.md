@@ -16,18 +16,18 @@ drop_snapshot(
 
 **PARAMETERS:**
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 **[REQUIRED]**
 The name of the snapshot to drop.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 **[REQUIRED]**
 The name of the collection the snapshot belongs to.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 The name of the database that holds the collection. If this parameter is left empty, the default database is used.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 An optional duration of time in seconds to allow for the RPC.
 
 **RETURN TYPE:**

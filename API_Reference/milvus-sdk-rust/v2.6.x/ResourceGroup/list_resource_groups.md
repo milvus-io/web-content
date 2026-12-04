@@ -32,7 +32,7 @@ ListResourceGroupsResponse
 
 **METHODS:**
 
-- `group_names()` (*&[String]*) -
+- `group_names()` (*&[String]*)
 
     The names of the resource groups.
 

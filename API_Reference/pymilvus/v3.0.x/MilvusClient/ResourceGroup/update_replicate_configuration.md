@@ -15,19 +15,19 @@ client.update_replicate_configuration(
 
 **PARAMETERS:**
 
-- **clusters** (*List[dict]* | *None*) -
+- **clusters** (*List[dict]* | *None*)
 
     A list of cluster configurations. Each dict should contain `cluster_id` (str), `connection_param` (dict with `uri` and `token`), and optionally `pchannels` (List[str]).
 
-- **cross_cluster_topology** (*List[dict]* | *None*) -
+- **cross_cluster_topology** (*List[dict]* | *None*)
 
     A list of replication relationships. Each dict should contain `source_cluster_id` (str) and `target_cluster_id` (str).
 
-- **force_promote** (*bool*) -
+- **force_promote** (*bool*)
 
     Whether to forcibly promote the replication configuration. Setting this to **True** forces the promotion even if the target cluster is not ready. The value defaults to **False**.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

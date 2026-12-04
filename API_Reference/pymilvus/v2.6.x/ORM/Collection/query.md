@@ -24,7 +24,7 @@ query(
 
 **PARAMETERS:**
 
-- **expr** (*str*) -
+- **expr** (*str*)
 
     **[REQUIRED]**
 
@@ -34,7 +34,7 @@ query(
 
     To build a scalar filtering condition, refer to [Boolean Expression Rules](https://milvus.io/docs/boolean.md). 
 
-- **output_fields** (*list*) -
+- **output_fields** (*list*)
 
     A list of field names to include in each entity in return.
 
@@ -52,7 +52,7 @@ query(
 
 - **kwargs**: 
 
-    - **consistency_level** (*str* | *int*) -
+    - **consistency_level** (*str* | *int*)
 
         The consistency level of the target collection.
 
@@ -68,7 +68,7 @@ query(
 
         </div>
 
-    - **guarantee_timestamp** (*int*) -
+    - **guarantee_timestamp** (*int*)
 
         A valid timestamp. 
 
@@ -80,7 +80,7 @@ query(
 
         </div>
 
-    - **graceful_time** (*int*) -
+    - **graceful_time** (*int*)
 
         A period of time in seconds.
 
@@ -92,7 +92,7 @@ query(
 
         </div>
 
-    - **offset** (*int*) -
+    - **offset** (*int*)
 
         The number of records to skip in the query result. 
 
@@ -100,7 +100,7 @@ query(
 
         The sum of this value and `limit` should be less than or equal to 16,384. 
 
-    - **limit** (*int*) -
+    - **limit** (*int*)
 
         The number of records to return in the query result.
 

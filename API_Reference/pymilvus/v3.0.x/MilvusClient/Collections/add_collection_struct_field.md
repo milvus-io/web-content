@@ -23,35 +23,35 @@ client.add_collection_struct_field(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the new struct field.
 
-- **struct_schema** (*[StructFieldSchema](StructFieldSchema/StructFieldSchema.md)*) -
+- **struct_schema** (*[StructFieldSchema](StructFieldSchema/StructFieldSchema.md)*)
 
     **[REQUIRED]**
 
     The schema of the struct field to add. Its **name** is overridden by **field_name**.
 
-- **max_capacity** (*int*) -
+- **max_capacity** (*int*)
 
     **[REQUIRED]**
 
     The maximum number of elements that the struct field can hold.
 
-- **desc** (*Optional[str]*) -
+- **desc** (*Optional[str]*)
 
     A brief description of the field.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

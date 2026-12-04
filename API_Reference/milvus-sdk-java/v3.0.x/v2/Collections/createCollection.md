@@ -33,79 +33,79 @@ createCollection(CreateCollectionReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `description(String description)` -
+- `description(String description)`
 
     A description of the collection. Defaults to `""`.
 
-- `dimension(Integer dimension)` -
+- `dimension(Integer dimension)`
 
     The dimension of the vector field.
 
-- `primaryFieldName(String primaryFieldName)` -
+- `primaryFieldName(String primaryFieldName)`
 
     The name of the primary key field. Defaults to `"id"`.
 
-- `idType(DataType idType)` -
+- `idType(DataType idType)`
 
     The data type of the primary key field. Defaults to `DataType.Int64`. See [DataType](DataType.md).
 
-- `maxLength(Integer maxLength)` -
+- `maxLength(Integer maxLength)`
 
     The maximum length for varchar fields. Defaults to `65535`.
 
-- `vectorFieldName(String vectorFieldName)` -
+- `vectorFieldName(String vectorFieldName)`
 
     The name of the vector field. Defaults to `"vector"`.
 
-- `metricType(String metricType)` -
+- `metricType(String metricType)`
 
     The metric type for vector similarity. Defaults to `IndexParam.MetricType.COSINE.name()`.
 
-- `autoID(Boolean autoID)` -
+- `autoID(Boolean autoID)`
 
     Whether to auto-generate primary key values. Defaults to `Boolean.FALSE`.
 
-- `enableDynamicField(Boolean enableDynamicField)` -
+- `enableDynamicField(Boolean enableDynamicField)`
 
     Whether to enable the dynamic field. Defaults to `Boolean.TRUE`.
 
-- `numShards(Integer numShards)` -
+- `numShards(Integer numShards)`
 
     The number of shards for the collection. Defaults to `1`.
 
-- `collectionSchema(CollectionSchema collectionSchema)` -
+- `collectionSchema(CollectionSchema collectionSchema)`
 
     A CollectionSchema object defining the collection structure. See [CollectionSchema](CollectionSchema/CollectionSchema.md).
 
-- `indexParams(List<IndexParam> indexParams)` -
+- `indexParams(List<IndexParam> indexParams)`
 
     A list of IndexParam objects defining the index configuration. Defaults to `new ArrayList<>()`. See [IndexParam](../Management/IndexParam.md).
 
-- `indexParam(IndexParam indexParam)` -
+- `indexParam(IndexParam indexParam)`
 
     Appends a single index parameter to create together with the collection. See [IndexParam](../Management/IndexParam.md).
 
-- `numPartitions(Integer numPartitions)` -
+- `numPartitions(Integer numPartitions)`
 
     The number of partitions for the collection.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. Defaults to `ConsistencyLevel.BOUNDED`. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- `properties(final Map<String, String> properties)` -
+- `properties(final Map<String, String> properties)`
 
     A map of collection properties. Defaults to `new HashMap<>()`.
 
-- `property(String key, String value)` -
+- `property(String key, String value)`
 
     Adds a single property to the collection.
 

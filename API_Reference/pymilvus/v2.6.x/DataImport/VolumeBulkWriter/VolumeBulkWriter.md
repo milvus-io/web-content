@@ -23,37 +23,37 @@ VolumeBulkWriter(
 
 **PARAMETERS:**
 
-- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*) -
+- **schema** (*[CollectionSchema](../../ORM/CollectionSchema/CollectionSchema.md)*)
 
     **[REQUIRED]**
 
     The schema of a target collection to which the rewritten data is to be imported.
 
-- **remote_path** (*str*) -
+- **remote_path** (*str*)
 
     **[REQUIRED]**
 
     The remote path in the volume that is to hold the rewritten data.
 
-- **cloud_endpoint** (*str*) -
+- **cloud_endpoint** (*str*)
 
     **[REQUIRED]**
 
     The endpoint of the Zilliz Cloud cluster that hosts the target volume.
 
-- **api_key** (*str*) -
+- **api_key** (*str*)
 
     **[REQUIRED]**
 
     The API key used to authenticate with the Zilliz Cloud cluster.
 
-- **volume_name** (*str*) -
+- **volume_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the target volume.
 
-- **chunk_size** (*int*) -
+- **chunk_size** (*int*)
 
     The maximum size of a file segment.
 
@@ -61,7 +61,7 @@ VolumeBulkWriter(
 
     The value defaults to **1,073,741,824** in bytes, which is **1,024** MB.
 
-- **file_type** (*[BulkFileType](../BulkFileType.md)*) -
+- **file_type** (*[BulkFileType](../BulkFileType.md)*)
 
     The type of the output file.
 
@@ -69,11 +69,11 @@ VolumeBulkWriter(
 
     Possible options are **BulkFileType.NUMPY**, **BulkFileType.JSON**, **BulkFileType.JSONL**, **BulkFileType.PARQUET**, and **BulkFileType.CSV**.
 
-- **config** (*dict*) -
+- **config** (*dict*)
 
     Additional configurations for the writer.
 
-- **connect_type** (*ConnectType*) -
+- **connect_type** (*ConnectType*)
 
     The connection type used to access the target volume.
 
@@ -81,11 +81,17 @@ VolumeBulkWriter(
 
     The `ConnectType` enum supports the following values:
 
-    - **ConnectType.AUTO** - Automatically resolves the endpoint based on the cloud and region.
+    - **ConnectType.AUTO**
 
-    - **ConnectType.INTERNAL** - Connects over the internal endpoint of the cluster.
+        Automatically resolves the endpoint based on the cloud and region.
 
-    - **ConnectType.PUBLIC** - Connects over the public endpoint of the cluster.
+    - **ConnectType.INTERNAL**
+
+        Connects over the internal endpoint of the cluster.
+
+    - **ConnectType.PUBLIC**
+
+        Connects over the public endpoint of the cluster.
 
 **RETURN TYPE:**
 

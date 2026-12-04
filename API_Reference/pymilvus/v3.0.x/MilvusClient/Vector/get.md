@@ -17,31 +17,31 @@ get(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of an existing collection.
 
-- **ids** (*list* | *str* | *int*) -
+- **ids** (*list* | *str* | *int*)
 
     **[REQUIRED]**
 
     A specific entity ID or a list of entity IDs.
 
-- **output_fields** (*list[str]* | *None*) -
+- **output_fields** (*list[str]* | *None*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, all fields are selected as the output fields.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. 
 
     Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **partition_names** (*list[str]* | *None*) -
+- **partition_names** (*list[str]* | *None*)
 
     A list of partition names.
 

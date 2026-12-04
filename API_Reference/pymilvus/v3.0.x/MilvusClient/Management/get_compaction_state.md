@@ -19,13 +19,13 @@ client.get_compaction_state(
 
 **PARAMETERS:**
 
-- **job_id** (*int*) -
+- **job_id** (*int*)
 
     **[REQUIRED]**
 
     The ID of the compaction job returned by `compact()`.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 

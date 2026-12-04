@@ -23,19 +23,19 @@ has_partition(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
     The name of an existing collection.
 
     Setting this to a non-existing collection results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     **[REQUIRED]**
     The name of a partition.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

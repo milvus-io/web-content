@@ -22,27 +22,27 @@ await milvusClient.createSnapshot({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 **[REQUIRED]**
 The name of the collection to snapshot.
 
-- **snapshot_name** (*string*) -
+- **snapshot_name** (*string*)
 **[REQUIRED]**
 The name of the snapshot.
 
-- **description** (*string*) -
+- **description** (*string*)
 Optional snapshot description.
 
-- **compaction_protection_seconds** (*number | string*) -
+- **compaction_protection_seconds** (*number | string*)
 Duration to protect referenced segments from compaction. Optional.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 The name of the database. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 An optional duration of time in milliseconds to allow for the RPC. If it is set to undefined, the client keeps waiting until the server responds or an error occurs. Default is undefined.
 
-- **client_request_id** (*string*) -
+- **client_request_id** (*string*)
 An optional, caller-supplied ID for request tracking and log or trace correlation. The SDK sends it as the `client-request-id` gRPC metadata header and never generates one. Use a unique value per request, such as a UUID. A value in OpenTelemetry trace-ID form (32 lowercase hexadecimal characters) is also used by client telemetry as a trace ID.
 
 **RETURNS:**

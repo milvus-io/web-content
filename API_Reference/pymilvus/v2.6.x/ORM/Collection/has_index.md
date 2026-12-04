@@ -22,11 +22,11 @@ has_index(timeout: float | None, **kwargs)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **index_name** (*str*) -
+    - **index_name** (*str*)
 
         The name of the index to check. If no index name is specified, the default index name is used.
 

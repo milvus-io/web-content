@@ -36,39 +36,39 @@ DescribeRoleResp resp = client.describeRole(DescribeRoleReq.builder()
 
 A **DescribeRoleResp** object that contains `roleName`, `grantInfos`, and `description`. The object exposes the following getters:
 
-- `getRoleName()` (*String*) -
+- `getRoleName()` (*String*)
 
     The name of the role.
 
-- `getGrantInfos()` (*List\<GrantInfo\>*) -
+- `getGrantInfos()` (*List\<GrantInfo\>*)
 
     The privilege grants of the role. Each **GrantInfo** has the following getters:
 
-    - `getObjectType()` (*String*) -
+    - `getObjectType()` (*String*)
 
         The type of the object to which the privilege applies.
 
-    - `getObjectName()` (*String*) -
+    - `getObjectName()` (*String*)
 
         The name of the object to which the privilege applies.
 
-    - `getRoleName()` (*String*) -
+    - `getRoleName()` (*String*)
 
         The name of the role.
 
-    - `getGrantor()` (*String*) -
+    - `getGrantor()` (*String*)
 
         The name of the user who granted the privilege.
 
-    - `getPrivilege()` (*String*) -
+    - `getPrivilege()` (*String*)
 
         The name of the privilege.
 
-    - `getDbName()` (*String*) -
+    - `getDbName()` (*String*)
 
         The name of the database in which the privilege applies.
 
-- `getDescription()` (*String*) -
+- `getDescription()` (*String*)
 
     The description of the role.
 

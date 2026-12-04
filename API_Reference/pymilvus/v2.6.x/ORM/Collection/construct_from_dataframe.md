@@ -22,7 +22,7 @@ construct_from_dataframe(
 
 **PARAMETERS:**
 
-- **name** (*string*) -
+- **name** (*string*)
 
     **[REQUIRED]**
 
@@ -49,11 +49,11 @@ construct_from_dataframe(
     })
     ```
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **primary_field** (*string*) -
+    - **primary_field** (*string*)
 
         The name of the primary field. It should be one of the column labels in the specified dataframe.
 

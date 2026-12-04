@@ -65,13 +65,33 @@ pub struct EmbeddingList
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `vectors(value)` / `set_vectors(value)` / `get_vectors()` - Sets or returns the float vectors.
-- `add_vector(value)` - Adds one float vector to the existing values.
-- `binary_vectors(value)` / `set_binary_vectors(value)` / `get_binary_vectors()` - Sets the binary vectors (packed bytes) or returns them; `get_binary_vectors()` returns `None` when the list is not binary-typed.
-- `add_binary_vector(value)` - Adds one binary vector to the existing values.
-- `int8_vectors(value)` / `set_int8_vectors(value)` / `get_int8_vectors()` - Sets the int8 vectors or returns them; `get_int8_vectors()` returns `None` when the list is not int8-typed.
-- `add_int8_vector(value)` - Adds one int8 vector to the existing values.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `vectors(value)` / `set_vectors(value)` / `get_vectors()`
+
+    Sets or returns the float vectors.
+
+- `add_vector(value)`
+
+    Adds one float vector to the existing values.
+
+- `binary_vectors(value)` / `set_binary_vectors(value)` / `get_binary_vectors()`
+
+    Sets the binary vectors (packed bytes) or returns them; `get_binary_vectors()` returns `None` when the list is not binary-typed.
+
+- `add_binary_vector(value)`
+
+    Adds one binary vector to the existing values.
+
+- `int8_vectors(value)` / `set_int8_vectors(value)` / `get_int8_vectors()`
+
+    Sets the int8 vectors or returns them; `get_int8_vectors()` returns `None` when the list is not int8-typed.
+
+- `add_int8_vector(value)`
+
+    Adds one int8 vector to the existing values.
 
 ## EmbeddingListValues
 

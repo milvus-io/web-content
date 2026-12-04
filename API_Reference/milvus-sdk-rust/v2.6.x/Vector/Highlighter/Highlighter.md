@@ -18,9 +18,17 @@ pub struct Highlighter
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `highlight_type(value)` / `set_highlight_type(value)` / `get_highlight_type()` - Sets or returns the highlight type.
-- `params(value)` / `set_params(value)` / `get_params()` - Sets or returns the highlighting parameters.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `highlight_type(value)` / `set_highlight_type(value)` / `get_highlight_type()`
+
+    Sets or returns the highlight type.
+
+- `params(value)` / `set_params(value)` / `get_params()`
+
+    Sets or returns the highlighting parameters.
 
 `Highlighter` also implements `From<LexicalHighlighter>` and `From<SemanticHighlighter>` to convert a typed highlighter into its parameterized form.
 

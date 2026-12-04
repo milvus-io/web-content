@@ -8,19 +8,19 @@ class io.milvus.v2.service.vector.response.aggregation.AggregationHit
 
 **METHODS:**
 
-- **getId()** (*Object*) -
+- **getId()** (*Object*)
 
     The primary key value of the hit.
 
-- **getScore()** (*Float*) -
+- **getScore()** (*Float*)
 
     The similarity score of the hit.
 
-- **getFields()** (*Map<String, Object>*) -
+- **getFields()** (*Map<String, Object>*)
 
     The output field values of the hit, keyed by field name.
 
-- **getFieldIds()** (*Map<String, Long>*) -
+- **getFieldIds()** (*Map<String, Long>*)
 
     The field IDs corresponding to the entries in `fields`.
 

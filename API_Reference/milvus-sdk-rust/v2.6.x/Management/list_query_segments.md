@@ -39,59 +39,59 @@ ListQuerySegmentsResponse
 
 **METHODS:**
 
-- `segments()` (*&[QuerySegmentInfo]*) -
+- `segments()` (*&[QuerySegmentInfo]*)
 
     The query segment information.
 
-    - `get_segment_id()` (*i64*) -
+    - `get_segment_id()` (*i64*)
 
         The ID of the segment.
 
-    - `get_collection_id()` (*i64*) -
+    - `get_collection_id()` (*i64*)
 
         The ID of the collection the segment belongs to.
 
-    - `get_partition_id()` (*i64*) -
+    - `get_partition_id()` (*i64*)
 
         The ID of the partition the segment belongs to.
 
-    - `get_memory_size()` (*i64*) -
+    - `get_memory_size()` (*i64*)
 
         The memory size of the segment.
 
-    - `get_row_count()` (*i64*) -
+    - `get_row_count()` (*i64*)
 
         The number of rows in the segment.
 
-    - `get_index_name()` (*&str*) -
+    - `get_index_name()` (*&str*)
 
         The name of the index built on the segment.
 
-    - `get_index_id()` (*i64*) -
+    - `get_index_id()` (*i64*)
 
         The ID of the index built on the segment.
 
-    - `get_node_ids()` (*&[i64]*) -
+    - `get_node_ids()` (*&[i64]*)
 
         The IDs of the query nodes serving the segment.
 
-    - `get_state()` (*SegmentState*) -
+    - `get_state()` (*SegmentState*)
 
         The state of the segment. See [SegmentState](SegmentState.md).
 
-    - `get_collection_name()` (*&str*) -
+    - `get_collection_name()` (*&str*)
 
         The name of the collection the segment belongs to.
 
-    - `get_level()` (*SegmentLevel*) -
+    - `get_level()` (*SegmentLevel*)
 
         The compaction level of the segment. See [SegmentLevel](SegmentLevel.md).
 
-    - `get_sorted()` (*bool*) -
+    - `get_sorted()` (*bool*)
 
         Whether the segment is sorted.
 
-    - `get_storage_version()` (*i64*) -
+    - `get_storage_version()` (*i64*)
 
         The storage version of the segment.
 

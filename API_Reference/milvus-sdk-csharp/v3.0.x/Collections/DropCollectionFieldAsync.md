@@ -20,19 +20,19 @@ await client.DropCollectionFieldAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used, matching the Java/C++ SDKs' request-level database override.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to drop the field from.
 
-- `FieldName` (*string?*) -
+- `FieldName` (*string?*)
 
     The name of the field to drop. Mutually exclusive with `FieldId`: exactly one of the two must be provided.
 
-- `FieldId` (*long?*) -
+- `FieldId` (*long?*)
 
     The ID of the field to drop. Must be a positive field ID. Mutually exclusive with `FieldName`: exactly one of the two must be provided.
 

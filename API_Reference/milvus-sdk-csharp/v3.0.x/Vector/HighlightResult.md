@@ -12,11 +12,11 @@ public sealed class HighlightResult
 
 **PARAMETERS:**
 
-- `FieldName` (*string*) -
+- `FieldName` (*string*)
 
     The name of the highlighted field.
 
-- `Datas` (*IReadOnlyList\<MilvusHighlightData\>*) -
+- `Datas` (*IReadOnlyList\<MilvusHighlightData\>*)
 
     The per-hit highlight data, flattened across all queries in the same order as the search hits.
 
@@ -34,11 +34,11 @@ public sealed class MilvusHighlightData
 
 **PARAMETERS:**
 
-- `Fragments` (*IReadOnlyList\<string\>*) -
+- `Fragments` (*IReadOnlyList\<string\>*)
 
     The matched fragments.
 
-- `Scores` (*IReadOnlyList\<float\>*) -
+- `Scores` (*IReadOnlyList\<float\>*)
 
     The per-fragment relevance scores.
 

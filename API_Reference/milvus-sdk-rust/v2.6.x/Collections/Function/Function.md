@@ -46,19 +46,57 @@ pub struct Function
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `name(value)` / `set_name(value)` / `get_name()` - Sets or returns the name.
-- `description(value)` / `set_description(value)` / `get_description()` - Sets or returns the description.
-- `function_type(value)` / `set_function_type(value)` / `get_function_type()` - Sets or returns the function type.
-- `input_fields(value)` / `set_input_fields(value)` / `get_input_fields()` - Sets or returns the input field names.
-- `add_input_field(value)` - Appends an input field name.
-- `output_fields(value)` / `set_output_fields(value)` / `get_output_fields()` - Sets or returns the output field names.
-- `add_output_field(value)` - Appends an output field name.
-- `get_input_field_ids()` - Returns the server-assigned input field IDs.
-- `get_output_field_ids()` - Returns the server-assigned output field IDs.
-- `get_id()` - Returns the server-assigned function ID.
-- `params(value)` / `set_params(value)` / `get_params()` - Sets or returns the params.
-- `param(key, value)` - Sets one param.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `name(value)` / `set_name(value)` / `get_name()`
+
+    Sets or returns the name.
+
+- `description(value)` / `set_description(value)` / `get_description()`
+
+    Sets or returns the description.
+
+- `function_type(value)` / `set_function_type(value)` / `get_function_type()`
+
+    Sets or returns the function type.
+
+- `input_fields(value)` / `set_input_fields(value)` / `get_input_fields()`
+
+    Sets or returns the input field names.
+
+- `add_input_field(value)`
+
+    Appends an input field name.
+
+- `output_fields(value)` / `set_output_fields(value)` / `get_output_fields()`
+
+    Sets or returns the output field names.
+
+- `add_output_field(value)`
+
+    Appends an output field name.
+
+- `get_input_field_ids()`
+
+    Returns the server-assigned input field IDs.
+
+- `get_output_field_ids()`
+
+    Returns the server-assigned output field IDs.
+
+- `get_id()`
+
+    Returns the server-assigned function ID.
+
+- `params(value)` / `set_params(value)` / `get_params()`
+
+    Sets or returns the params.
+
+- `param(key, value)`
+
+    Sets one param.
 
 ## Related types
 

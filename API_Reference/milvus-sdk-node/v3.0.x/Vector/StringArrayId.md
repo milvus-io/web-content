@@ -10,7 +10,7 @@ export interface StringArrayId {
 
 **FIELDS:**
 
-- **str_id** (*StringArray*) -
+- **str_id** (*StringArray*)
 
     The string primary key values.
 

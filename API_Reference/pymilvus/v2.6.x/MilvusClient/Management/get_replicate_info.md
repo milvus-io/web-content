@@ -15,19 +15,19 @@ get_replicate_info(
 
 **PARAMETERS:**
 
-- **source_cluster_id** (*str*) -
+- **source_cluster_id** (*str*)
 **[REQUIRED]**
 ID of the source cluster.
 
-- **target_pchannel** (*str*) -
+- **target_pchannel** (*str*)
 **[REQUIRED]**
 Name of the physical channel in the source cluster. The `target_pchannel` name is retained for protocol compatibility.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 Maximum time, in seconds, to wait for the RPC to complete.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 Additional request context options.
 
 **RETURN TYPE:**

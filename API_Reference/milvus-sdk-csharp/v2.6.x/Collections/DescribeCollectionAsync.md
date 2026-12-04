@@ -19,11 +19,11 @@ DescribeCollectionResp result = await client.DescribeCollectionAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to describe.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
@@ -53,51 +53,51 @@ DescribeCollectionResp
 
 **PARAMETERS:**
 
-- **CollectionId** (*long*) -
+- **CollectionId** (*long*)
 
     The collection ID.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The collection name.
 
-- **Schema** (*CollectionSchema*) -
+- **Schema** (*CollectionSchema*)
 
     The collection schema. See [CollectionSchema](CollectionSchema.md).
 
-- **ShardsNum** (*int*) -
+- **ShardsNum** (*int*)
 
     The number of shards.
 
-- **ConsistencyLevel** (*ConsistencyLevel*) -
+- **ConsistencyLevel** (*ConsistencyLevel*)
 
     The consistency level of the collection. See [ConsistencyLevel](ConsistencyLevel.md).
 
-- **CreatedTimestamp** (*ulong*) -
+- **CreatedTimestamp** (*ulong*)
 
     The hybrid timestamp at which the collection was created.
 
-- **UpdateTimestamp** (*ulong*) -
+- **UpdateTimestamp** (*ulong*)
 
     The hybrid timestamp at which the collection's schema was last updated (e.g. by a field or property change).
 
-- **DatabaseName** (*string*) -
+- **DatabaseName** (*string*)
 
     The database the collection belongs to, as reported by the server.
 
-- **NumPartitions** (*long?*) -
+- **NumPartitions** (*long?*)
 
     The number of default physical partitions, populated for a partition-key collection; `null` when not applicable.
 
-- **CreatedUtcTimestamp** (*ulong*) -
+- **CreatedUtcTimestamp** (*ulong*)
 
     The UTC timestamp at which the collection was created, as reported by the server.
 
-- **Aliases** (*IReadOnlyList\<string\>*) -
+- **Aliases** (*IReadOnlyList\<string\>*)
 
     The aliases of the collection.
 
-- **Properties** (*IReadOnlyDictionary\<string, string\>*) -
+- **Properties** (*IReadOnlyDictionary\<string, string\>*)
 
     The collection-level properties (e.g. TTL, consistency override, timezone), as set at creation time or via `AlterCollectionProperties`.
 

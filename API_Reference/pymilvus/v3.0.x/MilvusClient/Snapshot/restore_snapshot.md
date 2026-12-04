@@ -23,33 +23,33 @@ client.restore_snapshot(
 
 **PARAMETERS:**
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the snapshot to restore.
 
-- **source_collection_name** (*str*) -
+- **source_collection_name** (*str*)
 
     **[REQUIRED]**
 
     The collection that the snapshot belongs to. Required to uniquely identify the snapshot.
 
-- **target_collection_name** (*str*) -
+- **target_collection_name** (*str*)
 
     **[REQUIRED]**
 
     The collection that the snapshot is restored into. Must not already exist.
 
-- **source_db_name** (*str*) -
+- **source_db_name** (*str*)
 
     The source database name. Defaults to the active database.
 
-- **target_db_name** (*str*) -
+- **target_db_name** (*str*)
 
     The target database name. Defaults to the active database.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     An optional duration of time in seconds to allow for the RPC.
 

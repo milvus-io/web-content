@@ -20,29 +20,29 @@ await milvusClient.alterCollectionFunction({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection containing the function to modify.
 
-- **function_name** (*string*) -
+- **function_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the function to alter.
 
-- **function** (*[FunctionObject](FunctionObject.md)*) -
+- **function** (*[FunctionObject](FunctionObject.md)*)
 
     **[REQUIRED]**
 
     The updated function schema. See [FunctionObject](FunctionObject.md).
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database where the collection resides.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 

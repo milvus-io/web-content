@@ -11,11 +11,11 @@ export type PrivelegeGroup = {
 
 **FIELDS:**
 
-- **group_name** (*string*) -
+- **group_name** (*string*)
 
     The privilege group name.
 
-- **privileges** (**[PrivilegeEntity](PrivilegeEntity.md)[]**) -
+- **privileges** (**[PrivilegeEntity](PrivilegeEntity.md)[]**)
 
     The privileges contained in the group. See [PrivilegeEntity](PrivilegeEntity.md).
 

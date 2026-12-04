@@ -33,73 +33,73 @@ client.SearchIterator(ctx, milvusclient.NewSearchIteratorOption(collectionName, 
 
 **BUILDER METHODS:**
 
-- `NewSearchIteratorOption(collectionName string, vector entity.Vector)` -
+- `NewSearchIteratorOption(collectionName string, vector entity.Vector)`
 
     **[REQUIRED]**
 
     Creates a new search iterator option for the specified collection and query vector.
 
-- `WithBatchSize(batchSize int)` -
+- `WithBatchSize(batchSize int)`
 
     The number of entities to return per iteration batch. Default: `1000`.
 
-- `WithIteratorLimit(limit int64)` -
+- `WithIteratorLimit(limit int64)`
 
     The maximum total number of entities to iterate over. A negative value means unlimited. Default: `Unlimited` (-1).
 
-- `WithPartitions(partitionNames ...string)` -
+- `WithPartitions(partitionNames ...string)`
 
     The partitions to search. If not specified, all partitions are searched.
 
-- `WithNamespace(namespace string)` -
+- `WithNamespace(namespace string)`
 
     Scopes the search iterator to a collection namespace.
 
-- `WithFilter(expr string)` -
+- `WithFilter(expr string)`
 
     A boolean expression to filter entities. Only entities matching the expression are returned.
 
-- `WithTemplateParam(key string, val any)` -
+- `WithTemplateParam(key string, val any)`
 
     Sets a template parameter for expression evaluation.
 
-- `WithOffset(offset int)` -
+- `WithOffset(offset int)`
 
     Sets the number of results to skip before returning matches.
 
-- `WithOutputFields(fieldNames ...string)` -
+- `WithOutputFields(fieldNames ...string)`
 
     The fields to include in the returned entities.
 
-- `WithConsistencyLevel(consistencyLevel [entity.ConsistencyLevel](../Collection/ConsistencyLevel.md))` -
+- `WithConsistencyLevel(consistencyLevel [entity.ConsistencyLevel](../Collection/ConsistencyLevel.md))`
 
     The consistency level for the search. Default: `Bounded`.
 
-- `WithANNSField(annsField string)` -
+- `WithANNSField(annsField string)`
 
     Specifies the vector field to search on when a collection has multiple vector fields.
 
-- `WithGroupByField(groupByField string)` -
+- `WithGroupByField(groupByField string)`
 
     Groups search results by the specified field.
 
-- `WithGroupSize(groupSize int)` -
+- `WithGroupSize(groupSize int)`
 
     Sets the number of results to return per group when grouping is enabled.
 
-- `WithStrictGroupSize(strictGroupSize bool)` -
+- `WithStrictGroupSize(strictGroupSize bool)`
 
     Enforces strict group size limits.
 
-- `WithIgnoreGrowing(ignoreGrowing bool)` -
+- `WithIgnoreGrowing(ignoreGrowing bool)`
 
     Ignores growing segments during the search.
 
-- `WithAnnParam(ap [index.AnnParam](AnnParam/AnnParam.md))` -
+- `WithAnnParam(ap [index.AnnParam](AnnParam/AnnParam.md))`
 
     Sets the approximate nearest neighbor search parameters (e.g., nprobe, ef).
 
-- `WithSearchParam(key, value string)` -
+- `WithSearchParam(key, value string)`
 
     Sets a custom search parameter key-value pair.
 
@@ -113,7 +113,9 @@ The SearchIterator interface provides paginated access to search results. Call `
 
 **ERROR HANDLING:**
 
-- **error** - The specified collection does not exist, the server does not support search iterators, invalid parameters, or the server is unreachable.
+- **error**
+
+    The specified collection does not exist, the server does not support search iterators, invalid parameters, or the server is unreachable.
 
 ## Example
 
@@ -164,6 +166,6 @@ for {
 
 The SearchIterator interface returned by the `SearchIterator()` method. It has a single method:
 
-- `Next(ctx context.Context)` -
+- `Next(ctx context.Context)`
 
     Returns the next batch of search results as a [ResultSet](ResultSet.md). When all results have been consumed, returns `io.EOF` as the error.

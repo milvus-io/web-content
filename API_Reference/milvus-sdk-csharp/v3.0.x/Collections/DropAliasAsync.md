@@ -19,11 +19,11 @@ await client.DropAliasAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `Alias` (*string*) -
+- `Alias` (*string*)
 
     The name of the alias to drop.
 

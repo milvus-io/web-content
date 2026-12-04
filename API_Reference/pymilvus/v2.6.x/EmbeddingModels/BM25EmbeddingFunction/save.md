@@ -14,11 +14,11 @@ save(path: str)
 
     The path of the JSON file that stores the BM25 model parameters. The configurable parameters include:
 
-    - **k1** (*float*) -
+    - **k1** (*float*)
 
         The BM25 k1 parameter, a float defaulting to **1.5**. This controls document term normalization.
 
-    - **b** (*float*) -
+    - **b** (*float*)
 
         The BM25 b parameter, a float defaulting to **0.75**. This controls field length normalization. 
 

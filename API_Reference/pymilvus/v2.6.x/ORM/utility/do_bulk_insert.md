@@ -25,13 +25,13 @@ do_bulk_insert(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the target collection of this operation.
 
-- **files** (*list[str]*) -
+- **files** (*list[str]*)
 
     **[REQUIRED]**
 
@@ -63,7 +63,7 @@ do_bulk_insert(
     
     </div>
 
-- **partition_name** (*str*) -
+- **partition_name** (*str*)
 
     The name of a partition in the specified collection.
 
@@ -71,7 +71,7 @@ do_bulk_insert(
 
     Setting this to the name of a partition that does not exist results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

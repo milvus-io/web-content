@@ -29,11 +29,11 @@ listCollectionsV2(ListCollectionsReq.builder()
 
 A **ListCollectionsResp** object containing a list of collection names. If there is not any collection, an empty list will be returned.
 
-- `getCollectionNames()` (*List<String>*) -
+- `getCollectionNames()` (*List<String>*)
 
     A list of strings containing the names of all existing collections.
 
-- `getCollectionInfos()` (*List<CollectionInfo>*) -
+- `getCollectionInfos()` (*List<CollectionInfo>*)
 
     A list of **CollectionInfo** objects. See [CollectionInfo](CollectionInfo.md).
 

@@ -16,15 +16,15 @@ add_privileges_to_group(
 
 **PARAMETERS:**
 
-- **group_name** (*str*) -
+- **group_name** (*str*)
 
     The name of the target privilege group.
 
-- **privileges** (*List[str]*) -
+- **privileges** (*List[str]*)
 
     The privileges to add in a list.
 
-- **timeout** (*Optional[float]*) - 
+- **timeout** (*Optional[float]*)
 
     The timeout duration for this operation.
 

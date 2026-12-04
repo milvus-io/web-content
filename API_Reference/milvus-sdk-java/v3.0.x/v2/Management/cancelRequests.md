@@ -39,39 +39,39 @@ cancelRequests(CancelRequestsReq.builder()
 
 A **CancelRequestsResp** object that contains the canceled requests, the ids not found or not settled, and the outcome on each proxy. Every requested id is in exactly one of `getCanceled()`, `getNotFound()`, and `getUndetermined()`.
 
-- `getCanceled()` (*List\<RunningRequestInfo\>*) -
+- `getCanceled()` (*List\<RunningRequestInfo\>*)
 
     The canceled requests, each as it was at the moment it was canceled. Each **RunningRequestInfo** has the same getters as the entries returned by `listRunningRequests()` (see [RunningRequestInfo](listRunningRequests.md)), except that `getElapsedMs()` is how long the request had been running when it was canceled and `getState()` is the state before the cancel, or `Canceling` when the call repeated an earlier cancel.
 
-- `getNotFound()` (*List\<String\>*) -
+- `getNotFound()` (*List\<String\>*)
 
     The ids no proxy holds, known because every proxy answered: the request already finished, never existed, or was issued by another user.
 
-- `getUndetermined()` (*List\<String\>*) -
+- `getUndetermined()` (*List\<String\>*)
 
     The ids not canceled while some proxy did not answer: each may be running on that proxy or may have finished. Retry the cancel, or list again, once the proxy is back.
 
-- `getNodeResults()` (*List\<RunningRequestNodeResult\>*) -
+- `getNodeResults()` (*List\<RunningRequestNodeResult\>*)
 
     The outcome on each proxy. Each **RunningRequestNodeResult** has the following getters:
 
-    - `getNodeId()` (*Long*) -
+    - `getNodeId()` (*Long*)
 
         The node id of the proxy.
 
-    - `getErrorCode()` (*Integer*) -
+    - `getErrorCode()` (*Integer*)
 
         The error code of the proxy's answer; `0` means the proxy answered.
 
-    - `getReason()` (*String*) -
+    - `getReason()` (*String*)
 
         The error message when the proxy did not answer.
 
-    - `getUnimplemented()` (*Boolean*) -
+    - `getUnimplemented()` (*Boolean*)
 
         Whether the proxy is too old to serve the call, as during a rolling upgrade.
 
-    - `isSuccess()` (*boolean*) -
+    - `isSuccess()` (*boolean*)
 
         Whether the proxy answered the call. Returns `true` when `getErrorCode()` is `0`.
 

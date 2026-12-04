@@ -38,17 +38,17 @@ auto request = ListAliasesRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The aliases of the collection are carried in the response object.
 
-- **response** (*ListAliasesResponse*) -
+- **response** (*ListAliasesResponse*)
 
-    - **Aliases** (*const std::vector<std::string>&*) -
+    - **Aliases** (*const std::vector<std::string>&*)
 
         Get aliases.
 
-    - **CollectionName** (*const std::string&*) -
+    - **CollectionName** (*const std::string&*)
 
         Get the collection name with which the aliases are associated.
 
-    - **DatabaseName** (*const std::string&*) -
+    - **DatabaseName** (*const std::string&*)
 
         Get the database name where the aliases exist.
 

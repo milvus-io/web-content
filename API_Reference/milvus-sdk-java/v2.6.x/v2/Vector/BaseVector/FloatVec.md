@@ -17,7 +17,7 @@ FloatVec(float[] data)
 
 **PARAMETERS:**
 
-- **data** (*List\<Float\>* | *float[]*) -
+- **data** (*List\<Float\>* | *float[]*)
 
     The float vector data.
 
@@ -31,9 +31,13 @@ A FloatVec instance.
 
 ## Methods
 
-- `getPlaceholderType()` - Returns the placeholder type of the vector.
+- `getPlaceholderType()`
 
-- `getData()` - Returns the vector data.
+    Returns the placeholder type of the vector.
+
+- `getData()`
+
+    Returns the vector data.
 
 ## Example
 

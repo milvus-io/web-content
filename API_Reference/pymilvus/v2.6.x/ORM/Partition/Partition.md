@@ -34,7 +34,7 @@ Partition(
 
 **PARAMETERS:**
 
-- **[collection](../Collection/Collection.md)** (*[Collection](../Collection/Collection.md)* | *str*) - 
+- **[collection](../Collection/Collection.md)** (*[Collection](../Collection/Collection.md)* | *str*)
 
     **[REQUIRED]**
 
@@ -50,13 +50,13 @@ Partition(
 
     </div>
 
-- **name** (*string*) - 
+- **name** (*string*)
 
     **[REQUIRED]**
 
     The name of the partition to create.
 
-- **description** (*string*) - 
+- **description** (*string*)
 
     The description of the partition to create.
 

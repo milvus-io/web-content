@@ -28,12 +28,29 @@ pub struct RunningRequestNodeResult
 
 **METHODS:**
 
-- `new()` - Creates a value initialized with its SDK defaults.
-- `node_id(value)` / `set_node_id(value)` / `get_node_id()` - Sets or returns the node id of the proxy.
-- `error_code(value)` / `set_error_code(value)` / `get_error_code()` - Sets or returns the error code of the proxy's answer.
-- `reason(value)` / `set_reason(value)` / `get_reason()` - Sets or returns the error message.
-- `unimplemented(value)` / `set_unimplemented(value)` / `is_unimplemented()` - Sets or returns whether the proxy is too old to serve the call.
-- `is_success()` - Returns whether the proxy answered the call.
+- `new()`
+
+    Creates a value initialized with its SDK defaults.
+
+- `node_id(value)` / `set_node_id(value)` / `get_node_id()`
+
+    Sets or returns the node id of the proxy.
+
+- `error_code(value)` / `set_error_code(value)` / `get_error_code()`
+
+    Sets or returns the error code of the proxy's answer.
+
+- `reason(value)` / `set_reason(value)` / `get_reason()`
+
+    Sets or returns the error message.
+
+- `unimplemented(value)` / `set_unimplemented(value)` / `is_unimplemented()`
+
+    Sets or returns whether the proxy is too old to serve the call.
+
+- `is_success()`
+
+    Returns whether the proxy answered the call.
 
 ## Example
 

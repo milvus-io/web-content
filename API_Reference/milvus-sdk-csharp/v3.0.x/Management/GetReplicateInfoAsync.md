@@ -21,11 +21,11 @@ GetReplicateInfoResp result = await client.GetReplicateInfoAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SourceClusterId` (*string*) -
+- `SourceClusterId` (*string*)
 
     The ID of the source cluster.
 
-- `TargetPchannel` (*string*) -
+- `TargetPchannel` (*string*)
 
     The target physical channel.
 
@@ -45,11 +45,11 @@ GetReplicateInfoResp
 
 **PARAMETERS:**
 
-- **Checkpoint** (*ReplicateCheckpoint?*) -
+- **Checkpoint** (*ReplicateCheckpoint?*)
 
     The last confirmed replication checkpoint, or `null` if no message has been replicated yet. See [ReplicateCheckpoint](#replicatecheckpoint).
 
-- **SalvageCheckpoint** (*ReplicateCheckpoint?*) -
+- **SalvageCheckpoint** (*ReplicateCheckpoint?*)
 
     The salvage checkpoint captured during force promote: the last synced position of the old primary. Data salvage tools can use this to dump unsynchronized messages from the old primary. See [ReplicateCheckpoint](#replicatecheckpoint).
 
@@ -76,23 +76,23 @@ public sealed class ReplicateCheckpoint
 
 **PARAMETERS:**
 
-- `ClusterId` (*string*) -
+- `ClusterId` (*string*)
 
     The ID of the source cluster.
 
-- `Pchannel` (*string*) -
+- `Pchannel` (*string*)
 
     The physical channel of the source cluster.
 
-- `MessageId` (*string*) -
+- `MessageId` (*string*)
 
     The ID of the last confirmed message of the last replicated message.
 
-- `WalName` (*WalName*) -
+- `WalName` (*WalName*)
 
     The WAL implementation that produced the message, as the typed `WalName` (matching `MessageID.WalName`). An unknown/unset WAL reports `WalName.Unknown`. See [MessageID](MessageID.md).
 
-- `TimeTick` (*ulong*) -
+- `TimeTick` (*ulong*)
 
     The time tick of the last replicated message.
 

@@ -10,7 +10,7 @@ pymilvus.MilvusClient.prepare_index_params(field_name: str = "") -> IndexParams
 
 **PARAMETERS:**
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 Default: `""`
 The name of the field on which to build the index. When omitted, you add the field name later through the returned `IndexParams.add_index()`.
 

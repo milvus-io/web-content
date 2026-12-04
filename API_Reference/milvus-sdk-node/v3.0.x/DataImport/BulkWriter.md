@@ -50,15 +50,15 @@ Constructs a **BulkWriter** instance from a **BulkWriterOptions** object that co
 
     Emitted each time a chunk is written and stored. The event carries the files generated for the chunk, the row count in that chunk, and the chunk index.
 
-    - **files** (*string[]*) -
+    - **files** (*string[]*)
 
         The files generated for the flushed chunk.
 
-    - **rowCount** (*number*) -
+    - **rowCount** (*number*)
 
         The number of rows flushed.
 
-    - **chunkIndex** (*number*) -
+    - **chunkIndex** (*number*)
 
         The zero-based index of the flushed chunk.
 
@@ -82,25 +82,25 @@ interface BulkWriterOptions {
 
 **FIELDS:**
 
-- **schema** (*[BulkWriterSchema](BulkWriterSchema.md)*) -
+- **schema** (*[BulkWriterSchema](BulkWriterSchema.md)*)
 
     **[REQUIRED]**
 
     Defines the collection fields and dynamic field setting used to validate rows and serialize files.
 
-- **[storage](Storage.md)** (*[Storage](Storage.md)*) -
+- **[storage](Storage.md)** (*[Storage](Storage.md)*)
 
     Specifies a custom storage adapter. If omitted, `LocalStorage` keeps the generated files on disk.
 
-- **format** (*'json' | 'parquet'*) -
+- **format** (*'json' | 'parquet'*)
 
     Specifies the output file format. Defaults to `json`. Parquet output uses `@shanghaikid/parquetjs` in v3.0.3 and later.
 
-- **chunkSize** (*number*) -
+- **chunkSize** (*number*)
 
     Specifies the approximate buffered byte size that triggers an automatic flush. Defaults to 128 MB.
 
-- **localPath** (*string*) -
+- **localPath** (*string*)
 
     Specifies the base local directory for generated chunks. Defaults to the current working directory.
 
@@ -117,7 +117,7 @@ interface Formatter {
 
 **FIELDS:**
 
-- **extension** (*string*) -
+- **extension** (*string*)
 
     The file extension of the generated files (for example, `.json` or `.parquet`).
 
@@ -127,23 +127,23 @@ interface Formatter {
 
     Serializes the buffered columns and returns the generated local file paths.
 
-    - **columns** (*Map<string, any[]>*) -
+    - **columns** (*Map<string, any[]>*)
 
         The buffered column data.
 
-    - **dynamicCol** (*Record<string, any>[]*) -
+    - **dynamicCol** (*Record<string, any>[]*)
 
         The dynamic-field rows.
 
-    - **rowCount** (*number*) -
+    - **rowCount** (*number*)
 
         The number of rows being serialized.
 
-    - **dir** (*string*) -
+    - **dir** (*string*)
 
         The output directory.
 
-    - **schema** (*[BulkWriterSchema](BulkWriterSchema.md)*) -
+    - **schema** (*[BulkWriterSchema](BulkWriterSchema.md)*)
 
         The schema used to interpret the columns.
 

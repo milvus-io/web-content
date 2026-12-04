@@ -22,7 +22,7 @@ list_indexes(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
@@ -30,13 +30,13 @@ list_indexes(
 
     Setting this to a non-existing collection leads to a **CollectionNotExistException**.
 
-- **field_name** (*str*) -
+- **field_name** (*str*)
 
     The name of the field on which the indexes are built.
 
     If left unspecified, this operation returns all indexes of the collection.
 
-- **using** (*str*) - 
+- **using** (*str*)
 
     The alias of the employed connection.
 

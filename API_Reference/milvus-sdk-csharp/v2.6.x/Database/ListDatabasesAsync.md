@@ -35,15 +35,15 @@ ListDatabasesResp
 
 **PARAMETERS:**
 
-- **DatabaseNames** (*IReadOnlyList\<string\>*) -
+- **DatabaseNames** (*IReadOnlyList\<string\>*)
 
     The names of the databases in the cluster.
 
-- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*) -
+- **CreatedTimestamps** (*IReadOnlyList\<ulong\>*)
 
     The hybrid timestamps at which the databases were created, aligned with `DatabaseNames`.
 
-- **DatabaseIds** (*IReadOnlyList\<long\>*) -
+- **DatabaseIds** (*IReadOnlyList\<long\>*)
 
     The ids of the databases, aligned with `DatabaseNames`.
 

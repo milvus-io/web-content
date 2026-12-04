@@ -17,31 +17,31 @@ public sealed class CollectionSchema
 
 **PARAMETERS:**
 
-- `Name` (*string?*) -
+- `Name` (*string?*)
 
     The name of the collection.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     An optional description for the collection.
 
-- `Fields` (*IList\<FieldSchema\>*) -
+- `Fields` (*IList\<FieldSchema\>*)
 
     The fields defined in the schema. See [FieldSchema](FieldSchema.md).
 
-- `Functions` (*IList\<FunctionSchema\>*) -
+- `Functions` (*IList\<FunctionSchema\>*)
 
     The functions defined in the schema (e.g. BM25 full-text search functions). See [FunctionSchema](FunctionSchema.md).
 
-- `StructFields` (*IList\<StructFieldSchema\>*) -
+- `StructFields` (*IList\<StructFieldSchema\>*)
 
     The struct fields defined in the schema. See [StructFieldSchema](StructFieldSchema.md).
 
-- `Properties` (*IDictionary\<string, string\>*) -
+- `Properties` (*IDictionary\<string, string\>*)
 
     The properties of the collection, returned by describe.
 
-- `EnableDynamicFields` (*bool*) -
+- `EnableDynamicFields` (*bool*)
 
     Whether to enable dynamic fields for this schema. Defaults to `false`.
 

@@ -22,23 +22,23 @@ await client.CreateSnapshotAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot to create. Must be unique.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to snapshot.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `Description` (*string*) -
+- `Description` (*string*)
 
     An optional description for the snapshot.
 
-- `CompactionProtectionSeconds` (*long*) -
+- `CompactionProtectionSeconds` (*long*)
 
     The duration in seconds during which the segments referenced by this snapshot are protected from compaction. 0 means no protection.
 

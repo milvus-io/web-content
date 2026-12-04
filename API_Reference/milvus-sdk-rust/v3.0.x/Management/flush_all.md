@@ -38,7 +38,7 @@ FlushAllResponse
 
 **METHODS:**
 
-- `flush_all_timestamp()` (*u64*) -
+- `flush_all_timestamp()` (*u64*)
 
     The timestamp of the flush-all operation.
 

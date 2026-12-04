@@ -25,11 +25,11 @@ await client.CreateResourceGroupAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `ResourceGroupName` (*string*) -
+- `ResourceGroupName` (*string*)
 
     The name of the resource group to create.
 
-- `Config` (*ResourceGroupConfig?*) -
+- `Config` (*ResourceGroupConfig?*)
 
     The optional resource group configuration applied at creation time. See [ResourceGroupConfig](ResourceGroupConfig.md).
 

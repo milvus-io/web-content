@@ -53,15 +53,15 @@ InsertReq.builder()
 
 A **InsertResp** object that contains the result of this operation.
 
-- `getInsertCnt()` (*long*) -
+- `getInsertCnt()` (*long*)
 
     The number of entities inserted.
 
-- `getPrimaryKeys()` (*List\<Object\>*) -
+- `getPrimaryKeys()` (*List\<Object\>*)
 
     The primary keys generated for the inserted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The time cost of the insert operation, in milliseconds.
 

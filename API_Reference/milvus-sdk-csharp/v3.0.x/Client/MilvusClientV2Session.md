@@ -24,37 +24,37 @@ A session is obtained from `MilvusClientV2.Session(clusterId)`, which binds it t
 
 **PARAMETERS:**
 
-- `ClusterId` (*string*) -
+- `ClusterId` (*string*)
 
     The identifier of the cluster this session is bound to.
 
 **METHODS:**
 
-- `SearchAsync(SearchReq request, CancellationToken cancellationToken = default)` -
+- `SearchAsync(SearchReq request, CancellationToken cancellationToken = default)`
 
     Performs a vector similarity search on the bound cluster. See [SearchAsync](../Vector/SearchAsync.md).
 
-- `HybridSearchAsync(HybridSearchReq request, CancellationToken cancellationToken = default)` -
+- `HybridSearchAsync(HybridSearchReq request, CancellationToken cancellationToken = default)`
 
     Performs a hybrid search on the bound cluster. See [HybridSearchAsync](../Vector/HybridSearchAsync.md).
 
-- `QueryAsync(QueryReq request, CancellationToken cancellationToken = default)` -
+- `QueryAsync(QueryReq request, CancellationToken cancellationToken = default)`
 
     Queries rows by expression on the bound cluster. See [QueryAsync](../Vector/QueryAsync.md).
 
-- `GetAsync(GetReq request, CancellationToken cancellationToken = default)` -
+- `GetAsync(GetReq request, CancellationToken cancellationToken = default)`
 
     Fetches rows by primary key on the bound cluster. See [GetAsync](../Vector/GetAsync.md).
 
-- `QueryIteratorAsync(QueryIteratorReq request)` -
+- `QueryIteratorAsync(QueryIteratorReq request)`
 
     Creates a query iterator on the bound cluster. See [QueryIteratorAsync](../Vector/QueryIteratorAsync.md).
 
-- `SearchIteratorAsync(SearchIteratorReq request)` -
+- `SearchIteratorAsync(SearchIteratorReq request)`
 
     Creates a search iterator on the bound cluster. See [SearchIteratorAsync](../Vector/SearchIteratorAsync.md).
 
-- `Close()` -
+- `Close()`
 
     Closes this session. Any subsequent operation on the session fails with `MilvusException`; the parent client is left untouched. Query/search iterators created before `Close` are unaffected: they hold the parent client and the bound cluster id directly, so they keep routing to the cluster while they are being consumed.
 

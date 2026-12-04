@@ -18,7 +18,7 @@ MilvusClientV2Session session = client.Session("cluster-abc-123");
 
 **PARAMETERS:**
 
-- `clusterId` (*string*) -
+- `clusterId` (*string*)
 
     The cluster ID to bind the session to.
 
@@ -32,7 +32,7 @@ A new session bound to the given cluster. See [MilvusClientV2Session](MilvusClie
 
 **EXCEPTIONS:**
 
-- `ArgumentException` -
+- `ArgumentException`
 
     Thrown when `clusterId` is null or whitespace.
 

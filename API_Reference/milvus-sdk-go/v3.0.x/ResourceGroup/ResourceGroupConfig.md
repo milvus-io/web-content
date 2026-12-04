@@ -18,7 +18,7 @@ type ResourceGroupConfig struct {
 
     The requests. A **ResourceGroupLimit** specifies the number of nodes; it has one member:
 
-    - **NodeNum** (*int32*) -
+    - **NodeNum** (*int32*)
 
         The number of nodes requested.
 
@@ -26,7 +26,7 @@ type ResourceGroupConfig struct {
 
     The limits. A **ResourceGroupLimit** specifies the number of nodes; it has one member:
 
-    - **NodeNum** (*int32*) -
+    - **NodeNum** (*int32*)
 
         The maximum number of nodes allowed.
 
@@ -34,7 +34,7 @@ type ResourceGroupConfig struct {
 
     The transfer from. Each **ResourceGroupTransfer** has one member:
 
-    - **ResourceGroup** (*string*) -
+    - **ResourceGroup** (*string*)
 
         The name of the source resource group.
 
@@ -42,7 +42,7 @@ type ResourceGroupConfig struct {
 
     The transfer to. Each **ResourceGroupTransfer** has one member:
 
-    - **ResourceGroup** (*string*) -
+    - **ResourceGroup** (*string*)
 
         The name of the target resource group.
 
@@ -52,7 +52,9 @@ type ResourceGroupConfig struct {
 
     A `ResourceGroupNodeFilter` selects nodes by label when the resource group is used. It has one field:
 
-    - **NodeLabels** (*map[string]string*) - The label keys and values that matching nodes must have.
+    - **NodeLabels** (*map[string]string*)
+
+        The label keys and values that matching nodes must have.
 
 ## Example
 

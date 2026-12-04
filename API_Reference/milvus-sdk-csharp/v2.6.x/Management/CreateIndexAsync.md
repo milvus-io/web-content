@@ -27,23 +27,23 @@ await client.CreateIndexAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection.
 
-- `Indexes` (*IReadOnlyList\<IndexParam\>*) -
+- `Indexes` (*IReadOnlyList\<IndexParam\>*)
 
     The indexes to create, one entry per field/index. Must not be empty. See [IndexParam](IndexParam.md).
 
-- `Sync` (*bool*) -
+- `Sync` (*bool*)
 
     Whether to wait until the index is fully built. Defaults to `true`.
 
-- `TimeoutMs` (*long*) -
+- `TimeoutMs` (*long*)
 
     The maximum time in milliseconds to wait for each index to build when `Sync` is enabled. Defaults to 60000. A value of 0 means wait forever.
 

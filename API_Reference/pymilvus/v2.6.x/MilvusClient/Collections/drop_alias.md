@@ -13,7 +13,7 @@ drop_alias(
 
 **PARAMETERS:**
 
-- **alias** (*str*) -
+- **alias** (*str*)
 
     **[REQUIRED]**
 

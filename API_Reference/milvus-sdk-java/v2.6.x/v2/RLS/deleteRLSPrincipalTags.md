@@ -20,23 +20,23 @@ deleteRLSPrincipalTags(DeleteRLSPrincipalTagsReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     **[REQUIRED]**
 
     The name of the collection the principal tags belong to.
 
-- `principalName(String principalName)` -
+- `principalName(String principalName)`
 
     **[REQUIRED]**
 
     The name of the principal whose tags are deleted.
 
-- `tagKeys(List<String> tagKeys)` -
+- `tagKeys(List<String> tagKeys)`
 
     The tag keys to delete. When empty, all tags of the principal are deleted.
 

@@ -17,11 +17,11 @@ await milvusClient.checkCompatibility({
 
 **PARAMETERS:**
 
-- **checker** (*Function*) -
+- **checker** (*Function*)
 
     A callback function that will be called if the current SDK is compatible.
 
-- **message** (*string*) -  
+- **message** (*string*)
 
     The error message to throw if the SDK is incompatible.
 

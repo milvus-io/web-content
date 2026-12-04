@@ -36,7 +36,7 @@ alterIndexProperties(AlterIndexPropertiesReq.builder()
 
     The properties to modify and their expected values. Note that the property values should be strings. Available database properties are as follows:
 
-    - **mmap.enabled** -
+    - **mmap.enabled**
 
         Whether to enable mmap for the current index.
 

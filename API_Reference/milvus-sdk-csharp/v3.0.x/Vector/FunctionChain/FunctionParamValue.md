@@ -13,15 +13,15 @@ public sealed class FunctionParamValue
 
 **METHODS:**
 
-- `From(object? value)` (*static*) -
+- `From(object? value)` (*static*)
 
     Creates a parameter value from a CLR value. Supported types mirror the Java SDK's `FunctionParamValue.from`: `bool`, integral numbers (signed and unsigned, the latter range-checked to int64), `float` / `double`, `string`, `byte[]`, and collections.
 
-- `FromArray(IEnumerable<FunctionParamValue> values)` (*static*) -
+- `FromArray(IEnumerable<FunctionParamValue> values)` (*static*)
 
     Creates an array parameter value.
 
-- `FromObject(IReadOnlyDictionary<string, FunctionParamValue> fields)` (*static*) -
+- `FromObject(IReadOnlyDictionary<string, FunctionParamValue> fields)` (*static*)
 
     Creates an object (map) parameter value.
 

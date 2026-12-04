@@ -19,11 +19,11 @@ FlushAllResp result = await client.FlushAllAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `WaitFlushedMs` (*int*) -
+- `WaitFlushedMs` (*int*)
 
     The number of milliseconds to wait (polling `GetFlushAllStateAsync`) for the flush-all operation to complete. Zero (default) waits until the flush-all completes with no timeout; a positive value caps the wait and throws on timeout.
 
@@ -43,11 +43,11 @@ FlushAllResp
 
 **PARAMETERS:**
 
-- **FlushAllTimestamp** (*ulong*) -
+- **FlushAllTimestamp** (*ulong*)
 
     The timestamp identifying the flush-all operation, used to poll its state.
 
-- **FlushAllTss** (*IReadOnlyDictionary\<string, ulong\>?*) -
+- **FlushAllTss** (*IReadOnlyDictionary\<string, ulong\>?*)
 
     The per-pchannel flush timestamps reported by the flush-all operation, or `null` when the server did not report them (or reported a channel without a timestamp).
 

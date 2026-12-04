@@ -22,23 +22,23 @@ await client.UpdatePasswordAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `UserName` (*string*) -
+- `UserName` (*string*)
 
     The name of the user whose password to update.
 
-- `OldPassword` (*string*) -
+- `OldPassword` (*string*)
 
     The current password of the user.
 
-- `NewPassword` (*string*) -
+- `NewPassword` (*string*)
 
     The new password for the user.
 
-- `Description` (*string?*) -
+- `Description` (*string?*)
 
     An optional description for the user, updated together with the password.
 
-- `ResetConnection` (*bool*) -
+- `ResetConnection` (*bool*)
 
     When `true`, the client's connection is reset with the new credentials after the password change, so subsequent RPCs authenticate as the updated user. When `false` (default), the connection is left untouched except that an own-password change for the current user refreshes the authorization header automatically.
 

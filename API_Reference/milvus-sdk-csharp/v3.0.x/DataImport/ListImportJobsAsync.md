@@ -19,23 +19,23 @@ BulkImportResp response = await bulkImport.ListImportJobsAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string*) -
+- `DatabaseName` (*string*)
 
     The database whose import jobs to list. Defaults to `"default"`.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The collection whose import jobs to list; empty lists jobs of all collections.
 
-- `ClusterId` (*string?*) -
+- `ClusterId` (*string?*)
 
     The cloud deployment target (Zilliz Cloud only).
 
-- `ProjectId` (*string?*) -
+- `ProjectId` (*string?*)
 
     The cloud project ID (Zilliz Cloud only).
 
-- `RegionId` (*string?*) -
+- `RegionId` (*string?*)
 
     The cloud region ID (Zilliz Cloud only).
 

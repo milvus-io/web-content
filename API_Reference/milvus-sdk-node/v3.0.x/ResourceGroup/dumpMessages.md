@@ -21,31 +21,31 @@ await milvusClient.dumpMessages({
 
 **PARAMETERS:**
 
-- **pchannel** (*string*) -
+- **pchannel** (*string*)
 
     **[REQUIRED]**
 
     The physical channel (pChannel) to dump.
 
-- **start_message_id** (*ReplicateMessageId*) -
+- **start_message_id** (*ReplicateMessageId*)
 
     **[REQUIRED]**
 
     The WAL message ID to start from. A **ReplicateMessageId** has **id** (*string*) and **WAL_name** members, where **WAL_name** is one of **Unknown**, **RocksMQ**, **Pulsar**, **Kafka**, **WoodPecker**, or **Test**.
 
-- **start_timetick** (*string* | *number*) -
+- **start_timetick** (*string* | *number*)
 
     The starting time tick. Optional.
 
-- **end_timetick** (*string* | *number*) -
+- **end_timetick** (*string* | *number*)
 
     The ending time tick. Optional.
 
-- **include_start_message** (*boolean*) -
+- **include_start_message** (*boolean*)
 
     Whether to include the start message in the stream. Optional.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     An optional duration of time in milliseconds to allow for the RPC. If it is set to `undefined`, the client keeps waiting until the server responds or an error occurs. Default is `undefined`.
 

@@ -20,15 +20,15 @@ DescribeSnapshotResp result = await client.DescribeSnapshotAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `SnapshotName` (*string*) -
+- `SnapshotName` (*string*)
 
     The name of the snapshot to describe.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection the snapshot belongs to.
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
@@ -40,27 +40,27 @@ DescribeSnapshotResp result = await client.DescribeSnapshotAsync(request);
 
 A **DescribeSnapshotResp** object.
 
-- **Name** (*string*) -
+- **Name** (*string*)
 
     The name of the snapshot.
 
-- **Description** (*string*) -
+- **Description** (*string*)
 
     The description of the snapshot.
 
-- **CollectionName** (*string*) -
+- **CollectionName** (*string*)
 
     The name of the collection the snapshot belongs to.
 
-- **PartitionNames** (*IReadOnlyList\<string\>*) -
+- **PartitionNames** (*IReadOnlyList\<string\>*)
 
     The names of the partitions included in the snapshot.
 
-- **CreateTs** (*long*) -
+- **CreateTs** (*long*)
 
     The creation timestamp of the snapshot.
 
-- **S3Location** (*string*) -
+- **S3Location** (*string*)
 
     The S3 location of the snapshot data.
 

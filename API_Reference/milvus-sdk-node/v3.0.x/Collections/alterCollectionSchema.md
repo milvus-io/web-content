@@ -22,37 +22,37 @@ await milvusClient.alterCollectionSchema({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to alter.
 
-- **field** (*[FieldType](FieldType.md)*) -
+- **field** (*[FieldType](FieldType.md)*)
 
     **[REQUIRED]**
 
     The schema of the function output field to add.
 
-- **function** (*[FunctionObject](FunctionObject.md)*) -
+- **function** (*[FunctionObject](FunctionObject.md)*)
 
     **[REQUIRED]**
 
     The function schema to add.
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The name of the bound index for the new field.
 
-- **extra_params** (*Record<string, any>*) -
+- **extra_params** (*Record<string, any>*)
 
     Additional field metadata.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database where the collection resides.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration in milliseconds for this operation.
 
@@ -71,23 +71,23 @@ This method returns a promise that resolves to an **AlterCollectionSchemaRespons
 
 **PARAMETERS:**
 
-- **alter_status** (*ResStatus*) -
+- **alter_status** (*ResStatus*)
 
     A **ResStatus** object that reports whether the schema alteration succeeded.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 
-- **index_status** (*ResStatus*) -
+- **index_status** (*ResStatus*)
 
     Deprecated. This member has been removed from the `AlterCollectionSchema` wire response. Use **alter_status** instead.
 

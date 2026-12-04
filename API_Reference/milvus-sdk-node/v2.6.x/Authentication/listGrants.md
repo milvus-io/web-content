@@ -23,7 +23,7 @@ await milvusClient.listGrants({
 
     Setting this to the name of a non-existing role may result in errors.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database the privileges apply to.
 
@@ -48,22 +48,22 @@ This method returns a promise that resolves to a **SelectGrantResponse** object.
 
 **PARAMETERS:**
 
-- **entities** ([GrantEntity](GrantEntity.md)[]) -
+- **entities** ([GrantEntity](GrantEntity.md)[])
 
 A list of grants attached to the requested role. Each entry pairs a privilege with the target object and the principal that granted it. For the full **GrantEntity** field reference, refer to the `describeRole()` doc.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

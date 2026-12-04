@@ -21,7 +21,7 @@ CollectionSchema(
 
 **PARAMETERS:**
 
-- **fields** (*list*) -
+- **fields** (*list*)
 
     **[REQUIRED]**
 
@@ -33,21 +33,21 @@ CollectionSchema(
 
     </div>
 
-- **description** (*string*) -
+- **description** (*string*)
 
     The description of the schema.
 
     If a description is not provided, it will be set to an empty string.
 
-- **struct_fields** (*list[[StructFieldSchema](../../MilvusClient/Collections/StructFieldSchema/StructFieldSchema.md)]* | *None*) -
+- **struct_fields** (*list[[StructFieldSchema](../../MilvusClient/Collections/StructFieldSchema/StructFieldSchema.md)]* | *None*)
 
     A list of **[StructFieldSchema](../../MilvusClient/Collections/StructFieldSchema/StructFieldSchema.md)** objects that define the struct fields of the collection schema.
 
-- **functions** (*list[[Function](../../MilvusClient/Collections/Function/Function.md)]* | *None*) -
+- **functions** (*list[[Function](../../MilvusClient/Collections/Function/Function.md)]* | *None*)
 
     A list of **[Function](../../MilvusClient/Collections/Function/Function.md)** objects that define the functions of the collection schema.
 
-- **kwargs** -
+- **kwargs**
 
     - **auto_id** (*bool*)
 

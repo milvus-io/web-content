@@ -18,11 +18,11 @@ dropDatabaseProperties(DropDatabasePropertiesReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `propertyKeys(List<String> propertyKeys)` -
+- `propertyKeys(List<String> propertyKeys)`
 
     A list of property key names to drop.
 

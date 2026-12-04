@@ -19,11 +19,11 @@ await milvusClient.listPartitions({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
@@ -33,7 +33,7 @@ await milvusClient.listPartitions({
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **type** (*ShowPartitionsType*) - 
+- **type** (*ShowPartitionsType*)
 
     Determines whether to list all partitions or only the loaded ones. A **ShowPartitionsType** has the following values:
 
@@ -62,49 +62,49 @@ This method returns a promise that resolves to a **ShowPartitionsResponse** obje
 
 **PARAMETERS:**
 
-- **partition_names** (*string[]*) -
+- **partition_names** (*string[]*)
 A list of partition names defined on the collection.
 
-- **partitionIDs** (*number[]*) -
+- **partitionIDs** (*number[]*)
 The internal identifiers of the partitions, in the same order as **partition_names**.
 
-- **created_timestamps** (*string[]*) -
+- **created_timestamps** (*string[]*)
 The creation timestamps of the partitions, in the same order as **partition_names**.
 
-- **created_utc_timestamps** (*string[]*) -
+- **created_utc_timestamps** (*string[]*)
 The UTC creation timestamps of the partitions, in the same order as **partition_names**.
 
-- **data** (*PartitionData[]*) -
+- **data** (*PartitionData[]*)
 A flattened, per-partition view that bundles the name, identifier, creation timestamp, and load percentage. Each entry is a `PartitionData` with the following members.
 
-    - **name** (*string*) -
+    - **name** (*string*)
 
         The partition name.
 
-    - **id** (*string*) -
+    - **id** (*string*)
 
         The partition identifier.
 
-    - **timestamp** (*string*) -
+    - **timestamp** (*string*)
 
         The creation timestamp of the partition.
 
-    - **loadedPercentage** (*string*) -
+    - **loadedPercentage** (*string*)
 
         The percentage of the partition that is currently loaded into memory.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

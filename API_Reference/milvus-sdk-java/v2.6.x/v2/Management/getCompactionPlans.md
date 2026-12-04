@@ -17,7 +17,7 @@ getCompactionPlans(GetCompactionPlansReq.builder()
 
 **BUILDER METHODS:**
 
-- `compactionID(Long compactionID)` -
+- `compactionID(Long compactionID)`
 
     **[REQUIRED]**
 
@@ -31,11 +31,11 @@ getCompactionPlans(GetCompactionPlansReq.builder()
 
 A **GetCompactionPlansResp** object that contains the compaction state and plans of the specified compaction job.
 
-- `getState()` (*CompactionState*) -
+- `getState()` (*CompactionState*)
 
     The current state of the specified compact operation. See [CompactionState](CompactionState.md).
 
-- `getPlans()` (*List\<CompactionPlan\>*) -
+- `getPlans()` (*List\<CompactionPlan\>*)
 
     A list of compaction plans, each of which shows which segments will be combined. See [CompactionPlan](CompactionPlan.md).
 

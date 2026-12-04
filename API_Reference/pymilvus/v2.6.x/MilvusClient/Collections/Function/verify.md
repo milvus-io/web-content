@@ -12,7 +12,7 @@ verify(
 
 **PARAMETERS:**
 
-- **schema** (*[CollectionSchema](../CollectionSchema/CollectionSchema.md)*) -
+- **schema** (*[CollectionSchema](../CollectionSchema/CollectionSchema.md)*)
 
     **[REQUIRED]**
 

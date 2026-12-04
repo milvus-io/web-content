@@ -18,13 +18,13 @@ revoke_privilege_v2(
 
 **PARAMETERS:**
 
-- **role_name** (*str*) -
+- **role_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the role to revoke privileges from.
 
-- **privilege** (*str*) -
+- **privilege** (*str*)
 
     **[REQUIRED]**
 
@@ -32,13 +32,13 @@ revoke_privilege_v2(
 
     For details, refer to the **Privilege name** column in the table on page [Users and Roles](https://milvus.io/docs/users_and_roles.md).
 
-- **collection_name** (*str*) - 
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of a collection. To revoke privileges regarding all collections in the current database, set this parameter to `*`. 
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of a database. 
 

@@ -20,43 +20,43 @@ ResourceGroupConfig(
 
 **PARAMETERS:**
 
-- **requests** (*ResourceGroupLimit*) - 
+- **requests** (*ResourceGroupLimit*)
 
     A **ResourceGroupLimit** instance that defines the number of nodes required by a resource group. It provides the following fields:
 
-    - **node_num** (*int*) -
+    - **node_num** (*int*)
 
         Number of required nodes.
 
-- **limits** (*ResourceGroupLimit*) - 
+- **limits** (*ResourceGroupLimit*)
 
     A **ResourceGroupLimit** instance that defines the maximum number of nodes required by a resource group. It provides the following fields:
 
-    - **node_num** (*int*) -
+    - **node_num** (*int*)
 
         Maximum number of required nodes.
 
-- **transfer_from** (*List[ResourceGroupTransfer]*) - 
+- **transfer_from** (*List[ResourceGroupTransfer]*)
 
     A list of **ResourceGroupTransfer** instances that defines the source resource groups for necessary transfers. A **ResourceGroupTransfer** instance provides the following fields:
 
-    - **resource_group** (*str*) -
+    - **resource_group** (*str*)
 
         Name of a resource group.
 
-- **transfer_to** (*List[ResourceGroupTransfer]*) - 
+- **transfer_to** (*List[ResourceGroupTransfer]*)
 
     A list of **ResourceGroupTransfer** instances that defines the target resource groups for necessary transfers. A **ResourceGroupTransfer** instance provides the following fields:
 
-    - **resource_group** (*str*) -
+    - **resource_group** (*str*)
 
         Name of a resource group.
 
-- **node_filter** (*dict*) -
+- **node_filter** (*dict*)
 
     A filter is used to filter the query nodes with specified node labels. It has the following keys:
 
-    - **node_labels** (*list*) -
+    - **node_labels** (*list*)
 
         Node labels in key-value pairs, as in `[{ "key": "QUERYNODE_LOCATION", "value": "dc1" }]`.
 

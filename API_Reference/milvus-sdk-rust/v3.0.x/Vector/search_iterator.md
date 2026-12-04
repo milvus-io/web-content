@@ -59,11 +59,11 @@ SearchIterator
 
 **METHODS:**
 
-- `next()` (*Result<Option<response::dql::SearchResponse>>*) -
+- `next()` (*Result<Option<response::dql::SearchResponse>>*)
 
     Fetches the next batch of search results, or `None` when exhausted.
 
-- `close()` (*Result<()>*) -
+- `close()` (*Result<()>*)
 
     Closes the iterator and releases server resources.
 

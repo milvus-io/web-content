@@ -35,7 +35,7 @@ GetRefreshExternalCollectionProgressResponse
 
 **METHODS:**
 
-- `job_info()` (*&RefreshExternalCollectionJobInfo*) -
+- `job_info()` (*&RefreshExternalCollectionJobInfo*)
 
     The refresh job information. See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).
 

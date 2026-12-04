@@ -27,7 +27,7 @@ hybrid_search(
 
 **PARAMETERS:**
 
-- **reqs** (*List[AnnSearchRequest]*) -
+- **reqs** (*List[AnnSearchRequest]*)
 
     A list of search requests, where each request is an **ANNSearchRequest** object. Each request corresponds to a different vector field and a different set of search parameters.
 
@@ -52,7 +52,7 @@ hybrid_search(
 
         - **expr** (*str*): (Optional) The expression to filter the results.
 
-- **rerank** (*BaseRanker*) -
+- **rerank** (*BaseRanker*)
 
     The reranking strategy to use for hybrid search. Pass a [BaseRanker](../../MilvusClient/Vector/BaseRanker.md) subclass — `WeightedRanker` or `RRFRanker`.
 
@@ -60,7 +60,7 @@ hybrid_search(
 
     - `RRFRanker`: The RRF reranking strategy, which merges results from multiple searches, favoring items that consistently appear.
 
-- **limit** (*int*) -
+- **limit** (*int*)
 
     The total number of entities to return.
 
@@ -70,57 +70,57 @@ hybrid_search(
 
     The sum of this value and the top-level `offset` should be less than or equal to 16,384.
 
-- **partition_names** (*List[str]*) -
+- **partition_names** (*List[str]*)
 
     A list of partition names.
 
     The value defaults to **None**. If specified, only the specified partitions are involved in queries.
 
-- **output_fields** (*List[str]*) -
+- **output_fields** (*List[str]*)
 
     A list of field names to include in each entity in return.
 
     The value defaults to **None**. If left unspecified, only the primary field is included.
 
-- **timeout** (*float*) -
+- **timeout** (*float*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **round_decimal** (int) -
+- **round_decimal** (int)
 
     The number of decimal places that Milvus rounds the calculated distances to.
 
     The value defaults to **-1**, indicating that Milvus skips rounding the calculated distances and returns the raw value.
 
-- **ranker** (*[Function](../../MilvusClient/Collections/Function/Function.md)* | *None*) -
+- **ranker** (*[Function](../../MilvusClient/Collections/Function/Function.md)* | *None*)
 
     An optional ranker that further reorders the reranked results. See [Function](../../MilvusClient/Collections/Function/Function.md) for details.
 
-- **kwargs** -
+- **kwargs**
 
     Additional keyword arguments.
 
-    - **_async** (*bool*) -
+    - **_async** (*bool*)
 
         Whether to invoke the search asynchronously. The value defaults to **False**.
 
-    - **_callback** (*function*) -
+    - **_callback** (*function*)
 
         The callback function invoked after the server responds successfully. This takes effect only when **_async** is set to **True**.
 
-    - **offset** (*int*) -
+    - **offset** (*int*)
 
         The number of records to skip in the final search results, applied after candidate fusion and reranking.
 
-    - **consistency_level** (*str* | *int*) -
+    - **consistency_level** (*str* | *int*)
 
         The consistency level to use when searching within the collection. Possible values are **Strong**, **Bounded**, **Eventually**, **Session**, and **Customized**.
 
-    - **guarantee_timestamp** (*int*) -
+    - **guarantee_timestamp** (*int*)
 
         The timestamp that Milvus uses as a reference during the search.
 
-    - **graceful_time** (*int*) -
+    - **graceful_time** (*int*)
 
         A graceful period in seconds for the search.
 

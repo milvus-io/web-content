@@ -21,7 +21,7 @@ compact(
 
 **PARAMETERS:**
 
-- **is_clustering** (*bool* | *None*) -
+- **is_clustering** (*bool* | *None*)
 
     Whether to trigger a clustering compaction that reorganizes segment data to improve query performance. The value defaults to **False**.
 

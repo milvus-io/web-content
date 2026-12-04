@@ -159,115 +159,115 @@ SearchResponse
 
 **METHODS:**
 
-- `results()` (*&SearchResults*) -
+- `results()` (*&SearchResults*)
 
     The ranked hits, one group per query vector.
 
-    - `get_results()` (*&[SingleResult]*) -
+    - `get_results()` (*&[SingleResult]*)
 
         The hits, one per query vector.
 
-        - `get_ids()` (*&Ids*) -
+        - `get_ids()` (*&Ids*)
 
             The IDs of the hits for one query vector. See [Ids](Ids.md).
 
-        - `get_scores()` (*&[f32]*) -
+        - `get_scores()` (*&[f32]*)
 
             The similarity scores of the hits.
 
-        - `get_element_indices()` (*Option<&[i64]>*) -
+        - `get_element_indices()` (*Option<&[i64]>*)
 
             The element indices of the hits, when present.
 
-        - `get_output_fields()` (*&[FieldData]*) -
+        - `get_output_fields()` (*&[FieldData]*)
 
             The output field values of the hits. See [FieldData](FieldData.md).
 
-        - `get_output_field_names()` (*&[String]*) -
+        - `get_output_field_names()` (*&[String]*)
 
             The names of the output fields.
 
-        - `get_primary_field_name()` (*&str*) -
+        - `get_primary_field_name()` (*&str*)
 
             The name of the primary-key field.
 
-        - `get_score_field_name()` (*&str*) -
+        - `get_score_field_name()` (*&str*)
 
             The name of the score field.
 
-        - `get_highlight_results()` (*&[HashMap<String, HighlightResult>]*) -
+        - `get_highlight_results()` (*&[HashMap<String, HighlightResult>]*)
 
             The text-highlighting results per hit, when full-text search highlighting was requested.
 
-            - `get_field_name()` (*&str*) -
+            - `get_field_name()` (*&str*)
 
                 The name of the highlighted field.
 
-            - `get_fragments()` (*&[String]*) -
+            - `get_fragments()` (*&[String]*)
 
                 The highlighted text fragments.
 
-            - `get_scores()` (*&[f32]*) -
+            - `get_scores()` (*&[f32]*)
 
                 The relevance scores of the fragments.
 
-        - `len()` (*usize*) -
+        - `len()` (*usize*)
 
             The number of hits for one query vector.
 
-        - `is_empty()` (*bool*) -
+        - `is_empty()` (*bool*)
 
             Whether no hits were returned for the query vector.
 
-        - `get_output_field()` (*Option<&FieldData>*) -
+        - `get_output_field()` (*Option<&FieldData>*)
 
             The value of the named output field for the hit, when present. See [FieldData](FieldData.md).
 
-        - `get_output_rows()` (*Result<Vec<EntityRow>>*) -
+        - `get_output_rows()` (*Result<Vec<EntityRow>>*)
 
             The hits as entity rows. See [EntityRow](EntityRow.md).
 
-        - `get_output_row()` (*Result<EntityRow>*) -
+        - `get_output_row()` (*Result<EntityRow>*)
 
             The hit at the given index as an entity row. See [EntityRow](EntityRow.md).
 
-        - `rows()` (*Result<ResultRowIter>*) -
+        - `rows()` (*Result<ResultRowIter>*)
 
             Returns a borrowing iterator over the matched rows, reading values directly from the column-oriented result data. See [ResultRowIter](ResultRowIter.md).
 
-    - `get_recalls()` (*&[f32]*) -
+    - `get_recalls()` (*&[f32]*)
 
         The recall rate per query vector.
 
-    - `len()` (*usize*) -
+    - `len()` (*usize*)
 
         The number of hit groups returned.
 
-    - `is_empty()` (*bool*) -
+    - `is_empty()` (*bool*)
 
         Whether no hits were returned.
 
-    - `iter()` (*std::slice::Iter<SingleResult>*) -
+    - `iter()` (*std::slice::Iter<SingleResult>*)
 
         Iterates over the result associated with each query vector.
 
-- `session_timestamp()` (*u64*) -
+- `session_timestamp()` (*u64*)
 
     The session timestamp of the search.
 
-- `cost()` (*i64*) -
+- `cost()` (*i64*)
 
     The execution cost reported by the server.
 
-- `scanned_remote_bytes()` (*i64*) -
+- `scanned_remote_bytes()` (*i64*)
 
     The number of bytes scanned from remote storage.
 
-- `scanned_total_bytes()` (*i64*) -
+- `scanned_total_bytes()` (*i64*)
 
     The total number of bytes scanned.
 
-- `cache_hit_ratio()` (*f32*) -
+- `cache_hit_ratio()` (*f32*)
 
     The ratio of scanned bytes served from the cache.
 

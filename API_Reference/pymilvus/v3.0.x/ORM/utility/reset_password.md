@@ -30,13 +30,13 @@ reset_password(
 
 **PARAMETERS:**
 
-- **user** (*str*) - 
+- **user** (*str*)
 
     **[REQUIRED]**
 
     The specific user whose password is to be reset.
 
-- **old_password** (*str*) - 
+- **old_password** (*str*)
 
     **[REQUIRED]**
 
@@ -44,7 +44,7 @@ reset_password(
 
     Setting this to an incorrect password results in a **[MilvusException](../../Exceptions/MilvusException.md)**.
 
-- **new_password** (*str*) - 
+- **new_password** (*str*)
 
     **[REQUIRED]**
 
@@ -52,7 +52,7 @@ reset_password(
 
     The password must be a string of 8 to 64 characters and must include at least three of the following character types: uppercase letters, lowercase letters, numbers, and special characters.
 
-- **using** (*string*) - 
+- **using** (*string*)
 
     The alias of the employed connection.
 

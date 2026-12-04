@@ -14,17 +14,17 @@ client.list_persistent_segments(
 
 **PARAMETERS:**
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response arrives or any error occurs.
 
-- **states** (*Optional[Sequence[[SegmentState](../Collections/SegmentState.md)]]*) -
+- **states** (*Optional[Sequence[[SegmentState](../Collections/SegmentState.md)]]*)
 
     The segment states to include in the result. When omitted, the server preserves the legacy persistent-state filter (growing, sealed, flushed, flushing, importing, and dropped segments).
 
@@ -38,47 +38,47 @@ client.list_persistent_segments(
 
 A list of persistent segment information objects with the following members:
 
-- **segment_id** (*int*) -
+- **segment_id** (*int*)
 
     The ID of the segment.
 
-- **collection_id** (*int*) -
+- **collection_id** (*int*)
 
     The ID of the collection that the segment belongs to.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     The name of the collection that the segment belongs to.
 
-- **num_rows** (*int*) -
+- **num_rows** (*int*)
 
     The number of rows in the segment.
 
-- **is_sorted** (*bool*) -
+- **is_sorted** (*bool*)
 
     Whether the data in the segment is sorted.
 
-- **state** (*[SegmentState](../Collections/SegmentState.md)*) -
+- **state** (*[SegmentState](../Collections/SegmentState.md)*)
 
     The lifecycle state of the segment.
 
-- **level** (*SegmentLevel*) -
+- **level** (*SegmentLevel*)
 
     The storage level of the segment.
 
-- **storage_version** (*int*) -
+- **storage_version** (*int*)
 
     The storage version of the segment.
 
-- **partition_id** (*int*) -
+- **partition_id** (*int*)
 
     The ID of the partition that the segment belongs to. Available in PyMilvus v3.0.2 or later.
 
-- **insert_channel** (*str*) -
+- **insert_channel** (*str*)
 
     The insert channel that the segment data was written to. Available in PyMilvus v3.0.2 or later.
 
-- **compaction_from** (*List[int]*) -
+- **compaction_from** (*List[int]*)
 
     The IDs of the segments that this segment was compacted from. Available in PyMilvus v3.0.2 or later.
 

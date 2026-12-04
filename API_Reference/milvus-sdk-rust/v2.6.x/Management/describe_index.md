@@ -52,7 +52,7 @@ DescribeIndexResponse
 
 **METHODS:**
 
-- `indexes()` (*&[IndexDesc]*) -
+- `indexes()` (*&[IndexDesc]*)
 
     The index descriptions. See [IndexDesc](IndexDesc.md).
 

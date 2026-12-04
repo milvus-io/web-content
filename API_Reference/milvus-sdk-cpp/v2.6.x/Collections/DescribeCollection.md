@@ -38,9 +38,9 @@ auto request = DescribeCollectionRequest()
 
 Returns a [Status](../Client/Status.md) indicating success or failure, and fills the supplied DescribeCollectionResponse with the collection's description, which is accessible through its Desc() accessor.
 
-- **response** (*DescribeCollectionResponse*) -
+- **response** (*DescribeCollectionResponse*)
 
-    - **Desc** (*const CollectionDesc&*) -
+    - **Desc** (*const CollectionDesc&*)
 
         Get collection description.
         See [CollectionDesc](CollectionDesc.md).

@@ -14,13 +14,13 @@ add_field(
 
 **PARAMETERS:**
 
-- **field_name** (*string*) - 
+- **field_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the field.
 
-- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*) - 
+- **[datatype](../DataType.md)** (*[DataType](../DataType.md)*)
 
     **[REQUIRED]**
 
@@ -56,7 +56,7 @@ add_field(
 
     - Vector fields: Select **DataType.BINARY_VECTOR**, **DataType.FLOAT_VECTOR**, **DataType.FLOAT16_VECTOR**, **DataType.BFLOAT16_VECTOR**, **DataType.SPARSE_FLOAT_VECTOR**, or **DataType.INT8_VECTOR**.
 
-- **is_primary** (*bool*) -
+- **is_primary** (*bool*)
 
     Whether the current field is the primary field in a collection.
 
@@ -68,31 +68,31 @@ add_field(
     
     </div>
 
-- **max_length** (*int*) -
+- **max_length** (*int*)
 
     The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
     This is mandatory for a **DataType.VARCHAR** field.
 
-- **element_type** (*str*) -
+- **element_type** (*str*)
 
     The data type of the elements in the field value.
 
     This is mandatory for a **DataType.ARRAY** field.
 
-- **max_capacity** (*int*) -
+- **max_capacity** (*int*)
 
     The number of elements in an Array field value.
 
     This is mandatory for a **DataType.ARRAY** field.
 
-- **dim** (*int*) -
+- **dim** (*int*)
 
     The dimension of the vector embeddings. The value should be an integer greater than 1.
 
     This is mandatory for a field of the **DataType.FLOAT_VECTOR**, **DataType.BINARY_VECTOR**, **DataType.FLOAT16_VECTOR**, or **DataType.BFLOAT16_VECTOR** type. If you use **DataType.SPARSE_FLOAT_VECTOR**, omit this parameter.
 
-- **is_partition_key** (*bool*) -
+- **is_partition_key** (*bool*)
 
     Whether the current field serves as the partition key. Each collection can have one partition key.
 
@@ -108,15 +108,15 @@ add_field(
 
     </div>
 
-- **is_clustering_key** (*bool*) -
+- **is_clustering_key** (*bool*)
 
     Whether the current field serves as the clustering key. Each collection can have one partition key. You can also use the partition key as the clustering key. For details, refer to Clustering Compaction.
 
-- **mmap_enabled** (*bool*) -
+- **mmap_enabled** (*bool*)
 
     Whether Milvus maps the field data into memory instead of fully loading it. For details settings, refer to MMap-enabled Data Storage.
 
-- **nullable** (*bool*) -
+- **nullable** (*bool*)
 
     A Boolean parameter that specifies whether the field can accept null values. Valid values:
 
@@ -130,7 +130,7 @@ add_field(
 
     Sets a default value for a specific field in a collection schema when creating it. This is particularly useful when you want certain fields to have an initial value even if no value is explicitly provided during data insertion.
 
-- **analyzer_params** (*dict*) -
+- **analyzer_params** (*dict*)
 
     Configures the analyzer for text processing, specifically for `DataType.VARCHAR` fields. This parameter configures tokenizer and filter settings, particularly for text fields used in [keyword matching](https://milvus.io/docs/keyword-match.md) or [full text search](https://milvus.io/docs/full-text-search.md). Depending on the type of analyzer, it can be configured in either of the following methods:
 
@@ -142,7 +142,7 @@ add_field(
         }
         ```
 
-        - `type` (*str*) -
+        - `type` (*str*)
 
             Pre-configured analyzer type built into Milvus, which can be used out-of-the-box by specifying its name. Possible values: `standard`, `english`, `chinese`. For more information, refer to [Standard Analyzer](https://milvus.io/docs/standard-analyzer.md), [English Analyzer](https://milvus.io/docs/english-analyzer.md), and [Chinese Analyzer](https://milvus.io/docs/chinese-analyzer.md).
 
@@ -155,15 +155,15 @@ add_field(
         }
         ```
 
-        - `tokenizer` (*str*) -
+        - `tokenizer` (*str*)
 
             Defines the tokenizer type. Possible values: `standard` (default), `whitespace`, `jieba`. For more information, refer to [Standard Tokenizer](https://milvus.io/docs/standard-tokenizer.md), [Whitespace Tokenizer](https://milvus.io/docs/whitespace-tokenizer.md), and [Jieba Tokenizer](https://milvus.io/docs/jieba-tokenizer.md).
 
-        - `filter` (*Union[List[str], List[dict]*]) -
+        - `filter` (*Union[List[str], List[dict]*])
 
             Lists filters to refine tokens produced by the tokenizer, with options for built-in filters and custom filters. For more information, refer to [Alphanumonly Filter](https://milvus.io/docs/alphanumonly-filer.md) and others.
 
-- **multi_analyzer_params** (*dict*) -
+- **multi_analyzer_params** (*dict*)
 
     Configures language-specific text analyzers for multilingual collections. This parameter enables the system to apply different analyzers to documents based on their language, significantly improving text search accuracy across multiple languages. For more information, refer to [Multi-language Analyzer](https://milvus.io/docs/multi-language-analyzers.md).
 

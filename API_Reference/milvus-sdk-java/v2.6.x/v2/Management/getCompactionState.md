@@ -28,19 +28,19 @@ getCompactionState(GetCompactionStateReq.builder()
 
 A **GetCompactionStateResp** instance, which comprises the following parameters:
 
-- `getState()` (*[CompactionState](CompactionState.md)*) -
+- `getState()` (*[CompactionState](CompactionState.md)*)
 
     The current state of the specified compact operation. See [CompactionState](CompactionState.md) for possible values.
 
-- `getExecutingPlanNo()` (*Long*) -
+- `getExecutingPlanNo()` (*Long*)
 
     The ID of the corresponding execution plan.
 
-- `getTimeoutPlanNo()` (*Long*) -
+- `getTimeoutPlanNo()` (*Long*)
 
     The ID of the timeout plan.
 
-- `getCompletedPlanNo()` (*Long*) -
+- `getCompletedPlanNo()` (*Long*)
 
     The ID of the completed plan.
 

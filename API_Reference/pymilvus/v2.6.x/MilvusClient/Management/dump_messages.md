@@ -10,27 +10,27 @@ def dump_messages( self, pchannel: str, start_message_id: Dict, start_timetick: 
 
 **PARAMETERS:**
 
-- **pchannel** (*str*) -
+- **pchannel** (*str*)
 **[REQUIRED]**
 The name of the physical channel from which to dump messages.
 
-- **start_message_id** (*Dict*) -
+- **start_message_id** (*Dict*)
 **[REQUIRED]**
 The starting write-ahead-log position, expressed as an object with `id` and `wal_name`. The `message_id` from `get_replicate_info()` can be passed directly.
 
-- **start_timetick** (*int*) -
+- **start_timetick** (*int*)
 Default: `0`
 The inclusive lower timetick bound. Use `0` to omit the lower bound.
 
-- **end_timetick** (*int*) -
+- **end_timetick** (*int*)
 Default: `0`
 The inclusive upper timetick bound. Use `0` to keep streaming until the RPC is cancelled.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 Default: `None`
 The maximum time, in seconds, allowed for the entire stream.
 
-- **kwargs** (*Any*) -
+- **kwargs** (*Any*)
 The additional keyword arguments passed to the underlying client or request.
 
 **RETURN TYPE:**

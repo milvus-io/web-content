@@ -53,11 +53,11 @@ ListRunningRequestsResponse
 
 **METHODS:**
 
-- `requests()` (*&[RunningRequestInfo]*) -
+- `requests()` (*&[RunningRequestInfo]*)
 
     The requests running on the proxies that answered. See [RunningRequestInfo](RunningRequestInfo.md).
 
-- `node_results()` (*&[RunningRequestNodeResult]*) -
+- `node_results()` (*&[RunningRequestNodeResult]*)
 
     The outcome on each proxy; a proxy that did not answer is reported here and its requests are missing from the result. See [RunningRequestNodeResult](RunningRequestNodeResult.md).
 

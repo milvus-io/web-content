@@ -31,63 +31,63 @@ query(QueryReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `outputFields(List<String> outputFields)` -
+- `outputFields(List<String> outputFields)`
 
     A list of field names to include in the output.
 
-- `ids(List<Object> ids)` -
+- `ids(List<Object> ids)`
 
     A list of primary key values to identify specific entities.
 
-- `filter(String filter)` -
+- `filter(String filter)`
 
     A boolean expression to filter results.
 
-- `consistencyLevel(ConsistencyLevel consistencyLevel)` -
+- `consistencyLevel(ConsistencyLevel consistencyLevel)`
 
     The consistency level for the operation. See [ConsistencyLevel](../Collections/ConsistencyLevel.md).
 
-- `offset(long offset)` -
+- `offset(long offset)`
 
     The number of results to skip before returning.
 
-- `limit(long limit)` -
+- `limit(long limit)`
 
     The maximum number of results to return.
 
-- `ignoreGrowing(boolean ignoreGrowing)` -
+- `ignoreGrowing(boolean ignoreGrowing)`
 
     Whether to ignore growing segments during the operation.
 
-- `timezone(String timezone)` -
+- `timezone(String timezone)`
 
     The timezone string for time-related filters.
 
-- `queryParams(Map<String, Object> queryParams)` -
+- `queryParams(Map<String, Object> queryParams)`
 
     Additional query parameters as key-value pairs. Defaults to `new HashMap<>()`.
 
-- `filterTemplateValues(Map<String, Object> filterTemplateValues)` -
+- `filterTemplateValues(Map<String, Object> filterTemplateValues)`
 
     A map of template variable values for parameterized filters.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the query runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the query explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -99,13 +99,15 @@ query(QueryReq.builder()
 
 A **QueryResp** object that contains query rows with the specified output fields. The object exposes the following getters:
 
-- `getQueryResults()` (*List\<QueryResult\>*) -
+- `getQueryResults()` (*List\<QueryResult\>*)
 
     The query result rows. Each **QueryResult** has the following getter:
 
-    - `getEntity()` (*Map<String, Object>*) - The output field names and values for the row.
+    - `getEntity()` (*Map<String, Object>*)
 
-- `getSessionTs()` (*long*) -
+        The output field names and values for the row.
+
+- `getSessionTs()` (*long*)
 
     The session timestamp used for the query.
 

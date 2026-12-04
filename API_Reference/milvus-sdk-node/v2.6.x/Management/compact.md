@@ -25,41 +25,41 @@ await milvusClient.compact({
 
 **PARAMETERS:**
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to compact.
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database that holds the target collection.
 
-- **timetravel** (*number* | *string*) -
+- **timetravel** (*number* | *string*)
 
     A timestamp to compact data before it, for time-travel compaction.
 
-- **majorCompaction** (*boolean*) -
+- **majorCompaction** (*boolean*)
 
     Whether to perform a major compaction that merges small segments.
 
-- **partition_id** (*number* | *string*) -
+- **partition_id** (*number* | *string*)
 
     The ID of the partition to compact.
 
-- **channel** (*string*) -
+- **channel** (*string*)
 
     The channel to compact.
 
-- **segment_ids** (*number[]*) -
+- **segment_ids** (*number[]*)
 
     The IDs of the segments to compact.
 
-- **l0Compaction** (*boolean*) -
+- **l0Compaction** (*boolean*)
 
     Whether to perform an L0 compaction that cleans up deleted data.
 
-- **target_size** (*number* | *string*) -
+- **target_size** (*number* | *string*)
 
     The target segment size for the compaction.
 
@@ -85,24 +85,24 @@ This method returns a promise that resolves to a **CompactionResponse** object.
 
 **PARAMETERS:**
 
-- **compactionID** (*string*) -
+- **compactionID** (*string*)
 The identifier of the compaction operation. Pass this value to `getCompactionState()` or `getCompactionStateWithPlans()` to poll progress.
 
-- **compactionPlanCount** (*number*) -
+- **compactionPlanCount** (*number*)
 The number of compaction plans generated for this operation.
 
-- **status** (*ResStatus*) -
+- **status** (*ResStatus*)
 A **ResStatus** object with the following members.
 
-    - **code** (*number*) -
+    - **code** (*number*)
 
         A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-    - **error_code** (*string* | *number*) -
+    - **error_code** (*string* | *number*)
 
         An error code that indicates an occurred error. It remains **Success** if this operation succeeds.
 
-    - **reason** (*string*) -
+    - **reason** (*string*)
 
         The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

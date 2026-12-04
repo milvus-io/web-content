@@ -39,11 +39,11 @@ getPartitionStats(GetPartitionStatsReq.builder()
 
 A **GetPartitionStatsResp** object containing collected statistics on the specified partition.
 
-- `getNumOfEntities()` (*Long*) -
+- `getNumOfEntities()` (*Long*)
 
     The count of entities in the partition.
 
-- `getStats()` (*Map\<String, String\>*) -
+- `getStats()` (*Map\<String, String\>*)
 
     A map of additional statistics collected on the partition.
 

@@ -38,13 +38,13 @@ auto request = ListIndexesRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded, with the collection's index names carried in the ListIndexesResponse on success.
 
-- **response** (*ListIndexesResponse*) -
+- **response** (*ListIndexesResponse*)
 
-    - **IndexNames** (*const std::vector<std::string>&*) -
+    - **IndexNames** (*const std::vector<std::string>&*)
 
         Get index names.
 
-    - **Descs** (*const std::vector<IndexDesc>&*) -
+    - **Descs** (*const std::vector<IndexDesc>&*)
 
         Get index description.
         See [IndexDesc](IndexDesc.md).

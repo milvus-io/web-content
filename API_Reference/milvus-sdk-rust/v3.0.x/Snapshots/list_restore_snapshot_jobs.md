@@ -39,7 +39,7 @@ ListRestoreSnapshotJobsResponse
 
 **METHODS:**
 
-- `jobs()` (*&[RestoreSnapshotJobInfo]*) -
+- `jobs()` (*&[RestoreSnapshotJobInfo]*)
 
     The restore jobs. See [RestoreSnapshotJobInfo](RestoreSnapshotJobInfo.md).
 

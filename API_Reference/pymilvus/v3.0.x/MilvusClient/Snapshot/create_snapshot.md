@@ -17,31 +17,31 @@ client.create_snapshot(
 
 **PARAMETERS:**
 
-- **snapshot_name** (*str*) -
+- **snapshot_name** (*str*)
 
     **[REQUIRED]**
 
     A unique name for the snapshot. Must not conflict with existing snapshot names.
 
-- **collection_name** (*str*) -
+- **collection_name** (*str*)
 
     **[REQUIRED]**
 
     The name of the collection to snapshot.
 
-- **db_name** (*str*) -
+- **db_name** (*str*)
 
     The name of the database that contains the collection. Defaults to the active database.
 
-- **description** (*str*) -
+- **description** (*str*)
 
     An optional human-readable description of the snapshot.
 
-- **compaction_protection_seconds** (*int*) -
+- **compaction_protection_seconds** (*int*)
 
     The duration in seconds during which the segments referenced by this snapshot are protected from compaction. The value **0** means no protection. Defaults to **0**.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     An optional duration of time in seconds to allow for the RPC. If not provided, the default client-side timeout is used.
 

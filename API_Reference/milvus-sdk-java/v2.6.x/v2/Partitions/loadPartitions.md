@@ -27,47 +27,47 @@ loadPartitions(LoadPartitionsReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionNames(List<String> partitionNames)` -
+- `partitionNames(List<String> partitionNames)`
 
     A list of partition names to target.
 
-- `numReplicas(Integer numReplicas)` -
+- `numReplicas(Integer numReplicas)`
 
     The number of replicas to load.
 
-- `sync(Boolean sync)` -
+- `sync(Boolean sync)`
 
     Whether to wait synchronously until the operation completes.
 
-- `timeout(Long timeout)` -
+- `timeout(Long timeout)`
 
     The timeout duration in milliseconds.
 
-- `refresh(Boolean refresh)` -
+- `refresh(Boolean refresh)`
 
     Whether to refresh load to include new fields.
 
-- `loadFields(List<String> loadFields)` -
+- `loadFields(List<String> loadFields)`
 
     A list of specific field names to load.
 
-- `skipLoadDynamicField(Boolean skipLoadDynamicField)` -
+- `skipLoadDynamicField(Boolean skipLoadDynamicField)`
 
     Whether to skip loading the dynamic field.
 
-- `resourceGroups(List<String> resourceGroups)` -
+- `resourceGroups(List<String> resourceGroups)`
 
     A list of resource group names for load balancing.
 
-- `priority(String priority)` -
+- `priority(String priority)`
 
     The load priority. Available in v2.6.25 or later.
 

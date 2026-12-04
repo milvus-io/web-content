@@ -22,27 +22,27 @@ insert(InsertReq.builder()
 
 **BUILDER METHODS:**
 
-- `data(List<JsonObject> data)` -
+- `data(List<JsonObject> data)`
 
     A list of data rows to insert/upsert as JSON objects.
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `partitionName(String partitionName)` -
+- `partitionName(String partitionName)`
 
     The name of the target partition.
 
-- `rlsPrincipal(String rlsPrincipal)` -
+- `rlsPrincipal(String rlsPrincipal)`
 
     The name of the RLS principal the insert runs as. Required for requests against an RLS-enabled collection unless `skipRls` is set. See [RowPolicyType](../RLS/RowPolicyType.md).
 
-- `skipRls(Boolean skipRls)` -
+- `skipRls(Boolean skipRls)`
 
     Whether the insert explicitly bypasses row-level security. Defaults to `null`, which uses the server default.
 
@@ -54,15 +54,15 @@ insert(InsertReq.builder()
 
 An **InsertResp** object containing information about the number of inserted entities.
 
-- `getInsertCnt()` (*long*) -
+- `getInsertCnt()` (*long*)
 
     The number of inserted entities.
 
-- `getPrimaryKeys()` (*List<Object>*) -
+- `getPrimaryKeys()` (*List<Object>*)
 
     The primary keys of the inserted entities.
 
-- `getCost()` (*Long*) -
+- `getCost()` (*Long*)
 
     The cost of the operation in milliseconds. Available in v2.6.25 or later.
 

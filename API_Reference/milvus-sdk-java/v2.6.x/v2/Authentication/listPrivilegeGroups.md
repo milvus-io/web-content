@@ -22,15 +22,15 @@ listPrivilegeGroups(ListPrivilegeGroupsReq.builder()
 
 A **ListPrivilegeGroupsResp** object contains the following getters:
 
-- `getPrivilegeGroups()` (*List<PrivilegeGroup>*) -
+- `getPrivilegeGroups()` (*List<PrivilegeGroup>*)
 
     A list of privilege groups, each of which is a **PrivilegeGroup** object.
 
-    - `getGroupName()` (String) -
+    - `getGroupName()` (String)
 
         The name of the current privilege group.
 
-    - `getPrivileges()` (List<String>) -
+    - `getPrivileges()` (List<String>)
 
         The privileges added into the current privilege group.
 

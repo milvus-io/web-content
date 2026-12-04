@@ -35,23 +35,23 @@ await milvusClient.createCollection({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target collection belongs.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
     The name of the collection to create.
 
-- **dimension** (*number*) -
+- **dimension** (*number*)
 
     **[REQUIRED]**
 
     The dimensionality of the vector embeddings. The value should be an integer greater than 1. Skip this if you need to customize the collection schema.
 
-- **auto_id** (*boolean*) - 
+- **auto_id** (*boolean*)
 
     Whether the primary field automatically increments upon data insertions into this collection.
 
@@ -75,41 +75,41 @@ await milvusClient.createCollection({
 
     </div>
 
-- **description** (*string)* -
+- **description** (*string)*
 
     The description of the collection to create.
 
-- **enable_dynamic_field** (*boolean)* -
+- **enable_dynamic_field** (*boolean)*
 
     Whether to use a reserved JSON field named **&#36;meta** to store undefined fields and their values in key-value pairs.
 
     The value defaults to **True**, indicating that the meta field is used.
 
-- **enableDynamicField** (*boolean)* -
+- **enableDynamicField** (*boolean)*
 
     An alias of **enable_dynamic_field**.
 
-- **id_type** (*Int64* | *VarChar*) -
+- **id_type** (*Int64* | *VarChar*)
 
     The data type of the primary field.
 
-- **index_params** (*CreateIndexParam*) -
+- **index_params** (*CreateIndexParam*)
 
     The index parameters for the collection to create.
 
-- **metric_type** (*string* | *MetricType*) -
+- **metric_type** (*string* | *MetricType*)
 
     The metric type determines how similarities between vector embeddings are measured.
 
-- **primary_field_name** (*string*) -
+- **primary_field_name** (*string*)
 
     The custom name of the primary field.
 
-- **vector_field_name** (*string*) -
+- **vector_field_name** (*string*)
 
     The custom name of the vector field.
 
-- **timeout** (number) -
+- **timeout** (number)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
@@ -174,11 +174,11 @@ await milvusClient.createCollection({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target collection belongs.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
@@ -200,21 +200,21 @@ await milvusClient.createCollection({
 
     </div>
 
-- **description** (*string)* -
+- **description** (*string)*
 
     The description of the collection to create.
 
-- **enable_dynamic_field** (*boolean)* -
+- **enable_dynamic_field** (*boolean)*
 
     Whether to use a reserved JSON field named **&#36;meta** to store undefined fields and their values in key-value pairs.
 
     The value defaults to **True**, indicating that the meta field is used.
 
-- **schema** (*[FieldType](FieldType.md)[]*) -
+- **schema** (*[FieldType](FieldType.md)[]*)
 
     The schema of the collection as a list of field definitions.
 
-- **fields** (*[FieldType](FieldType.md)[]*) -
+- **fields** (*[FieldType](FieldType.md)[]*)
 
     An alternative to **schema** that lists the fields of the collection as a list of field definitions.
 
@@ -244,7 +244,7 @@ await milvusClient.createCollection({
 
         The name of the field where the generated embeddings will be stored. This should correspond to a vector field defined in the collection schema. For functions using `FunctionType.BM25`, this parameter accepts only one field name.
 
-- **num_partitions** (*number)* -
+- **num_partitions** (*number)*
 
     The number of partitions to create in the collection.
 
@@ -254,7 +254,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **partition_key_field** (*string*) -
+- **partition_key_field** (*string*)
 
     The name of the field that serves as the partition key.
 
@@ -264,7 +264,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **clustering_key_field** (*string*) -
+- **clustering_key_field** (*string*)
 
     The name of the field that serves as the clustering key.
 
@@ -274,7 +274,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **shards_num** (*number)* -
+- **shards_num** (*number)*
 
     The number of shards to create along with the creation of this collection. 
 
@@ -292,37 +292,37 @@ await milvusClient.createCollection({
 
     The extra properties of the collection in key-value pairs. Possible values are:
 
-    - **collection.ttl.seconds** (*number*) -
+    - **collection.ttl.seconds** (*number*)
 
         The time-to-live duration for the current collection in seconds.
 
-    - **mmap.enabled** (*boolean*) -
+    - **mmap.enabled** (*boolean*)
 
         Whether to enable mmap collection-wide.
 
-    - **partitionkey.isolation** (*boolean*) -
+    - **partitionkey.isolation** (*boolean*)
 
         Whether to enable partition key isolation.
 
-    - **dynamicfield.enabled** (*boolean*) -
+    - **dynamicfield.enabled** (*boolean*)
 
         Whether to enable the dynamic field.
 
-    - **allow_insert_auto_id** (*boolean*) -
+    - **allow_insert_auto_id** (*boolean*)
 
         Whether to allow primary key insertion when autoID is enabled.
 
-- **timeout** (*float* | *None*) -
+- **timeout** (*float* | *None*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     <!-- doc:block:start id="node-create-collection-external-source-createcollectionreq" -->
     The external source path. This applies to the creation of external collections.
     <!-- doc:block:end id="node-create-collection-external-source-createcollectionreq" -->
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     <!-- doc:block:start id="node-create-collection-external-spec-createcollectionreq" -->
     The external spec configuration. This applies to the creation of external collections.
@@ -330,7 +330,7 @@ await milvusClient.createCollection({
     The spec is a JSON string of secondary parameters such as `format`. Possible `format` values are `parquet`, `vortex`, `lance-table`, `iceberg-table`, and `milvus-table`. For `milvus-table`, set `external_source` to a Milvus snapshot metadata JSON path, for example `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`.
     <!-- doc:block:end id="node-create-collection-external-spec-createcollectionreq" -->
 
-- **file_resource_ids** (*Array<number | string>*) -
+- **file_resource_ids** (*Array<number | string>*)
 
     The external file resource IDs. This applies to the creation of external collections.
 
@@ -399,11 +399,11 @@ await milvusClient.createCollection({
 
 **PARAMETERS:**
 
-- **db_name** (*string*) -
+- **db_name** (*string*)
 
     The name of the database to which the target collection belongs.
 
-- **collection_name** (*string*) -
+- **collection_name** (*string*)
 
     **[REQUIRED]**
 
@@ -425,21 +425,21 @@ await milvusClient.createCollection({
 
     </div>
 
-- **description** (*string)* -
+- **description** (*string)*
 
     The description of the collection to create.
 
-- **enable_dynamic_field** (*boolean)* -
+- **enable_dynamic_field** (*boolean)*
 
     Whether to use a reserved JSON field named **&#36;meta** to store undefined fields and their values in key-value pairs.
 
     The value defaults to **True**, indicating that the meta field is used.
 
-- **schema** (*[FieldType](FieldType.md)[]*) -
+- **schema** (*[FieldType](FieldType.md)[]*)
 
     The schema of the collection as a list of field definitions.
 
-- **fields** (*[FieldType](FieldType.md)[]*) -
+- **fields** (*[FieldType](FieldType.md)[]*)
 
     An alternative to **schema** that lists the fields of the collection as a list of field definitions.
 
@@ -469,7 +469,7 @@ await milvusClient.createCollection({
 
         The name of the field where the generated embeddings will be stored. This should correspond to a vector field defined in the collection schema. For functions using `FunctionType.BM25`, this parameter accepts only one field name.
 
-- **num_partitions** (*number)* -
+- **num_partitions** (*number)*
 
     The number of partitions to create in the collection.
 
@@ -479,7 +479,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **partition_key_field** (*string*) -
+- **partition_key_field** (*string*)
 
     The name of the field that serves as the partition key.
 
@@ -489,7 +489,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **clustering_key_field** (*string*) -
+- **clustering_key_field** (*string*)
 
     The name of the field that serves as the clustering key.
 
@@ -499,7 +499,7 @@ await milvusClient.createCollection({
 
     </div>
 
-- **shards_num** (*number)* -
+- **shards_num** (*number)*
 
     The number of shards to create along with the creation of this collection. 
 
@@ -517,23 +517,23 @@ await milvusClient.createCollection({
 
     The extra properties of the collection in key-value pairs. Possible values are:
 
-    - **collection.ttl.seconds** (*number*) -
+    - **collection.ttl.seconds** (*number*)
 
         The time-to-live duration for the current collection in seconds.
 
-    - **mmap.enabled** (*boolean*) -
+    - **mmap.enabled** (*boolean*)
 
         Whether to enable mmap collection-wide.
 
-    - **partitionkey.isolation** (*boolean*) -
+    - **partitionkey.isolation** (*boolean*)
 
         Whether to enable partition key isolation.
 
-    - **dynamicfield.enabled** (*boolean*) -
+    - **dynamicfield.enabled** (*boolean*)
 
         Whether to enable the dynamic field.
 
-    - **allow_insert_auto_id** (*boolean*) -
+    - **allow_insert_auto_id** (*boolean*)
 
         Whether to allow primary key insertion when autoID is enabled.
 
@@ -541,37 +541,37 @@ await milvusClient.createCollection({
 
     The index parameters.
 
-    - **field_name** (*string*) -
+    - **field_name** (*string*)
 
         The name of the field to index.
 
-    - **index_name** (*string*) -
+    - **index_name** (*string*)
 
         The name of the index file to generate.
 
-    - **index_type** (*string*) -
+    - **index_type** (*string*)
 
         The type of index algorithm to use.
 
-    - **metric_type** (*string*) -
+    - **metric_type** (*string*)
 
         The metric type used to measure similarity between vector embeddings.
 
-    - **params** (*KeyValueObj*) -
+    - **params** (*KeyValueObj*)
 
         Extra index-related parameters in key-value pairs.
 
-- **timeout** (*number*) -
+- **timeout** (*number*)
 
     The timeout duration for this operation. Setting this to **None** indicates that this operation timeouts when any response returns or error occurs.
 
-- **external_source** (*string*) -
+- **external_source** (*string*)
 
     <!-- doc:block:start id="node-create-collection-external-source-createcolwithschema" -->
     The external source path. This applies to the creation of external collections.
     <!-- doc:block:end id="node-create-collection-external-source-createcolwithschema" -->
 
-- **external_spec** (*string*) -
+- **external_spec** (*string*)
 
     <!-- doc:block:start id="node-create-collection-external-spec-createcolwithschema" -->
     The external spec configuration. This applies to the creation of external collections.
@@ -579,7 +579,7 @@ await milvusClient.createCollection({
     The spec is a JSON string of secondary parameters such as `format`. Possible `format` values are `parquet`, `vortex`, `lance-table`, `iceberg-table`, and `milvus-table`. For `milvus-table`, set `external_source` to a Milvus snapshot metadata JSON path, for example `s3://bucket/snapshots/{collection_id}/metadata/{snapshot_id}.json`.
     <!-- doc:block:end id="node-create-collection-external-spec-createcolwithschema" -->
 
-- **file_resource_ids** (*Array<number | string>*) -
+- **file_resource_ids** (*Array<number | string>*)
 
     The external file resource IDs. This applies to the creation of external collections.
 
@@ -599,15 +599,15 @@ This method returns a promise that resolves to a **ResStatus** object.
 
 **PARAMETERS:**
 
-- **code** (*number*) -
+- **code** (*number*)
 
     A code that indicates the operation result. It remains **0** if this operation succeeds.
 
-- **error_code** (*string* | *number*) -
+- **error_code** (*string* | *number*)
 
     An error code that indicates an occurred error. It remains **Success** if this operation succeeds. 
 
-- **reason** (*string*) - 
+- **reason** (*string*)
 
     The reason that indicates the reason for the reported error. It remains an empty string if this operation succeeds.
 

@@ -22,35 +22,35 @@ RunAnalyzerResp result = await client.RunAnalyzerAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `AnalyzerParams` (*IReadOnlyDictionary\<string, object\>?*) -
+- `AnalyzerParams` (*IReadOnlyDictionary\<string, object\>?*)
 
     The analyzer configuration as a JSON object, e.g. `new Dictionary<string, object> { ["type"] = "english" }`. Serialized to JSON before sending. Mutually exclusive with `CollectionName`/`FieldName`.
 
-- `Texts` (*IReadOnlyList\<string\>*) -
+- `Texts` (*IReadOnlyList\<string\>*)
 
     The texts to analyze.
 
-- `WithDetail` (*bool*) -
+- `WithDetail` (*bool*)
 
     Whether to return the detailed token offsets and positions.
 
-- `WithHash` (*bool*) -
+- `WithHash` (*bool*)
 
     Whether to return the token hashes.
 
-- `CollectionName` (*string?*) -
+- `CollectionName` (*string?*)
 
     The collection whose analyzer configuration is used. Required when `FieldName` is set.
 
-- `FieldName` (*string?*) -
+- `FieldName` (*string?*)
 
     The field whose analyzer configuration is used.
 
-- `AnalyzerNames` (*IReadOnlyList\<string\>?*) -
+- `AnalyzerNames` (*IReadOnlyList\<string\>?*)
 
     The names of predefined analyzers to apply, when not using `AnalyzerParams`.
 
@@ -69,35 +69,35 @@ RunAnalyzerResp
 
 **PARAMETERS:**
 
-- **Results** (*IReadOnlyList\<AnalyzerResult\>*) -
+- **Results** (*IReadOnlyList\<AnalyzerResult\>*)
 
     The analysis results, one per analyzed text. Each **AnalyzerResult** has the following members:
 
-    - **Tokens** (*IReadOnlyList\<AnalyzerToken\>*) -
+    - **Tokens** (*IReadOnlyList\<AnalyzerToken\>*)
 
         The tokens produced by analyzing the text. Each **AnalyzerToken** has the following members:
 
-        - **Token** (*string*) -
+        - **Token** (*string*)
 
             The token text.
 
-        - **StartOffset** (*long*) -
+        - **StartOffset** (*long*)
 
             The zero-based start offset of the token in the analyzed text.
 
-        - **EndOffset** (*long*) -
+        - **EndOffset** (*long*)
 
             The zero-based end offset of the token in the analyzed text.
 
-        - **Position** (*long*) -
+        - **Position** (*long*)
 
             The position of the token within the analyzed text.
 
-        - **PositionLength** (*long*) -
+        - **PositionLength** (*long*)
 
             The length of the token's position range.
 
-        - **Hash** (*uint*) -
+        - **Hash** (*uint*)
 
             The hash of the token, populated when the analyzer was run with hash output requested.
 

@@ -25,15 +25,15 @@ BGERerankFunction(
 
 **PARAMETERS:**
 
-- **model_name** (*string*) -
+- **model_name** (*string*)
 
     The name of the model to use. You can specify any of the available BGE reranker model names, for example, `BAAI/bge-reranker-base`, `BAAI/bge-reranker-large`, etc. If you leave this parameter unspecified, `BAAI/bge-reranker-v2-m3` will be used. For a list of available models, refer to [Model List](https://github.com/FlagOpen/FlagEmbedding/tree/master/FlagEmbedding/llm_reranker#model-list).
 
-- **use_fp16** (*bool*) -
+- **use_fp16** (*bool*)
 
     Whether to utilize 16-bit floating-point precision (fp16). The value is `false` when `device` is `cpu`.
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The batch size used for the computation.
 
@@ -41,7 +41,7 @@ BGERerankFunction(
 
     Whether to normalize the reranking scores.
 
-- **device** (*string*) -
+- **device** (*string*)
 
     Optional. The device to use for running the model. If not specified, the model will be run on the CPU. You can specify `cpu` for the CPU and `cuda:n` for the nth GPU device.
 

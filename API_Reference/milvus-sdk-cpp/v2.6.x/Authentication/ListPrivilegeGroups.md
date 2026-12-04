@@ -22,17 +22,17 @@ This request has no builder methods.
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. On success, the ListPrivilegeGroupsResponse carries the privilege group information.
 
-- **response** (*ListPrivilegeGroupsResponse*) -
+- **response** (*ListPrivilegeGroupsResponse*)
 
-    - **Groups** (*const std::vector<PrivilegeGroupInfo>&*) -
+    - **Groups** (*const std::vector<PrivilegeGroupInfo>&*)
 
         Get information of privilege groups. Each entry is a `PrivilegeGroupInfo` with the following members.
 
-        - **Name** (*const std::string&*) -
+        - **Name** (*const std::string&*)
 
             Name of the group.
 
-        - **Privileges** (*const std::vector<std::string>&*) -
+        - **Privileges** (*const std::vector<std::string>&*)
 
             Privileges of the group.
 

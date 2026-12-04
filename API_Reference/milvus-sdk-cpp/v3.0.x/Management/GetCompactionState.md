@@ -29,30 +29,30 @@ auto request = GetCompactionStateRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The compaction state is carried in the response object.
 
-- **response** (*GetCompactionStateResponse*) -
+- **response** (*GetCompactionStateResponse*)
 
-    - **State** (*const CompactionState&*) -
+    - **State** (*const CompactionState&*)
 
         Get state of the compaction. The following members belong to `CompactionState`.
 
-        - **CompletedPlan** (*int64_t*) -
+        - **CompletedPlan** (*int64_t*)
 
             Number of completed plans.
 
-        - **ExecutingPlan** (*int64_t*) -
+        - **ExecutingPlan** (*int64_t*)
 
             Executing plan ID.
 
-        - **FailedPlan** (*int64_t*) -
+        - **FailedPlan** (*int64_t*)
 
             Number of failed plans.
 
-        - **State** (*CompactionStateCode*) -
+        - **State** (*CompactionStateCode*)
 
             Compaction state code.
             See [CompactionStateCode](CompactionStateCode.md).
 
-        - **TimeoutPlan** (*int64_t*) -
+        - **TimeoutPlan** (*int64_t*)
 
             Number of timeout plans.
 

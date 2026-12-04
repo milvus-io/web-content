@@ -19,15 +19,15 @@ createAlias(CreateAliasReq.builder()
 
 **BUILDER METHODS:**
 
-- `databaseName(String databaseName)` -
+- `databaseName(String databaseName)`
 
     The name of the database. Defaults to the current database if not specified.
 
-- `collectionName(String collectionName)` -
+- `collectionName(String collectionName)`
 
     The name of the target collection.
 
-- `alias(String alias)` -
+- `alias(String alias)`
 
     The alias name.
 

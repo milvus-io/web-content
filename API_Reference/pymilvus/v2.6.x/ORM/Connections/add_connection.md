@@ -22,29 +22,29 @@ add_connection(
 
 **PARAMETERS:**
 
-- **kwargs** - 
+- **kwargs**
 
     When passing keyword arguments, the name of each argument will serve as a connection alias in the **connect()** method.
 
     The argument value should be a dictionary with one or more of these fields:
 
-    - **address** (*string*) -
+    - **address** (*string*)
 
         The actual address to connect. Example address: **localhost:19530**.
 
-    - **uri** (*string*) -
+    - **uri** (*string*)
 
         The URI of the Milvus instance. For example: **http://localhost:19530**.
 
-    - **host** (*string*) -
+    - **host** (*string*)
 
         The host of the Milvus instance. The value defaults to **localhost**, and PyMilvus will fill in the default host if only **port** is provided.
 
-    - **port** (*string | int*) -
+    - **port** (*string | int*)
 
         The port that Milvus instance listens to. The value defaults to **19530**, and PyMilvus will fill in the default port if only **host** is provided.
 
-    - **user** (*string*) -
+    - **user** (*string*)
 
         A valid username used to connect to the specified Milvus instance.
 

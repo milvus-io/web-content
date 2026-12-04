@@ -29,9 +29,9 @@ auto request = milvus::GetRefreshExternalCollectionProgressRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. The refresh job information is carried in the response object.
 
-- **response** (*GetRefreshExternalCollectionProgressResponse*) -
+- **response** (*GetRefreshExternalCollectionProgressResponse*)
 
-    - **JobInfo** (*const RefreshExternalCollectionJobInfo&*) -
+    - **JobInfo** (*const RefreshExternalCollectionJobInfo&*)
 
         Get the refresh job information. The following members belong to `RefreshExternalCollectionJobInfo`.
         See [RefreshExternalCollectionJobInfo](RefreshExternalCollectionJobInfo.md).

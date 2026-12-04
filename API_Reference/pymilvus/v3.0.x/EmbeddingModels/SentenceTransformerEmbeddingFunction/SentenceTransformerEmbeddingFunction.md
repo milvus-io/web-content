@@ -24,23 +24,23 @@ SentenceTransformerEmbeddingFunction(
 
 **PARAMETERS:**
 
-- **model_name** (*string*) -
+- **model_name** (*string*)
 
     The name of the Sentence Transformer model to use for encoding. The value defaults to **all-MiniLM-L6-v2**. You can use any of Sentence Transformers' pre-trained models. For a list of available models, refer to [Pretrained models](https://www.sbert.net/docs/pretrained_models.html).
 
-- **batch_size** (*int*) -
+- **batch_size** (*int*)
 
     The batch size used for the computation.
 
-- **query_instruction** (*string*) -
+- **query_instruction** (*string*)
 
     Prepends a contextual instruction to the query text to improve embedding quality for specific models (e.g., "Represent the Wikipedia question for retrieving supporting documents:").
 
-- **doc_instruction** (*string*) -
+- **doc_instruction** (*string*)
 
     Prepends a contextual instruction to the document text to improve embedding quality for specific models (e.g., "Represent the Wikipedia document for retrieval:").
 
-- **device** (*string*) -
+- **device** (*string*)
 
     The device to use, with **cpu** for the CPU and **cuda:n** for the nth GPU device.
 

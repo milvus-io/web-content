@@ -20,15 +20,15 @@ await client.AddCollectionFieldAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `CollectionName` (*string*) -
+- `CollectionName` (*string*)
 
     The name of the collection to add the field to.
 
-- `Field` (*FieldSchema*) -
+- `Field` (*FieldSchema*)
 
     The schema of the field to add. The field must be nullable or have a default value. A struct sub-field add uses a bracketed path like `clips[note]` on `FieldSchema.Name`, with `FieldSchema.Nullable` set to true for element-level null. See [FieldSchema](FieldSchema.md).
 

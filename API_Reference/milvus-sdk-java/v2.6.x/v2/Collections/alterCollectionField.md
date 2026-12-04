@@ -42,19 +42,19 @@ alterCollectionField(AlterCollectionFieldReq.builder()
 
     The properties to modify and their expected values. Note that the property values should be strings. Available database properties are as follows:
 
-    - **max_length** -
+    - **max_length**
 
         The maximum byte length for strings allowed to be inserted. Note that multibyte characters (e.g., Unicode characters) may occupy more than one byte each, so ensure the byte length of inserted strings does not exceed the specified limit. Value range: [1, 65,535].
 
         This is mandatory for a varchar field.
 
-    - **max_capacity** -
+    - **max_capacity**
 
         The number of elements in an Array field value.
 
         This is mandatory for an array field.
 
-    - **mmap_enabled** -
+    - **mmap_enabled**
 
         Whether Milvus maps the field data into memory instead of fully loading it. For details, refer to MMap-enabled Data Storage.
 

@@ -18,39 +18,39 @@ export interface IndexDescription {
 
 **FIELDS:**
 
-- **index_name** (*string*) -
+- **index_name** (*string*)
 
     The index name.
 
-- **indexID** (*number*) -
+- **indexID** (*number*)
 
     The index ID.
 
-- **params** (*KeyValuePair[]*) -
+- **params** (*KeyValuePair[]*)
 
     The index parameters as key-value pairs.
 
-- **field_name** (*string*) -
+- **field_name** (*string*)
 
     The field the index is built on.
 
-- **indexed_rows** (*string*) -
+- **indexed_rows** (*string*)
 
     The number of rows indexed so far.
 
-- **total_rows** (*string*) -
+- **total_rows** (*string*)
 
     The total number of rows to index.
 
-- **state** (*string*) -
+- **state** (*string*)
 
     The index build state.
 
-- **index_state_fail_reason** (*string*) -
+- **index_state_fail_reason** (*string*)
 
     The failure reason when the index build failed.
 
-- **pending_index_rows** (*string*) -
+- **pending_index_rows** (*string*)
 
     The number of rows pending index build.
 

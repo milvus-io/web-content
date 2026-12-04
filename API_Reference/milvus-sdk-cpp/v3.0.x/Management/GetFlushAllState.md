@@ -38,9 +38,9 @@ auto request = milvus::GetFlushAllStateRequest()
 
 Returns a [Status](../Client/Status.md) indicating whether the operation succeeded. Whether the flush-all action has finished is carried in the response object.
 
-- **response** (*GetFlushAllStateResponse*) -
+- **response** (*GetFlushAllStateResponse*)
 
-    - **Flushed** (*bool*) -
+    - **Flushed** (*bool*)
 
         Whether the flush-all action has finished.
 

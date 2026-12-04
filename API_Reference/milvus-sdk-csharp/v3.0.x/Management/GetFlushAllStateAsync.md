@@ -20,15 +20,15 @@ GetFlushAllStateResp result = await client.GetFlushAllStateAsync(request);
 
 **REQUEST PARAMETERS:**
 
-- `DatabaseName` (*string?*) -
+- `DatabaseName` (*string?*)
 
     An optional database name to operate on. When empty, the client's currently selected database is used.
 
-- `FlushAllTimestamp` (*ulong*) -
+- `FlushAllTimestamp` (*ulong*)
 
     The timestamp returned by the flush-all operation, identifying the flush to wait for.
 
-- `FlushAllTss` (*IReadOnlyDictionary\<string, ulong\>?*) -
+- `FlushAllTss` (*IReadOnlyDictionary\<string, ulong\>?*)
 
     Per-pchannel flush timestamps returned by a flush-all operation (proto `flush_all_tss`, field 5). When provided, the server verifies the flush per physical channel rather than via the deprecated global `FlushAllTimestamp`.
 
@@ -47,7 +47,7 @@ GetFlushAllStateResp
 
 **PARAMETERS:**
 
-- **Flushed** (*bool*) -
+- **Flushed** (*bool*)
 
     Whether the flush-all operation has completed.
 

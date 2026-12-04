@@ -33,7 +33,7 @@ flushAll(FlushAllReq.builder()
 
 A **FlushAllResp** object that contains the timestamp of the flush-all operation. The object exposes the following getters:
 
-- `getFlushAllTs()` (*Long*) -
+- `getFlushAllTs()` (*Long*)
 
     The timestamp of the flush-all operation.
 

@@ -15,15 +15,15 @@ unpin_snapshot_data(
 
 **PARAMETERS:**
 
-- **pin_id** (*int*) -
+- **pin_id** (*int*)
 
     The pin ID returned by `pin_snapshot_data()`.
 
-- **timeout** (*Optional[float]*) -
+- **timeout** (*Optional[float]*)
 
     The timeout for this operation in seconds.
 
-- **kwargs** (*dict*) -
+- **kwargs** (*dict*)
 
     Additional request options passed to the underlying RPC.
 

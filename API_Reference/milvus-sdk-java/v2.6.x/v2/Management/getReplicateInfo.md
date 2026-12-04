@@ -33,37 +33,37 @@ getReplicateInfo(GetReplicateInfoReq.builder()
 
 A **GetReplicateInfoResp** object that contains the replication checkpoint information of the target physical channel.
 
-- `getCheckpoint()` (*ReplicateCheckpoint*) -
+- `getCheckpoint()` (*ReplicateCheckpoint*)
 
     The replicate checkpoint of the target physical channel.
 
-- `getSalvageCheckpoint()` (*ReplicateCheckpoint*) -
+- `getSalvageCheckpoint()` (*ReplicateCheckpoint*)
 
     The salvage checkpoint of the target physical channel.
 
 Each **ReplicateCheckpoint** object has the following getters:
 
-- `getClusterId()` (*String*) -
+- `getClusterId()` (*String*)
 
     The ID of the source cluster.
 
-- `getPchannel()` (*String*) -
+- `getPchannel()` (*String*)
 
     The physical channel the checkpoint belongs to.
 
-- `getMessageID()` (*MessageID*) -
+- `getMessageID()` (*MessageID*)
 
     The WAL message ID. It has the following getters:
 
-    - `getId()` (*String*) -
+    - `getId()` (*String*)
 
         The ID of the message.
 
-    - `getWalName()` (*String*) -
+    - `getWalName()` (*String*)
 
         The name of the WAL. Supports `RocksMQ`, `Pulsar`, `Kafka`, and `WoodPecker`.
 
-- `getTimeTick()` (*Long*) -
+- `getTimeTick()` (*Long*)
 
     The timetick of the checkpoint.
 
