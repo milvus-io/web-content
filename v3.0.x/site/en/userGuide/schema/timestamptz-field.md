@@ -898,7 +898,7 @@ You can control the time zone for `TIMESTAMPTZ` fields at the **database**, **co
 
 For step-by-step instructions and code samples, refer to the dedicated pages:
 
-- [Modify Collection](modify-collection.md#Example-6-Set-collection-time-zone)
+- [Modify Collection](modify-collection.md#Example-7-Set-collection-time-zone)
 
 - [Database](manage_databases.md#Manage-database-properties)
 

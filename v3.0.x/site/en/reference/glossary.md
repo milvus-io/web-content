@@ -69,7 +69,7 @@ Milvus supports scalar filtering by searching with predicates, allowing you to d
 
 ## Filtered search
 
-Filtered search applies scalar filters to vector searches, allowing you to refine the search results based on specific criteria. For more information, refer to [Filtered search](single-vector-search.md#Filtered-search).
+Filtered search applies scalar filters to vector searches, allowing you to refine the search results based on specific criteria. For more information, refer to [Filtered search](filtered-search.md#Filtered-Search).
 
 ## Hybrid search
 
@@ -169,7 +169,7 @@ QuorumBuffer is a deployment mode of Woodpecker designed for latency-sensitive, 
 
 ## Range search
 
-Range search allows you to find vectors that lie within a specified distance from your search vector. For more information, refer to [Range search](https://milvus.io/docs/single-vector-search.md#Range-search).
+Range search allows you to find vectors that lie within a specified distance from your search vector. For more information, refer to [Range search](https://milvus.io/docs/range-search.md#Range-Search).
 
 ## Schema
 

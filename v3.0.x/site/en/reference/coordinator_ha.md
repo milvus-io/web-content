@@ -155,9 +155,9 @@ To start multiple coordinators and have them work in active-standby mode, you ca
 
 Coordinator HA is disabled by default. You can enable this feature manually by changing the following items in your Milvus configuration file.
 
-- [rootCoord.activeStandby.enabled](configure_rootcoord.md#rootCoordactiveStandbyenabled)
-- [queryCoord.activeStandby.enabled](configure_querycoord.md#queryCoordactiveStandbyenabled)
-- [dataCoord.activeStandby.enabled](configure_datacoord.md#dataCoordactiveStandbyenabled)
+- `rootCoord.activeStandby.enabled`
+- `queryCoord.activeStandby.enabled`
+- `dataCoord.activeStandby.enabled`
 
 ## Limits
 

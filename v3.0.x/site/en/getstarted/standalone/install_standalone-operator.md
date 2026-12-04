@@ -19,7 +19,7 @@ Milvus Operator is a solution that helps you deploy and manage a full Milvus ser
 
 ## Create a K8s Cluster
 
-If you have already deployed a K8s cluster for production, you can skip this step and proceed directly to [deploy Milvus Operator](install_cluster-milvusoperator.md#Deploy-Milvus-Operator). If not, you can follow the steps below to quickly create a K8s for testing, and then use it to deploy a Milvus cluster with Milvus Operator. 
+If you have already deployed a K8s cluster for production, you can skip this step and proceed directly to [install Milvus Operator](install_cluster-milvusoperator.md#Install-Milvus-Operator). If not, you can follow the steps below to quickly create a K8s for testing, and then use it to deploy a Milvus cluster with Milvus Operator. 
 
 ### Create a K8s cluster using minikube
 
@@ -63,7 +63,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 ### 1. Install cert-manager
 
 <div class="alert note">
-You can install Milvus Operator with Helm or `kubectl` command. If you choose to use Helm, you can skip this step and proceed directly to <a href=install_cluster-milvusoperator.md#Install-by-Helm-command>Install by Helm command</a>.
+You can install Milvus Operator with Helm or `kubectl` command. If you choose to use Helm, you can skip this step and proceed directly to <a href="install_cluster-milvusoperator.md#Install-Milvus-Operator">Install Milvus Operator</a>.
 </div>
 
 Milvus Operator uses [cert-manager](https://cert-manager.io/docs/installation/supported-releases/) to provide certificate for webhook server. Run the following command to install cert-manager.

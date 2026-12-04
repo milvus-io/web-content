@@ -6,10 +6,10 @@ title: Troubleshooting
 # Troubleshooting
 This page lists common issues that may occur when running Milvus, as well as possible troubleshooting tips. Issues on this page fall into the following categories:
 
-- [Boot issues](#boot_issues)
-- [Runtime issues](#runtime_issues)
-- [API issues](#api_issues)
-- [etcd crash issues](#etcd_crash_issues)
+- [Boot issues](#Boot-issues)
+- [Runtime issues](#Runtime-issues)
+- [API issues](#API-issues)
+- [etcd crash issues](#etcd-crash-issues)
 
 
   ## Boot issues

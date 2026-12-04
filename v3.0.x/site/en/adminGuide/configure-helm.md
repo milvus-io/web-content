@@ -117,14 +117,14 @@ Sorted by:
     <td>Performance tuning</td>
     <td>
         <ul>
-            <li><a href="configure_querynode.md#queryNodegracefulTime"><code>queryNode.gracefulTime</code></a></li>
+            <li><a href="configure_common.md#commongracefulTime"><code>common.gracefulTime</code></a></li>
             <li><a href="configure_rootcoord.md#rootCoordminSegmentSizeToEnableIndex"><code>rootCoord.minSegmentSizeToEnableIndex</code></a></li>
             <li><a href="configure_datacoord.md#dataCoordsegmentmaxSize"><code>dataCoord.segment.maxSize</code></a></li>
             <li><a href="configure_datacoord.md#dataCoordsegmentsealProportion"><code>dataCoord.segment.sealProportion</code></a></li>
-            <li><a href="configure_datanode.md#dataNodeflushinsertBufSize"><code>dataNode.flush.insertBufSize</code></a></li>
+            <li><a href="configure_datanode.md#dataNodesegmentinsertBufSize"><code>dataNode.segment.insertBufSize</code></a></li>
             <li><a href="configure_querycoord.md#queryCoordautoHandoff"><code>queryCoord.autoHandoff</code></a></li>
             <li><a href="configure_querycoord.md#queryCoordautoBalance"><code>queryCoord.autoBalance</code></a></li>
-            <li><a href="configure_localstorage.md#localStorageenabled"><code>localStorage.enabled</code></a></li>
+            <li><code>localStorage.enabled</code></li>
         </ul>
     </td>
   </tr>
@@ -132,7 +132,7 @@ Sorted by:
     <td>Data and meta</td>
     <td>
         <ul>
-            <li><a href="configure_common.md#commonretentionDuration"><code>common.retentionDuration</code></a></li>
+            <li><code>common.retentionDuration</code></li>
             <li><a href="configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code>rocksmq.retentionTimeInMinutes</code></a></li>
             <li><a href="configure_datacoord.md#dataCoordenableCompaction"><code>dataCoord.enableCompaction</code></a></li>
             <li><a href="configure_datacoord.md#dataCoordenableGarbageCollection"><code>dataCoord.enableGarbageCollection</code></a></li>
@@ -162,16 +162,16 @@ Sorted by:
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsindexRateenabled"><code>quotaAndLimits.indexRate.enabled</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsindexRatemax"><code>quotaAndLimits.indexRate.max</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsflushRateenabled"><code>quotaAndLimits.flushRate.enabled</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitsflushmax"><code>quotaAndLimits.flush.max</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitscompationenabled"><code>quotaAndLimits.compation.enabled</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitscompactionmax"><code>quotaAndLimits.compaction.max</code></a></li>
+            <li><a href="configure_quotaandlimits.md#quotaAndLimitsflushRatemax"><code>quotaAndLimits.flushRate.max</code></a></li>
+            <li><a href="configure_quotaandlimits.md#quotaAndLimitscompactionRateenabled"><code>quotaAndLimits.compactionRate.enabled</code></a></li>
+            <li><a href="configure_quotaandlimits.md#quotaAndLimitscompactionRatemax"><code>quotaAndLimits.compactionRate.max</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdmlenabled"><code>quotaAndLimits.dml.enabled</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdmlinsertRatemax"><code>quotaAndLimits.dml.insertRate.max</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdmldeleteRatemax"><code>quotaAndLimits.dml.deleteRate.max</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdqlenabled"><code>quotaAndLimits.dql.enabled</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdqlsearchRatemax"><code>quotaAndLimits.dql.searchRate.max</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitsdqlqueryRatemax"><code>quotaAndLimits.dql.queryRate.max</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionenabled"><code>quotaAndLimits.limitWriting.ttProtection.enabled</code></a></li>
+            <li><code>quotaAndLimits.limitWriting.ttProtection.enabled</code></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionmaxTimeTickDelay"><code>quotaAndLimits.limitWriting.ttProtection.maxTimeTickDelay</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectionenabled"><code>quotaAndLimits.limitWriting.memProtection.enabled</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectiondataNodeMemoryLowWaterLevel"><code>quotaAndLimits.limitWriting.memProtection.dataNodeMemoryLowWaterLevel</code></a></li>
@@ -181,11 +181,11 @@ Sorted by:
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectionenabled"><code>quotaAndLimits.limitWriting.diskProtection.enabled</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectiondiskQuota"><code>quotaAndLimits.limitWriting.diskProtection.diskQuota</code></a></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitWritingforceDeny"><code>quotaAndLimits.limitWriting.forceDeny</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionenabled"><code>quotaAndLimits.limitReading.queueProtection.enabled</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionnqInQueueThreshold"><code>quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionqueueLatencyThreshold"><code>quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionenabled"><code>quotaAndLimits.limitReading.resultProtection.enabled</code></a></li>
-            <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionmaxReadResultRate"><code>quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></a></li>
+            <li><code>quotaAndLimits.limitReading.queueProtection.enabled</code></li>
+            <li><code>quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></li>
+            <li><code>quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></li>
+            <li><code>quotaAndLimits.limitReading.resultProtection.enabled</code></li>
+            <li><code>quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></li>
             <li><a href="configure_quotaandlimits.md#quotaAndLimitslimitReadingforceDeny"><code>quotaAndLimits.limitReading.forceDeny</code></a></li>
         </ul>
     </td>

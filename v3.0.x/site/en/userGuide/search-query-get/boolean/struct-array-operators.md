@@ -369,7 +369,7 @@ Row-level positional paths follow the same rule: `chunks[0][lang] == "en"` is un
 
 Suppose each product stores pieces of its description in a StructArray field named `chunks`. Each chunk has a vector subfield named `embedding` that allows NULL when its vector is missing. Product A has two chunks and one is missing its vector. Both chunks for product B have vectors.
 
-For schema setup, see [Allow null values in Struct elements](create-structarray-field.md#Allow-null-values-in-Struct-elements).
+For schema setup, see [Allow null values in Struct elements](create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306).
 
 To find products with at least one chunk missing its vector, pass this filter to `query()`.
 

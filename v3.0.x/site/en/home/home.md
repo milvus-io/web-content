@@ -101,7 +101,7 @@ id: home.md
 _May 2026 - Milvus 3.0.x updates_
 
 - Added Milvus 3.0.x highlights to the [Release Notes](release_notes.md), including External Collection, Snapshot, Storage V3, and lake ecosystem integrations.
-- Added guidance on how to [sort search results by scalar fields](single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x) and [aggregate query results](get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x).
+- Added guidance on how to [sort search results by scalar fields](single-vector-search.md#Sort-Search-Results-by-Scalar-Fields) and [aggregate query results](get-and-scalar-query.md#Aggregate-Query-Results).
 - Added guidance on how to use [nullable vector fields](nullable-and-default.md) and [entity-level TTL](set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x).
 - Added guidance on how to use [MinHash Function](minhash-function.md) for server-side MinHash signatures.
 - Added guidance on how to [search with embedding lists](search-with-embedding-lists.md) and trigger [force merge compaction](force-merge.md).

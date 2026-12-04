@@ -363,11 +363,11 @@ In this step, you need to start the Pulsar V3 and Milvus pods.​ There are two 
 
 - For Helm User
 
-    If you have installed Milvus using the Milvus Helm chart, go to [For Helm User](#For-Helm-User).
+    If you have installed Milvus using the Milvus Helm chart, go to [Delete Pulsar V2 using Helm](#Delete-Pulsar-V2-using-Helm).
 
 - For Milvus Operator users
 
-    If you have installed Milvus using the Milvus Operator, go to [For Milvus Operator User](#For-Milvus-Operator-User).
+    If you have installed Milvus using the Milvus Operator, go to [Delete Pulsar V2 using Milvus Operator](#Delete-Pulsar-V2-using-Milvus-Operator).
 
 #### Start Pulsar V3 and using Helm
 

@@ -609,13 +609,13 @@ Search and Query now accept multi-field ordering, with the sort pushed down into
 
 Applications no longer have to over-fetch results and re-sort on the client to express composite ranking.
 
-For more information, refer to [Sort Search Results by Scalar Fields](single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x) and [Sort Query Results](get-and-scalar-query.md#Sort-Query-Results--Milvus-30x).
+For more information, refer to [Sort Search Results by Scalar Fields](single-vector-search.md#Sort-Search-Results-by-Scalar-Fields) and [Sort Query Results](get-and-scalar-query.md#Sort-Query-Results).
 
 #### Query Aggregation
 
 Producing tenant-distribution stats, field-completeness counts, or version-rollout progress from a Milvus Collection used to require pulling matching entities back to the client and aggregating them there. Milvus 3.0 pushes SQL-style scalar aggregation into the kernel. A query call accepts `group_by_fields` and aggregation expressions in `output_fields`, including `count(*)`, `count(<field>)`, `sum(<field>)`, `avg(<field>)`, `min(<field>)`, and `max(<field>)`. Aggregation is evaluated server-side after filtering.
 
-For more information, refer to [Aggregate Query Results](get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x).
+For more information, refer to [Aggregate Query Results](get-and-scalar-query.md#Aggregate-Query-Results).
 
 #### Null Vector
 

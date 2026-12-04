@@ -37,7 +37,7 @@ You can deploy TEI as a standalone service using the official methods from Huggi
 
 For detailed instructions on deploying TEI using Docker or other methods, refer to the [Hugging Face Text Embeddings Inference official documentation](https://huggingface.co/docs/text-embeddings-inference/en/quick_tour#deploy).
 
-After deployment, make note of your TEI service endpoint (e.g., `http://localhost:8080`) as you'll need it when [using the TEI function in Milvus](hugging-face-tei.md#Use-embedding-function-).
+After deployment, make note of your TEI service endpoint (e.g., `http://localhost:8080`) as you'll need it when [using the TEI function in Milvus](hugging-face-tei.md#Use-embedding-function).
 
 ### Milvus Helm Chart deployment (integrated)
 

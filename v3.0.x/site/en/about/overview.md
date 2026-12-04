@@ -76,14 +76,14 @@ Milvus itself is fully stateless so it can be easily scaled with the help of Kub
 
 Milvus supports various types of search functions to meet the demands of different use cases:
 
-- [ANN Search](single-vector-search.md#Basic-search): Finds the top K vectors closest to your query vector.
-- [Filtering Search](single-vector-search.md#Filtered-search): Performs ANN search under specified filtering conditions.
-- [Range Search](single-vector-search.md#Range-search): Finds vectors within a specified radius from your query vector.
+- [ANN Search](single-vector-search.md#Single-Vector-Search): Finds the top K vectors closest to your query vector.
+- [Filtering Search](filtered-search.md#Filtered-Search): Performs ANN search under specified filtering conditions.
+- [Range Search](range-search.md#Range-Search): Finds vectors within a specified radius from your query vector.
 - [Hybrid Search](multi-vector-search.md): Conducts ANN search based on multiple vector fields.
 - [Full Text Search](full-text-search.md): Full text search based on BM25.
 - [Reranking](weighted-ranker.md): Adjusts the order of search results based on additional criteria or a secondary algorithm, refining the initial ANN search results.
-- [Fetch](get-and-scalar-query.md#Get-Entities-by-ID): Retrieves data by their primary keys.
-- [Query](get-and-scalar-query.md#Use-Basic-Operators): Retrieves data using specific expressions.
+- [Fetch](get-and-scalar-query.md#Use-Get): Retrieves data by their primary keys.
+- [Query](get-and-scalar-query.md#Use-Query): Retrieves data using specific expressions.
 
 ## Comprehensive Feature Set
 

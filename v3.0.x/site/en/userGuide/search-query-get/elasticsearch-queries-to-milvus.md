@@ -193,7 +193,7 @@ res = client.query(
 )
 ```
 
-You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html). For details on the `like` operator in Milvus, refer to [Using ](basic-operators.md#Example-2-Using-LIKE-for-Pattern-Matching)`LIKE`[ for Pattern Matching](basic-operators.md#Example-2-Using-LIKE-for-Pattern-Matching).
+You can find the Elasticsearch example on [this page](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-prefix-query.html). For details on the `like` operator in Milvus, refer to [Using `LIKE` for Pattern Matching](basic-operators.md#Pattern-matching-operators).
 
 ### Range query
 

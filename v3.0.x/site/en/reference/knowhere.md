@@ -34,7 +34,7 @@ For more information about the bitset mechanism, check out [bitset](bitset.md).
 
 #### Support for multiple similarity metrics for indexing binary vectors
 
-Knowhere supports [Hamming](metric.md#Hamming-distance), [Jaccard](metric.md#Jaccard-distance), [Tanimoto](metric.md#Tanimoto-distance), [Superstructure](metric.md#Superstructure), and [Substructure](metric.md#Substructure). Jaccard and Tanimoto can be used to measure the similarity between two sample sets while Superstructure and Substructure can be used to measure the similarity of chemical structures.
+Knowhere supports [Hamming](metric.md#HAMMING-distance), [Jaccard](metric.md#JACCARD-distance), Tanimoto, Superstructure, and Substructure. Jaccard and Tanimoto can be used to measure the similarity between two sample sets while Superstructure and Substructure can be used to measure the similarity of chemical structures.
 
 #### Support for AVX512 instruction set
 
