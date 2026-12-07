@@ -125,6 +125,7 @@ var highlighter = new SearchParameters
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 In this example:
 
 - `pre_tags` and `post_tags` control how highlighted text appears in the output. In this case, matched terms are wrapped by `{}` (for example, `{term}`). You can also provide multiple tags as a list (for example, `["<b>", "<i>"]`). When multiple terms are highlighted, tags are applied in order and rotated by match sequence.
@@ -275,6 +276,7 @@ var results = await client.SearchAsync(new SearchReq
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 **Highlighting output**
 
 When highlighting is enabled, Milvus returns highlighted text in a dedicated `highlight` field of each search result. The `highlight` object maps each highlighted field name to an object that contains a `fragments` list and a matching `scores` list. By default, highlighted output is returned as a fragment starting from the first matched term.
@@ -414,6 +416,7 @@ var highlighter = new SearchParameters
 ```bash
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
+
 
 In this configuration:
 
@@ -577,6 +580,7 @@ var results = await client.SearchAsync(new SearchReq
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 **Highlighting output**
 
 When query term highlighting is enabled for filtering, Milvus returns highlighted text in a dedicated `highlight` field. By default, highlighted output is returned as a fragment starting from the first matched term.
@@ -712,6 +716,7 @@ var highlighter = new SearchParameters
 ```bash
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
+
 
 In this configuration:
 
@@ -879,6 +884,7 @@ var results = await client.SearchAsync(new SearchReq
 ```bash
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
+
 
 **Highlighting output**
 
@@ -1373,6 +1379,7 @@ await client.InsertAsync(new InsertReq
 });
 ```
 
+
 </details>
 
 ### Example 1: Highlight search terms in BM25 full text search
@@ -1550,6 +1557,7 @@ var results = await client.SearchAsync(new SearchReq
 ```bash
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
+
 
 <details>
 
@@ -1761,6 +1769,7 @@ var results = await client.SearchAsync(new SearchReq
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 <details>
 
 <summary>Expected output</summary>
@@ -1965,6 +1974,7 @@ var results = await client.SearchAsync(new SearchReq
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 <details>
 
 <summary>Expected output</summary>
@@ -2159,6 +2169,7 @@ var results = await client.SearchAsync(new SearchReq
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
 
+
 <details>
 
 <summary>Expected output</summary>
@@ -2345,6 +2356,7 @@ var results = await client.SearchAsync(new SearchReq
 ```bash
 # Note: the highlighter is not yet supported in the RESTful API.
 ```
+
 
 <details>
 

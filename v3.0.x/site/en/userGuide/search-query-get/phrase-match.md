@@ -254,6 +254,7 @@ export schema='{
     }'
 ```
 
+
 ### Optional: Configure an analyzer
 
 Phrase matching accuracy depends significantly on the analyzer used to tokenize your text data. Different analyzers suit different languages and text formats, affecting tokenization and positional accuracy. Selecting an appropriate analyzer for your specific use case will optimize your phrase matching results.
@@ -404,6 +405,7 @@ export schema='{
         ]
     }'
 ```
+
 
 Milvus supports several analyzers tailored for different languages and use cases. For detailed information, refer to [Analyzer Overview](analyzer-overview.md).
 
@@ -591,7 +593,8 @@ curl -X POST "http://localhost:19530/v2/vectordb/collections/create" \
   }"
 ```
 
-After the collection is created, make sure the following necessary steps are performed before [using phrase match](#use-phrase-match):
+
+After the collection is created, make sure the following necessary steps are performed before [using phrase match](#Use-phrase-match):
 
 - Entities are inserted into the collection;
 
@@ -603,7 +606,7 @@ After the collection is created, make sure the following necessary steps are per
 
 <summary>Show example code</summary>
 
-The following self-contained example creates a separate `phrase_match_demo` collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the `tech_articles` dataset described in [Example dataset](#example-dataset).
+The following self-contained example creates a separate `phrase_match_demo` collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the `tech_articles` dataset described in [Example dataset](#Example-dataset).
 
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -982,6 +985,7 @@ curl -X POST "http://localhost:19530/v2/vectordb/collections/load" \
   }'
 ```
 
+
 </details>
 
 ## Use phrase match
@@ -1042,6 +1046,7 @@ string filter = "PHRASE_MATCH(text, 'machine learning')";
 export filter="PHRASE_MATCH(field_name, phrase, slop)"
 ```
 
+
 - `field_name`**:** The name of the `VARCHAR` field on which you perform phrase matches.
 
 - `phrase`**:** The exact phrase to search for.
@@ -1085,7 +1090,7 @@ Suppose you have a collection named **tech_articles** containing the following f
    </tr>
 </table>
 
-The query and search examples below use this dataset. The runnable example in [Create the collection](#create-the-collection) inserts its own rows into a separate `phrase_match_demo` collection, so its printed output differs from the expected results below.
+The query and search examples below use this dataset. The runnable example in [Create the collection](#Create-the-collection) inserts its own rows into a separate `phrase_match_demo` collection, so its printed output differs from the expected results below.
 
 ### Query with phrase match
 
@@ -1210,6 +1215,7 @@ curl --request POST \
     "outputFields": ["id", "text"]
 }'
 ```
+
 
 **Expected match results:**
 
@@ -1398,6 +1404,7 @@ curl --request POST \
     "outputFields": ["id", "text"]
 }'
 ```
+
 
 **Match results:**
 
@@ -1589,6 +1596,7 @@ curl --request POST \
 }'
 ```
 
+
 **Match results:**
 
 <table>
@@ -1774,6 +1782,7 @@ curl --request POST \
     "outputFields": ["id", "text"]
 }'
 ```
+
 
 **Match results:**
 

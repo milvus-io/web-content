@@ -116,7 +116,7 @@ To index vector fields in an [Array of Structs](array-of-structs.md) field, you 
 
 - For a vector field that stores vector embeddings of the `FLOAT_VECTOR`, `FLOAT16_VECTOR`, `BFLOAT16_VECTOR`, or `INT8_VECTOR` type, you can use `MAX_SIM_COSINE`, `MAX_SIM_IP`, or `MAX_SIM_L2` as the metric type.
 
-- For a vector field that stores vector embeddings of the `BINARY_VECTOR` type, you can use `MAX_SIM_JACCADR` or `MAX_SIM_HAMMING` as the metric type.
+- For a vector field that stores vector embeddings of the `BINARY_VECTOR` type, you can use `MAX_SIM_JACCARD` or `MAX_SIM_HAMMING` as the metric type.
 
 </div>
 
@@ -238,7 +238,7 @@ Parameter description:
 
 - $D$: The document being evaluated.
 
-- $TF(q_i, D)$: Term frequency, representing how often term $q_i$appears in document $D$.
+- $TF(q_i, D)$: Term frequency, representing how often term $q_i$ appears in document $D$.
 
 - $IDF(q_i)$: Inverse document frequency, calculated as:
 
@@ -246,7 +246,7 @@ Parameter description:
     IDF(q_i)=\log({N-n(q_i)+0.5\over n(q_i)+0.5} + 1)
     $$
 
-    where $N$ is the total number of documents in the corpus, and$n(q_i)$ is the number of documents containing term $q_i$.
+    where $N$ is the total number of documents in the corpus, and $n(q_i)$ is the number of documents containing term $q_i$.
 
 - $|D|$: Length of document $D$ (total number of terms).
 
@@ -256,3 +256,34 @@ Parameter description:
 
 - $b$: Controls the degree of length normalization, ranging from 0 to 1. When the value is 0, no normalization is applied; when the value is 1, full normalization is applied.
 
+## Maximum similarity
+
+The **maximum similarity**, also known as **MAX_SIM**, measures the similarity between vector embedding lists instead of plain vector embeddings. The main idea is to split each document into contextual chunks or tokens, create vector embeddings for each of them, and store them as a list of embeddings per document. When a query is received, it is also divided into tokens, and an embedding list is generated accordingly.
+
+$$
+score(Q, D) = \sum_{i=1}^m\max_{j=1}^n cos(e_{q_i}, e_{d_j})
+$$
+
+The distance or similarity score between the query and the documents is calculated using the above formula, known as the maximum similarity (**MAX_SIM**). The arguments in the formula are as follows:
+
+- $Q$: The query text provided by the user, which has been split into a vector embedding list, like $E_Q = [e_{q_1}, ..., e_{q_m}]$.
+
+- $D$: A document being evaluated, which has been divided into a vector embedding list, like $E_D = [e_{d_1}, ..., e_{d_n}]$.
+
+- $e_{q_i}$: The *i-th* vector embedding in the query embedding list.
+
+- $e_{d_j}$: The *j-th* vector embedding in the document.
+
+To determine the similarity score between the query and a document, the vector embeddings of each query token are compared with those in the document to get a list of similarity scores. Then the highest scores from all score lists are summed to produce the final score.
+
+In Milvus, you can use **MAX_SIM** to measure the similarity between the query and the documents stored in [arrays of structs](array-of-structs.md).
+
+The following table lists the applicable metric types in the **MAX_SIM** series:
+
+| Metric type | Description |
+| --- | --- |
+| `MAX_SIM_L2` | **L2** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_IP` | **IP** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_COSINE` | **COSINE** is used to calculate the distance between each query token and each document token, generating multiple score lists, while **MAX_SIM** determines the final score by summing the highest scores across all score lists. |
+| `MAX_SIM_JACCARD` | **JACCARD** is used for `BINARY_VECTOR` embedding lists to compute pairwise Jaccard similarities across tokens, then summed by maximum per query token. |
+| `MAX_SIM_HAMMING` | **HAMMING** is used for `BINARY_VECTOR` embedding lists to compute pairwise Hamming distances across tokens, then aggregated by maximum similarity per query token. |
