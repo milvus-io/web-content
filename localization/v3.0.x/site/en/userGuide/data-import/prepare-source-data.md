@@ -54,12 +54,10 @@ summary: >-
 <p>The target collection can also store fields not included in its pre-defined schema if the schema enables dynamic fields. The <strong>$meta</strong> field is a reserved JSON field to hold dynamic fields and their values in key-value pairs. In the above diagram, the fields <strong>dynamic_field_1</strong> and <strong>dynamic_field_2</strong> and the values will be saved as key-value pairs in the <strong>$meta</strong> field.</p></li>
 </ul>
 <p>The following code shows how to set up the schema for the collection illustrated in the above diagram.</p>
-<div class="language-python">
-<p>To obtain more information, refer to <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> and <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> in the SDK reference.</p>
-</div>
-<div class="language-java">
-<p>To obtain more information, refer to <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> in the SDK reference.</p>
-</div>
+<ul>
+<li><strong>Python</strong>: For details, refer to <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> and <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> in the SDK reference.</li>
+<li><strong>Java</strong>: For details, refer to <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> in the SDK reference.</li>
+</ul>
 <div class="multipleCode">
   <a href="#python">Python</a>
   <a href="#java">Java</a>
@@ -206,7 +204,7 @@ schema.verify()
             .fieldName(<span class="hljs-string">&quot;sparse_vector&quot;</span>)
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     <span class="hljs-keyword">return</span> schema;
 }
 <button class="copy-code-btn"></button></code></pre>
@@ -289,8 +287,8 @@ schema.verify()
   <a href="#java">Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> LocalBulkWriter, BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = LocalBulkWriter(
     schema=schema,
@@ -312,26 +310,11 @@ writer = LocalBulkWriter(
 
 <span class="hljs-type">LocalBulkWriter</span> <span class="hljs-variable">localBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalBulkWriter</span>(localBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
-<div class="language-python">
-<p>When creating a <strong>LocalBulkWriter</strong>, you should:</p>
+<p>When creating a <strong>LocalBulkWriter</strong>, configure the following parameters:</p>
 <ul>
-<li>Reference the created schema in <code translate="no">schema</code>.</li>
-<li>Set <code translate="no">local_path</code> to the output directory.</li>
-<li>Set <code translate="no">file_type</code> to the output file type.</li>
-<li>If your dataset contains a large number of records, you are advised to segment your data by setting <code translate="no">segment_size</code> to a proper value.</li>
+<li><strong>Python</strong>: Reference the created schema in <code translate="no">schema</code>, set <code translate="no">local_path</code> to the output directory, set <code translate="no">file_type</code> to the output file type, and optionally set <code translate="no">segment_size</code> to segment large datasets. For details, refer to <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> in the SDK reference.</li>
+<li><strong>Java</strong>: Reference the created schema in <code translate="no">CollectionSchema()</code>, set the output directory in <code translate="no">withLocalPath()</code>, set the output file type in <code translate="no">withFileType()</code>, and optionally set <code translate="no">withChunkSize()</code> to segment large datasets.</li>
 </ul>
-<p>For details on parameter settings, refer to <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> in the SDK reference.</p>
-</div>
-<div class="language-java">
-<p>When creating a <strong>LocalBulkWriter</strong>, you should:</p>
-<ul>
-<li>Reference the created schema in <code translate="no">CollectionSchema()</code>.</li>
-<li>Set the output directory in <code translate="no">withLocalPath()</code>.</li>
-<li>Set the output file type in <code translate="no">withFileType()</code>.</li>
-<li>If your dataset contains a large number of records, you are advised to segment your data by setting <code translate="no">withChunkSize()</code> to a proper value.</li>
-</ul>
-<p>For details on parameter settings, refer to LocalBulkWriter in the SDK reference.</p>
-</div>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">Set up RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -353,8 +336,8 @@ writer = LocalBulkWriter(
   <a href="#java">Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> RemoteBulkWriter
-<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 <span class="hljs-comment"># Third-party constants</span>
 ACCESS_KEY=<span class="hljs-string">&quot;minioadmin&quot;</span>
@@ -371,8 +354,8 @@ conn = RemoteBulkWriter.S3ConnectParam(
 )
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -405,8 +388,8 @@ writer = RemoteBulkWriter(
   <a href="#java">Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -449,12 +432,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>A <strong>BulkWriter</strong> has two methods: <code translate="no">append_row()</code> adds a row from a source dataset, and <code translate="no">commit()</code> commits added rows to a local file or a remote bucket.</p>
-</div>
-<div class="language-java">
-<p>A <strong>BulkWriter</strong> has two methods: <code translate="no">appendRow()</code> adds a row from a source dataset, and <code translate="no">commit()</code> commits added rows to a local file or a remote bucket.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: A <strong>BulkWriter</strong> provides <code translate="no">append_row()</code> to add a row from a source dataset and <code translate="no">commit()</code> to commit added rows to a local file or a remote bucket.</li>
+<li><strong>Java</strong>: A <strong>BulkWriter</strong> provides <code translate="no">appendRow()</code> to add a row from a source dataset and <code translate="no">commit()</code> to commit added rows to a local file or a remote bucket.</li>
+</ul>
 <p>For demonstration purposes, the following code appends randomly generated data.</p>
 <div class="multipleCode">
   <a href="#python">Python</a>
@@ -467,7 +448,7 @@ writer = RemoteBulkWriter(
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_str</span>(<span class="hljs-params">length=<span class="hljs-number">5</span></span>):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>.join(random.choices(letters + digits, k=length))
 
 <span class="hljs-comment"># optional input for binary vector:</span>
@@ -671,12 +652,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>To check the results, you can get the actual output path by printing the <code translate="no">batch_files</code> property of the writer.</p>
-</div>
-<div class="language-java">
-<p>To check the results, you can get the actual output path by printing the <code translate="no">getBatchFiles()</code> method of the writer.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: Get the actual output path by printing the <code translate="no">batch_files</code> property of the writer.</li>
+<li><strong>Java</strong>: Get the actual output path by calling the <code translate="no">getBatchFiles()</code> method of the writer.</li>
+</ul>
 <div class="multipleCode">
   <a href="#python">Python</a>
   <a href="#java">Java</a>
@@ -689,12 +668,12 @@ writer = RemoteBulkWriter(
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// localBulkWriter.getBatchFiles();</span>
 remoteBulkWriter.getBatchFiles();
 
-<span class="hljs-comment">// </span>
+<span class="hljs-comment">//</span>
 
 <span class="hljs-comment">// Close the BulkWriter</span>
 <span class="hljs-keyword">try</span> {
     localBulkWriter.close();
-    remoteBulkWriter.close();            
+    remoteBulkWriter.close();
 } <span class="hljs-keyword">catch</span> (Exception e) {
     <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> handle exception</span>
     e.printStackTrace();
@@ -705,10 +684,10 @@ remoteBulkWriter.getBatchFiles();
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.json 
+│       └── 1.json
 
 <span class="hljs-comment"># Parquet</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.parquet 
+│       └── 1.parquet
 <button class="copy-code-btn"></button></code></pre>
