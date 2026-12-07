@@ -48,7 +48,7 @@ Milvus provides two types of analyzers to meet different text processing needs:
 
 <div class="alert note">
 
-- If you omit analyzer configurations during collection creation, Milvus uses the `standard` analyzer for all text processing by default. For details, refer to [Standard Analyzer](standard-analyzer.md). 
+- If you omit analyzer configurations during collection creation, Milvus uses the `standard` analyzer for all text processing by default. For details, refer to [Standard Analyzer](standard-analyzer.md).
 - For optimal search and query performance, choose an analyzer that matches the language of your text data. For instance, while the `standard` analyzer is versatile, it may not be the best choice for languages with unique grammatical structures, such as Chinese, Arabic, Thai, Japanese, or Korean. In such cases, using a language-specific analyzer like [`chinese`](chinese-analyzer.md), [`arabic`](arabic-analyzer.md), or [`thai`](thai-analyzer.md), or custom analyzers with specialized tokenizers (such as [`lindera`](lindera-tokenizer.md), [`icu`](icu-tokenizer.md)) and filters is highly recommended to ensure accurate tokenization and better search results.
 
 </div>
@@ -62,8 +62,11 @@ For example, to use the `standard` built-in analyzer, simply specify its name `s
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -80,6 +83,24 @@ analyzerParams.put("type", "standard");
 analyzerParams.put("stop_words", Arrays.asList("a", "an", "for"));
 ```
 
+```go
+analyzerParams := map[string]any{"type": "standard", "stop_words": []string{"a", "an", "for"}}
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "type": "standard",
+    "stop_words": ["a", "an", "for"]
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"type", "standard"},
+    {"stop_words",  {"a", "an", "for"}},
+};
+```
+
 ```javascript
 const analyzer_params = {
     "type": "standard", // Uses the standard built-in analyzer
@@ -87,8 +108,12 @@ const analyzer_params = {
 };
 ```
 
-```go
-analyzerParams := map[string]any{"type": "standard", "stop_words": []string{"a", "an", "for"}}
+```csharp
+var analyzerParams = new Dictionary<string, object>
+{
+    ["type"] = "standard", // Uses the standard built-in analyzer
+    ["stop_words"] = new[] { "a", "an", "for" } // Defines a list of common words (stop words) to exclude from tokenization
+};
 ```
 
 ```bash
@@ -103,12 +128,17 @@ To check the execution result of an analyzer, use the `run_analyzer` method:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
+from pymilvus import MilvusClient, DataType
+
 # Sample text to analyze
 text = "An efficient system relies on a robust analyzer to correctly process text for various applications."
 
@@ -122,6 +152,18 @@ result = client.run_analyzer(
 ```java
 import io.milvus.v2.service.vector.request.RunAnalyzerReq;
 import io.milvus.v2.service.vector.response.RunAnalyzerResp;
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Arrays;
 
 List<String> texts = new ArrayList<>();
 texts.add("An efficient system relies on a robust analyzer to correctly process text for various applications.");
@@ -133,63 +175,100 @@ RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
 List<RunAnalyzerResp.AnalyzerResult> results = resp.getResults();
 ```
 
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+)
+
+texts := []string{"An efficient system relies on a robust analyzer to correctly process text for various applications."}
+option := milvusclient.NewRunAnalyzerOption(texts...).
+    WithAnalyzerParams(analyzerParams)
+
+result, err := client.RunAnalyzer(ctx, option)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+```rust
+let sample_text = "An efficient system relies on a robust analyzer to correctly process text for various applications.";
+let response = client
+    .run_analyzer(
+        RunAnalyzerRequest::builder()
+            .texts([sample_text])
+            .analyzer_params(analyzer_params.clone())
+            .build()?,
+    )
+    .await?;
+println!("{:?}", response);
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+
+std::string text = "An efficient system relies on a robust analyzer to correctly process text for various applications.";
+
+auto request = milvus::RunAnalyzerRequest()
+                       .AddText(text)
+                       .WithAnalyzerParams(analyzer_params);
+
+milvus::RunAnalyzerResponse response;
+auto status = client->RunAnalyzer(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 ```javascript
-// javascrip# Sample text to analyze
+import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { DataType } from "@zilliz/milvus2-sdk-node";
+
+// Sample text to analyze
 const text = "An efficient system relies on a robust analyzer to correctly process text for various applications."
 
 // Run analyzer
-const result = await client.run_analyzer({
+const result = await client.runAnalyzer({
     text,
     analyzer_params
 });
 ```
 
-```go
-import (
-    "context"
-    "encoding/json"
-    "fmt"
+```csharp
+using System.Collections.Generic;
+using Milvus.Client.V2.Requests.Utility;
+using Milvus.Client.V2;
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Index;
 
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)
+// Sample text to analyze
+var text = "An efficient system relies on a robust analyzer to correctly process text for various applications.";
 
-ctx := context.Background()
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "localhost:19530",
-})
-if err != nil {
-    panic(err)
-}
-defer cli.Close(ctx)
-
-bs, _ := json.Marshal(analyzerParams)
-texts := []string{"An efficient system relies on a robust analyzer to correctly process text for various applications."}
-option := milvusclient.NewRunAnalyzerOption(texts...).
-    WithAnalyzerParamsStr(string(bs))
-
-result, err := cli.RunAnalyzer(ctx, option)
-if err != nil {
-    fmt.Println(err.Error())
-    return
-}
-
-fmt.Println(result)
+// Run analyzer
+var result = await client.RunAnalyzerAsync(new RunAnalyzerReq
+{
+    AnalyzerParams = analyzerParams,
+    Texts = new[] { text }
+});
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
-    "analyzerParams": "{\"type\": \"standard\", \"stop_words\": [\"a\", \"an\", \"for\"]}",
-    "text": ["An efficient system relies on a robust analyzer to correctly process text for various applications."],
-    "withDetail": true
-}'
+# restful
+export MILVUS_HOST="http://localhost:19530"
+export TEXT_TO_ANALYZE="An efficient system relies on a robust analyzer to correctly process text for various applications."
+curl -X POST "http://${MILVUS_HOST}/v2/vectordb/common/run_analyzer" \
+  -H "Content-Type: application/json" \
+  -H "Request-Timeout: 10" \
+  -d '{
+    "text": ["'"${TEXT_TO_ANALYZE}"'"],
+    "analyzerParams": "{\"type\":\"standard\",\"stop_words\":[\"a\",\"an\",\"for\"]}"
+  }'
 ```
 
 The output will be:
@@ -205,8 +284,11 @@ The configuration of the `standard` built-in analyzer above is equivalent to set
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -234,6 +316,28 @@ analyzerParams.put("filter",
                 }}));
 ```
 
+```go
+analyzerParams = map[string]any{"tokenizer": "standard",
+    "filter": []any{"lowercase", map[string]any{
+        "type":       "stop",
+        "stop_words": []string{"a", "an", "for"},
+    }}}
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": "standard",
+    "filter": ["lowercase", {"type": "stop", "stop_words": ["a", "an", "for"]}]
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", "standard"},
+    {"filter", {"lowercase", {{"type", "stop"}, {"stop_words", {"a", "an", "for"}}}}},
+};
+```
+
 ```javascript
 const analyzer_params = {
     "tokenizer": "standard",
@@ -247,17 +351,25 @@ const analyzer_params = {
 };
 ```
 
-```go
-analyzerParams = map[string]any{"tokenizer": "standard",
-    "filter": []any{"lowercase", map[string]any{
-        "type":       "stop",
-        "stop_words": []string{"a", "an", "for"},
-    }}}
+```csharp
+var analyzerParams = new Dictionary<string, object>
+{
+    ["tokenizer"] = "standard",
+    ["filter"] = new object[]
+    {
+        "lowercase",
+        new Dictionary<string, object>
+        {
+            ["type"] = "stop",
+            ["stop_words"] = new[] { "a", "an", "for" }
+        }
+    }
+};
 ```
 
 ```bash
 export analyzerParams='{
-       "type": "standard",
+       "tokenizer": "standard",
        "filter":  [
        "lowercase",
        {
@@ -299,8 +411,11 @@ For example, a tokenizer would convert text `"Vector Database Built for Scale"` 
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -315,19 +430,36 @@ Map<String, Object> analyzerParams = new HashMap<>();
 analyzerParams.put("tokenizer", "whitespace");
 ```
 
+```go
+analyzerParams = map[string]any{"tokenizer": "whitespace"}
+```
+
+```rust
+let analyzer_params = serde_json::json!({"tokenizer": "whitespace"});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", "whitespace"}
+};
+```
+
 ```javascript
 const analyzer_params = {
     "tokenizer": "whitespace",
 };
 ```
 
-```go
-analyzerParams = map[string]any{"tokenizer": "whitespace"}
+```csharp
+var analyzerParams = new Dictionary<string, object>
+{
+    ["tokenizer"] = "whitespace"
+};
 ```
 
 ```bash
 export analyzerParams='{
-       "type": "whitespace"
+       "tokenizer": "whitespace"
     }'
 ```
 
@@ -360,8 +492,11 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     <div class="multipleCode">
         <a href="#python">Python</a>
         <a href="#java">Java</a>
-        <a href="#javascript">NodeJS</a>
         <a href="#go">Go</a>
+        <a href="#rust">Rust</a>
+        <a href="#cpp">C++</a>
+        <a href="#javascript">NodeJS</a>
+        <a href="#csharp">C#</a>
         <a href="#bash">cURL</a>
     </div>
 
@@ -378,6 +513,22 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     analyzerParams.put("filter", Collections.singletonList("lowercase"));
     ```
 
+    ```go
+    analyzerParams = map[string]any{"tokenizer": "standard",
+            "filter": []any{"lowercase"}}
+    ```
+
+    ```rust
+    let analyzer_params = serde_json::json!({"tokenizer": "standard", "filter": ["lowercase"]});
+    ```
+
+    ```cpp
+    nlohmann::json analyzer_params = {
+        {"tokenizer", "standard"},
+        {"filter", {"lowercase"}},
+    };
+    ```
+
     ```javascript
     const analyzer_params = {
         "tokenizer": "standard", // Mandatory: Specifies tokenizer
@@ -385,14 +536,17 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     }
     ```
 
-    ```go
-    analyzerParams = map[string]any{"tokenizer": "standard",
-            "filter": []any{"lowercase"}}
+    ```csharp
+    var analyzerParams = new Dictionary<string, object>
+    {
+        ["tokenizer"] = "standard", // Mandatory: Specifies tokenizer
+        ["filter"] = new object[] { "lowercase" } // Optional: Built-in filter that converts text to lowercase
+    };
     ```
 
     ```bash
     export analyzerParams='{
-           "type": "standard",
+           "tokenizer": "standard",
            "filter":  ["lowercase"]
         }'
     ```
@@ -410,8 +564,11 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     <div class="multipleCode">
         <a href="#python">Python</a>
         <a href="#java">Java</a>
-        <a href="#javascript">NodeJS</a>
         <a href="#go">Go</a>
+        <a href="#rust">Rust</a>
+        <a href="#cpp">C++</a>
+        <a href="#javascript">NodeJS</a>
+        <a href="#csharp">C#</a>
         <a href="#bash">cURL</a>
     </div>
 
@@ -433,8 +590,30 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     analyzerParams.put("filter",
             Collections.singletonList(new HashMap<String, Object>() {{
                 put("type", "stop");
-                put("stop_words", Arrays.asList("a", "an", "for"));
+                put("stop_words", Arrays.asList("of", "to"));
             }}));
+    ```
+
+    ```go
+    analyzerParams = map[string]any{"tokenizer": "standard",
+        "filter": []any{map[string]any{
+            "type":       "stop",
+            "stop_words": []string{"of", "to"},
+        }}}
+    ```
+
+    ```rust
+    let analyzer_params = serde_json::json!({
+        "tokenizer": "standard",
+        "filter": [{"type": "stop", "stop_words": ["of", "to"]}]
+    });
+    ```
+
+    ```cpp
+    nlohmann::json analyzer_params = {
+        {"tokenizer", "standard"},
+        {"filter", {{{"type", "stop"}, {"stop_words", {"of", "to"}}}}},
+    };
     ```
 
     ```javascript
@@ -449,21 +628,28 @@ Filters in a custom analyzer can be either **built-in** or **custom**, depending
     };
     ```
 
-    ```go
-    analyzerParams = map[string]any{"tokenizer": "standard",
-        "filter": []any{map[string]any{
-            "type":       "stop",
-            "stop_words": []string{"of", "to"},
-        }}}
+    ```csharp
+    var analyzerParams = new Dictionary<string, object>
+    {
+        ["tokenizer"] = "standard", // Mandatory: Specifies tokenizer
+        ["filter"] = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["type"] = "stop", // Specifies 'stop' as the filter type
+                ["stop_words"] = new[] { "of", "to" } // Customizes stop words for this filter type
+            }
+        }
+    };
     ```
 
     ```bash
     export analyzerParams='{
-           "type": "standard",
+           "tokenizer": "standard",
            "filter":  [
            {
                 "type": "stop",
-                "stop_words": ["a", "an", "for"]
+                "stop_words": ["of", "to"]
            }
         ]
     }'
@@ -485,37 +671,37 @@ Before incorporating these configurations into your collection, you'll verify ea
 
 ### Step 1: Initialize MilvusClient and create schema
 
-Begin by setting up the Milvus client and creating a new schema.
+Begin by setting up the client and creating a new schema.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
 from pymilvus import MilvusClient, DataType
 
-# Set up a Milvus client
-client = MilvusClient(uri="http://localhost:19530")
+# Set up a client
+client = MilvusClient(
+    uri="http://localhost:19530",
+    token="root:Milvus"
+)
 
 # Create a new schema
 schema = client.create_schema(auto_id=True, enable_dynamic_field=False)
 ```
 
 ```java
-import io.milvus.v2.client.ConnectConfig;
-import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.common.DataType;
-import io.milvus.v2.common.IndexParam;
-import io.milvus.v2.service.collection.request.AddFieldReq;
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-
-// Set up a Milvus client
+// Set up a client
 ConnectConfig config = ConnectConfig.builder()
         .uri("http://localhost:19530")
+        .token("root:Milvus")
         .build();
 MilvusClientV2 client = new MilvusClientV2(config);
 
@@ -525,41 +711,80 @@ CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSche
         .build();
 ```
 
-```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
-
-// Set up a Milvus client
-const client = new MilvusClient("http://localhost:19530");
-```
-
 ```go
-import (
-    "context"
-    "encoding/json"
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/entity"
-    "github.com/milvus-io/milvus/client/v3/index"
-    "github.com/milvus-io/milvus/client/v3/milvusclient"
-)  
-
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "localhost:19530",
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "http://localhost:19530",
+    APIKey:  "root:Milvus",
 })
 if err != nil {
-    panic(err)
+    fmt.Println(err.Error())
+    // handle err
 }
-defer cli.Close(ctx)
+defer client.Close(ctx)
 
 schema := entity.NewSchema().WithAutoID(true).WithDynamicFieldEnabled(false)
 ```
 
+```rust
+use milvus::v2::prelude::*;
+
+let client = ClientV2::new(&ConnectConfig::new().uri("http://localhost:19530").token("root:Milvus")).await?;
+let schema = CollectionSchema::new().enable_dynamic_field(false);
+```
+
+```cpp
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"http://localhost:19530", "root:Milvus"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->SetEnableDynamicField(false);
+```
+
+```javascript
+// Set up a client
+const client = new MilvusClient({
+    address: "http://localhost:19530",
+    token: "root:Milvus"
+});
+```
+
+```csharp
+// Set up a client
+using var client = new MilvusClientV2(new ConnectConfig
+{
+    Uri = "http://localhost:19530",
+    ApiKey = "root:Milvus"
+});
+await client.ConnectAsync();
+
+// Create a new schema
+var schema = new CollectionSchema();
+```
+
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
+# restful
+export MILVUS_HOST="http://localhost:19530"
+export MILVUS_TOKEN="root:Milvus"
+curl -X POST "http://${MILVUS_HOST}/v2/vectordb/collections/create" \
+  -H "Content-Type: application/json" \
+  -H "Request-Timeout: 10" \
+  -H "Authorization: Bearer ${MILVUS_TOKEN}" \
+  -d '{
+    "collectionName": "my_collection",
+    "dimension": 768,
+    "schema": {
+      "autoId": true,
+      "enableDynamicField": false
+    }
+  }'
 ```
 
 ### Step 2: Define and verify analyzer configurations
@@ -573,8 +798,11 @@ export TOKEN="root:Milvus"
     <div class="multipleCode">
         <a href="#python">Python</a>
         <a href="#java">Java</a>
-        <a href="#javascript">NodeJS</a>
         <a href="#go">Go</a>
+        <a href="#rust">Rust</a>
+        <a href="#cpp">C++</a>
+        <a href="#javascript">NodeJS</a>
+        <a href="#csharp">C#</a>
         <a href="#bash">cURL</a>
     </div>
 
@@ -583,15 +811,13 @@ export TOKEN="root:Milvus"
     analyzer_params_built_in = {
         "type": "english"
     }
-    
     # Verify built-in analyzer configuration
     sample_text = "Milvus simplifies text analysis for search."
     result = client.run_analyzer(sample_text, analyzer_params_built_in)
     print("Built-in analyzer output:", result)
-    
+
     # Expected output:
     # Built-in analyzer output: ['milvus', 'simplifi', 'text', 'analysi', 'search']
-    
     ```
 
     ```java
@@ -599,63 +825,101 @@ export TOKEN="root:Milvus"
     analyzerParamsBuiltin.put("type", "english");
 
     List<String> texts = new ArrayList<>();
-    texts.add("Milvus simplifies text ana
-    
-    lysis for search.");
-    
+    texts.add("Milvus simplifies text analysis for search.");
+
     RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
             .texts(texts)
-            .analyzerParams(analyzerParams)
+            .analyzerParams(analyzerParamsBuiltin)
             .build());
     List<RunAnalyzerResp.AnalyzerResult> results = resp.getResults();
-    
+    ```
+
+    ```go
+    analyzerParamsBuiltin := map[string]any{"type": "english"}
+
+    texts := []string{"Milvus simplifies text analysis for search."}
+    option := milvusclient.NewRunAnalyzerOption(texts...).
+        WithAnalyzerParams(analyzerParamsBuiltin)
+
+    result, err := client.RunAnalyzer(ctx, option)
+    if err != nil {
+        fmt.Println(err.Error())
+        // handle error
+    }
+    ```
+
+    ```rust
+    let analyzer_params_built_in = serde_json::json!({"type": "english"});
+    let sample_text = "Milvus simplifies text analysis for search.";
+    let response = client
+        .run_analyzer(
+            RunAnalyzerRequest::builder()
+                .texts([sample_text])
+                .analyzer_params(analyzer_params_built_in.clone())
+                .build()?,
+        )
+        .await?;
+    println!("{:?}", response);
+    ```
+
+    ```cpp
+    nlohmann::json analyzer_params_built_in = {
+            {"type", "english"}
+    };
+
+    std::string sample_text = "Milvus simplifies text analysis for search.";
+    auto request = milvus::RunAnalyzerRequest()
+                       .AddText(sample_text)
+                       .WithAnalyzerParams(analyzer_params_built_in);
+
+    milvus::RunAnalyzerResponse response;
+    auto status = client->RunAnalyzer(request, response);
+    if (!status.IsOk()) {
+        std::cout << status.Message() << std::endl;
+    }
     ```
 
     ```javascript
     // Use a built-in analyzer for VARCHAR field `title_en`
-    const analyzerParamsBuiltIn = {
+    const analyzer_params_built_in = {
       type: "english",
     };
 
     const sample_text = "Milvus simplifies text analysis for search.";
-    const result = await client.run_analyzer({
-        text: sample_text, 
+    const result = await client.runAnalyzer({
+        text: sample_text,
         analyzer_params: analyzer_params_built_in
     });
-    
     ```
 
-    ```go
-    analyzerParams := map[string]any{"type": "english"}
+    ```csharp
+    // Built-in analyzer configuration for English text processing
+    var analyzerParamsBuiltIn = new Dictionary<string, object>
+    {
+        ["type"] = "english"
+    };
 
-    bs, _ := json.Marshal(analyzerParams)
-    texts := []string{"Milvus simplifies text analysis for search."}
-    option := milvusclient.NewRunAnalyzerOption(texts...).
-        WithAnalyzerParamsStr(string(bs))
-    
-    result, err := cli.RunAnalyzer(ctx, option)
-    if err != nil {
-        fmt.Println(err.Error())
-        return
-    }
-
-    fmt.Println(result)
+    // Verify built-in analyzer configuration
+    var sampleText = "Milvus simplifies text analysis for search.";
+    var result = await client.RunAnalyzerAsync(new RunAnalyzerReq
+    {
+        AnalyzerParams = analyzerParamsBuiltIn,
+        Texts = new[] { sampleText }
+    });
+    Console.WriteLine("Built-in analyzer output: " + string.Join(", ", result.Results.SelectMany(r => r.Tokens.Select(t => t.Token))));
     ```
 
     ```bash
-    export CLUSTER_ENDPOINT="http://localhost:19530"
-    export TOKEN="root:Milvus"
-
-    curl --request POST \
-    --url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
-    --header "Authorization: Bearer ${TOKEN}" \
-    --header "Content-Type: application/json" \
-    --header "Request-Timeout: 10" \
-    -d '{
-        "analyzerParams": "{\"type\": \"english\"}",
-        "text": ["Milvus simplifies text analysis for search."],
-        "withDetail": true
-    }'
+    # restful
+    export MILVUS_HOST="http://localhost:19530"
+    export SAMPLE_TEXT="Milvus simplifies text analysis for search."
+    curl -X POST "http://${MILVUS_HOST}/v2/vectordb/common/run_analyzer" \
+      -H "Content-Type: application/json" \
+      -H "Request-Timeout: 10" \
+      -d '{
+        "text": ["'"${SAMPLE_TEXT}"'"],
+        "analyzerParams": "{\"type\":\"english\"}"
+      }'
     ```
 
 1. **Configure and verify a custom analyzer:**
@@ -667,8 +931,11 @@ export TOKEN="root:Milvus"
     <div class="multipleCode">
         <a href="#python">Python</a>
         <a href="#java">Java</a>
-        <a href="#javascript">NodeJS</a>
         <a href="#go">Go</a>
+        <a href="#rust">Rust</a>
+        <a href="#cpp">C++</a>
+        <a href="#javascript">NodeJS</a>
+        <a href="#csharp">C#</a>
         <a href="#bash">cURL</a>
     </div>
 
@@ -688,22 +955,21 @@ export TOKEN="root:Milvus"
             }
         ]
     }
-    
+
     # Verify custom analyzer configuration
     sample_text = "Milvus provides flexible, customizable analyzers for robust text processing."
     result = client.run_analyzer(sample_text, analyzer_params_custom)
     print("Custom analyzer output:", result)
-    
+
     # Expected output:
     # Custom analyzer output: ['milvus', 'provides', 'flexible', 'customizable', 'analyzers', 'robust', 'text', 'processing']
-    
     ```
 
     ```java
     // Configure a custom analyzer
-    Map<String, Object> analyzerParams = new HashMap<>();
-    analyzerParams.put("tokenizer", "standard");
-    analyzerParams.put("filter",
+    Map<String, Object> analyzerParamsCustom = new HashMap<>();
+    analyzerParamsCustom.put("tokenizer", "standard");
+    analyzerParamsCustom.put("filter",
             Arrays.asList("lowercase",
                     new HashMap<String, Object>() {{
                         put("type", "length");
@@ -715,20 +981,85 @@ export TOKEN="root:Milvus"
                     }}
             )
     );
-    
+
     List<String> texts = new ArrayList<>();
     texts.add("Milvus provides flexible, customizable analyzers for robust text processing.");
-    
+
     RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
             .texts(texts)
-            .analyzerParams(analyzerParams)
+            .analyzerParams(analyzerParamsCustom)
             .build());
     List<RunAnalyzerResp.AnalyzerResult> results = resp.getResults();
     ```
 
+    ```go
+    analyzerParamsCustom := map[string]any{"tokenizer": "standard",
+        "filter": []any{"lowercase",
+            map[string]any{
+                "type": "length",
+                "max":  40,
+            },
+            map[string]any{
+                "type":       "stop",
+                "stop_words": []string{"of", "for"},
+            }}}
+
+    texts := []string{"Milvus provides flexible, customizable analyzers for robust text processing."}
+    option := milvusclient.NewRunAnalyzerOption(texts...).
+        WithAnalyzerParams(analyzerParamsCustom)
+
+    result, err := client.RunAnalyzer(ctx, option)
+    if err != nil {
+        fmt.Println(err.Error())
+        // handle error
+    }
+    ```
+
+    ```rust
+    let analyzer_params_custom = serde_json::json!({
+        "tokenizer": "standard",
+        "filter": ["lowercase", {"type": "length", "max": 40}, {"type": "stop", "stop_words": ["of", "for"]}]
+    });
+    let sample_text = "Milvus provides flexible, customizable analyzers for robust text processing.";
+    let response = client
+        .run_analyzer(
+            RunAnalyzerRequest::builder()
+                .texts([sample_text])
+                .analyzer_params(analyzer_params_custom.clone())
+                .build()?,
+        )
+        .await?;
+    println!("{:?}", response);
+    ```
+
+    ```cpp
+    nlohmann::json analyzer_params_custom = {
+        {"tokenizer", "standard"},
+        {"filter", {
+            "lowercase",
+            {{"type", "length"}, {"max", 40}},
+            {{"type", "stop"}, {"stop_words", {"of", "for"}}}
+        }},
+    };
+
+    const std::vector<std::string> texts = {
+            "Milvus provides flexible, customizable analyzers for robust text processing."
+    };
+
+    auto request = milvus::RunAnalyzerRequest()
+                           .WithTexts(texts)
+                           .WithAnalyzerParams(analyzer_params_custom);
+
+    milvus::RunAnalyzerResponse response;
+    auto status = client->RunAnalyzer(request, response);
+    if (!status.IsOk()) {
+        std::cout << status.Message() << std::endl;
+    }
+    ```
+
     ```javascript
     // Configure a custom analyzer for VARCHAR field `title`
-    const analyzerParamsCustom = {
+    const analyzer_params_custom = {
       tokenizer: "standard",
       filter: [
         "lowercase",
@@ -738,57 +1069,60 @@ export TOKEN="root:Milvus"
         },
         {
           type: "stop",
-          stop_words: ["of", "to"],
+          stop_words: ["of", "for"],
         },
       ],
     };
-    const sample_text = "Milvus provides flexible, customizable analyzers for robust text processing.";
-    const result = await client.run_analyzer({
-        text: sample_text, 
-        analyzer_params: analyzer_params_built_in
+    const sample_text_custom = "Milvus provides flexible, customizable analyzers for robust text processing.";
+    const result_custom = await client.runAnalyzer({
+        text: sample_text_custom,
+        analyzer_params: analyzer_params_custom
     });
     ```
 
-    ```go
-    analyzerParams := map[string]any{"tokenizer": "standard",
-        "filter": []any{"lowercase",
-        map[string]any{
-            "type": "length",
-            "max":  40,
-        },
-        map[string]any{
-            "type": "stop",
-            "stop_words": []string{"of", "to"},
-        }}}
-        
-    bs, _ := json.Marshal(analyzerParams)
-    texts := []string{"Milvus provides flexible, customizable analyzers for robust text processing."}
-    option := milvusclient.NewRunAnalyzerOption(texts...).
-        WithAnalyzerParamsStr(string(bs))
-    
-    result, err := cli.RunAnalyzer(ctx, option)
-    if err != nil {
-        fmt.Println(err.Error())
-        return
-    }
+    ```csharp
+    // Custom analyzer configuration with a standard tokenizer and custom filters
+    var analyzerParamsCustom = new Dictionary<string, object>
+    {
+        ["tokenizer"] = "standard",
+        ["filter"] = new object[]
+        {
+            "lowercase", // Built-in filter: convert tokens to lowercase
+            new Dictionary<string, object>
+            {
+                ["type"] = "length", // Custom filter: restrict token length
+                ["max"] = 40
+            },
+            new Dictionary<string, object>
+            {
+                ["type"] = "stop", // Custom filter: remove specified stop words
+                ["stop_words"] = new[] { "of", "for" }
+            }
+        }
+    };
 
-    fmt.Println(result)
+    // Verify custom analyzer configuration
+    var sampleText = "Milvus provides flexible, customizable analyzers for robust text processing.";
+    var result = await client.RunAnalyzerAsync(new RunAnalyzerReq
+    {
+        AnalyzerParams = analyzerParamsCustom,
+        Texts = new[] { sampleText }
+    });
+    Console.WriteLine("Custom analyzer output: " + string.Join(", ", result.Results.SelectMany(r => r.Tokens.Select(t => t.Token))));
     ```
 
     ```bash
-    export CLUSTER_ENDPOINT="http://localhost:19530"
-    export TOKEN="root:Milvus"
+    # curl
+    export MILVUS_HOST="http://localhost:19530"
+    export SAMPLE_TEXT="Milvus provides flexible, customizable analyzers for robust text processing."
 
-    curl --request POST \
-    --url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
-    --header "Authorization: Bearer ${TOKEN}" \
-    --header "Content-Type: application/json" \
-    --header "Request-Timeout: 10" \
-    -d '{
-        "analyzerParams": "{\"tokenizer\": \"standard\", \"filter\": [\"lowercase\", {\"type\": \"length\", \"max\": 40}, {\"type\": \"stop\", \"stop_words\": [\"of\", \"for\"]}]}",
-        "text": ["Milvus provides flexible, customizable analyzers for robust text processing."],
-        "withDetail": true
-    }'
+    curl -X POST "http://${MILVUS_HOST}/v2/vectordb/common/run_analyzer" \
+      -H "Content-Type: application/json" \
+      -H "Request-Timeout: 10" \
+      -d '{
+        "text": ["'"${SAMPLE_TEXT}"'"],
+        "analyzerParams": "{\"tokenizer\":\"standard\",\"filter\":[\"lowercase\",{\"type\":\"length\",\"max\":40},{\"type\":\"stop\",\"stop_words\":[\"of\",\"for\"]}]}"
+      }'
     ```
 
 ### Step 3: Add fields to the schema
@@ -798,8 +1132,11 @@ Now that you have verified your analyzer configurations, add them to your schema
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -833,11 +1170,20 @@ schema.add_field(field_name="id", datatype=DataType.INT64, is_primary=True)
 
 ```java
 schema.addField(AddFieldReq.builder()
+        .fieldName("title_en")
+        .dataType(DataType.VarChar)
+        .maxLength(1000)
+        .enableAnalyzer(true)
+        .analyzerParams(analyzerParamsBuiltin)
+        .enableMatch(true) // must enable this if you use TextMatch
+        .build());
+
+schema.addField(AddFieldReq.builder()
         .fieldName("title")
         .dataType(DataType.VarChar)
         .maxLength(1000)
         .enableAnalyzer(true)
-        .analyzerParams(analyzerParams)
+        .analyzerParams(analyzerParamsCustom)
         .enableMatch(true) // must enable this if you use TextMatch
         .build());
 
@@ -856,41 +1202,6 @@ schema.addField(AddFieldReq.builder()
         .build());
 ```
 
-```javascript
-// Create schema
-const schema = {
-  auto_id: true,
-  fields: [
-    {
-      name: "id",
-      type: DataType.INT64,
-      is_primary: true,
-    },
-    {
-      name: "title_en",
-      data_type: DataType.VARCHAR,
-      max_length: 1000,
-      enable_analyzer: true,
-      analyzer_params: analyzerParamsBuiltIn,
-      enable_match: true,
-    },
-    {
-      name: "title",
-      data_type: DataType.VARCHAR,
-      max_length: 1000,
-      enable_analyzer: true,
-      analyzer_params: analyzerParamsCustom,
-      enable_match: true,
-    },
-    {
-      name: "embedding",
-      data_type: DataType.FLOAT_VECTOR,
-      dim: 4,
-    },
-  ],
-};
-```
-
 ```go
 schema.WithField(entity.NewField().
     WithName("id").
@@ -902,69 +1213,125 @@ schema.WithField(entity.NewField().
     WithDataType(entity.FieldTypeFloatVector).
     WithDim(3),
 ).WithField(entity.NewField().
+    WithName("title_en").
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(1000).
+    WithEnableAnalyzer(true).
+    WithAnalyzerParams(analyzerParamsBuiltin).
+    WithEnableMatch(true),
+).WithField(entity.NewField().
     WithName("title").
     WithDataType(entity.FieldTypeVarChar).
     WithMaxLength(1000).
     WithEnableAnalyzer(true).
-    WithAnalyzerParams(analyzerParams).
+    WithAnalyzerParams(analyzerParamsCustom).
     WithEnableMatch(true),
 )
 ```
 
-```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
+```rust
+let schema = schema
+    .add_field(FieldSchema::new().name("id").data_type(DataType::Int64).primary_key(true).auto_id(true))
+    .add_field(FieldSchema::new().name("title_en").data_type(DataType::VarChar).max_length(1000).enable_analyzer(true).enable_match(true).analyzer_params(analyzer_params_built_in))
+    .add_field(FieldSchema::new().name("title").data_type(DataType::VarChar).max_length(1000).enable_analyzer(true).enable_match(true).analyzer_params(analyzer_params_custom))
+    .add_field(FieldSchema::new().name("embedding").data_type(DataType::FloatVector).dimension(3));
+```
 
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
-    "collectionName": "my_collection",
-    "schema": {
-        "autoID": true,
-        "enableDynamicField": false,
-        "fields": [
-            {
-                "fieldName": "title_en",
-                "dataType": "VarChar",
-                "elementTypeParams": {
-                    "max_length": 1000,
-                    "enable_analyzer": true,
-                    "enable_match": true,
-                    "analyzer_params": {"type": "english"}
-                }
-            },
-            {
-                "fieldName": "title",
-                "dataType": "VarChar",
-                "elementTypeParams": {
-                    "max_length": 1000,
-                    "enable_analyzer": true,
-                    "enable_match": true,
-                    "analyzer_params": {
-                        "tokenizer": "standard",
-                        "filter": [
-                            "lowercase",
-                            {"type": "length", "max": 40},
-                            {"type": "stop", "stop_words": ["of", "for"]}
-                        ]
-                    }
-                }
-            },
-            {
-                "fieldName": "embedding",
-                "dataType": "FloatVector",
-                "elementTypeParams": {"dim": 3}
-            },
-            {
-                "fieldName": "id",
-                "dataType": "Int64",
-                "isPrimary": true
-            }
-        ]
+```cpp
+schema->AddField({"id", milvus::DataType::INT64, "", true, false});
+schema->AddField(milvus::FieldSchema("title_en", milvus::DataType::VARCHAR).WithMaxLength(1000)
+                    .EnableAnalyzer(true).EnableMatch(true).WithAnalyzerParams(analyzer_params_built_in));
+schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR).WithMaxLength(1000)
+                    .EnableAnalyzer(true).EnableMatch(true).WithAnalyzerParams(analyzer_params_custom));
+schema->AddField(milvus::FieldSchema("embedding", milvus::DataType::FLOAT_VECTOR).WithDimension(3));
+```
+
+```javascript
+// Create schema
+const schema = [
+  {
+    name: "id",
+    data_type: DataType.Int64,
+    is_primary_key: true,
+    autoID: true,
+  },
+  {
+    name: "title_en",
+    data_type: DataType.VarChar,
+    max_length: 1000,
+    enable_analyzer: true,
+    analyzer_params: analyzer_params_built_in,
+    enable_match: true,
+  },
+  {
+    name: "title",
+    data_type: DataType.VarChar,
+    max_length: 1000,
+    enable_analyzer: true,
+    analyzer_params: analyzer_params_custom,
+    enable_match: true,
+  },
+  {
+    name: "embedding",
+    data_type: DataType.FloatVector,
+    dim: 3,
+  },
+];
+```
+
+```csharp
+// Add VARCHAR field 'title_en' using the built-in analyzer configuration
+schema.Fields.Add(FieldSchema.CreateVarchar("title_en", maxLength: 1000, enableAnalyzer: true, analyzerParams: analyzerParamsBuiltIn, enableMatch: true));
+
+// Add VARCHAR field 'title' using the custom analyzer configuration
+schema.Fields.Add(FieldSchema.CreateVarchar("title", maxLength: 1000, enableAnalyzer: true, analyzerParams: analyzerParamsCustom, enableMatch: true));
+
+// Add a vector field for embeddings
+schema.Fields.Add(FieldSchema.CreateFloatVector("embedding", dimension: 3));
+
+// Add a primary key field
+schema.Fields.Add(new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true));
+```
+
+```bash
+# restful
+export SCHEMA_CONFIG='{
+  "autoId": true,
+  "enableDynamicField": false,
+  "fields": [
+    {
+      "fieldName": "id",
+      "dataType": "Int64",
+      "isPrimary": true
+    },
+    {
+      "fieldName": "title_en",
+      "dataType": "VarChar",
+      "elementTypeParams": {
+        "max_length": "1000",
+        "enable_analyzer": true,
+        "analyzer_params": "{\"type\":\"english\"}",
+        "enable_match": true
+      }
+    },
+    {
+      "fieldName": "title",
+      "dataType": "VarChar",
+      "elementTypeParams": {
+        "max_length": "1000",
+        "enable_analyzer": true,
+        "analyzer_params": "{\"tokenizer\":\"standard\",\"filter\":[\"lowercase\",{\"type\":\"length\",\"max\":40},{\"type\":\"stop\",\"stop_words\":[\"of\",\"for\"]}]}",
+        "enable_match": true
+      }
+    },
+    {
+      "fieldName": "embedding",
+      "dataType": "FloatVector",
+      "elementTypeParams": {
+        "dim": "3"
+      }
     }
+  ]
 }'
 ```
 
@@ -973,8 +1340,11 @@ curl --request POST \
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -1009,11 +1379,55 @@ CreateCollectionReq requestCreate = CreateCollectionReq.builder()
 client.createCollection(requestCreate);
 ```
 
+```go
+idx := index.NewAutoIndex(entity.COSINE)
+indexOption := milvusclient.NewCreateIndexOption("my_collection", "embedding", idx)
+
+err = client.CreateCollection(ctx,
+    milvusclient.NewCreateCollectionOption("my_collection", schema).
+        WithIndexOptions(indexOption))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+```rust
+client
+    .create_collection(
+        CreateCollectionRequest::builder()
+            .collection_name("my_collection")
+            .schema(schema)
+            .index_param(
+                IndexParam::new()
+                    .field_name("embedding")
+                    .index_type(IndexType::AutoIndex)
+                    .metric_type(MetricType::Cosine),
+            )
+            .build()?,
+    )
+    .await?;
+```
+
+```cpp
+std::vector<milvus::IndexDesc> indexes = {
+    milvus::IndexDesc("embedding", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)
+};
+
+auto status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                    .WithCollectionName("my_collection")
+                                    .WithIndexes(std::move(indexes))
+                                    .WithCollectionSchema(schema));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 ```javascript
 // Set up index params for vector field
 const indexParams = [
   {
-    name: "embedding",
+    field_name: "embedding",
     metric_type: "COSINE",
     index_type: "AUTOINDEX",
   },
@@ -1029,40 +1443,32 @@ await client.createCollection({
 console.log("Collection created successfully!");
 ```
 
-```go
-idx := index.NewAutoIndex(index.MetricType(entity.COSINE))
-indexOption := milvusclient.NewCreateIndexOption("my_collection", "embedding", idx)
-
-err = cli.CreateCollection(ctx,
-    milvusclient.NewCreateCollectionOption("my_collection", schema).
-        WithIndexOptions(indexOption))
-if err != nil {
-    fmt.Println(err.Error())
-    return
-}
+```csharp
+// Set up index parameters for the vector field
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "my_collection",
+    Schema = schema,
+    Indexes = new[]
+    {
+        new IndexParam("embedding", "embedding", IndexType.AutoIndex, MetricType.Cosine)
+    }
+});
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/indexes/create" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
-    "collectionName": "my_collection",
-    "indexParams": [
-        {
-            "fieldName": "embedding",
-            "indexName": "embedding",
-            "metricType": "COSINE",
-            "indexType": "AUTOINDEX"
-        }
-    ]
-}'
+export INDEX_PARAMS='[{"fieldName": "embedding", "metricType": "COSINE", "indexType": "AUTOINDEX"}]'
+# restful
+curl -X POST "http://localhost:19530/v2/vectordb/collections/create" \
+  -H "Content-Type: application/json" \
+  -H "Request-Timeout: 10" \
+  -d "{
+    \"collectionName\": \"my_collection\",
+    \"schema\": ${SCHEMA_CONFIG},
+    \"indexParams\": ${INDEX_PARAMS}
+  }"
 ```
+
 
 ## What's next
 
@@ -1073,3 +1479,4 @@ After configuring an analyzer, you can integrate with text retrieval features pr
 - [Text Match](keyword-match.md)
 
 - [Phrase Match](phrase-match.md)
+

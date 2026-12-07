@@ -25,7 +25,7 @@ The following diagram shows the workflow of configuring and using multi-language
 
 ![Multi Language Analyzers Workflow](https://milvus-docs.s3.us-west-2.amazonaws.com/assets/multi-language-analyzers-workflow.png)
 
-1. **Configure Multi-language Analyzers**: 
+1. **Configure Multi-language Analyzers**:
 
     - Set up multiple language-specific analyzers using the format: `<analyzer_name>: <analyzer_config>`, where each `analyzer_config` follows standard `analyzer_params` configuration as described in [Analyzer Overview](analyzer-overview.md#Analyzer-types).
 
@@ -33,9 +33,9 @@ The following diagram shows the workflow of configuring and using multi-language
 
     - Configure a `default` analyzer for handling unknown languages.
 
-1. **Create Collection**: 
+1. **Create Collection**:
 
-    - Define schema with essential fields: 
+    - Define schema with essential fields:
 
         - **primary_key**: Unique document identifier.
 
@@ -66,8 +66,11 @@ The `multi_analyzer_params` is a single JSON object that determines how Milvus s
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -78,16 +81,12 @@ multi_analyzer_params = {
   "analyzers": {
     "english": {"type": "english"},          # English-optimized analyzer
     "chinese": {"type": "chinese"},          # Chinese-optimized analyzer
-    "arabic": {"type": "arabic"},            # Arabic-optimized analyzer
-    "thai": {"type": "thai"},                # Thai-optimized analyzer
     "default": {"tokenizer": "icu"}          # Required fallback analyzer
   },
   "by_field": "language",                    # Field determining analyzer selection
   "alias": {
-    "ar": "arabic",                          # Use "ar" as shorthand for Arabic
     "cn": "chinese",                         # Use "cn" as shorthand for Chinese
-    "en": "english",                         # Use "en" as shorthand for English
-    "th": "thai"                             # Use "th" as shorthand for Thai
+    "en": "english"                          # Use "en" as shorthand for English
   }
 }
 ```
@@ -101,44 +100,15 @@ analyzerParams.put("analyzers", new HashMap<String, Object>() {{
     put("chinese", new HashMap<String, Object>() {{
         put("type", "chinese");
     }});
-    put("arabic", new HashMap<String, Object>() {{
-        put("type", "arabic");
-    }});
-    put("thai", new HashMap<String, Object>() {{
-        put("type", "thai");
-    }});
     put("default", new HashMap<String, Object>() {{
         put("tokenizer", "icu");
     }});
 }});
 analyzerParams.put("by_field", "language");
 analyzerParams.put("alias", new HashMap<String, Object>() {{
-    put("ar", "arabic");
     put("cn", "chinese");
     put("en", "english");
-    put("th", "thai");
 }});
-```
-
-```javascript
-const multi_analyzer_params = {
-  // Define language-specific analyzers
-  // Each analyzer follows this format: <analyzer_name>: <analyzer_params>
-  "analyzers": {
-    "english": {"type": "english"},          # English-optimized analyzer
-    "chinese": {"type": "chinese"},          # Chinese-optimized analyzer
-    "arabic": {"type": "arabic"},            # Arabic-optimized analyzer
-    "thai": {"type": "thai"},                # Thai-optimized analyzer
-    "default": {"tokenizer": "icu"}          # Required fallback analyzer
-  },
-  "by_field": "language",                    # Field determining analyzer selection
-  "alias": {
-    "ar": "arabic",                          # Use "ar" as shorthand for Arabic
-    "cn": "chinese",                         # Use "cn" as shorthand for Chinese
-    "en": "english",                         # Use "en" as shorthand for English
-    "th": "thai"                             # Use "th" as shorthand for Thai
-  }
-}
 ```
 
 ```go
@@ -146,18 +116,81 @@ multiAnalyzerParams := map[string]any{
     "analyzers": map[string]any{
         "english": map[string]string{"type": "english"},
         "chinese": map[string]string{"type": "chinese"},
-        "arabic": map[string]string{"type": "arabic"},
-        "thai": map[string]string{"type": "thai"},
         "default": map[string]string{"tokenizer": "icu"},
     },
     "by_field": "language",
     "alias": map[string]string{
-        "ar": "arabic",
         "cn": "chinese",
         "en": "english",
-        "th": "thai",
     },
 }
+```
+
+```rust
+use milvus::v2::prelude::*;
+use std::collections::HashMap;
+
+let config = ConnectConfig::new().uri("http://localhost:19530").token("root:Milvus");
+let client = ClientV2::new(&config).await?;
+
+let multi_analyzer_params = serde_json::json!({
+    "analyzers": {
+        "english": {"type": "english"},
+        "chinese": {"type": "chinese"},
+        "default": {"tokenizer": "icu"}
+    },
+    "by_field": "language",
+    "alias": {"cn": "chinese", "en": "english"}
+});
+```
+
+```cpp
+nlohmann::json multi_analyzer_params = {
+    {"analyzers", {
+        {"english", {{"type", "english"}}},
+        {"chinese", {{"type", "chinese"}}},
+        {"default", {{"tokenizer", "icu"}}}
+    }},
+    {"by_field", "language"},
+    {"alias", {{"cn", "chinese"}, {"en", "english"}}}
+};
+```
+
+```javascript
+const multi_analyzer_params = {
+  // Define language-specific analyzers
+  // Each analyzer follows this format: <analyzer_name>: <analyzer_params>
+  "analyzers": {
+    "english": {"type": "english"},          // English-optimized analyzer
+    "chinese": {"type": "chinese"},          // Chinese-optimized analyzer
+    "default": {"tokenizer": "icu"}          // Required fallback analyzer
+  },
+  "by_field": "language",                    // Field determining analyzer selection
+  "alias": {
+    "cn": "chinese",                         // Use "cn" as shorthand for Chinese
+    "en": "english"                          // Use "en" as shorthand for English
+  }
+}
+```
+
+```csharp
+var multiAnalyzerParams = new Dictionary<string, object>
+{
+    // Define language-specific analyzers
+    // Each analyzer follows this format: <analyzer_name>: <analyzer_params>
+    ["analyzers"] = new Dictionary<string, object>
+    {
+        ["english"] = new Dictionary<string, object> { ["type"] = "english" },   // English-optimized analyzer
+        ["chinese"] = new Dictionary<string, object> { ["type"] = "chinese" },   // Chinese-optimized analyzer
+        ["default"] = new Dictionary<string, object> { ["tokenizer"] = "icu" }   // Required fallback analyzer
+    },
+    ["by_field"] = "language",                    // Field determining analyzer selection
+    ["alias"] = new Dictionary<string, object>
+    {
+        ["cn"] = "chinese",                       // Use "cn" as shorthand for Chinese
+        ["en"] = "english"                        // Use "en" as shorthand for English
+    }
+};
 ```
 
 ```bash
@@ -170,25 +203,16 @@ export multi_analyzer_params='{
     "chinese": {
       "type": "chinese"
     },
-    "arabic": {
-      "type": "arabic"
-    },
-    "thai": {
-      "type": "thai"
-    },
     "default": {
       "tokenizer": "icu"
     }
   },
   "by_field": "language",
   "alias": {
-    "ar": "arabic",
     "cn": "chinese",
-    "en": "english",
-    "th": "thai"
+    "en": "english"
   }
 }'
-
 ```
 
 <table>
@@ -245,8 +269,11 @@ In this step, define the collection schema with four essential fields:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -257,6 +284,7 @@ from pymilvus import MilvusClient, DataType, Function, FunctionType
 # Initialize client
 client = MilvusClient(
     uri="http://localhost:19530",
+    token="root:Milvus",
 )
 
 # Initialize a new schema
@@ -275,14 +303,14 @@ schema.add_field(
 schema.add_field(
     field_name="language",       # Field name
     datatype=DataType.VARCHAR,   # String data type
-    max_length=255               # Maximum length in bytes (adjust as needed)
+    max_length=255               # Maximum length (adjust as needed)
 )
 
 # Step 2.3: Add text content field with multi-language analysis capability
 schema.add_field(
     field_name="text",                           # Field name
     datatype=DataType.VARCHAR,                   # String data type
-    max_length=8192,                             # Maximum length in bytes (adjust based on expected text size)
+    max_length=8192,                             # Maximum length (adjust based on expected text size)
     enable_analyzer=True,                        # Enable text analysis
     multi_analyzer_params=multi_analyzer_params  # Connect with our language analyzers
 )
@@ -304,26 +332,29 @@ import io.milvus.v2.common.IndexParam;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
 import io.milvus.v2.service.collection.request.DropCollectionReq;
+import io.milvus.v2.service.collection.request.LoadCollectionReq;
 import io.milvus.v2.service.utility.request.FlushReq;
 import io.milvus.v2.service.vector.request.InsertReq;
 import io.milvus.v2.service.vector.request.SearchReq;
 import io.milvus.v2.service.vector.request.data.EmbeddedText;
 import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.*;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("http://localhost:19530")
+        .token("root:Milvus")
         .build());
-        
+
 CreateCollectionReq.CollectionSchema collectionSchema = CreateCollectionReq.CollectionSchema.builder()
         .build();
-        
+
 collectionSchema.addField(AddFieldReq.builder()
         .fieldName("id")
         .dataType(DataType.Int64)
         .isPrimaryKey(true)
         .autoID(true)
         .build());
-        
+
 collectionSchema.addField(AddFieldReq.builder()
         .fieldName("language")
         .dataType(DataType.VarChar)
@@ -337,47 +368,11 @@ collectionSchema.addField(AddFieldReq.builder()
         .enableAnalyzer(true)
         .multiAnalyzerParams(analyzerParams)
         .build());
-        
+
 collectionSchema.addField(AddFieldReq.builder()
         .fieldName("sparse")
         .dataType(DataType.SparseFloatVector)
         .build());
-```
-
-```javascript
-import { MilvusClient, DataType, FunctionType } from "@zilliz/milvus2-sdk-node";
-
-// Initialize client
-const client = new MilvusClient({
-  address: "http://localhost:19530",
-});
-
-// Initialize schema array
-const schema = [
-  {
-    name: "id",
-    data_type: DataType.Int64,
-    is_primary_key: true,
-    auto_id: true,
-  },
-  {
-    name: "language",
-    data_type: DataType.VarChar,
-    max_length: 255,
-  },
-  {
-    name: "text",
-    data_type: DataType.VarChar,
-    max_length: 8192,
-    enable_analyzer: true,
-    analyzer_params: multi_analyzer_params,
-  },
-  {
-    name: "sparse",
-    data_type: DataType.SparseFloatVector,
-  },
-];
-
 ```
 
 ```go
@@ -385,14 +380,16 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/column"
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/index"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
+ctx := context.Background()
+
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "localhost:19530",
+    Address: "http://localhost:19530",
     APIKey:  "root:Milvus",
 })
 if err != nil {
@@ -423,6 +420,93 @@ schema.WithField(entity.NewField().
 )
 ```
 
+```rust
+let schema = CollectionSchema::new()
+    .add_field(FieldSchema::new().name("id").data_type(DataType::Int64).primary_key(true).auto_id(true))
+    .add_field(FieldSchema::new().name("language").data_type(DataType::VarChar).max_length(255))
+    .add_field(FieldSchema::new().name("text").data_type(DataType::VarChar).max_length(8192)
+        .enable_analyzer(true)
+        .multi_analyzer_params(multi_analyzer_params.clone()))
+    .add_field(FieldSchema::new().name("sparse").data_type(DataType::SparseFloatVector));
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"http://localhost:19530"};
+connect_param.WithToken("root:Milvus");
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+schema->AddField({"id", milvus::DataType::INT64, "", true, true});
+schema->AddField(milvus::FieldSchema("language", milvus::DataType::VARCHAR)
+                     .WithMaxLength(255));
+schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR)
+                     .WithMaxLength(8192)
+                     .EnableAnalyzer(true)
+                     .WithMultiAnalyzerParams(multi_analyzer_params));
+schema->AddField(milvus::FieldSchema("sparse", milvus::DataType::SPARSE_FLOAT_VECTOR));
+```
+
+```javascript
+import { MilvusClient, DataType, FunctionType } from "@zilliz/milvus2-sdk-node";
+
+// Initialize client
+const client = new MilvusClient({
+  address: "http://localhost:19530",
+  token: "root:Milvus",
+});
+
+// Initialize schema array
+const schema = [
+  {
+    name: "id",
+    data_type: DataType.Int64,
+    is_primary_key: true,
+    autoID: true,
+  },
+  {
+    name: "language",
+    data_type: DataType.VarChar,
+    max_length: 255,
+  },
+  {
+    name: "text",
+    data_type: DataType.VarChar,
+    max_length: 8192,
+    enable_analyzer: true,
+    multi_analyzer_params: multi_analyzer_params,
+  },
+  {
+    name: "sparse",
+    data_type: DataType.SparseFloatVector,
+  },
+];
+```
+
+```csharp
+// Add fields: id (primary key), language (analyzer selection), text (multi-language analysis), sparse (BM25 output)
+var text = FieldSchema.CreateVarchar("text", maxLength: 8192, enableAnalyzer: true);
+text.MultiAnalyzerParams = multiAnalyzerParams;
+
+var schema = new CollectionSchema
+{
+    Fields =
+    {
+        new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true),
+        new FieldSchema("language", DataType.VarChar) { MaxLength = 255 },
+        text,
+        new FieldSchema("sparse", DataType.SparseFloatVector)
+    }
+};
+```
+
 ```bash
 # restful
 export TOKEN="root:Milvus"
@@ -448,9 +532,9 @@ export textField='{
   "dataType": "VarChar",
   "elementTypeParams": {
     "max_length": 8192,
-    "enable_analyzer": true，
-    "multiAnalyzerParam": '"$multi_analyzer_params"'
-  },
+    "enable_analyzer": true,
+    "multi_analyzer_params": '"$multi_analyzer_params"'
+  }
 }'
 
 export sparseField='{
@@ -466,8 +550,11 @@ Define a BM25 function to generate sparse vector representations from your raw t
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -494,10 +581,34 @@ CreateCollectionReq.Function function = CreateCollectionReq.Function.builder()
 collectionSchema.addFunction(function);
 ```
 
+```go
+function := entity.NewFunction()
+schema.WithFunction(function.WithName("text_to_vector").
+    WithType(entity.FunctionTypeBM25).
+    WithInputFields("text").
+    WithOutputFields("sparse"))
+```
+
+```rust
+let function = Function::new()
+    .name("text_to_vector")
+    .function_type(FunctionType::Bm25)
+    .input_fields(["text"])
+    .output_fields(["sparse"]);
+let schema = schema.add_function(function);
+```
+
+```cpp
+milvus::FunctionPtr function = std::make_shared<milvus::Function>("text_to_vector", milvus::FunctionType::BM25);
+function->AddInputFieldName("text");
+function->AddOutputFieldName("sparse");
+schema->AddFunction(function);
+```
+
 ```javascript
 const functions = [
   {
-    name: "text_bm25_emb",
+    name: "text_to_vector",
     description: "bm25 function",
     type: FunctionType.BM25,
     input_field_names: ["text"],
@@ -507,12 +618,9 @@ const functions = [
 ];
 ```
 
-```go
-function := entity.NewFunction()
-schema.WithFunction(function.WithName("text_to_vector").
-    WithType(entity.FunctionTypeBM25).
-    WithInputFields("text").
-    WithOutputFields("sparse"))
+```csharp
+// Create the BM25 function and add it to the schema
+schema.Functions.Add(new Function("text_to_vector", FunctionType.Bm25, inputFieldNames: new[] { "text" }, outputFieldNames: new[] { "sparse" }));
 ```
 
 ```bash
@@ -547,8 +655,11 @@ To allow efficient searching, create an index on the sparse vector field:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -573,6 +684,22 @@ indexes.add(IndexParam.builder()
         .build());
 ```
 
+```go
+idx := index.NewAutoIndex(index.MetricType(entity.BM25))
+indexOption := milvusclient.NewCreateIndexOption("multilingual_documents", "sparse", idx)
+```
+
+```rust
+let index_params = vec![IndexParam::new()
+    .field_name("sparse")
+    .index_type(IndexType::AutoIndex)
+    .metric_type(MetricType::Bm25)];
+```
+
+```cpp
+milvus::IndexDesc index_vector("sparse", "", milvus::IndexType::AUTOINDEX, milvus::MetricType::BM25);
+```
+
 ```javascript
 const index_params = [{
     field_name: "sparse",
@@ -581,9 +708,12 @@ const index_params = [{
 }];
 ```
 
-```go
-idx := index.NewAutoIndex(index.MetricType(entity.BM25))
-indexOption := milvusclient.NewCreateIndexOption("multilingual_documents", "sparse", idx)
+```csharp
+// Configure index parameters: add index for the sparse vector field
+var indexParams = new[]
+{
+    new IndexParam("sparse", null, IndexType.AutoIndex, MetricType.Bm25)   // Must be BM25 for this feature
+};
 ```
 
 ```bash
@@ -613,8 +743,11 @@ This final creation step brings together all your previous configurations:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -633,23 +766,87 @@ client.create_collection(
     schema=schema,                         # Our multilingual schema
     index_params=index_params              # Our search index configuration
 )
+
+client.load_collection(COLLECTION_NAME)
 ```
 
 ```java
 client.dropCollection(DropCollectionReq.builder()
         .collectionName("multilingual_documents")
         .build());
-        
+
 CreateCollectionReq requestCreate = CreateCollectionReq.builder()
         .collectionName("multilingual_documents")
         .collectionSchema(collectionSchema)
         .indexParams(indexes)
         .build();
 client.createCollection(requestCreate);
+client.loadCollection(LoadCollectionReq.builder()
+        .collectionName("multilingual_documents")
+        .build());
+```
+
+```go
+err = client.DropCollection(ctx, milvusclient.NewDropCollectionOption("multilingual_documents"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+err = client.CreateCollection(ctx,
+    milvusclient.NewCreateCollectionOption("multilingual_documents", schema).
+        WithIndexOptions(indexOption))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.LoadCollection(ctx, milvusclient.NewLoadCollectionOption("multilingual_documents"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+```rust
+let _ = client.drop_collection(DropCollectionRequest::builder()
+    .collection_name("multilingual_documents").build()?).await;
+client.create_collection(CreateCollectionRequest::builder()
+    .collection_name("multilingual_documents")
+    .schema(schema)
+    .index_params(index_params)
+    .build()?).await?;
+client.load_collection(LoadCollectionRequest::builder()
+    .collection_name("multilingual_documents").build()?).await?;
+```
+
+```cpp
+status = client->DropCollection(milvus::DropCollectionRequest()
+                                    .WithCollectionName("multilingual_documents"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                        .WithCollectionName("multilingual_documents")
+                                        .AddIndex(std::move(index_vector))
+                                        .WithCollectionSchema(schema));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+status = client->LoadCollection(milvus::LoadCollectionRequest()
+                                    .WithCollectionName("multilingual_documents"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 const COLLECTION_NAME = "multilingual_documents";
+
+// Drop the existing collection if any, then create and load
+await client.dropCollection({ collection_name: COLLECTION_NAME });
 
 // Create the collection
 await client.createCollection({
@@ -659,31 +856,61 @@ await client.createCollection({
   functions: functions
 });
 
+// Load the collection so queries can run
+await client.loadCollection({ collection_name: COLLECTION_NAME });
 ```
 
-```go
-err = client.CreateCollection(ctx,
-    milvusclient.NewCreateCollectionOption("multilingual_documents", schema).
-        WithIndexOptions(indexOption))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Requests.Index;
+using Milvus.Client.V2.Types;
+using System.Collections.Generic;
+
+const string collectionName = "multilingual_documents";
+
+// Drop the existing collection if any, then create and load
+await client.DropCollectionAsync(new DropCollectionReq { CollectionName = collectionName });
+
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = collectionName,
+    Schema = schema,
+    Indexes = indexParams
+});
+
+await client.LoadCollectionAsync(new LoadCollectionReq { CollectionName = collectionName });
 ```
 
 ```bash
 # restful
 curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/drop" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--data '{
+  "collectionName": "multilingual_documents"
+}'
+
+curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 --data "{
   \"collectionName\": \"multilingual_documents\",
   \"schema\": $schema,
   \"indexParams\": $IndexParams
 }"
 
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--data '{
+  "collectionName": "multilingual_documents"
+}'
 ```
 
 At this point, Milvus creates an empty collection with multi-language analyzer support, ready to receive data.
@@ -695,8 +922,11 @@ When adding documents to your multi-language collection, each must include both 
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -727,7 +957,7 @@ documents = [
 result = client.insert(COLLECTION_NAME, documents)
 
 # Print results
-inserted = result["insert_count"]            
+inserted = result["insert_count"]
 print(f"Successfully inserted {inserted} documents")
 print("Documents by language: 2 English, 2 Chinese")
 
@@ -760,7 +990,61 @@ client.insert(InsertReq.builder()
         .build());
 ```
 
+```go
+column1 := column.NewColumnVarChar("text",
+    []string{
+        "Artificial intelligence is transforming technology",
+        "Machine learning models require large datasets",
+        "人工智能正在改变技术领域",
+        "机器学习模型需要大型数据集",
+    })
+column2 := column.NewColumnVarChar("language",
+    []string{"english", "en", "chinese", "cn"})
+
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("multilingual_documents").
+    WithColumns(column1, column2),
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle err
+}
+```
+
+```rust
+let documents = vec![
+    serde_json::json!({"text": "Artificial intelligence is transforming technology", "language": "english"}),
+    serde_json::json!({"text": "Machine learning models require large datasets", "language": "en"}),
+    serde_json::json!({"text": "人工智能正在改变技术领域", "language": "chinese"}),
+    serde_json::json!({"text": "机器学习模型需要大型数据集", "language": "cn"}),
+];
+let resp = client.insert(InsertRequest::builder()
+    .collection_name("multilingual_documents")
+    .rows(documents)
+    .build()?).await?;
+println!("inserted: {}", resp.insert_count());
+```
+
+```cpp
+std::vector<milvus::EntityRow> documents = {
+    {{"text", "Artificial intelligence is transforming technology"}, {"language", "english"}},
+    {{"text", "Machine learning models require large datasets"}, {"language", "en"}},
+    {{"text", "人工智能正在改变技术领域"}, {"language", "chinese"}},
+    {{"text", "机器学习模型需要大型数据集"}, {"language", "cn"}}
+};
+
+milvus::InsertResponse resp_insert;
+status = client->Insert(milvus::InsertRequest()
+                                .WithCollectionName("multilingual_documents")
+                                .WithRowsData(std::move(documents)),
+                            resp_insert);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 ```javascript
+const COLLECTION_NAME = "multilingual_documents";
+
 // Prepare multilingual documents
 const documents = [
   // English documents
@@ -790,34 +1074,31 @@ const result = await client.insert({
 });
 
 // Print results
-const inserted = result.insert_count;
+const inserted = result.insert_cnt;
 console.log(`Successfully inserted ${inserted} documents`);
 console.log("Documents by language: 2 English, 2 Chinese");
 
 // Expected output:
 // Successfully inserted 4 documents
 // Documents by language: 2 English, 2 Chinese
-
 ```
 
-```go
-column1 := column.NewColumnVarChar("text",
-    []string{
-        "Artificial intelligence is transforming technology",
-        "Machine learning models require large datasets",
-        "人工智能正在改变技术领域",
-        "机器学习模型需要大型数据集",
-    })
-column2 := column.NewColumnVarChar("language",
-    []string{"english", "en", "chinese", "cn"})
+```csharp
+// Prepare multilingual documents
+var documents = new List<IDictionary<string, object?>>
+{
+    new Dictionary<string, object?> { ["text"] = "Artificial intelligence is transforming technology", ["language"] = "english" },
+    new Dictionary<string, object?> { ["text"] = "Machine learning models require large datasets", ["language"] = "en" },
+    new Dictionary<string, object?> { ["text"] = "人工智能正在改变技术领域", ["language"] = "chinese" },
+    new Dictionary<string, object?> { ["text"] = "机器学习模型需要大型数据集", ["language"] = "cn" },
+};
 
-_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("multilingual_documents").
-    WithColumns(column1, column2),
-)
-if err != nil {
-    fmt.Println(err.Error())
-    // handle err
-}
+// Insert the documents
+var result = await client.InsertAsync(new InsertReq
+{
+    CollectionName = collectionName,
+    RowsData = documents
+});
 ```
 
 ```bash
@@ -826,7 +1107,6 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 --data '{
   "collectionName": "multilingual_documents",
   "data": [
@@ -870,7 +1150,7 @@ You don't need to provide the sparse vector directly; the BM25 function generate
 
 ### Use English analyzer
 
-When searching with multi-language analyzers, `search_params` contains crucial configuration: 
+When searching with multi-language analyzers, `search_params` contains crucial configuration:
 
 - `metric_type="BM25"` must match your index configuration.
 
@@ -881,8 +1161,11 @@ When searching with multi-language analyzers, `search_params` contains crucial c
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -910,8 +1193,7 @@ for i, hit in enumerate(english_results[0]):
     print(f"{i+1}. [{hit.score:.4f}] {hit.entity.get('text')} "
           f"(Language: {hit.entity.get('language')})")
 
-# Expected output:
-# === English Search Results ===
+# Expected output (English Search Results):
 # 1. [2.7881] Artificial intelligence is transforming technology (Language: english)
 ```
 
@@ -938,7 +1220,73 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 }
 ```
 
+```go
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "multilingual_documents", // collectionName
+    3,                        // limit
+    []entity.Vector{entity.Text("artificial intelligence")},
+).WithANNSField("sparse").
+    WithSearchParam("metric_type", "BM25").
+    WithSearchParam("analyzer_name", "english").
+    WithSearchParam("drop_ratio_search", "0").
+    WithOutputFields("text", "language"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    for i := 0; i < len(resultSet.Scores); i++ {
+        text, _ := resultSet.GetColumn("text").GetAsString(i)
+        lang, _ := resultSet.GetColumn("language").GetAsString(i)
+        fmt.Println("Score: ", resultSet.Scores[i], "Text: ", text, "Language:", lang)
+    }
+}
+```
+
+```rust
+let request = SearchRequest::builder()
+    .collection_name("multilingual_documents")
+    .vectors(SearchVectors::EmbeddedText(vec!["artificial intelligence".to_string()]))
+    .vector_field("sparse")
+    .limit(3)
+    .output_fields(vec!["text", "language"])
+    .metric_type(MetricType::Bm25)
+    .extra_params(HashMap::from([
+        ("analyzer_name".to_string(), "english".to_string()),
+        ("drop_ratio_search".to_string(), "0".to_string()),
+    ]))
+    .build()?;
+let resp = client.search(request).await?;
+for result in resp.results().iter() {
+    println!("score: {:?}", result.get_scores());
+}
+```
+
+```cpp
+milvus::SearchRequest request =
+    milvus::SearchRequest()
+        .WithCollectionName("multilingual_documents")
+        .AddEmbeddedText("artificial intelligence")
+        .WithAnnsField("sparse")
+        .WithLimit(3)
+        .AddExtraParam("metric_type", "BM25")
+        .AddExtraParam("analyzer_name", "english")
+        .AddExtraParam("drop_ratio_search", "0")
+        .AddOutputField("text")
+        .AddOutputField("language")
+        .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG);
+
+milvus::SearchResponse response;
+status = client->Search(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 ```javascript
+const COLLECTION_NAME = "multilingual_documents";
+
 // Execute the search
 const english_results = await client.search({
   collection_name: COLLECTION_NAME,
@@ -958,38 +1306,31 @@ const english_results = await client.search({
 console.log("\n=== English Search Results ===");
 english_results.results.forEach((hit, i) => {
   console.log(
-    `${i + 1}. [${hit.score.toFixed(4)}] ${hit.entity.text} ` +
-      `(Language: ${hit.entity.language})`
+    `${i + 1}. [${hit.score.toFixed(4)}] ${hit.text} ` +
+      `(Language: ${hit.language})`
   );
 });
-
 ```
 
-```go
-annSearchParams := index.NewCustomAnnParam()
-annSearchParams.WithExtraParam("metric_type", "BM25")
-annSearchParams.WithExtraParam("analyzer_name", "english")
-annSearchParams.WithExtraParam("drop_ratio_search", 0)
+```csharp
+// Configure search parameters
+var searchParams = new SearchParameters
+{
+    OutputFields = { "text", "language" },
+    DropRatioSearch = 0,                     // Keep all terms in search (tweak as needed)
+    AnalyzerName = "english"                 // Analyzer that matches the query language
+};
 
-resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(
-    "multilingual_documents", // collectionName
-    3,                        // limit
-    []entity.Vector{entity.Text("artificial intelligence")},
-).WithANNSField("sparse").
-    WithAnnParam(annSearchParams).
-    WithOutputFields("text", "language"))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-
-for _, resultSet := range resultSets {
-    for i := 0; i < len(resultSet.Scores); i++ {
-        text, _ := resultSet.GetColumn("text").GetAsString(i)
-        lang, _ := resultSet.GetColumn("language").GetAsString(i)
-        fmt.Println("Score: ", resultSet.Scores[i], "Text: ", text, "Language:", lang)
-    }
-}
+// Execute the search
+var englishResults = await client.SearchAsync(new SearchReq
+{
+    CollectionName = collectionName,             // Collection to search
+    VectorFieldName = "sparse",                  // Field to search against
+    Texts = new[] { "artificial intelligence" }, // Query text
+    MetricType = MetricType.Bm25,                // Must match index configuration
+    Limit = 3,                                   // Max results to return
+    Parameters = searchParams
+});
 ```
 
 ```bash
@@ -998,7 +1339,6 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 --data '{
   "collectionName": "multilingual_documents",
   "data": ["artificial intelligence"],
@@ -1007,10 +1347,10 @@ curl --request POST \
   "searchParams": {
     "metric_type": "BM25",
     "analyzer_name": "english",
-    "drop_ratio_search": "0"  
+    "drop_ratio_search": "0"
   },
   "outputFields": ["text", "language"],
-  "consistencyLevel": "Bounded"
+  "consistencyLevel": "Strong"
 }'
 ```
 
@@ -1021,8 +1361,11 @@ This example demonstrates switching to the Chinese analyzer (using its alias `"c
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -1045,8 +1388,7 @@ for i, hit in enumerate(chinese_results[0]):
     print(f"{i+1}. [{hit.score:.4f}] {hit.entity.get('text')} "
           f"(Language: {hit.entity.get('language')})")
 
-# Expected output:
-# === Chinese Search Results ===
+# Expected output (Chinese Search Results):
 # 1. [3.3814] 人工智能正在改变技术领域 (Language: chinese)
 ```
 
@@ -1070,7 +1412,73 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 }
 ```
 
+```go
+resultSets, err = client.Search(ctx, milvusclient.NewSearchOption(
+    "multilingual_documents", // collectionName
+    3,                        // limit
+    []entity.Vector{entity.Text("人工智能")},
+).WithANNSField("sparse").
+    WithSearchParam("metric_type", "BM25").
+    WithSearchParam("analyzer_name", "cn").
+    WithSearchParam("drop_ratio_search", "0").
+    WithOutputFields("text", "language"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+for _, resultSet := range resultSets {
+    for i := 0; i < len(resultSet.Scores); i++ {
+        text, _ := resultSet.GetColumn("text").GetAsString(i)
+        lang, _ := resultSet.GetColumn("language").GetAsString(i)
+        fmt.Println("Score: ", resultSet.Scores[i], "Text: ", text, "Language:", lang)
+    }
+}
+```
+
+```rust
+let request = SearchRequest::builder()
+    .collection_name("multilingual_documents")
+    .vectors(SearchVectors::EmbeddedText(vec!["人工智能".to_string()]))
+    .vector_field("sparse")
+    .limit(3)
+    .output_fields(vec!["text", "language"])
+    .metric_type(MetricType::Bm25)
+    .extra_params(HashMap::from([
+        ("analyzer_name".to_string(), "cn".to_string()),
+        ("drop_ratio_search".to_string(), "0".to_string()),
+    ]))
+    .build()?;
+let resp = client.search(request).await?;
+for result in resp.results().iter() {
+    println!("score: {:?}", result.get_scores());
+}
+```
+
+```cpp
+milvus::SearchRequest request_cn =
+    milvus::SearchRequest()
+        .WithCollectionName("multilingual_documents")
+        .AddEmbeddedText("人工智能")
+        .WithAnnsField("sparse")
+        .WithLimit(3)
+        .AddExtraParam("metric_type", "BM25")
+        .AddExtraParam("analyzer_name", "cn")
+        .AddExtraParam("drop_ratio_search", "0")
+        .AddOutputField("text")
+        .AddOutputField("language")
+        .WithConsistencyLevel(milvus::ConsistencyLevel::STRONG);
+
+milvus::SearchResponse response_cn;
+status = client->Search(request_cn, response_cn);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
 ```javascript
+const COLLECTION_NAME = "multilingual_documents";
+
 // Execute the search
 const cn_results = await client.search({
   collection_name: COLLECTION_NAME,
@@ -1090,36 +1498,25 @@ const cn_results = await client.search({
 console.log("\n=== Chinese Search Results ===");
 cn_results.results.forEach((hit, i) => {
   console.log(
-    `${i + 1}. [${hit.score.toFixed(4)}] ${hit.entity.text} ` +
-      `(Language: ${hit.entity.language})`
+    `${i + 1}. [${hit.score.toFixed(4)}] ${hit.text} ` +
+      `(Language: ${hit.language})`
   );
 });
-
 ```
 
-```go
-annSearchParams.WithExtraParam("analyzer_name", "cn")
+```csharp
+searchParams.AnalyzerName = "cn";
 
-resultSets, err = client.Search(ctx, milvusclient.NewSearchOption(
-    "multilingual_documents", // collectionName
-    3,                        // limit
-    []entity.Vector{entity.Text("人工智能")},
-).WithANNSField("sparse").
-    WithAnnParam(annSearchParams).
-    WithOutputFields("text", "language"))
-if err != nil {
-    fmt.Println(err.Error())
-    // handle error
-}
-
-for _, resultSet := range resultSets {
-    for i := 0; i < len(resultSet.Scores); i++ {
-        text, _ := resultSet.GetColumn("text").GetAsString(i)
-        lang, _ := resultSet.GetColumn("language").GetAsString(i)
-        fmt.Println("Score: ", resultSet.Scores[i], "Text: ", text, "Language:", lang)
-    }
-}
-
+// Execute the search
+var chineseResults = await client.SearchAsync(new SearchReq
+{
+    CollectionName = collectionName,     // Collection to search
+    VectorFieldName = "sparse",          // Field to search against
+    Texts = new[] { "人工智能" },        // Query text
+    MetricType = MetricType.Bm25,        // Must match index configuration
+    Limit = 3,                           // Max results to return
+    Parameters = searchParams
+});
 ```
 
 ```bash
@@ -1128,16 +1525,17 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 --data '{
   "collectionName": "multilingual_documents",
   "data": ["人工智能"],
   "annsField": "sparse",
   "limit": 3,
   "searchParams": {
-    "analyzer_name": "cn"
+    "metric_type": "BM25",
+    "analyzer_name": "cn",
+    "drop_ratio_search": "0"
   },
   "outputFields": ["text", "language"],
-  "consistencyLevel": "Bounded"
+  "consistencyLevel": "Strong"
 }'
 ```

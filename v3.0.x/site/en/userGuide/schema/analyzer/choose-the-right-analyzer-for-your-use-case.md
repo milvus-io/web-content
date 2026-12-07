@@ -14,7 +14,7 @@ This guide focuses on practical decision-making for analyzer selection. For tech
 
 ## Understand analyzers in 2 minutes
 
-In Milvus, an analyzer processes the text stored in this field to make it searchable for features like [full text search](full-text-search.md) (BM25), [phrase match](phrase-match.md), or [text match](keyword-match.md). Think of it as a text processor that transforms your raw content into searchable tokens. 
+In Milvus, an analyzer processes the text stored in this field to make it searchable for features like [full text search](full-text-search.md) (BM25), [phrase match](phrase-match.md), or [text match](keyword-match.md). Think of it as a text processor that transforms your raw content into searchable tokens.
 
 An analyzer works in a simple, two-stage pipeline:
 
@@ -27,7 +27,7 @@ An analyzer works in a simple, two-stage pipeline:
 **Example**:
 
 ```plaintext
-Input: "Hello World!" 
+Input: "Hello World!"
        1. Tokenization → ["Hello", "World", "!"]
        2. Lowercase & Punctuation Filtering → ["hello", "world"]
 ```
@@ -209,6 +209,17 @@ Built-in analyzers are pre-configured solutions for common languages. They are t
 
 To use a built-in analyzer, simply specify its type in the `analyzer_params` when defining your field schema.
 
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
 ```python
 # Using built-in English analyzer
 analyzer_params = {
@@ -224,6 +235,85 @@ schema.add_field(
     # highlight-next-line
     analyzer_params=analyzer_params,
 )
+```
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("type", "english");
+
+schema.addField(AddFieldReq.builder()
+        .fieldName("text")
+        .dataType(DataType.VarChar)
+        .maxLength(200)
+        .enableAnalyzer(true)
+        .analyzerParams(analyzerParams)
+        .build());
+```
+
+```go
+analyzerParams := map[string]any{"type": "english"}
+
+schema.WithField(entity.NewField().
+    WithName("text").
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(200).
+    WithEnableAnalyzer(true).
+    WithAnalyzerParams(analyzerParams))
+```
+
+```rust
+let analyzer_params = serde_json::json!({"type": "english"});
+let schema = CollectionSchema::new().add_field(FieldSchema::new()
+    .name("text")
+    .data_type(DataType::VarChar)
+    .max_length(200)
+    .enable_analyzer(true)
+    .analyzer_params(analyzer_params));
+```
+
+```cpp
+nlohmann::json analyzer_params = {{"type", "english"}};
+schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR)
+                     .WithMaxLength(200)
+                     .EnableAnalyzer(true)
+                     .WithAnalyzerParams(analyzer_params));
+```
+
+```javascript
+const analyzer_params = { type: "english" };
+
+const schema = [
+  {
+    name: "text",
+    data_type: DataType.VarChar,
+    max_length: 200,
+    enable_analyzer: true,
+    analyzer_params,
+  },
+];
+```
+
+```csharp
+// Using built-in English analyzer
+Dictionary<string, object> analyzerParams = new()
+{
+    ["type"] = "english"
+};
+
+// Applying analyzer config to target VARCHAR field in your collection schema
+schema.Fields.Add(FieldSchema.CreateVarchar("text", 200, enableAnalyzer: true, analyzerParams: analyzerParams));
+```
+
+```bash
+export textField='{
+  "fieldName": "text",
+  "dataType": "VarChar",
+  "elementTypeParams": {
+    "max_length": 200,
+    "enable_analyzer": true,
+    "analyzer_params": "{\"type\":\"english\"}"
+  }
+}'
 ```
 
 <div class="alert note">
@@ -504,6 +594,17 @@ These filters handle specific language characteristics:
 
 To create your custom analyzer, you define the tokenizer and a list of filters in the `analyzer_params` dictionary. The filters are applied in the order they are listed.
 
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
 ```python
 # Example: A custom analyzer for technical content
 analyzer_params = {
@@ -522,9 +623,113 @@ schema.add_field(
 )
 ```
 
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", "whitespace");
+analyzerParams.put("filter", Arrays.asList("lowercase", "alphanumonly"));
+
+schema.addField(AddFieldReq.builder()
+        .fieldName("text")
+        .dataType(DataType.VarChar)
+        .maxLength(200)
+        .enableAnalyzer(true)
+        .analyzerParams(analyzerParams)
+        .build());
+```
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": "whitespace",
+    "filter": []any{"lowercase", "alphanumonly"},
+}
+
+schema.WithField(entity.NewField().
+    WithName("text").
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(200).
+    WithEnableAnalyzer(true).
+    WithAnalyzerParams(analyzerParams))
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": "whitespace",
+    "filter": ["lowercase", "alphanumonly"]
+});
+let schema = CollectionSchema::new().add_field(FieldSchema::new()
+    .name("text")
+    .data_type(DataType::VarChar)
+    .max_length(200)
+    .enable_analyzer(true)
+    .analyzer_params(analyzer_params));
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", "whitespace"},
+    {"filter", {"lowercase", "alphanumonly"}}
+};
+schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR)
+                     .WithMaxLength(200)
+                     .EnableAnalyzer(true)
+                     .WithAnalyzerParams(analyzer_params));
+```
+
+```javascript
+const analyzer_params = {
+  tokenizer: "whitespace",
+  filter: ["lowercase", "alphanumonly"],
+};
+
+const schema = [
+  {
+    name: "text",
+    data_type: DataType.VarChar,
+    max_length: 200,
+    enable_analyzer: true,
+    analyzer_params,
+  },
+];
+```
+
+```csharp
+// Example: A custom analyzer for technical content
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = "whitespace",
+    ["filter"] = new List<object> { "lowercase", "alphanumonly" }
+};
+
+// Applying analyzer config to target VARCHAR field in your collection schema
+schema.Fields.Add(FieldSchema.CreateVarchar("text", 200, enableAnalyzer: true, analyzerParams: analyzerParams));
+```
+
+```bash
+export textField='{
+  "fieldName": "text",
+  "dataType": "VarChar",
+  "elementTypeParams": {
+    "max_length": 200,
+    "enable_analyzer": true,
+    "analyzer_params": "{\"tokenizer\":\"whitespace\",\"filter\":[\"lowercase\",\"alphanumonly\"]}"
+  }
+}'
+```
+
 ### Final: Test with `run_analyzer`
 
 Always validate your configuration before applying to a collection:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
 
 ```python
 # Sample text to analyze
@@ -533,6 +738,142 @@ sample_text = "The Milvus vector database is built for scale!"
 # Run analyzer with the defined configuration
 result = client.run_analyzer(sample_text, analyzer_params)
 print("Analyzer output:", result)
+```
+
+```java
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Arrays;
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.service.vector.request.RunAnalyzerReq;
+import io.milvus.v2.service.vector.response.RunAnalyzerResp;
+import java.util.ArrayList;
+import java.util.List;
+
+ConnectConfig config = ConnectConfig.builder().uri("http://localhost:19530").token("root:Milvus").build();
+MilvusClientV2 client = new MilvusClientV2(config);
+
+List<String> texts = new ArrayList<>();
+texts.add("The Milvus vector database is built for scale!");
+RunAnalyzerResp resp = client.runAnalyzer(RunAnalyzerReq.builder()
+        .texts(texts)
+        .analyzerParams(analyzerParams)
+        .build());
+System.out.println(resp.getResults());
+```
+
+```go
+import (
+    "context"
+    "encoding/json"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "http://localhost:19530",
+    APIKey:  "root:Milvus",
+})
+if err != nil {
+    fmt.Println(err.Error())
+}
+
+bs, _ := json.Marshal(analyzerParams)
+texts := []string{"The Milvus vector database is built for scale!"}
+option := milvusclient.NewRunAnalyzerOption(texts...).
+    WithAnalyzerParamsStr(string(bs))
+result, err := client.RunAnalyzer(ctx, option)
+if err != nil {
+    fmt.Println(err.Error())
+}
+
+for _, r := range result {
+    for _, token := range r.Tokens {
+        fmt.Println("Analyzer output:", token.Text)
+    }
+}
+```
+
+```rust
+use milvus::v2::prelude::*;
+use serde_json::json;
+
+    let resp = client.run_analyzer(RunAnalyzerRequest::builder()
+        .texts(vec!["The Milvus vector database is built for scale!"])
+        .analyzer_params(analyzer_params)
+        .build()?).await?;
+    println!("{:?}", resp.results());
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+
+milvus::RunAnalyzerRequest request;
+request.WithAnalyzerParams(analyzer_params);
+request.AddText("The Milvus vector database is built for scale!");
+
+milvus::RunAnalyzerResponse response;
+status = client->RunAnalyzer(request, response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+```
+
+```javascript
+import { DataType, MilvusClient } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({ address: "http://localhost:19530", token: "root:Milvus" });
+
+const result = await client.runAnalyzer({
+  text: "The Milvus vector database is built for scale!",
+  analyzer_params,
+});
+console.log(result.results);
+```
+
+```csharp
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Utility;
+using Milvus.Client.V2.Responses.Utility;
+using System.Collections.Generic;
+
+MilvusClientV2 client = new(new ConnectConfig
+{
+    Uri = "http://localhost:19530",
+    Username = "root",
+    Password = "Milvus"
+});
+
+// Sample text to analyze
+string sampleText = "The Milvus vector database is built for scale!";
+
+// Run analyzer with the defined configuration
+RunAnalyzerResp result = await client.RunAnalyzerAsync(new RunAnalyzerReq
+{
+    AnalyzerParams = analyzerParams,
+    Texts = [sampleText]
+});
+
+Console.WriteLine("Analyzer output: " + string.Join(", ", result.Results.SelectMany(r => r.Tokens).Select(t => t.Token)));
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+--data '{
+  "text": ["The Milvus vector database is built for scale!"],
+  "analyzerParams": "{\"type\": \"english\"}"
+}'
 ```
 
 Common issues to check:
@@ -564,7 +905,7 @@ Use a `standard` tokenizer with lowercase conversion, language-specific stemming
 analyzer_params = {
     "tokenizer": "standard",
     "filter": [
-        "lowercase", 
+        "lowercase",
         "asciifolding",  # Handle accent marks
         {
             "type": "stemmer",
@@ -688,11 +1029,71 @@ When working with content that spans multiple languages or uses scripts unpredic
 
 **Basic multilingual configuration (no stemming)**:
 
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
 ```python
 analyzer_params = {
     "tokenizer": "icu",
     "filter": ["lowercase", "asciifolding"]
 }
+```
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+analyzerParams.put("tokenizer", "icu");
+analyzerParams.put("filter", Arrays.asList("lowercase", "asciifolding"));
+```
+
+```go
+analyzerParams := map[string]any{
+    "tokenizer": "icu",
+    "filter": []any{"lowercase", "asciifolding"},
+}
+```
+
+```rust
+let analyzer_params = serde_json::json!({
+    "tokenizer": "icu",
+    "filter": ["lowercase", "asciifolding"]
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", "icu"},
+    {"filter", {"lowercase", "asciifolding"}}
+};
+```
+
+```javascript
+const analyzer_params = {
+  tokenizer: "icu",
+  filter: ["lowercase", "asciifolding"],
+};
+```
+
+```csharp
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = "icu",
+    ["filter"] = new List<object> { "lowercase", "asciifolding" }
+};
+```
+
+```bash
+export analyzerParams='{
+  "tokenizer": "icu",
+  "filter": ["lowercase", "asciifolding"]
+}'
 ```
 
 **Advanced multilingual processing**:
@@ -702,6 +1103,7 @@ For better control over token behavior across different languages:
 - Use a **multi-language analyzer** configuration. For details, refer to [Multi-language Analyzers](multi-language-analyzers.md).
 
 - Implement a **language identifier** on your content. For details, refer to [Language Identifier](language-identifier.md).
+
 
 ## Integrate with text retrieval features
 
@@ -718,3 +1120,4 @@ After selecting your analyzer, you can integrate it with text retrieval features
 - **Phrase match**
 
     Phrase match requires consistent tokenization across multi-word expressions to maintain phrase boundaries and meaning. For implementation details, refer to [Phrase Match](phrase-match.md).
+
