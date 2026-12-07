@@ -18,7 +18,7 @@ The data model design of a search system involves analyzing business needs and a
 
 ### Analyzing Business Needs
 
-Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods. 
+Effectively addressing business needs begins with analyzing the types of queries users will perform and determining the most suitable search methods.
 
 - **User Queries:** Identify the types of queries users are expected to perform. This helps ensure your schema supports real-world use cases and optimizes search performance. These may include:
 
@@ -185,13 +185,16 @@ To begin, we need to create an empty schema. This step establishes a foundationa
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient
+from pymilvus import MilvusClient, DataType, Function, FunctionType
 
 schema = MilvusClient.create_schema()
 ```
@@ -200,10 +203,16 @@ schema = MilvusClient.create_schema()
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.AddFieldReq;
+import io.milvus.common.clientenum.FunctionType;
+import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
+import java.util.*;
 
-// 1. Connect to Milvus server
+// 1. Connect to the Milvus server
 ConnectConfig connectConfig = ConnectConfig.builder()
         .uri("http://localhost:19530")
+        .token("root:Milvus")
         .build();
 
 MilvusClientV2 client = new MilvusClientV2(connectConfig);
@@ -212,16 +221,45 @@ MilvusClientV2 client = new MilvusClientV2(connectConfig);
 CreateCollectionReq.CollectionSchema schema = client.createSchema();
 ```
 
+```go
+import (
+    "github.com/milvus-io/milvus/client/v3/entity"
+)
+
+schema := entity.NewSchema()
+```
+
+```rust
+use milvus::v2::prelude::*;
+
+let schema = CollectionSchema::new();
+```
+
+```cpp
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+
+milvus::ConnectParam connect_param{"http://localhost:19530", "root:Milvus"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
+```
+
 ```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { MilvusClient, DataType, FunctionType } from "@zilliz/milvus2-sdk-node";
 
 //Skip this step using JavaScript
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/entity"
+```csharp
+using Milvus.Client.V2.Types;
 
-schema := entity.NewSchema()
+CollectionSchema schema = new();
 ```
 
 ```bash
@@ -235,14 +273,15 @@ Once the schema is created, the next step is to specify the fields that will com
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import DataType
-
 schema.add_field(field_name="article_id", datatype=DataType.INT64, is_primary=True, auto_id=True, description="article id")
 schema.add_field(field_name="title", datatype=DataType.VARCHAR, enable_analyzer=True, enable_match=True, max_length=200, description="article title")
 schema.add_field(field_name="timestamp", datatype=DataType.INT32, description="publish date")
@@ -252,9 +291,6 @@ schema.add_field(field_name="text_sparse_vector", datatype=DataType.SPARSE_FLOAT
 ```
 
 ```java
-import io.milvus.v2.common.DataType;
-import io.milvus.v2.service.collection.request.AddFieldReq;
-
 schema.addField(AddFieldReq.builder()
         .fieldName("article_id")
         .dataType(DataType.Int64)
@@ -271,7 +307,7 @@ schema.addField(AddFieldReq.builder()
 schema.addField(AddFieldReq.builder()
         .fieldName("timestamp")
         .dataType(DataType.Int32)
-        .build())
+        .build());
 schema.addField(AddFieldReq.builder()
         .fieldName("text")
         .dataType(DataType.VarChar)
@@ -287,43 +323,6 @@ schema.addField(AddFieldReq.builder()
         .fieldName("text_sparse_vector")
         .dataType(DataType.SparseFloatVector)
         .build());
-```
-
-```javascript
-const fields = [
-    {
-        name: "article_id",
-        data_type: DataType.Int64,
-        is_primary_key: true,
-        auto_id: true
-    },
-    {
-        name: "title",
-        data_type: DataType.VarChar,
-        max_length: 200,
-        enable_analyzer: true,
-        enable_match: true
-    },
-    {
-        name: "timestamp",
-        data_type: DataType.Int32
-    },
-    {
-        name: "text",
-        data_type: DataType.VarChar,
-        max_length: 2000,
-        enable_analyzer: true
-    },
-    {
-        name: "text_dense_vector",
-        data_type: DataType.FloatVector,
-        dim: 768
-    },
-    {
-        name: "text_sparse_vector",
-        data_type: DataType.SparseFloatVector
-    }
-]
 ```
 
 ```go
@@ -360,6 +359,99 @@ schema.WithField(entity.NewField().
     WithDataType(entity.FieldTypeSparseVector).
     WithDescription("text sparse vector"),
 )
+```
+
+```rust
+let schema = schema
+    .add_field(FieldSchema::new()
+        .name("article_id")
+        .data_type(DataType::Int64)
+        .primary_key(true)
+        .auto_id(true)
+        .description("article id"))
+    .add_field(FieldSchema::new()
+        .name("title")
+        .data_type(DataType::VarChar)
+        .max_length(200)
+        .enable_analyzer(true)
+        .enable_match(true)
+        .description("article title"))
+    .add_field(FieldSchema::new()
+        .name("timestamp")
+        .data_type(DataType::Int32)
+        .description("publish date"))
+    .add_field(FieldSchema::new()
+        .name("text")
+        .data_type(DataType::VarChar)
+        .max_length(2000)
+        .enable_analyzer(true)
+        .description("article text content"))
+    .add_field(FieldSchema::new()
+        .name("text_dense_vector")
+        .data_type(DataType::FloatVector)
+        .dimension(768)
+        .description("text dense vector"))
+    .add_field(FieldSchema::new()
+        .name("text_sparse_vector")
+        .data_type(DataType::SparseFloatVector)
+        .description("text sparse vector"));
+```
+
+```cpp
+schema->AddField({"article_id", milvus::DataType::INT64, "", true, true});
+schema->AddField(milvus::FieldSchema("title", milvus::DataType::VARCHAR)
+                    .WithMaxLength(200).EnableAnalyzer(true).EnableMatch(true));
+schema->AddField(milvus::FieldSchema("timestamp", milvus::DataType::INT32));
+schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR)
+                    .WithMaxLength(2000).EnableAnalyzer(true));
+schema->AddField(milvus::FieldSchema("text_dense_vector", milvus::DataType::FLOAT_VECTOR).WithDimension(768));
+schema->AddField(milvus::FieldSchema("text_sparse_vector", milvus::DataType::SPARSE_FLOAT_VECTOR));
+```
+
+```javascript
+const fields = [
+    {
+        name: "article_id",
+        data_type: DataType.Int64,
+        is_primary_key: true,
+        autoID: true
+    },
+    {
+        name: "title",
+        data_type: DataType.VarChar,
+        max_length: 200,
+        enable_analyzer: true,
+        enable_match: true
+    },
+    {
+        name: "timestamp",
+        data_type: DataType.Int32
+    },
+    {
+        name: "text",
+        data_type: DataType.VarChar,
+        max_length: 2000,
+        enable_analyzer: true
+    },
+    {
+        name: "text_dense_vector",
+        data_type: DataType.FloatVector,
+        dim: 768
+    },
+    {
+        name: "text_sparse_vector",
+        data_type: DataType.SparseFloatVector
+    }
+]
+```
+
+```csharp
+schema.Fields.Add(new FieldSchema("article_id", DataType.Int64, isPrimaryKey: true, autoId: true, description: "article id"));
+schema.Fields.Add(FieldSchema.CreateVarchar("title", 200, description: "article title", enableAnalyzer: true, enableMatch: true));
+schema.Fields.Add(new FieldSchema("timestamp", DataType.Int32, description: "publish date"));
+schema.Fields.Add(FieldSchema.CreateVarchar("text", 2000, description: "article text content", enableAnalyzer: true));
+schema.Fields.Add(new FieldSchema("text_dense_vector", DataType.FloatVector, description: "text dense vector") { Dimension = 768 });
+schema.Fields.Add(new FieldSchema("text_sparse_vector", DataType.SparseFloatVector, description: "text sparse vector"));
 ```
 
 ```bash
@@ -399,7 +491,7 @@ export fields='[
     },
     {
        "fieldName": "text_sparse_vector",
-       "dataType": "SparseFloatVector",
+       "dataType": "SparseFloatVector"
     }
 ]'
 
@@ -424,14 +516,15 @@ To enhance data querying capabilities, functions can be incorporated into the sc
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import Function, FunctionType
-
 bm25_function = Function(
     name="text_bm25",
     input_field_names=["text"],
@@ -443,32 +536,12 @@ schema.add_function(bm25_function)
 ```
 
 ```java
-import io.milvus.common.clientenum.FunctionType;
-import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
-
-import java.util.*;
-
 schema.addFunction(Function.builder()
         .functionType(FunctionType.BM25)
         .name("text_bm25")
         .inputFieldNames(Collections.singletonList("text"))
         .outputFieldNames(Collections.singletonList("text_sparse_vector"))
         .build());
-```
-
-```javascript
-import FunctionType from "@zilliz/milvus2-sdk-node";
-
-const functions = [
-    {
-      name: 'text_bm25',
-      description: 'bm25 function',
-      type: FunctionType.BM25,
-      input_field_names: ['text'],
-      output_field_names: ['text_sparse_vector'],
-      params: {},
-    },
-]；
 ```
 
 ```go
@@ -478,6 +551,45 @@ function := entity.NewFunction().
     WithOutputFields("text_sparse_vector").
     WithType(entity.FunctionTypeBM25)
 schema.WithFunction(function)
+```
+
+```rust
+let schema = schema.add_function(
+    Function::new()
+        .name("text_bm25")
+        .function_type(FunctionType::Bm25)
+        .input_fields(["text"])
+        .output_fields(["text_sparse_vector"]),
+);
+```
+
+```cpp
+milvus::FunctionPtr function = std::make_shared<milvus::Function>("text_bm25", milvus::FunctionType::BM25);
+function->AddInputFieldName("text");
+function->AddOutputFieldName("text_sparse_vector");
+schema->AddFunction(function);
+```
+
+```javascript
+const functions = [
+    {
+      name: 'text_bm25',
+      description: 'bm25 function',
+      type: FunctionType.BM25,
+      input_field_names: ['text'],
+      output_field_names: ['text_sparse_vector'],
+      params: {},
+    },
+];
+```
+
+```csharp
+var bm25Function = new Function(
+    "text_bm25",
+    FunctionType.Bm25,
+    inputFieldNames: new[] { "text" },
+    outputFieldNames: new[] { "text_sparse_vector" });
+schema.Functions.Add(bm25Function);
 ```
 
 ```bash
@@ -493,7 +605,7 @@ export myFunctions='[
 
 export schema="{
     \"autoID\": true,
-    \"fields\": $fields
+    \"fields\": $fields,
     \"functions\": $myFunctions
 }"
 ```

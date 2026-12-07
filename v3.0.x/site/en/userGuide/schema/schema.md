@@ -1,284 +1,396 @@
 ---
 id: schema.md
 title: Schema Explained
-summary: A schema defines the data structure of a collection. Before creating a collection, you need to work out a design of its schema. This page helps you understand the collection schema and design an example schema on your own.​
+summary: A schema defines the data structure of a collection. Before creating a collection, you need to work out a design of its schema. This page helps you understand the collection schema and design an example schema on your own.
 ---
 
-# Schema Explained​
+# Schema Explained
 
-A schema defines the data structure of a collection. Before creating a collection, you need to work out a design of its schema. This page helps you understand the collection schema and design an example schema on your own.​
+A schema defines the data structure of a collection. Before creating a collection, you need to work out a design of its schema. This page helps you understand the collection schema and design an example schema on your own.
 
-## Overview​
+## Overview
 
-In Milvus, a collection schema assembles a table in a relational database, which defines how Milvus organizes data in the collection. ​
+In Milvus, a collection schema assembles a table in a relational database, which defines how Milvus organizes data in the collection.
 
-A well-designed schema is essential as it abstracts the data model and decides if you can achieve the business objectives through a search. Furthermore, since every row of data inserted into the collection must follow the schema, it helps maintain data consistency and long-term quality. From a technical perspective, a well-defined schema leads to well-organized column data storage and a cleaner index structure, boosting search performance.​
+A well-designed schema is essential as it abstracts the data model and decides if you can achieve the business objectives through a search. Furthermore, since every row of data inserted into the collection must follow the schema, it helps maintain data consistency and long-term quality. From a technical perspective, a well-defined schema leads to well-organized column data storage and a cleaner index structure, boosting search performance.
 
-A collection schema has a primary key, a maximum of four vector fields, and several scalar fields. The following diagram illustrates how to map an article to a list of schema fields.​
+A collection schema has a primary key, a maximum of four vector fields, and several scalar fields. The following diagram illustrates how to map an article to a list of schema fields.
+
 
 ![Schema design](https://milvus-docs.s3.us-west-2.amazonaws.com/assets/schema-explained.png)
 
-The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. For instance, searching a piece of text must be "indexed" by converting the literal string into a vector through "embedding" and enabling vector search. Beyond this essential requirement, storing other properties such as publication timestamp and author may be necessary. This metadata allows for semantic searches to be refined through filtering, returning only texts published after a specific date or by a particular author. You can also retrieve these scalars with the main text to render the search result in the application. Each should be assigned a unique identifier to organize these text pieces, expressed as an integer or string. These elements are essential for achieving sophisticated search logic.​
 
-Refer to [Schema Design Hands-On](schema-hands-on.md) to figure out how to make a well-designed schema.​
+The data model design of a search system involves analyzing business needs and abstracting information into a schema-expressed data model. For instance, searching a piece of text must be "indexed" by converting the literal string into a vector through "embedding" and enabling vector search. Beyond this essential requirement, storing other properties such as publication timestamp and author may be necessary. This metadata allows for semantic searches to be refined through filtering, returning only texts published after a specific date or by a particular author. You can also retrieve these scalars with the main text to render the search result in the application. Each should be assigned a unique identifier to organize these text pieces, expressed as an integer or string. These elements are essential for achieving sophisticated search logic.
 
-## Create Schema​
+Refer to [Schema Design Hands-On](schema-hands-on.md) to figure out how to make a well-designed schema.
 
-The following code snippet demonstrates how to create a schema.​
+## Create Schema
+
+The following code snippet demonstrates how to create a schema.
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient, DataType​
-​
-schema = MilvusClient.create_schema()​
+from pymilvus import MilvusClient, DataType
 
+schema = MilvusClient.create_schema()
 ```
 
 ```java
-import io.milvus.v2.service.collection.request.CreateCollectionReq;​
-​
-CreateCollectionReq.CollectionSchema schema = client.createSchema();​
+import io.milvus.v2.client.MilvusClientV2;
+import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.v2.common.DataType;
+import io.milvus.v2.service.collection.request.AddFieldReq;
 
+CreateCollectionReq.CollectionSchema schema = MilvusClientV2.CreateSchema();
+```
+
+```go
+import "github.com/milvus-io/milvus/client/v3/entity"
+
+schema := entity.NewSchema()
+```
+
+```rust
+use milvus::v2::prelude::*;
+
+let mut schema = CollectionSchema::new();
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+
+milvus::CollectionSchemaPtr schema = std::make_shared<milvus::CollectionSchema>();
 ```
 
 ```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";​
-​
-const schema = []​
+import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
+import { DataType } from "@zilliz/milvus2-sdk-node";
 
+const schema = []
 ```
 
-```curl
-export schema='{​
-    "fields": []​
-}'​
+```csharp
+using Milvus.Client.V2.Types;
 
+CollectionSchema schema = new();
 ```
 
-## Add Primary Field​
+```bash
+export schema='{
+    "fields": []
+}'
+```
 
-The primary field in a collection uniquely identifies an entity. It only accepts **Int64** or **VARCHAR** values. The following code snippets demonstrate how to add the primary field.​
+## Add Primary Field
+
+The primary field in a collection uniquely identifies an entity. It only accepts **Int64** or **VARCHAR** values. The following code snippets demonstrate how to add the primary field.
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_id",​
-    datatype=DataType.INT64,​
-    # highlight-start​
-    is_primary=True,​
-    auto_id=False,​
-    # highlight-end​
-)​
-
+schema.add_field(
+    field_name="my_id",
+    datatype=DataType.INT64,
+    # highlight-start
+    is_primary=True,
+    auto_id=False,
+    # highlight-end
+)
 ```
 
 ```java
-import io.milvus.v2.common.DataType;​
-import io.milvus.v2.service.collection.request.AddFieldReq; ​
-​
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_id")​
-        .dataType(DataType.Int64)​
-        // highlight-start​
-        .isPrimaryKey(true)​
-        .autoID(false)​
-        // highlight-end​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_id")
+        .dataType(DataType.Int64)
+        // highlight-start
+        .isPrimaryKey(true)
+        .autoID(false)
+        // highlight-end
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_id").
+    WithDataType(entity.FieldTypeInt64).
+    // highlight-start
+    WithIsPrimaryKey(true).
+    WithIsAutoID(false),
+    // highlight-end
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_id")
+        .data_type(DataType::Int64)
+        .primary_key(true)
+        .auto_id(false),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_id", milvus::DataType::INT64, "", true, false));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_id",​
-    data_type: DataType.Int64,​
-    // highlight-start​
-    is_primary_key: true,​
-    autoID: false​
-    // highlight-end​
-});​
-
+schema.push({
+    name: "my_id",
+    data_type: DataType.Int64,
+    // highlight-start
+    is_primary_key: true,
+    autoID: false
+    // highlight-end
+});
 ```
 
-```curl
-export primaryField='{​
-    "fieldName": "my_id",​
-    "dataType": "Int64",​
-    "isPrimary": true​
-}'​
-​
-export schema='{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField​
-    ]​
-}'​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_id", DataType.Int64, isPrimaryKey: true));
 ```
 
-When adding a field, you can explicitly clarify the field as the primary field by setting its `is_primary` property to `True`. A primary field accepts **Int64** values by default. In this case, the primary field value should be integers similar to `12345`. If you choose to use **VARCHAR** values in the primary field, the value should be strings similar to `my_entity_1234`.​
+```bash
+export primaryField='{
+    "fieldName": "my_id",
+    "dataType": "Int64",
+    "isPrimary": true
+}'
 
-You can also set the `autoId` properties to `True` to make Milvus automatically allocate primary field values upon data insertions.​
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField
+    ]
+}"
+```
 
-For details, refer to [​Primary Field & AutoID](primary-field.md).​
+When adding a field, you can explicitly clarify the field as the primary field by setting its `is_primary` property to `True`. A primary field accepts **Int64** values by default. In this case, the primary field value should be integers similar to `12345`. If you choose to use **VARCHAR** values in the primary field, the value should be strings similar to `my_entity_1234`.
 
-## Add Vector Fields​
+You can also set the `autoId` properties to `True` to make Milvus automatically allocate primary field values upon data insertions.
 
-Vector fields accept various sparse and dense vector embeddings. In Milvus, you can add four vector fields to a collection. The following code snippets demonstrate how to add a vector field.​
+For details, refer to [Primary Field & AutoID](primary-field.md).
+
+## Add Vector Fields
+
+Vector fields accept various sparse and dense vector embeddings. In Milvus, you can add four vector fields to a collection. The following code snippets demonstrate how to add a vector field.
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_vector",​
-    datatype=DataType.FLOAT_VECTOR,​
-    # highlight-next-line​
-    dim=5​
-)​
-
+schema.add_field(
+    field_name="my_vector",
+    datatype=DataType.FLOAT_VECTOR,
+    # highlight-next-line
+    dim=5
+)
 ```
 
 ```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_vector")​
-        .dataType(DataType.FloatVector)​
-        // highlight-next-line​
-        .dimension(5)​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_vector")
+        .dataType(DataType.FloatVector)
+        // highlight-next-line
+        .dimension(5)
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_vector").
+    WithDataType(entity.FieldTypeFloatVector).
+    // highlight-next-line
+    WithDim(5),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_vector")
+        .data_type(DataType::FloatVector)
+        .dimension(5),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_vector", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_vector",​
-    data_type: DataType.FloatVector,​
-    // highlight-next-line​
-    dim: 5​
-});​
-
+schema.push({
+    name: "my_vector",
+    data_type: DataType.FloatVector,
+    // highlight-next-line
+    dim: 5
+});
 ```
 
-```curl
-export vectorField='{​
-    "fieldName": "my_vector",​
-    "dataType": "FloatVector",​
-    "elementTypeParams": {​
-        "dim": 5​
-    }​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField​
-    ]​
-}"​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_vector", DataType.FloatVector) { Dimension = 5 });
 ```
 
-The `dim` paramter in the above code snippets indicates the dimensionality of the vector embeddings to be held in the vector field. The `FLOAT_VECTOR` value indicates that the vector field holds a list of 32-bit floating numbers, which are usually used to represent antilogarithms.In addition to that, Milvus also supports the following types of vector embeddings:​
+```bash
+export vectorField='{
+    "fieldName": "my_vector",
+    "dataType": "FloatVector",
+    "elementTypeParams": {
+        "dim": 5
+    }
+}'
 
-- `FLOAT16_VECTOR`​
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField
+    ]
+}"
+```
 
-    A vector field of this type holds a list of 16-bit half-precision floating numbers and usually applies to memory- or bandwidth-restricted deep learning or GPU-based computing scenarios.​
+The `dim` paramter in the above code snippets indicates the dimensionality of the vector embeddings to be held in the vector field. The `FLOAT_VECTOR` value indicates that the vector field holds a list of 32-bit floating numbers, which are usually used to represent antilogarithms.In addition to that, Milvus also supports the following types of vector embeddings:
 
-- `BFLOAT16_VECTOR`​
+- `FLOAT16_VECTOR`
 
-    A vector field of this type holds a list of 16-bit floating-point numbers that have reduced precision but the same exponent range as Float32. This type of data is commonly used in deep learning scenarios, as it reduces memory usage without significantly impacting accuracy.​
+    A vector field of this type holds a list of 16-bit half-precision floating numbers and usually applies to memory- or bandwidth-restricted deep learning or GPU-based computing scenarios.
 
-- `BINARY_VECTOR`​
+- `BFLOAT16_VECTOR`
 
-    A vector field of this type holds a list of 0s and 1s. They serve as compact features for representing data in image processing and information retrieval scenarios.​
+    A vector field of this type holds a list of 16-bit floating-point numbers that have reduced precision but the same exponent range as Float32. This type of data is commonly used in deep learning scenarios, as it reduces memory usage without significantly impacting accuracy.
 
-- `SPARSE_FLOAT_VECTOR`​
+- `BINARY_VECTOR`
 
-    A vector field of this type holds a list of non-zero numbers and their sequence numbers to represent sparse vector embeddings.​
+    A vector field of this type holds a list of 0s and 1s. They serve as compact features for representing data in image processing and information retrieval scenarios.
 
-## Add Scalar Fields​
+- `SPARSE_FLOAT_VECTOR`
 
-In common cases, you can use scalar fields to store the metadata of the vector embeddings stored in Milvus, and conduct ANN searches with metadata filtering to improve the correctness of the search results. Milvus supports multiple scalar field types, including **VARCHAR**, **TEXT**, **Boolean**, **Int**, Float, **Double**, **Array**, and JSON.​
+    A vector field of this type holds a list of non-zero numbers and their sequence numbers to represent sparse vector embeddings.
 
-### Add VARCHAR Fields​
+## Add Scalar Fields
 
-In Milvus, you can use `VARCHAR` fields to store strings. For more on the `VARCHAR` field, refer to [​VarChar Field](string.md).​
+In common cases, you can use scalar fields to store the metadata of the vector embeddings stored in Milvus, and conduct ANN searches with metadata filtering to improve the correctness of the search results. Milvus supports multiple scalar field types, including **VARCHAR**, **TEXT**, **Boolean**, **Int**, Float, **Double**, **Array**, and JSON.
+
+### Add VARCHAR Fields
+
+In Milvus, you can use `VARCHAR` fields to store strings. For more on the `VARCHAR` field, refer to [VarChar Field](string.md).
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_varchar",​
-    datatype=DataType.VARCHAR,​
-    # highlight-next-line​
-    max_length=512​
-)​
-
+schema.add_field(
+    field_name="my_varchar",
+    datatype=DataType.VARCHAR,
+    # highlight-next-line
+    max_length=512
+)
 ```
 
 ```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_varchar")​
-        .dataType(DataType.VarChar)​
-        // highlight-next-line​
-        .maxLength(512)​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_varchar")
+        .dataType(DataType.VarChar)
+        // highlight-next-line
+        .maxLength(512)
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_varchar").
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(512),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_varchar")
+        .data_type(DataType::VarChar)
+        .max_length(512),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_varchar", milvus::DataType::VARCHAR).WithMaxLength(512));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_varchar",​
-    data_type: DataType.VarChar,​
-    // highlight-next-line​
-    max_length: 512​
-});​
-
+schema.push({
+    name: "my_varchar",
+    data_type: DataType.VarChar,
+    // highlight-next-line
+    max_length: 512
+});
 ```
 
-```curl
-export varCharField='{​
-    "fieldName": "my_varchar",​
-    "dataType": "VarChar",​
-    "elementTypeParams": {​
-        "max_length": 256​
-    }​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField,​
-        $varCharField​
-    ]​
-}"​
+```csharp
+schema.Fields.Add(FieldSchema.CreateVarchar("my_varchar", 512));
+```
 
+```bash
+export varCharField='{
+    "fieldName": "my_varchar",
+    "dataType": "VarChar",
+    "elementTypeParams": {
+        "max_length": 512
+    }
+}'
+
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField
+    ]
+}"
 ```
 
 ### Add TEXT Fields
 
 In Milvus 3.0 and later, you can use `TEXT` fields to store document text, passages, logs, and other long text content. Unlike `VARCHAR`, a `TEXT` field does not require `max_length`. For more on the `TEXT` field, refer to [Text Field](text.md).
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
 
 ```python
 schema.add_field(
@@ -287,235 +399,388 @@ schema.add_field(
 )
 ```
 
-### Add Number Fields​
-
-The types of numbers that Milvus supports are `Int8`, `Int16`, `Int32`, `Int64`, `Float`, and `Double`. For more on the number fields, refer to [​Number Field](number.md).​
-
-<div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
-</div>
-
-```python
-schema.add_field(​
-    field_name="my_int64",​
-    datatype=DataType.INT64,​
-)​
-
+```java
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_text")
+        .dataType(DataType.Text)
+        .build());
 ```
 
-```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_int64")​
-        .dataType(DataType.Int64)​
-        .build());​
+```go
+schema.WithField(entity.NewField().WithName("my_text").
+    WithDataType(entity.FieldTypeText),
+```
 
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_text")
+        .data_type(DataType::Text),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_text", milvus::DataType::TEXT));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_int64",​
-    data_type: DataType.Int64,​
-});​
-
+schema.push({
+    name: "my_text",
+    data_type: DataType.Text
+});
 ```
 
-```curl
-export int64Field='{​
-    "fieldName": "my_int64",​
-    "dataType": "Int64"​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField,​
-        $varCharField,​
-        $int64Field​
-    ]​
-}"​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_text", DataType.Text));
 ```
 
-### Add Boolean Fields​
+```bash
+export textField='{
+    "fieldName": "my_text",
+    "dataType": "Text"
+}'
 
-Milvus supports boolean fields. The following code snippets demonstrate how to add a boolean field.​
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField,
+        $textField
+    ]
+}"
+```
+
+### Add Number Fields
+
+The types of numbers that Milvus supports are `Int8`, `Int16`, `Int32`, `Int64`, `Float`, and `Double`. For more on the number fields, refer to [Number Field](number.md).
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_bool",​
-    datatype=DataType.BOOL,​
-)​
-
+schema.add_field(
+    field_name="my_int64",
+    datatype=DataType.INT64,
+)
 ```
 
 ```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_bool")​
-        .dataType(DataType.Bool)​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_int64")
+        .dataType(DataType.Int64)
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_int64").
+    WithDataType(entity.FieldTypeInt64),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_int64")
+        .data_type(DataType::Int64),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_int64", milvus::DataType::INT64));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_bool",​
-    data_type: DataType.Boolean,​
-});​
-
+schema.push({
+    name: "my_int64",
+    data_type: DataType.Int64,
+});
 ```
 
-```curl
-export boolField='{​
-    "fieldName": "my_bool",​
-    "dataType": "Boolean"​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField,​
-        $varCharField,​
-        $int64Field,​
-        $boolField​
-    ]​
-}"​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_int64", DataType.Int64));
 ```
 
-### Add JSON fields​
+```bash
+export int64Field='{
+    "fieldName": "my_int64",
+    "dataType": "Int64"
+}'
 
-A JSON field usually stores half-structured JSON data. For more on the JSON fields, refer to [​JSON Field](use-json-fields.md).​
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField,
+        $textField,
+        $int64Field
+    ]
+}"
+```
+
+### Add Boolean Fields
+
+Milvus supports boolean fields. The following code snippets demonstrate how to add a boolean field.
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_json",​
-    datatype=DataType.JSON,​
-)​
-
+schema.add_field(
+    field_name="my_bool",
+    datatype=DataType.BOOL,
+)
 ```
 
 ```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_json")​
-        .dataType(DataType.JSON)​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_bool")
+        .dataType(DataType.Bool)
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_bool").
+    WithDataType(entity.FieldTypeBool),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_bool")
+        .data_type(DataType::Bool),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_bool", milvus::DataType::BOOL));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_json",​
-    data_type: DataType.JSON,​
-});​
-
+schema.push({
+    name: "my_bool",
+    data_type: DataType.Bool
+});
 ```
 
-```curl
-export jsonField='{​
-    "fieldName": "my_json",​
-    "dataType": "JSON"​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField,​
-        $varCharField,​
-        $int64Field,​
-        $boolField,​
-        $jsonField​
-    ]​
-}"​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_bool", DataType.Bool));
 ```
 
-### Add Array Fields​
+```bash
+export boolField='{
+    "fieldName": "my_bool",
+    "dataType": "Bool"
+}'
 
-An array field stores a list of elements. The data types of all elements in an array field should be the same. For more on the array fields, refer to [​Array Field](array_data_type.md).​
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField,
+        $textField,
+        $int64Field,
+        $boolField
+    ]
+}"
+```
+
+### Add JSON fields
+
+A JSON field usually stores half-structured JSON data. For more on the JSON fields, refer to [JSON Field](use-json-fields.md).
 
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#curl">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
-schema.add_field(​
-    field_name="my_array",​
-    datatype=DataType.ARRAY,​
-    element_type=DataType.VARCHAR,​
-    max_capacity=5,​
-    max_length=512,​
-)​
-
+schema.add_field(
+    field_name="my_json",
+    datatype=DataType.JSON,
+)
 ```
 
 ```java
-schema.addField(AddFieldReq.builder()​
-        .fieldName("my_array")​
-        .dataType(DataType.Array)​
-        .elementType(DataType.VarChar)​
-        .maxCapacity(5)​
-        .maxLength(512)​
-        .build());​
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_json")
+        .dataType(DataType.JSON)
+        .build());
+```
 
+```go
+schema.WithField(entity.NewField().WithName("my_json").
+    WithDataType(entity.FieldTypeJSON),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_json")
+        .data_type(DataType::Json),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_json", milvus::DataType::JSON));
 ```
 
 ```javascript
-schema.push({​
-    name: "my_array",​
-    data_type: DataType.Array,​
-    element_type: DataType.VarChar,​
-    max_capacity: 5,​
-    max_length: 512​
-});​
-
+schema.push({
+    name: "my_json",
+    data_type: DataType.JSON,
+});
 ```
 
-```curl
-export arrayField='{​
-    "fieldName": "my_array",​
-    "dataType": "Array",​
-    "elementDataType": "VarChar",​
-    "elementTypeParams": {​
-        "max_length": 512​
-    }​
-}'​
-​
-export schema="{​
-    \"autoID\": false,​
-    \"fields\": [​
-        $primaryField,​
-        $vectorField,​
-        $varCharField,​
-        $int64Field,​
-        $boolField,​
-        $jsonField,​
-        $arrayField​
-    ]​
-}"​
-
+```csharp
+schema.Fields.Add(new FieldSchema("my_json", DataType.Json));
 ```
 
-​
+```bash
+export jsonField='{
+    "fieldName": "my_json",
+    "dataType": "JSON"
+}'
+
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField,
+        $textField,
+        $int64Field,
+        $boolField,
+        $jsonField
+    ]
+}"
+```
+
+### Add Array Fields
+
+An array field stores a list of elements. The data types of all elements in an array field should be the same. For more on the array fields, refer to [Array Field](array_data_type.md).
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+schema.add_field(
+    field_name="my_array",
+    datatype=DataType.ARRAY,
+    element_type=DataType.VARCHAR,
+    max_capacity=5,
+    max_length=512,
+)
+```
+
+```java
+schema.addField(AddFieldReq.builder()
+        .fieldName("my_array")
+        .dataType(DataType.Array)
+        .elementType(DataType.VarChar)
+        .maxCapacity(5)
+        .maxLength(512)
+        .build());
+```
+
+```go
+schema.WithField(entity.NewField().WithName("my_array").
+    WithDataType(entity.FieldTypeArray).
+    WithElementType(entity.FieldTypeVarChar).
+    WithMaxLength(512).
+    WithMaxCapacity(5),
+```
+
+```rust
+schema = schema.add_field(
+    FieldSchema::new()
+        .name("my_array")
+        .data_type(DataType::Array)
+        .element_type(DataType::VarChar)
+        .max_length(512)
+        .max_capacity(5),
+);
+```
+
+```cpp
+schema->AddField(milvus::FieldSchema("my_array", milvus::DataType::ARRAY)
+                                    .WithElementType(milvus::DataType::VARCHAR)
+                                    .WithMaxCapacity(5)
+                                    .WithMaxLength(512));
+```
+
+```javascript
+schema.push({
+    name: "my_array",
+    data_type: DataType.Array,
+    element_type: DataType.VarChar,
+    max_capacity: 5,
+    max_length: 512
+});
+```
+
+```csharp
+schema.Fields.Add(new FieldSchema("my_array", DataType.Array)
+{
+    ElementDataType = DataType.VarChar,
+    MaxCapacity = 5,
+    MaxLength = 512
+});
+```
+
+```bash
+export arrayField='{
+    "fieldName": "my_array",
+    "dataType": "Array",
+    "elementDataType": "VarChar",
+    "elementTypeParams": {
+        "max_capacity": 5,
+        "max_length": 512
+    }
+}'
+
+export schema="{
+    \"autoID\": false,
+    \"fields\": [
+        $primaryField,
+        $vectorField,
+        $varCharField,
+        $textField,
+        $int64Field,
+        $boolField,
+        $jsonField,
+        $arrayField
+    ]
+}"
+```
