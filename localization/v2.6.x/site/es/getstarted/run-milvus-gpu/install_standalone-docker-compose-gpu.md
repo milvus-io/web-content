@@ -74,8 +74,8 @@ title: Ejecutar Milvus con soporte para GPU mediante Docker Compose
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Descárgalo <a href="https://github.com/milvus-io/milvus/releases/download/v2.6.26/milvus-standalone-docker-compose-gpu.yml"><code translate="no">milvus-standalone-docker-compose-gpu.yml</code></a> y guárdalo como docker-compose.yml manualmente o con el siguiente comando.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v2.6.26/milvus-standalone-docker-compose-gpu.yml -O docker-compose.yml</span>
+    </button></h3><p>Descárgalo <a href="https://github.com/milvus-io/milvus/releases/download/v2.6.27/milvus-standalone-docker-compose-gpu.yml"><code translate="no">milvus-standalone-docker-compose-gpu.yml</code></a> y guárdalo como docker-compose.yml manualmente o con el siguiente comando.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v2.6.27/milvus-standalone-docker-compose-gpu.yml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Debe realizar algunos cambios en las variables de entorno del servicio independiente en el archivo YAML, tal y como se indica a continuación:</p>
 <ul>
@@ -158,7 +158,7 @@ milvus-standalone   /tini -- milvus run standalone   Up             0.0.0.0:1953
 <p>Hacer que los dispositivos GPU <code translate="no">0</code> y <code translate="no">1</code> sean visibles para Milvus:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">CUDA_VISIBLE_DEVICES=0,1 ./milvus run standalone</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Puedes detener y eliminar este contenedor de la siguiente manera.</p>
+<p>Puede detener y eliminar este contenedor de la siguiente manera.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_"># </span><span class="language-bash">Stop Milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose down</span>
 <span class="hljs-meta prompt_">
@@ -182,7 +182,7 @@ milvus-standalone   /tini -- milvus run standalone   Up             0.0.0.0:1953
       </svg>
     </button></h2><p>Una vez que Milvus esté en funcionamiento, puede personalizar el grupo de memoria modificando los ajustes de <code translate="no">initMemSize</code> y <code translate="no">maxMemSize</code> en el archivo <code translate="no">milvus.yaml</code>.</p>
 <div class="alert note">
-<p>El archivo <code translate="no">milvus.yaml</code> se encuentra en el directorio <code translate="no">/milvus/configs/</code>, dentro del contenedor de Milvus.</p>
+<p>El archivo « <code translate="no">milvus.yaml</code> » se encuentra en el directorio « <code translate="no">/milvus/configs/</code> » dentro del contenedor de Milvus.</p>
 </div>
 <p>Para configurar el grupo de memoria, modifica los ajustes de <code translate="no">initMemSize</code> y <code translate="no">maxMemSize</code> en el archivo <code translate="no">milvus.yaml</code> de la siguiente manera.</p>
 <ol>
@@ -192,7 +192,7 @@ milvus-standalone   /tini -- milvus run standalone   Up             0.0.0.0:1953
 <li><p>Abre el archivo « <code translate="no">milvus.yaml</code> » copiado con tu editor de texto preferido. Por ejemplo, utilizando vim:</p>
 <pre><code translate="no" class="language-shell">vim milvus.yaml
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Edita los ajustes de « <code translate="no">initMemSize</code> » y « <code translate="no">maxMemSize</code> » según sea necesario y guarda los cambios:</p>
+<li><p>Modifica los ajustes de « <code translate="no">initMemSize</code> » y « <code translate="no">maxMemSize</code> » según sea necesario y guarda los cambios:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">gpu:</span>
   <span class="hljs-attr">initMemSize:</span> <span class="hljs-number">0</span>
@@ -200,8 +200,8 @@ milvus-standalone   /tini -- milvus run standalone   Up             0.0.0.0:1953
 <span class="hljs-string">...</span>
 <button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><code translate="no">initMemSize</code>: Tamaño inicial del grupo de memoria. El valor predeterminado es 1024.</li>
-<li><code translate="no">maxMemSize</code>: Tamaño máximo del pool de memoria. El valor predeterminado es 2048.</li>
+<li><code translate="no">initMemSize</code>: Tamaño inicial del grupo de memoria. El valor por defecto es 1024.</li>
+<li><code translate="no">maxMemSize</code>: Tamaño máximo del grupo de memoria. El valor predeterminado es 2048.</li>
 </ul></li>
 <li><p>Utiliza el siguiente comando para copiar el archivo « <code translate="no">milvus.yaml</code> » modificado de vuelta al contenedor de Milvus. Sustituye « <code translate="no">&lt;milvus_container_id&gt;</code> » por el ID real de tu contenedor de Milvus.</p>
 <pre><code translate="no" class="language-shell">docker cp milvus.yaml &lt;milvus_container_id&gt;:/milvus/configs/milvus.yaml

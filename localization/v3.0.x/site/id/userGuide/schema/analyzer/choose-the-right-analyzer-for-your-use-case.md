@@ -21,7 +21,7 @@ summary: Catatan
     </button></h1><div class="alert note">
 <p>Panduan ini berfokus pada pengambilan keputusan praktis dalam pemilihan alat analisis. Untuk detail teknis mengenai komponen alat analisis dan cara menambahkan parameter alat analisis, lihat <a href="/docs/id/analyzer-overview.md">Ikhtisar Alat Analisis</a>.</p>
 </div>
-<h2 id="Understand-analyzers-in-2-minutes" class="common-anchor-header">Memahami analis dalam 2 menit<button data-href="#Understand-analyzers-in-2-minutes" class="anchor-icon" translate="no">
+<h2 id="Understand-analyzers-in-2-minutes" class="common-anchor-header">Pahami analyzer dalam 2 menit<button data-href="#Understand-analyzers-in-2-minutes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -49,7 +49,7 @@ summary: Catatan
 <li><p><strong>Penyaringan token (opsional):</strong> Setelah tokenisasi, <strong>filter</strong> diterapkan untuk memodifikasi, menghapus, atau menyempurnakan token. Operasi ini dapat mencakup mengubah semua token menjadi huruf kecil, menghapus kata-kata umum yang tidak bermakna (seperti kata-kata penghubung), atau mereduksi kata-kata ke bentuk akarnya (stemming).</p></li>
 </ol>
 <p><strong>Contoh</strong>:</p>
-<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot; 
+<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot;
        1. Tokenization → [&quot;Hello&quot;, &quot;World&quot;, &quot;!&quot;]
        2. Lowercase &amp; Punctuation Filtering → [&quot;hello&quot;, &quot;world&quot;]
 <button class="copy-code-btn"></button></code></pre>
@@ -82,7 +82,7 @@ summary: Catatan
      <td><p>Tokenisasi berlebihan</p></td>
      <td><p>Pencarian teks untuk istilah teknis, pengenal, atau URL gagal menemukan dokumen yang relevan.</p></td>
      <td><ul><li><p><code translate="no">"user_id"</code> → <code translate="no">['user', 'id']</code></p></li><li><p><code translate="no">"C++"</code> → <code translate="no">['c']</code></p></li></ul></td>
-     <td><p><a href="/docs/id/standard-analyzer.md"><code translate="no">standard</code></a> analizer</p></td>
+     <td><p><a href="/docs/id/standard-analyzer.md"><code translate="no">standard</code></a> analisis</p></td>
      <td><p>Gunakan <a href="/docs/id/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> tokenizer; gabungkan dengan <a href="/docs/id/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a> filter.</p></td>
    </tr>
    <tr>
@@ -94,8 +94,8 @@ summary: Catatan
    </tr>
    <tr>
      <td><p>Ketidaksesuaian Bahasa</p></td>
-     <td><p>Hasil pencarian untuk bahasa tertentu tidak masuk akal atau tidak ada sama sekali.</p></td>
-     <td><p>Teks dalam bahasa Mandarin: <code translate="no">"机器学习"</code> → <code translate="no">['机器学习']</code> (satu token)</p></td>
+     <td><p>Hasil pencarian untuk bahasa tertentu tidak masuk akal atau tidak ada.</p></td>
+     <td><p>Teks bahasa Mandarin: <code translate="no">"机器学习"</code> → <code translate="no">['机器学习']</code> (satu token)</p></td>
      <td><p><a href="/docs/id/english-analyzer.md"><code translate="no">english</code></a> penganalisis</p></td>
      <td><p>Gunakan penganalisis khusus bahasa, seperti <a href="/docs/id/chinese-analyzer.md"><code translate="no">chinese</code></a>.</p></td>
    </tr>
@@ -139,7 +139,7 @@ summary: Catatan
         ></path>
       </svg>
     </button></h3><p>Jika Anda tidak menentukan penganalisis saat menggunakan fitur pencarian teks seperti pencarian teks lengkap, Milvus secara otomatis menggunakan <a href="/docs/id/standard-analyzer.md"><code translate="no">standard</code></a> analizer tersebut.</p>
-<p><code translate="no">standard</code>:</p>
+<p>Analyzer " <code translate="no">standard</code> ":</p>
 <ul>
 <li><p>Memisahkan teks berdasarkan spasi dan tanda baca</p></li>
 <li><p>Mengubah semua token menjadi huruf kecil</p></li>
@@ -164,7 +164,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Gunakan tabel ini untuk dengan cepat menentukan apakah penganalisis default " <code translate="no">standard</code> " memenuhi kebutuhan Anda. Jika tidak, Anda perlu memilih jalur yang berbeda.</p>
+    </button></h3><p>Gunakan tabel ini untuk dengan cepat menentukan apakah penganalisis " <code translate="no">standard</code> " bawaan memenuhi kebutuhan Anda. Jika tidak, Anda perlu memilih jalur yang berbeda.</p>
 <table>
    <tr>
      <th><p>Konten Anda</p></th>
@@ -199,13 +199,13 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
    <tr>
      <td><p>Dokumentasi teknis</p></td>
      <td><p>❌ Tidak</p></td>
-     <td><p>Tanda baca dihilangkan dari istilah seperti <code translate="no">C++</code>.</p></td>
+     <td><p>Tanda baca dihilangkan dari istilah seperti " <code translate="no">C++</code>".</p></td>
      <td><p>Buat penganalisis khusus dengan <a href="/docs/id/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> tokenizer dan <a href="/docs/id/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a> filter.</p></td>
    </tr>
    <tr>
      <td><p>Bahasa yang dipisahkan dengan spasi seperti teks dalam bahasa Prancis/Spanyol</p></td>
      <td><p>⚠️ Mungkin</p></td>
-     <td><p>Karakter beraksen (<code translate="no">café</code> vs. <code translate="no">cafe</code>) mungkin tidak cocok.</p></td>
+     <td><p>karakter beraksen (<code translate="no">café</code> vs. <code translate="no">cafe</code>) mungkin tidak cocok.</p></td>
      <td><p>Disarankan menggunakan penganalisis khusus dengan <a href="/docs/id/ascii-folding-filter.md"><code translate="no">asciifolding</code></a> disarankan untuk hasil yang lebih baik.</p></td>
    </tr>
    <tr>
@@ -235,7 +235,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Penganalisis bawaan adalah solusi yang telah dikonfigurasi sebelumnya untuk bahasa-bahasa umum. Ini adalah cara termudah untuk memulai ketika penganalisis standar bawaan tidak sepenuhnya sesuai.</p>
+    </button></h2><p>Penganalisis bawaan adalah solusi yang telah dikonfigurasi sebelumnya untuk bahasa umum. Ini adalah cara termudah untuk memulai ketika penganalisis standar default tidak cocok sepenuhnya.</p>
 <h3 id="Available-built-in-analyzers" class="common-anchor-header">Penganalisis bawaan yang tersedia<button data-href="#Available-built-in-analyzers" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -274,7 +274,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
      <td><p><a href="/docs/id/chinese-analyzer.md"><code translate="no">chinese</code></a></p></td>
      <td><p>Bahasa Mandarin</p></td>
      <td><ul><li><p>Tokenizer: <code translate="no">jieba</code></p></li><li><p>Filter: <code translate="no">cnalphanumonly</code></p></li></ul></td>
-     <td><p>Saat ini menggunakan kamus Bahasa Cina Sederhana sebagai default.</p></td>
+     <td><p>Saat ini menggunakan kamus Bahasa Cina Sederhana secara default.</p></td>
    </tr>
    <tr>
      <td><p><a href="/docs/id/arabic-analyzer.md"><code translate="no">arabic</code></a></p></td>
@@ -285,7 +285,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
    <tr>
      <td><p><a href="/docs/id/thai-analyzer.md"><code translate="no">thai</code></a></p></td>
      <td><p>Bahasa Thailand</p></td>
-     <td><ul><li><p>Tokenizer: <code translate="no">thai</code></p></li><li><p>Filter: <code translate="no">lowercase</code>, <code translate="no">decimaldigit</code>, <code translate="no">stop</code></p></li></ul></td>
+     <td><ul><li><p>Pembagi Kata: <code translate="no">thai</code></p></li><li><p>Filter: <code translate="no">lowercase</code>, <code translate="no">decimaldigit</code>, <code translate="no">stop</code></p></li></ul></td>
      <td><p>Direkomendasikan untuk teks bahasa Thailand daripada <code translate="no">standard</code> atau tokenisasi berbasis spasi.</p></td>
    </tr>
 </table>
@@ -304,7 +304,17 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk menggunakan penganalisis bawaan, cukup tentukan jenisnya di <code translate="no">analyzer_params</code> saat mendefinisikan skema bidang Anda.</p>
+    </button></h3><p>Untuk menggunakan penganalisis bawaan, cukup tentukan tipenya di <code translate="no">analyzer_params</code> saat mendefinisikan skema bidang Anda.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Using built-in English analyzer</span>
 analyzer_params = {
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>
@@ -319,10 +329,75 @@ schema.add_field(
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>);
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {{<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>}};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;english&quot;</span> };
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Using built-in English analyzer</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;english&quot;</span>
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;type\&quot;:\&quot;english\&quot;}&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <p>Untuk penggunaan terperinci, lihat <a href="/docs/id/full-text-search.md">Pencarian Teks Lengkap</a>, <a href="/docs/id/keyword-match.md">Pencocokan Teks</a>, atau <a href="/docs/id/phrase-match.md">Pencocokan Frasa</a>.</p>
 </div>
-<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">Jalur B: Buat penganalisis khusus<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
+<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">Jalur B: Membuat penganalisis khusus<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -353,7 +428,7 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pilih tokenizer berdasarkan bahasa utama konten Anda:</p>
+    </button></h3><p>Pilih tokenizer Anda berdasarkan bahasa utama konten Anda:</p>
 <h4 id="Western-languages" class="common-anchor-header">Bahasa Barat</h4><p>Untuk bahasa yang dipisahkan oleh spasi, Anda memiliki opsi berikut:</p>
 <table>
    <tr>
@@ -375,18 +450,18 @@ schema.add_field(
      <td><ul><li><p>Masukan: <code translate="no">"user_id = get_user_data()"</code></p></li><li><p>Hasil: <code translate="no">['user_id', '=', 'get_user_data()']</code></p></li></ul></td>
    </tr>
 </table>
-<h4 id="East-Asian-languages" class="common-anchor-header">Bahasa-bahasa Asia Timur</h4><p>Bahasa yang tidak menggunakan spasi secara konsisten di antara kata-kata memerlukan tokenizer khusus untuk segmentasi kata yang tepat:</p>
+<h4 id="East-Asian-languages" class="common-anchor-header">Bahasa-bahasa Asia Timur</h4><p>Bahasa yang tidak secara konsisten menggunakan spasi di antara kata-kata memerlukan tokenizer khusus untuk segmentasi kata yang tepat:</p>
 <h5 id="Chinese" class="common-anchor-header">Bahasa Tionghoa</h5><table>
    <tr>
      <th><p>Tokenizer</p></th>
      <th><p>Cara Kerjanya</p></th>
-     <th><p>Cocok untuk</p></th>
+     <th><p>Paling Cocok Untuk</p></th>
      <th><p>Contoh</p></th>
    </tr>
    <tr>
      <td><p><a href="/docs/id/jieba-tokenizer.md"><code translate="no">jieba</code></a></p></td>
      <td><p>Segmentasi berbasis kamus bahasa Mandarin dengan algoritma cerdas</p></td>
-     <td><p><strong>Direkomendasikan untuk konten bahasa Mandarin</strong> - menggabungkan kamus dengan algoritma cerdas, dirancang khusus untuk bahasa Mandarin</p></td>
+     <td><p><strong>Direkomendasikan untuk konten bahasa Mandarin</strong> — menggabungkan kamus dengan algoritma cerdas, dirancang khusus untuk bahasa Mandarin</p></td>
      <td><ul><li><p>Masukan: <code translate="no">"机器学习是人工智能的一个分支"</code></p></li><li><p>Hasil: <code translate="no">['机器', '学习', '是', '人工', '智能', '人工智能', '的', '一个', '分支']</code></p></li></ul></td>
    </tr>
    <tr>
@@ -396,7 +471,7 @@ schema.add_field(
      <td><ul><li><p>Masukan: <code translate="no">"机器学习算法"</code></p></li><li><p>Hasil: <code translate="no">["机器", "学习", "算法"]</code></p></li></ul></td>
    </tr>
 </table>
-<h5 id="Thai" class="common-anchor-header">Bahasa Thailand</h5><p>Untuk sebagian besar teks bahasa Thailand, gunakan <a href="/docs/id/thai-analyzer.md"><code translate="no">thai</code></a> . Gunakan <a href="/docs/id/thai-tokenizer.md"><code translate="no">thai</code></a> hanya jika Anda perlu membangun pipa penganalisis khusus.</p>
+<h5 id="Thai" class="common-anchor-header">Bahasa Thailand</h5><p>Untuk sebagian besar teks bahasa Thailand, gunakan <a href="/docs/id/thai-analyzer.md"><code translate="no">thai</code></a> . Gunakan <a href="/docs/id/thai-tokenizer.md"><code translate="no">thai</code></a> hanya jika Anda perlu membangun jalur penganalisis khusus.</p>
 <table>
    <tr>
      <th><p>Tokenizer</p></th>
@@ -406,7 +481,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/id/thai-tokenizer.md"><code translate="no">thai</code></a></p></td>
-     <td><p>Memecah teks bahasa Thailand menjadi token kata dan menyaring spasi serta segmen yang hanya berisi tanda baca</p></td>
+     <td><p>Memecah teks bahasa Thailand menjadi token kata dan menyaring spasi kosong serta segmen yang hanya berisi tanda baca</p></td>
      <td><p>Pipa analisis khusus untuk teks bahasa Thailand atau campuran bahasa Thailand/Inggris</p></td>
      <td><ul><li><p>Masukan: <code translate="no">"สวัสดี! ทดสอบ, ระบบ Milvus"</code></p></li><li><p>Hasil: <code translate="no">['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus']</code></p></li></ul></td>
    </tr>
@@ -414,7 +489,7 @@ schema.add_field(
 <h5 id="Japanese-and-Korean" class="common-anchor-header">Bahasa Jepang dan Korea</h5><table>
    <tr>
      <th><p>Bahasa</p></th>
-     <th><p>Tokenizer</p></th>
+     <th><p>Pembagi Token</p></th>
      <th><p>Opsi Kamus</p></th>
      <th><p>Paling Cocok Untuk</p></th>
      <th><p>Contoh</p></th>
@@ -427,7 +502,7 @@ schema.add_field(
      <td><ul><li><p>Masukan: <code translate="no">"東京都渋谷区"</code></p></li><li><p>Hasil: <code translate="no">["東京", "都", "渋谷", "区"]</code></p></li></ul></td>
    </tr>
    <tr>
-     <td><p>Bahasa Korea</p></td>
+     <td><p>Korea</p></td>
      <td><p><a href="/docs/id/lindera-tokenizer.md"><code translate="no">lindera</code></a></p></td>
      <td><p><a href="https://bitbucket.org/eunjeon/mecab-ko-dic/src/master/">ko-dic</a></p></td>
      <td><p>Analisis morfologis bahasa Korea</p></td>
@@ -439,7 +514,7 @@ schema.add_field(
    <tr>
      <th><p>Tokenizer</p></th>
      <th><p>Cara Kerjanya</p></th>
-     <th><p>Cocok untuk</p></th>
+     <th><p>Paling Cocok Untuk</p></th>
      <th><p>Contoh</p></th>
    </tr>
    <tr>
@@ -471,7 +546,7 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Setelah <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">memilih tokenizer</a>, terapkan filter berdasarkan persyaratan pencarian spesifik dan karakteristik konten <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">Anda</a>.</p>
+    </button></h3><p>Setelah <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">memilih tokenizer</a>, terapkan filter berdasarkan persyaratan pencarian dan karakteristik konten <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">Anda</a>.</p>
 <h4 id="Commonly-used-filters" class="common-anchor-header">Filter yang umum digunakan</h4><p>Filter-filter ini sangat penting untuk sebagian besar konfigurasi bahasa yang dipisahkan dengan spasi (Inggris, Prancis, Jerman, Spanyol, dll.) dan secara signifikan meningkatkan kualitas pencarian:</p>
 <table>
    <tr>
@@ -500,7 +575,7 @@ schema.add_field(
    </tr>
 </table>
 <div class="alert note">
-<p>Untuk bahasa Asia Timur (Mandarin, Jepang, Korea, dll.), fokuslah pada <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Language-specific-filters">filter khusus bahasa</a>. Bahasa-bahasa ini biasanya menggunakan pendekatan yang berbeda dalam pemrosesan teks dan mungkin tidak mendapatkan manfaat signifikan dari stemming.</p>
+<p>Untuk bahasa Asia Timur (Mandarin, Jepang, Korea, dll.), fokuslah pada <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md#Language-specific-filters">filter khusus bahasa</a>. Bahasa-bahasa ini umumnya menggunakan pendekatan yang berbeda dalam pemrosesan teks dan mungkin tidak mendapatkan manfaat signifikan dari stemming.</p>
 </div>
 <h4 id="Text-normalization-filters" class="common-anchor-header">Filter normalisasi teks</h4><p>Filter ini menstandarkan variasi teks untuk meningkatkan konsistensi pencocokan:</p>
 <table>
@@ -560,7 +635,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/id/decompounder-filter.md"><code translate="no">decompounder</code></a></p></td>
-     <td><p>Bahasa Jerman</p></td>
+     <td><p>Jerman</p></td>
      <td><p>Memisahkan kata majemuk menjadi bagian-bagian yang dapat dicari</p></td>
      <td><ul><li><p>Masukan: <code translate="no">["dampfschifffahrt"]</code></p></li><li><p>Hasil: <code translate="no">[['dampf', 'schiff', 'fahrt']]</code></p></li></ul></td>
    </tr>
@@ -579,7 +654,7 @@ schema.add_field(
    <tr>
      <td><p><a href="/docs/id/pinyin-filter.md"><code translate="no">pinyin</code></a></p></td>
      <td><p>Bahasa Mandarin</p></td>
-     <td><p>Menghasilkan bentuk token Pinyin untuk token bahasa Tionghoa</p></td>
+     <td><p>Menghasilkan bentuk token Pinyin untuk token bahasa Mandarin</p></td>
      <td><ul><li><p>Masukan: <code translate="no">["中文"]</code></p></li><li><p>Hasil: <code translate="no">[['中文', 'zhong', 'wen']]</code></p></li></ul></td>
    </tr>
 </table>
@@ -599,6 +674,16 @@ schema.add_field(
         ></path>
       </svg>
     </button></h3><p>Untuk membuat penganalisis khusus Anda, tentukan tokenizer dan daftar filter dalam kamus ` <code translate="no">analyzer_params</code> `. Filter diterapkan sesuai urutan yang tercantum.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Example: A custom analyzer for technical content</span>
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
@@ -614,7 +699,86 @@ schema.add_field(
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Final-Test-with-runanalyzer" class="common-anchor-header">Terakhir: Uji dengan <code translate="no">run_analyzer</code><button data-href="#Final-Test-with-runanalyzer" class="anchor-icon" translate="no">
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>));
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>},
+}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>]
+});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>}}
+};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>],
+};
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Example: A custom analyzer for technical content</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;whitespace&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span> }
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;tokenizer\&quot;:\&quot;whitespace\&quot;,\&quot;filter\&quot;:[\&quot;lowercase\&quot;,\&quot;alphanumonly\&quot;]}&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<h3 id="Final-Test-with-runanalyzer" class="common-anchor-header">Akhir: Uji dengan <code translate="no">run_analyzer</code><button data-href="#Final-Test-with-runanalyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -630,6 +794,16 @@ schema.add_field(
         ></path>
       </svg>
     </button></h3><p>Selalu validasi konfigurasi Anda sebelum menerapkannya ke koleksi:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Sample text to analyze</span>
 sample_text = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>
 
@@ -637,13 +811,135 @@ sample_text = <span class="hljs-string">&quot;The Milvus vector database is buil
 result = client.run_analyzer(sample_text, analyzer_params)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, result)
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
+<span class="hljs-keyword">import</span> java.util.HashMap;
+<span class="hljs-keyword">import</span> java.util.Map;
+<span class="hljs-keyword">import</span> java.util.Arrays;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.RunAnalyzerReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.RunAnalyzerResp;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
+<span class="hljs-keyword">import</span> java.util.List;
+
+<span class="hljs-type">ConnectConfig</span> <span class="hljs-variable">config</span> <span class="hljs-operator">=</span> ConnectConfig.builder().uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>).token(<span class="hljs-string">&quot;root:Milvus&quot;</span>).build();
+<span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(config);
+
+List&lt;String&gt; texts = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+texts.add(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+<span class="hljs-type">RunAnalyzerResp</span> <span class="hljs-variable">resp</span> <span class="hljs-operator">=</span> client.runAnalyzer(RunAnalyzerReq.builder()
+        .texts(texts)
+        .analyzerParams(analyzerParams)
+        .build());
+System.out.println(resp.getResults());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;encoding/json&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+)
+
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+bs, _ := json.Marshal(analyzerParams)
+texts := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>}
+option := milvusclient.NewRunAnalyzerOption(texts...).
+    WithAnalyzerParamsStr(<span class="hljs-type">string</span>(bs))
+result, err := client.RunAnalyzer(ctx, option)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+<span class="hljs-keyword">for</span> _, r := <span class="hljs-keyword">range</span> result {
+    <span class="hljs-keyword">for</span> _, token := <span class="hljs-keyword">range</span> r.Tokens {
+        fmt.Println(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, token.Text)
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+<span class="hljs-keyword">use</span> serde_json::json;
+
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">resp</span> = client.<span class="hljs-title function_ invoke__">run_analyzer</span>(RunAnalyzerRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">texts</span>(<span class="hljs-built_in">vec!</span>[<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>])
+        .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params)
+        .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, resp.<span class="hljs-title function_ invoke__">results</span>());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+milvus::RunAnalyzerRequest request;
+request.<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params);
+request.<span class="hljs-built_in">AddText</span>(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+
+milvus::RunAnalyzerResponse response;
+status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">MilvusClient</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>({ <span class="hljs-attr">address</span>: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>, <span class="hljs-attr">token</span>: <span class="hljs-string">&quot;root:Milvus&quot;</span> });
+
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">runAnalyzer</span>({
+  <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>,
+  analyzer_params,
+});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">results</span>);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
+<span class="hljs-keyword">using</span> Milvus.Client.V2;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Utility;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Responses.Utility;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+
+MilvusClientV2 client = <span class="hljs-keyword">new</span>(<span class="hljs-keyword">new</span> ConnectConfig
+{
+    Uri = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    Username = <span class="hljs-string">&quot;root&quot;</span>,
+    Password = <span class="hljs-string">&quot;Milvus&quot;</span>
+});
+
+<span class="hljs-comment">// Sample text to analyze</span>
+<span class="hljs-built_in">string</span> sampleText = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>;
+
+<span class="hljs-comment">// Run analyzer with the defined configuration</span>
+RunAnalyzerResp result = <span class="hljs-keyword">await</span> client.RunAnalyzerAsync(<span class="hljs-keyword">new</span> RunAnalyzerReq
+{
+    AnalyzerParams = analyzerParams,
+    Texts = [sampleText]
+});
+
+Console.WriteLine(<span class="hljs-string">&quot;Analyzer output: &quot;</span> + <span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, result.Results.SelectMany(r =&gt; r.Tokens).Select(t =&gt; t.Token)));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--data <span class="hljs-string">&#x27;{
+  &quot;text&quot;: [&quot;The Milvus vector database is built for scale!&quot;],
+  &quot;analyzerParams&quot;: &quot;{\&quot;type\&quot;: \&quot;english\&quot;}&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p>Masalah umum yang perlu diperiksa:</p>
 <ul>
 <li><p><strong>Tokenisasi berlebihan</strong>: Istilah teknis dipisahkan secara tidak tepat</p></li>
 <li><p><strong>Tokenisasi kurang</strong>: Frasa tidak dipisahkan dengan benar</p></li>
 <li><p><strong>Token yang hilang</strong>: Istilah penting disaring</p></li>
 </ul>
-<p>Untuk penggunaan yang lebih rinci, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/CollectionSchema/run_analyzer.md">run_analyzer</a>.</p>
+<p>Untuk penggunaan terperinci, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.6.x/MilvusClient/CollectionSchema/run_analyzer.md">run_analyzer</a>.</p>
 <h2 id="Recommended-configurations-by-use-case" class="common-anchor-header">Konfigurasi yang direkomendasikan berdasarkan kasus penggunaan<button data-href="#Recommended-configurations-by-use-case" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -683,7 +979,7 @@ result = client.run_analyzer(sample_text, analyzer_params)
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [
-        <span class="hljs-string">&quot;lowercase&quot;</span>, 
+        <span class="hljs-string">&quot;lowercase&quot;</span>,
         <span class="hljs-string">&quot;asciifolding&quot;</span>,  <span class="hljs-comment"># Handle accent marks</span>
         {
             <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;stemmer&quot;</span>,
@@ -764,7 +1060,7 @@ analyzer_params = {
 }
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Untuk bahasa Mandarin Sederhana, <code translate="no">cnalphanumonly</code> menghapus semua token kecuali karakter Mandarin, teks alfanumerik, dan angka. Hal ini mencegah tanda baca memengaruhi kualitas pencarian.</p>
+<p>Untuk Bahasa Mandarin Sederhana, <code translate="no">cnalphanumonly</code> menghapus semua token kecuali karakter Mandarin, teks alfanumerik, dan angka. Hal ini mencegah tanda baca memengaruhi kualitas pencarian.</p>
 </div>
 <p>Jika pengguna mungkin mencari teks bahasa Tionghoa dengan mengetikkan Pinyin, gunakan penganalisis khusus dengan tokenizer <code translate="no">jieba</code> dan <a href="/docs/id/pinyin-filter.md"><code translate="no">pinyin</code></a> sebagai ganti penganalisis <code translate="no">chinese</code> bawaan.</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
@@ -849,12 +1145,57 @@ analyzer_params = {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Saat menangani konten yang mencakup beberapa bahasa atau menggunakan skrip secara tidak terduga, mulailah dengan penganalisis <code translate="no">icu</code>. Penganalisis yang mendukung Unicode ini menangani skrip dan simbol campuran secara efektif.</p>
+    </button></h3><p>Saat menangani konten yang mencakup berbagai bahasa atau menggunakan skrip secara tidak terduga, mulailah dengan penganalisis <code translate="no">icu</code>. Penganalisis yang mendukung Unicode ini menangani skrip dan simbol campuran secara efektif.</p>
 <p><strong>Konfigurasi multibahasa dasar (tanpa stemming)</strong>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
 }
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>},
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>}}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>],
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;icu&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span> }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: &quot;icu&quot;,
+  &quot;filter&quot;: [&quot;lowercase&quot;, &quot;asciifolding&quot;]
+}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>Pemrosesan multibahasa tingkat lanjut</strong>:</p>
 <p>Untuk kontrol yang lebih baik atas perilaku token di berbagai bahasa:</p>
@@ -880,7 +1221,7 @@ analyzer_params = {
     </button></h2><p>Setelah memilih penganalisis Anda, Anda dapat mengintegrasikannya dengan fitur-fitur pencarian teks yang disediakan oleh Milvus.</p>
 <ul>
 <li><p><strong>Pencarian teks lengkap</strong></p>
-<p>Alat analisis berdampak langsung pada pencarian teks lengkap berbasis BM25 melalui pembuatan vektor jarang. Gunakan alat analisis yang sama untuk pengindeksan dan pencarian guna memastikan tokenisasi yang konsisten. Alat analisis khusus bahasa umumnya memberikan skor BM25 yang lebih baik daripada alat analisis umum. Untuk detail implementasi, lihat <a href="/docs/id/full-text-search.md">Pencarian Teks Lengkap</a>.</p></li>
+<p>Penganalisis secara langsung memengaruhi pencarian teks lengkap berbasis BM25 melalui pembuatan vektor jarang. Gunakan penganalisis yang sama untuk pengindeksan dan pencarian guna memastikan tokenisasi yang konsisten. Penganalisis khusus bahasa umumnya memberikan skor BM25 yang lebih baik daripada penganalisis umum. Untuk detail implementasi, lihat <a href="/docs/id/full-text-search.md">Pencarian Teks Lengkap</a>.</p></li>
 <li><p><strong>Pencocokan teks</strong></p>
 <p>Operasi pencocokan teks melakukan pencocokan token yang tepat antara kueri dan konten yang diindeks berdasarkan hasil keluaran penganalisis Anda. Untuk detail implementasi, lihat <a href="/docs/id/keyword-match.md">Pencocokan Teks</a>.</p></li>
 <li><p><strong>Pencocokan frasa</strong></p>

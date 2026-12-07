@@ -19,7 +19,7 @@ title: 리소스 그룹 관리
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus에서는 리소스 그룹을 사용하여 특정 쿼리 노드를 다른 노드들로부터 물리적으로 분리할 수 있습니다. 이 가이드에서는 사용자 정의 리소스 그룹을 생성 및 관리하는 방법과 그룹 간에 노드를 이동하는 방법을 단계별로 안내합니다.</p>
+    </button></h1><p>Milvus에서는 리소스 그룹을 사용하여 특정 쿼리 노드를 다른 노드들로부터 물리적으로 분리할 수 있습니다. 이 가이드에서는 사용자 정의 리소스 그룹을 생성하고 관리하는 방법과, 그룹 간에 노드를 이동하는 방법을 단계별로 안내합니다.</p>
 <h2 id="What-is-a-resource-group" class="common-anchor-header">리소스 그룹이란?<button data-href="#What-is-a-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,7 +37,7 @@ title: 리소스 그룹 관리
       </svg>
     </button></h2><p>리소스 그룹은 Milvus 클러스터 내의 여러 쿼리 노드 또는 모든 쿼리 노드를 포함할 수 있습니다. 사용자에게 가장 적합한 방식에 따라 리소스 그룹 간에 쿼리 노드를 어떻게 할당할지 결정할 수 있습니다. 예를 들어, 다중 컬렉션 환경에서는 각 리소스 그룹에 적절한 수의 쿼리 노드를 할당하고 컬렉션을 서로 다른 리소스 그룹에 로드함으로써, 각 컬렉션 내의 작업이 다른 컬렉션의 작업과 물리적으로 독립적으로 처리되도록 할 수 있습니다.</p>
 <p>Milvus 인스턴스는 시작 시 모든 쿼리 노드를 포함하는 기본 리소스 그룹을 유지하며, 이를 <strong>__default_resource_group으로</strong> 명명합니다.</p>
-<p>버전 2.4.1부터 Milvus는 선언형 리소스 그룹 API를 제공하며, 기존 리소스 그룹 API는 더 이상 사용되지 않습니다. 새로운 선언형 API를 통해 사용자는 항등성을 확보할 수 있어, 클라우드 네이티브 환경에서 2차 개발을 보다 쉽게 수행할 수 있습니다.</p>
+<p>버전 2.4.1부터 Milvus는 선언형 리소스 그룹 API를 제공하며, 기존 리소스 그룹 API는 더 이상 사용되지 않습니다. 새로운 선언형 API를 통해 사용자는 항등성을 확보할 수 있어 클라우드 네이티브 환경에서 2차 개발을 보다 쉽게 수행할 수 있습니다.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">리소스 그룹의 개념<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -64,16 +64,16 @@ title: 리소스 그룹 관리
 <ul>
 <li><strong>requests</strong> 속성은 리소스 그룹이 충족해야 하는 조건을 지정합니다.</li>
 <li><strong>limits</strong> 속성은 리소스 그룹의 최대 한도를 지정합니다.</li>
-<li><strong>transfer_from</strong> 및 <strong>transfer_to</strong> 속성은 리소스 그룹이 자원을 우선적으로 확보해야 할 리소스 그룹과 자원을 이전해야 할 리소스 그룹을 각각 설명합니다.</li>
+<li>` <strong>transfer_from</strong> ` 및 <strong>`transfer_to</strong> ` 속성은 리소스 그룹이 자원을 우선적으로 확보해야 할 리소스 그룹과 자원을 이전해야 할 리소스 그룹을 각각 설명합니다.</li>
 </ul>
 <p>리소스 그룹의 구성이 변경되면 Milvus는 새로운 구성에 따라 현재 쿼리 노드의 리소스를 최대한 조정하여, 모든 리소스 그룹이 결국 다음 조건을 충족하도록 보장합니다:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>단, 다음의 경우는 예외입니다:</p>
 <ul>
-<li>Milvus 클러스터의 쿼리 노드(QueryNodes) 수가 부족할 경우, 즉 <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> 인 경우, 항상 충분한 쿼리 노드를 확보하지 못한 리소스 그룹이 존재하게 됩니다.</li>
+<li>Milvus 클러스터의 쿼리 노드(QueryNodes) 수가 불충분한 경우, 즉 <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> 인 경우, 항상 쿼리 노드가 충분하지 않은 리소스 그룹이 존재하게 됩니다.</li>
 <li>Milvus 클러스터의 쿼리 노드 수가 과도한 경우( <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>), 중복된 쿼리 노드는 항상 <strong>__default_resource_group에</strong> 우선 배치됩니다.</li>
 </ul>
-<p>물론 클러스터 내 쿼리 노드(QueryNodes)의 수가 변경되면, Milvus는 최종 조건을 충족하도록 지속적으로 조정을 시도합니다. 따라서 먼저 리소스 그룹 구성 변경 사항을 적용한 다음 쿼리 노드(QueryNodes) 스케일링을 수행할 수 있습니다.</p>
+<p>물론 클러스터 내 쿼리 노드(QueryNodes)의 수가 변경되면 Milvus는 최종 조건을 충족하도록 지속적으로 조정하려고 시도합니다. 따라서 먼저 리소스 그룹 구성 변경 사항을 적용한 다음 쿼리 노드(QueryNodes) 스케일링을 수행할 수 있습니다.</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">선언형 API를 사용하여 리소스 그룹 관리<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,7 +90,7 @@ title: 리소스 그룹 관리
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>이 페이지의 모든 코드 예제는 PyMilvus 2.6.17 버전입니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
+<p>이 페이지의 모든 코드 예제는 PyMilvus 2.6.18 버전입니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
 </div>
 <ol>
 <li><p>리소스 그룹 생성</p>
@@ -161,7 +161,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <span class="hljs-comment"># After a while, succeeded in moving 1 node(s) from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>리소스 그룹에 컬렉션과 파티션을 로드합니다.</p>
-<p>리소스 그룹에 쿼리 노드가 포함되면, 이 리소스 그룹에 컬렉션을 로드할 수 있습니다. 다음 코드 조각은 <code translate="no">demo</code> 이라는 이름의 컬렉션이 이미 존재한다고 가정합니다.</p>
+<p>리소스 그룹에 쿼리 노드가 있으면 이 리소스 그룹에 컬렉션을 로드할 수 있습니다. 다음 코드 조각은 <code translate="no">demo</code> 이라는 이름의 컬렉션이 이미 존재한다고 가정합니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
 
 collection_name = <span class="hljs-string">&quot;demo&quot;</span>
@@ -174,7 +174,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
 milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
 <button class="copy-code-btn"></button></code></pre>
-<p>또한, 리소스 그룹에 파티션 하나만 로드하고 그 복제본을 여러 리소스 그룹에 분산시킬 수도 있습니다. 다음 예제는 <code translate="no">Books</code> 라는 이름의 컬렉션이 이미 존재하며, 이 컬렉션에 <code translate="no">Novels</code> 라는 파티션이 있다고 가정합니다.</p>
+<p>또한, 리소스 그룹에 파티션 하나만 로드하고 그 복제본을 여러 리소스 그룹에 분산시킬 수도 있습니다. 다음 예제는 <code translate="no">Books</code> 라는 이름의 컬렉션이 이미 존재하며, 이 컬렉션에 <code translate="no">Novels</code> 라는 이름의 파티션이 있다고 가정합니다.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
 partition = <span class="hljs-string">&quot;Novels&quot;</span>
 
@@ -215,7 +215,7 @@ except Exception:
 </span><button class="copy-code-btn"></button></code></pre></li>
 </ol>
 <p>자세한 내용은 <a href="https://github.com/milvus-io/pymilvus/blob/v2.4.3/examples/resource_group_declarative_api.py">pymilvus의 관련 예제를</a> 참조하십시오.</p>
-<h2 id="A-good-practice-to-manage-cluster-scaling" class="common-anchor-header">클러스터 확장 관리를 위한 모범 사례<button data-href="#A-good-practice-to-manage-cluster-scaling" class="anchor-icon" translate="no">
+<h2 id="A-good-practice-to-manage-cluster-scaling" class="common-anchor-header">클러스터 스케일링 관리를 위한 모범 사례<button data-href="#A-good-practice-to-manage-cluster-scaling" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -272,14 +272,14 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>위의 예제 코드를 사용하여 추가 QueryNode를 보관할 <strong>__pending_nodes라는</strong> 리소스 그룹을 생성합니다. 또한 <strong>rg1과 rg2라는</strong> 두 개의 사용자 전용 리소스 그룹을 생성합니다. 아울러 다른 리소스 그룹이 누락되거나 중복된 QueryNode를 <strong>__pending_nodes에서</strong> 우선적으로 복구하도록 설정합니다.</p></li>
-<li><p>클러스터 스케일 아웃</p>
-<p>다음과 같은 확장 기능이 있다고 가정해 봅시다:</p>
+<li><p>클러스터 수평 확장</p>
+<p>다음과 같은 확장 함수가 있다고 가정해 봅시다:</p>
 <pre><code translate="no" class="language-python">
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">scale_to</span>(<span class="hljs-params">node_num: <span class="hljs-built_in">int</span></span>):
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>
     <span class="hljs-keyword">pass</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>API를 사용하여 다른 리소스 그룹에 영향을 주지 않으면서 특정 리소스 그룹을 지정된 수의 쿼리 노드로 확장할 수 있습니다.</p>
+<p>API를 사용하여 다른 리소스 그룹에 영향을 주지 않고 특정 리소스 그룹을 지정된 수의 쿼리 노드로 확장할 수 있습니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 into 3 nodes, rg2 into 1 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(
@@ -315,7 +315,7 @@ scale_to(<span class="hljs-number">4</span>)
 <span class="hljs-comment"># scale the node in __pending_nodes</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h2 id="How-resource-groups-interacts-with-multiple-replicas" class="common-anchor-header">리소스 그룹과 여러 레플리카 간의 상호 작용<button data-href="#How-resource-groups-interacts-with-multiple-replicas" class="anchor-icon" translate="no">
+<h2 id="How-resource-groups-interacts-with-multiple-replicas" class="common-anchor-header">리소스 그룹과 여러 복제본 간의 상호 작용<button data-href="#How-resource-groups-interacts-with-multiple-replicas" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -332,7 +332,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>단일 컬렉션의 복제본과 리소스 그룹은 N대 N 관계를 가집니다.</li>
-<li>단일 컬렉션의 여러 복제본이 하나의 리소스 그룹에 로드되면, 해당 리소스 그룹의 쿼리 노드는 복제본들 사이에 균등하게 분산되어 각 복제본이 보유한 쿼리 노드 수의 차이가 1을 초과하지 않도록 보장합니다.</li>
+<li>단일 컬렉션의 여러 레플리카가 하나의 리소스 그룹에 로드되면, 해당 리소스 그룹의 쿼리 노드는 레플리카들 사이에 균등하게 분산되어 각 레플리카가 보유한 쿼리 노드 수의 차이가 1을 초과하지 않도록 보장합니다.</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -310,7 +310,7 @@
         "order": 1,
         "children": [
           {
-            "label": "Présentation de la collection",
+            "label": "Tout savoir sur la collection",
             "id": "manage-collections.md",
             "order": 0,
             "children": []
@@ -588,7 +588,7 @@
                     "children": []
                   },
                   {
-                    "label": "Espace blanc",
+                    "label": "Espace",
                     "id": "whitespace-tokenizer.md",
                     "order": 1,
                     "children": []
@@ -655,7 +655,7 @@
                     "children": []
                   },
                   {
-                    "label": "Alphanumonly",
+                    "label": "Uniquement alphanumérique",
                     "id": "alphanumonly-filter.md",
                     "order": 4,
                     "children": []
@@ -703,7 +703,7 @@
                     "children": []
                   },
                   {
-                    "label": "Supprimer le point",
+                    "label": "Supprimer la ponctuation",
                     "id": "removepunct-filter.md",
                     "order": 12,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "Modifier le champ de la collection",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Modifier le schéma de la collection",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "Modifier le schéma de collection externe",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Bonnes pratiques",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Conception d'un modèle de données pour la recherche",
@@ -850,7 +850,7 @@
                 "children": []
               },
               {
-                "label": "IVF_PQ",
+                "label": "FIV_PQ",
                 "id": "ivf-pq.md",
                 "order": 3,
                 "children": []
@@ -1521,7 +1521,7 @@
                 "children": []
               },
               {
-                "label": "Référence de la chaîne de fonctions",
+                "label": "Référence sur la chaîne de fonctions",
                 "id": "function-chain-reference.md",
                 "order": 6,
                 "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2444,7 +2444,7 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Sauvegarde et restauration au sein d'une même instance",
+                    "label": "Sauvegarde et restauration dans une seule instance",
                     "id": "single-instance-backup-and-restore.md",
                     "order": 0,
                     "children": []
@@ -2522,7 +2522,7 @@
             "children": []
           },
           {
-            "label": "Passage au numérique",
+            "label": "Passage",
             "id": "cdc_switchover.md",
             "order": 2,
             "children": []
@@ -2603,7 +2603,7 @@
         "children": []
       },
       {
-        "label": "Journal d'exportation",
+        "label": "ExportLog",
         "id": "export-log",
         "order": 9,
         "externalLink": "https://github.com/milvus-io/milvus/tree/master/deployments/export-log",
@@ -3436,7 +3436,7 @@
         "children": []
       },
       {
-        "label": "Recherche en entonnoir avec les représentations « matriochka »",
+        "label": "Recherche par entonnoir avec les représentations « matriochka »",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []

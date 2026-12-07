@@ -2,8 +2,8 @@
 id: index-vector-fields.md
 order: 1
 summary: >-
-  يوضح لك هذا الدليل الخطوات الأساسية لإنشاء الفهارس وإدارتها على الحقول المتجهة
-  في مجموعة ما.
+  يوجهك هذا الدليل خطوة بخطوة عبر العمليات الأساسية المتعلقة بإنشاء وإدارة
+  الفهارس على الحقول المتجهة في مجموعة ما.
 title: مفهرس الحقول المتجهة
 ---
 <h1 id="Index-Vector-Fields" class="common-anchor-header">مفهرس الحقول المتجهة<button data-href="#Index-Vector-Fields" class="anchor-icon" translate="no">
@@ -23,7 +23,7 @@ title: مفهرس الحقول المتجهة
       </svg>
     </button></h1><p>يرشدك هذا الدليل إلى العمليات الأساسية المتعلقة بإنشاء وإدارة الفهارس على الحقول المتجهة في مجموعة.</p>
 <div class="alert warning">
-<p>هذه الصفحة لم تعد مستخدمة. للاطلاع على أحدث تطبيقات، راجع <a href="/docs/ar/ivf-flat.md">IVF_FLAT</a> و <a href="/docs/ar/hnsw.md">HNSW</a> وغيرها.</p>
+<p>هذه الصفحة لم تعد مستخدمة. للاطلاع على أحدث تطبيقات هذه الميزة، راجع <a href="/docs/ar/ivf-flat.md">IVF_FLAT</a> و <a href="/docs/ar/hnsw.md">HNSW</a> وغيرها.</p>
 </div>
 <h2 id="Overview" class="common-anchor-header">نظرة عامة<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,7 +41,7 @@ title: مفهرس الحقول المتجهة
         ></path>
       </svg>
     </button></h2><p>من خلال الاستفادة من البيانات الوصفية المخزنة في ملف الفهرس، ينظم Milvus بياناتك في بنية متخصصة، مما يسهل الاسترجاع السريع للمعلومات المطلوبة أثناء عمليات البحث أو الاستعلامات.</p>
-<p>يوفر Milvus عدة أنواع من الفهارس والمقاييس لفرز قيم الحقول من أجل إجراء عمليات بحث فعالة عن التشابه. يسرد الجدول التالي أنواع الفهارس والمقاييس المدعومة لأنواع مختلفة من الحقول المتجهة. حاليًا، يدعم Milvus أنواعًا متنوعة من البيانات المتجهة، بما في ذلك التضمينات ذات العلامة العائمة (المعروفة غالبًا باسم المتجهات ذات العلامة العائمة أو المتجهات الكثيفة)، والتضمينات الثنائية (المعروفة أيضًا باسم المتجهات الثنائية)، والتضمينات المتفرقة (المعروفة أيضًا باسم المتجهات المتفرقة). لمزيد من التفاصيل، راجع <a href="/docs/ar/index.md">«الفهرس في الذاكرة</a> » <a href="/docs/ar/metric.md">و«مقاييس التشابه</a>».</p>
+<p>يوفر Milvus عدة أنواع من الفهارس والمقاييس لفرز قيم الحقول من أجل إجراء عمليات بحث فعالة عن التشابه. يسرد الجدول التالي أنواع الفهارس والمقاييس المدعومة لأنواع مختلفة من الحقول المتجهة. حاليًّا، يدعم Milvus أنواعًا متنوعة من البيانات المتجهة، بما في ذلك التضمينات ذات العلامة العائمة (المعروفة غالبًا باسم المتجهات ذات العلامة العائمة أو المتجهات الكثيفة)، والتضمينات الثنائية (المعروفة أيضًا باسم المتجهات الثنائية)، والتضمينات المتفرقة (المعروفة أيضًا باسم المتجهات المتفرقة). لمزيد من التفاصيل، راجع <a href="/docs/ar/index.md">«الفهرس في الذاكرة</a> » <a href="/docs/ar/metric.md">و«مقاييس التشابه</a>».</p>
 <div class="filter">
  <a href="#floating">التضمينات ذات النقاط العائمة</a>
  <a href="#binary"> التضمينات الثنائية</a>
@@ -101,7 +101,7 @@ title: مفهرس الحقول المتجهة
 </tbody>
 </table>
 <div class="alert note">
-<p>اعتبارًا من الإصدار Milvus 2.5.4 فصاعدًا، تم إيقاف استخدام " <code translate="no">SPARSE_WAND</code> ". وبدلاً من ذلك، يُنصح باستخدام " <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> " لتحقيق التكافؤ مع الحفاظ على التوافق. لمزيد من المعلومات، راجع " <a href="/docs/ar/sparse_vector.md#Set-index-params-for-vector-field">Sparse Vector</a>".</p>
+<p>اعتبارًا من الإصدار Milvus 2.5.4 فصاعدًا، تم إيقاف استخدام " <code translate="no">SPARSE_WAND</code> ". وبدلاً من ذلك، يُنصح باستخدام " <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> " للحصول على نفس النتيجة مع الحفاظ على التوافق. لمزيد من المعلومات، راجع " <a href="/docs/ar/sparse_vector.md#Set-Index-Parameters">Sparse Vector</a>".</p>
 </div>
 </div>
 <p>يُنصح بإنشاء فهارس لكل من الحقول المتجهة والحقول القياسية التي يتم الوصول إليها بشكل متكرر.</p>
@@ -248,7 +248,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>لإنشاء فهرس لمجموعة أو فهرسة مجموعة، استخدم <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> لإعداد معلمات الفهرس و <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> لإنشاء الفهرس.</p>
 </div>
 <div class="language-javascript">
-<p>لإنشاء فهرس لمجموعة أو فهرسة مجموعة، استخدم <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>.</p>
+<p>لإنشاء فهرس لمجموعة أو لفهرسة مجموعة، استخدم <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>.</p>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -411,7 +411,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>نوع المقياس المستخدم لقياس مسافة المتجه.</td>
+      <td>نوع المقياس المستخدم لقياس المسافة المتجهة.</td>
     </tr>
     <tr>
       <td><code translate="no">index_name</code></td>
@@ -586,8 +586,8 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>لحذف فهرس، استخدم <a href="https://milvus.io/api-reference/node/v2.4.x/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
 </div>
 <div class="multipleCode">
-   <a href="#python">بايثون</a>
- <a href="#java">   جافا</a>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
  <a href="#javascript">   NodeJS</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 6. Drop index</span>

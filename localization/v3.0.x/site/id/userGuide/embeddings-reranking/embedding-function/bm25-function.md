@@ -42,7 +42,7 @@ summary: >-
       </svg>
     </button></h2><p>Algoritma <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a> adalah algoritma penilaian relevansi berbasis istilah yang banyak digunakan dalam pengambilan teks lengkap. Di Milvus, BM25 diimplementasikan sebagai pipa pengambilan yang jarang yang mengubah teks menjadi representasi bobot istilah dan mengambil <em>K</em> dokumen teratas menggunakan indeks yang jarang terdistribusi.</p>
 <p>Alur kerja secara keseluruhan terdiri dari dua jalur simetris: <strong>pengambilan dokumen</strong> dan <strong>pemrosesan teks kueri</strong>, yang menggunakan logika analisis teks yang sama.</p>
-<h3 id="Document-ingestion-From-text-to-sparse-representation" class="common-anchor-header">Penerimaan dokumen: Dari teks ke representasi spars<button data-href="#Document-ingestion-From-text-to-sparse-representation" class="anchor-icon" translate="no">
+<h3 id="Document-ingestion-From-text-to-sparse-representation" class="common-anchor-header">Penyisipan dokumen: Dari teks ke representasi spars<button data-href="#Document-ingestion-From-text-to-sparse-representation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,7 +57,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Saat sebuah dokumen dimasukkan, teks mentahnya terlebih dahulu diproses oleh <strong><a href="/docs/id/analyzer-overview.md">penganalisis</a></strong>, yang memecah teks tersebut menjadi istilah-istilah individual.</p>
+    </button></h3><p>Saat sebuah dokumen dimasukkan, teks mentahnya terlebih dahulu diproses oleh <strong><a href="/docs/id/analyzer-overview.md">penganalisis</a></strong>, yang memecah teks menjadi istilah-istilah individual.</p>
 <p>Misalnya, dokumen:</p>
 <pre><code translate="no" class="language-plaintext">&quot;We are loving Milvus!&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -125,7 +125,7 @@ summary: >-
       </svg>
     </button></h3><p>BM25 memeringkat dokumen dengan menghitung skor relevansi berdasarkan istilah kueri yang cocok. Penilaian dilakukan pada <strong>tingkat istilah</strong> dan diagregasi pada <strong>tingkat dokumen</strong>.</p>
 <p><strong>Penilaian tingkat istilah</strong></p>
-<p>Untuk setiap istilah kueri yang muncul dalam suatu dokumen, BM25 menghitung skor tingkat istilah:</p>
+<p>Untuk setiap istilah kueri yang muncul dalam sebuah dokumen, BM25 menghitung skor tingkat istilah:</p>
 <pre><code translate="no" class="language-plaintext">term_score =
   IDF(term) ×
   TF_boost(term, document, k1) ×
@@ -134,7 +134,7 @@ summary: >-
 <p>Di mana:</p>
 <ul>
 <li><p><strong>IDF(istilah)</strong> mencerminkan seberapa jarang istilah tersebut muncul dalam koleksi</p></li>
-<li><p><strong>TF_boost(…, k1)</strong> meningkat seiring dengan frekuensi istilah tetapi mencapai titik jenuh saat frekuensi semakin tinggi</p></li>
+<li><p><strong>TF_boost(…, k1)</strong> meningkat seiring dengan frekuensi istilah tetapi mencapai batas atas saat frekuensi semakin tinggi</p></li>
 <li><p><strong>length_normalization(…, b)</strong> menyesuaikan skor berdasarkan panjang dokumen</p></li>
 </ul>
 <p><strong>Penilaian tingkat dokumen dan pencarian Top-K</strong></p>
@@ -166,7 +166,7 @@ summary: >-
 <p>Bidang teks harus memiliki penganalisis yang diaktifkan. Penganalisis menentukan bagaimana teks di-tokenisasi dan dinormalisasi sebelum relevansi leksikal dihitung oleh fungsi BM25.</p>
 <p>Secara default, Milvus menyediakan penganalisis bawaan yang menokenisasi teks berdasarkan spasi dan tanda baca. Jika aplikasi Anda memerlukan perilaku tokenisasi atau normalisasi khusus, Anda dapat menentukan penganalisis khusus. Lihat <a href="/docs/id/choose-the-right-analyzer-for-your-use-case.md">Memilih Penganalisis yang Tepat untuk Kasus Penggunaan Anda</a> untuk detailnya.</p></li>
 <li><p><strong>Vektor spars untuk keluaran BM25</strong></p>
-<p>Koleksi Anda harus menyertakan bidang " <code translate="no">SPARSE_FLOAT_VECTOR</code> " untuk menyimpan representasi spars yang dihasilkan oleh fungsi BM25. Bidang ini digunakan untuk pengindeksan dan pengambilan data selama pencarian teks lengkap.</p></li>
+<p>Koleksi Anda harus menyertakan bidang " <code translate="no">SPARSE_FLOAT_VECTOR</code> " untuk menyimpan representasi spars yang dihasilkan oleh fungsi BM25. Bidang ini digunakan untuk pengindeksan dan pencarian selama pencarian teks lengkap.</p></li>
 </ul>
 <p>Setelah pertimbangan tingkat skema ini diselesaikan, lanjutkan untuk membuat koleksi dan menggunakan fungsi BM25.</p>
 <h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">Langkah 1: Buat koleksi dengan fungsi BM25<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
@@ -197,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -355,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -449,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -535,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -649,6 +653,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -759,6 +764,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

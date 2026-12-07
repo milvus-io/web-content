@@ -19,6 +19,82 @@ title: Release Notes
         ></path>
       </svg>
     </button></h1><p>Find out what’s new in Milvus! This page summarizes new features, improvements, known issues, and bug fixes in each release. You can find the release notes for each released version after v2.6.0 in this section. We suggest that you regularly visit this page to learn about updates.</p>
+<h2 id="v2627" class="common-anchor-header">v2.6.27<button data-href="#v2627" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Release date: November 10, 2026</p>
+<table>
+<thead>
+<tr><th>Milvus Version</th><th>Python SDK Version</th><th>Node.js SDK Version</th><th>Java SDK Version</th><th>Go SDK Version</th></tr>
+</thead>
+<tbody>
+<tr><td>2.6.27</td><td>2.6.18</td><td>2.6.17</td><td>2.6.28</td><td>2.6.5</td></tr>
+</tbody>
+</table>
+<p>Milvus 2.6.27 fixes several issues that returned wrong query results: search results whose primary keys and output fields did not match their scores, primary-key filters that missed rows on sorted segments, and incorrect results from some <code translate="no">ST_DWITHIN</code> and <code translate="no">IS NULL</code> filters. It also fixes a BM25 statistics update that could stall all searches on a shard, and reopen failures on 2.6 QueryNodes during rolling upgrades to 3.0. Two new options are off by default: strict REST value validation and a two-tier mix compaction planner.</p>
+<h3 id="Improvements" class="common-anchor-header">Improvements<button data-href="#Improvements" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Added an opt-in two-tier planner for mix compaction to reduce write amplification, controlled by <code translate="no">dataCoord.compaction.twoTierCompaction</code> (default <code translate="no">false</code>) (<a href="https://github.com/milvus-io/milvus/pull/54591">#54591</a>)</li>
+<li>Restricted AWS credential sources in the C++ storage layer to environment credentials and IRSA, so an IRSA failure no longer falls back to the EC2 node role; deployments that rely on EC2 instance-profile credentials must now set <code translate="no">AWS_EC2_METADATA_ENABLE=true</code> (<a href="https://github.com/milvus-io/milvus/pull/55156">#55156</a>)</li>
+</ul>
+<h3 id="Bug-fixes" class="common-anchor-header">Bug fixes<button data-href="#Bug-fixes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Fixed an issue where REST API requests could silently alter written values: narrow integers wrapped on overflow, large integers lost precision, JSON strings lost their quotes, and partial updates rounded untouched dynamic-field values. The fix is opt-in via the new startup-only <code translate="no">proxy.http.strictValidation</code> option (default <code translate="no">false</code>) (<a href="https://github.com/milvus-io/milvus/pull/54369">#54369</a>)</li>
+<li>Fixed an issue where <code translate="no">ST_DWITHIN</code> filters returned fewer rows on segments with an RTREE index than on unindexed segments. Empty geometries no longer match <code translate="no">ST_DWITHIN</code> on either path, consistent with PostGIS (<a href="https://github.com/milvus-io/milvus/pull/54612">#54612</a>)</li>
+<li>Fixed an issue where vector data in sealed segments without a vector index followed the vector-field warmup policy instead of the vector-index policy, so searches on these segments could read cold data (<a href="https://github.com/milvus-io/milvus/pull/50854">#50854</a>)</li>
+<li>Fixed an issue where hybrid search accepted a Boost ranker or an empty FunctionScore and passed an invalid ranker into reranking; such requests are now rejected with an error, while Boost scoring in regular search is unchanged (<a href="https://github.com/milvus-io/milvus/pull/54643">#54643</a>)</li>
+<li>Fixed an issue where malformed request parameters, such as an invalid <code translate="no">dim</code>, <code translate="no">field.skipLoad</code>, schema bytes or search placeholders, returned generic errors instead of non-retriable parameter errors (code 1100) with the original parse cause (<a href="https://github.com/milvus-io/milvus/pull/54695">#54695</a>)</li>
+<li>Fixed an issue where search results could return primary keys and output fields misaligned with their scores, or select the wrong top candidate across segments, when scores differed by very small amounts (<a href="https://github.com/milvus-io/milvus/pull/54773">#54773</a>)</li>
+<li>Fixed an issue where quota limits, such as denying writes to collections with lagging WAL, could miss collections that had not reported node metrics (<a href="https://github.com/milvus-io/milvus/pull/54906">#54906</a>)</li>
+<li>Fixed an issue where REST v2 requests were not counted in the <code translate="no">milvus_proxy_req_count</code> metric, by upgrading gin to v1.11.0 (<a href="https://github.com/milvus-io/milvus/pull/54948">#54948</a>)</li>
+<li>Fixed an issue where primary key filters could miss rows and search could fail with <code translate="no">ErrInconsistentRequery</code> (2200) when rows sharing a primary key spanned a chunk boundary in a sorted segment (<a href="https://github.com/milvus-io/milvus/pull/55005">#55005</a>)</li>
+<li>Fixed an issue where disk index builds on nullable vector or vector-array fields could report success after failing to upload auxiliary files, leaving an incomplete index that was never rebuilt (<a href="https://github.com/milvus-io/milvus/pull/55023">#55023</a>)</li>
+<li>Fixed an issue where Search and Query could be slowed down because the lazy loads they triggered waited behind lower-priority background loads (<a href="https://github.com/milvus-io/milvus/pull/55027">#55027</a>)</li>
+<li>Fixed an issue where filters that combine <code translate="no">IS NULL</code>/<code translate="no">IS NOT NULL</code> on a non-nullable field with nested AND/OR conditions could produce a result of the wrong length for the last batch of a segment, and stopped nested logical and GIS filters from re-evaluating rows already excluded by an enclosing condition (<a href="https://github.com/milvus-io/milvus/pull/55058">#55058</a>)</li>
+<li>Fixed an issue where, during a rolling upgrade from 2.6 to 3.0, QueryNodes still on 2.6 repeatedly failed to reopen storage v2 segments with misleading “Path does not exist” errors, so the reopen never took effect and was retried indefinitely (<a href="https://github.com/milvus-io/milvus/pull/55093">#55093</a>)</li>
+<li>Fixed an issue where updating BM25 statistics after a flush or compaction could stall data consumption and all searches on the affected shard for collections with a BM25 function (<a href="https://github.com/milvus-io/milvus/pull/55126">#55126</a>)</li>
+<li>Fixed an issue where the <code translate="no">milvus_proxy_req_count</code> metric counted some requests twice, for example reporting a failed REST DescribeCollection as both a success and a failure (<a href="https://github.com/milvus-io/milvus/pull/55142">#55142</a>)</li>
+</ul>
 <h2 id="v2626" class="common-anchor-header">v2.6.26<button data-href="#v2626" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

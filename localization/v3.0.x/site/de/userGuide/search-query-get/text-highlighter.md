@@ -2,11 +2,10 @@
 id: text-highlighter.md
 title: Text HighlighterCompatible with Milvus 2.6.8+
 summary: >-
-  Der Highlighter in Milvus kennzeichnet übereinstimmende Begriffe in
-  Textfeldern, indem er sie mit anpassbaren Tags umgibt. Die Hervorhebung
-  verdeutlicht, warum ein Dokument übereinstimmt, verbessert die Lesbarkeit der
-  Ergebnisse und unterstützt eine umfangreiche Darstellung in Such- und
-  RAG-Anwendungen.
+  Der Highlighter in Milvus markiert übereinstimmende Begriffe in Textfeldern,
+  indem er sie mit anpassbaren Tags umgibt. Die Hervorhebung verdeutlicht, warum
+  ein Dokument übereinstimmt, verbessert die Lesbarkeit der Ergebnisse und
+  unterstützt eine umfangreiche Darstellung in Such- und RAG-Anwendungen.
 beta: Milvus 2.6.8+
 ---
 <h1 id="Text-Highlighter" class="common-anchor-header">Text Highlighter<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.8+</span><button data-href="#Text-Highlighter" class="anchor-icon" translate="no">

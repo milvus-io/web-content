@@ -23,7 +23,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus adalah basis data vektor untuk menyimpan embedding dan mencarinya bersama dengan metadata terstruktur. Gunakan Milvus sebagai lapisan pengambilan data dalam aplikasi seperti RAG, pencarian semantik, dan memori agen: aplikasi Anda menyediakan data, model embedding, dan aturan akses, sementara Milvus menyimpan, mengindeks, dan mengambil entitas yang sesuai.</p>
+    </button></h1><p>Milvus adalah basis data vektor untuk menyimpan embedding dan mencarinya bersama dengan metadata terstruktur. Gunakan Milvus sebagai lapisan pencarian dalam aplikasi seperti RAG, pencarian semantik, dan memori agen: aplikasi Anda menyediakan data, model embedding, dan aturan akses, sementara Milvus menyimpan, mengindeks, dan mengambil entitas yang sesuai.</p>
 <p><span>Milvus <span style="display: inline-block; vertical-align: middle;">
 <audio id="milvus-audio" style="display: none;">
 <source src="https://en-audio.howtopronounce.com/15783806805e142d8844912.mp3" type="audio/mp3" />
@@ -69,10 +69,10 @@ summary: >-
    <span>Data tidak terstruktur, embedding, dan Milvus</span>
   
  </span></p>
-<p>Milvus menawarkan tiga mode penerapan, yang mencakup berbagai skala data—mulai dari pembuatan prototipe lokal di Jupyter Notebook hingga klaster Kubernetes besar yang mengelola puluhan miliar vektor:</p>
+<p>Milvus menawarkan tiga mode penerapan, yang mencakup berbagai skala data—mulai dari pembuatan prototipe lokal di Jupyter Notebooks hingga klaster Kubernetes besar yang mengelola puluhan miliar vektor:</p>
 <ul>
-<li>Milvus Lite adalah pustaka Python yang dapat dengan mudah diintegrasikan ke dalam aplikasi Anda. Sebagai versi ringan dari Milvus, pustaka ini sangat ideal untuk pembuatan prototipe cepat di Jupyter Notebooks atau dijalankan pada perangkat edge dengan sumber daya terbatas. <a href="/docs/id/milvus_lite.md">Pelajari lebih lanjut</a>.</li>
-<li>Milvus Standalone adalah penyebaran server pada satu mesin, dengan semua komponen dikemas dalam satu gambar Docker untuk kemudahan penyebaran. <a href="/docs/id/install_standalone-docker.md">Pelajari lebih lanjut</a>.</li>
+<li>Milvus Lite adalah pustaka Python yang dapat dengan mudah diintegrasikan ke dalam aplikasi Anda. Sebagai versi ringan dari Milvus, pustaka ini sangat ideal untuk pembuatan prototipe cepat di Jupyter Notebooks atau dijalankan pada perangkat tepi dengan sumber daya terbatas. <a href="/docs/id/milvus_lite.md">Pelajari lebih lanjut</a>.</li>
+<li>Milvus Standalone adalah penerapan server pada satu mesin, dengan semua komponen digabungkan ke dalam satu gambar Docker untuk kemudahan penerapan. <a href="/docs/id/install_standalone-docker.md">Pelajari lebih lanjut</a>.</li>
 <li>Milvus Distributed dapat diimplementasikan pada kluster Kubernetes, dengan arsitektur cloud-native yang dirancang untuk skenario berskala miliaran atau bahkan lebih besar. Arsitektur ini memastikan redundansi pada komponen-komponen kritis. <a href="/docs/id/install_cluster-milvusoperator.md">Pelajari lebih lanjut</a>.</li>
 </ul>
 <h2 id="What-Makes-Milvus-so-Fast" class="common-anchor-header">Apa yang Membuat Milvus Begitu Cepat?<button data-href="#What-Makes-Milvus-so-Fast" class="anchor-icon" translate="no">
@@ -91,11 +91,11 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Milvus dirancang sejak awal untuk menjadi sistem basis data vektor yang sangat efisien. Dalam kebanyakan kasus, Milvus mengungguli basis data vektor lainnya hingga 2-5 kali lipat (lihat hasil VectorDBBench). Kinerja tinggi ini merupakan hasil dari beberapa keputusan desain utama:</p>
-<p><strong>Optimasi yang Menyesuaikan dengan Perangkat Keras</strong>: Untuk mengakomodasi Milvus di berbagai lingkungan perangkat keras, kami telah mengoptimalkan kinerjanya secara khusus untuk banyak arsitektur dan platform perangkat keras, termasuk AVX512, SIMD, GPU, dan SSD NVMe.</p>
+<p><strong>Optimasi yang Sesuai dengan Perangkat Keras</strong>: Untuk mengakomodasi Milvus di berbagai lingkungan perangkat keras, kami telah mengoptimalkan kinerjanya secara khusus untuk banyak arsitektur dan platform perangkat keras, termasuk AVX512, SIMD, GPU, dan SSD NVMe.</p>
 <p><strong>Algoritma Pencarian Canggih</strong>: Milvus mendukung beragam algoritma pengindeksan/pencarian dalam memori dan pada disk, termasuk IVF, HNSW, DiskANN, dan lainnya, yang semuanya telah dioptimalkan secara mendalam. Dibandingkan dengan implementasi populer seperti FAISS dan HNSWLib, Milvus memberikan kinerja yang 30%-70% lebih baik.</p>
-<p><strong>Mesin Pencari dalam C++</strong>: Lebih dari 80% kinerja basis data vektor ditentukan oleh mesin pencari. Milvus menggunakan C++ untuk komponen kritis ini karena kinerja tinggi bahasa tersebut, optimasi tingkat rendah, dan pengelolaan sumber daya yang efisien. Yang terpenting, Milvus mengintegrasikan berbagai optimasi kode yang sadar perangkat keras, mulai dari vektorisasi tingkat perakitan hingga paralelisasi dan penjadwalan multi-thread, untuk memanfaatkan sepenuhnya kemampuan perangkat keras.</p>
-<p><strong>Berorientasi Kolom</strong>: Milvus adalah sistem basis data vektor berorientasi kolom. Keunggulan utamanya berasal dari pola akses data. Saat melakukan kueri, basis data berorientasi kolom hanya membaca bidang tertentu yang terlibat dalam kueri, bukan seluruh baris, sehingga jumlah data yang diakses berkurang secara signifikan. Selain itu, operasi pada data berbasis kolom dapat dengan mudah divektorisasi, sehingga operasi dapat diterapkan pada seluruh kolom sekaligus, yang semakin meningkatkan kinerja.</p>
-<h2 id="What-Makes-Milvus-so-Scalable" class="common-anchor-header">Apa yang Membuat Milvus Sangat Skalabel<button data-href="#What-Makes-Milvus-so-Scalable" class="anchor-icon" translate="no">
+<p><strong>Mesin Pencarian dalam C++</strong>: Lebih dari 80% kinerja basis data vektor ditentukan oleh mesin pencariannya. Milvus menggunakan C++ untuk komponen kritis ini karena kinerja tinggi bahasa tersebut, optimasi tingkat rendah, dan pengelolaan sumber daya yang efisien. Yang terpenting, Milvus mengintegrasikan berbagai optimasi kode yang sadar perangkat keras, mulai dari vektorisasi tingkat perakitan hingga paralelisasi dan penjadwalan multi-thread, untuk memanfaatkan sepenuhnya kemampuan perangkat keras.</p>
+<p><strong>Berorientasi Kolom</strong>: Milvus adalah sistem basis data vektor berorientasi kolom. Keunggulan utamanya berasal dari pola akses data. Saat melakukan kueri, basis data berorientasi kolom hanya membaca bidang tertentu yang terlibat dalam kueri, bukan seluruh baris, yang secara signifikan mengurangi jumlah data yang diakses. Selain itu, operasi pada data berbasis kolom dapat dengan mudah divektorisasi, sehingga operasi dapat diterapkan pada seluruh kolom sekaligus, yang semakin meningkatkan kinerja.</p>
+<h2 id="What-Makes-Milvus-so-Scalable" class="common-anchor-header">Apa yang Membuat Milvus Begitu Skalabel<button data-href="#What-Makes-Milvus-so-Scalable" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -136,14 +136,14 @@ summary: >-
       </svg>
     </button></h2><p>Milvus mendukung berbagai jenis fungsi pencarian untuk memenuhi kebutuhan berbagai kasus penggunaan:</p>
 <ul>
-<li><a href="/docs/id/single-vector-search.md#Basic-search">Pencarian ANN</a>: Menemukan K vektor teratas yang paling dekat dengan vektor kueri Anda.</li>
-<li><a href="/docs/id/single-vector-search.md#Filtered-search">Pencarian Penyaringan</a>: Melakukan pencarian ANN di bawah kondisi penyaringan yang ditentukan.</li>
-<li><a href="/docs/id/single-vector-search.md#Range-search">Pencarian Rentang</a>: Menemukan vektor dalam radius tertentu dari vektor kueri Anda.</li>
+<li><a href="/docs/id/single-vector-search.md#Single-Vector-Search">Pencarian ANN</a>: Menemukan K vektor teratas yang paling dekat dengan vektor kueri Anda.</li>
+<li><a href="/docs/id/filtered-search.md#Filtered-Search">Pencarian Penyaringan</a>: Melakukan pencarian ANN di bawah kondisi penyaringan yang ditentukan.</li>
+<li><a href="/docs/id/range-search.md#Range-Search">Pencarian Rentang</a>: Menemukan vektor dalam radius tertentu dari vektor kueri Anda.</li>
 <li><a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a>: Melakukan pencarian ANN berdasarkan beberapa bidang vektor.</li>
 <li><a href="/docs/id/full-text-search.md">Pencarian Teks Lengkap</a>: Pencarian teks lengkap berdasarkan BM25.</li>
-<li><a href="/docs/id/weighted-ranker.md">Penataan Ulang Peringkat</a>: Menyesuaikan urutan hasil pencarian berdasarkan kriteria tambahan atau algoritma sekunder, menyempurnakan hasil pencarian ANN awal.</li>
-<li><a href="/docs/id/get-and-scalar-query.md#Get-Entities-by-ID">Pengambilan</a>: Mengambil data berdasarkan kunci utama.</li>
-<li><a href="/docs/id/get-and-scalar-query.md#Use-Basic-Operators">Kueri</a>: Mengambil data menggunakan ekspresi tertentu.</li>
+<li><a href="/docs/id/weighted-ranker.md">Penataan Ulang Peringkat</a>: Menyesuaikan urutan hasil pencarian berdasarkan kriteria tambahan atau algoritma sekunder, sehingga menyempurnakan hasil pencarian ANN awal.</li>
+<li><a href="/docs/id/get-and-scalar-query.md#Use-Get">Pengambilan</a>: Mengambil data berdasarkan kunci utama.</li>
+<li><a href="/docs/id/get-and-scalar-query.md#Use-Query">Kueri</a>: Mengambil data menggunakan ekspresi tertentu.</li>
 </ul>
 <h2 id="Comprehensive-Feature-Set" class="common-anchor-header">Kumpulan Fitur yang Lengkap<button data-href="#Comprehensive-Feature-Set" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -160,7 +160,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Selain fitur pencarian utama yang disebutkan di atas, Milvus juga menyediakan serangkaian fitur yang diimplementasikan di sekitar pencarian ANN sehingga Anda dapat memanfaatkan kemampuannya secara maksimal.</p>
+    </button></h2><p>Selain fitur-fitur pencarian utama yang disebutkan di atas, Milvus juga menyediakan serangkaian fitur yang diimplementasikan di sekitar pencarian ANN sehingga Anda dapat memanfaatkan kemampuannya secara maksimal.</p>
 <h3 id="API-and-SDK" class="common-anchor-header">API dan SDK<button data-href="#API-and-SDK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -181,7 +181,7 @@ summary: >-
 <li><a href="https://milvus.io/api-reference/pymilvus/v2.6.x/About.md">PyMilvus</a> (SDK Python) (resmi)</li>
 <li><a href="https://milvus.io/api-reference/go/v2.6.x/About.md">SDK Go</a> (resmi)</li>
 <li><a href="https://milvus.io/api-reference/java/v2.6.x/About.md">SDK Java</a> (resmi)</li>
-<li><a href="https://milvus.io/api-reference/node/v2.6.x/About.md">Node.js</a> (JavaScript) SDK (resmi)</li>
+<li>SDK<a href="https://milvus.io/api-reference/node/v2.6.x/About.md">Node.js</a> (JavaScript) (resmi)</li>
 <li><a href="https://milvus.io/api-reference/csharp/v2.2.x/About.md">C#</a> (disumbangkan oleh Microsoft)</li>
 <li><a href="https://milvus.io/api-reference/cpp/v2.6.x/About.md">SDK C++</a> (resmi)</li>
 <li>Rust SDK (sedang dikembangkan)</li>
@@ -201,14 +201,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Selain tipe data primitif, Milvus mendukung berbagai tipe data lanjutan beserta metrik jarak yang berlaku masing-masing.</p>
+    </button></h3><p>Selain tipe data primitif, Milvus mendukung berbagai tipe data lanjutan beserta metrik jarak yang berlaku untuk masing-masing tipe tersebut.</p>
 <ul>
 <li><a href="/docs/id/sparse_vector.md">Vektor Sparse</a></li>
 <li><a href="/docs/id/index-vector-fields.md">Vektor Biner</a></li>
 <li><a href="/docs/id/use-json-fields.md">Dukungan JSON</a></li>
 <li><a href="/docs/id/array_data_type.md">Dukungan Array</a></li>
 <li><a href="/docs/id/geometry-field.md">Geolokasi</a></li>
-<li><a href="/docs/id/text.md">Teks</a> (Milvus 3.0 dan yang lebih baru; memerlukan Storage V3)</li>
+<li><a href="/docs/id/text.md">Teks</a> (Milvus 3.0 dan seterusnya; memerlukan Storage V3)</li>
 </ul>
 <h3 id="Why-Milvus" class="common-anchor-header">Mengapa Milvus?<button data-href="#Why-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -235,7 +235,7 @@ summary: >-
 <li><p><strong>Vektor Sparse untuk Pencarian Teks Lengkap dan Pencarian Hibrida</strong></p>
 <p>Selain pencarian semantik melalui vektor padat, Milvus juga secara native mendukung <a href="/docs/id/full-text-search.md">pencarian teks lengkap</a> dengan BM25 serta embedding spars yang dipelajari seperti SPLADE dan BGE-M3. Pengguna dapat menyimpan vektor spars dan vektor padat dalam koleksi yang sama, serta mendefinisikan fungsi untuk menyusun ulang peringkat hasil dari beberapa permintaan pencarian. Lihat contoh <a href="/docs/id/full_text_search_with_milvus.md">Pencarian Hibrida dengan pencarian semantik + pencarian teks lengkap</a>.</p></li>
 <li><p><strong>Keamanan Data dan Kontrol Akses Berbasis Peran</strong></p>
-<p>Milvus memastikan keamanan data dengan menerapkan <a href="/docs/id/authenticate.md">otentikasi pengguna wajib</a>, <a href="/docs/id/tls.md">enkripsi TLS</a>, dan <a href="/docs/id/rbac.md">Kontrol Akses Berbasis Peran (RBAC)</a>. Otentikasi pengguna memastikan bahwa hanya pengguna yang berwenang dengan kredensial yang valid yang dapat mengakses basis data, sementara enkripsi TLS mengamankan semua komunikasi di dalam jaringan. Selain itu, RBAC memungkinkan kontrol akses terperinci dengan menetapkan izin khusus kepada pengguna berdasarkan peran mereka. Fitur-fitur ini menjadikan Milvus pilihan yang andal dan aman untuk aplikasi perusahaan, yang melindungi data sensitif dari akses tidak sah dan potensi pelanggaran.</p></li>
+<p>Milvus memastikan keamanan data dengan menerapkan <a href="/docs/id/authenticate.md">otentikasi pengguna wajib</a>, <a href="/docs/id/tls.md">enkripsi TLS</a>, dan <a href="/docs/id/rbac.md">Kontrol Akses Berbasis Peran (RBAC)</a>. Otentikasi pengguna memastikan bahwa hanya pengguna yang berwenang dengan kredensial yang valid yang dapat mengakses basis data, sementara enkripsi TLS mengamankan semua komunikasi di dalam jaringan. Selain itu, RBAC memungkinkan kontrol akses terperinci dengan memberikan izin khusus kepada pengguna berdasarkan peran mereka. Fitur-fitur ini menjadikan Milvus pilihan yang andal dan aman untuk aplikasi perusahaan, melindungi data sensitif dari akses yang tidak sah dan potensi pelanggaran.</p></li>
 </ul>
 <h3 id="AI-Integrations" class="common-anchor-header">Integrasi AI<button data-href="#AI-Integrations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -254,11 +254,11 @@ summary: >-
       </svg>
     </button></h3><ul>
 <li><p>Integrasi Model Embedding
-Model Embedding mengubah data tidak terstruktur menjadi representasi numeriknya di ruang data berdimensi tinggi sehingga Anda dapat menyimpannya di Milvus. Saat ini, PyMilvus, SDK Python, mengintegrasikan beberapa model embedding sehingga Anda dapat dengan cepat menyiapkan data Anda menjadi vektor embedding. Untuk detailnya, lihat <a href="/docs/id/embeddings.md">Ikhtisar Embedding</a>.</p></li>
+Model Embedding mengubah data tidak terstruktur menjadi representasi numeriknya di ruang data berdimensi tinggi sehingga Anda dapat menyimpannya di Milvus. Saat ini, PyMilvus, SDK Python, mengintegrasikan beberapa model embedding sehingga Anda dapat dengan cepat mempersiapkan data Anda menjadi vektor embedding. Untuk detailnya, lihat <a href="/docs/id/embeddings.md">Ikhtisar Embedding</a>.</p></li>
 <li><p>Integrasi Model Reranking
 Dalam bidang pencarian informasi dan AI generatif, reranker merupakan alat penting yang mengoptimalkan urutan hasil dari pencarian awal. PyMilvus juga mengintegrasikan beberapa model reranking untuk mengoptimalkan urutan hasil yang dikembalikan dari pencarian awal. Untuk detailnya, lihat <a href="/docs/id/rerankers-overview.md">Ikhtisar Reranker</a>.</p></li>
 <li><p>Integrasi LangChain dan Alat AI Lainnya
-Di era GenAI, alat-alat seperti LangChain mendapat banyak perhatian dari pengembang aplikasi. Sebagai komponen inti, Milvus biasanya berfungsi sebagai penyimpanan vektor dalam alat-alat tersebut. Untuk mempelajari cara mengintegrasikan Milvus ke dalam alat AI favorit Anda, lihat <a href="/docs/id/integrate_with_openai.md">Integrasi</a> dan <a href="/docs/id/build-rag-with-milvus.md">Tutorial</a> kami.</p></li>
+Di era GenAI, alat-alat seperti LangChain menarik banyak perhatian dari pengembang aplikasi. Sebagai komponen inti, Milvus biasanya berfungsi sebagai penyimpanan vektor dalam alat-alat tersebut. Untuk mempelajari cara mengintegrasikan Milvus ke dalam alat AI favorit Anda, lihat <a href="/docs/id/integrate_with_openai.md">Integrasi</a> dan <a href="/docs/id/build-rag-with-milvus.md">Tutorial</a> kami.</p></li>
 </ul>
 <h3 id="Tools-and-Ecosystem" class="common-anchor-header">Alat dan Ekosistem<button data-href="#Tools-and-Ecosystem" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -277,15 +277,15 @@ Di era GenAI, alat-alat seperti LangChain mendapat banyak perhatian dari pengemb
       </svg>
     </button></h3><ul>
 <li><p>Attu
-Attu adalah antarmuka pengguna grafis (GUI) intuitif all-in-one yang membantu Anda mengelola Milvus dan data yang disimpannya. Untuk detailnya, lihat repositori <a href="https://github.com/zilliztech/attu">Attu</a>.</p></li>
+Attu adalah antarmuka pengguna grafis (GUI) intuitif serba guna yang membantu Anda mengelola Milvus dan data yang disimpannya. Untuk detailnya, lihat repositori <a href="https://github.com/zilliztech/attu">Attu</a>.</p></li>
 <li><p>Birdwatcher
 Birdwatcher adalah alat debugging untuk Milvus. Dengan menggunakannya untuk terhubung ke etcd, Anda dapat memeriksa status sistem Milvus Anda atau mengonfigurasinya secara langsung. Untuk detailnya, lihat <a href="/docs/id/birdwatcher_overview.md">BirdWatcher</a>.</p></li>
 <li><p>Integrasi Prometheus &amp; Grafana
-Prometheus adalah rangkaian alat pemantauan sistem dan peringatan sumber terbuka untuk Kubernetes. Grafana adalah tumpukan visualisasi sumber terbuka yang dapat terhubung dengan semua sumber data. Anda dapat menggunakan Prometheus &amp; Grafana sebagai penyedia layanan pemantauan untuk memantau kinerja Milvus terdistribusi secara visual. Untuk detailnya, lihat <a href="/docs/id/monitor.md">Deploying Monitoring Services</a>.</p></li>
+Prometheus adalah rangkaian alat pemantauan dan peringatan sistem sumber terbuka untuk Kubernetes. Grafana adalah tumpukan visualisasi sumber terbuka yang dapat terhubung dengan semua sumber data. Anda dapat menggunakan Prometheus &amp; Grafana sebagai penyedia layanan pemantauan untuk memantau kinerja Milvus terdistribusi secara visual. Untuk detailnya, lihat <a href="/docs/id/monitor.md">Deploying Monitoring Services</a>.</p></li>
 <li><p>Milvus Backup
 Milvus Backup adalah alat yang memungkinkan pengguna mencadangkan dan memulihkan data Milvus. Alat ini menyediakan antarmuka baris perintah (CLI) dan antarmuka pemrograman aplikasi (API) agar dapat disesuaikan dengan berbagai skenario aplikasi. Untuk detailnya, lihat <a href="/docs/id/milvus_backup_overview.md">Milvus Backup</a>.</p></li>
 <li><p>Milvus Capture Data Change (CDC)
-Milvus CDC dapat mereplikasi perubahan data dari satu kluster Milvus ke kluster lainnya untuk pemulihan bencana (disaster recovery) tipe primer-standby. Untuk detailnya, lihat <a href="/docs/id/milvus_cdc_overview.md">Milvus CDC</a>.</p></li>
+Milvus CDC dapat mereplikasi perubahan data dari satu kluster Milvus ke kluster lainnya untuk pemulihan bencana (primary-standby). Untuk detailnya, lihat <a href="/docs/id/milvus_cdc_overview.md">Milvus CDC</a>.</p></li>
 <li><p>Konektor Milvus
 Milvus telah merencanakan serangkaian konektor agar Anda dapat mengintegrasikan Milvus secara mulus dengan alat pihak ketiga, seperti Apache Spark. Saat ini, Anda dapat menggunakan Konektor Spark kami untuk mengalirkan data Milvus ke Apache Spark guna pemrosesan pembelajaran mesin. Untuk detailnya, lihat <a href="/docs/id/integrate_with_spark.md">Konektor Spark-Milvus</a>.</p></li>
 <li><p>Layanan Transmisi Vektor (VTS)

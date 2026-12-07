@@ -48,7 +48,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 會根據經驗數據，自動為特定欄位決定最適合的索引類型與參數。此功能特別適用於您無需自行控制特定索引參數的情況。如需更多資訊，請參閱<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>。</p>
+    </button></h2><p>Milvus 會根據經驗數據，自動為特定欄位決定最適合的索引類型與參數。此功能特別適用於您無需控制特定索引參數的情況。如需更多資訊，請參閱<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>。</p>
 <h2 id="Attu" class="common-anchor-header">Attu<button data-href="#Attu" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -80,7 +80,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="/docs/zh-hant/birdwatcher_overview.md">Birdwatcher</a>是 Milvus 的除錯工具，可連線至 etcd，讓您監控 Milvus 伺服器的狀態並進行即時調整。它同時支援 etcd 檔案備份，協助開發人員進行故障排除。</p>
+    </button></h2><p><a href="/docs/zh-hant/birdwatcher_overview.md">Birdwatcher</a>是 Milvus 的除錯工具，可連線至 etcd，讓您監控 Milvus 伺服器的狀態並進行即時調整。它亦支援 etcd 檔案備份，協助開發人員進行故障排除。</p>
 <h2 id="Bulk-Writer" class="common-anchor-header">Bulk Writer<button data-href="#Bulk-Writer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -144,7 +144,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 採用<a href="#pchannel">PChannel</a>與<a href="#vchannel">VChannel</a> 兩種通道，作為其串流服務架構的一部分。每個 PChannel 對應由<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker</a> 管理的 WAL 串流，而每個 VChannel 則對應集合中的分片。串流服務負責管理這些通道，以確保資料一致性與故障恢復。</p>
+    </button></h2><p>Milvus 採用兩種通道類型<a href="#pchannel">——PChannel</a>與<a href="#vchannel">VChannel——</a>作為其串流服務架構的一部分。每個 PChannel 對應由<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker</a> 管理的 WAL 串流，而每個 VChannel 則對應集合中的分片。串流服務負責管理這些通道，以確保資料一致性與故障恢復。</p>
 <h2 id="Collection" class="common-anchor-header">集合<button data-href="#Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -208,7 +208,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 提供內建的嵌入向量函式，可與常見的嵌入向量提供者配合使用。在 Milvus 中建立集合之前，您可以使用這些函式為資料集產生嵌入向量，藉此簡化資料準備與向量搜尋的流程。如需實際建立嵌入向量的操作指南，請參閱《<a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">使用 PyMilvus 模型產生文字嵌入向量</a>》。</p>
+    </button></h2><p>Milvus 提供內建的嵌入向量函式，可與常見的嵌入向量提供者配合使用。在 Milvus 中建立集合之前，您可以使用這些函式為資料集產生嵌入向量，藉此簡化資料準備與向量搜尋的流程。若要實際建立嵌入向量，請參閱<a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">《使用 PyMilvus 模型產生文字嵌入向量</a>》。</p>
 <h2 id="Entity" class="common-anchor-header">實體<button data-href="#Entity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -224,7 +224,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>實體由一組代表現實世界物件的欄位所組成。Milvus 中的每個實體皆由一個唯一的主鍵所代表。</p>
+    </button></h2><p>實體由一組代表現實世界物件的欄位所組成。Milvus 中的每個實體皆由一個唯一的主鍵來表示。</p>
 <p>您可以自訂主鍵。若未手動設定，Milvus 會自動為實體指派主鍵。若選擇自訂主鍵，請注意 Milvus 目前尚不支援主鍵去重功能。因此，同一個集合中可能會出現重複的主鍵。如需更多資訊，請參閱<a href="/docs/zh-hant/insert-update-delete.md#Insert-entities">《插入實體》</a>。</p>
 <h2 id="Field" class="common-anchor-header">欄位<button data-href="#Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -241,7 +241,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 集合中的欄位相當於 RDBMS 中的資料表欄位。欄位可以是用於結構化資料的標量欄位（例如數字、字串），或是用於嵌入向量的向量欄位。</p>
+    </button></h2><p>Milvus 集合中的欄位相當於 RDBMS 中的資料表欄位。欄位可以是用於結構化資料（例如數字、字串）的標量欄位，或是用於嵌入向量的向量欄位。</p>
 <h2 id="Filter" class="common-anchor-header">篩選<button data-href="#Filter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>篩選搜尋將標量篩選器套用至向量搜尋，讓您能依據特定條件精確篩選搜尋結果。如需更多資訊，請參閱「<a href="/docs/zh-hant/single-vector-search.md#Filtered-search">篩選搜尋</a>」。</p>
+    </button></h2><p>篩選搜尋將標量篩選器套用至向量搜尋，讓您能依據特定條件精確篩選搜尋結果。如需更多資訊，請參閱「<a href="/docs/zh-hant/filtered-search.md#Filtered-Search">篩選搜尋</a>」。</p>
 <h2 id="Hybrid-search" class="common-anchor-header">混合搜尋<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a>是 Milvus 的核心向量執行引擎，整合了多個向量相似度搜尋函式庫，包括 Faiss、Hnswlib 及 Annoy。 Knowhere 亦專為支援異質運算而設計。它能控制應在何種硬體（CPU 或 GPU）上執行索引建置與搜尋請求。這正是 Knowhere 名稱的由來——「知曉」該在何處執行操作。</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a>是 Milvus 的核心向量執行引擎，整合了多個向量相似性搜尋函式庫，包括 Faiss、Hnswlib 及 Annoy。 Knowhere 亦專為支援異質運算而設計。它能控制應在何種硬體（CPU 或 GPU）上執行索引建置與搜尋請求。這正是 Knowhere 名稱的由來——「知曉」該在何處執行操作。</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">日誌快照<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -355,7 +355,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>日誌快照是一種二進位日誌，是分段中的較小單位，用於記錄並處理 Milvus 中資料的更新與變更。分段中的資料會儲存於多個二進位日誌中。Milvus 中有三種類型的二進位日誌：InsertBinlog、DeleteBinlog 以及 DDLBinlog。 如需更多資訊，請參閱「<a href="https://milvus.io/docs/four_layers.md#Meta-storage">元資料儲存</a>」。</p>
+    </button></h2><p>日誌快照是一種二進位日誌，它是分段中的較小單位，用於記錄並處理 Milvus 中資料的更新與變更。分段中的資料會儲存於多個二進位日誌中。Milvus 中有三種類型的二進位日誌：InsertBinlog、DeleteBinlog 以及 DDLBinlog。 如需更多資訊，請參閱「<a href="https://milvus.io/docs/four_layers.md#Meta-storage">元資料儲存</a>」。</p>
 <!-- ## Log subscriber
 <p>Log subscribers subscribe to the log sequence to update the local data and provide services in the form of read-only copies. --></p>
 <!-- ## Message storage
@@ -375,7 +375,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>相似度度量類型用於衡量向量之間的相似度。目前，Milvus 支援歐幾里得距離 (L2)、內積 (IP)、餘弦相似度 (COSINE) 以及二進位度量類型。您可以根據使用情境選擇最適合的度量類型。如需更多資訊，請參閱<a href="https://milvus.io/docs/metric.md">《相似度度量》</a>。</p>
+    </button></h2><p>相似度度量類型用於衡量向量之間的相似性。目前，Milvus 支援歐幾里得距離 (L2)、內積 (IP)、餘弦相似度 (COSINE) 以及二進位度量類型。您可以根據使用情境選擇最適合的度量類型。如需更多資訊，請參閱<a href="https://milvus.io/docs/metric.md">《相似度度量》</a>。</p>
 <h2 id="MemoryBuffer" class="common-anchor-header">MemoryBuffer<button data-href="#MemoryBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -391,7 +391,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MemoryBuffer 是 Woodpecker 的一種輕量級部署模式，會將傳入的寫入資料暫時緩衝在記憶體中，並定期將其寫入雲端物件儲存。此模式最適合用於小規模部署中的大量批次工作負載，或優先考量簡便性而非效能的生產環境。如需更多資訊，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構</a>》。</p>
+    </button></h2><p>MemoryBuffer 是 Woodpecker 的一種輕量級部署模式，會將傳入的寫入資料暫時緩衝在記憶體中，並定期將其寫入雲端物件儲存。此模式最適合用於小規模部署中的大量批次工作負載，或優先考量簡易性而非效能的生產環境。如需更多資訊，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構》</a>。</p>
 <h2 id="Mmap" class="common-anchor-header">Mmap<button data-href="#Mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,7 +407,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>記憶體映射檔案透過將檔案內容直接映射至記憶體中，實現高效的数据處理。當記憶體資源有限且無法載入所有資料時，此功能尤為實用。此技術可在一定程度上提升資料容量並維持效能。然而，若資料量遠超過記憶體容量，搜尋與查詢速度可能會大幅下降。 如需更多資訊，請參閱《<a href="https://milvus.io/docs/mmap.md">支援 MMap 的資料儲存</a>》。</p>
+    </button></h2><p>記憶體映射檔案透過將檔案內容直接映射至記憶體中，實現高效的数据處理。當記憶體受限且無法載入所有資料時，此功能特別有用。此技術可在某種程度上提升資料容量並維持效能。然而，若資料量遠超過記憶體容量，搜尋與查詢速度可能會大幅下降。 如需更多資訊，請參閱《<a href="https://milvus.io/docs/mmap.md">支援 MMap 的資料儲存</a>》。</p>
 <h2 id="Milvus-Backup" class="common-anchor-header">Milvus 備份<button data-href="#Milvus-Backup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -455,7 +455,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">Milvus 命令列介面</a>(CLI) 是一款支援資料庫連線、資料操作以及資料匯入與匯出的命令列工具。它基於<a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK</a>，可透過終端機以互動式命令列提示執行指令。</p>
+    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">Milvus 命令列介面</a>(CLI) 是一款支援資料庫連線、資料操作以及資料匯入與匯出的命令列工具。它基於<a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK，</a>允許使用者透過終端機，利用互動式命令列提示來執行指令。</p>
 <h2 id="Milvus-Migration" class="common-anchor-header">Milvus Migration<button data-href="#Milvus-Migration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -503,7 +503,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 的<a href="https://milvus.io/docs/install_standalone-docker.md">獨立部署模式中</a>，所有操作（包括資料插入、索引建置及向量相似度搜尋）皆在單一程序中完成。</p>
+    </button></h2><p>在 Milvus 的<a href="https://milvus.io/docs/install_standalone-docker.md">獨立部署模式中</a>，所有操作（包括資料插入、索引建立及向量相似度搜尋）皆在單一進程中完成。</p>
 <h2 id="Multi-Vector" class="common-anchor-header">多向量<button data-href="#Multi-Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -551,7 +551,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>欄位的「分區鍵」屬性可根據實體的分區鍵值，將實體區分至不同的分區中。此分組機制確保具有相同鍵值的實體會集中儲存，當系統依據分區鍵欄位進行篩選查詢時，可跳過無關的分區，從而加速搜尋操作。如需更多資訊，請參閱<a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">「使用分區鍵」</a>。</p>
+    </button></h2><p>欄位的「分區鍵」屬性可根據實體的分區鍵值，將實體區分至不同的分區中。此分組機制確保具有相同鍵值的實體會集中儲存，當系統依據分區鍵欄位進行篩選查詢時，可跳過無關的分區，從而加速搜尋作業。如需更多資訊，請參閱<a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">「使用分區鍵</a>」。</p>
 <h2 id="PChannel" class="common-anchor-header">PChannel<button data-href="#PChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -567,7 +567,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PChannel 代表「實體通道」。每個 PChannel 對應一個由 Woodpecker 管理的 WAL 串流。預設情況下，當 Milvus 叢集啟動時，系統會指派一組 PChannel 來儲存記錄資料插入、刪除及更新操作的日誌。如需更多資訊，請參閱「<a href="/docs/zh-hant/streaming_service.md">串流服務」</a>。</p>
+    </button></h2><p>PChannel 代表「實體通道」。每個 PChannel 對應一個由 Woodpecker 管理的 WAL 串流。預設情況下，當 Milvus 叢集啟動時，系統會指派一組 PChannel 來儲存記錄資料插入、刪除及更新的日誌。如需更多資訊，請參閱「<a href="/docs/zh-hant/streaming_service.md">串流服務」</a>。</p>
 <h2 id="PyMilvus" class="common-anchor-header">PyMilvus<button data-href="#PyMilvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>範圍搜尋可讓您找出位於搜尋向量指定距離範圍內的向量。如需更多資訊，請參閱《<a href="https://milvus.io/docs/single-vector-search.md#Range-search">範圍搜尋</a>》。</p>
+    </button></h2><p>範圍搜尋可讓您找出位於搜尋向量指定距離範圍內的向量。如需更多資訊，請參閱<a href="https://milvus.io/docs/range-search.md#Range-Search">「範圍搜尋」</a>。</p>
 <h2 id="Schema" class="common-anchor-header">模式<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -647,7 +647,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>模式是定義資料類型與資料屬性的元資料。每個集合皆擁有專屬的集合模式，用以定義集合的所有欄位、自動 ID（主鍵）分配功能，以及集合描述。欄位模式亦包含於集合模式中，用以定義欄位的名稱、資料類型及其他屬性。 如需更多資訊，請參閱「<a href="https://milvus.io/docs/schema.md#Manage-Schema">管理模式</a>」。</p>
+    </button></h2><p>模式是定義資料類型與資料屬性的元資料。每個集合皆擁有專屬的集合模式，用以定義集合的所有欄位、自動 ID（主鍵）分配啟用狀態，以及集合描述。集合模式中亦包含欄位模式，用以定義欄位的名稱、資料類型及其他屬性。 如需更多資訊，請參閱「<a href="https://milvus.io/docs/schema.md#Manage-Schema">管理模式</a>」。</p>
 <h2 id="Search" class="common-anchor-header">搜尋<button data-href="#Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -680,7 +680,7 @@ title: 術語
         ></path>
       </svg>
     </button></h2><p>分段（Segment）是自動建立的資料檔案，用於儲存插入的資料。一個集合可能包含多個分段，而每個分段可容納大量實體。在向量相似度搜尋過程中，Milvus 會檢視每個分段以彙整搜尋結果。</p>
-<p>分段分為兩種類型：增長型與封存型。增長型分段會持續收集新資料，直到達到特定閾值或時間限制為止，之後便會轉為封存型。一旦封存，該分段將不再接受新資料，並會被轉移至物件儲存。 與此同時，新進資料將被導向至新的增長型分段。從增長型分段轉為封存型分段的觸發條件，為達到預先定義的實體上限，或超過增長狀態的最大允許持續時間。如需更多資訊，請參閱《<a href="https://milvus.io/docs/replica.md#Design-Details">設計細節</a>》。</p>
+<p>分段分為兩種類型：增長型與封存型。增長型分段會持續收集新資料，直到達到特定閾值或時間限制為止，之後便會轉為封存型。一旦封存，該分段將不再接受新資料，並會被轉移至物件儲存。 與此同時，新進資料將被導向至新的增長型分段。從增長型分段轉為封存型分段的觸發條件，為達到預先定義的實體上限，或超過增長狀態下的最大允許持續時間。如需更多資訊，請參閱《<a href="https://milvus.io/docs/replica.md#Design-Details">設計細節》</a>。</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Spark-Milvus 連接器<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -729,7 +729,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>稀疏向量透過向量嵌入來表示單字或短語，其中大部分元素為零，僅有一個非零元素表示特定單字的存在。稀疏向量模型（例如 SPLADEv2）在域外知識搜尋、關鍵字感知能力及可解釋性方面，表現優於密集模型。 如需更多資訊，請參閱《<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">稀疏向量》</a>。</p>
+    </button></h2><p>稀疏向量透過向量嵌入來表示單字或短語，其中多數元素為零，僅有一個非零元素表示特定單字的存在。稀疏向量模型（例如 SPLADEv2）在域外知識搜尋、關鍵字感知能力及可解釋性方面，表現優於密集模型。 如需更多資訊，請參閱《<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">稀疏向量》</a>。</p>
 <h2 id="Streaming-Service" class="common-anchor-header">串流服務<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -745,7 +745,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>串流服務是 Milvus 內部串流系統模組的概念，其建構於預寫日誌（WAL）之上，用以支援各項與串流相關的功能。這些功能包括串流資料的導入／訂閱、叢集狀態的故障恢復、將串流資料轉換為歷史資料，以及針對不斷增長的資料進行查詢。 該服務由串流協調器、串流節點叢集及串流客戶端等元件組成。如需更多資訊，請參閱《<a href="/docs/zh-hant/streaming_service.md">串流服務</a>》。</p>
+    </button></h2><p>串流服務是 Milvus 內部串流系統模組的概念，其建構於預寫日誌（WAL）之上，用以支援各項與串流相關的功能。這些功能包括串流資料的攝取／訂閱、叢集狀態的故障恢復、將串流資料轉換為歷史資料，以及針對不斷增長的資料進行查詢。 該服務由串流協調器、串流節點叢集及串流客戶端等元件組成。如需更多資訊，請參閱《<a href="/docs/zh-hant/streaming_service.md">串流服務</a>》。</p>
 <h2 id="Unstructured-data" class="common-anchor-header">非結構化資料<button data-href="#Unstructured-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -777,7 +777,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>VChannel 代表虛擬通道。每個 VChannel 代表集合中的一个分片。每個集合都會被分配一組 VChannel，用於記錄資料的插入、刪除和更新。VChannel 們在邏輯上相互獨立，但在實體層面上透過串流服務共享資源。如需更多資訊，請參閱《<a href="/docs/zh-hant/streaming_service.md">串流服務》</a>。</p>
+    </button></h2><p>VChannel 代表虛擬通道。每個 VChannel 代表集合中的一个分片。每個集合都會被分配一組 VChannel，用以記錄資料的插入、刪除和更新。VChannel 們在邏輯上相互分離，但在物理層面上透過串流服務共享資源。如需更多資訊，請參閱《<a href="/docs/zh-hant/streaming_service.md">串流服務》</a>。</p>
 <h2 id="Vector" class="common-anchor-header">向量<button data-href="#Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -825,7 +825,7 @@ title: 術語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Woodpecker 是 Milvus 2.6 中一款雲原生的 WAL 系統，用以取代 Kafka 和 Pulsar。憑藉零磁碟架構及兩種部署模式（MemoryBuffer 和 QuorumBuffer），它能在物件儲存上提供高吞吐量、低運作開銷以及無縫的可擴展性。 如需更多資訊，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構</a>》。</p>
+    </button></h2><p>Woodpecker 是 Milvus 2.6 中一款雲原生的 WAL 系統，用以取代 Kafka 和 Pulsar。憑藉零磁碟架構及兩種部署模式（MemoryBuffer 與 QuorumBuffer），它能在物件儲存上提供高吞吐量、低運作開銷以及無縫的可擴展性。 如需更多資訊，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構</a>》。</p>
 <h2 id="Zilliz-Cloud" class="common-anchor-header">Zilliz Cloud<button data-href="#Zilliz-Cloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

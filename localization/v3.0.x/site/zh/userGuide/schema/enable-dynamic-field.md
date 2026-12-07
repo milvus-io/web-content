@@ -3,7 +3,7 @@ id: enable-dynamic-field.md
 title: Dynamic Field
 summary: >-
   Milvus 允许您通过一项名为“Dynamic Field”的特殊功能，插入具有灵活且不断演变结构的实体。该字段以名为 $meta 的隐藏 JSON
-  字段形式实现，它会自动存储数据中所有未在 Schema 中显式定义的字段。
+  字段形式实现，它会自动存储数据中未在 Schema 中显式定义的任何字段。
 ---
 <h1 id="Dynamic-Field" class="common-anchor-header">Dynamic Field<button data-href="#Dynamic-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1052,7 +1052,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
 <div class="alert note">
 <ul>
 <li><p>If type conversion fails (e.g. value <code translate="no">&quot;not_a_number&quot;</code> cannot be converted to a number), the value is skipped and unindexed.</p></li>
-<li><p>For details on cast function parameters, refer to <a href="/docs/zh/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion">JSON Field</a>.</p></li>
+<li><p>For details on cast function parameters, refer to <a href="/docs/zh/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">JSON Field</a>.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Apply indexes to the collection<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">

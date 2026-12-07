@@ -20,7 +20,7 @@ title: Установка кластера Milvus с помощью Milvus Opera
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>На этой странице показано, как запустить экземпляр Milvus в Kubernetes с помощью <a href="https://github.com/zilliztech/milvus-operator">Milvus Operator</a>.</p>
+    </button></h1><p>На этой странице описано, как запустить экземпляр Milvus в Kubernetes с помощью <a href="https://github.com/zilliztech/milvus-operator">Milvus Operator</a>.</p>
 <h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,7 +36,7 @@ title: Установка кластера Milvus с помощью Milvus Opera
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Operator — это решение, которое помогает развертывать и управлять полным стеком сервисов Milvus для целевых кластеров Kubernetes (K8s). Стек включает все компоненты Milvus и соответствующие зависимости, такие как etcd и MinIO, а также Woodpecker в качестве встроенной очереди сообщений.</p>
+    </button></h2><p>Milvus Operator — это решение, которое помогает развертывать и управлять полным стеком сервисов Milvus в целевых кластерах Kubernetes (K8s). Стек включает все компоненты Milvus и соответствующие зависимости, такие как etcd и MinIO, а также Woodpecker в качестве встроенной очереди сообщений.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Предварительные условия<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -87,7 +87,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
  <a href="#kubectl"> Kubectl</a>
 </div>
 <div class="filter-helm">
-<p>Выполните следующую команду, чтобы установить Milvus Operator с помощью Helm.</p>
+<p>Выполните следующую команду для установки Milvus Operator с помощью Helm.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm install milvus-operator \
   -n milvus-operator --create-namespace \
   --<span class="hljs-built_in">wait</span> --wait-for-jobs \
@@ -116,7 +116,7 @@ CRD Documentation can be found in https://github.com/zilliztech/milvus-operator/
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-kubectl">
-<p>Выполните следующую команду, чтобы установить Milvus Operator с помощью <code translate="no">kubectl</code>.</p>
+<p>Выполните следующую команду для установки Milvus Operator с помощью <code translate="no">kubectl</code>.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/deploy/manifests/deployment.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>По завершении процесса установки вы увидите вывод, похожий на приведенный ниже.</p>
@@ -135,7 +135,7 @@ service/milvus-operator-controller-manager-metrics-service created
 service/milvus-operator-webhook-service created
 deployment.apps/milvus-operator-controller-manager created
 <button class="copy-code-btn"></button></code></pre>
-<p>Вы можете проверить, запущен ли под Milvus Operator, следующим образом:</p>
+<p>Проверить, запущен ли под Milvus Operator, можно следующим образом:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get pods -n milvus-operator</span>
 
 NAME                               READY   STATUS    RESTARTS   AGE
@@ -179,14 +179,15 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <p><strong>Основные особенности архитектуры в данном развертывании:</strong></p>
 <ul>
 <li><strong>Очередь сообщений</strong>: <a href="/docs/ru/woodpecker.md">используется Woodpecker</a> (упрощает обслуживание инфраструктуры)</li>
-<li><strong>Узел потоковой обработки</strong>: включён для улучшенной обработки данных</li>
+<li><strong>Узел потоковой обработки</strong>: включён для усовершенствованной обработки данных</li>
 <li><strong>Координатор Mix</strong>: объединенные компоненты координатора для повышения эффективности</li>
 </ul>
 <p>Для настройки этих параметров мы рекомендуем воспользоваться инструментом <a href="https://milvus.io/tools/sizing">Milvus Sizing Tool</a>, чтобы скорректировать конфигурацию с учётом фактического объёма ваших данных, а затем загрузить соответствующий файл YAML. Подробнее о параметрах конфигурации см. в документе <a href="https://milvus.io/docs/system_configuration.md">«Контрольный список системных настроек Milvus</a>».</p>
 <div class="alert note">
 <ul>
-<li>Имя релиза должно содержать только буквы, цифры и дефисы. Точки в имени релиза не допускаются.</li>
-<li>Вы также можете развернуть экземпляр Milvus в автономном режиме, при котором все его компоненты находятся в одном под. Для этого измените URL файла конфигурации в приведенной выше команде на <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
+<li>Название версии должно содержать только буквы, цифры и дефисы. Точки в названии версии не допускаются.</li>
+<li>Чтобы развернуть конкретный релиз Milvus (например, <code translate="no">v3.0.7</code>), загрузите файл <code translate="no">milvus_cluster_woodpecker.yaml</code> и установите значение <code translate="no">spec.components.image</code> равным <code translate="no">milvusdb/milvus:v3.0.7</code> перед запуском команды <code translate="no">kubectl apply</code>.</li>
+<li>Вы также можете развернуть экземпляр Milvus в автономном режиме, при котором все его компоненты находятся в одном поде. Для этого измените URL в конфигурационном файле в приведенной выше команде на <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
 <h3 id="2-Check-Milvus-cluster-status" class="common-anchor-header">2. Проверка состояния кластера Milvus<button data-href="#2-Check-Milvus-cluster-status" class="anchor-icon" translate="no">
@@ -204,10 +205,10 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Выполните следующую команду, чтобы проверить состояние кластера Milvus</p>
+    </button></h3><p>Запустите следующую команду, чтобы проверить состояние кластера Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Как только ваш кластер Milvus будет готов, вывод вышеуказанной команды должен быть похож на приведенный ниже. Если поле « <code translate="no">status.status</code> » (Состояние кластера) по-прежнему отображает « <code translate="no">Unhealthy</code> », ваш кластер Milvus все еще находится в процессе создания.</p>
+<p>Как только кластер Milvus будет готов, вывод вышеуказанной команды должен быть похож на приведенный ниже. Если поле « <code translate="no">status.status</code> » (Состояние кластера) по-прежнему отображает « <code translate="no">Unhealthy</code> », это означает, что кластер Milvus все еще находится в процессе создания.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -273,7 +274,7 @@ my-release-minio-3                               1/1     Running   0          2m
 <div class="alert note">
 <p>Если вы развернули Milvus в автономном режиме, измените имя пода с <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> на <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code>.</p>
 </div>
-<p>Затем выполните следующую команду, чтобы перенаправить локальный порт на порт, по которому работает Milvus.</p>
+<p>Затем выполните следующую команду, чтобы перенаправить локальный порт на порт, на котором работает Milvus.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530</span>
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -298,9 +299,9 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы можете просмотреть и обновить конфигурации вашего кластера Milvus, выполнив команду <code translate="no">patch</code> следующим образом:</p>
+    </button></h2><p>Вы можете просмотреть и обновить конфигурации вашего кластера Milvus, выполнив команду ` <code translate="no">patch</code> ` следующим образом:</p>
 <ol>
-<li><p>Выполните следующую команду, чтобы просмотреть предполагаемые настройки.</p>
+<li><p>Выполните следующую команду, чтобы предварительно просмотреть предполагаемые настройки.</p>
 <p>Ниже предполагается, что вы хотите обновить параметр ` <code translate="no">spec.components.disableMetric</code> ` на значение ` <code translate="no">false</code> ` мс.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl patch milvus my-release --<span class="hljs-built_in">type</span>=<span class="hljs-string">&#x27;merge&#x27;</span>\
   -p <span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;components&quot;:{&quot;disableMetric&quot;:false}}}&#x27;</span> \
@@ -332,7 +333,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
-<p>Теперь вы можете получить доступ к Milvus WebUI по адресу <code translate="no">http://localhost:27018</code>.</p>
+<p>Теперь вы можете получить доступ к Milvus Web UI по адресу <code translate="no">http://localhost:27018</code>.</p>
 <h2 id="Uninstall-Milvus" class="common-anchor-header">Удаление Milvus<button data-href="#Uninstall-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -353,7 +354,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>При удалении кластера Milvus с использованием конфигурации по умолчанию такие зависимости, как etcd и MinIO, не удаляются. Поэтому при следующей установке того же экземпляра кластера Milvus эти зависимости будут использоваться снова.</li>
+<li>При удалении кластера Milvus с использованием конфигурации по умолчанию зависимости, такие как etcd и MinIO, не удаляются. Поэтому при следующей установке того же экземпляра кластера Milvus эти зависимости будут использоваться снова.</li>
 <li>Чтобы удалить зависимости и заявки на постоянные тома (PVC) вместе с кластером Milvus, см. <a href="https://github.com/zilliztech/milvus-operator/blob/main/config/samples/milvus_deletion.yaml">файл конфигурации</a>.</li>
 </ul>
 </div>
@@ -396,7 +397,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В данном развертывании в качестве очереди сообщений используется <strong>Woodpecker</strong>, для метаданных — <strong>etcd</strong>, а для объектного хранилища — <strong>MinIO</strong>; все эти компоненты предоставляются оператором Milvus. Чтобы использовать другой бэкэнд с оператором, см.:</p>
+    </button></h2><p>В данном развертывании в качестве очереди сообщений используется <strong>Woodpecker</strong>, для метаданных — <strong>etcd</strong>, а для объектного хранилища — <strong>MinIO</strong>; все эти компоненты предоставляются оператором Milvus. Чтобы использовать другой бэкенд с оператором, см.:</p>
 <ul>
 <li>Очередь сообщений: <a href="/docs/ru/woodpecker.md">Woodpecker</a> (по умолчанию) · <a href="/docs/ru/message_storage_operator.md#Configure-Pulsar">Pulsar</a> · <a href="/docs/ru/message_storage_operator.md#Configure-Kafka">Kafka</a> · <a href="/docs/ru/message_storage_operator.md#Configure-RocksMQ">RocksMQ</a></li>
 <li>Объектное хранилище: <a href="/docs/ru/object_storage_operator.md">Настройка объектного хранилища с помощью Milvus Operator</a></li>
@@ -426,7 +427,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li><p>Ознакомиться с основными операциями Milvus:</p>
 <ul>
 <li><a href="/docs/ru/manage_databases.md">Управление базами данных</a></li>
-<li><a href="/docs/ru/manage-collections.md">Управлять коллекциями</a></li>
+<li><a href="/docs/ru/manage-collections.md">Управление коллекциями</a></li>
 <li><a href="/docs/ru/manage-partitions.md">Управлять разделами</a></li>
 <li><a href="/docs/ru/insert-update-delete.md">Вставка, обновление и удаление</a></li>
 <li><a href="/docs/ru/single-vector-search.md">Поиск по одному вектору</a></li>
@@ -442,7 +443,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 </ul></li>
 <li><p>Ознакомьтесь с <a href="/docs/ru/milvus-webui.md">Milvus WebUI</a> — интуитивно понятным веб-интерфейсом для мониторинга и управления Milvus.</p></li>
 <li><p>Ознакомьтесь с <a href="/docs/ru/milvus_backup_overview.md">Milvus Backup</a> — инструментом с открытым исходным кодом для резервного копирования данных Milvus.</p></li>
-<li><p>Ознакомьтесь с <a href="/docs/ru/birdwatcher_overview.md">Birdwatcher</a> — инструментом с открытым исходным кодом для отладки Milvus и динамического обновления конфигурации.</p></li>
+<li><p>Познакомьтесь с <a href="/docs/ru/birdwatcher_overview.md">Birdwatcher</a> — инструментом с открытым исходным кодом для отладки Milvus и динамического обновления конфигурации.</p></li>
 <li><p>Познакомьтесь с <a href="https://github.com/zilliztech/attu">Attu</a> — инструментом с графическим интерфейсом с открытым исходным кодом для интуитивного управления Milvus.</p></li>
 <li><p><a href="/docs/ru/monitor.md">Мониторинг Milvus с помощью Prometheus</a>.</p></li>
 </ul>

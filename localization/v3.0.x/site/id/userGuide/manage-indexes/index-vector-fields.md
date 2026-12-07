@@ -101,7 +101,7 @@ title: Indeks Bidang Vektor
 </tbody>
 </table>
 <div class="alert note">
-<p>Mulai dari Milvus 2.5.4 ke atas, ` <code translate="no">SPARSE_WAND</code> ` telah dihentikan penggunaannya. Sebagai gantinya, disarankan untuk menggunakan ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> ` untuk kesetaraan sambil tetap menjaga kompatibilitas. Untuk informasi lebih lanjut, lihat <a href="/docs/id/sparse_vector.md#Set-index-params-for-vector-field">Sparse Vector</a>.</p>
+<p>Mulai dari Milvus 2.5.4 ke atas, ` <code translate="no">SPARSE_WAND</code> ` sudah tidak direkomendasikan lagi. Sebagai gantinya, disarankan untuk menggunakan ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> ` untuk kesetaraan sambil tetap menjaga kompatibilitas. Untuk informasi lebih lanjut, lihat <a href="/docs/id/sparse_vector.md#Set-Index-Parameters">Sparse Vector</a>.</p>
 </div>
 </div>
 <p>Disarankan untuk membuat indeks baik untuk bidang vektor maupun bidang skalar yang sering diakses.</p>
@@ -127,13 +127,13 @@ title: Indeks Bidang Vektor
 </ul>
 <p>Potongan kode di bawah ini memanfaatkan kembali kode yang ada untuk membuat koneksi ke instance Milvus dan membuat koleksi tanpa menentukan parameter indeksnya. Dalam hal ini, koleksi tersebut tidak memiliki indeks dan tetap tidak dimuat.</p>
 <div class="language-python">
-<p>Untuk mempersiapkan pengindeksan, gunakan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> untuk terhubung ke server Milvus dan menyiapkan koleksi dengan menggunakan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>, <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>, dan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>.</p>
+<p>Untuk mempersiapkan pengindeksan, gunakan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> untuk terhubung ke server Milvus dan atur koleksi dengan menggunakan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>, <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>, dan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>.</p>
 </div>
 <div class="language-java">
 <p>Untuk mempersiapkan pengindeksan, gunakan <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> untuk terhubung ke server Milvus dan menyiapkan koleksi dengan menggunakan <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>, <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>, dan <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="language-javascript">
-<p>Untuk mempersiapkan proses pengindeksan, gunakan <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> untuk terhubung ke server Milvus dan menyiapkan koleksi dengan menggunakan <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
+<p>Untuk mempersiapkan pengindeksan, gunakan <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> untuk terhubung ke server Milvus dan menyiapkan koleksi dengan menggunakan <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Mengontrol cara indeks dibangun sehubungan dengan permintaan klien. Nilai yang valid:<br><ul><li><code translate="no">True</code> (default): Klien menunggu hingga indeks selesai dibangun sepenuhnya sebelum kembali. Ini berarti Anda tidak akan menerima respons hingga proses selesai.</li><li><code translate="no">False</code>: Klien akan merespons segera setelah permintaan diterima dan indeks sedang dibangun di latar belakang. Untuk mengetahui apakah pembuatan indeks telah selesai, gunakan metode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Mengontrol cara indeks dibangun sehubungan dengan permintaan klien. Nilai yang valid:<br><ul><li><code translate="no">True</code> (default): Klien menunggu hingga indeks selesai dibangun sepenuhnya sebelum kembali. Ini berarti Anda tidak akan menerima respons hingga proses selesai.</li><li><code translate="no">False</code>: Klien langsung merespons setelah permintaan diterima dan indeks sedang dibangun di latar belakang. Untuk mengetahui apakah pembuatan indeks telah selesai, gunakan metode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -425,7 +425,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 </table>
 <div class="admonition note">
 <p><strong>catatan</strong></p>
-<p>Saat ini, Anda hanya dapat membuat satu berkas indeks untuk setiap bidang dalam sebuah koleksi.</p>
+<p>Saat ini, Anda hanya dapat membuat satu file indeks untuk setiap bidang dalam sebuah koleksi.</p>
 </div>
 <h2 id="Check-Index-Details" class="common-anchor-header">Periksa Detail Indeks<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -3,19 +3,22 @@ id: home.md
 ---
 <div class="doc-h1-wrapper">
 <p><h1 class="title">
-Selamat datang di Milvus Docs!</h1></p>
+Selamat datang di Milvus Docs!
+</h1></p>
 <p><h2 class="sub-title">
-Di sini Anda akan mempelajari tentang apa itu Milvus, dan bagaimana cara menginstal, menggunakan, dan menggunakan Milvus untuk membangun aplikasi sesuai dengan kebutuhan bisnis Anda.</h2></p>
+Di sini Anda akan mempelajari apa itu Milvus, serta cara menginstal, menggunakan, dan menerapkan Milvus untuk membangun aplikasi sesuai dengan kebutuhan bisnis Anda.
+</h2></p>
 </div>
 <div class="doc-home-promotion-wrapper">
   <div class="promotion-content">
-    <h2 class="promotion-title">Coba Managed Milvus Secara Gratis!</h2>
-    <p class="promotion-desc">Zilliz Cloud tidak merepotkan, didukung oleh Milvus dan 10x lebih cepat.</p>
+    <h2 class="promotion-title">Coba Milvus Terkelola Secara Gratis!</h2>
+    <p class="promotion-desc">Zilliz Cloud sangat praktis, didukung oleh Milvus, dan 10 kali lebih cepat.</p>
   </div>
   <div class="cta-wrapper">
-   <a class="cta-global" href="https://cloud.zilliz.com/signup?utm_source=partner&utm_medium=referral&utm_campaign=2025-02-24_doc_home_milvus.io">Zilliz Cloud</a></div>
+   <a class="cta-global" href="https://cloud.zilliz.com/signup?utm_source=partner&utm_medium=referral&utm_campaign=2025-02-24_doc_home_milvus.io">Zilliz Cloud</a>
+  </div>
 </div>
-<h2 id="Get-Started" class="common-anchor-header">Mulai<button data-href="#Get-Started" class="anchor-icon" translate="no">
+<h2 id="Get-Started" class="common-anchor-header">Mulailah<button data-href="#Get-Started" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -31,21 +34,28 @@ Di sini Anda akan mempelajari tentang apa itu Milvus, dan bagaimana cara mengins
         ></path>
       </svg>
     </button></h2><div class="card-wrapper">
-<div class="start_card_container">
+<div class="start_card_container"><a href="/docs/id/install_standalone-docker.md">
   
-   <a href="/docs/id/install_standalone-docker.md"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_install.svg" alt="icon" />
-   </a> <a href="/docs/id/install_standalone-docker.md"> <p class="link-btn">Instal Milvus</p> </a><p>Pelajari cara menginstal Milvus menggunakan Docker Compose atau Kubernetes.</p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_install.svg" alt="icon" /> 
+   <p class="link-btn">Instal Milvus</p>
+  
+ </a><p>Pelajari cara menginstal Milvus menggunakan Docker Compose atau di Kubernetes.</p>
 </div>
-<div class="start_card_container">
+<div class="start_card_container"><a href="/docs/id/quickstart.md">
   
-   <a href="/docs/id/quickstart.md"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_quick_start.svg" alt="icon" />
-   </a> <a href="/docs/id/quickstart.md"> <p class="link-btn">Mulai Cepat</p> </a><p>Pelajari cara menjalankan Milvus dengan cepat dengan kode sampel.</p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_quick_start.svg" alt="icon" /> 
+   <p class="link-btn">Panduan Cepat</p>
+  
+ </a><p>Pelajari cara menjalankan Milvus dengan cepat menggunakan kode contoh.</p>
 </div>
-<div class="start_card_container">
+<div class="start_card_container"><a href="/bootcamp">
   
-   <a href="/bootcamp"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_bootcamp.svg" alt="icon" />
-   </a> <a href="/bootcamp"> <p class="link-btn">Bootcamp</p> </a><p>
-  Pelajari cara membuat aplikasi pencarian kemiripan vektor dengan Milvus.  </p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_bootcamp.svg" alt="icon" /> 
+   <p class="link-btn">Bootcamp</p>
+  
+ </a><p>
+  Pelajari cara membangun aplikasi pencarian kesamaan vektor dengan Milvus.
+  </p>
 </div>
 </div>
 <h2 id="Recommended-articles" class="common-anchor-header">Artikel yang direkomendasikan<button data-href="#Recommended-articles" class="anchor-icon" translate="no">
@@ -65,24 +75,24 @@ Di sini Anda akan mempelajari tentang apa itu Milvus, dan bagaimana cara mengins
       </svg>
     </button></h2><div class="doc-home-recommend-section">
 <div class="recomment-item">
-  <p>Menggunakan</p>
+  <p>Gunakan</p>
 <ul>
-<li><a href="/docs/id/manage-collections.md">Mengelola Koleksi</a></li>
-<li><a href="/docs/id/insert-update-delete.md">Menyisipkan, Menambah, dan Menghapus</a></li>
+<li><a href="/docs/id/manage-collections.md">Kelola Koleksi</a></li>
+<li><a href="/docs/id/insert-update-delete.md">Sisipkan, Upsert, dan Hapus</a></li>
 <li><a href="/docs/id/single-vector-search.md">Pencarian Vektor Tunggal</a></li>
 <li><a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a></li>
-<li><a href="/docs/id/get-and-scalar-query.md">Dapatkan &amp; Kueri Skalar</a></li>
+<li><a href="/docs/id/get-and-scalar-query.md">Perintah Get &amp; Scalar</a></li>
 <li><a href="/docs/id/milvus_for_agents.md">Milvus untuk Agen AI</a></li>
 </ul>
 </div>
 <div class="recomment-item">
-  <p>Menyebarkan</p>
+  <p>Deploy</p>
 <ul>
 <li><a href="/docs/id/configure-docker.md">Konfigurasi Milvus</a></li>
 <li><a href="/docs/id/deploy_s3.md">Kelola Ketergantungan</a></li>
-<li><a href="/docs/id/eks.md">Menerapkan di Awan</a></li>
-<li><a href="/docs/id/scaleout.md">Menetapkan Skala Cluster Milvus</a></li>
-<li><a href="/docs/id/monitor_overview.md">Monitor dan Peringatan</a></li>
+<li><a href="/docs/id/eks.md">Deploy di Cloud</a></li>
+<li><a href="/docs/id/scaleout.md">Skalakan Kluster Milvus</a></li>
+<li><a href="/docs/id/monitor_overview.md">Pemantauan dan Peringatan</a></li>
 </ul>
 </div>
 <div class="recomment-item">
@@ -91,8 +101,8 @@ Di sini Anda akan mempelajari tentang apa itu Milvus, dan bagaimana cara mengins
 <li><a href="/docs/id/system_configuration.md">Konfigurasi Sistem</a></li>
 <li><a href="/docs/id/architecture_overview.md">Gambaran Umum Arsitektur</a></li>
 <li><a href="/docs/id/index-explained.md">Penjelasan Indeks</a></li>
-<li><a href="/docs/id/metric.md">Metrik Kemiripan</a></li>
-<li><a href="/docs/id/glossary.md">Daftar Istilah</a></li>
+<li><a href="/docs/id/metric.md">Metrik Kesamaan</a></li>
+<li><a href="/docs/id/glossary.md">Glosarium</a></li>
 </ul>
 </div>
 </div>
@@ -114,10 +124,10 @@ Di sini Anda akan mempelajari tentang apa itu Milvus, dan bagaimana cara mengins
       </svg>
     </button></h2><p><em>Mei 2026 - Pembaruan Milvus 3.0.x</em></p>
 <ul>
-<li>Menambahkan sorotan Milvus 3.0.x ke <a href="/docs/id/release_notes.md">Catatan Rilis</a>, termasuk Koleksi Eksternal, Snapshot, Storage V3, dan integrasi ekosistem danau.</li>
-<li>Menambahkan panduan tentang cara <a href="/docs/id/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x">mengurutkan hasil pencarian berdasarkan bidang skalar</a> dan <a href="/docs/id/get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x">hasil kueri agregat</a>.</li>
-<li>Menambahkan panduan tentang cara menggunakan <a href="/docs/id/nullable-and-default.md">bidang vektor</a> yang <a href="/docs/id/nullable-and-default.md">dapat dinolkan</a> dan <a href="/docs/id/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">TTL tingkat entitas</a>.</li>
-<li>Menambahkan panduan tentang cara menggunakan <a href="/docs/id/minhash-function.md">Fungsi MinHash</a> untuk tanda tangan MinHash sisi server.</li>
-<li>Menambahkan panduan tentang cara <a href="/docs/id/search-with-embedding-lists.md">mencari dengan daftar penyematan</a> dan memicu <a href="/docs/id/force-merge.md">pemadatan penggabungan paksa</a>.</li>
+<li>Menambahkan sorotan Milvus 3.0.x ke <a href="/docs/id/release_notes.md">Catatan Rilis</a>, termasuk Koleksi Eksternal, Snapshot, Penyimpanan V3, dan integrasi ekosistem lake.</li>
+<li>Telah ditambahkan panduan tentang cara <a href="/docs/id/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields">mengurutkan hasil pencarian berdasarkan bidang skalar</a> dan <a href="/docs/id/get-and-scalar-query.md#Aggregate-Query-Results">menggabungkan hasil kueri</a>.</li>
+<li>Telah ditambahkan panduan tentang cara menggunakan <a href="/docs/id/nullable-and-default.md">bidang vektor yang dapat bernilai null</a> dan <a href="/docs/id/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">TTL tingkat entitas</a>.</li>
+<li>Telah ditambahkan panduan tentang cara menggunakan <a href="/docs/id/minhash-function.md">Fungsi MinHash</a> untuk tanda tangan MinHash di sisi server.</li>
+<li>Telah ditambahkan panduan tentang cara melakukan <a href="/docs/id/search-with-embedding-lists.md">pencarian dengan daftar embedding</a> dan memicu <a href="/docs/id/force-merge.md">pemadatan penggabungan paksa</a>.</li>
 </ul>
 </div>

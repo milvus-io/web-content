@@ -54,12 +54,10 @@ summary: >-
 <p>Koleksi tujuan juga dapat menyimpan kolom yang tidak termasuk dalam skema yang telah ditentukan sebelumnya jika skema tersebut mengaktifkan kolom dinamis. Kolom <strong>$meta</strong> adalah kolom JSON yang disediakan khusus untuk menyimpan kolom dinamis beserta nilainya dalam bentuk pasangan kunci-nilai. Pada diagram di atas, kolom <strong>dynamic_field_1</strong> dan <strong>dynamic_field_2</strong> beserta nilainya akan disimpan sebagai pasangan kunci-nilai di kolom <strong>$meta</strong>.</p></li>
 </ul>
 <p>Kode berikut menunjukkan cara mengatur skema untuk koleksi yang diilustrasikan pada diagram di atas.</p>
-<div class="language-python">
-<p>Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> dan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> di referensi SDK.</p>
-</div>
-<div class="language-java">
-<p>Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> di referensi SDK.</p>
-</div>
+<ul>
+<li><strong>Python</strong>: Untuk detailnya, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> dan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> dalam referensi SDK.</li>
+<li><strong>Java</strong>: Untuk detailnya, lihat <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> dalam referensi SDK.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -206,7 +204,7 @@ schema.verify()
             .fieldName(<span class="hljs-string">&quot;sparse_vector&quot;</span>)
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     <span class="hljs-keyword">return</span> schema;
 }
 <button class="copy-code-btn"></button></code></pre>
@@ -232,9 +230,9 @@ schema.verify()
 </thead>
 <tbody>
 <tr><td>JSON, JSONL</td><td>Nilai bidang berupa daftar objek, satu per elemen Struct, dengan kunci berupa nama subbidang: <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>.</td></tr>
-<tr><td>CSV</td><td>Sel tersebut berisi teks JSON yang sama seperti pada format JSON. Nilai ` <code translate="no">nullkey</code> ` yang dikonfigurasi untuk tugas impor atau `JSON <code translate="no">null</code> ` menandai nilai StructArray yang bernilai null.</td></tr>
+<tr><td>CSV</td><td>Sel tersebut berisi teks JSON yang sama seperti pada format JSON. Nilai ` <code translate="no">nullkey</code> ` yang dikonfigurasi untuk tugas impor atau ` <code translate="no">null</code> ` dalam JSON menandai nilai StructArray yang bernilai null.</td></tr>
 <tr><td>Parquet</td><td>Satu kolom per bidang StructArray dengan tipe <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, satu anak struct per subbidang. Subbidang skalar adalah anak skalar, subbidang vektor adalah daftar tipe elemennya, seperti <code translate="no">list&lt;float32&gt;</code>, dan subbidang array (Milvus 3.0.6 dan seterusnya) adalah anak <code translate="no">list&lt;T&gt;</code>.</td></tr>
-<tr><td>NumPy</td><td>Tidak didukung. File NumPy menyimpan satu file per bidang tingkat atas dan tidak memiliki representasi untuk bidang StructArray. Gunakan file JSON, CSV, atau Parquet untuk kumpulan data yang memiliki bidang StructArray.</td></tr>
+<tr><td>NumPy</td><td>Tidak didukung. Berkas NumPy menyimpan satu berkas per bidang tingkat atas dan tidak memiliki representasi untuk bidang StructArray. Gunakan berkas JSON, CSV, atau Parquet untuk kumpulan data yang memiliki bidang StructArray.</td></tr>
 </tbody>
 </table>
 <p>Aturan berikut berlaku untuk nilai StructArray di semua format yang didukung:</p>
@@ -242,10 +240,10 @@ schema.verify()
 <li><p>Gunakan nama subbidang di dalam setiap elemen Struct, bukan jalur seperti <code translate="no">chunks[text]</code>. Kolom datar atau kunci bernama <code translate="no">chunks[text]</code> akan ditolak.</p></li>
 <li><p>Elemen Struct itu sendiri tidak boleh bernilai null, seperti <code translate="no">[null, {...}]</code>. Nilai StructArray secara keseluruhan hanya dapat bernilai null jika bidang StructArray tersebut dapat bernilai null. Sebelum Milvus 3.0.6, setiap elemen Struct harus menyediakan setiap subbidang.</p></li>
 <li><p>Kunci atau anak Parquet yang bukan subbidang dari koleksi, termasuk subbidang yang dihilangkan, akan diabaikan.</p></li>
-<li><p>Mulai Milvus 3.0.6, kunci yang hilang atau nilai ` <code translate="no">null</code> ` untuk subfield yang dapat bernilai `null` akan diimpor sebagai nilai `null` untuk elemen Struct tersebut, sehingga file yang ditulis sebelum subfield ditambahkan akan diimpor tanpa subfield tersebut. Sebuah ` <code translate="no">null</code> ` di tempat lain akan menyebabkan kegagalan impor. Untuk subfield array, ` <code translate="no">null</code> ` merupakan array dalam yang bernilai null, dan ` <code translate="no">null</code> ` di dalam array tersebut merupakan nilai dalam yang bernilai null jika subfield tersebut mengizinkannya.</p></li>
+<li><p>Mulai Milvus 3.0.6, kunci yang hilang atau nilai ` <code translate="no">null</code> ` untuk subfield yang dapat bernilai `null` akan diimpor sebagai nilai `null` untuk elemen Struct tersebut, sehingga file yang ditulis sebelum subfield ditambahkan akan diimpor tanpa subfield tersebut. Sebuah ` <code translate="no">null</code> ` di mana pun akan menyebabkan kegagalan impor. Untuk subfield array, ` <code translate="no">null</code> ` adalah array dalam yang bernilai null, dan ` <code translate="no">null</code> ` di dalam array tersebut adalah nilai dalam yang bernilai null jika subfield tersebut mengizinkannya.</p></li>
 <li><p>Mulai dari Milvus 3.0.6, impor binlog, seperti pemulihan cadangan, dan impor dari sumber snapshot akan ditolak untuk koleksi yang memiliki subfield dengan elemen nullable atau subfield array skalar.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> mendukung bentuk StructArray di atas dalam setiap format yang didukung, termasuk subfield dengan elemen nullable dan nilai StructArray yang nullable. Gunakan bentuk baris yang sama dalam panggilan ` <code translate="no">add_row()</code> ` pada writer.</p>
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> mendukung bentuk StructArray di atas dalam setiap format yang didukung, termasuk subfield dengan elemen yang dapat bernilai null dan nilai StructArray yang dapat bernilai null. Gunakan bentuk baris yang sama dalam panggilan ` <code translate="no">add_row()</code> ` pada writer.</p>
 <p>Untuk batasan di sisi skema, lihat <a href="/docs/id/structarray-limits.md#Import-and-storage-limits">Batasan StructArray</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Menyiapkan BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -289,8 +287,8 @@ schema.verify()
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> LocalBulkWriter, BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = LocalBulkWriter(
     schema=schema,
@@ -312,26 +310,11 @@ writer = LocalBulkWriter(
 
 <span class="hljs-type">LocalBulkWriter</span> <span class="hljs-variable">localBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalBulkWriter</span>(localBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
-<div class="language-python">
-<p>Saat membuat <strong>LocalBulkWriter</strong>, Anda harus:</p>
+<p>Saat membuat <strong>LocalBulkWriter</strong>, konfigurasikan parameter berikut:</p>
 <ul>
-<li>Merujuk skema yang telah dibuat di <code translate="no">schema</code>.</li>
-<li>Tetapkan ` <code translate="no">local_path</code> ` ke direktori keluaran.</li>
-<li>Tetapkan ` <code translate="no">file_type</code> ` ke jenis berkas keluaran.</li>
-<li>Jika dataset Anda berisi sejumlah besar catatan, disarankan untuk memecah data Anda dengan mengatur ` <code translate="no">segment_size</code> ` ke nilai yang sesuai.</li>
+<li><strong>Python</strong>: Rujuk skema yang telah dibuat di <code translate="no">schema</code>, tetapkan <code translate="no">local_path</code> ke direktori keluaran, tetapkan <code translate="no">file_type</code> ke jenis berkas keluaran, dan secara opsional tetapkan <code translate="no">segment_size</code> untuk memecah dataset besar menjadi segmen. Untuk detailnya, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> dalam referensi SDK.</li>
+<li><strong>Java</strong>: Rujuk skema yang telah dibuat di <code translate="no">CollectionSchema()</code>, atur direktori keluaran di <code translate="no">withLocalPath()</code>, atur jenis berkas keluaran di <code translate="no">withFileType()</code>, dan secara opsional atur <code translate="no">withChunkSize()</code> untuk memecah dataset besar menjadi segmen.</li>
 </ul>
-<p>Untuk detail mengenai pengaturan parameter, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> dalam referensi SDK.</p>
-</div>
-<div class="language-java">
-<p>Saat membuat <strong>LocalBulkWriter</strong>, Anda harus:</p>
-<ul>
-<li>Merujuk skema yang telah dibuat di ` <code translate="no">CollectionSchema()</code>`.</li>
-<li>Tentukan direktori keluaran di ` <code translate="no">withLocalPath()</code>`.</li>
-<li>Tentukan jenis file keluaran di ` <code translate="no">withFileType()</code>`.</li>
-<li>Jika dataset Anda berisi sejumlah besar catatan, disarankan untuk memecah data Anda dengan mengatur <code translate="no">withChunkSize()</code> ke nilai yang sesuai.</li>
-</ul>
-<p>Untuk detail mengenai pengaturan parameter, lihat LocalBulkWriter di referensi SDK.</p>
-</div>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">Siapkan RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -347,14 +330,14 @@ writer = LocalBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Alih-alih menyimpan data yang ditambahkan ke berkas lokal, <strong>RemoteBulkWriter</strong> menyimpannya ke bucket jarak jauh. Oleh karena itu, Anda harus menyiapkan objek <strong>ConnectParam</strong> sebelum membuat <strong>RemoteBulkWriter</strong>.</p>
+    </button></h3><p>Alih-alih menyimpan data yang ditambahkan ke file lokal, <strong>RemoteBulkWriter</strong> menyimpannya ke bucket jarak jauh. Oleh karena itu, Anda harus menyiapkan objek <strong>ConnectParam</strong> sebelum membuat <strong>RemoteBulkWriter</strong>.</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> RemoteBulkWriter
-<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 <span class="hljs-comment"># Third-party constants</span>
 ACCESS_KEY=<span class="hljs-string">&quot;minioadmin&quot;</span>
@@ -371,8 +354,8 @@ conn = RemoteBulkWriter.S3ConnectParam(
 )
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -405,8 +388,8 @@ writer = RemoteBulkWriter(
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -432,7 +415,7 @@ writer = RemoteBulkWriter(
 <p>Parameter untuk membuat <strong>RemoteBulkWriter</strong> hampir sama dengan parameter untuk <strong>LocalBulkWriter</strong>, kecuali <code translate="no">connect_param</code>. Untuk detail pengaturan parameter, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/RemoteBulkWriter.md">RemoteBulkWriter</a> dan <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/S3ConnectParam.md">ConnectParam</a> dalam referensi SDK.</p>
 </div>
 <div class="language-java">
-<p>Parameter untuk membuat <strong>RemoteBulkWriter</strong> hampir sama dengan parameter untuk <strong>LocalBulkWriter</strong>, kecuali <code translate="no">StorageConnectParam</code>. Untuk detail pengaturan parameter, lihat RemoteBulkWriter dan StorageConnectParam dalam referensi SDK.</p>
+<p>Parameter untuk membuat <strong>RemoteBulkWriter</strong> hampir sama dengan parameter untuk <strong>LocalBulkWriter</strong>, kecuali <code translate="no">StorageConnectParam</code>. Untuk detail mengenai pengaturan parameter, lihat RemoteBulkWriter dan StorageConnectParam dalam referensi SDK.</p>
 </div>
 <h2 id="Start-writing" class="common-anchor-header">Mulai menulis<button data-href="#Start-writing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -449,12 +432,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>Sebuah <strong>BulkWriter</strong> memiliki dua metode: ` <code translate="no">append_row()</code> ` menambahkan baris dari dataset sumber, dan ` <code translate="no">commit()</code> ` menyimpan baris yang ditambahkan ke file lokal atau bucket jarak jauh.</p>
-</div>
-<div class="language-java">
-<p><strong>BulkWriter</strong> memiliki dua metode: ` <code translate="no">appendRow()</code> ` menambahkan baris dari dataset sumber, dan ` <code translate="no">commit()</code> ` menyimpan baris yang ditambahkan ke file lokal atau bucket jarak jauh.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: Sebuah <strong>BulkWriter</strong> menyediakan ` <code translate="no">append_row()</code> ` untuk menambahkan baris dari dataset sumber dan ` <code translate="no">commit()</code> ` untuk menyimpan baris yang ditambahkan ke file lokal atau bucket jarak jauh.</li>
+<li><strong>Java</strong>: <strong>BulkWriter</strong> menyediakan metode ` <code translate="no">appendRow()</code> ` untuk menambahkan baris dari dataset sumber dan ` <code translate="no">commit()</code> ` untuk menyimpan baris yang ditambahkan ke berkas lokal atau bucket jarak jauh.</li>
+</ul>
 <p>Untuk tujuan demonstrasi, kode berikut menambahkan data yang dihasilkan secara acak.</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
@@ -467,7 +448,7 @@ writer = RemoteBulkWriter(
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_str</span>(<span class="hljs-params">length=<span class="hljs-number">5</span></span>):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>.join(random.choices(letters + digits, k=length))
 
 <span class="hljs-comment"># optional input for binary vector:</span>
@@ -656,7 +637,7 @@ writer = RemoteBulkWriter(
     List&lt;List&lt;String&gt;&gt; batchFiles = uploadData();
 }
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-the-results" class="common-anchor-header">Verifikasi hasil<button data-href="#Verify-the-results" class="anchor-icon" translate="no">
+<h2 id="Verify-the-result" class="common-anchor-header">Verifikasi hasilnya<button data-href="#Verify-the-result" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -671,12 +652,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>Untuk memeriksa hasilnya, Anda dapat mendapatkan jalur keluaran aktual dengan mencetak properti ` <code translate="no">batch_files</code> ` dari writer.</p>
-</div>
-<div class="language-java">
-<p>Untuk memeriksa hasilnya, Anda dapat memperoleh jalur keluaran sebenarnya dengan mencetak metode ` <code translate="no">getBatchFiles()</code> ` dari writer.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: Dapatkan jalur keluaran sebenarnya dengan mencetak properti ` <code translate="no">batch_files</code> ` dari writer.</li>
+<li><strong>Java</strong>: Dapatkan jalur keluaran sebenarnya dengan memanggil metode ` <code translate="no">getBatchFiles()</code> ` dari writer.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -689,12 +668,12 @@ writer = RemoteBulkWriter(
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// localBulkWriter.getBatchFiles();</span>
 remoteBulkWriter.getBatchFiles();
 
-<span class="hljs-comment">// </span>
+<span class="hljs-comment">//</span>
 
 <span class="hljs-comment">// Close the BulkWriter</span>
 <span class="hljs-keyword">try</span> {
     localBulkWriter.close();
-    remoteBulkWriter.close();            
+    remoteBulkWriter.close();
 } <span class="hljs-keyword">catch</span> (Exception e) {
     <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> handle exception</span>
     e.printStackTrace();
@@ -705,10 +684,10 @@ remoteBulkWriter.getBatchFiles();
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.json 
+│       └── 1.json
 
 <span class="hljs-comment"># Parquet</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.parquet 
+│       └── 1.parquet
 <button class="copy-code-btn"></button></code></pre>

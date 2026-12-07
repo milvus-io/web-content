@@ -1,8 +1,8 @@
 ---
 id: glossary.md
-title: 用語
+title: 用語集
 ---
-<h1 id="Terminology" class="common-anchor-header">用語<button data-href="#Terminology" class="anchor-icon" translate="no">
+<h1 id="Terminology" class="common-anchor-header">用語集<button data-href="#Terminology" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,7 +64,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/zilliztech/attu">Attuは</a>、Milvus向けのオールインワン管理ツールであり、システム管理の複雑さとコストを大幅に削減します。</p>
+    </button></h2><p><a href="https://github.com/zilliztech/attu">Attuは</a>、Milvus向けのオールインワン管理ツールであり、システムの管理にかかる複雑さとコストを大幅に削減します。</p>
 <h2 id="Birdwatcher" class="common-anchor-header">Birdwatcher<button data-href="#Birdwatcher" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -144,7 +144,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusは、ストリーミングサービスアーキテクチャの一環として、<a href="#vchannel">PChannelとVChannelの</a>2種類のチャネルを利用しています。各PChannel<a href="/docs/ja/woodpecker_architecture.md">はWoodpecker</a>によって管理されるWALストリームに対応し、各VChannelはコレクション内のシャードに対応します。ストリーミングサービスは、これらのチャネルを管理することで、データの一貫性と障害復旧を保証します。</p>
+    </button></h2><p>Milvusは、ストリーミングサービスアーキテクチャの一環として、<a href="#vchannel">PChannelとVChannelの</a>2種類のチャネルを利用しています。各PChannel<a href="/docs/ja/woodpecker_architecture.md">はWoodpecker</a>によって管理されるWALストリームに対応し、各VChannelはコレクション内のシャードに対応します。ストリーミングサービスは、これらのチャネルを管理することで、データの一貫性と障害復旧を確保します。</p>
 <h2 id="Collection" class="common-anchor-header">コレクション<button data-href="#Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -193,7 +193,7 @@ title: 用語
         ></path>
       </svg>
     </button></h2><p>動的スキーマを使用すると、既存のスキーマを変更することなく、新しいフィールドを持つエンティティをコレクションに挿入できます。つまり、コレクションの完全なスキーマを知らなくてもデータを挿入でき、まだ定義されていないフィールドを含めることも可能です。このスキーマフリー機能は、コレクション作成時に「動的フィールド」を有効にすることで利用できます。詳細については、<a href="/docs/ja/enable-dynamic-field.md">「動的フィールドの有効化</a>」を参照してください。</p>
-<h2 id="Embeddings" class="common-anchor-header">埋め込み<button data-href="#Embeddings" class="anchor-icon" translate="no">
+<h2 id="Embeddings" class="common-anchor-header">エンベディング<button data-href="#Embeddings" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -208,7 +208,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusには、一般的な埋め込みプロバイダーと連携する組み込みの埋め込み機能が用意されています。Milvusでコレクションを作成する前に、これらの機能を使用してデータセットの埋め込みを生成することで、データ準備やベクトル検索のプロセスを効率化できます。埋め込みの作成方法については、「<a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">PyMilvusのモデルを使用したテキスト埋め込みの生成</a>」を参照してください。</p>
+    </button></h2><p>Milvusには、一般的な埋め込みプロバイダーと連携する組み込みの埋め込み機能が用意されています。Milvusでコレクションを作成する前に、これらの機能を使用してデータセットの埋め込みを生成することで、データ準備やベクトル検索のプロセスを効率化できます。埋め込みの生成方法については、<a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">「PyMilvusのモデルを使用したテキスト埋め込みの生成</a>」を参照してください。</p>
 <h2 id="Entity" class="common-anchor-header">エンティティ<button data-href="#Entity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>フィルタ付き検索では、ベクトル検索にスカラーフィルタを適用し、特定の基準に基づいて検索結果を絞り込むことができます。詳細については、「<a href="/docs/ja/single-vector-search.md#Filtered-search">フィルタ付き検索</a>」を参照してください。</p>
+    </button></h2><p>フィルタ付き検索では、ベクトル検索にスカラーフィルタを適用し、特定の基準に基づいて検索結果を絞り込むことができます。詳細については、「<a href="/docs/ja/filtered-search.md#Filtered-Search">フィルタ付き検索</a>」を参照してください。</p>
 <h2 id="Hybrid-search" class="common-anchor-header">ハイブリッド検索<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhereは</a>、Faiss、Hnswlib、Annoyなどの複数のベクトル類似度検索ライブラリを組み込んだ、Milvusの中核となるベクトル実行エンジンです。 また、Knowhereは異種混在環境での処理をサポートするように設計されています。インデックス構築や検索リクエストをどのハードウェア（CPUまたはGPU）で実行するかを制御します。Knowhereという名称は、操作をどこで実行すべきか（knowing where）を判断する（knowing）ことに由来しています。</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhereは</a>、Faiss、Hnswlib、Annoyなどの複数のベクトル類似性検索ライブラリを組み込んだ、Milvusの中核となるベクトル実行エンジンです。 また、Knowhereは異種混在環境での計算にも対応するように設計されています。インデックス構築や検索リクエストをどのハードウェア（CPUまたはGPU）で実行するかを制御します。Knowhereという名称は、操作をどこで実行すべきか（knowing where）を「知る」ことに由来しています。</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">ログスナップショット<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -407,7 +407,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>メモリマッピングファイルは、ファイルの内容をメモリに直接マッピングすることで、効率的なデータ処理を実現します。これは、メモリが限られており、すべてのデータを読み込むことができない場合に特に有用です。この手法により、データ容量を拡大し、ある程度のパフォーマンスを維持することができます。ただし、データがメモリ容量を大幅に超える場合、検索やクエリの速度が著しく低下する可能性があります。 詳細については、「<a href="https://milvus.io/docs/mmap.md">MMap対応のデータストレージ</a>」を参照してください。</p>
+    </button></h2><p>メモリマッピングファイルは、ファイルの内容をメモリに直接マッピングすることで、効率的なデータ処理を可能にします。これは、メモリが限られており、すべてのデータを読み込むことができない場合に特に有用です。この手法により、データ容量を拡大し、ある程度のパフォーマンスを維持することができます。ただし、データがメモリ容量を大幅に超える場合、検索やクエリの速度が著しく低下する可能性があります。 詳細については、「<a href="https://milvus.io/docs/mmap.md">MMap対応のデータストレージ</a>」を参照してください。</p>
 <h2 id="Milvus-Backup" class="common-anchor-header">Milvus Backup<button data-href="#Milvus-Backup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -472,7 +472,7 @@ title: 用語
         ></path>
       </svg>
     </button></h2><p><a href="https://github.com/zilliztech/milvus-migration/">Milvus Migrationは</a>、さまざまなデータソースからMilvus 2.xへのデータ移行を容易にするために設計されたオープンソースツールです。</p>
-<h2 id="Milvus-cluster" class="common-anchor-header">Milvusクラスタ<button data-href="#Milvus-cluster" class="anchor-icon" translate="no">
+<h2 id="Milvus-cluster" class="common-anchor-header">Milvus クラスタ<button data-href="#Milvus-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -535,7 +535,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>パーティションとは、コレクションの分割単位のことです。Milvusでは、コレクションのデータを物理ストレージ上で複数の部分に分割することをサポートしています。この処理をパーティショニングと呼び、各パーティションには複数のセグメントを含めることができます。詳細については、<a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">「パーティションの管理</a>」を参照してください。</p>
+    </button></h2><p>パーティションとは、コレクションの分割単位のことです。Milvusは、コレクションのデータを物理ストレージ上で複数の部分に分割することをサポートしています。この処理をパーティショニングと呼び、各パーティションには複数のセグメントを含めることができます。詳細については、<a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">「パーティションの管理</a>」を参照してください。</p>
 <h2 id="Partition-key" class="common-anchor-header">パーティションキー<button data-href="#Partition-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -551,7 +551,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>フィールドのパーティションキー属性を使用すると、パーティションキーの値に基づいてエンティティを個別のパーティションに分割できます。このグループ化により、同じキー値を共有するエンティティがまとめて格納されるため、パーティションキーフィールドでフィルタリングされたクエリ実行時に、システムが関連のないパーティションをスキップできるようになり、検索処理を高速化できます。詳細については、「<a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">パーティションキーの使用</a>」を参照してください。</p>
+    </button></h2><p>フィールドのパーティションキー属性を使用すると、パーティションキーの値に基づいてエンティティを個別のパーティションに分離することができます。このグループ化により、同じキー値を共有するエンティティがまとめて格納されるため、パーティションキーフィールドでフィルタリングされたクエリ実行時に、システムが関連のないパーティションをスキップできるようになり、検索処理を高速化できます。詳細については、「<a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">パーティションキーの使用</a>」を参照してください。</p>
 <h2 id="PChannel" class="common-anchor-header">PChannel<button data-href="#PChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -583,7 +583,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PyMilvusは、MilvusのPython SDKです。そのソースコードはオープンソース化されており、<a href="https://github.com/milvus-io/pymilvus">GitHubで</a>公開されています。Milvusとの通信には、MilvusClient（新バージョンのPython SDK）または従来のORMモジュールのいずれかを選択できます。</p>
+    </button></h2><p>PyMilvusは、MilvusのPython SDKです。そのソースコードはオープンソース化されており、<a href="https://github.com/milvus-io/pymilvus">GitHub</a>で公開されています。Milvusとの通信には、MilvusClient（新バージョンのPython SDK）または従来のORMモジュールのいずれかを選択できます。</p>
 <h2 id="Query" class="common-anchor-header">クエリ<button data-href="#Query" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,7 +599,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/query.md">クエリは</a>、指定されたブール式をフィルターとしてスカラーフィルタリングを行うAPIです。詳細については、「<a href="https://milvus.io/docs/get-and-scalar-query.md#Use-Basic-Operators">Get &amp; スカラークエリ</a>」を参照してください。</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/query.md">クエリは</a>、指定されたブール式をフィルターとしてスカラーフィルタリングを実行するAPIです。詳細については、「<a href="https://milvus.io/docs/get-and-scalar-query.md#Use-Basic-Operators">Get &amp; スカラークエリ</a>」を参照してください。</p>
 <h2 id="QuorumBuffer" class="common-anchor-header">QuorumBuffer<button data-href="#QuorumBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>範囲検索を使用すると、検索ベクトルから指定された距離内にあるベクトルを検索できます。詳細については、「<a href="https://milvus.io/docs/single-vector-search.md#Range-search">範囲検索</a>」を参照してください。</p>
+    </button></h2><p>範囲検索を使用すると、検索ベクトルから指定された距離内にあるベクトルを検索できます。詳細については、「<a href="https://milvus.io/docs/range-search.md#Range-Search">範囲検索</a>」を参照してください。</p>
 <h2 id="Schema" class="common-anchor-header">スキーマ<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -679,8 +679,8 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>セグメントとは、挿入されたデータを格納する、自動的に作成されるデータファイルのことです。1つのコレクションには複数のセグメントが含まれることがあり、各セグメントは多数のエンティティを保持できます。ベクトル類似度検索の際、Milvusは各セグメントを調査して検索結果をまとめます。</p>
-<p>セグメントには、「成長中（growing）」と「封印済み（sealed）」の2種類があります。成長中のセグメントは、特定の閾値または時間制限に達するまで新しいデータを収集し続け、その後、封印済みとなります。封印されると、セグメントは新しいデータを受け付けなくなり、オブジェクトストレージに移行されます。 一方、受信したデータは新しい「成長中」セグメントにルーティングされます。「成長中」セグメントから「シールド」セグメントへの移行は、あらかじめ定義されたエンティティの上限に達した場合、または「成長中」状態での最大許容期間を超えた場合にトリガーされます。詳細については、<a href="https://milvus.io/docs/replica.md#Design-Details">「設計の詳細」</a>を参照してください。</p>
+    </button></h2><p>セグメントとは、挿入されたデータを格納するために自動的に作成されるデータファイルのことです。1つのコレクションには複数のセグメントが含まれることがあり、各セグメントは多数のエンティティを保持できます。ベクトル類似度検索の際、Milvusは各セグメントを調査して検索結果をまとめます。</p>
+<p>セグメントには、「成長中（growing）」と「封印済み（sealed）」の2種類があります。成長中のセグメントは、特定の閾値または時間制限に達するまで新しいデータを収集し続け、その後、封印済みとなります。封印されると、セグメントは新しいデータを受け付けなくなり、オブジェクトストレージに移行されます。 一方、受信データは新しい「成長中」セグメントにルーティングされます。「成長中」セグメントから「シールド」セグメントへの移行は、あらかじめ定義されたエンティティの上限に達した場合、または「成長中」状態での最大許容期間を超えた場合にトリガーされます。詳細については、<a href="https://milvus.io/docs/replica.md#Design-Details">「設計の詳細」</a>を参照してください。</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Spark-Milvusコネクタ<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -696,7 +696,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/zilliztech/spark-milvus">Spark-Milvusコネクタは</a>、Apache SparkとMilvus間のシームレスな統合を実現し、Apache Sparkのデータ処理および機械学習（ML）機能と、Milvusのベクトルデータストレージおよび検索機能を組み合わせます。</p>
+    </button></h2><p><a href="https://github.com/zilliztech/spark-milvus">Spark-Milvus コネクタは</a>、Apache Spark と Milvus のシームレスな統合を実現し、Apache Spark のデータ処理および機械学習（ML）機能と、Milvus のベクトルデータストレージおよび検索機能を組み合わせます。</p>
 <h2 id="Shard" class="common-anchor-header">シャード<button data-href="#Shard" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -729,7 +729,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>スパースベクトルは、ベクトル埋め込みを用いて単語やフレーズを表現するもので、ほとんどの要素がゼロであり、特定の単語の存在を示す非ゼロ要素が 1 つだけ存在します。SPLADEv2 などのスパースベクトルモデルは、ドメイン外知識の検索、キーワード認識、および解釈可能性において、密モデルよりも優れた性能を発揮します。 詳細については、「<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">スパースベクトル</a>」を参照してください。</p>
+    </button></h2><p>スパースベクトルは、ベクトル埋め込みを用いて単語やフレーズを表現するもので、ほとんどの要素がゼロであり、特定の単語の存在を示す非ゼロ要素が 1 つだけ存在します。SPLADEv2 などのスパースベクトルモデルは、ドメイン外知識の検索、キーワード認識、および解釈可能性において、デンセモデルよりも優れた性能を発揮します。 詳細については、「<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">スパースベクトル</a>」を参照してください。</p>
 <h2 id="Streaming-Service" class="common-anchor-header">ストリーミングサービス<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -761,7 +761,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>画像、動画、音声、自然言語などを含む非構造化データとは、あらかじめ定義されたモデルや構成形式に従わない情報のことです。このデータタイプは世界のデータの約80％を占めており、さまざまな人工知能（AI）や機械学習（ML）モデルを用いてベクトルに変換することができます。</p>
+    </button></h2><p>画像、動画、音声、自然言語などを含む非構造化データとは、あらかじめ定義されたモデルや構成形式に従わない情報のことです。このデータタイプは世界のデータの約80%を占めており、さまざまな人工知能（AI）や機械学習（ML）モデルを用いてベクトルに変換することができます。</p>
 <h2 id="VChannel" class="common-anchor-header">VChannel<button data-href="#VChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -777,7 +777,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>VChannelは、仮想チャネル（Virtual Channel）の略称です。各VChannelは、コレクション内の1つのシャードを表します。各コレクションには、データの挿入、削除、更新を記録するためのVChannelのグループが割り当てられます。VChannelは論理的には分離されていますが、物理的にはストリーミングサービスを通じてリソースを共有しています。詳細については、<a href="/docs/ja/streaming_service.md">「ストリーミングサービス」</a>を参照してください。</p>
+    </button></h2><p>VChannelは、仮想チャネル（virtual channel）の略称です。各VChannelは、コレクション内の1つのシャードを表します。各コレクションには、データの挿入、削除、更新を記録するためのVChannelのグループが割り当てられます。VChannelは論理的には分離されていますが、物理的にはストリーミングサービスを通じてリソースを共有しています。詳細については、<a href="/docs/ja/streaming_service.md">「ストリーミングサービス」</a>を参照してください。</p>
 <h2 id="Vector" class="common-anchor-header">ベクトル<button data-href="#Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -809,7 +809,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Write-Ahead Log（WAL）ストレージは、分散システムにおけるデータの耐久性と一貫性の基盤となります。変更がコミットされる前に、まずログに記録されるため、障害が発生した場合でも、中断した箇所から正確に復旧することができます。 MilvusはWALストレージシステムとしてWoodpeckerを採用しており、MemoryBufferモードとQuorumBufferモードの両方をサポートしています。詳細については、「<a href="/docs/ja/woodpecker_architecture.md">Woodpeckerのアーキテクチャ</a>」を参照してください。</p>
+    </button></h2><p>Write-Ahead Log（WAL）ストレージは、分散システムにおけるデータの耐久性と一貫性の基盤となります。変更がコミットされる前に、まずログに記録されるため、障害が発生した場合でも、中断した箇所から正確に復旧することが可能です。 Milvusは、MemoryBufferモードとQuorumBufferモードの両方をサポートするWoodpeckerをWALストレージシステムとして採用しています。詳細については、「<a href="/docs/ja/woodpecker_architecture.md">Woodpeckerのアーキテクチャ</a>」を参照してください。</p>
 <h2 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -825,7 +825,7 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Woodpeckerは、Milvus 2.6に搭載されたクラウドネイティブなWALシステムであり、KafkaおよびPulsarに代わるものです。ゼロディスクアーキテクチャと2つのデプロイモード（MemoryBufferおよびQuorumBuffer）により、オブジェクトストレージ上で高いスループット、低い運用オーバーヘッド、シームレスなスケーラビリティを実現します。 詳細については、「<a href="/docs/ja/woodpecker_architecture.md">Woodpeckerのアーキテクチャ</a>」を参照してください。</p>
+    </button></h2><p>Woodpeckerは、Milvus 2.6に搭載されたクラウドネイティブなWALシステムであり、KafkaおよびPulsarに代わるものです。ゼロディスクアーキテクチャと2つのデプロイモード（MemoryBufferおよびQuorumBuffer）により、オブジェクトストレージ上で高いスループット、低い運用オーバーヘッド、そしてシームレスなスケーラビリティを実現します。 詳細については、「<a href="/docs/ja/woodpecker_architecture.md">Woodpeckerのアーキテクチャ</a>」を参照してください。</p>
 <h2 id="Zilliz-Cloud" class="common-anchor-header">Zilliz Cloud<button data-href="#Zilliz-Cloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -841,4 +841,4 @@ title: 用語
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://zilliz.com/">Zilliz Cloud上の</a>フルマネージド型Milvusで、より多くのエンタープライズ機能と高度に最適化されたパフォーマンスを提供します。</p>
+    </button></h2><p><a href="https://zilliz.com/">Zilliz Cloud</a>上のフルマネージド型Milvus。より多くのエンタープライズ機能と高度に最適化されたパフォーマンスを備えています。</p>

@@ -1,8 +1,8 @@
 ---
 id: coordinator_ha.md
 summary: >-
-  Узнайте о мотивации и процедуре работы координаторов Milvus в режиме активной
-  готовности.
+  Узнайте о мотивации и порядке работы координаторов Milvus в режиме активного
+  резервирования.
 title: Координатор HA
 ---
 <h1 id="Coordinator-HA" class="common-anchor-header">Координатор HA<button data-href="#Coordinator-HA" class="anchor-icon" translate="no">
@@ -20,7 +20,7 @@ title: Координатор HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Как видно из <a href="/docs/ru/architecture_overview.md">архитектуры Milvus</a>, он состоит из множества компонентов и работает распределенно. Среди всех компонентов Milvus обеспечивает высокую доступность рабочих узлов за счет <a href="/docs/ru/scaleout.md">увеличения и уменьшения масштаба</a> узлов, делая координаторов единственным слабым звеном в цепи.</p>
+    </button></h1><p>Как показано в <a href="/docs/ru/architecture_overview.md">архитектуре Milvus</a>, система состоит из множества компонентов, которые работают в распределенном режиме. Среди всех компонентов Milvus обеспечивает высокую доступность рабочих узлов за счет <a href="/docs/ru/scaleout.md">вертикального и горизонтального масштабирования</a>, в результате чего координаторы становятся единственным слабым звеном в цепочке.</p>
 <h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,13 +36,15 @@ title: Координатор HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В выпуске 2.2.3 Milvus реализовал высокую доступность для координаторов, чтобы заставить их работать в режиме активного резерва, смягчая возможные единичные точки отказа (SPoF), которые могут привести к недоступности сервиса.</p>
-<p>
+    </button></h2><p>В версии 2.2.3 в Milvus реализована высокая доступность координаторов, позволяющая им работать в режиме «активный-резервный», что снижает риск возникновения возможных единичных точек отказа (SPoF), которые могут привести к недоступности сервиса.</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" />
-   </span> <span class="img-wrapper"> <span>Координатор HA</span> </span></p>
-<p>На рисунке выше показано, как координаторы работают в режиме активного резерва. Когда запускается пара координаторов, они регистрируются в etcd, используя идентификатор своего сервера, и конкурируют за активную роль. Координатор, которому удастся арендовать активную роль у etcd, начнет обслуживание, а другой координатор в паре останется в режиме ожидания, наблюдая за активной ролью и готовый обслуживать ее в случае гибели активного координатора.</p>
-<h2 id="Enable-coordinator-HA" class="common-anchor-header">Включение координатора HA<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" /> 
+   <span>Высокая доступность координаторов</span>
+  
+ </span></p>
+<p>На приведенном выше рисунке показано, как координаторы работают в режиме «активный-резервный». Когда запускается пара координаторов, они регистрируются в etcd, используя свой идентификатор сервера, и соревнуются за роль активного координатора. Координатор, которому удастся получить аренду активной роли от etcd, начнёт обслуживание, а другой координатор из пары останется в режиме ожидания, отслеживая состояние активной роли и будучи готовым к обслуживанию в случае выхода из строя активного координатора.</p>
+<h2 id="Enable-coordinator-HA" class="common-anchor-header">Включение высокой доступности координатора<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -72,12 +74,12 @@ title: Координатор HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы запустить несколько координаторов и заставить их работать в режиме активного ожидания, необходимо внести следующие изменения в файл <code translate="no">values.yaml</code>.</p>
+    </button></h3><p>Чтобы запустить несколько координаторов и настроить их работу в режиме «активный-резервный», необходимо внести следующие изменения в файл <code translate="no">values.yaml</code>.</p>
 <ul>
-<li>Установите <code translate="no">xxxCoordinator.replicas</code> в <code translate="no">2</code>.</li>
-<li>Установите <code translate="no">xxxCoordinator.activeStandby.enabled</code> на <code translate="no">true</code>.</li>
+<li>Установите значение <code translate="no">xxxCoordinator.replicas</code> равным <code translate="no">2</code>.</li>
+<li>Установите значение параметра ` <code translate="no">xxxCoordinator.activeStandby.enabled</code> ` равным ` <code translate="no">true</code>`.</li>
 </ul>
-<p>В следующем фрагменте кода в качестве примера используется RootCoord. Вы можете сделать то же самое с координаторами других типов.</p>
+<p>В приведённом ниже фрагменте кода в качестве примера используется RootCoord. То же самое можно сделать с координаторами других типов.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoordinator:</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
   <span class="hljs-comment"># You can set the number of replicas greater than 1 only if you also need to set activeStandby.enabled to true.</span>
@@ -94,7 +96,7 @@ title: Координатор HA
   <span class="hljs-attr">activeStandby:</span>
     <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>  <span class="hljs-comment"># Set this to true to have RootCoordinators work in active-standby mode.</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="With-Docker" class="common-anchor-header">С помощью Docker<button data-href="#With-Docker" class="anchor-icon" translate="no">
+<h3 id="With-Docker" class="common-anchor-header">С использованием Docker<button data-href="#With-Docker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -109,8 +111,8 @@ title: Координатор HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы запустить несколько координаторов и заставить их работать в режиме активного ожидания, вы можете добавить несколько определений в файл <code translate="no">docker-compose</code>, который вы используете для запуска кластера Milvus.</p>
-<p>В следующем фрагменте кода в качестве примера используется RootCoord. Вы можете сделать то же самое с координаторами других типов.</p>
+    </button></h3><p>Чтобы запустить несколько координаторов и настроить их работу в режиме «активный-резервный», можно добавить несколько определений в файл ` <code translate="no">docker-compose</code> `, который используется для запуска кластера Milvus.</p>
+<p>В приведённом ниже фрагменте кода в качестве примера используется RootCoord. То же самое можно сделать с координаторами других типов.</p>
 <pre><code translate="no" class="language-yaml">  <span class="hljs-attr">rootcoord:</span>
     <span class="hljs-attr">container_name:</span> <span class="hljs-string">milvus-rootcoord</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v2.2.3</span>
@@ -159,13 +161,13 @@ title: Координатор HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Чтобы запустить несколько координаторов и заставить их работать в режиме активного ожидания, вы можете</p>
+    </button></h3><p>Чтобы запустить несколько координаторов и настроить их работу в режиме «активный-резервный», вы можете</p>
 <ol>
-<li><p>Загрузить исходный код Milvus на локальный диск и <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">запустить кластер Milvus из исходного кода</a> следующим образом:</p>
+<li><p>Скачайте исходный код Milvus на локальный диск и <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">запустите кластер Milvus из исходного кода</a> следующим образом:</p>
 <pre><code translate="no" class="language-shell">sudo ./scripts/start_cluster.sh
 <button class="copy-code-btn"></button></code></pre>
-<p>В конце этого шага Milvus работает только с одним координатором каждого типа.</p></li>
-<li><p>Обновите <code translate="no">milvus.yaml</code>, чтобы изменить номер порта координатора каждого типа. Ниже в качестве примера используется <strong>rootCoord</strong>.</p>
+<p>По завершении этого шага Milvus будет работать только с одним координатором каждого типа.</p></li>
+<li><p>Измените файл ` <code translate="no">milvus.yaml</code> `, чтобы указать номер порта для координатора каждого типа. В примере ниже в качестве примера используется <strong>`rootCoord`</strong>.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoord:</span>
   <span class="hljs-attr">address:</span> <span class="hljs-string">localhost</span>
   <span class="hljs-attr">port:</span> <span class="hljs-number">53100</span> <span class="hljs-comment"># change to 53001</span>
@@ -173,21 +175,21 @@ title: Координатор HA
 <li><p>Запустите резервный координатор.</p>
 <pre><code translate="no" class="language-shell">sudo nohup ./bin/milvus run rootcoord &gt; /tmp/rootcoord2.log 2&gt;&amp;1 &amp;
 <button class="copy-code-btn"></button></code></pre>
-<p>В конце этого шага выполните следующую команду, чтобы убедиться в существовании двух процессов координатора.</p>
+<p>По завершении этого шага выполните следующую команду, чтобы убедиться в наличии двух процессов координаторов.</p>
 <pre><code translate="no" class="language-shell">ps aux|grep milvus
 <button class="copy-code-btn"></button></code></pre>
-<p>Результат должен быть похож на</p>
+<p>Вывод должен быть примерно таким</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">&gt; </span><span class="language-bash">ps aux|grep milvus</span>
 root        12813   0.7 0.2 410709648   82432   ??  S   5:18PM  0:33.28 ./bin/milvus run rootcoord
 root        12816   0.5 0.2 409487968   62352   ??  S   5:18PM  0:22.69 ./bin/milvus run proxy
 root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/milvus run rootcoord
 ...
 <button class="copy-code-btn"></button></code></pre>
-<p>А резервный координатор каждые десять секунд выводит в журнал следующую запись:</p>
+<p>При этом резервный координатор выводит запись в журнале каждые десять секунд следующим образом:</p>
 <pre><code translate="no" class="language-shell">[INFO] [sessionutil/session_util.go:649] [&quot;serverName: rootcoord is in STANDBY ...&quot;]
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Убейте активного координатора в паре и понаблюдайте за поведением резервного координатора.</p>
-<p>Вы можете обнаружить, что резервному координатору требуется 60 секунд, чтобы взять на себя роль активного.</p>
+<li><p>Убейте активный координатор в паре и понаблюдайте за поведением резервного координатора.</p>
+<p>Вы увидите, что резервному координатору требуется 60 секунд, чтобы взять на себя роль активного координатора.</p>
 <pre><code translate="no" class="language-shell">[2022/09/21 11:58:33.855 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord-15\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [INFO] [sessionutil/session_util.go:683] [&quot;stop watching ACTIVE key&quot;]
@@ -215,11 +217,11 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>По умолчанию функция Coordinator HA отключена. Вы можете включить эту функцию вручную, изменив следующие элементы в конфигурационном файле Milvus.</p>
+    </button></h2><p>Высокая доступность координатора по умолчанию отключена. Вы можете включить эту функцию вручную, изменив следующие параметры в конфигурационном файле Milvus.</p>
 <ul>
-<li><a href="/docs/ru/configure_rootcoord.md#rootCoordactiveStandbyenabled">rootCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/ru/configure_querycoord.md#queryCoordactiveStandbyenabled">queryCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/ru/configure_datacoord.md#dataCoordactiveStandbyenabled">dataCoord.activeStandby.enabled</a></li>
+<li><code translate="no">rootCoord.activeStandby.enabled</code></li>
+<li><code translate="no">queryCoord.activeStandby.enabled</code></li>
+<li><code translate="no">dataCoord.activeStandby.enabled</code></li>
 </ul>
 <h2 id="Limits" class="common-anchor-header">Ограничения<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -236,5 +238,5 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В настоящее время не существует надежной гарантии согласованности между активной и резервной службой. Поэтому резервный координатор должен перезагружать метаданные, принимая на себя роль активного.</p>
-<p>Etcd освобождает аренду только после истечения времени текущей сессии. По умолчанию таймаут сессии составляет 60 секунд. Поэтому между смертью активного координатора и принятием активной роли резервным координатором существует 60-секундный промежуток.</p>
+    </button></h2><p>В настоящее время нет гарантии сильной согласованности между активным и резервным сервисами. Поэтому резервному координатору необходимо перезагрузить метаданные при переходе к роли активного координатора.</p>
+<p>Etcd освобождает аренду только после истечения времени ожидания текущего сеанса. По умолчанию время ожидания сеанса составляет 60 секунд. Поэтому между моментом, когда активный координатор выходит из строя, и моментом, когда резервный координатор принимает на себя роль активного, возникает 60-секундный промежуток.</p>

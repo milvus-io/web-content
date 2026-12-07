@@ -1055,7 +1055,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
 <div class="alert note">
 <ul>
 <li><p>If type conversion fails (e.g. value <code translate="no">&quot;not_a_number&quot;</code> cannot be converted to a number), the value is skipped and unindexed.</p></li>
-<li><p>For details on cast function parameters, refer to <a href="/docs/de/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion">JSON Field</a>.</p></li>
+<li><p>For details on cast function parameters, refer to <a href="/docs/de/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">JSON Field</a>.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Apply indexes to the collection<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">

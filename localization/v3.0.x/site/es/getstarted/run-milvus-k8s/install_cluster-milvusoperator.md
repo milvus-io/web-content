@@ -66,7 +66,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <li><p>Antes de instalar Milvus, se recomienda utilizar la <a href="https://milvus.io/tools/sizing">herramienta de dimensionamiento de Milvus</a> para estimar los requisitos de hardware en función del tamaño de tus datos. Esto ayuda a garantizar un rendimiento óptimo y una asignación adecuada de recursos para tu instalación de Milvus.</p></li>
 </ul>
 <div class="alert note">
-<p>Si tiene algún problema al descargar la imagen, póngase en contacto con nosotros en <a href="mailto:community@zilliz.com">community@zilliz.com</a> con los detalles del problema y le proporcionaremos la asistencia necesaria.</p>
+<p>Si tienes algún problema al descargar la imagen, ponte en contacto con nosotros en <a href="mailto:community@zilliz.com">community@zilliz.com</a> con los detalles del problema y te proporcionaremos la asistencia necesaria.</p>
 </div>
 <h2 id="Install-Milvus-Operator" class="common-anchor-header">Instalar Milvus Operator<button data-href="#Install-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -137,7 +137,7 @@ service/milvus-operator-controller-manager-metrics-service created
 service/milvus-operator-webhook-service created
 deployment.apps/milvus-operator-controller-manager created
 <button class="copy-code-btn"></button></code></pre>
-<p>Puedes comprobar si el pod de Milvus Operator está en ejecución de la siguiente manera:</p>
+<p>Puedes comprobar si el pod de Milvus Operator se está ejecutando de la siguiente manera:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get pods -n milvus-operator</span>
 
 NAME                               READY   STATUS    RESTARTS   AGE
@@ -188,6 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>El nombre de la versión solo debe contener letras, números y guiones. No se permiten puntos en el nombre de la versión.</li>
+<li>Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descargue <code translate="no">milvus_cluster_woodpecker.yaml</code> y establezca <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl apply</code>.</li>
 <li>También puede implementar una instancia de Milvus en modo autónomo, en el que todos sus componentes se encuentran dentro de un único pod. Para ello, cambie la URL del archivo de configuración en el comando anterior por <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -209,7 +210,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Ejecute el siguiente comando para comprobar el estado del clúster de Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Una vez que tu clúster de Milvus esté listo, la salida del comando anterior debería ser similar a la siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », tu clúster de Milvus aún se está creando.</p>
+<p>Una vez que tu clúster de Milvus esté listo, el resultado del comando anterior debería ser similar al siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », tu clúster de Milvus aún se está creando.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -275,12 +276,12 @@ my-release-minio-3                               1/1     Running   0          2m
 <div class="alert note">
 <p>Si ha desplegado Milvus en modo autónomo, cambie el nombre del pod de « <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> » a « <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code> ».</p>
 </div>
-<p>A continuación, ejecuta el siguiente comando para redirigir un puerto local al puerto en el que opera Milvus.</p>
+<p>A continuación, ejecuta el siguiente comando para reenviar un puerto local al puerto en el que opera Milvus.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530</span>
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
 <p>Si lo prefieres, puedes utilizar <code translate="no">:19530</code> en lugar de <code translate="no">27017:19530</code> en el comando anterior para que <code translate="no">kubectl</code> te asigne un puerto local y así no tengas que gestionar conflictos de puertos.</p>
-<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas las direcciones IP. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina host.</p>
+<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas ellas. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina host.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27017:19530</span>
 Forwarding from 0.0.0.0:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -330,7 +331,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
         ></path>
       </svg>
     </button></h2><p>Milvus incluye una herramienta GUI integrada llamada Milvus WebUI a la que puede acceder a través de su navegador. Milvus WebUI mejora la observabilidad del sistema con una interfaz sencilla e intuitiva. Puede utilizar Milvus WebUI para observar las estadísticas y métricas de los componentes y dependencias de Milvus, comprobar los detalles de la base de datos y la recopilación de datos, y ver una lista detallada de las configuraciones de Milvus. Para obtener más información sobre Milvus WebUI, consulta <a href="/docs/es/milvus-webui.md">Milvus WebUI</a></p>
-<p>Para habilitar el acceso a Milvus WebUI, es necesario redirigir el puerto del pod del proxy a un puerto local.</p>
+<p>Para habilitar el acceso a Milvus WebUI, es necesario redirigir el puerto del pod proxy a un puerto local.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
@@ -405,7 +406,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li>Metadatos: <a href="/docs/es/meta_storage_operator.md">Configurar etcd con Milvus Operator</a></li>
 </ul>
 <div class="alert note">
-<p>El almacenamiento V3 está desactivado por defecto. Actívalo antes de utilizar funciones que dependan de él. Para conocer los requisitos y las consideraciones de compatibilidad, consulta <a href="/docs/es/storage-v3.md">Almacenamiento V3</a>.</p>
+<p>Storage V3 está desactivado por defecto. Actívalo antes de utilizar funciones que dependan de él. Para conocer los requisitos y las consideraciones de compatibilidad, consulta <a href="/docs/es/storage-v3.md">Storage V3</a>.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">Próximos pasos<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

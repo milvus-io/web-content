@@ -1,10 +1,10 @@
 ---
 id: milvus_adopters.md
-title: Пользователи Milvus
+title: 'Компании, использующие Milvus'
 related_key: Milvus adopters
 summary: 'Узнайте о компаниях, которые внедрили Milvus в производственные системы.'
 ---
-<h1 id="Milvus-Adopters" class="common-anchor-header">Пользователи Milvus<button data-href="#Milvus-Adopters" class="anchor-icon" translate="no">
+<h1 id="Milvus-Adopters" class="common-anchor-header">Компании, использующие Milvus<button data-href="#Milvus-Adopters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -22,8 +22,8 @@ summary: 'Узнайте о компаниях, которые внедрили 
     </button></h1><p>Milvus является ведущей векторной базой данных среди корпоративных пользователей и может похвастаться поддержкой со стороны таких известных компаний, как Nvidia, Roblox и других. Ниже приведен список предприятий, которые успешно интегрировали Milvus в свои приложения.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
    <span>Пользователи Milvus</span>
   
  </span></p>
-<p>Посетите нашу <a href="https://milvus.io/use-cases">страницу с примерами использования Milvus</a>, чтобы узнать, как лидеры отрасли используют Milvus для усовершенствования своих приложений искусственного интеллекта и ускорения роста бизнеса.</p>
+<p>Посетите нашу <a href="https://milvus.io/use-cases">страницу с примерами использования Milvus</a>, чтобы узнать, как лидеры отрасли используют Milvus для повышения эффективности своих приложений искусственного интеллекта и ускорения роста бизнеса.</p>

@@ -3,17 +3,20 @@ id: home.md
 ---
 <div class="doc-h1-wrapper">
 <p><h1 class="title">
-Milvus 문서에 오신 것을 환영합니다!</h1></p>
+Milvus 문서에 오신 것을 환영합니다!
+</h1></p>
 <p><h2 class="sub-title">
-여기에서는 Milvus가 무엇인지, 비즈니스 요구에 따라 애플리케이션을 구축하기 위해 Milvus를 설치, 사용 및 배포하는 방법에 대해 알아보세요.</h2></p>
+이곳에서는 Milvus가 무엇인지, 그리고 비즈니스 요구 사항에 맞는 애플리케이션을 구축하기 위해 Milvus를 설치, 사용 및 배포하는 방법을 알아보실 수 있습니다.
+</h2></p>
 </div>
 <div class="doc-home-promotion-wrapper">
   <div class="promotion-content">
-    <h2 class="promotion-title">관리형 Milvus를 무료로 체험해 보세요!</h2>
-    <p class="promotion-desc">번거로움이 없고, Milvus를 기반으로 하며, 10배 더 빠른 Zilliz Cloud를 만나보세요.</p>
+    <h2 class="promotion-title">Managed Milvus를 무료로 체험해 보세요!</h2>
+    <p class="promotion-desc">Zilliz Cloud는 Milvus를 기반으로 하며, 번거로움 없이 10배 더 빠른 성능을 제공합니다.</p>
   </div>
   <div class="cta-wrapper">
-   <a class="cta-global" href="https://cloud.zilliz.com/signup?utm_source=partner&utm_medium=referral&utm_campaign=2025-02-24_doc_home_milvus.io">질리즈 클라우드</a></div>
+   <a class="cta-global" href="https://cloud.zilliz.com/signup?utm_source=partner&utm_medium=referral&utm_campaign=2025-02-24_doc_home_milvus.io">Zilliz Cloud</a>
+  </div>
 </div>
 <h2 id="Get-Started" class="common-anchor-header">시작하기<button data-href="#Get-Started" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -31,24 +34,31 @@ Milvus 문서에 오신 것을 환영합니다!</h1></p>
         ></path>
       </svg>
     </button></h2><div class="card-wrapper">
-<div class="start_card_container">
+<div class="start_card_container"><a href="/docs/ko/install_standalone-docker.md">
   
-   <a href="/docs/ko/install_standalone-docker.md"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_install.svg" alt="icon" />
-   </a> <a href="/docs/ko/install_standalone-docker.md"> <p class="link-btn">Milvus 설치하기</p> </a><p>Docker Compose 또는 Kubernetes를 사용하여 Milvus를 설치하는 방법을 알아보세요.</p>
-</div>
-<div class="start_card_container">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_install.svg" alt="icon" /> 
+   <p class="link-btn">Milvus 설치</p>
   
-   <a href="/docs/ko/quickstart.md"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_quick_start.svg" alt="icon" />
-   </a> <a href="/docs/ko/quickstart.md"> <p class="link-btn">빠른 시작</p> </a><p>샘플 코드를 사용하여 Milvus를 빠르게 실행하는 방법을 알아보세요.</p>
+ </a><p>Docker Compose 또는 Kubernetes를 사용하여 Milvus를 설치하는 방법을 알아보세요.</p>
 </div>
-<div class="start_card_container">
+<div class="start_card_container"><a href="/docs/ko/quickstart.md">
   
-   <a href="/bootcamp"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_bootcamp.svg" alt="icon" />
-   </a> <a href="/bootcamp"> <p class="link-btn">부트캠프</p> </a><p>
-  Milvus로 벡터 유사도 검색 애플리케이션을 구축하는 방법을 알아보세요.  </p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_quick_start.svg" alt="icon" /> 
+   <p class="link-btn">빠른 시작</p>
+  
+ </a><p>샘플 코드를 사용하여 Milvus를 빠르게 실행하는 방법을 알아보세요.</p>
+</div>
+<div class="start_card_container"><a href="/bootcamp">
+  
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/home_bootcamp.svg" alt="icon" /> 
+   <p class="link-btn">부트캠프</p>
+  
+ </a><p>
+  Milvus를 사용하여 벡터 유사도 검색 애플리케이션을 구축하는 방법을 알아보세요.
+  </p>
 </div>
 </div>
-<h2 id="Recommended-articles" class="common-anchor-header">추천 문서<button data-href="#Recommended-articles" class="anchor-icon" translate="no">
+<h2 id="Recommended-articles" class="common-anchor-header">추천 기사<button data-href="#Recommended-articles" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -65,13 +75,13 @@ Milvus 문서에 오신 것을 환영합니다!</h1></p>
       </svg>
     </button></h2><div class="doc-home-recommend-section">
 <div class="recomment-item">
-  <p>사용</p>
+  <p>사용법</p>
 <ul>
 <li><a href="/docs/ko/manage-collections.md">컬렉션 관리</a></li>
-<li><a href="/docs/ko/insert-update-delete.md">삽입, 위로 올리기 및 삭제</a></li>
+<li><a href="/docs/ko/insert-update-delete.md">삽입, 업서트 및 삭제</a></li>
 <li><a href="/docs/ko/single-vector-search.md">단일 벡터 검색</a></li>
 <li><a href="/docs/ko/multi-vector-search.md">하이브리드 검색</a></li>
-<li><a href="/docs/ko/get-and-scalar-query.md">가져오기 및 스칼라 쿼리</a></li>
+<li><a href="/docs/ko/get-and-scalar-query.md">조회 및 스칼라 쿼리</a></li>
 <li><a href="/docs/ko/milvus_for_agents.md">AI 에이전트용 Milvus</a></li>
 </ul>
 </div>
@@ -86,18 +96,18 @@ Milvus 문서에 오신 것을 환영합니다!</h1></p>
 </ul>
 </div>
 <div class="recomment-item">
-  <p>Learn</p>
+  <p>학습</p>
 <ul>
 <li><a href="/docs/ko/system_configuration.md">시스템 구성</a></li>
 <li><a href="/docs/ko/architecture_overview.md">아키텍처 개요</a></li>
 <li><a href="/docs/ko/index-explained.md">인덱스 설명</a></li>
-<li><a href="/docs/ko/metric.md">유사성 메트릭</a></li>
+<li><a href="/docs/ko/metric.md">유사도 측정 기준</a></li>
 <li><a href="/docs/ko/glossary.md">용어집</a></li>
 </ul>
 </div>
 </div>
 <div class="doc-home-what-is-new">
-<h2 id="Whats-new-in-docs" class="common-anchor-header">문서의 새로운 기능<button data-href="#Whats-new-in-docs" class="anchor-icon" translate="no">
+<h2 id="Whats-new-in-docs" class="common-anchor-header">문서 업데이트 내용<button data-href="#Whats-new-in-docs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -114,10 +124,10 @@ Milvus 문서에 오신 것을 환영합니다!</h1></p>
       </svg>
     </button></h2><p><em>2026년 5월 - Milvus 3.0.x 업데이트</em></p>
 <ul>
-<li><a href="/docs/ko/release_notes.md">릴리즈 노트에</a> 외부 컬렉션, 스냅샷, 저장소 V3, 레이크 에코시스템 통합을 포함한 Milvus 3.0.x의 주요 내용을 추가했습니다.</li>
-<li><a href="/docs/ko/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields--Milvus-30x">스칼라 필드별로 검색 결과를 정렬하고</a> <a href="/docs/ko/get-and-scalar-query.md#Aggregate-Query-Results--Milvus-30x">쿼리 결과를 집계하는</a> 방법에 대한 안내가 추가되었습니다.</li>
-<li><a href="/docs/ko/nullable-and-default.md">널 가능 벡터 필드와</a> <a href="/docs/ko/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">엔티티 수준 TTL을</a> 사용하는 방법에 대한 안내가 추가되었습니다.</li>
-<li>서버 측 MinHash 서명에 <a href="/docs/ko/minhash-function.md">MinHash 함수를</a> 사용하는 방법에 대한 안내를 추가했습니다.</li>
-<li><a href="/docs/ko/search-with-embedding-lists.md">임베딩 목록으로 검색하고</a> <a href="/docs/ko/force-merge.md">강제 병합 압축을</a> 트리거하는 방법에 대한 안내를 추가했습니다.</li>
+<li><a href="/docs/ko/release_notes.md">릴리스 노트에</a> 외부 컬렉션, 스냅샷, 스토리지 V3 및 레이크 생태계 통합을 포함한 Milvus 3.0.x의 주요 기능을 추가했습니다.</li>
+<li><a href="/docs/ko/single-vector-search.md#Sort-Search-Results-by-Scalar-Fields">스칼라 필드별로 검색 결과를 정렬하고</a> <a href="/docs/ko/get-and-scalar-query.md#Aggregate-Query-Results">쿼리 결과를 집계하는</a> 방법에 대한 지침을 추가했습니다.</li>
+<li><a href="/docs/ko/nullable-and-default.md">null 허용 벡터 필드</a> 및 <a href="/docs/ko/set-collection-ttl.md#Set-entity-level-TTL--Milvus-30x">엔티티 수준 TTL</a> 사용 방법에 대한 지침을 추가했습니다.</li>
+<li>서버 측 MinHash 서명을 위해 <a href="/docs/ko/minhash-function.md">MinHash 함수를</a> 사용하는 방법에 대한 지침을 추가했습니다.</li>
+<li><a href="/docs/ko/search-with-embedding-lists.md">임베딩 목록을 사용하여 검색하고</a> <a href="/docs/ko/force-merge.md">강제 병합 압축을</a> 트리거하는 방법에 대한 지침을 추가했습니다.</li>
 </ul>
 </div>

@@ -54,8 +54,8 @@ summary: >-
 <tr><td><a href="#ARRAYCONTAINSALL">ARRAY_CONTAINS_ALL(pengidentifikasi, ekspresi)</a></td><td>Ekspresi filter</td><td>Memeriksa apakah semua elemen dalam daftar yang ditentukan terdapat dalam bidang ARRAY.</td></tr>
 <tr><td><a href="#ARRAYCONTAINSANY">ARRAY_CONTAINS_ANY(pengidentifikasi, ekspresi)</a></td><td>Ekspresi filter</td><td>Memeriksa apakah ada elemen dalam daftar yang ditentukan yang terdapat dalam bidang ARRAY.</td></tr>
 <tr><td><a href="#ARRAYLENGTH">ARRAY_LENGTH(pengidentifikasi)</a></td><td>Ekspresi filter</td><td>Mengembalikan jumlah elemen dalam bidang ARRAY dan dapat digabungkan dengan operator perbandingan untuk penyaringan.</td></tr>
-<tr><td><a href="#ARRAYAPPEND">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> dengan <code translate="no">field_ops</code></td><td>Menambahkan elemen muatan ke bidang ARRAY yang sudah ada. Tersedia di Milvus v2.6.17 dan versi selanjutnya.</td></tr>
-<tr><td><a href="#ARRAYREMOVE">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> dengan <code translate="no">field_ops</code></td><td>Menghapus setiap elemen dari bidang ARRAY yang sudah ada yang cocok dengan nilai dalam payload permintaan. Tersedia di Milvus v2.6.17 dan versi yang lebih baru.</td></tr>
+<tr><td><a href="#ARRAY_APPEND--Milvus-2617">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> dengan <code translate="no">field_ops</code></td><td>Menambahkan elemen muatan ke bidang ARRAY yang sudah ada. Tersedia di Milvus v2.6.17 dan versi selanjutnya.</td></tr>
+<tr><td><a href="#ARRAY_REMOVE--Milvus-2617">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> dengan <code translate="no">field_ops</code></td><td>Menghapus setiap elemen dari bidang ARRAY yang sudah ada yang cocok dengan nilai dalam payload permintaan. Tersedia di Milvus v2.6.17 dan yang lebih baru.</td></tr>
 </tbody>
 </table>
 <h2 id="ARRAYCONTAINS" class="common-anchor-header">ARRAY_CONTAINS<button data-href="#ARRAYCONTAINS" class="anchor-icon" translate="no">
@@ -165,9 +165,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Operator <code translate="no">ARRAY_CONTAINS_ANY</code> memeriksa apakah ada elemen dari daftar yang ditentukan yang terdapat dalam bidang array. Ini berguna ketika Anda ingin mencocokkan entitas yang mengandung setidaknya satu dari nilai yang ditentukan dalam array.</p>
+    </button></h2><p>Operator ` <code translate="no">ARRAY_CONTAINS_ANY</code> ` memeriksa apakah ada elemen dari daftar yang ditentukan yang terdapat dalam bidang array. Ini berguna ketika Anda ingin mencocokkan entitas yang mengandung setidaknya satu dari nilai yang ditentukan dalam array.</p>
 <p><strong>Contoh</strong></p>
-<p>Untuk menemukan semua entitas di mana array ` <code translate="no">history_temperatures</code> ` berisi ` <code translate="no">23</code> ` atau ` <code translate="no">24</code>`, Anda dapat menggunakan:</p>
+<p>Untuk menemukan semua entitas di mana array ` <code translate="no">history_temperatures</code> ` mengandung ` <code translate="no">23</code> ` atau ` <code translate="no">24</code>`, Anda dapat menggunakan:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -213,7 +213,7 @@ summary: >-
       </svg>
     </button></h2><p><code translate="no">ARRAY_LENGTH</code> mengembalikan panjang (jumlah elemen) dari bidang array. Fungsi ini menerima tepat satu parameter: pengenal bidang array.</p>
 <p><strong>Contoh</strong></p>
-<p>Untuk menemukan semua entitas di mana array <code translate="no">history_temperatures</code> memiliki kurang dari 10 elemen:</p>
+<p>Untuk menemukan semua entitas di mana array ` <code translate="no">history_temperatures</code> ` memiliki kurang dari 10 elemen:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -257,7 +257,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Operator ` <code translate="no">ARRAY_APPEND</code> ` menambahkan elemen payload ke bidang ARRAY yang sudah ada selama permintaan ` <code translate="no">upsert</code> `. Ini bukan ekspresi filter. Gunakan operator ini saat Anda ingin menambahkan nilai ke array tanpa terlebih dahulu menanyakan nilai array saat ini.</p>
+    </button></h2><p>Operator ` <code translate="no">ARRAY_APPEND</code> ` menambahkan elemen payload ke bidang `ARRAY` yang sudah ada selama permintaan ` <code translate="no">upsert</code> `. Ini bukan ekspresi filter. Gunakan operator ini saat Anda ingin menambahkan nilai ke array tanpa terlebih dahulu menanyakan nilai array saat ini.</p>
 <p>Contoh berikut menambahkan ` <code translate="no">&quot;premium&quot;</code> ` ke bidang ARRAY ` <code translate="no">tags</code> ` dari entitas yang memiliki kunci utama ` <code translate="no">1</code>`:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

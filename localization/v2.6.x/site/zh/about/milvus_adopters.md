@@ -22,8 +22,8 @@ summary: 了解哪些公司在生产环境中采用了 Milvus。
     </button></h1><p>Milvus 是企业用户中领先的向量数据库，获得了 Nvidia、Roblox 等知名企业的认可。以下是将 Milvus 成功集成到其应用程序中的企业列表。</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
-   <span>Milvus 用户</span>
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <span>Milvus 采用企业</span>
   
  </span></p>
 <p>欢迎访问我们的<a href="https://milvus.io/use-cases">Milvus 应用案例页面，</a>了解行业领军企业如何利用 Milvus 增强其 AI 应用功能并加速业务增长。</p>

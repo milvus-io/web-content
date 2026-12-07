@@ -36,7 +36,7 @@ title: Gestione dei gruppi di risorse
         ></path>
       </svg>
     </button></h2><p>Un gruppo di risorse può contenere alcuni o tutti i nodi di query presenti in un cluster Milvus. Spetta a te decidere come allocare i nodi di query tra i gruppi di risorse in base a ciò che ritieni più opportuno. Ad esempio, in uno scenario con più collezioni, puoi allocare un numero appropriato di nodi di query a ciascun gruppo di risorse e caricare le collezioni in gruppi di risorse diversi, in modo che le operazioni all’interno di ciascuna collezione siano fisicamente indipendenti da quelle delle altre collezioni.</p>
-<p>Si noti che un'istanza di Milvus mantiene un gruppo di risorse predefinito per contenere tutti i nodi di query all'avvio e lo chiama <strong>__default_resource_group</strong>.</p>
+<p>Si noti che un’istanza di Milvus mantiene un gruppo di risorse predefinito per contenere tutti i nodi di query all’avvio e lo denomina <strong>__default_resource_group</strong>.</p>
 <p>A partire dalla versione 2.4.1, Milvus fornisce un’API dichiarativa per i gruppi di risorse, mentre la vecchia API è stata deprecata. La nuova API dichiarativa consente agli utenti di ottenere l’idempotenza, facilitando lo sviluppo secondario in ambienti cloud-native.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">Concetti relativi ai gruppi di risorse<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,7 +64,7 @@ title: Gestione dei gruppi di risorse
 <ul>
 <li>L’attributo <strong>`requests</strong> ` specifica le condizioni che un gruppo di risorse deve soddisfare.</li>
 <li>L’attributo ` <strong>limits</strong> ` specifica i limiti massimi per un gruppo di risorse.</li>
-<li>Gli attributi <strong>`transfer_from</strong> ` e <strong>`transfer_to`</strong> descrivono, rispettivamente, da quali gruppi di risorse un gruppo di risorse dovrebbe preferibilmente acquisire risorse e a quali gruppi di risorse dovrebbe trasferire risorse.</li>
+<li>Gli attributi <strong>`transfer_from</strong> ` e <strong>`transfer_to`</strong> descrivono, rispettivamente, da quali gruppi di risorse un gruppo di risorse dovrebbe preferibilmente acquisire risorse e a quali gruppi di risorse dovrebbe trasferire le risorse.</li>
 </ul>
 <p>Una volta modificata la configurazione di un gruppo di risorse, Milvus adeguerà il più possibile le risorse attuali del nodo di query in base alla nuova configurazione, assicurando che tutti i gruppi di risorse soddisfino alla fine la seguente condizione:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
@@ -90,7 +90,7 @@ title: Gestione dei gruppi di risorse
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Tutti gli esempi di codice presenti in questa pagina sono in PyMilvus 2.6.17. Aggiornare l’installazione di PyMilvus prima di eseguirli.</p>
+<p>Tutti gli esempi di codice presenti in questa pagina sono in PyMilvus 2.6.18. Aggiornare l’installazione di PyMilvus prima di eseguirli.</p>
 </div>
 <ol>
 <li><p>Creare un gruppo di risorse.</p>
@@ -136,8 +136,8 @@ node_num = <span class="hljs-number">0</span>
 <span class="hljs-comment">#   &lt;nodes:[]&gt;              // node detail info</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Spostare i nodi tra i gruppi di risorse.</p>
-<p>Si noterà che il gruppo di risorse descritto non contiene ancora alcun nodo di query. Spostare alcuni nodi dal gruppo di risorse predefinito a quello appena creato come segue:
-Supponendo che attualmente ci sia 1 QueryNode nel gruppo <strong> di risorse __default_resource_group</strong> del cluster e che si voglia trasferire un nodo nel <strong>gruppo di risorse</strong> creato.<code translate="no">update_resource_groups</code> garantisce l'atomicità per più modifiche di configurazione, quindi Milvus non vedrà alcuno stato intermedio.</p>
+<p>Si noterà che il gruppo di risorse descritto non dispone ancora di alcun nodo di query. Spostare alcuni nodi dal gruppo di risorse predefinito a quello appena creato come segue:
+Supponendo che attualmente ci sia 1 QueryNode nel <strong>__default_resource_group</strong> del cluster e che si voglia trasferire un nodo nel <strong>gruppo di risorse</strong> creato.<code translate="no">update_resource_groups</code> garantisce l'atomicità per più modifiche di configurazione, quindi Milvus non vedrà alcuno stato intermedio.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -182,7 +182,7 @@ partition = <span class="hljs-string">&quot;Novels&quot;</span>
 milvus_client.load_partitions(collection, [partition], replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Si noti che <code translate="no">_resource_groups</code> è un parametro facoltativo; se non viene specificato, Milvus caricherà le repliche sui nodi di query nel gruppo di risorse predefinito.</p>
-<p>Per fare in modo che Milvus carichi ciascuna replica di una raccolta in un gruppo di risorse separato, assicurarsi che il numero di gruppi di risorse sia uguale al numero di repliche.</p></li>
+<p>Per fare in modo che Milvus carichi ciascuna replica di una collezione in un gruppo di risorse separato, assicurarsi che il numero di gruppi di risorse sia uguale al numero di repliche.</p></li>
 <li><p>Trasferimento delle repliche tra gruppi di risorse.</p>
 <p>Milvus utilizza <a href="/docs/it/v2.6.x/replica.md">le repliche</a> per ottenere il bilanciamento del carico tra <a href="/docs/it/v2.6.x/glossary.md#Segment">i segmenti</a> distribuiti su diversi nodi di query. È possibile spostare determinate repliche di una collezione da un gruppo di risorse a un altro come segue:</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
@@ -233,7 +233,7 @@ except Exception:
     </button></h2><p>Attualmente, Milvus non è in grado di scalare autonomamente in avanti o indietro in ambienti cloud-native. Tuttavia, utilizzando <strong>l’API Declarative Resource Group</strong> in combinazione con l’orchestrazione dei container, Milvus può facilmente ottenere l’isolamento e la gestione delle risorse per i QueryNodes.
 Ecco una buona pratica per la gestione dei QueryNodes in un ambiente cloud:</p>
 <ol>
-<li><p>Per impostazione predefinita, Milvus crea un <strong>__default_resource_group</strong>. Questo gruppo di risorse non può essere eliminato e funge anche da gruppo di risorse di caricamento predefinito per tutte le collezioni; inoltre, i QueryNode ridondanti vengono sempre assegnati ad esso. Pertanto, è possibile creare un gruppo di risorse in sospeso per contenere le risorse dei QueryNode inattive, impedendo che tali risorse vengano occupate dal gruppo <strong>__default_resource_group</strong>.</p>
+<li><p>Per impostazione predefinita, Milvus crea un <strong>__default_resource_group</strong>. Questo gruppo di risorse non può essere eliminato e funge anche da gruppo di risorse di caricamento predefinito per tutte le collezioni; inoltre, i QueryNode ridondanti vengono sempre assegnati ad esso. Pertanto, è possibile creare un gruppo di risorse in sospeso per contenere le risorse dei QueryNode inutilizzate, impedendo che tali risorse vengano occupate dal <strong>__default_resource_group</strong>.</p>
 <p>Inoltre, se applichiamo rigorosamente il vincolo ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`, possiamo controllare con precisione l’assegnazione dei QueryNode nel cluster. Supponiamo che al momento ci sia un solo QueryNode nel cluster e inizializziamo il cluster.
 Ecco un esempio di configurazione:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig

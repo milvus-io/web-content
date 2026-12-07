@@ -112,7 +112,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Bulk Insert</a> es una API que mejora el rendimiento de la escritura al permitir la importación de varios archivos en una sola solicitud, optimizando así las operaciones con grandes conjuntos de datos.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Inserción masiva</a> es una API que mejora el rendimiento de la escritura al permitir la importación de varios archivos en una sola solicitud, optimizando así las operaciones con grandes conjuntos de datos.</p>
 <h2 id="Cardinal" class="common-anchor-header">Cardinal<button data-href="#Cardinal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -128,7 +128,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cardinal, desarrollado por Zilliz Cloud, es un algoritmo de búsqueda vectorial de vanguardia que ofrece una calidad y un rendimiento de búsqueda sin igual. Gracias a su diseño innovador y a sus amplias optimizaciones, Cardinal supera a Knowhere en varias veces, hasta un orden de magnitud, al tiempo que gestiona de forma adaptativa diversos escenarios de producción, como tamaños de K variables, filtrado intensivo, diferentes distribuciones de datos, etc.</p>
+    </button></h2><p>Cardinal, desarrollado por Zilliz Cloud, es un algoritmo de búsqueda vectorial de última generación que ofrece una calidad y un rendimiento de búsqueda sin igual. Gracias a su diseño innovador y a sus amplias optimizaciones, Cardinal supera a Knowhere en varias veces, hasta un orden de magnitud, al tiempo que gestiona de forma adaptativa diversos escenarios de producción, como tamaños de K variables, filtrado intensivo, diferentes distribuciones de datos, etc.</p>
 <h2 id="Channel" class="common-anchor-header">Channel<button data-href="#Channel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -144,7 +144,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus utiliza dos tipos de canales, <a href="#pchannel">PChannel</a> y <a href="#vchannel">VChannel</a>, como parte de su arquitectura de servicio de streaming. Cada PChannel se corresponde con un flujo WAL gestionado por <a href="/docs/es/woodpecker_architecture.md">Woodpecker</a>, mientras que cada VChannel se corresponde con un fragmento de una colección. El servicio de streaming gestiona estos canales para garantizar la coherencia de los datos y la recuperación ante fallos.</p>
+    </button></h2><p>Milvus utiliza dos tipos de canales, <a href="#pchannel">PChannel</a> y <a href="#vchannel">VChannel</a>, como parte de su arquitectura de servicio de streaming. Cada PChannel se corresponde con un flujo WAL gestionado por <a href="/docs/es/woodpecker_architecture.md">Woodpecker</a>, mientras que cada VChannel se corresponde con un fragmento de una colección. El servicio de streaming gestiona estos canales para garantizar la consistencia de los datos y la recuperación ante fallos.</p>
 <h2 id="Collection" class="common-anchor-header">Colección<button data-href="#Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -225,7 +225,7 @@ title: Terminología
         ></path>
       </svg>
     </button></h2><p>Una entidad consiste en un grupo de campos que representan objetos del mundo real. Cada entidad en Milvus está representada por una clave primaria única.</p>
-<p>Puedes personalizar las claves primarias. Si no las configuras manualmente, Milvus asigna automáticamente la clave primaria a las entidades. Si decides personalizar la clave primaria, ten en cuenta que, por el momento, Milvus no admite la deduplicación de claves primarias. Por lo tanto, puede haber claves primarias duplicadas en la misma colección. Para obtener más información, consulta <a href="/docs/es/insert-update-delete.md#Insert-entities">«Insertar entidades</a>».</p>
+<p>Puedes personalizar las claves primarias. Si no las configuras manualmente, Milvus asigna automáticamente la clave primaria a las entidades. Si decides personalizar la clave primaria, ten en cuenta que, por el momento, Milvus no admite la deduplicación de claves primarias. Por lo tanto, puede haber claves primarias duplicadas en una misma colección. Para obtener más información, consulta <a href="/docs/es/insert-update-delete.md#Insert-entities">«Insertar entidades</a>».</p>
 <h2 id="Field" class="common-anchor-header">Campo<button data-href="#Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La búsqueda filtrada aplica filtros escalares a las búsquedas vectoriales, lo que permite refinar los resultados de la búsqueda en función de criterios específicos. Para obtener más información, consulta <a href="/docs/es/single-vector-search.md#Filtered-search">Búsqueda filtrada</a>.</p>
+    </button></h2><p>La búsqueda filtrada aplica filtros escalares a las búsquedas vectoriales, lo que permite refinar los resultados de la búsqueda en función de criterios específicos. Para obtener más información, consulta <a href="/docs/es/filtered-search.md#Filtered-Search">Búsqueda filtrada</a>.</p>
 <h2 id="Hybrid-search" class="common-anchor-header">Búsqueda híbrida<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -355,7 +355,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una instantánea de registro es un registro binario, una unidad más pequeña dentro de un segmento que registra y gestiona las actualizaciones y los cambios realizados en los datos de Milvus. Los datos de un segmento se conservan en varios registros binarios. En Milvus hay tres tipos de registros binarios: InsertBinlog, DeleteBinlog y DDLBinlog. Para obtener más información, consulta <a href="https://milvus.io/docs/four_layers.md#Meta-storage">Almacenamiento</a> de <a href="https://milvus.io/docs/four_layers.md#Meta-storage">metadatos</a>.</p>
+    </button></h2><p>Una instantánea de registro es un registro binario, una unidad más pequeña dentro de un segmento que registra y gestiona las actualizaciones y los cambios realizados en los datos de Milvus. Los datos de un segmento se conservan en varios registros binarios. En Milvus hay tres tipos de registros binarios: InsertBinlog, DeleteBinlog y DDLBinlog. Para obtener más información, consulta <a href="https://milvus.io/docs/four_layers.md#Meta-storage">«Almacenamiento</a> de <a href="https://milvus.io/docs/four_layers.md#Meta-storage">metadatos</a>».</p>
 <!-- ## Log subscriber
 <p>Log subscribers subscribe to the log sequence to update the local data and provide services in the form of read-only copies. --></p>
 <!-- ## Message storage
@@ -439,7 +439,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (captura de cambios en los datos) es una herramienta que se utiliza para replicar los cambios en los datos de un clúster de Milvus a otro con el fin de garantizar la recuperación ante desastres en un entorno primario-de reserva.</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (captura de cambios en los datos) es una herramienta que se utiliza para replicar los cambios en los datos de un clúster de Milvus a otro con fines de recuperación ante desastres en modo primario-en espera.</p>
 <h2 id="Milvus-CLI" class="common-anchor-header">CLI de Milvus<button data-href="#Milvus-CLI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -455,7 +455,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">La interfaz de línea de comandos</a> (CLI)<a href="https://milvus.io/docs/cli_overview.md">de Milvus</a> es una herramienta de línea de comandos que permite conectarse a la base de datos, realizar operaciones con los datos e importar y exportar datos. Basada en <a href="https://github.com/milvus-io/pymilvus">el SDK de Python de Milvus</a>, permite ejecutar comandos a través de un terminal utilizando indicaciones interactivas de línea de comandos.</p>
+    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">La interfaz de línea de comandos</a> (CLI)<a href="https://milvus.io/docs/cli_overview.md">de Milvus</a> es una herramienta de línea de comandos que admite la conexión a la base de datos, operaciones con datos y la importación y exportación de datos. Basada en <a href="https://github.com/milvus-io/pymilvus">el SDK de Python de Milvus</a>, permite la ejecución de comandos a través de un terminal mediante indicaciones interactivas de línea de comandos.</p>
 <h2 id="Milvus-Migration" class="common-anchor-header">Milvus Migration<button data-href="#Milvus-Migration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -503,7 +503,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>En <a href="https://milvus.io/docs/install_standalone-docker.md">la implementación autónoma</a> de Milvus, todas las operaciones —incluida la inserción de datos, la creación de índices y la búsqueda de similitud vectorial— se llevan a cabo en un único proceso.</p>
+    </button></h2><p>En <a href="https://milvus.io/docs/install_standalone-docker.md">el despliegue autónomo</a> de Milvus, todas las operaciones —incluida la inserción de datos, la creación de índices y la búsqueda de similitud vectorial— se llevan a cabo en un único proceso.</p>
 <h2 id="Multi-Vector" class="common-anchor-header">Multivector<button data-href="#Multi-Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -535,7 +535,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Una partición es una división de una colección. Milvus permite dividir los datos de una colección en varias partes en el almacenamiento físico. Este proceso se denomina «particionamiento», y cada partición puede contener varios segmentos. Para obtener más información, consulta <a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">«Gestión de particiones</a>».</p>
+    </button></h2><p>Una partición es una división de una colección. Milvus permite dividir los datos de una colección en varias partes en el almacenamiento físico. Este proceso se denomina particionamiento, y cada partición puede contener varios segmentos. Para obtener más información, consulta <a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">«Gestionar particiones</a>».</p>
 <h2 id="Partition-key" class="common-anchor-header">Clave de partición<button data-href="#Partition-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -567,7 +567,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PChannel son las siglas de «canal físico». Cada PChannel se corresponde con un flujo WAL gestionado por Woodpecker. De forma predeterminada, al iniciar el clúster de Milvus se asignará un grupo de PChannels para almacenar los registros que recogen la inserción, eliminación y actualización de datos. Para obtener más información, consulta <a href="/docs/es/streaming_service.md">«Servicio de streaming</a>».</p>
+    </button></h2><p>PChannel significa «canal físico». Cada PChannel se corresponde con un flujo WAL gestionado por Woodpecker. De forma predeterminada, al iniciar el clúster de Milvus se asignará un grupo de PChannels para almacenar los registros que recogen la inserción, eliminación y actualización de datos. Para obtener más información, consulta <a href="/docs/es/streaming_service.md">«Servicio de streaming</a>».</p>
 <h2 id="PyMilvus" class="common-anchor-header">PyMilvus<button data-href="#PyMilvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La búsqueda por rango permite encontrar vectores que se encuentren a una distancia especificada del vector de búsqueda. Para obtener más información, consulta <a href="https://milvus.io/docs/single-vector-search.md#Range-search">«Búsqueda por rango</a>».</p>
+    </button></h2><p>La búsqueda por rango permite encontrar vectores que se encuentren dentro de una distancia especificada respecto al vector de búsqueda. Para obtener más información, consulta <a href="https://milvus.io/docs/range-search.md#Range-Search">«Búsqueda por rango</a>».</p>
 <h2 id="Schema" class="common-anchor-header">Esquema<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -647,7 +647,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El esquema es la metainformación que define el tipo de datos y las propiedades de los datos. Cada colección tiene su propio esquema de colección que define todos los campos de la misma, la habilitación de la asignación automática de ID (clave primaria) y la descripción de la colección. Los esquemas de campo también se incluyen en los esquemas de colección, que definen el nombre, el tipo de datos y otras propiedades de un campo. Para obtener más información, consulta <a href="https://milvus.io/docs/schema.md#Manage-Schema">«Gestionar el esquema</a>».</p>
+    </button></h2><p>El esquema es la metainformación que define el tipo de datos y las propiedades de los datos. Cada colección tiene su propio esquema de colección que define todos los campos de la misma, la habilitación de la asignación automática de ID (clave primaria) y la descripción de la colección. Los esquemas de campo también se incluyen en los esquemas de colección, que definen el nombre, el tipo de datos y otras propiedades de un campo. Para obtener más información, consulta <a href="https://milvus.io/docs/schema.md#Manage-Schema">«Gestionar esquemas</a>».</p>
 <h2 id="Search" class="common-anchor-header">Búsqueda<button data-href="#Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -745,7 +745,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El servicio de streaming es un concepto para el módulo del sistema de streaming interno de Milvus, construido en torno al registro de escritura anticipada (WAL) para dar soporte a diversas funciones relacionadas con el streaming. Entre ellas se incluyen la ingesta y suscripción de datos en streaming, la recuperación ante fallos del estado del clúster, la conversión de datos en streaming en datos históricos y las consultas de datos crecientes. El servicio se compone de los componentes «Coordinador de streaming», «Clúster de nodos de streaming» y «Cliente de streaming». Para obtener más información, consulta <a href="/docs/es/streaming_service.md">«Servicio de streaming</a>».</p>
+    </button></h2><p>El servicio de streaming es un concepto para el módulo del sistema de streaming interno de Milvus, construido en torno al registro de escritura anticipada (WAL) para dar soporte a diversas funciones relacionadas con el streaming. Entre ellas se incluyen la ingesta y suscripción de datos en streaming, la recuperación ante fallos del estado del clúster, la conversión de datos en streaming en datos históricos y las consultas de datos en crecimiento. El servicio está compuesto por los componentes «Coordinador de streaming», «Clúster de nodos de streaming» y «Cliente de streaming». Para obtener más información, consulta <a href="/docs/es/streaming_service.md">«Servicio de streaming</a>».</p>
 <h2 id="Unstructured-data" class="common-anchor-header">Datos no estructurados<button data-href="#Unstructured-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -777,7 +777,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>VChannel son las siglas de «canal virtual». Cada VChannel representa un fragmento de una colección. A cada colección se le asignará un grupo de VChannels para registrar la inserción, eliminación y actualización de datos. Los VChannels están separados lógicamente, pero comparten recursos físicamente a través del servicio de streaming. Para obtener más información, consulta <a href="/docs/es/streaming_service.md">el Servicio de streaming</a>.</p>
+    </button></h2><p>VChannel son las siglas de «canal virtual». Cada VChannel representa un fragmento de una colección. A cada colección se le asignará un grupo de VChannels para registrar la inserción, eliminación y actualización de datos. Los VChannels están separados lógicamente, pero comparten recursos físicamente a través del servicio de streaming. Para obtener más información, consulta <a href="/docs/es/streaming_service.md">Servicio de streaming</a>.</p>
 <h2 id="Vector" class="common-anchor-header">Vector<button data-href="#Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: Terminología
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un vector de incrustación es una abstracción de características de datos no estructurados, como correos electrónicos, datos de sensores de IoT, fotos de Instagram, estructuras de proteínas y mucho más. Matemáticamente hablando, un vector de incrustación es una matriz de números de coma flotante o binarios. Se utilizan técnicas modernas de incrustación para convertir datos no estructurados en vectores de incrustación. Milvus admite tanto vectores densos como dispersos desde la versión 2.4.0.</p>
+    </button></h2><p>Un vector de incrustación es una abstracción de características de datos no estructurados, como correos electrónicos, datos de sensores de IoT, fotos de Instagram, estructuras proteicas y mucho más. Matemáticamente hablando, un vector de incrustación es una matriz de números de coma flotante o binarios. Se utilizan técnicas modernas de incrustación para convertir datos no estructurados en vectores de incrustación. Milvus admite tanto vectores densos como dispersos desde la versión 2.4.0.</p>
 <h2 id="WAL-Storage" class="common-anchor-header">Almacenamiento WAL<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -46,12 +46,12 @@ summary: >-
 <li><strong>القيم الافتراضية</strong>: لا تدعم حقول ARRAY القيم الافتراضية. ومع ذلك، يمكنك تعيين السمة <code translate="no">nullable</code> إلى <code translate="no">True</code> للسماح بالقيم الفارغة. لمزيد من التفاصيل، راجع " <a href="/docs/ar/nullable-and-default.md">القيم الفارغة والقيم الافتراضية</a>".</li>
 </ul>
 <ul>
-<li><strong>نوع البيانات:</strong> يجب أن تشترك جميع العناصر في حقل ARRAY في نفس نوع البيانات، والذي يتم تحديده بواسطة المعلمة <code translate="no">element_type</code>. عند تعيين <code translate="no">element_type</code> إلى <code translate="no">VARCHAR</code> ، يجب عليك أيضًا تحديد <code translate="no">max_length</code> ، الذي يحدد الحد الأقصى لعدد البايتات المسموح به لكل عنصر في المصفوفة. يقبل حقل « <code translate="no">element_type</code> » أي نوع بيانات قياسي يدعمه Milvus، باستثناء « <code translate="no">JSON</code> ». بالنسبة لـ « <code translate="no">element_type=STRUCT</code> »، استخدم حقل «StructArray» وقم بتوفير « <code translate="no">struct_schema</code> »؛ لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md">StructArray</a>. لا يمكن لحقل ARRAY من المستوى الأعلى أن يحتوي على متجهات أو مصفوفات متداخلة، ولا يمكن أن تكون عناصره فرديةً ذات قيمة null؛ هذه الأشكال متاحة فقط للحقول الفرعية داخل حقل StructArray في Milvus 3.0.6 والإصدارات الأحدث.</li>
+<li><strong>نوع البيانات:</strong> يجب أن تشترك جميع العناصر في حقل ARRAY في نفس نوع البيانات، والذي يتم تحديده بواسطة المعلمة <code translate="no">element_type</code>. عند تعيين <code translate="no">element_type</code> إلى <code translate="no">VARCHAR</code> ، يجب أيضًا تحديد <code translate="no">max_length</code> ، الذي يحدد الحد الأقصى لعدد البايتات المسموح به لكل عنصر في المصفوفة. يقبل حقل « <code translate="no">element_type</code> » أي نوع بيانات قياسي يدعمه Milvus، باستثناء « <code translate="no">JSON</code> ». بالنسبة لـ « <code translate="no">element_type=STRUCT</code> »، استخدم حقل «StructArray» وقم بتوفير « <code translate="no">struct_schema</code> »؛ لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md">StructArray</a>. لا يمكن لحقل ARRAY من المستوى الأعلى أن يحتوي على متجهات أو مصفوفات متداخلة، ولا يمكن أن تكون عناصره فردية ذات قيمة null؛ هذه الأشكال متاحة فقط للحقول الفرعية داخل حقل StructArray في Milvus 3.0.6 والإصدارات الأحدث.</li>
 </ul>
 <ul>
 <li><p><strong>سعة المصفوفة</strong>: يجب أن يكون عدد العناصر في حقل ARRAY أقل من أو يساوي السعة القصوى المحددة عند إنشاء المصفوفة، كما هو محدد في <code translate="no">max_capacity</code>. يجب أن تكون القيمة أكبر من 0 وألا تتجاوز <code translate="no">proxy.maxArrayCapacity</code> ، والتي تبلغ قيمتها الافتراضية <strong>4096</strong>.</p></li>
-<li><p><strong>مطابقة النص</strong>: لا تدعم <code translate="no">TEXT_MATCH</code> و <code translate="no">TEXT_MATCH_FUZZY</code> و <code translate="no">PHRASE_MATCH</code> سوى حقول <code translate="no">VARCHAR</code> و <code translate="no">TEXT</code> ؛ ويؤدي تطبيقها على حقل ARRAY إلى ظهور خطأ. ولا تؤثر <code translate="no">enable_analyzer</code> و <code translate="no">enable_match</code> على حقول ARRAY. للحصول على تفاصيل حول مطابقة النص، راجع <a href="/docs/ar/keyword-match.md">مطابقة النص</a>.</p></li>
-<li><p><strong>معالجة السلاسل</strong>: يتم تخزين قيم السلاسل في حقول Array كما هي، دون أي تحويل أو هروب دلالي. على سبيل المثال، يتم تخزين <code translate="no">'a&quot;b'</code> و <code translate="no">&quot;a'b&quot;</code> و <code translate="no">'a\'b'</code> و <code translate="no">&quot;a\&quot;b&quot;</code> كما تم إدخالها، بينما يُعتبر كل من <code translate="no">'a'b'</code> و <code translate="no">&quot;a&quot;b&quot;</code> قيمتين غير صالحتين.</p></li>
+<li><p><strong>مطابقة النص</strong>: لا تدعم <code translate="no">TEXT_MATCH</code> و <code translate="no">TEXT_MATCH_FUZZY</code> و <code translate="no">PHRASE_MATCH</code> سوى حقول <code translate="no">VARCHAR</code> و <code translate="no">TEXT</code> ؛ ويؤدي تطبيقها على حقل ARRAY إلى ظهور خطأ. ولا تؤثر <code translate="no">enable_analyzer</code> و <code translate="no">enable_match</code> على حقول ARRAY. للحصول على تفاصيل حول مطابقة النص، راجع <a href="/docs/ar/keyword-match.md">«مطابقة النص</a>».</p></li>
+<li><p><strong>معالجة السلاسل</strong>: يتم تخزين قيم السلاسل في حقول المصفوفة كما هي، دون أي تحويل أو هروب دلالي. على سبيل المثال، يتم تخزين <code translate="no">'a&quot;b'</code> و <code translate="no">&quot;a'b&quot;</code> و <code translate="no">'a\'b'</code> و <code translate="no">&quot;a\&quot;b&quot;</code> كما تم إدخالها، بينما يُعتبر كل من <code translate="no">'a'b'</code> و <code translate="no">&quot;a&quot;b&quot;</code> قيمتين غير صالحتين.</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">إضافة حقل ARRAY<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -379,7 +379,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
     </button></h2><p>تتطلب الحقول المتجهة وجود فهارس؛ أما الفهارس القياسية فهي اختيارية. يطلب هذا المثال <code translate="no">AUTOINDEX</code> على <code translate="no">embedding</code> و <code translate="no">tags</code>. للاطلاع على خيارات فهرس ARRAY الصريحة ودعم التصفية، راجع <a href="#Array-index-support">دعم فهرس Array</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>لا تدعم الفهارس القياسية، بما في ذلك <code translate="no">AUTOINDEX</code> ، الحقول المتكررة من نوع ARRAY أو المصفوفات التي تحتوي على عناصر قابلة للقيمة null. راجع <a href="/docs/ar/array_data_type.md#Array-index-support">دعم فهرس المصفوفات</a> لمعرفة المزيد عن عوامل التصفية الخاصة بالمصفوفات العادية، و" <a href="/docs/ar/index-structarray-fields.md#Create-scalar-indexes">فهرسة حقول StructArray</a> " لمعرفة قواعد الحقول الفرعية.</p>
+<p>لا تدعم الفهارس القياسية، بما في ذلك <code translate="no">AUTOINDEX</code> ، الحقول المتكررة من نوع ARRAY أو المصفوفات ذات العناصر القابلة للقيمة null. راجع <a href="/docs/ar/array_data_type.md#Array-index-support">دعم فهرس المصفوفات</a> لمعرفة المزيد عن عوامل التصفية الخاصة بالمصفوفات العادية، و <a href="/docs/ar/index-structarray-fields.md#Create-scalar-indexes">"فهرسة حقول StructArray</a> " لمعرفة قواعد الحقول الفرعية.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
@@ -503,7 +503,7 @@ IndexParam[] indexes =
 <tr><td><code translate="no">FLOAT</code>، <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
-<p>يمكنك أيضًا طلب <code translate="no">AUTOINDEX</code> ؛ راجع " <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">الفهرس القياسي</a> " للاطلاع على اختيارات ARRAY الافتراضية.</p>
+<p>يمكنك أيضًا طلب <code translate="no">AUTOINDEX</code> ؛ راجع " <a href="/docs/ar/scalar_index.md#AUTOINDEX-behavior">المؤشر القياسي</a> " للاطلاع على اختيارات ARRAY الافتراضية.</p>
 <p>يمكن للفلاتر التالية استخدام مؤشرات المصفوفات المؤهلة:</p>
 <table>
 <thead>
@@ -511,8 +511,8 @@ IndexParam[] indexes =
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>، <code translate="no">ARRAY_CONTAINS_ANY</code> ، <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>، أو <code translate="no">BITMAP</code> ، أو أي اختيار تلقائي مؤهل يمكنه البحث عن العناصر بغض النظر عن موضعها.</td></tr>
-<tr><td><code translate="no">==</code> للمصفوفة بأكملها أو <code translate="no">!=</code> على مصفوفات من نوع Boolean أو integer أو VARCHAR</td><td><code translate="no">INVERTED</code> يمكنها العثور على المرشحين، ثم التحقق من المصفوفات الأصلية للتأكد من الترتيب والطول. لا يستخدم الأمر <code translate="no">BITMAP</code> مسار المرشحين هذا.</td></tr>
-<tr><td>مقارنات المصفوفة بأكملها على مصفوفات الأرقام العائمة</td><td>يتم اللجوء إلى المسح.</td></tr>
+<tr><td><code translate="no">==</code> للمصفوفة بأكملها أو <code translate="no">!=</code> على مصفوفات من نوع Boolean أو integer أو VARCHAR</td><td><code translate="no">INVERTED</code> يمكنها العثور على المرشحين، ثم التحقق من المصفوفات الأصلية للتأكد من الترتيب والطول. لا يستخدم <code translate="no">BITMAP</code> مسار المرشح هذا.</td></tr>
+<tr><td>مقارنات المصفوفة بأكملها على مصفوفات الأرقام العائمة</td><td>تعود إلى المسح.</td></tr>
 <tr><td>الوصول إلى العناصر، مثل <code translate="no">tags[0]</code> ، أو طول المصفوفة</td><td>لا توفر فهرسة عضوية العناصر البحث في الفهرس لهذه العمليات.</td></tr>
 </tbody>
 </table>
@@ -874,7 +874,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>بالإضافة إلى إدراج المصفوفات الكاملة، تدعم حقول <code translate="no">ARRAY</code> أيضًا عوامل التحديث الجزئي <code translate="no">ARRAY_APPEND</code> و <code translate="no">ARRAY_REMOVE</code> في واجهة برمجة التطبيقات <code translate="no">upsert</code> في Milvus v2.6.17 والإصدارات الأحدث. تتيح لك هذه العوامل إضافة عناصر إلى مصفوفة موجودة أو إزالة العناصر المطابقة منها دون الحاجة إلى استرداد قيمتها الحالية أولاً، مما يتجنب نمط القراءة-التعديل-الكتابة من جانب العميل. للحصول على التفاصيل، راجع <a href="/docs/ar/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">«إدراج أو تحديث حقول ARRAY في وضع الدمج</a>».</p>
+<p>بالإضافة إلى إدراج المصفوفات الكاملة، تدعم حقول <code translate="no">ARRAY</code> أيضًا عوامل التحديث الجزئي <code translate="no">ARRAY_APPEND</code> و <code translate="no">ARRAY_REMOVE</code> في واجهة برمجة التطبيقات <code translate="no">upsert</code> في Milvus v2.6.17 والإصدارات الأحدث. تتيح لك هذه العوامل إضافة عناصر إلى مصفوفة موجودة أو إزالة العناصر المطابقة منها دون الحاجة إلى استرداد قيمتها الحالية أولاً، مما يتجنب نمط القراءة-التعديل-الكتابة من جانب العميل. للحصول على التفاصيل، راجع <a href="/docs/ar/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">«إدراج أو تحديث حقول ARRAY في وضع الدمج</a>».</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">الاستعلام باستخدام تعبيرات التصفية<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1302,4 +1302,4 @@ SearchResp searchResp = <span class="hljs-keyword">await</span> client.SearchAsy
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;embedding&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بالنسبة لمرشحات الاحتواء والطول، راجع <a href="/docs/ar/array-operators.md">عوامل ARRAY</a>.</p>
+<p>بالنسبة لمرشحات الاحتواء والطول، راجع " <a href="/docs/ar/array-operators.md">ARRAY Operators</a>".</p>

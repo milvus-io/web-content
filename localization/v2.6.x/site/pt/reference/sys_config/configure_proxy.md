@@ -19,7 +19,7 @@ summary: Saiba como configurar o proxy para o Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Configuração relacionada com o proxy, utilizada para validar os pedidos dos clientes e reduzir os resultados devolvidos.</p>
+    </button></h1><p>Configurações relacionadas com o proxy, utilizadas para validar os pedidos dos clientes e reduzir o número de resultados devolvidos.</p>
 <h2 id="proxytimeTickInterval" class="common-anchor-header"><code translate="no">proxy.timeTickInterval</code><button data-href="#proxytimeTickInterval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        O intervalo em que o proxy sincroniza o tique-taque de tempo, unidade: ms.      </td>
+      <td>        Intervalo em que o proxy sincroniza o sinal de tempo, unidade: ms.      </td>
       <td>200</td>
     </tr>
   </tbody>
@@ -68,12 +68,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        ms, o intervalo para efetuar a verificação da integridade do componente      </td>
+      <td>        ms, o intervalo para realizar a verificação do estado do componente      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -97,12 +97,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número máximo de mensagens que podem ser armazenadas em buffer no fluxo de mensagens timeTick do proxy ao produzir mensagens.      </td>
+      <td>        O número máximo de mensagens que podem ser armazenadas em buffer no fluxo de mensagens timeTick do proxy durante a produção de mensagens.      </td>
       <td>512</td>
     </tr>
   </tbody>
@@ -126,12 +126,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O comprimento máximo do nome ou pseudónimo que pode ser criado no Milvus, incluindo o nome da coleção, o pseudónimo da coleção, o nome da partição e o nome do campo.      </td>
+      <td>        O comprimento máximo do nome ou alias que pode ser criado no Milvus, incluindo o nome da coleção, o alias da coleção, o nome da partição e o nome do campo.      </td>
       <td>255</td>
     </tr>
   </tbody>
@@ -155,12 +155,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número máximo de campos que pode ser criado ao criar uma coleção. É fortemente desaconselhado definir maxFieldNum &gt;= 64.      </td>
+      <td>        O número máximo de campos que podem ser criados ao criar uma coleção. É fortemente DESACONSELHADO definir maxFieldNum &gt;= 64.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -184,12 +184,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número máximo de campos vectoriais que podem ser especificados numa coleção. Intervalo de valores: [1, 10].      </td>
+      <td>        O número máximo de campos vetoriais que podem ser especificados numa coleção. Intervalo de valores: [1, 10].      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -213,7 +213,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -242,7 +242,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -271,15 +271,15 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Se deve produzir registos de gin.\n</li>      
+        <li>Se se deve gerar registos gin.\n</li>      
         <li>ajuste no Milvus incorporado: false</li>      </td>
-      <td>verdadeiro</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -302,12 +302,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        ignorar caminho do url para o gin log   </td>
+      <td>        Ignorar caminho da URL para o registo do gin      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -331,7 +331,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -360,12 +360,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número de execução simultânea de DDL no proxy.      </td>
+      <td>        O número de execuções simultâneas de DDL no proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -389,12 +389,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O número de execução simultânea de DCL no proxy.      </td>
+      <td>        O número de execuções simultâneas de DCL no proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -418,12 +418,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        se o proxy deve utilizar a chave de partição para a coleção      </td>
+      <td>        opção que determina se o proxy deve utilizar a chave de partição para a coleção      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -447,12 +447,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Para ativar ou não a funcionalidade de registo de acesso.      </td>
+      <td>        Se deve ativar a funcionalidade de registo de acesso.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -481,7 +481,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Se deve carregar ficheiros de registo de acesso local para o MinIO. Este parâmetro pode ser especificado quando proxy.accessLog.filename não está vazio.      </td>
+      <td>        Se os ficheiros de registo de acesso locais devem ser carregados para o MinIO. Este parâmetro pode ser especificado quando proxy.accessLog.filename não estiver vazio.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -505,12 +505,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O caminho da pasta local onde o ficheiro de registo de acesso está armazenado. Este parâmetro pode ser especificado quando proxy.accessLog.filename não está vazio.      </td>
+      <td>        O caminho da pasta local onde o ficheiro de registo de acesso está armazenado. Este parâmetro pode ser especificado quando proxy.accessLog.filename não estiver vazio.      </td>
       <td>/tmp/milvus_access</td>
     </tr>
   </tbody>
@@ -534,12 +534,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O nome do ficheiro de registo de acesso. Se deixar este parâmetro vazio, os registos de acesso serão impressos no stdout.      </td>
+      <td>        O nome do ficheiro de registo de acesso. Se deixar este parâmetro vazio, os registos de acesso serão enviados para a saída padrão (stdout).      </td>
       <td></td>
     </tr>
   </tbody>
@@ -563,12 +563,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo permitido para um único ficheiro de registo de acesso. Se o tamanho do ficheiro de registo atingir este limite, será desencadeado um processo de rotação. Este processo sela o ficheiro de registo de acesso atual, cria um novo ficheiro de registo e limpa o conteúdo do ficheiro de registo original. Unidade: MB.      </td>
+      <td>        O tamanho máximo permitido para um único ficheiro de registo de acesso. Se o tamanho do ficheiro de registo atingir este limite, será acionado um processo de rotação. Este processo sela o ficheiro de registo de acesso atual, cria um novo ficheiro de registo e limpa o conteúdo do ficheiro de registo original. Unidade: MB.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -592,12 +592,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O intervalo de tempo máximo permitido para rodar um único ficheiro de registo de acesso. Ao atingir o intervalo de tempo especificado, é desencadeado um processo de rotação, resultando na criação de um novo ficheiro de registo de acessos e na selagem do anterior. Unidade: segundos      </td>
+      <td>        O intervalo de tempo máximo permitido para a rotação de um único ficheiro de registo de acesso. Ao atingir o intervalo de tempo especificado, é acionado um processo de rotação, resultando na criação de um novo ficheiro de registo de acesso e no bloqueio do anterior. Unidade: segundos      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -621,12 +621,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O caminho do armazenamento de objectos para carregar ficheiros de registo de acesso.      </td>
+      <td>        O caminho do armazenamento de objetos para o carregamento de ficheiros de registo de acesso.      </td>
       <td>access_log/</td>
     </tr>
   </tbody>
@@ -650,12 +650,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O intervalo de tempo permitido para carregar ficheiros de registo de acesso. Se o tempo de carregamento de um ficheiro de registo exceder este intervalo, o ficheiro será eliminado. Definir o valor para 0 desactiva esta funcionalidade.      </td>
+      <td>        O intervalo de tempo permitido para o carregamento de ficheiros de registo de acesso. Se o tempo de carregamento de um ficheiro de registo exceder este intervalo, o ficheiro será eliminado. Definir o valor como 0 desativa esta funcionalidade.      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -679,12 +679,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Tamanho do registo da cache de escrita, em bytes. (Fechar a cache de escrita se o tamanho for 0)  </td>
+      <td>        Tamanho do registo da cache de escrita, em bytes. (Fechar a cache de escrita se o tamanho for 0)      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -708,12 +708,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Intervalo de tempo da descarga automática da cache de escrita, em segundos. (Fechar a descarga automática se o intervalo for 0)  </td>
+      <td>        Intervalo de tempo para a limpeza automática da cache de gravação, em segundos. (Desativar a limpeza automática se o intervalo for 0)      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -737,12 +737,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        o intervalo de tempo (em segundos) para o gestor de ligações procurar informações de clientes inactivos      </td>
+      <td>        O intervalo de tempo (em segundos) durante o qual o gestor de ligações analisa as informações dos clientes inativos      </td>
       <td>120</td>
     </tr>
   </tbody>
@@ -766,12 +766,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        duração do TTL da informação do cliente inativo, em segundos      </td>
+      <td>        Duração do TTL das informações de clientes inativos, em segundos      </td>
       <td>86400</td>
     </tr>
   </tbody>
@@ -795,12 +795,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        o número máximo de informações de cliente que o proxy deve gerir, para evitar demasiadas informações de cliente      </td>
+      <td>        Número máximo de informações de clientes que o proxy deve gerir; evita um número excessivo de informações de clientes      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -824,12 +824,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        segundos. forçar a paragem do nó sem paragem graciosa      </td>
+      <td>        segundos. Força a paragem do nó sem paragem gradual      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -853,13 +853,13 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor padrão</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        A consulta cujo tempo de execução excede o `slowQuerySpanInSeconds` pode ser considerada lenta, em segundos.      </td>
-      <td>5</td>
+      <td>        limiar para deteção de consultas lentas em segundos. Para pedidos de pesquisa (Search/HybridSearch), o tempo é dividido por nq para uma medição mais precisa por consulta. Aciona o registo de consultas lentas, a exibição na WebUI e as métricas.      </td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
@@ -882,12 +882,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor padrão</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        o tamanho do pool de clientes do shardleader(querynode)      </td>
+      <td>        o tamanho do conjunto de clientes do shardleader (querynode)      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -911,12 +911,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Se o servidor http deve ser ativado      </td>
+      <td>        Se o servidor HTTP deve ser ativado      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -940,13 +940,13 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Para ativar ou não o modo de depuração do servidor http    </td>
-      <td>falso</td>
+      <td>        Se o modo de depuração do servidor HTTP deve ser ativado      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -969,12 +969,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        API restful de alto nível      </td>
+      <td>        API RESTful de alto nível      </td>
       <td></td>
     </tr>
   </tbody>
@@ -998,13 +998,13 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor por predefinição</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        API restful de alto nível, se o cliente http pode lidar com int64     </td>
-      <td>verdadeiro</td>
+      <td>        API RESTful de alto nível, se o cliente HTTP consegue lidar com int64      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -1027,7 +1027,7 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
@@ -1056,12 +1056,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Endereço TCP/IP do proxy. Se não for especificado, usar o primeiro endereço unicastable      </td>
+      <td>        Endereço TCP/IP do proxy. Se não for especificado, utilize o primeiro endereço unicastável      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1085,12 +1085,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Porta TCP do proxy     </td>
+      <td>        Porta TCP do proxy      </td>
       <td>19530</td>
     </tr>
   </tbody>
@@ -1114,12 +1114,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que o proxy pode enviar, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que o proxy pode enviar, unidade: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1143,12 +1143,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que o proxy pode receber, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que o proxy pode receber, unidade: byte      </td>
       <td>67108864</td>
     </tr>
   </tbody>
@@ -1172,12 +1172,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que os clientes no proxy podem enviar, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que os clientes no proxy podem enviar, unidade: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1201,12 +1201,12 @@ summary: Saiba como configurar o proxy para o Milvus.
   <thead>
     <tr>
       <th class="width80">Descrição</th>
-      <th class="width20">Valor por defeito</th> 
+      <th class="width20">Valor predefinido</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        O tamanho máximo de cada pedido RPC que os clientes no proxy podem receber, unidade: byte    </td>
+      <td>        O tamanho máximo de cada pedido RPC que os clientes no proxy podem receber, unidade: byte      </td>
       <td>67108864</td>
     </tr>
   </tbody>

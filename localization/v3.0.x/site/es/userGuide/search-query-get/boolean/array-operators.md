@@ -24,7 +24,7 @@ summary: >-
 <div class="alert note">
 <p>Todos los elementos de una matriz deben ser del mismo tipo, y las estructuras anidadas dentro de las matrices se tratan como cadenas de texto simples. Por lo tanto, al trabajar con campos ARRAY, es recomendable evitar anidamientos excesivamente profundos y asegurarse de que las estructuras de datos sean lo más planas posible para obtener un rendimiento óptimo.</p>
 </div>
-<p>Los operadores de ARRAY en Milvus abarcan dos escenarios de uso:</p>
+<p>Los operadores ARRAY de Milvus abarcan dos escenarios de uso:</p>
 <ul>
 <li><p>Expresiones de filtro para consultas y búsquedas.</p></li>
 <li><p>Actualizaciones parciales en solicitudes de « <code translate="no">upsert</code> ».</p></li>
@@ -54,8 +54,8 @@ summary: >-
 <tr><td><a href="#ARRAYCONTAINSALL">ARRAY_CONTAINS_ALL(identificador, expr)</a></td><td>Expresión de filtro</td><td>Comprueba si todos los elementos de una lista especificada existen en un campo ARRAY.</td></tr>
 <tr><td><a href="#ARRAYCONTAINSANY">ARRAY_CONTAINS_ANY(identificador, expr)</a></td><td>Expresión de filtro</td><td>Comprueba si algún elemento de una lista especificada existe en un campo ARRAY.</td></tr>
 <tr><td><a href="#ARRAYLENGTH">ARRAY_LENGTH(identificador)</a></td><td>Expresión de filtro</td><td>Devuelve el número de elementos de un campo ARRAY y puede combinarse con operadores de comparación para filtrar.</td></tr>
-<tr><td><a href="#ARRAYAPPEND">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> con <code translate="no">field_ops</code></td><td>Añade elementos de carga útil a un campo ARRAY ya existente. Disponible en Milvus v2.6.17 y versiones posteriores.</td></tr>
-<tr><td><a href="#ARRAYREMOVE">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> con <code translate="no">field_ops</code></td><td>Elimina de un campo ARRAY existente todos los elementos que coincidan con un valor de la carga útil de la solicitud. Disponible en Milvus v2.6.17 y versiones posteriores.</td></tr>
+<tr><td><a href="#ARRAY_APPEND--Milvus-2617">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> con <code translate="no">field_ops</code></td><td>Añade elementos de carga útil a un campo ARRAY ya existente. Disponible en Milvus v2.6.17 y versiones posteriores.</td></tr>
+<tr><td><a href="#ARRAY_REMOVE--Milvus-2617">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> con <code translate="no">field_ops</code></td><td>Elimina todos los elementos de un campo ARRAY existente que coincidan con un valor de la carga útil de la solicitud. Disponible en Milvus v2.6.17 y posteriores.</td></tr>
 </tbody>
 </table>
 <h2 id="ARRAYCONTAINS" class="common-anchor-header">ARRAY_CONTAINS<button data-href="#ARRAYCONTAINS" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El operador « <code translate="no">ARRAY_CONTAINS</code> » comprueba si un elemento específico existe en un campo «ARRAY». Resulta útil cuando se desea encontrar entidades en las que un elemento determinado esté presente en el campo «ARRAY».</p>
+    </button></h2><p>El operador « <code translate="no">ARRAY_CONTAINS</code> » comprueba si un elemento específico existe en un campo ARRAY. Resulta útil cuando se desea encontrar entidades en las que un elemento determinado esté presente en el ARRAY.</p>
 <p><strong>Ejemplo</strong></p>
 <p>Supongamos que tienes un campo de matriz <code translate="no">history_temperatures</code>, que contiene las temperaturas mínimas registradas en diferentes años. Para encontrar todas las entidades en las que la matriz contenga el valor <code translate="no">23</code>, puedes utilizar la siguiente expresión de filtro:</p>
 <div class="multipleCode">
@@ -103,7 +103,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;ARRAY_CONTAINS(history_temperatures, 23)&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Esto devolverá todas las entidades en las que la matriz <code translate="no">history_temperatures</code> contenga el valor <code translate="no">23</code>.</p>
+<p>Esto devolverá todas las entidades en las que el array <code translate="no">history_temperatures</code> contenga el valor <code translate="no">23</code>.</p>
 <h2 id="ARRAYCONTAINSALL" class="common-anchor-header">ARRAY_CONTAINS_ALL<button data-href="#ARRAYCONTAINSALL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -119,7 +119,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El operador « <code translate="no">ARRAY_CONTAINS_ALL</code> » garantiza que todos los elementos de la lista especificada estén presentes en el campo de matriz. Este operador resulta útil cuando se desea encontrar entidades que contengan varios valores en la matriz.</p>
+    </button></h2><p>El operador « <code translate="no">ARRAY_CONTAINS_ALL</code> » garantiza que todos los elementos de la lista especificada estén presentes en el campo de matriz. Este operador resulta útil cuando se desea buscar entidades que contengan varios valores en la matriz.</p>
 <p><strong>Ejemplo</strong></p>
 <p>Si quieres encontrar todas las entidades en las que el array ` <code translate="no">history_temperatures</code> ` contenga tanto ` <code translate="no">23</code> ` como ` <code translate="no">24</code>`, puedes utilizar:</p>
 <div class="multipleCode">
@@ -258,7 +258,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>El operador ` <code translate="no">ARRAY_APPEND</code> ` añade elementos de carga útil a un campo `ARRAY` existente durante una solicitud ` <code translate="no">upsert</code> `. No es una expresión de filtro. Úsalo cuando quieras añadir valores a un array sin consultar primero el valor actual del mismo.</p>
-<p>El siguiente ejemplo añade « <code translate="no">&quot;premium&quot;</code> » al campo ARRAY de la solicitud <code translate="no">tags</code> de la entidad cuya clave primaria es « <code translate="no">1</code> »:</p>
+<p>El siguiente ejemplo añade « <code translate="no">&quot;premium&quot;</code> » al campo ARRAY de la entidad <code translate="no">tags</code> cuya clave primaria es « <code translate="no">1</code> »:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -378,7 +378,7 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
       &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_append&quot;}]
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Al añadir « <code translate="no">ARRAY_APPEND</code> » a un campo mediante « <code translate="no">field_ops</code> », se habilita la semántica de actualización parcial para ese campo. Para conocer el flujo de trabajo completo, los tipos de elementos admitidos y los límites, consulta <a href="/docs/es/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">«Campos ARRAY de Upsert en modo de fusión</a>».</p>
+<p>Al añadir « <code translate="no">ARRAY_APPEND</code> » a un campo mediante « <code translate="no">field_ops</code> » se habilita la semántica de actualización parcial para ese campo. Para conocer el flujo de trabajo completo, los tipos de elementos admitidos y los límites, consulta <a href="/docs/es/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">«Campos ARRAY de Upsert en modo de fusión</a>».</p>
 <h2 id="ARRAYREMOVE" class="common-anchor-header">ARRAY_REMOVE<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.17+</span><button data-href="#ARRAYREMOVE" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -394,7 +394,7 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El operador « <code translate="no">ARRAY_REMOVE</code> » elimina todos los elementos de un campo ARRAY existente que coincidan con un valor de la carga útil de la solicitud durante una solicitud de « <code translate="no">upsert</code> ». No se trata de una expresión de filtro. Úsalo cuando quieras eliminar valores coincidentes de un array sin consultar primero el valor actual del array.</p>
+    </button></h2><p>El operador « <code translate="no">ARRAY_REMOVE</code> » elimina todos los elementos de un campo ARRAY existente que coincidan con un valor de la carga útil de la solicitud durante una solicitud de « <code translate="no">upsert</code> ». No se trata de una expresión de filtro. Úsalo cuando desees eliminar valores coincidentes de un array sin consultar primero el valor actual del array.</p>
 <p>El siguiente ejemplo elimina « <code translate="no">&quot;trial&quot;</code> » del campo ARRAY « <code translate="no">tags</code> » de la entidad cuya clave primaria es « <code translate="no">1</code> »:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

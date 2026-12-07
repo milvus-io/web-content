@@ -128,7 +128,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Zilliz Cloud에서 개발한 카디널(Cardinal)은 타의 추종을 불허하는 검색 품질과 성능을 제공하는 최첨단 벡터 검색 알고리즘입니다. 혁신적인 설계와 광범위한 최적화를 통해 카디널은 Knowhere보다 수배에서 10배에 이르는 성능을 발휘하며, 다양한 K 크기, 높은 필터링 비율, 서로 다른 데이터 분포 등 다양한 운영 시나리오를 유연하게 처리합니다.</p>
+    </button></h2><p>Zilliz Cloud에서 개발한 카디널(Cardinal)은 타의 추종을 불허하는 검색 품질과 성능을 제공하는 최첨단 벡터 검색 알고리즘입니다. 혁신적인 설계와 광범위한 최적화를 통해 카디널은 다양한 K 크기, 높은 필터링 비율, 서로 다른 데이터 분포 등 다양한 운영 시나리오를 유연하게 처리하면서도 Knowhere보다 수 배에서 10배에 이르는 성능을 발휘합니다.</p>
 <h2 id="Channel" class="common-anchor-header">Channel<button data-href="#Channel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -208,7 +208,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus는 널리 사용되는 임베딩 제공업체와 연동되는 내장 임베딩 기능을 제공합니다. Milvus에서 컬렉션을 생성하기 전에 이러한 기능을 사용하여 데이터셋에 대한 임베딩을 생성함으로써, 데이터 준비 및 벡터 검색 과정을 간소화할 수 있습니다. 실제 임베딩 생성 <a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">방법은 ‘PyMilvus 모델을 사용하여 텍스트 임베딩 생성하기’를</a> 참조하십시오.</p>
+    </button></h2><p>Milvus는 널리 사용되는 임베딩 제공자와 연동되는 내장 임베딩 기능을 제공합니다. Milvus에서 컬렉션을 생성하기 전에 이러한 기능을 사용하여 데이터셋에 대한 임베딩을 생성함으로써, 데이터 준비 및 벡터 검색 과정을 간소화할 수 있습니다. 실제 임베딩 생성 <a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">방법은 ‘PyMilvus 모델을 사용하여 텍스트 임베딩 생성하기’를</a> 참조하십시오.</p>
 <h2 id="Entity" class="common-anchor-header">엔티티<button data-href="#Entity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,7 +257,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus는 술어를 사용한 검색을 통해 스칼라 필터링을 지원하며, 쿼리 및 검색 내에서 <a href="https://milvus.io/docs/boolean.md">필터 조건을</a> 정의하여 결과를 구체화할 수 있습니다.</p>
+    </button></h2><p>Milvus는 술어를 사용한 스칼라 필터링을 지원하므로, 쿼리 및 검색 내에서 <a href="https://milvus.io/docs/boolean.md">필터 조건을</a> 정의하여 결과를 정밀하게 필터링할 수 있습니다.</p>
 <h2 id="Filtered-search" class="common-anchor-header">필터링된 검색<button data-href="#Filtered-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>필터링된 검색은 벡터 검색에 스칼라 필터를 적용하여 특정 기준에 따라 검색 결과를 정제할 수 있게 해줍니다. 자세한 내용은 <a href="/docs/ko/single-vector-search.md#Filtered-search">필터링된 검색을</a> 참조하십시오.</p>
+    </button></h2><p>필터링된 검색은 벡터 검색에 스칼라 필터를 적용하여 특정 기준에 따라 검색 결과를 정제할 수 있게 해줍니다. 자세한 내용은 <a href="/docs/ko/filtered-search.md#Filtered-Search">필터링된 검색을</a> 참조하십시오.</p>
 <h2 id="Hybrid-search" class="common-anchor-header">하이브리드 검색<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere는</a> Faiss, Hnswlib, Annoy 등 여러 벡터 유사도 검색 라이브러리를 통합한 Milvus의 핵심 벡터 실행 엔진입니다. 또한 Knowhere는 이기종 컴퓨팅을 지원하도록 설계되었습니다. 인덱스 구축 및 검색 요청을 어떤 하드웨어(CPU 또는 GPU)에서 실행할지 제어합니다. Knowhere라는 이름은 바로 이러한 ‘어디에서 연산을 실행할지(knowing where)’를 파악한다는 의미에서 유래했습니다.</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere는</a> Faiss, Hnswlib, Annoy 등 여러 벡터 유사도 검색 라이브러리를 통합한 Milvus의 핵심 벡터 실행 엔진입니다. 또한 Knowhere는 이기종 컴퓨팅을 지원하도록 설계되었습니다. 인덱스 구축 및 검색 요청을 어떤 하드웨어(CPU 또는 GPU)에서 실행할지 제어합니다. Knowhere라는 이름은 바로 이러한 기능, 즉 연산을 어디에서 실행할지 ‘알고(knowing)’ 있다는 점에서 유래했습니다.</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">로그 스냅샷<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -391,7 +391,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MemoryBuffer는 Woodpecker의 경량 배포 모드로, 들어오는 쓰기 작업을 메모리에 임시로 버퍼링한 후 주기적으로 클라우드 오브젝트 스토리지로 플러시합니다. 이 모드는 소규모 배포 환경이나 성능보다 단순성을 우선시하는 프로덕션 환경에서 배치 작업이 많은 워크로드에 가장 적합합니다. 자세한 내용은 <a href="/docs/ko/woodpecker_architecture.md">Woodpecker 아키텍처를</a> 참조하십시오.</p>
+    </button></h2><p>MemoryBuffer는 Woodpecker의 경량 배포 모드로, 들어오는 쓰기 요청을 메모리에 임시로 버퍼링한 후 주기적으로 클라우드 오브젝트 스토리지로 플러시합니다. 이 모드는 소규모 배포 환경이나 성능보다 단순성을 우선시하는 프로덕션 환경에서 배치 작업이 많은 워크로드에 가장 적합합니다. 자세한 내용은 <a href="/docs/ko/woodpecker_architecture.md">Woodpecker 아키텍처를</a> 참조하십시오.</p>
 <h2 id="Mmap" class="common-anchor-header">Mmap<button data-href="#Mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -471,7 +471,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/zilliztech/milvus-migration/">Milvus 마이그레이션은</a> 다양한 데이터 소스의 데이터를 Milvus 2.x로 손쉽게 마이그레이션할 수 있도록 설계된 오픈소스 도구입니다.</p>
+    </button></h2><p><a href="https://github.com/zilliztech/milvus-migration/">Milvus 마이그레이션은</a> 다양한 데이터 소스에서 Milvus 2.x로 데이터를 손쉽게 마이그레이션할 수 있도록 설계된 오픈소스 도구입니다.</p>
 <h2 id="Milvus-cluster" class="common-anchor-header">Milvus 클러스터<button data-href="#Milvus-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>범위 검색을 사용하면 검색 벡터로부터 지정된 거리 내에 있는 벡터를 찾을 수 있습니다. 자세한 내용은 <a href="https://milvus.io/docs/single-vector-search.md#Range-search">범위 검색을</a> 참조하십시오.</p>
+    </button></h2><p>범위 검색을 사용하면 검색 벡터로부터 지정된 거리 내에 있는 벡터를 찾을 수 있습니다. 자세한 내용은 <a href="https://milvus.io/docs/range-search.md#Range-Search">범위 검색을</a> 참조하십시오.</p>
 <h2 id="Schema" class="common-anchor-header">스키마<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -679,8 +679,8 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>세그먼트는 삽입된 데이터를 저장하는 자동으로 생성된 데이터 파일입니다. 하나의 컬렉션에는 여러 세그먼트가 포함될 수 있으며, 각 세그먼트는 수많은 엔티티를 담을 수 있습니다. 벡터 유사도 검색이 진행되는 동안 Milvus는 각 세그먼트를 분석하여 검색 결과를 집계합니다.</p>
-<p>세그먼트에는 ‘성장 중(growing)’과 ‘봉인됨(sealed)’의 두 가지 유형이 있습니다. 성장 중인 세그먼트는 특정 임계값이나 시간 제한에 도달할 때까지 새로운 데이터를 계속 수집하며, 그 이후에는 봉인됩니다. 일단 봉인되면 세그먼트는 더 이상 새로운 데이터를 수락하지 않고 오브젝트 스토리지로 전송됩니다. 한편, 유입되는 데이터는 새로운 성장 중인 세그먼트로 라우팅됩니다. 성장 중인 세그먼트에서 봉인된 세그먼트로의 전환은 미리 정의된 엔티티 한도에 도달하거나 성장 상태에서 허용되는 최대 기간을 초과할 때 트리거됩니다. 자세한 내용은 <a href="https://milvus.io/docs/replica.md#Design-Details">‘설계 세부</a> 사항’을 참조하십시오.</p>
+    </button></h2><p>세그먼트는 삽입된 데이터를 저장하는 자동으로 생성된 데이터 파일입니다. 하나의 컬렉션에는 여러 세그먼트가 포함될 수 있으며, 각 세그먼트는 수많은 엔티티를 담을 수 있습니다. 벡터 유사도 검색이 진행되는 동안 Milvus는 각 세그먼트를 검토하여 검색 결과를 집계합니다.</p>
+<p>세그먼트에는 ‘성장 중(growing)’과 ‘봉인됨(sealed)’의 두 가지 유형이 있습니다. 성장 중인 세그먼트는 특정 임계값이나 시간 제한에 도달할 때까지 새로운 데이터를 계속 수집하며, 그 이후에는 봉인됩니다. 일단 봉인되면 세그먼트는 더 이상 새로운 데이터를 받아들이지 않고 오브젝트 스토리지로 전송됩니다. 한편, 유입되는 데이터는 새로운 성장 중인 세그먼트로 라우팅됩니다. 성장 중인 세그먼트에서 봉인된 세그먼트로의 전환은 미리 정의된 엔티티 한도에 도달하거나 성장 상태에서 허용되는 최대 기간을 초과할 때 트리거됩니다. 자세한 내용은 <a href="https://milvus.io/docs/replica.md#Design-Details">‘설계 세부</a> 사항’을 참조하십시오.</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Spark-Milvus 커넥터<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -729,7 +729,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>스파스 벡터는 벡터 임베딩을 사용하여 단어나 구를 표현하며, 대부분의 요소는 0이고 단 하나의 0이 아닌 요소만이 특정 단어의 존재를 나타냅니다. SPLADEv2와 같은 스파스 벡터 모델은 도메인 외 지식 검색, 키워드 인식 및 해석 가능성 측면에서 밀집 모델보다 뛰어난 성능을 보입니다. 자세한 내용은 <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">‘스파스 벡터</a>’를 참조하십시오.</p>
+    </button></h2><p>스파스 벡터는 벡터 임베딩을 사용하여 단어나 구를 표현하며, 대부분의 요소는 0이고 단 하나의 0이 아닌 요소만이 특정 단어의 존재를 나타냅니다. SPLADEv2와 같은 스파스 벡터 모델은 도메인 외 지식 검색, 키워드 인식 및 해석 가능성 측면에서 밀집 모델보다 우수한 성능을 보입니다. 자세한 내용은 <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">스파스 벡터를</a> 참조하십시오.</p>
 <h2 id="Streaming-Service" class="common-anchor-header">스트리밍 서비스<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>임베딩 벡터는 이메일, IoT 센서 데이터, 인스타그램 사진, 단백질 구조 등과 같은 비정형 데이터의 특징을 추상화한 것입니다. 수학적으로 말하면, 임베딩 벡터는 부동 소수점 숫자 또는 이진수의 배열입니다. 비정형 데이터를 임베딩 벡터로 변환하는 데는 최신 임베딩 기법이 사용됩니다. Milvus는 2.4.0 버전부터 밀집 벡터와 희소 벡터를 모두 지원합니다.</p>
+    </button></h2><p>임베딩 벡터는 이메일, IoT 센서 데이터, 인스타그램 사진, 단백질 구조 등과 같은 비정형 데이터의 특징을 추상화한 것입니다. 수학적으로 말하면, 임베딩 벡터는 부동 소수점 숫자 또는 이진수의 배열입니다. 비정형 데이터를 임베딩 벡터로 변환하는 데는 최신 임베딩 기법이 사용됩니다. Milvus는 2.4.0 버전부터 밀집 벡터와 스파스 벡터를 모두 지원합니다.</p>
 <h2 id="WAL-Storage" class="common-anchor-header">WAL 스토리지<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -809,7 +809,7 @@ title: 용어
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>WAL(Write-Ahead Log) 스토리지는 분산 시스템에서 데이터 내구성과 일관성을 보장하는 기반입니다. 변경 사항이 커밋되기 전에 먼저 로그에 기록되므로, 장애 발생 시 중단된 지점부터 정확하게 복구할 수 있습니다. Milvus는 Woodpecker를 WAL 저장 시스템으로 사용하며, 이 시스템은 MemoryBuffer 및 QuorumBuffer 모드를 모두 지원합니다. 자세한 내용은 <a href="/docs/ko/woodpecker_architecture.md">Woodpecker 아키텍처를</a> 참조하십시오.</p>
+    </button></h2><p>WAL(Write-Ahead Log) 스토리지는 분산 시스템에서 데이터 내구성과 일관성을 보장하는 기반입니다. 변경 사항이 커밋되기 전에 먼저 로그에 기록되므로, 장애 발생 시 중단된 지점부터 정확하게 복구할 수 있습니다. Milvus는 Woodpecker를 WAL 저장 시스템으로 사용하며, 이는 MemoryBuffer 및 QuorumBuffer 모드를 모두 지원합니다. 자세한 내용은 <a href="/docs/ko/woodpecker_architecture.md">Woodpecker 아키텍처를</a> 참조하십시오.</p>
 <h2 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

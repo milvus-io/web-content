@@ -2,7 +2,7 @@
 id: text-highlighter.md
 title: Text HighlighterCompatible with Milvus 2.6.8+
 summary: >-
-  Milvusのハイライターは、テキストフィールド内の一致した用語を、カスタマイズ可能なタグで囲むことで注釈を付けます。ハイライト表示により、文書が一致した理由を説明しやすくなり、結果の可読性が向上するほか、検索やRAGアプリケーションにおけるリッチなレンダリングが可能になります。
+  Milvusのハイライターは、テキストフィールド内の一致した用語を、カスタマイズ可能なタグで囲むことで注釈を付けます。ハイライト表示により、文書がなぜ一致したのかを説明しやすくなり、結果の可読性が向上するほか、検索やRAGアプリケーションにおけるリッチなレンダリングもサポートされます。
 beta: Milvus 2.6.8+
 ---
 <h1 id="Text-Highlighter" class="common-anchor-header">Text Highlighter<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.8+</span><button data-href="#Text-Highlighter" class="anchor-icon" translate="no">

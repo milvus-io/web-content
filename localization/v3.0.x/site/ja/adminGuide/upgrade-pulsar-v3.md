@@ -1,10 +1,8 @@
 ---
 id: upgrade-pulsar-v3.md
 related_key: upgrade pulsar v3
-summary: >-
-  Milvus で Pulsar を V2 から V3 にアップグレードする方法について学び、Milvus v2.5.x
-  の最新バージョンを利用できるようになりましょう。
-title: Milvus内のPulsarをV2からV3にアップグレードする
+summary: MilvusでPulsarをV2からV3にアップグレードする方法について学び、最新バージョンのMilvus v2.5.xを利用できるようになりましょう。
+title: Milvus 内の Pulsar を V2 から V3 にアップグレードする
 ---
 <h1 id="Upgrading-Pulsar-​" class="common-anchor-header">Pulsar のアップグレード ​<button data-href="#Upgrading-Pulsar-​" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -28,12 +26,12 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
 <ol>
 <li><p>アップグレード作業には、短時間のサービス停止が必要です（データ量にもよりますが、通常は数分から10分以上かかります）。​</p></li>
 <li><p>操作を行う前に、Milvusへのデータ書き込みを行っているすべてのクライアントを停止する必要があります。そうしないと、書き込まれたデータが失われる可能性があります。​</p></li>
-<li><p>本記事では、Milvusがネームスペース<code translate="no">default</code> にインストールされ、<code translate="no">my-release</code> という名前で実行されていることを前提としています。このページからコピーしたコマンドを実行する際は、ご自身のネームスペースおよびリリース名に合わせてパラメータを変更してください。​</p></li>
+<li><p>この記事では、Milvusがネームスペース<code translate="no">default</code> にインストールされ、<code translate="no">my-release</code> という名前で構成されていることを前提としています。このページからコピーしたコマンドを実行する際は、パラメータを各自のネームスペースおよびリリース名に合わせて変更してください。​</p></li>
 <li><p>作業環境において、Kubernetesクラスタ内の上記のネームスペースに対するアクセス権限があり、以下のコマンドがインストールされていることを確認してください：​</p>
 <p>a.<code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b.<code translate="no">helm</code> &gt;= 3.14.0​</p>
-<p>c. 文字列操作を行うための<code translate="no">cat</code> 、<code translate="no">grep</code> 、<code translate="no">awk</code> ​</p>
-<p>d. milvus管理APIとの連携には、<code translate="no">curl</code> <strong>またはAttu v2.4以上</strong>が必要です​</p></li>
+<p>c. 文字列操作のための<code translate="no">cat</code> 、<code translate="no">grep</code> 、<code translate="no">awk</code> ​</p>
+<p>d. milvus管理APIとの連携には、<code translate="no">curl</code> <strong>またはAttu v2.4以降</strong>が必要です​</p></li>
 </ol>
 </div>
 <h2 id="Roadmap" class="common-anchor-header">ロードマップ<button data-href="#Roadmap" class="anchor-icon" translate="no">
@@ -72,7 +70,7 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このセクションでは、Milvus における Pulsar の V2 から V3 へのアップグレードに関する詳細な手順を説明します。​</p>
+    </button></h2><p>このセクションでは、Milvus における Pulsar の V2 から V3 へのアップグレード手順について詳しく説明します。</p>
 <h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">Pulsarで未処理のデータを永続化する<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -113,7 +111,7 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
   
  </span></p></li>
 </ol>
-<h4 id="Approach-2-Using-management-API" class="common-anchor-header">方法 2: 管理 API の使用</h4><ol>
+<h4 id="Approach-2-Using-management-API" class="common-anchor-header">アプローチ 2: 管理 API の使用</h4><ol>
 <li><p>後続の操作を行うため、Milvusプロキシのポート9091をローカルホストにプロキシ設定します。​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default port-forward deploy/my-release-milvus-proxy 9091:9091 &amp;​
 <button class="copy-code-btn"></button></code></pre>
@@ -126,7 +124,7 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">pid=8116​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>PulsarからObject Storageへ挿入されたすべてのデータを永続化するアクションをトリガーします。</p>
+<li><p>PulsarからObject Storageへ、挿入されたすべてのデータを永続化するアクションをトリガーします。</p>
 <pre><code translate="no" class="language-bash">curl 127.0.0.1:9091/api/v1/collections \​
 |curl 127.0.0.1:9091/api/v1/persist -d @/dev/stdin\​
 |jq <span class="hljs-string">&#x27;.flush_coll_segIDs&#x27;</span>| jq <span class="hljs-string">&#x27;[.[] | .data[]]&#x27;</span> | jq <span class="hljs-string">&#x27;{segmentIDs: (.)}&#x27;</span> \​
@@ -148,7 +146,7 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cat</span> flushing_segments.json|  curl -X GET 127.0.0.1:9091/api/v1/persist/state -d @/dev/stdin ​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>完了すると、以下の出力が表示されます​</p>
+<p>完了すると、以下の出力が表示されるはずです​</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;flushed&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">}</span>​
 
 <button class="copy-code-btn"></button></code></pre></li>
@@ -181,7 +179,7 @@ title: Milvus内のPulsarをV2からV3にアップグレードする
 <li><p>Milvus Helm ユーザー向け</p>
 <p>Milvus Helmチャートを使用してMilvusをインストールした場合は、「<a href="#Delete-Pulsar-V2-using-Helm">Helmを使用してPulsar V2を削除する</a>」に進んでください。</p></li>
 <li><p>Milvus Operator ユーザーの場合</p>
-<p>Milvus Operator を使用して Milvus をインストールした場合は、「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">Milvus Operator を使用して Pulsar V2 を削除する</a>」に進んでください。</p></li>
+<p>Milvus Operator を使用して Milvus をインストールした場合は、「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">Milvus Operator を使用して Pulsar v2 を削除する</a>」に進んでください。</p></li>
 </ul>
 <h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">Helm を使用して Pulsar V2 を削除する</h4><p>Milvus Helmチャートを使用してMilvusをインストールした場合は、以下の手順に従ってMilvusポッドを停止し、Pulsar V2のデプロイメントを削除してください。</p>
 <ol>
@@ -225,7 +223,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <span class="hljs-string">pvc-2da33f64-c053-42b9-bb72-c5d50779aa0a​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><code translate="no">pulsar-pvcs.txt</code> のPVCリストがすべてPulsar用であるか確認してください。エラーがないことを確認したら、PVCを削除してください。</p>
+<li><p><code translate="no">pulsar-pvcs.txt</code> のPVCリストがすべてPulsarのものであるか確認してください。エラーがないことを確認したら、PVCを削除してください。</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cat</span> pulsar-pvcs.txt |xargs -I {} kubectl -n default delete pvc {} --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">false</span>​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -241,7 +239,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">cat</span> <span class="hljs-string">pulsar-pvs.txt</span> <span class="hljs-string">|xargs</span> <span class="hljs-string">-I</span> {} <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">delete</span> <span class="hljs-string">pvc</span> {} <span class="hljs-string">--wait=false​</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<p>NotFoundエラーが出力されても問題ありません。Kubernetesコントローラーによってすでに削除されています。</p>
+<p>NotFoundエラーが出力されても問題ありません。Kubernetesコントローラーによってすでに削除されています。​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-f590a4de-df31-4ca8-a424-007eac3c619a&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-17b0e215-3e14-4d14-901e-1a1dda9ff5a3&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-72f83c25-6ea1-45ee-9559-0b783f2c530b&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
@@ -298,7 +296,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
         <span class="hljs-attr">pvcDeletion:</span> <span class="hljs-literal">true</span><span class="hljs-string">​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><code translate="no">kubectl patch</code> を使用して、Milvus を削除する際に etcd およびストレージのデータを保持し、Pulsar のデータを削除します。</p>
+<li><p><code translate="no">kubectl patch</code> を使用して、Milvus を削除する際に etcd およびストレージのデータを保持し、Pulsar のデータを削除します​。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">patch</span> <span class="hljs-string">milvus</span> <span class="hljs-string">my-release</span> <span class="hljs-string">--patch-file</span> <span class="hljs-string">patch.yaml</span> <span class="hljs-string">--type=merge​</span>
 
 <button class="copy-code-btn"></button></code></pre>
@@ -312,7 +310,7 @@ kubectl -n default get milvus my-release​
 kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">true</span>​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>出力: Milvusが正常に停止し、オペレーターがPulsarボリュームを削除するまで数分かかる場合がありますのでご注意ください。</p>
+<p>出力: Milvusが正常に停止し、オペレーターがPulsarボリュームを削除するまで数分かかる場合がありますのでご注意ください。​</p>
 <pre><code translate="no" class="language-bash">milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted​
 NAME         MODE      STATUS     UPDATED   AGE​
 my-release   cluster   Deleting   True      41m​
@@ -347,12 +345,12 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
     </button></h3><p>この手順では、Pulsar V3 および Milvus のポッドを起動する必要があります。​以下の 2 つのセクションが用意されています：</p>
 <ul>
 <li><p>Helmユーザー向け</p>
-<p>Milvus Helmチャートを使用してMilvusをインストールした場合は、<a href="#For-Helm-User">「Helmユーザー向け</a>」に進んでください。</p></li>
+<p>Milvus Helmチャートを使用してMilvusをインストールした場合は、「<a href="#Delete-Pulsar-V2-using-Helm">Helmを使用してPulsar V2を削除する</a>」に進んでください。</p></li>
 <li><p>Milvus Operator ユーザー向け</p>
-<p>Milvus Operator を使用して Milvus をインストールした場合は、<a href="#For-Milvus-Operator-User">「Milvus Operator ユーザー向け」</a>に進んでください。</p></li>
+<p>Milvus Operator を使用して Milvus をインストールした場合は、「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">Milvus Operator を使用して Pulsar V2 を削除する</a>」に進んでください。</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Pulsar V3の起動（Helmを使用する場合）</h4><ol>
-<li><p>前の手順で保存した<code translate="no">values.yaml</code> を編集してください。​</p>
+<li><p>前の手順で保存した<code translate="no">values.yaml</code> を編集してください。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change the following:​</span>
 <span class="hljs-string">pulsar:​</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span> <span class="hljs-comment"># set to false​</span>
@@ -363,7 +361,7 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
   <span class="hljs-comment"># append other values for pulsar v3 chart if needs​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>ローカルの Helm リポジトリを更新してください​</p>
+<li><p>ローカルのHelmリポジトリを更新してください​</p>
 <pre><code translate="no" class="language-bash">helm repo add zilliztech https://zilliztech.github.io/milvus-helm​
 helm repo update zilliztech​
 
@@ -375,7 +373,7 @@ Hang tight <span class="hljs-keyword">while</span> we grab the latest from your 
 Update Complete. ⎈Happy Helming!⎈​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>編集した<code translate="no">values.yaml</code> を使用して、最新のHelmチャートバージョンのMilvusリリースをインストールします​</p>
+<li><p>編集した<code translate="no">values.yaml</code> を使用して、最新のHelmチャートバージョンを含むMilvusリリースをインストールします。​</p>
 <pre><code translate="no" class="language-bash">helm -n default install my-release zilliztech/milvus --reset-values -f values.yaml​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -416,7 +414,7 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
 <h4 id="Start-Pulsar-V3-and-using-Milvus-Operator" class="common-anchor-header">Pulsar V3 を起動し、Milvus Operator を使用する</h4><ol>
-<li><p>前のステップで保存した<code translate="no">milvus.yaml</code> を編集します。</p>
+<li><p>前の手順で保存した<code translate="no">milvus.yaml</code> を編集します。​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change the followings fields:​</span>
 <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1​</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus​</span>

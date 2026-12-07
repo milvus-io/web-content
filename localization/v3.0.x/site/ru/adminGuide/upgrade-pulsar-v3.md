@@ -26,10 +26,10 @@ title: Обновление Pulsar в Milvus с версии V2 до V3
 <p>Если вы предпочитаете использовать Pulsar V2 с Milvus v2.5.x, ознакомьтесь с руководством <a href="/docs/ru/use-pulsar-v2.md">«Использование Pulsar V2 с Milvus v2.5.x</a>».</p>
 <div class="alert note">
 <ol>
-<li><p>Процесс обновления требует кратковременного перерыва в работе сервиса (обычно занимает от нескольких минут до более десяти минут, в зависимости от объема данных).​</p></li>
+<li><p>Процесс обновления требует кратковременного перерыва в работе сервиса (обычно это занимает от нескольких минут до более десяти минут, в зависимости от объема данных).​</p></li>
 <li><p>Перед началом операции необходимо остановить все запущенные клиенты, записывающие данные в Milvus. В противном случае записанные данные могут быть утеряны.​</p></li>
 <li><p>В данной статье предполагается, что Milvus установлен в пространстве имён <code translate="no">default</code> и имеет имя <code translate="no">my-release</code>. При выполнении команд, скопированных с этой страницы, пожалуйста, замените параметры на своё собственное пространство имён и название версии.​</p></li>
-<li><p>Убедитесь, что ваша рабочая среда имеет права доступа в указанном выше пространстве имён в кластере Kubernetes и что установлены следующие версии:​</p>
+<li><p>Убедитесь, что у вашей рабочей среды есть права доступа в указанном выше пространстве имён в кластере Kubernetes и установлены следующие команды:​</p>
 <p>a. <code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b. <code translate="no">helm</code> &gt;= 3.14.0​</p>
 <p>c. <code translate="no">cat</code>, <code translate="no">grep</code>, <code translate="no">awk</code> для операций с строками​</p>
@@ -89,7 +89,7 @@ title: Обновление Pulsar в Milvus с версии V2 до V3
         ></path>
       </svg>
     </button></h3><p>На этом этапе необходимо убедиться, что существующие данные в Pulsar были сохранены в службе объектного хранения. Доступно два подхода, и вы можете выбрать тот, который соответствует вашим потребностям.</p>
-<h4 id="Approach-1-Using-Attu" class="common-anchor-header">Подход 1: Использование Attu</h4><p>Если в вашей рабочей среде Milvus имеется лишь небольшое количество коллекций с небольшим числом сегментов, вы можете использовать Attu для сохранения данных в службе объектного хранения.​</p>
+<h4 id="Approach-1-Using-Attu" class="common-anchor-header">Подход 1: Использование Attu</h4><p>Если в вашем рабочем развертывании Milvus имеется лишь небольшое количество коллекций с небольшим числом сегментов, вы можете использовать Attu для сохранения данных в службе объектного хранения.​</p>
 <ol>
 <li><p>Выберите все коллекции во всех ваших базах данных, перейдите на панель « <code translate="no">Segments</code> », нажмите кнопку « <code translate="no">Flush</code> »​</p>
 <p><span class="img-wrapper">
@@ -114,7 +114,7 @@ title: Обновление Pulsar в Milvus с версии V2 до V3
  </span></p></li>
 </ol>
 <h4 id="Approach-2-Using-management-API" class="common-anchor-header">Способ 2: Использование API управления</h4><ol>
-<li><p>Направьте трафик через прокси-порт 9091 прокси-сервера Milvus на локальный хост для последующих операций.​</p>
+<li><p>Направьте порт 9091 прокси-сервера Milvus на локальный хост для последующих операций.​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default port-forward deploy/my-release-milvus-proxy 9091:9091 &amp;​
 <button class="copy-code-btn"></button></code></pre>
 <p>Результат:​</p>
@@ -126,7 +126,7 @@ title: Обновление Pulsar в Milvus с версии V2 до V3
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">pid=8116​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Запустите действие по сохранению всех вставленных данных из Pulsar в объектное хранилище.</p>
+<li><p>Запустите действие по сохранению всех вставленных данных из Pulsar в Object Storage.</p>
 <pre><code translate="no" class="language-bash">curl 127.0.0.1:9091/api/v1/collections \​
 |curl 127.0.0.1:9091/api/v1/persist -d @/dev/stdin\​
 |jq <span class="hljs-string">&#x27;.flush_coll_segIDs&#x27;</span>| jq <span class="hljs-string">&#x27;[.[] | .data[]]&#x27;</span> | jq <span class="hljs-string">&#x27;{segmentIDs: (.)}&#x27;</span> \​
@@ -179,7 +179,7 @@ title: Обновление Pulsar в Milvus с версии V2 до V3
     </button></h3><p>На этом этапе необходимо остановить под Milvus и удалить развертывание Pulsar V2. Доступны два отдельных раздела:</p>
 <ul>
 <li><p>Для пользователей Milvus Helm</p>
-<p>Если вы установили Milvus с помощью диаграммы Helm для Milvus, перейдите к разделу <a href="#Delete-Pulsar-V2-using-Helm">«Удаление Pulsar V2 с помощью Helm</a>».</p></li>
+<p>Если вы установили Milvus с помощью диаграммы Helm для Milvus, перейдите к разделу <a href="#Delete-Pulsar-V2-using-Helm">«Удаление Pulsar v2 с помощью Helm</a>».</p></li>
 <li><p>Для пользователей Milvus Operator</p>
 <p>Если вы установили Milvus с помощью Milvus Operator, перейдите к разделу <a href="#Delete-Pulsar-V2-using-Milvus-Operator">«Удаление Pulsar V2 с помощью Milvus Operator</a>».</p></li>
 </ul>
@@ -241,7 +241,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">cat</span> <span class="hljs-string">pulsar-pvs.txt</span> <span class="hljs-string">|xargs</span> <span class="hljs-string">-I</span> {} <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">delete</span> <span class="hljs-string">pvc</span> {} <span class="hljs-string">--wait=false​</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Не беспокойтесь, если выводят ошибки NotFound. Они уже удалены контроллерами Kubernetes.</p>
+<p>Не беспокойтесь, если в выводе появятся ошибки NotFound. Они уже удалены контроллерами Kubernetes.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-f590a4de-df31-4ca8-a424-007eac3c619a&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-17b0e215-3e14-4d14-901e-1a1dda9ff5a3&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-72f83c25-6ea1-45ee-9559-0b783f2c530b&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
@@ -250,7 +250,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h4 id="Delete-Pulsar-V2-using-Milvus-Operator" class="common-anchor-header">Удаление Pulsar V2 с помощью Milvus Operator</h4><p>Если вы установили Milvus с помощью Milvus Operator, выполните следующие действия, чтобы остановить под Milvus и удалить развертывание Pulsar V2.</p>
+<h4 id="Delete-Pulsar-V2-using-Milvus-Operator" class="common-anchor-header">Удаление Pulsar V2 с помощью Milvus Operator</h4><p>Если вы установили Milvus с помощью Milvus Operator, выполните следующие шаги, чтобы остановить под Milvus и удалить развертывание Pulsar V2.</p>
 <ol>
 <li><p>Сохраните текущий манифест Milvus в файле <code translate="no">milvus.yaml</code> для дальнейшего использования​.</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get milvus my-release -o yaml &gt; milvus.yaml​
@@ -312,7 +312,7 @@ kubectl -n default get milvus my-release​
 kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">true</span>​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Результат: Обратите внимание, что для плавной остановки milvus и удаления томов pulsar оператором может потребоваться несколько минут.​</p>
+<p>Результат: Обратите внимание, что для плавной остановки Milvus и удаления томов Pulsar оператором может потребоваться несколько минут.​</p>
 <pre><code translate="no" class="language-bash">milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted​
 NAME         MODE      STATUS     UPDATED   AGE​
 my-release   cluster   Deleting   True      41m​
@@ -344,12 +344,12 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>На этом этапе вам необходимо запустить поды Pulsar V3 и Milvus. Доступны два отдельных раздела:</p>
+    </button></h3><p>На этом этапе необходимо запустить поды Pulsar V3 и Milvus. Доступны два отдельных раздела:</p>
 <ul>
 <li><p>Для пользователей Helm</p>
-<p>Если вы установили Milvus с помощью диаграммы Helm для Milvus, перейдите в раздел <a href="#For-Helm-User">«Для пользователей Helm</a>».</p></li>
+<p>Если вы установили Milvus с помощью диаграммы Helm для Milvus, перейдите к разделу <a href="#Delete-Pulsar-V2-using-Helm">«Удаление Pulsar V2 с помощью Helm</a>».</p></li>
 <li><p>Для пользователей Milvus Operator</p>
-<p>Если вы установили Milvus с помощью Milvus Operator, перейдите к разделу <a href="#For-Milvus-Operator-User">«Для пользователей Milvus Operator</a>».</p></li>
+<p>Если вы установили Milvus с помощью Milvus Operator, перейдите к разделу <a href="#Delete-Pulsar-V2-using-Milvus-Operator">«Удаление Pulsar V2 с помощью Milvus Operator</a>».</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Запуск Pulsar V3 с помощью Helm</h4><ol>
 <li><p>Отредактируйте файл « <code translate="no">values.yaml</code> », сохраненный на предыдущем шаге.</p>
@@ -450,7 +450,7 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Проверьте, все ли поды запланированы и запущены с помощью <code translate="no">kubectl -n default get pods</code>.</p>
 <p>Запуск всех под-контейнеров может занять несколько минут.​</p>
-<p>Результат будет выглядеть примерно так:​</p>
+<p>Вывод будет выглядеть примерно так:​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">NAME</span>                                            <span class="hljs-string">READY</span>   <span class="hljs-string">STATUS</span>      <span class="hljs-string">RESTARTS</span>   <span class="hljs-string">AGE​</span>
 <span class="hljs-string">my-release-etcd-0</span>                               <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">65m​</span>
 <span class="hljs-string">my-release-milvus-datanode-57fd59ff58-5mdrk</span>     <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">93s​</span>

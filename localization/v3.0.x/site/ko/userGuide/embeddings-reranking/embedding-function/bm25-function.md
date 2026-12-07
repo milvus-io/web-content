@@ -3,7 +3,7 @@ id: bm25-function.md
 title: BM25 기능
 summary: >-
   BM25 기능은 원본 텍스트를 스파스 벡터로 변환하고 어휘적 관련성을 바탕으로 문서의 점수를 매김으로써 전체 텍스트 검색을 가능하게 합니다.
-  이 기능은 용어 기반 일치 및 빈도 기반 가중치를 적용하여 쿼리 용어와 밀접하게 일치하는 텍스트 문서를 효율적으로 검색할 수 있도록
+  이 기능은 용어 기반 일치 및 빈도 기반 가중치를 적용하여, 쿼리 용어와 밀접하게 일치하는 텍스트 문서를 효율적으로 검색할 수 있도록
   지원합니다.
 ---
 <h1 id="BM25-Function" class="common-anchor-header">BM25 기능<button data-href="#BM25-Function" class="anchor-icon" translate="no">
@@ -69,7 +69,7 @@ summary: >-
   &quot;milvus&quot;: 1
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>동시에 Milvus는 다음과 같은 코퍼스 수준의 통계를 업데이트합니다:</p>
+<p>동시에 Milvus는 다음을 포함한 코퍼스 수준의 통계를 업데이트합니다:</p>
 <ul>
 <li><p>각 용어의 문서 빈도(DF)</p></li>
 <li><p>문서의 평균 길이</p></li>
@@ -92,13 +92,13 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>텍스트 기반 쿼리가 발행되면, <a href="/docs/ko/bm25-function.md#Document-ingestion-From-text-to-sparse-representation">문서 수집</a> 시 사용된 것과 <strong>동일한 분석기에</strong> 의해 처리되어 일관된 용어 분할이 보장됩니다.</p>
-<p>예를 들어, 다음 쿼리:</p>
+<p>예를 들어, 다음 쿼리의 경우:</p>
 <pre><code translate="no" class="language-plaintext">&quot;who loves Milvus?&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>다음과 같이 분석될 수 있습니다:</p>
 <pre><code translate="no" class="language-plaintext">[&quot;who&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>각 쿼리 용어에 대해 Milvus는 코퍼스 통계에서 해당 용어의 <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">역문서빈도</a> (IDF) <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">를</a> 조회합니다. IDF는 전체 데이터셋에서 해당 용어가 얼마나 유용한 정보를 제공하는지를 반영합니다. 즉, 드문 용어는 더 높은 가중치를, 흔한 용어는 더 낮은 가중치를 받습니다.</p>
+<p>각 쿼리 용어에 대해 Milvus는 코퍼스 통계에서 해당 용어의 <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">역문서빈도</a> (IDF) <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">를</a> 조회합니다. IDF는 전체 데이터셋에서 해당 용어가 얼마나 유익한 정보를 제공하는지를 반영합니다. 즉, 드문 용어는 더 높은 가중치를, 흔한 용어는 더 낮은 가중치를 받습니다.</p>
 <p>개념적으로, 이를 통해 다음과 같은 IDF 가중치가 적용된 쿼리 용어 집합이 생성됩니다:</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;who&quot;: 0.1,
@@ -122,7 +122,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>BM25는 일치하는 쿼리 용어를 기반으로 관련성 점수를 계산하여 문서를 순위 매깁니다. 점수 산정은 <strong>용어 수준에서</strong> 수행되며 <strong>문서 수준에서</strong> 집계됩니다.</p>
-<p><strong>어휘 수준 점수 산정</strong></p>
+<p><strong>용어 수준 점수 산정</strong></p>
 <p>문서에 나타나는 각 쿼리 용어에 대해 BM25는 용어 수준 점수를 계산합니다:</p>
 <pre><code translate="no" class="language-plaintext">term_score =
   IDF(term) ×
@@ -131,7 +131,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>여기서:</p>
 <ul>
-<li><p><strong>IDF(term)는</strong> 해당 용어가 컬렉션 내에서 얼마나 드문지를 나타냅니다</p></li>
+<li><p><strong>IDF(term)</strong> 은 해당 용어가 컬렉션 내에서 얼마나 드문지를 나타냅니다</p></li>
 <li><p><strong>TF_boost(…, k1)은</strong> 용어 빈도가 높아질수록 증가하지만, 빈도가 더 높아지면 포화 상태에 이릅니다</p></li>
 <li><p><strong>length_normalization(…, b)</strong> 는 문서 길이에 따라 점수를 조정합니다</p></li>
 </ul>
@@ -183,10 +183,10 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>BM25 함수를 사용하려면 컬렉션을 생성할 때 해당 함수를 정의해야 합니다. 이 함수는 컬렉션 스키마의 일부가 되며, 데이터 삽입 및 검색 시 자동으로 적용됩니다.</p>
-<h4 id="Define-schema-fields" class="common-anchor-header">스키마 필드 정의</h4><p>컬렉션 스키마에는 다음 세 가지 필수 필드가 반드시 포함되어야 합니다.</p>
+<h4 id="Define-schema-fields" class="common-anchor-header">스키마 필드 정의</h4><p>컬렉션 스키마에는 다음의 필수 필드 중 최소 세 개가 포함되어야 합니다.</p>
 <ul>
-<li><p><strong>기본 필드(Primary field</strong>): 컬렉션 내 각 엔티티를 고유하게 식별합니다.</p></li>
-<li><p><strong>텍스트 필드</strong> (<code translate="no">VARCHAR</code>): 원본 텍스트 문서를 저장합니다. Milvus가 BM25 관련성 순위를 위해 텍스트를 처리할 수 있도록 ` <code translate="no">enable_analyzer=True</code> `를 설정해야 합니다. 기본적으로 Milvus는 <a href="/docs/ko/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ko/standard-analyzer.md"> 분석기를</a> 사용합니다. 다른 분석기를 구성하려면 <a href="/docs/ko/analyzer-overview.md">‘분석기 개요’를</a> 참조하십시오.</p></li>
+<li><p><strong>주 필드(Primary field</strong>): 컬렉션 내 각 엔티티를 고유하게 식별합니다.</p></li>
+<li><p><strong>텍스트 필드</strong> (<code translate="no">VARCHAR</code>): 원본 텍스트 문서를 저장합니다. Milvus가 BM25 관련성 순위를 위해 텍스트를 처리할 수 있도록 ` <code translate="no">enable_analyzer=True</code> `를 설정해야 합니다. 기본적으로 Milvus는 <a href="/docs/ko/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ko/standard-analyzer.md"></a> text <a href="/docs/ko/standard-analyzer.md"> 분석기를</a> 사용합니다. 다른 분석기를 구성하려면 <a href="/docs/ko/analyzer-overview.md">‘분석기 개요’를</a> 참조하십시오.</p></li>
 <li><p><strong>스파스 벡터 필드</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): BM25 함수에 의해 자동으로 생성된 스파스 임베딩을 저장합니다.</p></li>
 </ul>
 <div class="multipleCode">
@@ -195,6 +195,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -353,6 +354,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -447,6 +449,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -533,6 +536,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -647,6 +651,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -750,13 +755,14 @@ milvus::InsertResponse response;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>컬렉션에 데이터를 삽입하면 원시 텍스트 쿼리를 사용하여 전체 텍스트 검색을 수행할 수 있습니다. Milvus는 쿼리를 자동으로 스파스 벡터로 변환하고, BM25 알고리즘을 사용하여 일치하는 검색 결과를 순위 지정한 후, 상위 K개(<code translate="no">limit</code>) 결과를 반환합니다.</p>
+    </button></h2><p>컬렉션에 데이터를 삽입하면 원본 텍스트 쿼리를 사용하여 전체 텍스트 검색을 수행할 수 있습니다. Milvus는 쿼리를 자동으로 스파스 벡터로 변환하고, BM25 알고리즘을 사용하여 일치하는 검색 결과를 순위 지정한 후, 상위 K개(<code translate="no">limit</code>) 결과를 반환합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

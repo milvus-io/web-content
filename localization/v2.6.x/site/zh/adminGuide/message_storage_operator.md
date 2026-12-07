@@ -41,7 +41,7 @@ summary: 了解如何使用 Milvus Operator 配置消息存储。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>下表显示了 Milvus Standalone 和集群模式是否支持 RocksMQ、Pulsar、Kafka 和 Woodpecker。</p>
+    </button></h2><p>下表展示了 Milvus Standalone 模式和集群模式下是否支持 RocksMQ、Pulsar、Kafka 以及 Woodpecker。</p>
 <table>
 <thead>
 <tr><th style="text-align:center"></th><th style="text-align:center">RocksMQ</th><th style="text-align:center">Pulsar</th><th style="text-align:center">Kafka</th><th style="text-align:center">Woodpecker</th></tr>
@@ -53,14 +53,14 @@ summary: 了解如何使用 Milvus Operator 配置消息存储。
 </table>
 <p>指定消息存储时还存在其他限制：</p>
 <ul>
-<li>每个 Milvus 实例仅支持一个消息存储。不过，我们仍向后兼容单个实例配置多个消息存储的情况。优先级如下：
+<li>每个 Milvus 实例仅支持一个消息存储。不过，对于同一实例配置多个消息存储的情况，我们仍保持向后兼容性。优先级顺序如下：
 <ul>
 <li>独立模式：RocksMQ（默认） &gt; Pulsar &gt; Kafka</li>
 <li>集群模式：Pulsar（默认） &gt; Kafka</li>
 </ul></li>
 <li>Milvus 系统运行期间无法更改消息存储。</li>
 <li>仅支持 Kafka 2.x 或 3.x 版本。</li>
-<li><strong>升级限制</strong>：<strong>消息队列限制</strong>：升级至 Milvus v2.6.26 时，必须保留当前选择的消息队列。升级过程中不支持在不同的消息队列系统之间切换。未来版本将支持更改消息队列系统。</li>
+<li><strong>升级限制</strong>：<strong>消息队列限制</strong>：升级至 Milvus v2.6.27 时，必须保留当前选择的消息队列。升级过程中不支持在不同的消息队列系统之间切换。未来版本将支持更改消息队列系统。</li>
 </ul>
 <h2 id="Configure-RocksMQ" class="common-anchor-header">配置 RocksMQ<button data-href="#Configure-RocksMQ" class="anchor-icon" translate="no">
       <svg translate="no"

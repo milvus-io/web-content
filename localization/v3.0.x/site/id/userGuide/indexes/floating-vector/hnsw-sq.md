@@ -6,8 +6,8 @@ summary: >-
   Scalar Quantization (SQ), sehingga menghasilkan metode pengindeksan vektor
   canggih yang menawarkan keseimbangan yang dapat dikendalikan antara ukuran dan
   akurasi. Dibandingkan dengan HNSW standar, jenis indeks ini mempertahankan
-  kecepatan pemrosesan kueri yang tinggi sambil menimbulkan sedikit peningkatan
-  waktu pembuatan indeks.
+  kecepatan pemrosesan kueri yang tinggi meskipun waktu pembuatan indeksnya
+  sedikit lebih lama.
 ---
 <h1 id="HNSWSQ" class="common-anchor-header">HNSW_SQ<button data-href="#HNSWSQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -100,7 +100,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk skenario yang menuntut kecepatan kueri ekstrim dan penggunaan memori minimal, Milvus memperkenalkan <code translate="no">SQ4U</code>, yaitu Kuantisasi Skalar Seragam 4-bit. Ini adalah bentuk kuantisasi skalar agresif yang mengompresi nilai floating-point setiap dimensi menjadi bilangan bulat tak bertanda <strong>4-bit</strong>.</p>
+    </button></h3><p>Untuk skenario yang menuntut kecepatan kueri ekstrem dan penggunaan memori minimal, Milvus memperkenalkan <code translate="no">SQ4U</code>, yaitu Kuantisasi Skalar Seragam 4-bit. Ini adalah bentuk kuantisasi skalar yang agresif yang mengompres nilai floating-point setiap dimensi menjadi bilangan bulat tak bertanda <strong>4-bit</strong>.</p>
 <p>Huruf “U” dalam SQ4U merupakan singkatan dari Uniform (Seragam). Berbeda dengan Kuantisasi Skalar non-seragam, yang biasanya menghitung nilai minimum dan maksimum secara terpisah untuk setiap dimensi (Kuantisasi Per-Dimensi), SQ4U menerapkan strategi <strong>Kuantisasi Seragam Global</strong>:</p>
 <ol>
 <li><p><strong>Statistik Global</strong>: Sistem menghitung <strong>satu</strong> nilai minimum <code translate="no">vmin</code> dan <strong>satu</strong> rentang nilai <code translate="no">vdiff</code> yang berlaku untuk <strong>semua dimensi</strong> vektor (atau seluruh segmen vektor).</p></li>
@@ -109,11 +109,11 @@ summary: >-
 <p><strong>Keunggulan Kinerja:</strong></p>
 <ul>
 <li><p><strong>Rasio Kompresi 8x:</strong> Mengurangi ukuran hingga 8x dibandingkan dengan <code translate="no">FP32</code> dan 2x dibandingkan dengan <code translate="no">SQ8</code>, sehingga secara signifikan mengurangi tekanan bandwidth memori—yang sering menjadi leher botol dalam pencarian vektor.</p></li>
-<li><p><strong>Optimisasi SIMD:</strong> Struktur yang ringkas memungkinkan CPU modern (AVX2/AVX-512) untuk memproses lebih banyak dimensi per siklus. Yang terpenting, penggunaan parameter global menghilangkan kebutuhan untuk memuat nilai skala/offset yang bervariasi selama perhitungan jarak, sehingga menjaga pipa instruksi tetap jenuh sepenuhnya.</p></li>
+<li><p><strong>Optimalisasi SIMD:</strong> Struktur yang ringkas memungkinkan CPU modern (AVX2/AVX-512) untuk memproses lebih banyak dimensi per siklus. Yang terpenting, penggunaan parameter global menghilangkan kebutuhan untuk memuat nilai skala/offset yang bervariasi selama perhitungan jarak, sehingga menjaga pipa instruksi tetap jenuh sepenuhnya.</p></li>
 <li><p><strong>Efisiensi Cache:</strong> Ukuran vektor yang lebih kecil berarti lebih banyak data yang muat ke dalam cache CPU, sehingga mengurangi latensi yang disebabkan oleh akses memori.</p></li>
 </ul>
 <div class="alert note">
-<p>Berkat pembagian parameter globalnya, SQ4U bekerja paling baik pada data yang dinormalisasi atau kumpulan data dengan distribusi nilai yang konsisten di seluruh dimensi.</p>
+<p>Berkat pembagian parameter globalnya, SQ4U memberikan kinerja terbaik pada data yang dinormalisasi atau kumpulan data dengan distribusi nilai yang konsisten di seluruh dimensi.</p>
 </div>
 <h3 id="HNSW-+-SQ" class="common-anchor-header">HNSW + SQ<button data-href="#HNSW-+-SQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -130,11 +130,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW_SQ menggabungkan keunggulan HNSW dan SQ untuk memungkinkan pencarian tetangga terdekat yang efisien secara aproksimatif. Berikut cara kerjanya:</p>
+    </button></h3><p>HNSW_SQ menggabungkan keunggulan HNSW dan SQ untuk memungkinkan pencarian tetangga terdekat yang efisien dan mendekati. Berikut cara kerjanya:</p>
 <ol>
 <li><p><strong>Kompresi Data:</strong> SQ mengompresi vektor menggunakan faktor kompresi ( <code translate="no">sq_type</code> ) (misalnya, SQ6 atau SQ8), yang mengurangi penggunaan memori. Kompresi ini mungkin menurunkan presisi, tetapi memungkinkan sistem menangani kumpulan data yang lebih besar.</p></li>
 <li><p><strong>Pembuatan Grafik:</strong> Vektor yang telah dikompresi digunakan untuk membangun grafik HNSW. Karena data telah dikompresi, grafik yang dihasilkan menjadi lebih kecil dan lebih cepat untuk dicari.</p></li>
-<li><p><strong>Pencarian Kandidat:</strong> Saat vektor kueri diberikan, algoritme menggunakan data yang telah dikompresi untuk dengan cepat mengidentifikasi kumpulan kandidat tetangga dari graf HNSW.</p></li>
+<li><p><strong>Pengambilan Kandidat:</strong> Saat vektor kueri diberikan, algoritme menggunakan data yang telah dikompresi untuk dengan cepat mengidentifikasi kumpulan kandidat tetangga dari graf HNSW.</p></li>
 <li><p><strong>(Opsional) Penyempurnaan Hasil:</strong> Hasil kandidat awal dapat disempurnakan untuk akurasi yang lebih baik, berdasarkan parameter berikut:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Mengontrol apakah langkah penyempurnaan ini diaktifkan. Jika disetel ke " <code translate="no">true</code>", sistem akan menghitung ulang jarak menggunakan representasi dengan presisi lebih tinggi atau yang tidak terkompresi.</p></li>
@@ -251,7 +251,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">params</code> saat <a href="/docs/id/hnsw-sq.md#share-PRYPd4xBJonkoZxPpNWcdnebnNh">membangun indeks</a>.</p>
+    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">params</code> saat <a href="/docs/id/hnsw-sq.md#Build-index">membuat indeks</a>.</p>
 <table>
    <tr>
      <th></th>
@@ -263,16 +263,16 @@ res = MilvusClient.search(
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>Jumlah maksimum koneksi (atau tepi) yang dapat dimiliki setiap simpul dalam grafik, termasuk tepi keluar dan masuk.</p><p>Parameter ini secara langsung memengaruhi proses pembuatan indeks dan pencarian.</p></td>
+     <td><p>Jumlah maksimum koneksi (atau tepi) yang dapat dimiliki setiap simpul dalam grafik, termasuk tepi keluar dan masuk.</p><p>Parameter ini secara langsung memengaruhi pembentukan indeks dan pencarian.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat</p><p><strong>Rentang</strong>: [2, 2048]</p><p><strong>Nilai default</strong>: <code translate="no">30</code> (hingga 30 tepi keluar dan 30 tepi masuk per simpul)</p></td>
-     <td><p><code translate="no">M</code> yang lebih besar umumnya menghasilkan <strong>akurasi</strong> yang <strong>lebih tinggi</strong>, tetapi <strong>meningkatkan beban memori</strong> dan <strong>memperlambat proses pembuatan indeks serta pencarian</strong>.</p><p>Pertimbangkan untuk meningkatkan <code translate="no">M</code> untuk dataset dengan dimensi tinggi atau ketika tingkat recall yang tinggi sangat penting.</p><p>Pertimbangkan untuk mengurangi nilai <code translate="no">M</code> jika penggunaan memori dan kecepatan pencarian menjadi prioritas utama.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [5, 100].</p></td>
+     <td><p><code translate="no">M</code> yang lebih besar umumnya menghasilkan <strong>akurasi yang lebih tinggi</strong>, tetapi <strong>meningkatkan beban memori</strong> dan <strong>memperlambat proses pembuatan indeks serta pencarian</strong>.</p><p>Pertimbangkan untuk meningkatkan <code translate="no">M</code> untuk dataset dengan dimensi tinggi atau ketika tingkat recall yang tinggi sangat penting.</p><p>Pertimbangkan untuk menurunkan nilai <code translate="no">M</code> jika penggunaan memori dan kecepatan pencarian menjadi prioritas utama.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
      <td><p>Jumlah tetangga kandidat yang dipertimbangkan untuk koneksi selama pembuatan indeks.</p><p>Semakin banyak kandidat yang dievaluasi untuk setiap elemen baru, tetapi jumlah maksimum koneksi yang benar-benar terbentuk tetap dibatasi oleh <code translate="no">M</code>.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat</p><p><strong>Rentang</strong>: [1, <em>int_max</em>]</p><p><strong>Nilai default</strong>: <code translate="no">360</code></p></td>
-     <td><p><code translate="no">efConstruction</code> yang lebih tinggi biasanya menghasilkan <strong>indeks</strong> yang <strong>lebih akurat</strong>, karena lebih banyak koneksi potensial dieksplorasi. Namun, hal ini juga menyebabkan <strong>waktu pengindeksan yang lebih lama dan penggunaan memori yang lebih tinggi</strong> selama proses pembuatan.</p><p>Pertimbangkan untuk meningkatkan nilai ` <code translate="no">efConstruction</code> ` guna meningkatkan akurasi, terutama dalam skenario di mana waktu pengindeksan tidak terlalu kritis.</p><p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">efConstruction</code> ` guna mempercepat proses pembuatan indeks jika keterbatasan sumber daya menjadi masalah.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [50, 500].</p></td>
+     <td><p>Nilai ` <code translate="no">efConstruction</code> ` yang lebih tinggi biasanya menghasilkan <strong>indeks</strong> yang <strong>lebih akurat</strong>, karena lebih banyak koneksi potensial dieksplorasi. Namun, hal ini juga menyebabkan <strong>waktu pengindeksan yang lebih lama dan penggunaan memori yang lebih tinggi</strong> selama proses pembuatan indeks.</p><p>Pertimbangkan untuk meningkatkan nilai ` <code translate="no">efConstruction</code> ` guna meningkatkan akurasi, terutama dalam skenario di mana waktu pengindeksan tidak terlalu kritis.</p><p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">efConstruction</code> ` guna mempercepat proses pembuatan indeks jika keterbatasan sumber daya menjadi masalah.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang berikut: [50, 500].</p></td>
    </tr>
    <tr>
      <td><p>SQ</p></td>
@@ -291,7 +291,7 @@ res = MilvusClient.search(
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>Menentukan presisi data yang digunakan untuk penyempurnaan.</p><p>Presisi ini harus lebih tinggi daripada vektor terkompresi (sebagaimana ditetapkan oleh <code translate="no">sq_type</code>), yang memengaruhi akurasi vektor yang diurutkan ulang serta penggunaan memorinya.</p></td>
+     <td><p>Menentukan presisi data yang digunakan untuk penyempurnaan.</p><p>Presisi ini harus lebih tinggi daripada vektor terkompresi (sebagaimana ditetapkan oleh ` <code translate="no">sq_type</code>`), yang memengaruhi akurasi vektor yang diurutkan ulang serta penggunaan memorinya.</p></td>
      <td><p><strong>Tipe</strong>: String</p><p><strong>Rentang</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p><p><strong>Nilai default</strong>: Tidak ada</p></td>
      <td><p>Gunakan <code translate="no">FP32</code> untuk presisi maksimum dengan biaya memori yang lebih tinggi, atau <code translate="no">SQ6</code>/<code translate="no">SQ8</code> untuk kompresi yang lebih baik. <code translate="no">BF16</code> dan <code translate="no">FP16</code> menawarkan alternatif yang seimbang.</p></td>
    </tr>
@@ -311,7 +311,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">search_params.params</code> saat <a href="/docs/id/hnsw-sq.md#Search-on-index">melakukan pencarian pada indeks</a>. Pengaturan server dapat menggantikan nilai default untuk parameter yang Anda abaikan.</p>
+    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">search_params.params</code> saat <a href="/docs/id/hnsw-sq.md#Search-on-index">melakukan pencarian pada indeks</a>. Pengaturan server dapat menggantikan nilai default untuk parameter yang Anda lewati.</p>
 <table>
    <tr>
      <th></th>
@@ -323,9 +323,9 @@ res = MilvusClient.search(
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
-     <td><p>Mengontrol cakupan pencarian selama proses pengambilan tetangga terdekat. Parameter ini menentukan berapa banyak node yang dikunjungi dan dievaluasi sebagai tetangga terdekat potensial. </p><p>Parameter ini hanya memengaruhi proses pencarian dan berlaku secara eksklusif pada lapisan terbawah graf.</p></td>
+     <td><p>Mengontrol cakupan pencarian selama proses pengambilan tetangga terdekat. Parameter ini menentukan berapa banyak simpul yang dikunjungi dan dievaluasi sebagai tetangga terdekat potensial. </p><p>Parameter ini hanya memengaruhi proses pencarian dan berlaku secara eksklusif pada lapisan terbawah graf.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat</p><p><strong>Rentang</strong>: [1, <em>int_max</em>]</p><p><strong>Nilai default</strong>: <code translate="no">max(limit, 16)</code> untuk pencarian kNN biasa; <code translate="no">512</code> untuk pencarian rentang.</p><p>Untuk pencarian kNN biasa, nilai <code translate="no">ef</code> yang ditentukan secara eksplisit harus lebih besar dari atau sama dengan <code translate="no">limit</code> (jumlah tetangga terdekat yang akan dikembalikan).</p></td>
-     <td><p><code translate="no">ef</code> yang lebih besar umumnya menghasilkan <strong>akurasi pencarian yang lebih tinggi</strong> karena lebih banyak tetangga potensial yang dipertimbangkan. Namun, hal ini juga <strong>meningkatkan waktu pencarian</strong>.</p><p>Pertimbangkan untuk meningkatkan nilai <code translate="no">ef</code> ketika mencapai tingkat recall yang tinggi menjadi prioritas utama dan kecepatan pencarian bukanlah masalah utama.</p><p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">ef</code> ` guna memprioritaskan pencarian yang lebih cepat, terutama dalam skenario di mana penurunan akurasi yang sedikit dapat diterima.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang berikut: [K, 10K].</p></td>
+     <td><p><code translate="no">ef</code> yang lebih besar umumnya menghasilkan <strong>akurasi pencarian yang lebih tinggi</strong> karena lebih banyak tetangga potensial yang dipertimbangkan. Namun, hal ini juga <strong>meningkatkan waktu pencarian</strong>.</p><p>Pertimbangkan untuk meningkatkan nilai ` <code translate="no">ef</code> ` ketika mencapai tingkat recall yang tinggi menjadi prioritas utama dan kecepatan pencarian bukanlah masalah utama.</p><p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">ef</code> ` guna memprioritaskan pencarian yang lebih cepat, terutama dalam skenario di mana penurunan akurasi yang sedikit dapat diterima.</p><p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang berikut: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>SQ</p></td>

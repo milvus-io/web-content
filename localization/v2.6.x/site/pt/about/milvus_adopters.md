@@ -22,8 +22,8 @@ summary: Saiba mais sobre as empresas que adotaram o Milvus em aplicações de p
     </button></h1><p>O Milvus destaca-se como a principal base de dados de vetores entre os utilizadores empresariais, contando com o apoio de empresas de renome, como a Nvidia, a Roblox e outras. Segue-se uma lista das empresas que integraram com sucesso o Milvus nas suas aplicações.</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
    <span>Utilizadores do Milvus</span>
   
  </span></p>
-<p>Visite <a href="https://milvus.io/use-cases">a</a> nossa <a href="https://milvus.io/use-cases">página de casos de utilização do Milvus</a> para descobrir como os líderes do setor utilizam o Milvus para potenciar as suas aplicações de IA e acelerar o crescimento dos negócios.</p>
+<p>Visite <a href="https://milvus.io/use-cases">a</a> nossa <a href="https://milvus.io/use-cases">página de casos de utilização do Milvus</a> para descobrir como os líderes do setor aproveitam o Milvus para potenciar as suas aplicações de IA e acelerar o crescimento dos negócios.</p>

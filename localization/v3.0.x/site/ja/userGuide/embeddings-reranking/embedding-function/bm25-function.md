@@ -1,10 +1,10 @@
 ---
 id: bm25-function.md
-title: BM25 機能
+title: BM25 関数
 summary: >-
-  BM25機能は、生テキストをスパースベクトルに変換し、語彙的関連性に基づいて文書にスコアを付けることで、全文検索を実現します。この機能は、用語ベースのマッチングと出現頻度を考慮した重み付けを適用し、クエリ用語と密接に一致するテキスト文書の効率的な検索をサポートします。
+  BM25機能は、生テキストをスパースベクトルに変換し、語彙的関連性に基づいて文書にスコアを付けることで、全文検索を実現します。この機能では、用語ベースのマッチングと出現頻度を考慮した重み付けを適用し、クエリ用語と密接に一致するテキスト文書の効率的な検索をサポートします。
 ---
-<h1 id="BM25-Function" class="common-anchor-header">BM25 機能<button data-href="#BM25-Function" class="anchor-icon" translate="no">
+<h1 id="BM25-Function" class="common-anchor-header">BM25 関数<button data-href="#BM25-Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +20,7 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p><strong>BM25関数は</strong>、生テキストを<strong>スパースベクトル</strong>に変換し、語彙的関連性に基づいてドキュメントのスコアを算出することで、<a href="/docs/ja/full-text-search.md">全文検索を</a>可能にします。この関数は、用語ベースのマッチングと出現頻度を考慮した重み付けを適用し、クエリ用語と密接に一致するテキストドキュメントを効率的に検索できるようにします。</p>
-<p>ローカルテキスト関数であるBM25関数は、Milvus内で実行され、モデルの推論や外部システムとの連携を必要としません。テキストベースの検索シナリオに対して、決定論的かつ透過的な検索メカニズムを提供します。</p>
+<p>ローカルテキスト関数であるBM25関数は、Milvus内で実行されるため、モデルの推論や外部システムとの連携を必要としません。テキストベースの検索シナリオ向けに、決定論的かつ透明性の高い検索メカニズムを提供します。</p>
 <h2 id="How-BM25-works" class="common-anchor-header">BM25の仕組み<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -54,13 +54,13 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>ドキュメントが挿入されると、その生テキストはまず<strong><a href="/docs/ja/analyzer-overview.md">アナライザー</a></strong>によって処理され、テキストが個々の用語にトークン化されます。</p>
-<p>例えば、次のドキュメント：</p>
+<p>たとえば、次のドキュメント：</p>
 <pre><code translate="no" class="language-plaintext">&quot;We are loving Milvus!&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>は、以下の用語に解析されます：</p>
 <pre><code translate="no" class="language-plaintext">[&quot;we&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>その後、各ドキュメントは用語頻度（TF）表現として表され、各用語がドキュメント内に何回出現するかが記録されます。例えば：</p>
+<p>その後、各ドキュメントは、各用語がドキュメント内に何回出現するかを記録した「用語頻度（TF）」表現として表されます。例えば：</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;we&quot;: 1,
   &quot;love&quot;: 1,
@@ -70,7 +70,7 @@ summary: >-
 <p>同時に、Milvusはコーパスレベルの統計情報を更新します。これには以下が含まれます：</p>
 <ul>
 <li><p>各用語の文書頻度（DF）</p></li>
-<li><p>平均文書長</p></li>
+<li><p>文書の平均長</p></li>
 <li><p>各用語を、それが含まれる文書にマッピングするポスティングリスト</p></li>
 </ul>
 <p>文書のTF表現は<strong>スパース埋め込み</strong>に組み込まれ、そこで用語のポスティングはスケーラブルな検索を実現するためにノード間で分割されます。</p>
@@ -129,7 +129,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>ここで：</p>
 <ul>
-<li><p><strong>IDF(term) は</strong>、その用語がコレクション内でどれほど希少であるかを反映する</p></li>
+<li><p><strong>IDF(term)</strong>は、その用語がコレクション内でどれほど稀であるかを表す</p></li>
 <li><p><strong>TF_boost(…, k1)</strong>は用語の出現頻度とともに増加するが、頻度が上昇するにつれて飽和する</p></li>
 <li><p><strong>length_normalization(…, b)</strong>は、文書の長さに基づいてスコアを調整する</p></li>
 </ul>
@@ -160,7 +160,7 @@ summary: >-
 <p>コレクションには、生のテキストを格納するための<code translate="no">VARCHAR</code> フィールドが含まれている必要があります。このフィールドは、全文検索のために処理されるテキストのソースとなります。</p></li>
 <li><p><strong>テキストフィールド用のアナライザー</strong></p>
 <p>テキストフィールドには、アナライザーが有効になっている必要があります。アナライザーは、BM25関数によって語彙的関連性が計算される前に、テキストがどのようにトークン化および正規化されるかを定義します。</p>
-<p>デフォルトでは、Milvusには空白や句読点に基づいてテキストをトークン化する組み込みのアナライザーが用意されています。アプリケーションでカスタムなトークン化や正規化の動作が必要な場合は、カスタムアナライザーを定義できます。詳細については、「<a href="/docs/ja/choose-the-right-analyzer-for-your-use-case.md">ユースケースに適したアナライザーの選択</a>」を参照してください。</p></li>
+<p>デフォルトでは、Milvusには空白や句読点に基づいてテキストをトークン化する組み込みのアナライザーが用意されています。アプリケーションでカスタムのトークン化や正規化動作が必要な場合は、カスタムアナライザーを定義できます。詳細については、「<a href="/docs/ja/choose-the-right-analyzer-for-your-use-case.md">ユースケースに適したアナライザーの選択</a>」を参照してください。</p></li>
 <li><p><strong>BM25出力用のスパースベクトル</strong></p>
 <p>コレクションには、BM25関数によって生成されたスパース表現を格納するための<code translate="no">SPARSE_FLOAT_VECTOR</code> フィールドを含める必要があります。このフィールドは、全文検索時のインデックス作成および検索に使用されます。</p></li>
 </ul>
@@ -184,7 +184,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">スキーマフィールドの定義</h4><p>コレクションスキーマには、少なくとも以下の3つの必須フィールドを含める必要があります。</p>
 <ul>
 <li><p><strong>プライマリフィールド</strong>：コレクション内の各エンティティを一意に識別します。</p></li>
-<li><p><strong>テキストフィールド</strong>（<code translate="no">VARCHAR</code> ）：生のテキストドキュメントを格納します。MilvusがBM25の関連性ランキングのためにテキストを処理できるよう、<code translate="no">enable_analyzer=True</code> を設定する必要があります。デフォルトでは、Milvusは <a href="/docs/ja/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ja/standard-analyzer.md"> アナライザー</a>を使用します。別のアナライザーを設定するには、「<a href="/docs/ja/analyzer-overview.md">アナライザーの概要</a>」を参照してください。</p></li>
+<li><p><strong>テキストフィールド</strong>（<code translate="no">VARCHAR</code> ）：生のテキストドキュメントを格納します。MilvusがBM25の関連性ランキング処理のためにテキストを処理できるよう、<code translate="no">enable_analyzer=True</code> を設定する必要があります。デフォルトでは、Milvusは <a href="/docs/ja/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ja/standard-analyzer.md"> アナライザー</a>を使用します。別のアナライザーを設定するには、「<a href="/docs/ja/analyzer-overview.md">アナライザーの概要</a>」を参照してください。</p></li>
 <li><p><strong>スパースベクトルフィールド</strong>(<code translate="no">SPARSE_FLOAT_VECTOR</code>): BM25 関数によって自動的に生成されたスパース埋め込みを格納します。</p></li>
 </ul>
 <div class="multipleCode">
@@ -193,6 +193,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -351,6 +352,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -445,6 +447,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -531,6 +534,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -622,7 +626,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>BM25関数を含むコレクションが作成されると、テキストを挿入し、テキストクエリに基づいた語彙検索を実行できるようになります。</p>
+<p>BM25関数を含むコレクションが作成されると、テキストを挿入したり、テキストクエリに基づいた語彙検索を実行したりできるようになります。</p>
 <h2 id="Step-2-Insert-text-data-into-the-collection" class="common-anchor-header">ステップ 2: コレクションへのテキストデータの挿入<button data-href="#Step-2-Insert-text-data-into-the-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -645,6 +649,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -748,13 +753,14 @@ milvus::InsertResponse response;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクションにデータを挿入したら、生のテキストクエリを使用して全文検索を実行できます。Milvusはクエリを自動的に疎ベクトルに変換し、BM25アルゴリズムを使用して一致した検索結果をランク付けし、トップK（<code translate="no">limit</code> ）の結果を返します。</p>
+    </button></h2><p>コレクションにデータを挿入したら、生のテキストクエリを使用して全文検索を実行できます。Milvusはクエリを自動的に疎ベクトルに変換し、BM25アルゴリズムを使用して一致した検索結果をランク付けした後、topK（<code translate="no">limit</code> ）の結果を返します。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

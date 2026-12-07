@@ -73,7 +73,7 @@ title: Индексы векторных полей
 </thead>
 <tbody>
   <tr>
-    <td class="tg-0pky"><ul><li>Джаккарда (JACCARD)</li><li>Хэмминга (HAMMING)</li></ul></td>
+    <td class="tg-0pky"><ul><li>Жаккарда (JACCARD)</li><li>Хэмминга (HAMMING)</li></ul></td>
     <td class="tg-0pky"><ul><li>BIN_FLAT</li><li>BIN_IVF_FLAT</li></ul></td>
   </tr>
 </tbody>
@@ -101,7 +101,7 @@ title: Индексы векторных полей
 </tbody>
 </table>
 <div class="alert note">
-<p>Начиная с версии Milvus 2.5.4, индекс « <code translate="no">SPARSE_WAND</code> » считается устаревшим. Вместо него рекомендуется использовать индекс « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> », который обеспечивает эквивалентность при сохранении совместимости. Дополнительную информацию см. в разделе <a href="/docs/ru/sparse_vector.md#Set-index-params-for-vector-field">«Редкий вектор</a>».</p>
+<p>Начиная с версии Milvus 2.5.4, индекс « <code translate="no">SPARSE_WAND</code> » признан устаревшим. Вместо него рекомендуется использовать индекс « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> », который обеспечивает эквивалентность при сохранении совместимости. Дополнительную информацию см. в разделе <a href="/docs/ru/sparse_vector.md#Set-Index-Parameters">«Редкий вектор</a>».</p>
 </div>
 </div>
 <p>Рекомендуется создавать индексы как для векторных полей, так и для скалярных полей, к которым часто осуществляется доступ.</p>
@@ -133,7 +133,7 @@ title: Индексы векторных полей
 <p>Чтобы подготовиться к индексированию, используйте <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> для подключения к серверу Milvus и настройки коллекции с помощью <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>, <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>, и <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="language-javascript">
-<p>Чтобы подготовиться к индексированию, воспользуйтесь <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> для подключения к серверу Milvus и настройте коллекцию с помощью <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
+<p>Чтобы подготовиться к индексированию, используйте <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> для подключения к серверу Milvus и настройки коллекции с помощью <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>.</p>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Управляет способом построения индекса в зависимости от запроса клиента. Допустимые значения:<br><ul><li><code translate="no">True</code> (по умолчанию): клиент ожидает, пока индекс не будет полностью построен, прежде чем вернуть результат. Это означает, что вы не получите ответ до завершения процесса.</li><li><code translate="no">False</code>: Клиент возвращает результат сразу после получения запроса, а индекс формируется в фоновом режиме. Чтобы узнать, завершилось ли создание индекса, используйте метод <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Управляет способом построения индекса в зависимости от запроса клиента. Допустимые значения:<br><ul><li><code translate="no">True</code> (по умолчанию): клиент ожидает, пока индекс не будет полностью построен, прежде чем вернуть результат. Это означает, что вы не получите ответ до завершения процесса.</li><li><code translate="no">False</code>: Клиент возвращает ответ сразу после получения запроса, а индекс строится в фоновом режиме. Чтобы узнать, завершилось ли создание индекса, используйте метод <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -377,7 +377,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">indexType</code></td>
-      <td>Имя алгоритма, используемого для упорядочивания данных в конкретном поле. Допустимые алгоритмы см. в разделах <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a> » и <a href="https://milvus.io/docs/disk_index.md">«Индекс на диске</a>».</td>
+      <td>Имя алгоритма, используемого для упорядочивания данных в конкретном поле. Список поддерживаемых алгоритмов см. в разделах <a href="https://milvus.io/docs/index.md">«Индекс в памяти</a> » и <a href="https://milvus.io/docs/disk_index.md">«Индекс на диске</a>».</td>
     </tr>
     <tr>
       <td><code translate="no">metricType</code></td>
@@ -403,7 +403,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">field_name</code></td>
-      <td>Имя поля, в котором необходимо создать индекс.</td>
+      <td>Имя поля, в котором будет создан индекс.</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>

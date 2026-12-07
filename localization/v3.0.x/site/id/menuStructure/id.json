@@ -352,7 +352,7 @@
             "children": []
           },
           {
-            "label": "Tetapkan Tingkat Konsistensi",
+            "label": "Tentukan Tingkat Konsistensi",
             "id": "tune_consistency.md",
             "order": 7,
             "children": []
@@ -431,7 +431,7 @@
             "children": []
           },
           {
-            "label": "Bidang JSON",
+            "label": "Kolom JSON",
             "id": "json-field",
             "order": 8,
             "children": [
@@ -485,7 +485,7 @@
                 "children": []
               },
               {
-                "label": "Indeks Bidang StructArray",
+                "label": "Indeks, Struktur, Array, Bidang",
                 "id": "index-structarray-fields.md",
                 "order": 3,
                 "children": []
@@ -569,7 +569,7 @@
                     "children": []
                   },
                   {
-                    "label": "Thailand",
+                    "label": "Bahasa Thailand",
                     "id": "thai-analyzer.md",
                     "order": 4,
                     "children": []
@@ -600,7 +600,7 @@
                     "children": []
                   },
                   {
-                    "label": "Thailand",
+                    "label": "Bahasa Thailand",
                     "id": "thai-tokenizer.md",
                     "order": 3,
                     "children": []
@@ -643,7 +643,7 @@
                     "children": []
                   },
                   {
-                    "label": "Normalisasi Hubungan dengan Negara-Negara Arab",
+                    "label": "Normalisasi Bahasa Arab",
                     "id": "arabic-normalization-filter.md",
                     "order": 2,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "Mengubah Bidang Koleksi",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Mengubah Skema Koleksi",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "Mengubah Skema Koleksi Eksternal",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Praktik Terbaik",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Desain Model Data untuk Pencarian",
@@ -1261,7 +1261,7 @@
         ]
       },
       {
-        "label": "Inferensi Fungsi dan Model",
+        "label": "Inferensi Fungsi &amp; Model",
         "id": "embeddings-reranking",
         "order": 6,
         "isMenu": true,
@@ -1914,7 +1914,7 @@
                 "children": []
               },
               {
-                "label": "Melakukan deployment di GCP",
+                "label": "Lakukan penerapan di GCP",
                 "id": "gcp.md",
                 "order": 2,
                 "children": []
@@ -2136,7 +2136,7 @@
                     "children": []
                   },
                   {
-                    "label": "Kafka ↔ Burung Pelatuk",
+                    "label": "Kafka ↔ Woodpecker",
                     "id": "switch-kafka-woodpecker.md",
                     "order": 3,
                     "children": []
@@ -2166,7 +2166,7 @@
             "children": []
           },
           {
-            "label": "Skalabilitas dengan HPA",
+            "label": "Skalakan dengan HPA",
             "id": "hpa.md",
             "order": 2,
             "children": []
@@ -2229,7 +2229,7 @@
                 "children": []
               },
               {
-                "label": "Dasbor Milvus Metrics",
+                "label": "Dasbor Metrik Milvus",
                 "id": "metrics_dashboard.md",
                 "order": 3,
                 "children": []
@@ -2237,7 +2237,7 @@
             ]
           },
           {
-            "label": "Pemberitahuan",
+            "label": "Peringatan",
             "id": "alerts",
             "order": 1,
             "isMenu": true,
@@ -2292,7 +2292,7 @@
         "order": 9,
         "children": [
           {
-            "label": "Kelola Grup Sumber Daya",
+            "label": "Kelola Kelompok Sumber Daya",
             "id": "resource_group.md",
             "order": 0,
             "children": []
@@ -2330,7 +2330,7 @@
                 "children": []
               },
               {
-                "label": "Grup Privilege",
+                "label": "Kelompok Privilege",
                 "id": "privilege_group.md",
                 "order": 2,
                 "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2450,7 +2450,7 @@
                     "children": []
                   },
                   {
-                    "label": "Memindahkan Data Antar Instansi dalam Satu Bucket",
+                    "label": "Migrasi Antar Instansi dalam Satu Bucket",
                     "id": "shared-bucket-backup-and-restore.md",
                     "order": 1,
                     "children": []
@@ -2480,7 +2480,7 @@
         ]
       },
       {
-        "label": "Pengamat Burung",
+        "label": "Pengamat burung",
         "id": "birdwatcher",
         "order": 3,
         "children": [
@@ -2732,7 +2732,7 @@
                 "children": []
               },
               {
-                "label": "Encoder Silang",
+                "label": "Enkoder Silang",
                 "id": "rerankers-cross-encoder.md",
                 "order": 3,
                 "children": []
@@ -3036,7 +3036,7 @@
             "children": []
           },
           {
-            "label": "FiftyOne",
+            "label": "Lima Puluh Satu",
             "id": "integrate_with_voxel51.md",
             "order": 2,
             "children": []
@@ -3417,7 +3417,7 @@
         "children": []
       },
       {
-        "label": "Gunakan ColBERT dan ColPali dengan Milvus",
+        "label": "Gunakan ColBERT dan ColPali bersama Milvus",
         "id": "search-with-embedding-lists",
         "order": 10,
         "externalLink": "https://milvus.io/docs/search-with-embedding-lists.md",
@@ -3460,7 +3460,7 @@
         "children": []
       },
       {
-        "label": "Pembuatan Ekspresi Filter Kueri Milvus Menggunakan Model Bahasa Besar",
+        "label": "Membuat Ekspresi Filter Kueri Milvus Menggunakan Model Bahasa Besar",
         "id": "generating_milvus_query_filter_expressions.md",
         "order": 17,
         "children": []

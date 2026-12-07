@@ -32,7 +32,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>AutoID هي سمة للحقل الأساسي تحدد ما إذا كان سيتم تمكين ميزة AutoIncrement للحقل الأساسي أم لا. يتم تعريف قيمة AutoID استنادًا إلى طابع زمني. لمزيد من المعلومات، راجع <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md">create_schema</a>.</p>
+    </button></h2><p>AutoID هي سمة للحقل الأساسي تحدد ما إذا كان سيتم تمكين ميزة AutoIncrement للحقل الأساسي أم لا. يتم تحديد قيمة AutoID بناءً على طابع زمني. لمزيد من المعلومات، راجع <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md">create_schema</a>.</p>
 <h2 id="Auto-Index" class="common-anchor-header">الفهرس التلقائي<button data-href="#Auto-Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -48,7 +48,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يقرر Milvus تلقائيًا نوع الفهرس والمعلمات الأكثر ملاءمة لحقل معين استنادًا إلى البيانات التجريبية. ويعد هذا الحل مثاليًّا للحالات التي لا تحتاج فيها إلى التحكم في معلمات الفهرس المحددة. لمزيد من المعلومات، راجع <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>.</p>
+    </button></h2><p>يقرر Milvus تلقائيًا نوع الفهرس والمعلمات الأكثر ملاءمة لحقل معين استنادًا إلى البيانات التجريبية. ويعد هذا الأمر مثاليًا للحالات التي لا تحتاج فيها إلى التحكم في معلمات الفهرس المحددة. لمزيد من المعلومات، راجع <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>.</p>
 <h2 id="Attu" class="common-anchor-header">Attu<button data-href="#Attu" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -96,7 +96,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">Bulk Writer</a> هي أداة لمعالجة البيانات مقدمة من حزم SDK الخاصة بـ Milvus (مثل PyMilvus و Java SDK)، وهي مصممة لتحويل مجموعات البيانات الأولية إلى تنسيق متوافق مع Milvus من أجل الاستيراد الفعال.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">Bulk Writer</a> هي أداة معالجة بيانات مقدمة من حزم SDK الخاصة بـ Milvus (مثل PyMilvus و Java SDK)، وهي مصممة لتحويل مجموعات البيانات الأولية إلى تنسيق متوافق مع Milvus من أجل استيرادها بكفاءة.</p>
 <h2 id="Bulk-Insert" class="common-anchor-header">Bulk Insert<button data-href="#Bulk-Insert" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -112,7 +112,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Bulk Insert</a> هي واجهة برمجة تطبيقات (API) تعزز أداء الكتابة من خلال السماح باستيراد ملفات متعددة في طلب واحد، مما يحسّن العمليات مع مجموعات البيانات الكبيرة.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Bulk Insert</a> هي واجهة برمجة تطبيقات (API) تعزز أداء الكتابة من خلال السماح باستيراد ملفات متعددة في طلب واحد، مما يؤدي إلى تحسين العمليات مع مجموعات البيانات الكبيرة.</p>
 <h2 id="Cardinal" class="common-anchor-header">Cardinal<button data-href="#Cardinal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -176,7 +176,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>التبعية هي برنامج يعتمد عليه برنامج آخر ليعمل. تشمل تبعية Milvus كل من etcd (يخزن البيانات الوصفية)، وMinIO أو S3 (تخزين الكائنات)، وقائمة انتظار الرسائل مثل Woodpecker (يدير سجلات اللقطات). لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/data-infra-integration-overview.md">«البنية التحتية للبيانات</a>».</p>
+    </button></h2><p>التبعية هي برنامج يعتمد عليه برنامج آخر ليعمل. تشمل تبعية Milvus كل من etcd (تخزين البيانات الوصفية)، وMinIO أو S3 (تخزين الكائنات)، وقائمة انتظار الرسائل مثل Woodpecker (تدير سجلات اللقطات). لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/data-infra-integration-overview.md">البنية التحتية للبيانات</a>.</p>
 <h2 id="Dynamic-schema" class="common-anchor-header">المخطط الديناميكي<button data-href="#Dynamic-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,7 +257,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يدعم Milvus التصفية القياسية عن طريق البحث باستخدام المسندات، مما يتيح لك تحديد <a href="https://milvus.io/docs/boolean.md">شروط التصفية</a> ضمن الاستعلامات وعمليات البحث لتحسين النتائج.</p>
+    </button></h2><p>يدعم Milvus التصفية القياسية من خلال البحث باستخدام المسندات، مما يتيح لك تحديد <a href="https://milvus.io/docs/boolean.md">شروط التصفية</a> ضمن الاستعلامات وعمليات البحث لتحسين النتائج.</p>
 <h2 id="Filtered-search" class="common-anchor-header">البحث المُصفى<button data-href="#Filtered-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يطبق البحث المُصفى عوامل تصفية قياسية على عمليات البحث المتجهة، مما يتيح لك تحسين نتائج البحث بناءً على معايير محددة. لمزيد من المعلومات، راجع <a href="/docs/ar/single-vector-search.md#Filtered-search">البحث المُصفى</a>.</p>
+    </button></h2><p>يطبق البحث المُصفى عوامل تصفية قياسية على عمليات البحث المتجهة، مما يتيح لك تحسين نتائج البحث بناءً على معايير محددة. لمزيد من المعلومات، راجع <a href="/docs/ar/filtered-search.md#Filtered-Search">البحث المُصفى</a>.</p>
 <h2 id="Hybrid-search" class="common-anchor-header">البحث الهجين<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -305,7 +305,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>الفهرس المتجه هو بنية بيانات أعيد تنظيمها مستمدة من البيانات الأولية، ويمكنها تسريع عملية البحث عن تشابه المتجهات بشكل كبير. يدعم Milvus مجموعة واسعة من أنواع الفهارس لكل من الحقول المتجهة والحقول القياسية. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/index.md">أنواع الفهارس المتجهة</a>.</p>
+    </button></h2><p>الفهرس المتجه هو بنية بيانات أعيد تنظيمها مستمدة من البيانات الأولية، ويمكنها تسريع عملية البحث عن التشابه المتجه بشكل كبير. يدعم Milvus مجموعة واسعة من أنواع الفهارس لكل من الحقول المتجهة والحقول القياسية. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/index.md">أنواع الفهارس المتجهة</a>.</p>
 <h2 id="Kafka-Milvus-Connector" class="common-anchor-header">موصل Kafka-Milvus<button data-href="#Kafka-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> هو محرك التنفيذ المتجه الأساسي لـ Milvus الذي يضم عدة مكتبات للبحث عن تشابه المتجهات، بما في ذلك Faiss وHnswlib وAnnoy. كما تم تصميم Knowhere لدعم الحوسبة غير المتجانسة. فهو يتحكم في الأجهزة (CPU أو GPU) التي يتم عليها تنفيذ بناء الفهرس وطلبات البحث. ومن هنا جاء اسم Knowhere - معرفة مكان تنفيذ العمليات.</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> هو محرك تنفيذ المتجهات الأساسي في Milvus، والذي يضم عدة مكتبات للبحث عن تشابه المتجهات، بما في ذلك Faiss وHnswlib وAnnoy. كما تم تصميم Knowhere لدعم الحوسبة غير المتجانسة. فهو يتحكم في الأجهزة (وحدة المعالجة المركزية أو وحدة معالجة الرسومات) التي يتم عليها تنفيذ طلبات إنشاء الفهرس والبحث. ومن هنا جاء اسم Knowhere - معرفة مكان تنفيذ العمليات.</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">لقطة السجل<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -355,7 +355,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لقطة السجل هي سجل ثنائي، وهي وحدة أصغر في المقطع تسجل وتعالج التحديثات والتغييرات التي يتم إجراؤها على البيانات في Milvus. يتم الاحتفاظ بالبيانات من المقطع في سجلات ثنائية متعددة. هناك ثلاثة أنواع من السجلات الثنائية في Milvus: InsertBinlog وDeleteBinlog وDDLBinlog. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/four_layers.md#Meta-storage">تخزين الميتا</a>.</p>
+    </button></h2><p>لقطة السجل هي سجل ثنائي، وهي وحدة أصغر في المقطع تسجل وتتعامل مع التحديثات والتغييرات التي يتم إجراؤها على البيانات في Milvus. يتم الاحتفاظ بالبيانات من المقطع في سجلات ثنائية متعددة. هناك ثلاثة أنواع من السجلات الثنائية في Milvus: InsertBinlog وDeleteBinlog وDDLBinlog. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/four_layers.md#Meta-storage">تخزين الميتا</a>.</p>
 <!-- ## Log subscriber
 <p>Log subscribers subscribe to the log sequence to update the local data and provide services in the form of read-only copies. --></p>
 <!-- ## Message storage
@@ -375,7 +375,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تُستخدم أنواع مقاييس التشابه لقياس أوجه التشابه بين المتجهات. حاليًا، يدعم Milvus المسافة الأوقليدية (L2)، والمنتج الداخلي (IP)، وتشابه جيب التمام (COSINE)، وأنواع المقاييس الثنائية. يمكنك اختيار نوع المقياس الأنسب بناءً على السيناريو الخاص بك. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/metric.md">مقاييس التشابه</a>.</p>
+    </button></h2><p>تُستخدم أنواع مقاييس التشابه لقياس أوجه التشابه بين المتجهات. يدعم Milvus حاليًا المسافة الأوقليدية (L2)، والمنتج الداخلي (IP)، وتشابه جيب التمام (COSINE)، وأنواع المقاييس الثنائية. يمكنك اختيار نوع المقياس الأنسب بناءً على السيناريو الخاص بك. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/metric.md">مقاييس التشابه</a>.</p>
 <h2 id="MemoryBuffer" class="common-anchor-header">MemoryBuffer<button data-href="#MemoryBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -391,7 +391,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MemoryBuffer هو وضع نشر خفيف الوزن لـ Woodpecker يقوم بتخزين عمليات الكتابة الواردة مؤقتًا في الذاكرة وتفريغها بشكل دوري إلى تخزين الكائنات السحابي. هذا الوضع هو الأنسب لأحمال العمل التي تعتمد بشكل كبير على المعالجة المجمعة في عمليات النشر الصغيرة الحجم أو بيئات الإنتاج التي تعطي الأولوية للبساطة على الأداء. لمزيد من المعلومات، راجع <a href="/docs/ar/woodpecker_architecture.md">بنية Woodpecker</a>.</p>
+    </button></h2><p>MemoryBuffer هو وضع نشر خفيف الوزن لـ Woodpecker يقوم بتخزين عمليات الكتابة الواردة مؤقتًا في الذاكرة وتفريغها بشكل دوري إلى تخزين الكائنات السحابي. هذا الوضع هو الأنسب لأحمال العمل التي تعتمد بشكل كبير على المعالجة الدفعية في عمليات النشر الصغيرة الحجم أو بيئات الإنتاج التي تعطي الأولوية للبساطة على الأداء. لمزيد من المعلومات، راجع <a href="/docs/ar/woodpecker_architecture.md">بنية Woodpecker</a>.</p>
 <h2 id="Mmap" class="common-anchor-header">Mmap<button data-href="#Mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -439,7 +439,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (التقاط تغييرات البيانات) هي أداة تُستخدم لنسخ تغييرات البيانات من مجموعة Milvus إلى أخرى من أجل الاستعادة بعد الكوارث في النظام الأساسي والاحتياطي.</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (التقاط تغييرات البيانات) هي أداة تُستخدم لنسخ تغييرات البيانات من مجموعة Milvus إلى أخرى من أجل الاستعادة بعد الكوارث بين المجموعة الأساسية والمجموعة الاحتياطية.</p>
 <h2 id="Milvus-CLI" class="common-anchor-header">واجهة سطر الأوامر Milvus<button data-href="#Milvus-CLI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -455,7 +455,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">واجهة سطر الأوامر Milvus</a> (CLI) هي أداة سطر أوامر تدعم الاتصال بقاعدة البيانات، وعمليات البيانات، واستيراد وتصدير البيانات. استنادًا إلى <a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK،</a> تتيح هذه الأداة تنفيذ الأوامر عبر محطة طرفية باستخدام مطالبات سطر الأوامر التفاعلية.</p>
+    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">واجهة سطر الأوامر Milvus</a> (CLI) هي أداة سطر أوامر تدعم الاتصال بقاعدة البيانات، وعمليات البيانات، واستيراد وتصدير البيانات. استنادًا إلى <a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK،</a> تتيح هذه الأداة تنفيذ الأوامر من خلال محطة طرفية باستخدام مطالبات سطر الأوامر التفاعلية.</p>
 <h2 id="Milvus-Migration" class="common-anchor-header">Milvus Migration<button data-href="#Milvus-Migration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -487,7 +487,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">نشر</a> Milvus <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">على شكل مجموعة</a> ، يتم توفير الخدمات من قبل مجموعة من العقد لتحقيق التوافر العالي وسهولة التوسع.</p>
+    </button></h2><p>في <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">نشر</a> Milvus <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">على شكل مجموعة</a> ، يتم توفير الخدمات من قبل مجموعة من العقد لتحقيق توافر عالٍ وقابلية توسع سهلة.</p>
 <h2 id="Milvus-standalone" class="common-anchor-header">Milvus المستقل<button data-href="#Milvus-standalone" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -551,7 +551,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تتيح سمة مفتاح التقسيم الخاصة بحقل ما فصل الكيانات إلى أقسام متميزة بناءً على قيم مفتاح التقسيم الخاصة بها. يضمن هذا التجميع تخزين الكيانات التي تشترك في نفس قيمة المفتاح معًا، مما قد يسرع عمليات البحث من خلال السماح للنظام بتجاوز الأقسام غير ذات الصلة أثناء الاستعلامات التي يتم تصفيتها بواسطة حقل مفتاح التقسيم. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">استخدام مفتاح التقسيم</a>.</p>
+    </button></h2><p>تتيح سمة مفتاح التقسيم الخاصة بحقل ما فصل الكيانات إلى أقسام متميزة بناءً على قيم مفتاح التقسيم الخاصة بها. يضمن هذا التجميع تخزين الكيانات التي تشترك في نفس قيمة المفتاح معًا، مما قد يؤدي إلى تسريع عمليات البحث من خلال السماح للنظام بتجاوز الأقسام غير ذات الصلة أثناء الاستعلامات التي يتم تصفيتها حسب حقل مفتاح التقسيم. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">استخدام مفتاح التقسيم</a>.</p>
 <h2 id="PChannel" class="common-anchor-header">PChannel<button data-href="#PChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -615,7 +615,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>QuorumBuffer هو وضع نشر لـ Woodpecker مصمم لأحمال العمل ذات التردد العالي والحساسة للكمون، والتي تتطلب استجابة في الوقت الفعلي وتحملًا قويًا للأعطال. يعمل كمخزن مؤقت للكتابة عالي السرعة مع عمليات كتابة كووروم بثلاث نسخ متماثلة، مما يضمن اتساقًا قويًا وتوافرًا عاليًا. لمزيد من المعلومات، راجع <a href="/docs/ar/woodpecker_architecture.md">بنية Woodpecker</a>.</p>
+    </button></h2><p>QuorumBuffer هو وضع نشر لـ Woodpecker مصمم لأحمال العمل ذات التردد العالي والحساسة للكمون، والتي تتطلب استجابة في الوقت الفعلي وتحملًا قويًا للأعطال. يعمل كمخزن مؤقت للكتابة عالي السرعة مع عمليات كتابة بنظام الكووروم بثلاث نسخ متماثلة، مما يضمن اتساقًا قويًا وتوافرًا عاليًا. لمزيد من المعلومات، راجع " <a href="/docs/ar/woodpecker_architecture.md">بنية Woodpecker</a>".</p>
 <h2 id="Range-search" class="common-anchor-header">البحث عن النطاق<button data-href="#Range-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يتيح لك البحث عن النطاق العثور على المتجهات التي تقع ضمن مسافة محددة من متجه البحث الخاص بك. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/single-vector-search.md#Range-search">البحث</a> عن <a href="https://milvus.io/docs/single-vector-search.md#Range-search">النطاق</a>.</p>
+    </button></h2><p>يتيح لك البحث عن النطاق العثور على المتجهات التي تقع ضمن مسافة محددة من متجه البحث الخاص بك. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/range-search.md#Range-Search">البحث</a> عن <a href="https://milvus.io/docs/range-search.md#Range-Search">النطاق</a>.</p>
 <h2 id="Schema" class="common-anchor-header">المخطط<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -647,7 +647,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>المخطط هو المعلومات الوصفية التي تحدد نوع البيانات وخصائصها. لكل مجموعة مخطط خاص بها يحدد جميع حقول المجموعة، وتمكين التخصيص التلقائي للمعرف (المفتاح الأساسي)، ووصف المجموعة. كما يتم تضمين مخططات الحقول في مخططات المجموعات، والتي تحدد اسم الحقل ونوع البيانات وخصائصه الأخرى. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/schema.md#Manage-Schema">«إدارة المخطط</a>».</p>
+    </button></h2><p>المخطط هو المعلومات الوصفية التي تحدد نوع البيانات وخصائصها. لكل مجموعة مخطط خاص بها يحدد جميع حقول المجموعة، وتمكين التخصيص التلقائي للمعرف (المفتاح الأساسي)، ووصف المجموعة. كما يتم تضمين مخططات الحقول في مخططات المجموعات، والتي تحدد الاسم ونوع البيانات والخصائص الأخرى للحقل. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/schema.md#Manage-Schema">«إدارة المخطط</a>».</p>
 <h2 id="Search" class="common-anchor-header">البحث<button data-href="#Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -663,7 +663,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/search.md">البحث</a> هو واجهة برمجة تطبيقات (API) تُجري عملية بحث عن تشابه المتجهات، وتتطلب بيانات متجهة لتنفيذها. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/single-vector-search.md">«البحث عن متجه واحد</a>».</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/search.md">البحث</a> هو واجهة برمجة تطبيقات (API) تُجري عملية البحث عن تشابه المتجهات، وتتطلب بيانات متجهة لتنفيذها. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/single-vector-search.md">«البحث عن متجه واحد</a>».</p>
 <h2 id="Segment" class="common-anchor-header">الشريحة<button data-href="#Segment" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -729,7 +729,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تمثل المتجهات المتفرقة الكلمات أو العبارات باستخدام تضمينات متجهة حيث تكون معظم العناصر صفرية، مع وجود عنصر واحد فقط غير صفري يشير إلى وجود كلمة معينة. تتفوق نماذج المتجهات المتفرقة، مثل SPLADEv2، على النماذج الكثيفة في البحث عن المعرفة خارج المجال، والوعي بالكلمات المفتاحية، وقابلية التفسير. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">«المتجهات المتفرقة</a>».</p>
+    </button></h2><p>تمثل المتجهات المتفرقة الكلمات أو العبارات باستخدام تضمينات متجهة حيث تكون معظم العناصر صفرًا، مع وجود عنصر واحد فقط غير صفر يشير إلى وجود كلمة معينة. تتفوق نماذج المتجهات المتفرقة، مثل SPLADEv2، على النماذج الكثيفة في البحث عن المعرفة خارج المجال، والوعي بالكلمات المفتاحية، وقابلية التفسير. لمزيد من المعلومات، راجع <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">المتجهات المتفرقة</a>.</p>
 <h2 id="Streaming-Service" class="common-anchor-header">خدمة البث<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -761,7 +761,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>البيانات غير المنظمة، بما في ذلك الصور والفيديو والصوت واللغة الطبيعية، هي معلومات لا تتبع نموذجًا أو أسلوب تنظيم محددًا مسبقًا. يمثل هذا النوع من البيانات حوالي 80٪ من البيانات في العالم، ويمكن تحويله إلى متجهات باستخدام نماذج مختلفة من الذكاء الاصطناعي (AI) والتعلم الآلي (ML).</p>
+    </button></h2><p>البيانات غير المنظمة، بما في ذلك الصور والفيديو والصوت واللغة الطبيعية، هي معلومات لا تتبع نموذجًا أو أسلوبًا محددًا مسبقًا للتنظيم. يمثل هذا النوع من البيانات حوالي 80٪ من البيانات في العالم، ويمكن تحويله إلى متجهات باستخدام نماذج مختلفة من الذكاء الاصطناعي (AI) والتعلم الآلي (ML).</p>
 <h2 id="VChannel" class="common-anchor-header">VChannel<button data-href="#VChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>المتجه المدمج هو تجريد ميزات للبيانات غير المنظمة، مثل رسائل البريد الإلكتروني وبيانات مستشعرات إنترنت الأشياء وصور Instagram وهياكل البروتينات وغيرها. من الناحية الرياضية، المتجه المدمج هو مصفوفة من الأرقام العائمة أو الثنائيات. تُستخدم تقنيات التضمين الحديثة لتحويل البيانات غير المنظمة إلى متجهات تضمين. يدعم Milvus كلاً من المتجهات الكثيفة والمتفرقة منذ الإصدار 2.4.0.</p>
+    </button></h2><p>المتجه المُدمج هو تجريد لخصائص البيانات غير المنظمة، مثل رسائل البريد الإلكتروني وبيانات مستشعرات إنترنت الأشياء وصور Instagram وهياكل البروتينات وغيرها. من الناحية الرياضية، المتجه المُدمج هو مصفوفة من الأرقام العائمة أو الثنائيات. تُستخدم تقنيات التضمين الحديثة لتحويل البيانات غير المنظمة إلى متجهات تضمين. يدعم Milvus كلاً من المتجهات الكثيفة والمتفرقة منذ الإصدار 2.4.0.</p>
 <h2 id="WAL-Storage" class="common-anchor-header">تخزين WAL<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -825,7 +825,7 @@ title: المصطلحات
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Woodpecker هو نظام WAL سحابي أصلي في Milvus 2.6 يحل محل Kafka وPulsar. بفضل بنية بدون أقراص ووضعين للنشر (MemoryBuffer وQuorumBuffer)، يوفر هذا النظام إنتاجية عالية وتكاليف تشغيل منخفضة وقابلية توسع سلسة على تخزين الكائنات. لمزيد من المعلومات، راجع <a href="/docs/ar/woodpecker_architecture.md">«بنية Woodpecker</a>».</p>
+    </button></h2><p>Woodpecker هو نظام WAL سحابي أصلي في Milvus 2.6 يحل محل Kafka وPulsar. بفضل بنية «صفر قرص» ووضعين للنشر (MemoryBuffer وQuorumBuffer)، يوفر هذا النظام إنتاجية عالية وتكاليف تشغيل منخفضة وقابلية توسع سلسة على تخزين الكائنات. لمزيد من المعلومات، راجع <a href="/docs/ar/woodpecker_architecture.md">بنية Woodpecker</a>.</p>
 <h2 id="Zilliz-Cloud" class="common-anchor-header">Zilliz Cloud<button data-href="#Zilliz-Cloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

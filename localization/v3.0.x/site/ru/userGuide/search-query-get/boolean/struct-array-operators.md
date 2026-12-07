@@ -31,10 +31,10 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">element_filter</code></td><td>Соответствие Элементы Struct, удовлетворяющие скалярному предикату.</td><td>При поиске на уровне элементов совпадения могут включать смещения элементов. При запросе на уровне строк или фильтрованном поиске форма результата зависит от API и полей вывода.</td></tr>
 <tr><td><code translate="no">MATCH_*</code></td><td>Выбор сущностей по количеству элементов Struct, удовлетворяющих скалярному предикату.</td><td>Фильтрация на уровне строк. Эти операторы сами по себе не возвращают смещения элементов.</td></tr>
-<tr><td>Предикаты пути на уровне строк</td><td>Проверка положения одного элемента, подсчёт элементов Struct или проверка значений подполей по элементам без предиката « <code translate="no">$[...]</code> ».</td><td>Фильтрация на уровне строк. Эти предикаты не возвращают смещения элементов.</td></tr>
+<tr><td>Предикаты пути на уровне строк</td><td>Проверка положения одного элемента, подсчёт элементов Struct или проверка значений подполей по всем элементам без предиката « <code translate="no">$[...]</code> ».</td><td>Фильтрация на уровне строк. Эти предикаты не возвращают смещения элементов.</td></tr>
 </tbody>
 </table>
-<p>Используйте скалярные подполя и массивные подполя в Milvus 3.0.6 и более поздних версиях в операторах StructArray. Векторные подполя используются в векторных путях поиска и не являются входными данными для скалярных предикатов.</p>
+<p>Используйте скалярные подполя и массивные подполя в Milvus 3.0.6 и более поздних версиях в операторах StructArray. Векторные подполя используются векторными путями поиска и не являются входными данными для скалярных предикатов.</p>
 <h2 id="When-to-use-which-operator" class="common-anchor-header">Когда использовать тот или иной оператор<button data-href="#When-to-use-which-operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -62,7 +62,7 @@ summary: >-
 <tr><td>Возвращать только сущности, у которых все элементы Struct удовлетворяют предикату.</td><td><code translate="no">MATCH_ALL</code></td></tr>
 <tr><td>Возвращать только сущности, в которых не менее, не более или ровно <code translate="no">N</code> элементов Struct удовлетворяют предикату.</td><td><code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code> или <code translate="no">MATCH_EXACT</code></td></tr>
 <tr><td>Проверить элемент Struct в определенной позиции, например, в первом фрагменте.</td><td>Позиционный путь, например <code translate="no">chunks[0][section]</code></td></tr>
-<tr><td>Фильтрация по количеству элементов Struct в сущности.</td><td><code translate="no">array_length(chunks)</code></td></tr>
+<tr><td>Фильтрация по количеству элементов Struct в объекте.</td><td><code translate="no">array_length(chunks)</code></td></tr>
 <tr><td>Проверить, содержит ли какой-либо элемент структуры значение подполя, без объединения условий для одного и того же элемента.</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code> или <code translate="no">array_contains_all</code> по пути к подполю, например <code translate="no">chunks[section]</code></td></tr>
 </tbody>
 </table>
@@ -81,7 +81,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В приведенных ниже примерах частичных сущностей показаны только поля <code translate="no">chunks</code> <strong>сущностей A</strong> и <strong>B</strong>. Они не являются полными данными вставки.</p>
+    </button></h2><p>В приведенных ниже примерах частичных сущностей показаны только поля <code translate="no">chunks</code> <strong>сущностей A</strong> и <strong>B</strong>. Они не являются полными наборами данных для вставки.</p>
 <p><strong>Сущность A</strong>:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;chunks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
@@ -145,15 +145,15 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Используйте <code translate="no">element_filter(structArrayField, predicate)</code> для сопоставления элементов Struct в поле StructArray.</p>
-<p>Внутри предиката используйте <code translate="no">$[subfield]</code> для ссылки на скалярное подполе текущего элемента Struct.</p>
+<p>Внутри предиката используйте « <code translate="no">$[subfield]</code> » для ссылки на скалярное подполе текущего элемента Struct.</p>
 <pre><code translate="no" class="language-text">element_filter(chunks, $[section] == &quot;index&quot;)
 <button class="copy-code-btn"></button></code></pre>
 <p>Соответствуют как сущность A, так и сущность B: у всех семи показанных элементов для параметра « <code translate="no">section</code> » установлено значение « <code translate="no">&quot;index&quot;</code> ».</p>
-<p>Когда внутри предиката используется несколько условий, все ссылки <code translate="no">$[subfield]</code> относятся к одному и тому же элементу Struct:</p>
+<p>Если внутри предиката используется несколько условий, все ссылки <code translate="no">$[subfield]</code> относятся к одному и тому же элементу Struct:</p>
 <pre><code translate="no" class="language-text">element_filter(chunks, $[section] == &quot;index&quot; &amp;&amp; $[quality_score] &gt; 0.9)
 <button class="copy-code-btn"></button></code></pre>
 <p>Соответствует только сущность B: все три её элемента удовлетворяют обоим условиям.</p>
-<p>При сочетании предиката на уровне сущности с <code translate="no">element_filter</code> необходимо разместить <code translate="no">element_filter</code> в конце выражения:</p>
+<p>При объединении предиката на уровне сущности с ` <code translate="no">element_filter</code>` поместите ` <code translate="no">element_filter</code> ` в конец выражения:</p>
 <pre><code translate="no" class="language-text"># Correct
 category == &quot;index&quot; &amp;&amp; element_filter(chunks, $[quality_score] &gt; 0.9)
 
@@ -210,7 +210,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[section] == &quot;index&quot;)
 <button class="copy-code-btn"></button></code></pre>
 <p>Соответствуют как сущность A, так и сущность B, поскольку каждая из них имеет по крайней мере один элемент, для которого <code translate="no">section</code> установлено в <code translate="no">&quot;index&quot;</code>.</p>
-<p>Для пустого StructArray выражение <code translate="no">MATCH_ANY</code> возвращает <code translate="no">false</code>.</p>
+<p>Для пустого StructArray выражение <code translate="no">MATCH_ANY</code> возвращает значение <code translate="no">false</code>.</p>
 <h3 id="MATCHALL" class="common-anchor-header">MATCH_ALL<button data-href="#MATCHALL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -230,7 +230,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
 <pre><code translate="no" class="language-text">MATCH_ALL(chunks, $[has_code] == true)
 <button class="copy-code-btn"></button></code></pre>
 <p>И сущность A, и сущность B соответствуют условию, поскольку для каждого показанного элемента <code translate="no">has_code</code> установлено в <code translate="no">true</code>.</p>
-<p>Для пустого StructArray функция <code translate="no">MATCH_ALL</code> возвращает значение <code translate="no">true</code>.</p>
+<p>Для пустого StructArray выражение <code translate="no">MATCH_ALL</code> возвращает значение <code translate="no">true</code>.</p>
 <h3 id="MATCHLEAST" class="common-anchor-header">MATCH_LEAST<button data-href="#MATCHLEAST" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -249,7 +249,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
     </button></h3><p><code translate="no">MATCH_LEAST</code> возвращает значение <code translate="no">true</code>, если количество элементов, удовлетворяющих предикату, больше или равно <code translate="no">threshold</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_LEAST(chunks, $[quality_score] &gt; 0.9, threshold=2)
 <button class="copy-code-btn"></button></code></pre>
-<p>Соответствует только сущность B: у сущности A нет подходящих элементов, а у сущности B их три.</p>
+<p>Соответствует только объект B: у объекта A нет подходящих элементов, а у объекта B их три.</p>
 <p>Для <code translate="no">MATCH_LEAST</code> <code translate="no">threshold</code> должно быть положительным целым числом.</p>
 <h3 id="MATCHMOST" class="common-anchor-header">MATCH_MOST<button data-href="#MATCHMOST" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -289,7 +289,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
     </button></h3><p><code translate="no">MATCH_EXACT</code> возвращает значение <code translate="no">true</code>, если количество элементов, удовлетворяющих предикату, точно равно <code translate="no">threshold</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_EXACT(chunks, $[section] == &quot;filter&quot;, threshold=1)
 <button class="copy-code-btn"></button></code></pre>
-<p>Ни одна из сущностей не соответствует условию, поскольку ни в одной из них нет элемента, у которого <code translate="no">section</code> установлено в <code translate="no">&quot;filter&quot;</code>.</p>
+<p>Ни одна из сущностей не соответствует условию, поскольку ни в одной из них нет элемента, для которого <code translate="no">section</code> установлено в <code translate="no">&quot;filter&quot;</code>.</p>
 <p>Для <code translate="no">MATCH_EXACT</code> значение <code translate="no">threshold</code> может быть равно нулю или положительному целому числу.</p>
 <h2 id="Row-level-predicates-on-StructArray-paths" class="common-anchor-header">Предикаты на уровне строк для путей StructArray<button data-href="#Row-level-predicates-on-StructArray-paths" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -356,7 +356,7 @@ chunks[0][page] in [1, 2, 3]
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">Доступ к подполям массива по позиции<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Начиная с Milvus 3.0.6, позиционный путь также может ссылаться на скалярное подполе <code translate="no">ARRAY</code>. <code translate="no">chunks[0][tags]</code> — это внутренний массив первого элемента Struct. Он поддерживает <code translate="no">==</code> и <code translate="no">!=</code> с массивным литералом, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> и <code translate="no">array_length</code>. Операторы сравнения, <code translate="no">in</code>, <code translate="no">like</code>, а также арифметические операции над ним отклоняются.</p>
+    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">Доступ к подполям массива по позиции<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Начиная с Milvus 3.0.6, позиционный путь также может ссылаться на скалярное подполе <code translate="no">ARRAY</code>. <code translate="no">chunks[0][tags]</code> — это внутренний массив первого элемента Struct. Он поддерживает <code translate="no">==</code> и <code translate="no">!=</code> с массивным литералом, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> и <code translate="no">array_length</code>. Операторы сравнения, <code translate="no">in</code>, <code translate="no">like</code>, а также арифметические операции над ним не допускаются.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># The first chunk is tagged &quot;tuning&quot;.</span>
 array_contains(chunks[<span class="hljs-number">0</span>][tags], <span class="hljs-string">&quot;tuning&quot;</span>)
 
@@ -366,19 +366,19 @@ chunks[<span class="hljs-number">0</span>][tags] == [<span class="hljs-string">&
 <span class="hljs-comment"># The first chunk has at least two tags.</span>
 array_length(chunks[<span class="hljs-number">0</span>][tags]) &gt;= <span class="hljs-number">2</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">array_contains*</code>, <code translate="no">==</code> и <code translate="no">!=</code> по всему пути подполя массива, например <code translate="no">array_contains(chunks[tags], &quot;tuning&quot;)</code>, отклоняются, поскольку этот путь содержит один внутренний массив на каждый элемент Struct. Вместо этого используйте <code translate="no">MATCH_ANY(chunks, array_contains($[tags], &quot;tuning&quot;))</code>.</p>
-<h4 id="Count-Struct-elements" class="common-anchor-header">Подсчёт элементов Struct</h4><p>Используйте <code translate="no">array_length(structArrayField)</code> для фильтрации по количеству элементов Struct в сущности. <code translate="no">array_length</code> в пути к подполю, например <code translate="no">array_length(chunks[section])</code>, возвращает то же количество, поскольку каждое подполе содержит одно значение на каждый элемент Struct.</p>
+<p><code translate="no">array_contains*</code>, <code translate="no">==</code> и <code translate="no">!=</code> на пути подполя массива в целом, например <code translate="no">array_contains(chunks[tags], &quot;tuning&quot;)</code>, отклоняются, поскольку этот путь содержит один внутренний массив на каждый элемент Struct. Вместо этого используйте <code translate="no">MATCH_ANY(chunks, array_contains($[tags], &quot;tuning&quot;))</code>.</p>
+<h4 id="Count-Struct-elements" class="common-anchor-header">Подсчёт элементов Struct</h4><p>Используйте <code translate="no">array_length(structArrayField)</code> для фильтрации по количеству элементов Struct в сущности. <code translate="no">array_length</code> в пути подполя, например <code translate="no">array_length(chunks[section])</code>, возвращает то же количество, поскольку каждое подполе содержит одно значение на каждый элемент Struct.</p>
 <pre><code translate="no" class="language-text"># Articles with at least three chunks.
 array_length(chunks) &gt;= 3
 
 # Articles with exactly one chunk.
 array_length(chunks) == 1
 <button class="copy-code-btn"></button></code></pre>
-<p>Предикаты подсчёта родительского поля соответствуют обеим сущностям для <code translate="no">&gt;= 3</code> и ни одной из них для <code translate="no">== 1</code>. Вы также можете подсчитывать значения по пути к подполю:</p>
+<p>Предикаты подсчёта родительского поля соответствуют обеим сущностям для <code translate="no">&gt;= 3</code> и ни одной для <code translate="no">== 1</code>. Вы также можете подсчитывать значения по пути подполя:</p>
 <pre><code translate="no" class="language-text">ARRAY_LENGTH(chunks[quality_score]) == 3
 <button class="copy-code-btn"></button></code></pre>
 <p>Соответствует только сущность B, поскольку её подполе <code translate="no">quality_score</code> содержит три значения.</p>
-<h4 id="Test-subfield-values-across-elements" class="common-anchor-header">Проверка значений подполей по всем элементам</h4><p>Например, проверьте, равен ли какой-либо показатель качества значению « <code translate="no">0.74</code> »:</p>
+<h4 id="Test-subfield-values-across-elements" class="common-anchor-header">Проверка значений подполей по всем элементам</h4><p>Например, проверьте, равен ли какой-либо показатель качества значению <code translate="no">0.74</code>:</p>
 <pre><code translate="no" class="language-text">ARRAY_CONTAINS(chunks[quality_score], 0.74)
 <button class="copy-code-btn"></button></code></pre>
 <p>Соответствует только сущность A.</p>
@@ -394,7 +394,7 @@ array_contains_any(chunks[section], [&quot;index&quot;, &quot;search&quot;])
 array_contains_all(chunks[section], [&quot;index&quot;, &quot;search&quot;])
 <button class="copy-code-btn"></button></code></pre>
 <p>Для приведённых в примере данных выражения <code translate="no">array_contains</code> и <code translate="no">array_contains_any</code> соответствуют обеим сущностям. Выражение <code translate="no">array_contains_all</code> не соответствует ни одной из них, поскольку ни одна из сущностей не содержит раздела <code translate="no">&quot;search&quot;</code>. Эти примеры не демонстрируют условия, выполняемые разными элементами по разным подполям.</p>
-<p><code translate="no">array_contains(chunks[section], &quot;index&quot;)</code> выбирает те же сущности, что и <code translate="no">MATCH_ANY(chunks, $[section] == &quot;index&quot;)</code>. Используйте <code translate="no">MATCH_*</code> или <code translate="no">element_filter</code>, когда для одного и того же элемента Struct должны выполняться несколько условий, поскольку предикаты <code translate="no">$[...]</code> вычисляются для каждого элемента отдельно.</p>
+<p><code translate="no">array_contains(chunks[section], &quot;index&quot;)</code> выбирает те же сущности, что и <code translate="no">MATCH_ANY(chunks, $[section] == &quot;index&quot;)</code>. Используйте <code translate="no">MATCH_*</code> или <code translate="no">element_filter</code>, когда для одного и того же элемента Struct должны выполняться несколько условий, поскольку предикаты <code translate="no">$[...]</code> оцениваются для каждого элемента отдельно.</p>
 <h3 id="Test-whether-a-nullable-StructArray-field-is-null" class="common-anchor-header">Проверка, является ли поле StructArray, допускающее значение null, равным null<button data-href="#Test-whether-a-nullable-StructArray-field-is-null" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -417,7 +417,7 @@ chunks is null
 # Entities that have a chunks value.
 chunks is not null
 <button class="copy-code-btn"></button></code></pre>
-<p>Информацию о применимости см. в разделе <a href="/docs/ru/structarray-limits.md#Nullable-and-dynamic-schema-limits">«Ограничения для нулевых и динамических схем</a>». Сущность A и сущность B имеют значения StructArray, не допускающие значения NULL.</p>
+<p>Информацию о применимости см. в разделе <a href="/docs/ru/structarray-limits.md#Nullable-and-dynamic-schema-limits">«Ограничения для допустимых значений null и динамических схем</a>». Сущность A и сущность B имеют значения StructArray, не допускающие значения NULL.</p>
 <h2 id="Supported-predicates" class="common-anchor-header">Поддерживаемые предикаты<button data-href="#Supported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -448,7 +448,7 @@ chunks is not null
 <tr><td>Подполя векторного типа</td><td>Не поддерживаются в качестве входных данных для скалярных предикатов <code translate="no">$[...]</code>, за исключением <code translate="no">$[emb] is null</code> и <code translate="no">$[emb] is not null</code> для векторного подполя, допускающего значение null, в Milvus 3.0.6 и более поздних версиях. Вместо этого используйте векторные подполя посредством поиска по EmbeddingList или векторного поиска на уровне элементов.</td></tr>
 </tbody>
 </table>
-<p>Логические операторы, такие как <code translate="no">&amp;&amp;</code>, <code translate="no">||</code> и <code translate="no">!</code>, применяются к выражениям предикатов. Например, вместо <code translate="no">!$[has_code]</code> следует написать <code translate="no">!($[has_code] == true)</code>.</p>
+<p>Логические операторы, такие как <code translate="no">&amp;&amp;</code>, <code translate="no">||</code> и <code translate="no">!</code>, применяются к выражениям предикатов. Например, напишите <code translate="no">!($[has_code] == true)</code> вместо <code translate="no">!$[has_code]</code>.</p>
 <h2 id="Null-values-in-element-level-predicates" class="common-anchor-header">Нулевые значения в предикатах на уровне элементов<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span><button data-href="#Null-values-in-element-level-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -468,9 +468,9 @@ chunks is not null
 <ul>
 <li><p>Сравнение, выражение типа « <code translate="no">in</code> », « <code translate="no">like</code> » или арифметический предикат, применяемый к нулевому значению подполя, возвращает значение «неизвестно», а не «ложно». Выражения « <code translate="no">&amp;&amp;</code> », « <code translate="no">\|\|</code> » и « <code translate="no">!</code> » распространяют неизвестные результаты, поэтому выражение « <code translate="no">!($[lang] == &quot;en&quot;)</code> » по-прежнему возвращает значение «неизвестно», если выражение « <code translate="no">$[lang]</code> » равно нулю.</p></li>
 <li><p><code translate="no">element_filter</code> сохраняет только элементы Struct, предикат которых истинный. Неизвестные элементы не сопоставляются.</p></li>
-<li><p><code translate="no">MATCH_*</code> считает неизвестный элемент пропуском. <code translate="no">MATCH_ALL</code> равно false, если какой-либо элемент неизвестен, в то время как пустой StructArray по-прежнему удовлетворяет условию <code translate="no">MATCH_ALL</code>.</p></li>
+<li><p><code translate="no">MATCH_*</code> считает неизвестный элемент пропуском. <code translate="no">MATCH_ALL</code> возвращает false, если какой-либо элемент неизвестен, в то время как пустой StructArray по-прежнему удовлетворяет условию <code translate="no">MATCH_ALL</code>.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> и <code translate="no">$[subfield] is not null</code> всегда имеют значение true или false. Они определяют валидность текущего элемента, поэтому <code translate="no">$[lang] is null</code> точно сопоставляет элементы, значение <code translate="no">lang</code> которых равно null.</p></li>
-<li><p>В случае подполя массива функция <code translate="no">array_contains*</code> при использовании <code translate="no">$[tags]</code> пропускает внутренние значения null и никогда не сопоставляет внутренний массив с нулевым значением, функция <code translate="no">array_length($[tags])</code> учитывает внутренние значения null, а функция <code translate="no">$[tags] is null</code> возвращает true только для внутреннего массива с нулевым значением.</p></li>
+<li><p>В случае подполя массива выражение <code translate="no">array_contains*</code> при <code translate="no">$[tags]</code> пропускает внутренние значения null и никогда не сопоставляется с внутренним массивом, значением null; выражение <code translate="no">array_length($[tags])</code> учитывает внутренние значения null, а выражение <code translate="no">$[tags] is null</code> имеет значение true только для внутреннего массива, значением null.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Chunks whose language is unknown.</span>
 element_filter(chunks, $[lang] <span class="hljs-keyword">is</span> null)
@@ -481,7 +481,7 @@ MATCH_ALL(chunks, $[lang] <span class="hljs-keyword">is</span> <span class="hljs
 <span class="hljs-comment"># Entities with at least one chunk tagged &quot;tuning&quot;.</span>
 MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning&quot;</span>))
 <button class="copy-code-btn"></button></code></pre>
-<p>Позиционные пути на уровне строк следуют тому же правилу: <code translate="no">chunks[0][lang] == &quot;en&quot;</code> имеет неизвестное значение, если значение <code translate="no">lang</code> первого элемента равно null, если у сущности нет элемента в этой позиции или если поле StructArray равно null, поэтому сущность не соответствует.</p>
+<p>Позиционные пути на уровне строк следуют тому же правилу: <code translate="no">chunks[0][lang] == &quot;en&quot;</code> является неизвестным, если значение <code translate="no">lang</code> первого элемента равно null, если у сущности нет элемента в этой позиции или если поле StructArray равно null, поэтому сущность не соответствует.</p>
 <h3 id="Find-entities-with-missing-vectors-in-StructArray-elements" class="common-anchor-header">Поиск сущностей с отсутствующими векторами в элементах StructArray<button data-href="#Find-entities-with-missing-vectors-in-StructArray-elements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -498,7 +498,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
         ></path>
       </svg>
     </button></h3><p>Предположим, что каждый продукт хранит фрагменты своего описания в поле StructArray с именем <code translate="no">chunks</code>. Каждый фрагмент имеет подполе вектора с именем <code translate="no">embedding</code>, которое допускает значение NULL, если вектор отсутствует. У продукта A есть два фрагмента, и в одном из них отсутствует вектор. Оба фрагмента для продукта B имеют векторы.</p>
-<p>Информацию о настройке схемы см. в разделе <a href="/docs/ru/create-structarray-field.md#Allow-null-values-in-Struct-elements">«Разрешить нулевые значения в элементах Struct</a>».</p>
+<p>Информацию о настройке схемы см. в разделе <a href="/docs/ru/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">«Разрешить нулевые значения в элементах Struct</a>».</p>
 <p>Чтобы найти продукты, у которых хотя бы в одном фрагменте отсутствует вектор, передайте этот фильтр в <code translate="no">query()</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
@@ -522,7 +522,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <ul>
 <li><p>Функции сопоставления текста, такие как ` <code translate="no">text_match(field, &quot;...&quot;)</code> ` или ` <code translate="no">phrase_match(field, &quot;...&quot;)</code>`.</p></li>
 <li><p>Синтаксис JSON-путей, оператор ` <code translate="no">exists</code> ` над JSON-путями или функции JSON, такие как ` <code translate="no">json_contains</code>`, ` <code translate="no">json_contains_all</code>` или ` <code translate="no">json_contains_any</code>`.</p></li>
-<li><p>Функции контейнера массивов, такие как <code translate="no">array_contains</code>, <code translate="no">array_contains_all</code>, <code translate="no">array_contains_any</code> или <code translate="no">array_length</code>, применительно к <code translate="no">$[subfield]</code> скалярного подполя. Вместо этого используйте эти функции с путем к подполю, например <code translate="no">chunks[section]</code>, в предикате на уровне строк. Начиная с Milvus 3.0.6, они поддерживаются при <code translate="no">$[tags]</code> для скалярных подполей <code translate="no">ARRAY</code>.</p></li>
+<li><p>Функции контейнера массивов, такие как <code translate="no">array_contains</code>, <code translate="no">array_contains_all</code>, <code translate="no">array_contains_any</code> или <code translate="no">array_length</code>, применительно к <code translate="no">$[subfield]</code> скалярного подполя. Вместо этого используйте эти функции на пути к подполю, например <code translate="no">chunks[section]</code>, в предикате на уровне строк. Начиная с Milvus 3.0.6, они поддерживаются при <code translate="no">$[tags]</code> для скалярных подполей <code translate="no">ARRAY</code>.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> или <code translate="no">$[subfield] is not null</code> до версии Milvus 3.0.6.</p></li>
 </ul>
 <ul>
@@ -531,7 +531,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <li><p>Выражения с временными метками tz.</p></li>
 <li><p><code translate="no">random_sample(...)</code>.</p></li>
 <li><p>Векторные предикаты на уровне полей.</p></li>
-<li><p>Вызовы общих функций фильтрации, за исключением случаев, когда конкретная сигнатура функции и путь выполнения явно поддерживают предикаты на уровне элементов StructArray.</p></li>
+<li><p>Вызовы общих функций фильтрации, если только конкретная сигнатура функции и путь выполнения явно не поддерживают предикаты на уровне элементов StructArray.</p></li>
 </ul>
 <h2 id="Syntax-rules" class="common-anchor-header">Правила синтаксиса<button data-href="#Syntax-rules" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -563,7 +563,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <ul>
 <li><p>Не используйте индексацию в подполе массива. <code translate="no">$[tags][0]</code> и <code translate="no">chunks[0][tags][0]</code> не поддерживаются.</p></li>
 <li><p><code translate="no">MATCH_ANY</code> при применении к пустому StructArray возвращает <code translate="no">false</code>.</p></li>
-<li><p><code translate="no">MATCH_ALL</code> При применении к пустому StructArray возвращается <code translate="no">true</code>.</p></li>
+<li><p><code translate="no">MATCH_ALL</code> при применении к пустому StructArray возвращает <code translate="no">true</code>.</p></li>
 </ul>
 <h2 id="See-also" class="common-anchor-header">См. также<button data-href="#See-also" class="anchor-icon" translate="no">
       <svg translate="no"

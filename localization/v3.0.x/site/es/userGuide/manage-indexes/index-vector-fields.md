@@ -40,8 +40,8 @@ title: Campos vectoriales indexados
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Aprovechando los metadatos almacenados en un archivo de índice, Milvus organiza sus datos en una estructura especializada, lo que facilita la rápida recuperación de la información solicitada durante las búsquedas o consultas.</p>
-<p>Milvus ofrece varios tipos de índices y métricas para ordenar los valores de los campos y realizar búsquedas de similitud de forma eficiente. La siguiente tabla enumera los tipos de índices y métricas compatibles con los distintos tipos de campos vectoriales. Actualmente, Milvus admite varios tipos de datos vectoriales, entre los que se incluyen las representaciones de punto flotante (a menudo denominadas vectores de punto flotante o vectores densos), las representaciones binarias (también denominadas vectores binarios) y las representaciones dispersas (también denominadas vectores dispersos). Para obtener más detalles, consulta <a href="/docs/es/index.md">«Índice en memoria</a> y <a href="/docs/es/metric.md">métricas de similitud</a>».</p>
+    </button></h2><p>Aprovechando los metadatos almacenados en un archivo de índice, Milvus organiza sus datos en una estructura especializada, lo que facilita la recuperación rápida de la información solicitada durante las búsquedas o consultas.</p>
+<p>Milvus ofrece varios tipos de índices y métricas para ordenar los valores de los campos y realizar búsquedas de similitud de forma eficiente. En la siguiente tabla se enumeran los tipos de índices y métricas compatibles con los distintos tipos de campos vectoriales. Actualmente, Milvus admite varios tipos de datos vectoriales, entre los que se incluyen las representaciones de punto flotante (a menudo denominadas vectores de punto flotante o vectores densos), las representaciones binarias (también denominadas vectores binarios) y las representaciones dispersas (también denominadas vectores dispersos). Para obtener más detalles, consulta <a href="/docs/es/index.md">«Índice en memoria</a> y <a href="/docs/es/metric.md">métricas de similitud</a>».</p>
 <div class="filter">
  <a href="#floating">Incrustaciones de punto flotante</a>
  <a href="#binary"> Incrustaciones binarias</a>
@@ -101,7 +101,7 @@ title: Campos vectoriales indexados
 </tbody>
 </table>
 <div class="alert note">
-<p>A partir de Milvus 2.5.4, « <code translate="no">SPARSE_WAND</code> » queda obsoleto. En su lugar, se recomienda utilizar « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> » para obtener la misma funcionalidad y mantener la compatibilidad. Para obtener más información, consulta <a href="/docs/es/sparse_vector.md#Set-index-params-for-vector-field">«Vector disperso</a>».</p>
+<p>A partir de Milvus 2.5.4, « <code translate="no">SPARSE_WAND</code> » ha quedado obsoleto. En su lugar, se recomienda utilizar « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> » para obtener la misma funcionalidad y mantener la compatibilidad. Para obtener más información, consulta <a href="/docs/es/sparse_vector.md#Set-Index-Parameters">«Vector disperso</a>».</p>
 </div>
 </div>
 <p>Se recomienda crear índices tanto para el campo vectorial como para los campos escalares a los que se accede con frecuencia.</p>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Controla cómo se crea el índice en relación con la solicitud del cliente. Valores válidos:<br><ul><li><code translate="no">True</code> (por defecto): El cliente espera hasta que el índice se haya creado por completo antes de responder. Esto significa que no recibirás una respuesta hasta que el proceso haya finalizado.</li><li><code translate="no">False</code>: El cliente responde inmediatamente tras recibir la solicitud y el índice se crea en segundo plano. Para saber si la creación del índice ha finalizado, utiliza el método <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Controla cómo se crea el índice en relación con la solicitud del cliente. Valores válidos:<br><ul><li><code translate="no">True</code> (por defecto): El cliente espera hasta que el índice se haya construido por completo antes de responder. Esto significa que no recibirás una respuesta hasta que el proceso haya finalizado.</li><li><code translate="no">False</code>: El cliente devuelve una respuesta inmediatamente después de recibir la solicitud y el índice se crea en segundo plano. Para saber si la creación del índice ha finalizado, utiliza el método <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>

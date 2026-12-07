@@ -5,7 +5,7 @@ summary: >-
   Функция выделения в Milvus помечает совпадающие термины в текстовых полях,
   обозначая их настраиваемыми тегами. Выделение помогает объяснить, почему
   документ соответствует запросу, повышает читаемость результатов и обеспечивает
-  расширенные возможности отображения в поисковых системах и приложениях RAG.
+  расширенные возможности отображения в приложениях для поиска и RAG.
 beta: Milvus 2.6.8+
 ---
 <h1 id="Text-Highlighter" class="common-anchor-header">Text Highlighter<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.8+</span><button data-href="#Text-Highlighter" class="anchor-icon" translate="no">

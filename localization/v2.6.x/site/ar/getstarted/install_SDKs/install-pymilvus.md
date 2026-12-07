@@ -61,7 +61,7 @@ title: تثبيت حزمة أدوات تطوير البرامج (SDK) لـ Milvu
 <div class="alert note">
 يُنصح بتثبيت إصدار PyMilvus الذي يتوافق مع إصدار خادم Milvus الذي قمت بتثبيته. لمزيد من المعلومات، راجع <a href="/docs/ar/v2.6.x/release_notes.md">ملاحظات الإصدار</a>.
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">17</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">التحقق من التثبيت<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -104,7 +104,7 @@ title: تثبيت حزمة أدوات تطوير البرامج (SDK) لـ Milvu
 <li><a href="/docs/ar/v2.6.x/manage-partitions.md">إدارة الأقسام</a></li>
 <li><a href="/docs/ar/v2.6.x/insert-update-delete.md">الإدراج والتحديث والحذف</a></li>
 <li><a href="/docs/ar/v2.6.x/single-vector-search.md">البحث عن متجه واحد</a></li>
-<li><a href="/docs/ar/v2.6.x/multi-vector-search.md">البحث الهجين</a></li>
+<li><a href="/docs/ar/v2.6.x/multi-vector-search.md">البحث المختلط</a></li>
 </ul></li>
 <li><p>استكشاف <a href="/api-reference/pymilvus/v2.6.x/About.md">مرجع واجهة برمجة تطبيقات PyMilvus</a></p></li>
 </ul>

@@ -28,7 +28,7 @@ beta: Milvus 2.6.4+
 <ul>
 <li><p>الخدمة القائمة على الموقع (LBS): «البحث عن نقاط الاهتمام (POI) المشابهة <strong>داخل</strong> هذا الحي»</p></li>
 <li><p>البحث متعدد الوسائط: «استرجاع الصور المشابهة <strong>في نطاق 1 كيلومتر</strong> من هذه النقطة»</p></li>
-<li><p>الخرائط واللوجستيات: «الأصول <strong>الموجودة داخل</strong> منطقة ما» أو «المسارات <strong>التي تتقاطع مع</strong> مسار معين»</p></li>
+<li><p>الخرائط واللوجستيات: «الأصول <strong>الموجودة داخل</strong> منطقة ما» أو «المسارات <strong>التي تتقاطع مع</strong> مسار ما»</p></li>
 </ul>
 <div class="alert note">
 <p>لاستخدام حقل GEOMETRY، قم بترقية SDK الخاص بك إلى أحدث إصدار.</p>
@@ -48,7 +48,7 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>حقل GEOMETRY هو نوع بيانات محدد في المخطط (<code translate="no">DataType.GEOMETRY</code>) في Milvus يخزن البيانات الهندسية. عند العمل مع حقول الهندسة، تتفاعل مع البيانات باستخدام تنسيق <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">Well-Known Text (WKT)</a> ، وهو تمثيل يمكن قراءته بواسطة الإنسان ويُستخدم لإدخال البيانات والاستعلام عنها. داخليًّا، يقوم Milvus بتحويل WKT إلى <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a> من أجل التخزين والمعالجة بكفاءة، ولكنك لست بحاجة إلى التعامل مع WKB مباشرةً.</p>
+    </button></h2><p>حقل GEOMETRY هو نوع بيانات محدد في المخطط (<code translate="no">DataType.GEOMETRY</code>) في Milvus يخزن البيانات الهندسية. عند العمل مع حقول الهندسة، تتفاعل مع البيانات باستخدام تنسيق <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">Well-Known Text (WKT)</a> ، وهو تمثيل يمكن قراءته بواسطة الإنسان ويُستخدم لإدخال البيانات والاستعلام عنها. داخليًّا، يقوم Milvus بتحويل WKT إلى <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a> من أجل التخزين والمعالجة بكفاءة، لكنك لست بحاجة إلى التعامل مع WKB مباشرةً.</p>
 <p>يدعم نوع البيانات <code translate="no">GEOMETRY</code> الكائنات الهندسية التالية:</p>
 <ul>
 <li><p><strong>POINT</strong>: <code translate="no">POINT (x y)</code> ؛ على سبيل المثال، <code translate="no">POINT (13.403683 52.520711)</code> حيث <code translate="no">x</code> = خط الطول و <code translate="no">y</code> = خط العرض</p></li>
@@ -90,42 +90,62 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لاستخدام حقل <code translate="no">GEOMETRY</code> ، قم بتعريفه صراحةً في مخطط المجموعة عند إنشاء المجموعة. يوضح المثال التالي كيفية إنشاء مجموعة تحتوي على حقل <code translate="no">geo</code> من النوع <code translate="no">DataType.GEOMETRY</code>.</p>
+    </button></h3><p>لاستخدام حقل <code translate="no">GEOMETRY</code> ، قم بتعريفه صراحةً في مخطط المجموعة الخاص بك عند إنشاء المجموعة. يوضح المثال التالي كيفية إنشاء مجموعة تحتوي على حقل <code translate="no">geo</code> من النوع <code translate="no">DataType.GEOMETRY</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
-<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
 dim = <span class="hljs-number">8</span>
 collection_name = <span class="hljs-string">&quot;geo_collection&quot;</span>
-milvus_client = MilvusClient(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
+client = MilvusClient(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
 
 <span class="hljs-comment"># Create schema with a GEOMETRY field</span>
-schema = milvus_client.create_schema(enable_dynamic_field=<span class="hljs-literal">True</span>)
+schema = client.create_schema(enable_dynamic_field=<span class="hljs-literal">True</span>)
 schema.add_field(<span class="hljs-string">&quot;id&quot;</span>, DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
 schema.add_field(<span class="hljs-string">&quot;embeddings&quot;</span>, DataType.FLOAT_VECTOR, dim=dim)
 <span class="highlighted-wrapper-line">schema.add_field(<span class="hljs-string">&quot;geo&quot;</span>, DataType.GEOMETRY, nullable=<span class="hljs-literal">True</span>)</span>
 schema.add_field(<span class="hljs-string">&quot;name&quot;</span>, DataType.VARCHAR, max_length=<span class="hljs-number">128</span>)
 
-milvus_client.create_collection(collection_name, schema=schema, consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>)
+client.create_collection(collection_name, schema=schema, consistency_level=<span class="hljs-string">&quot;Strong&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
 <span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
+<span class="hljs-keyword">import</span> io.milvus.v2.common.ConsistencyLevel;
 <span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.CreateCollectionReq;
+<span class="hljs-keyword">import</span> com.google.gson.Gson;
+<span class="hljs-keyword">import</span> com.google.gson.JsonObject;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.InsertReq;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
+<span class="hljs-keyword">import</span> java.util.Arrays;
+<span class="hljs-keyword">import</span> java.util.List;
+<span class="hljs-keyword">import</span> io.milvus.v2.common.IndexParam;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.LoadCollectionReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.index.request.CreateIndexReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.QueryReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.QueryResp;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.SearchReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.data.FloatVec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.SearchResp;
+<span class="hljs-keyword">import</span> java.util.Collections;
 
-<span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">String</span> <span class="hljs-variable">COLLECTION_NAME</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;geo_collection&quot;</span>;
-<span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">Integer</span> <span class="hljs-variable">DIM</span> <span class="hljs-operator">=</span> <span class="hljs-number">128</span>;
+<span class="hljs-type">String</span> <span class="hljs-variable">COLLECTION_NAME</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;geo_collection&quot;</span>;
+<span class="hljs-type">int</span> <span class="hljs-variable">DIM</span> <span class="hljs-operator">=</span> <span class="hljs-number">8</span>;
 
 <span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(ConnectConfig.builder()
         .uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
         .token(<span class="hljs-string">&quot;root:Milvus&quot;</span>)
         .build());
-        
+
 CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class="hljs-variable">collectionSchema</span> <span class="hljs-operator">=</span> CreateCollectionReq.CollectionSchema.builder()
         .enableDynamicField(<span class="hljs-literal">true</span>)
         .build();
@@ -149,87 +169,196 @@ collectionSchema.addField(AddFieldReq.builder()
         .dataType(DataType.VarChar)
         .maxLength(<span class="hljs-number">128</span>)
         .build());
-        
+
 <span class="hljs-type">CreateCollectionReq</span> <span class="hljs-variable">requestCreate</span> <span class="hljs-operator">=</span> CreateCollectionReq.builder()
         .collectionName(COLLECTION_NAME)
         .collectionSchema(collectionSchema)
+        .consistencyLevel(ConsistencyLevel.STRONG)
         .build();
 client.createCollection(requestCreate);
-
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">MilvusClient</span>, <span class="hljs-title class_">DataType</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@zilliz/milvus2-sdk-node&#x27;</span>;
-
-<span class="hljs-keyword">const</span> milvusClient = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>(<span class="hljs-string">&#x27;http://localhost:19530&#x27;</span>);
-<span class="hljs-keyword">const</span> schema = [
-  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;id&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int64</span>, <span class="hljs-attr">is_primary_key</span>: <span class="hljs-literal">true</span> },
-  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;embeddings&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">FloatVector</span>, <span class="hljs-attr">dim</span>: <span class="hljs-number">8</span> },
-<span class="highlighted-wrapper-line">  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;geo&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Geometry</span>, <span class="hljs-attr">is_nullable</span>: <span class="hljs-literal">true</span> },</span>
-  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>, <span class="hljs-attr">max_length</span>: <span class="hljs-number">128</span> },
-];
-
-<span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">createCollection</span>({
-  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
-  <span class="hljs-attr">fields</span>: schema,
-  <span class="hljs-attr">consistency_level</span>: <span class="hljs-string">&#x27;Strong&#x27;</span>,
-});
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
-    <span class="hljs-string">&quot;fmt&quot;</span>
+    <span class="hljs-string">&quot;log&quot;</span>
 
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
 )
 
-ctx, cancel := context.WithCancel(context.Background())
-<span class="hljs-keyword">defer</span> cancel()
+ctx := context.Background()
 
-cli, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
-    Address: <span class="hljs-string">&quot;localhost:19530&quot;</span>,
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
 })
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    <span class="hljs-built_in">panic</span>(err)
+    log.Fatal(err)
 }
-<span class="hljs-keyword">defer</span> cli.Close(ctx)
+<span class="hljs-keyword">defer</span> client.Close(ctx)
 
-dim := <span class="hljs-type">int64</span>(<span class="hljs-number">8</span>)
-schema := entity.NewSchema().
-    WithName(<span class="hljs-string">&quot;geo_collection&quot;</span>).
-    WithDynamicFieldEnabled(<span class="hljs-literal">true</span>).
+collectionName := <span class="hljs-string">&quot;geo_collection&quot;</span>
+
+<span class="hljs-comment">// Create schema with a GEOMETRY field</span>
+schema := entity.NewSchema().WithDynamicFieldEnabled(<span class="hljs-literal">true</span>).
     WithField(entity.NewField().WithName(<span class="hljs-string">&quot;id&quot;</span>).WithDataType(entity.FieldTypeInt64).WithIsPrimaryKey(<span class="hljs-literal">true</span>)).
-    WithField(entity.NewField().WithName(<span class="hljs-string">&quot;embeddings&quot;</span>).WithDataType(entity.FieldTypeFloatVector).WithDim(dim)).
+    WithField(entity.NewField().WithName(<span class="hljs-string">&quot;embeddings&quot;</span>).WithDataType(entity.FieldTypeFloatVector).WithDim(<span class="hljs-number">8</span>)).
     WithField(entity.NewField().WithName(<span class="hljs-string">&quot;geo&quot;</span>).WithDataType(entity.FieldTypeGeometry).WithNullable(<span class="hljs-literal">true</span>)).
     WithField(entity.NewField().WithName(<span class="hljs-string">&quot;name&quot;</span>).WithDataType(entity.FieldTypeVarChar).WithMaxLength(<span class="hljs-number">128</span>))
 
-err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span class="hljs-string">&quot;geo_collection&quot;</span>, schema).
-    WithConsistencyLevel(entity.ClStrong))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(collectionName, schema).WithConsistencyLevel(entity.ClStrong))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    fmt.Println(err.Error())
-    <span class="hljs-keyword">return</span>
+    log.Fatal(err)
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
 
+<span class="hljs-keyword">let</span> <span class="hljs-variable">collection_name</span> = <span class="hljs-string">&quot;geo_collection&quot;</span>;
+
+<span class="hljs-comment">// Create schema with a GEOMETRY field</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">enable_dynamic_field</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;id&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Int64).<span class="hljs-title function_ invoke__">primary_key</span>(<span class="hljs-literal">true</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;embeddings&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::FloatVector).<span class="hljs-title function_ invoke__">dimension</span>(<span class="hljs-number">8</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;geo&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Geometry).<span class="hljs-title function_ invoke__">nullable</span>(<span class="hljs-literal">true</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;name&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar).<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">128</span>));
+
+client
+    .<span class="hljs-title function_ invoke__">create_collection</span>(
+        CreateCollectionRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">schema</span>(schema)
+            .<span class="hljs-title function_ invoke__">consistency_level</span>(ConsistencyLevel::Strong)
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+<span class="hljs-keyword">auto</span> client = milvus::MilvusClientV2::<span class="hljs-built_in">Create</span>();
+
+milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localhost:19530&quot;</span>};
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Connect</span>(connect_param);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+<span class="hljs-type">const</span> std::string collection_name = <span class="hljs-string">&quot;geo_collection&quot;</span>;
+milvus::CollectionSchemaPtr schema = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::CollectionSchema&gt;();
+schema-&gt;<span class="hljs-built_in">SetEnableDynamicField</span>(<span class="hljs-literal">true</span>);
+schema-&gt;<span class="hljs-built_in">AddField</span>({<span class="hljs-string">&quot;id&quot;</span>, milvus::DataType::INT64, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>});
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;embeddings&quot;</span>, milvus::DataType::FLOAT_VECTOR).<span class="hljs-built_in">WithDimension</span>(<span class="hljs-number">8</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;geo&quot;</span>, milvus::DataType::GEOMETRY).<span class="hljs-built_in">WithNullable</span>(<span class="hljs-literal">true</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;name&quot;</span>, milvus::DataType::VARCHAR).<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">128</span>));
+
+status = client-&gt;<span class="hljs-built_in">CreateCollection</span>(milvus::<span class="hljs-built_in">CreateCollectionRequest</span>()
+                                    .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                                    .<span class="hljs-built_in">WithCollectionSchema</span>(schema)
+                                    .<span class="hljs-built_in">WithConsistencyLevel</span>(milvus::ConsistencyLevel::STRONG));
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">MilvusClient</span>, <span class="hljs-title class_">DataType</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@zilliz/milvus2-sdk-node&#x27;</span>;
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>(<span class="hljs-string">&#x27;http://localhost:19530&#x27;</span>);
+<span class="hljs-keyword">const</span> schema = [
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;id&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int64</span>, <span class="hljs-attr">is_primary_key</span>: <span class="hljs-literal">true</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;embeddings&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">FloatVector</span>, <span class="hljs-attr">dim</span>: <span class="hljs-number">8</span> },
+<span class="highlighted-wrapper-line">  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;geo&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Geometry</span>, <span class="hljs-attr">nullable</span>: <span class="hljs-literal">true</span> },</span>
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>, <span class="hljs-attr">max_length</span>: <span class="hljs-number">128</span> },
+];
+
+<span class="hljs-keyword">await</span> client.<span class="hljs-title function_">createCollection</span>({
+  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
+  <span class="hljs-attr">fields</span>: schema,
+  <span class="hljs-attr">consistency_level</span>: <span class="hljs-string">&#x27;Strong&#x27;</span>,
+  <span class="hljs-attr">enableDynamicField</span>: <span class="hljs-literal">true</span>,
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Collection;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Dml;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Index;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Dql;
+
+<span class="hljs-keyword">const</span> <span class="hljs-built_in">string</span> COLLECTION_NAME = <span class="hljs-string">&quot;geo_collection&quot;</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-built_in">int</span> DIM = <span class="hljs-number">8</span>;
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">var</span> client = <span class="hljs-keyword">new</span> MilvusClientV2(<span class="hljs-keyword">new</span> ConnectConfig
+{
+    Uri = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    ApiKey = <span class="hljs-string">&quot;root:Milvus&quot;</span>
+});
+<span class="hljs-keyword">await</span> client.ConnectAsync();
+
+<span class="hljs-comment">// Create schema with a GEOMETRY field</span>
+<span class="hljs-keyword">var</span> schema = <span class="hljs-keyword">new</span> CollectionSchema
+{
+    EnableDynamicFields = <span class="hljs-literal">true</span>,
+    Fields =
+    {
+        <span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;id&quot;</span>, DataType.Int64, isPrimaryKey: <span class="hljs-literal">true</span>),
+        FieldSchema.CreateFloatVector(<span class="hljs-string">&quot;embeddings&quot;</span>, dimension: DIM),
+        <span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;geo&quot;</span>, DataType.Geometry) { Nullable = <span class="hljs-literal">true</span> },
+        FieldSchema.CreateVarchar(<span class="hljs-string">&quot;name&quot;</span>, maxLength: <span class="hljs-number">128</span>)
+    }
+};
+
+<span class="hljs-keyword">await</span> client.CreateCollectionAsync(<span class="hljs-keyword">new</span> CreateCollectionReq
+{
+    CollectionName = COLLECTION_NAME,
+    Schema = schema,
+    ConsistencyLevel = ConsistencyLevel.Strong
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># Configuration</span>
+<span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+COLLECTION_NAME=<span class="hljs-string">&quot;geo_collection&quot;</span>
+
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;=== 1. Create a collection with a GEOMETRY field ===&quot;</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/create&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;schema&quot;: {
-        &quot;autoID&quot;: false,
-        &quot;enableDynamicField&quot;: true,
-        &quot;fields&quot;: [
-            {&quot;fieldName&quot;: &quot;id&quot;, &quot;dataType&quot;: &quot;Int64&quot;, &quot;isPrimary&quot;: true},
-            {&quot;fieldName&quot;: &quot;embeddings&quot;, &quot;dataType&quot;: &quot;FloatVector&quot;, &quot;elementTypeParams&quot;: {&quot;dim&quot;: 8}},
-            {&quot;fieldName&quot;: &quot;geo&quot;, &quot;dataType&quot;: &quot;Geometry&quot;, &quot;nullable&quot;: true},
-            {&quot;fieldName&quot;: &quot;name&quot;, &quot;dataType&quot;: &quot;VarChar&quot;, &quot;elementTypeParams&quot;: {&quot;max_length&quot;: 128}}
-        ]
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/create&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;,
+    \&quot;schema\&quot;: {
+      \&quot;enableDynamicField\&quot;: true,
+      \&quot;fields\&quot;: [
+        {
+          \&quot;fieldName\&quot;: \&quot;id\&quot;,
+          \&quot;dataType\&quot;: \&quot;Int64\&quot;,
+          \&quot;isPrimary\&quot;: true
+        },
+        {
+          \&quot;fieldName\&quot;: \&quot;embeddings\&quot;,
+          \&quot;dataType\&quot;: \&quot;FloatVector\&quot;,
+          \&quot;elementTypeParams\&quot;: {
+            \&quot;dim\&quot;: \&quot;8\&quot;
+          }
+        },
+        {
+          \&quot;fieldName\&quot;: \&quot;geo\&quot;,
+          \&quot;dataType\&quot;: \&quot;Geometry\&quot;,
+          \&quot;nullable\&quot;: true
+        },
+        {
+          \&quot;fieldName\&quot;: \&quot;name\&quot;,
+          \&quot;dataType\&quot;: \&quot;VarChar\&quot;,
+          \&quot;elementTypeParams\&quot;: {
+            \&quot;max_length\&quot;: \&quot;128\&quot;
+          }
+        }
+      ]
     },
-    &quot;consistencyLevel&quot;: &quot;Strong&quot;
-}&#x27;</span>
+    \&quot;consistencyLevel\&quot;: \&quot;Strong\&quot;
+  }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <p>في هذا المثال، يسمح حقل <code translate="no">GEOMETRY</code> المُعرَّف في مخطط المجموعة بقيم فارغة مع <code translate="no">nullable=True</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/nullable-and-default.md">«القيم الفارغة والقيم الافتراضية</a>».</p>
@@ -253,12 +382,14 @@ curl --request POST \
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python">rng = np.random.default_rng(seed=<span class="hljs-number">19530</span>)
-geo_points = [
+<pre><code translate="no" class="language-python">geo_points = [
     <span class="hljs-string">&#x27;POINT(13.399710 52.518010)&#x27;</span>,
     <span class="hljs-string">&#x27;POINT(13.403934 52.522877)&#x27;</span>,
     <span class="hljs-string">&#x27;POINT(13.405088 52.521124)&#x27;</span>,
@@ -268,25 +399,21 @@ geo_points = [
 ]
 
 rows = [
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">0</span>]},
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">1</span>]},
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">3</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">2</span>]},
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">3</span>]},
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">5</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">4</span>]},
-    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">6</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop F&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: rng.random((<span class="hljs-number">1</span>, dim))[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">5</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">0</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">1</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">3</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">2</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">3</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">5</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">4</span>]},
+    {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">6</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop F&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">5</span>]},
 ]
 
-insert_result = milvus_client.insert(collection_name, rows)
+insert_result = client.insert(collection_name, rows)
 <span class="hljs-built_in">print</span>(insert_result)
 
 <span class="hljs-comment"># Expected output:</span>
 <span class="hljs-comment"># {&#x27;insert_count&#x27;: 6, &#x27;ids&#x27;: [1, 2, 3, 4, 5, 6]}</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> com.google.gson.Gson;
-<span class="hljs-keyword">import</span> com.google.gson.JsonObject;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.InsertReq;
-
-List&lt;String&gt; geoPoints = Arrays.asList(
+<pre><code translate="no" class="language-java">List&lt;String&gt; geoPoints = Arrays.asList(
         <span class="hljs-string">&quot;POINT(13.399710 52.518010)&quot;</span>,
         <span class="hljs-string">&quot;POINT(13.403934 52.522877)&quot;</span>,
         <span class="hljs-string">&quot;POINT(13.405088 52.521124)&quot;</span>,
@@ -295,17 +422,24 @@ List&lt;String&gt; geoPoints = Arrays.asList(
         <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>
 );
 List&lt;String&gt; names = Arrays.asList(<span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span>);
-<span class="hljs-type">Random</span> <span class="hljs-variable">ran</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Random</span>();
+<span class="hljs-type">float</span>[][] vectors = {
+        {<span class="hljs-number">0.1f</span>, <span class="hljs-number">0.2f</span>, <span class="hljs-number">0.3f</span>, <span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>},
+        {<span class="hljs-number">0.2f</span>, <span class="hljs-number">0.3f</span>, <span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>, <span class="hljs-number">0.9f</span>},
+        {<span class="hljs-number">0.3f</span>, <span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>, <span class="hljs-number">0.9f</span>, <span class="hljs-number">1.0f</span>},
+        {<span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>, <span class="hljs-number">0.9f</span>, <span class="hljs-number">1.0f</span>, <span class="hljs-number">0.1f</span>},
+        {<span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>, <span class="hljs-number">0.9f</span>, <span class="hljs-number">1.0f</span>, <span class="hljs-number">0.1f</span>, <span class="hljs-number">0.2f</span>},
+        {<span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>, <span class="hljs-number">0.9f</span>, <span class="hljs-number">1.0f</span>, <span class="hljs-number">0.1f</span>, <span class="hljs-number">0.2f</span>, <span class="hljs-number">0.3f</span>}
+};
 <span class="hljs-type">Gson</span> <span class="hljs-variable">gson</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Gson</span>();
 List&lt;JsonObject&gt; rows = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
 <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; geoPoints.size(); i++) {
     <span class="hljs-type">JsonObject</span> <span class="hljs-variable">row</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
-    row.addProperty(<span class="hljs-string">&quot;id&quot;</span>, i);
+    row.addProperty(<span class="hljs-string">&quot;id&quot;</span>, i + <span class="hljs-number">1</span>);
     row.addProperty(<span class="hljs-string">&quot;geo&quot;</span>, geoPoints.get(i));
     row.addProperty(<span class="hljs-string">&quot;name&quot;</span>, names.get(i));
     List&lt;Float&gt; vector = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
-    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; d &lt; DIM; ++d) {
-        vector.add(ran.nextFloat());
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; d &lt; vectors[i].length; ++d) {
+        vector.add(vectors[i][d]);
     }
     row.add(<span class="hljs-string">&quot;embeddings&quot;</span>, gson.toJsonTree(vector));
     rows.add(row);
@@ -315,6 +449,90 @@ client.insert(InsertReq.builder()
         .collectionName(COLLECTION_NAME)
         .data(rows)
         .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">geoPoints := []<span class="hljs-type">string</span>{
+    <span class="hljs-string">&quot;POINT(13.399710 52.518010)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.403934 52.522877)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.405088 52.521124)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.408223 52.516876)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.400092 52.521507)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>,
+}
+names := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span>}
+vectors := [][]<span class="hljs-type">float32</span>{
+    {<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>},
+    {<span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>},
+    {<span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>},
+    {<span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>},
+    {<span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>},
+    {<span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>},
+}
+ids := []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>}
+
+result, err := client.Insert(ctx, milvusclient.NewColumnBasedInsertOption(collectionName).
+    WithInt64Column(<span class="hljs-string">&quot;id&quot;</span>, ids).
+    WithVarcharColumn(<span class="hljs-string">&quot;name&quot;</span>, names).
+    WithFloatVectorColumn(<span class="hljs-string">&quot;embeddings&quot;</span>, <span class="hljs-number">8</span>, vectors).
+    WithColumns(column.NewColumnGeometryWKT(<span class="hljs-string">&quot;geo&quot;</span>, geoPoints)))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+log.Println(<span class="hljs-string">&quot;insert count:&quot;</span>, result.InsertCount)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+<span class="hljs-keyword">use</span> serde_json::json;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">geo_points</span> = [
+    <span class="hljs-string">&quot;POINT(13.399710 52.518010)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.403934 52.522877)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.405088 52.521124)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.408223 52.516876)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.400092 52.521507)&quot;</span>,
+    <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>,
+];
+<span class="hljs-keyword">let</span> <span class="hljs-variable">names</span> = [<span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span>];
+<span class="hljs-keyword">let</span> <span class="hljs-variable">vectors</span> = [
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.1f32</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>],
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.2f32</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>],
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.3f32</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>],
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.4f32</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>],
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.5f32</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>],
+    <span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.6f32</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>],
+];
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">i</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span>..<span class="hljs-number">6</span> {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">insert</span> = client
+        .<span class="hljs-title function_ invoke__">insert</span>(
+            InsertRequest::<span class="hljs-title function_ invoke__">builder</span>()
+                .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+                .<span class="hljs-title function_ invoke__">row</span>(json!({
+                    <span class="hljs-string">&quot;id&quot;</span>: i + <span class="hljs-number">1</span>,
+                    <span class="hljs-string">&quot;name&quot;</span>: names[i],
+                    <span class="hljs-string">&quot;embeddings&quot;</span>: vectors[i],
+                    <span class="hljs-string">&quot;geo&quot;</span>: geo_points[i],
+                }))
+                .<span class="hljs-title function_ invoke__">build</span>()?,
+        )
+        .<span class="hljs-keyword">await</span>?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;insert_count: {}&quot;</span>, insert.<span class="hljs-title function_ invoke__">insert_count</span>());
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">
+milvus::EntityRows data = {{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">1</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop A&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.399710 52.518010)&quot;</span>}},
+                           {{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">2</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.403934 52.522877)&quot;</span>}},
+                           {{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">3</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.405088 52.521124)&quot;</span>}},
+                           {{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">4</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.408223 52.516876)&quot;</span>}},
+                           {{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">5</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.400092 52.521507)&quot;</span>}},
+                           {{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">6</span>}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span>}, {<span class="hljs-string">&quot;embeddings&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>}}, {<span class="hljs-string">&quot;geo&quot;</span>, <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>}}};
+
+milvus::InsertResponse response;
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span class="hljs-built_in">InsertRequest</span>()
+                                .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                                .<span class="hljs-built_in">WithRowsData</span>(std::<span class="hljs-built_in">move</span>(data)),
+                             response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> geo_points = [
     <span class="hljs-string">&#x27;POINT(13.399710 52.518010)&#x27;</span>,
@@ -334,64 +552,99 @@ client.insert(InsertReq.builder()
     {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">6</span>, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Shop F&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>: [<span class="hljs-number">0.6</span>,<span class="hljs-number">0.7</span>,<span class="hljs-number">0.8</span>,<span class="hljs-number">0.9</span>,<span class="hljs-number">1.0</span>,<span class="hljs-number">0.1</span>,<span class="hljs-number">0.2</span>,<span class="hljs-number">0.3</span>], <span class="hljs-string">&quot;geo&quot;</span>: geo_points[<span class="hljs-number">5</span>]},
 ];
 
-<span class="hljs-keyword">const</span> insert_result = <span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">insert</span>({
+<span class="hljs-keyword">const</span> insert_result = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">insert</span>({
   <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
   <span class="hljs-attr">data</span>: rows,
 });
 <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(insert_result);
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
-
-geoPoints := []<span class="hljs-type">string</span>{
+<pre><code translate="no" class="language-csharp">
+<span class="hljs-keyword">var</span> geoPoints = <span class="hljs-keyword">new</span>[]
+{
     <span class="hljs-string">&quot;POINT(13.399710 52.518010)&quot;</span>,
     <span class="hljs-string">&quot;POINT(13.403934 52.522877)&quot;</span>,
     <span class="hljs-string">&quot;POINT(13.405088 52.521124)&quot;</span>,
     <span class="hljs-string">&quot;POINT(13.408223 52.516876)&quot;</span>,
     <span class="hljs-string">&quot;POINT(13.400092 52.521507)&quot;</span>,
-    <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>,
-}
-names := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span>}
-ids := []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>}
-embeddings := [][]<span class="hljs-type">float32</span>{
-    {<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>},
-    {<span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>},
-    {<span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>},
-    {<span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.1</span>},
-    {<span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">1.2</span>},
-    {<span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">0.9</span>, <span class="hljs-number">1.0</span>, <span class="hljs-number">1.1</span>, <span class="hljs-number">1.2</span>, <span class="hljs-number">1.3</span>},
+    <span class="hljs-string">&quot;POINT(13.408529 52.519274)&quot;</span>
+};
+<span class="hljs-keyword">var</span> names = <span class="hljs-keyword">new</span>[] { <span class="hljs-string">&quot;Shop A&quot;</span>, <span class="hljs-string">&quot;Shop B&quot;</span>, <span class="hljs-string">&quot;Shop C&quot;</span>, <span class="hljs-string">&quot;Shop D&quot;</span>, <span class="hljs-string">&quot;Shop E&quot;</span>, <span class="hljs-string">&quot;Shop F&quot;</span> };
+<span class="hljs-built_in">float</span>[][] vectors =
+[
+    [<span class="hljs-meta">0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f</span>],
+    [<span class="hljs-meta">0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.9f</span>],
+    [<span class="hljs-meta">0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.9f, 1.0f</span>],
+    [<span class="hljs-meta">0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.9f, 1.0f, 0.1f</span>],
+    [<span class="hljs-meta">0.5f, 0.6f, 0.7f, 0.8f, 0.9f, 1.0f, 0.1f, 0.2f</span>],
+    [<span class="hljs-meta">0.6f, 0.7f, 0.8f, 0.9f, 1.0f, 0.1f, 0.2f, 0.3f</span>]
+];
+
+<span class="hljs-keyword">var</span> rows = <span class="hljs-keyword">new</span> List&lt;IDictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt;&gt;();
+<span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; geoPoints.Length; i++)
+{
+    rows.Add(<span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt;
+    {
+        [<span class="hljs-string">&quot;id&quot;</span>] = (<span class="hljs-built_in">long</span>)(i + <span class="hljs-number">1</span>),
+        [<span class="hljs-string">&quot;geo&quot;</span>] = geoPoints[i],
+        [<span class="hljs-string">&quot;name&quot;</span>] = names[i],
+        [<span class="hljs-string">&quot;embeddings&quot;</span>] = vectors[i]
+    });
 }
 
-_, err = cli.Insert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;geo_collection&quot;</span>).
-    WithColumns(
-        column.NewColumnInt64(<span class="hljs-string">&quot;id&quot;</span>, ids),
-        column.NewColumnVarChar(<span class="hljs-string">&quot;name&quot;</span>, names),
-        column.NewColumnFloatVector(<span class="hljs-string">&quot;embeddings&quot;</span>, <span class="hljs-number">8</span>, embeddings),
-        column.NewColumnGeometryWKT(<span class="hljs-string">&quot;geo&quot;</span>, geoPoints),
-    ))
-<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    fmt.Println(err.Error())
-    <span class="hljs-keyword">return</span>
-}
+<span class="hljs-keyword">var</span> insertResult = <span class="hljs-keyword">await</span> client.InsertAsync(<span class="hljs-keyword">new</span> InsertReq
+{
+    CollectionName = COLLECTION_NAME,
+    RowsData = rows
+});
+Console.WriteLine(<span class="hljs-string">$&quot;insert_count: <span class="hljs-subst">{insertResult.InsertCount}</span>&quot;</span>);
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
-
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 2. Insert geometric data ===&quot;</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/insert&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;data&quot;: [
-        {&quot;id&quot;: 1, &quot;name&quot;: &quot;Shop A&quot;, &quot;embeddings&quot;: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], &quot;geo&quot;: &quot;POINT(13.399710 52.518010)&quot;},
-        {&quot;id&quot;: 2, &quot;name&quot;: &quot;Shop B&quot;, &quot;embeddings&quot;: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], &quot;geo&quot;: &quot;POINT(13.403934 52.522877)&quot;},
-        {&quot;id&quot;: 3, &quot;name&quot;: &quot;Shop C&quot;, &quot;embeddings&quot;: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], &quot;geo&quot;: &quot;POINT(13.405088 52.521124)&quot;},
-        {&quot;id&quot;: 4, &quot;name&quot;: &quot;Shop D&quot;, &quot;embeddings&quot;: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1], &quot;geo&quot;: &quot;POINT(13.408223 52.516876)&quot;},
-        {&quot;id&quot;: 5, &quot;name&quot;: &quot;Shop E&quot;, &quot;embeddings&quot;: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2], &quot;geo&quot;: &quot;POINT(13.400092 52.521507)&quot;},
-        {&quot;id&quot;: 6, &quot;name&quot;: &quot;Shop F&quot;, &quot;embeddings&quot;: [0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3], &quot;geo&quot;: &quot;POINT(13.408529 52.519274)&quot;}
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/insert&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;,
+    \&quot;data\&quot;: [
+      {
+        \&quot;id\&quot;: 1,
+        \&quot;name\&quot;: \&quot;Shop A\&quot;,
+        \&quot;embeddings\&quot;: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+        \&quot;geo\&quot;: \&quot;POINT(13.399710 52.518010)\&quot;
+      },
+      {
+        \&quot;id\&quot;: 2,
+        \&quot;name\&quot;: \&quot;Shop B\&quot;,
+        \&quot;embeddings\&quot;: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+        \&quot;geo\&quot;: \&quot;POINT(13.403934 52.522877)\&quot;
+      },
+      {
+        \&quot;id\&quot;: 3,
+        \&quot;name\&quot;: \&quot;Shop C\&quot;,
+        \&quot;embeddings\&quot;: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+        \&quot;geo\&quot;: \&quot;POINT(13.405088 52.521124)\&quot;
+      },
+      {
+        \&quot;id\&quot;: 4,
+        \&quot;name\&quot;: \&quot;Shop D\&quot;,
+        \&quot;embeddings\&quot;: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 0.1],
+        \&quot;geo\&quot;: \&quot;POINT(13.408223 52.516876)\&quot;
+      },
+      {
+        \&quot;id\&quot;: 5,
+        \&quot;name\&quot;: \&quot;Shop E\&quot;,
+        \&quot;embeddings\&quot;: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 0.1, 0.2],
+        \&quot;geo\&quot;: \&quot;POINT(13.400092 52.521507)\&quot;
+      },
+      {
+        \&quot;id\&quot;: 6,
+        \&quot;name\&quot;: \&quot;Shop F\&quot;,
+        \&quot;embeddings\&quot;: [0.6, 0.7, 0.8, 0.9, 1.0, 0.1, 0.2, 0.3],
+        \&quot;geo\&quot;: \&quot;POINT(13.408529 52.519274)\&quot;
+      }
     ]
-}&#x27;</span>
+  }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Step-3-Filtering-operations" class="common-anchor-header">الخطوة 3: عمليات التصفية<button data-href="#Step-3-Filtering-operations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -410,7 +663,7 @@ curl --request POST \
       </svg>
     </button></h3><p>قبل أن تتمكن من إجراء عمليات التصفية على حقول <code translate="no">GEOMETRY</code> ، تأكد مما يلي:</p>
 <ul>
-<li><p>أنك قمت بإنشاء فهرس لكل حقل متجه.</p></li>
+<li><p>أنك قد أنشأت فهرسًا لكل حقل متجه.</p></li>
 <li><p>تم تحميل المجموعة في الذاكرة.</p></li>
 </ul>
 <p><details></p>
@@ -418,20 +671,20 @@ curl --request POST \
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python">index_params = milvus_client.prepare_index_params()
+<pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
 index_params.add_index(field_name=<span class="hljs-string">&quot;embeddings&quot;</span>, metric_type=<span class="hljs-string">&quot;L2&quot;</span>)
 
-milvus_client.create_index(collection_name, index_params)
-milvus_client.load_collection(collection_name)
+client.create_index(collection_name, index_params)
+client.load_collection(collection_name)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.common.IndexParam;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.index.request.CreateIndexReq;
-
-List&lt;IndexParam&gt; indexParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+<pre><code translate="no" class="language-java">List&lt;IndexParam&gt; indexParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
 indexParams.add(IndexParam.builder()
         .fieldName(<span class="hljs-string">&quot;embeddings&quot;</span>)
         .indexType(IndexParam.IndexType.AUTOINDEX)
@@ -441,69 +694,124 @@ client.createIndex(CreateIndexReq.builder()
         .collectionName(COLLECTION_NAME)
         .indexParams(indexParams)
         .build());
+
+client.loadCollection(LoadCollectionReq.builder()
+        .collectionName(COLLECTION_NAME)
+        .build());
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript">
-<span class="hljs-keyword">const</span> index_params = {
-  <span class="hljs-attr">field_name</span>: <span class="hljs-string">&quot;embeddings&quot;</span>,
-  <span class="hljs-attr">index_type</span>: <span class="hljs-string">&quot;IVF_FLAT&quot;</span>,
-  <span class="hljs-attr">metric_type</span>: <span class="hljs-string">&quot;L2&quot;</span>,
-  <span class="hljs-attr">params</span>: { <span class="hljs-attr">nlist</span>: <span class="hljs-number">128</span> },
-};
-
-<span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">createIndex</span>({
-  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
-  <span class="hljs-attr">index_name</span>: <span class="hljs-string">&#x27;embeddings_index&#x27;</span>,
-  <span class="hljs-attr">index_params</span>: index_params,
-});
-
-<span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">loadCollection</span>({
-  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
-});
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
-
-idxOpt := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;geo_collection&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>, index.NewAutoIndex(entity.L2))
-indexTask, err := cli.CreateIndex(ctx, idxOpt)
+<pre><code translate="no" class="language-go">task, err := client.CreateIndex(ctx, milvusclient.NewCreateIndexOption(collectionName, <span class="hljs-string">&quot;embeddings&quot;</span>, index.NewAutoIndex(entity.L2)).WithIndexName(<span class="hljs-string">&quot;embeddings_index&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    <span class="hljs-built_in">panic</span>(err)
+    log.Fatal(err)
 }
-<span class="hljs-keyword">if</span> err = indexTask.Await(ctx); err != <span class="hljs-literal">nil</span> {
-    <span class="hljs-built_in">panic</span>(err)
+<span class="hljs-keyword">if</span> err = task.Await(ctx); err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
 }
 
-loadTask, err := cli.LoadCollection(ctx, milvusclient.NewLoadCollectionOption(<span class="hljs-string">&quot;geo_collection&quot;</span>))
+loadTask, err := client.LoadCollection(ctx, milvusclient.NewLoadCollectionOption(collectionName))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    <span class="hljs-built_in">panic</span>(err)
+    log.Fatal(err)
 }
 <span class="hljs-keyword">if</span> err = loadTask.Await(ctx); err != <span class="hljs-literal">nil</span> {
-    <span class="hljs-built_in">panic</span>(err)
+    log.Fatal(err)
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
 
-curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/indexes/create&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;indexParams&quot;: [{&quot;fieldName&quot;: &quot;embeddings&quot;, &quot;indexName&quot;: &quot;embeddings&quot;, &quot;metricType&quot;: &quot;L2&quot;, &quot;indexType&quot;: &quot;AUTOINDEX&quot;}]
-}&#x27;</span>
+client
+    .<span class="hljs-title function_ invoke__">create_index</span>(
+        CreateIndexRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">index_param</span>(
+                IndexParam::<span class="hljs-title function_ invoke__">new</span>()
+                    .<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;embeddings&quot;</span>)
+                    .<span class="hljs-title function_ invoke__">index_type</span>(IndexType::AutoIndex)
+                    .<span class="hljs-title function_ invoke__">metric_type</span>(MetricType::L2),
+            )
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
 
+client
+    .<span class="hljs-title function_ invoke__">load_collection</span>(
+        LoadCollectionRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">
+<span class="hljs-function">milvus::IndexDesc <span class="hljs-title">index_vector</span><span class="hljs-params">(<span class="hljs-string">&quot;embeddings&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, milvus::IndexType::AUTOINDEX, milvus::MetricType::L2)</span></span>;
+
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">CreateIndex</span>(milvus::<span class="hljs-built_in">CreateIndexRequest</span>()
+                                     .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                                     .<span class="hljs-built_in">AddIndex</span>(std::<span class="hljs-built_in">move</span>(index_vector)));
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+status = client-&gt;<span class="hljs-built_in">LoadCollection</span>(milvus::<span class="hljs-built_in">LoadCollectionRequest</span>()
+                                    .<span class="hljs-built_in">WithCollectionName</span>(collection_name));
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">await</span> client.<span class="hljs-title function_">createIndex</span>({
+  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
+  <span class="hljs-attr">field_name</span>: <span class="hljs-string">&#x27;embeddings&#x27;</span>,
+  <span class="hljs-attr">index_type</span>: <span class="hljs-string">&#x27;AUTOINDEX&#x27;</span>,
+  <span class="hljs-attr">metric_type</span>: <span class="hljs-string">&#x27;L2&#x27;</span>,
+  <span class="hljs-attr">index_name</span>: <span class="hljs-string">&#x27;embeddings_index&#x27;</span>,
+});
+
+<span class="hljs-keyword">await</span> client.<span class="hljs-title function_">loadCollection</span>({
+  <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">
+<span class="hljs-keyword">await</span> client.CreateIndexAsync(<span class="hljs-keyword">new</span> CreateIndexReq
+{
+    CollectionName = COLLECTION_NAME,
+    Indexes = <span class="hljs-keyword">new</span>[]
+    {
+        <span class="hljs-keyword">new</span> IndexParam(<span class="hljs-string">&quot;embeddings&quot;</span>, <span class="hljs-string">&quot;embeddings&quot;</span>, IndexType.AutoIndex, MetricType.L2)
+    }
+});
+
+<span class="hljs-keyword">await</span> client.LoadCollectionAsync(<span class="hljs-keyword">new</span> LoadCollectionReq { CollectionName = COLLECTION_NAME });
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 3. Create Index ===&quot;</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/load&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;
-}&#x27;</span>
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/indexes/create&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;,
+    \&quot;indexParams\&quot;: [
+      {
+        \&quot;fieldName\&quot;: \&quot;embeddings\&quot;,
+        \&quot;metricType\&quot;: \&quot;L2\&quot;,
+        \&quot;indexName\&quot;: \&quot;embeddings_index\&quot;
+      }
+    ]
+  }&quot;</span>
+
+<span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 4. Load Collection ===&quot;</span>
+curl --request POST \
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/load&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;
+  }&quot;</span>
+
+<span class="hljs-comment"># Wait for loading to complete</span>
+<span class="hljs-built_in">sleep</span> 3
 <button class="copy-code-btn"></button></code></pre>
 <p></details></p>
 <p>بمجرد استيفاء هذه المتطلبات، يمكنك استخدام التعبيرات مع عوامل هندسية مخصصة لتصفية مجموعتك بناءً على القيم الهندسية.</p>
-<h4 id="Define-filter-expressions" class="common-anchor-header">تحديد تعبيرات التصفية</h4><p>لتصفية حقل « <code translate="no">GEOMETRY</code> »، استخدم عامل هندسي في تعبير:</p>
+<h4 id="Define-filter-expressions" class="common-anchor-header">تحديد تعبيرات التصفية</h4><p>لتصفية حقل « <code translate="no">GEOMETRY</code> » (المسافة بين النقاط)، استخدم عامل هندسي في تعبير:</p>
 <ul>
 <li><p>عام: <code translate="no">{operator}(geo_field, '{wkt}')</code></p></li>
 <li><p>بناءً على المسافة: <code translate="no">ST_DWITHIN(geo_field, '{wkt}', distance)</code></p></li>
@@ -519,36 +827,30 @@ curl --request POST \
 <h4 id="Example-1-Find-entities-within-a-rectangular-area" class="common-anchor-header">المثال 1: البحث عن الكيانات داخل منطقة مستطيلة</h4><div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">top_left_lon, top_left_lat = <span class="hljs-number">13.403683</span>, <span class="hljs-number">52.520711</span>
 bottom_right_lon, bottom_right_lat = <span class="hljs-number">13.455868</span>, <span class="hljs-number">52.495862</span>
 bounding_box_wkt = <span class="hljs-string">f&quot;POLYGON((<span class="hljs-subst">{top_left_lon}</span> <span class="hljs-subst">{top_left_lat}</span>, <span class="hljs-subst">{bottom_right_lon}</span> <span class="hljs-subst">{top_left_lat}</span>, <span class="hljs-subst">{bottom_right_lon}</span> <span class="hljs-subst">{bottom_right_lat}</span>, <span class="hljs-subst">{top_left_lon}</span> <span class="hljs-subst">{bottom_right_lat}</span>, <span class="hljs-subst">{top_left_lon}</span> <span class="hljs-subst">{top_left_lat}</span>))&quot;</span>
 
-query_results = milvus_client.query(
+query_results = client.query(
     collection_name,
 <span class="highlighted-wrapper-line">    <span class="hljs-built_in">filter</span>=<span class="hljs-string">f&quot;st_within(geo, &#x27;<span class="hljs-subst">{bounding_box_wkt}</span>&#x27;)&quot;</span>,</span>
     output_fields=[<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>]
 )
 <span class="hljs-keyword">for</span> ret <span class="hljs-keyword">in</span> query_results:
     <span class="hljs-built_in">print</span>(ret)
-    
+
 <span class="hljs-comment"># Expected output:</span>
 <span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop D&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408223 52.516876)&#x27;, &#x27;id&#x27;: 4}</span>
 <span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop F&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408529 52.519274)&#x27;, &#x27;id&#x27;: 6}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop A&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.39971 52.51801)&#x27;, &#x27;id&#x27;: 1}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop B&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.403934 52.522877)&#x27;, &#x27;id&#x27;: 2}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop C&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.405088 52.521124)&#x27;, &#x27;id&#x27;: 3}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop D&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408223 52.516876)&#x27;, &#x27;id&#x27;: 4}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop E&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.400092 52.521507)&#x27;, &#x27;id&#x27;: 5}</span>
-<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop F&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408529 52.519274)&#x27;, &#x27;id&#x27;: 6}</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.QueryReq;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.QueryResp;
-
-<span class="hljs-type">float</span> <span class="hljs-variable">topLeftLon</span> <span class="hljs-operator">=</span> <span class="hljs-number">13.403683f</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">float</span> <span class="hljs-variable">topLeftLon</span> <span class="hljs-operator">=</span> <span class="hljs-number">13.403683f</span>;
 <span class="hljs-type">float</span> <span class="hljs-variable">topLeftLat</span> <span class="hljs-operator">=</span> <span class="hljs-number">52.520711f</span>;
 <span class="hljs-type">float</span> <span class="hljs-variable">bottomRightLon</span> <span class="hljs-operator">=</span> <span class="hljs-number">13.455868f</span>;
 <span class="hljs-type">float</span> <span class="hljs-variable">bottomRightLat</span> <span class="hljs-operator">=</span> <span class="hljs-number">52.495862f</span>;
@@ -568,13 +870,73 @@ System.out.println(<span class="hljs-string">&quot;Query results:&quot;</span>);
     System.out.println(result.getEntity());
 }
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">boundingBoxWkt := <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>
+
+filter := <span class="hljs-string">&quot;st_within(geo, &#x27;&quot;</span> + boundingBoxWkt + <span class="hljs-string">&quot;&#x27;)&quot;</span>
+
+rs, err := client.Query(ctx, milvusclient.NewQueryOption(collectionName).
+    WithFilter(filter).
+    WithOutputFields(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+idCol := rs.GetColumn(<span class="hljs-string">&quot;id&quot;</span>)
+nameCol := rs.GetColumn(<span class="hljs-string">&quot;name&quot;</span>)
+geoCol := rs.GetColumn(<span class="hljs-string">&quot;geo&quot;</span>)
+<span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt; rs.ResultCount; i++ {
+    id, _ := idCol.GetAsInt64(i)
+    name, _ := nameCol.GetAsString(i)
+    geo, _ := geoCol.GetAsString(i)
+    log.Println(<span class="hljs-string">&quot;id:&quot;</span>, id, <span class="hljs-string">&quot;name:&quot;</span>, name, <span class="hljs-string">&quot;geo:&quot;</span>, geo)
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">bounding_box_wkt</span> = <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;st_within(geo, &#x27;{}&#x27;)&quot;</span>, bounding_box_wkt);
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">response</span> = client
+    .<span class="hljs-title function_ invoke__">query</span>(
+        QueryRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">filter</span>(filter)
+            .<span class="hljs-title function_ invoke__">output_fields</span>([<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>])
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">row</span> <span class="hljs-keyword">in</span> response.<span class="hljs-title function_ invoke__">results</span>().<span class="hljs-title function_ invoke__">rows</span>()? {
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, row.<span class="hljs-title function_ invoke__">to_entity_row</span>()?);
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">
+std::string filter = <span class="hljs-string">&quot;st_within(geo, &#x27;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&#x27;)&quot;</span>;
+<span class="hljs-keyword">auto</span> request = milvus::<span class="hljs-built_in">QueryRequest</span>()
+                       .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                       .<span class="hljs-built_in">WithFilter</span>(filter)
+                       .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;name&quot;</span>)
+                       .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;geo&quot;</span>);
+
+milvus::QueryResponse response;
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Query</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+milvus::EntityRows output_rows;
+status = response.<span class="hljs-built_in">Results</span>().<span class="hljs-built_in">OutputRows</span>(output_rows);
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; row : output_rows) {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;\t&quot;</span> &lt;&lt; row &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> top_left_lon = <span class="hljs-number">13.403683</span>;
 <span class="hljs-keyword">const</span> top_left_lat = <span class="hljs-number">52.520711</span>;
 <span class="hljs-keyword">const</span> bottom_right_lon = <span class="hljs-number">13.455868</span>;
 <span class="hljs-keyword">const</span> bottom_right_lat = <span class="hljs-number">52.495862</span>;
 <span class="hljs-keyword">const</span> bounding_box_wkt = <span class="hljs-string">`POLYGON((<span class="hljs-subst">${top_left_lon}</span> <span class="hljs-subst">${top_left_lat}</span>, <span class="hljs-subst">${bottom_right_lon}</span> <span class="hljs-subst">${top_left_lat}</span>, <span class="hljs-subst">${bottom_right_lon}</span> <span class="hljs-subst">${bottom_right_lat}</span>, <span class="hljs-subst">${top_left_lon}</span> <span class="hljs-subst">${bottom_right_lat}</span>, <span class="hljs-subst">${top_left_lon}</span> <span class="hljs-subst">${top_left_lat}</span>))`</span>;
 
-<span class="hljs-keyword">const</span> query_results = <span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">query</span>({
+<span class="hljs-keyword">const</span> query_results = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">query</span>({
   <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
 <span class="highlighted-wrapper-line">  <span class="hljs-attr">filter</span>: <span class="hljs-string">`st_within(geo, &#x27;<span class="hljs-subst">${bounding_box_wkt}</span>&#x27;)`</span>,</span>
   <span class="hljs-attr">output_fields</span>: [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;geo&#x27;</span>],
@@ -583,67 +945,71 @@ System.out.println(<span class="hljs-string">&quot;Query results:&quot;</span>);
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(ret);
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">topLeftLon, topLeftLat := <span class="hljs-number">13.403683</span>, <span class="hljs-number">52.520711</span>
-bottomRightLon, bottomRightLat := <span class="hljs-number">13.455868</span>, <span class="hljs-number">52.495862</span>
-boundingBoxWKT := fmt.Sprintf(<span class="hljs-string">&quot;POLYGON((%f %f, %f %f, %f %f, %f %f, %f %f))&quot;</span>,
-    topLeftLon, topLeftLat, bottomRightLon, topLeftLat, bottomRightLon, bottomRightLat,
-    topLeftLon, bottomRightLat, topLeftLon, topLeftLat)
+<pre><code translate="no" class="language-csharp">
+<span class="hljs-built_in">float</span> topLeftLon = <span class="hljs-number">13.403683f</span>;
+<span class="hljs-built_in">float</span> topLeftLat = <span class="hljs-number">52.520711f</span>;
+<span class="hljs-built_in">float</span> bottomRightLon = <span class="hljs-number">13.455868f</span>;
+<span class="hljs-built_in">float</span> bottomRightLat = <span class="hljs-number">52.495862f</span>;
+<span class="hljs-built_in">string</span> boundingBoxWkt = <span class="hljs-string">$&quot;POLYGON((<span class="hljs-subst">{topLeftLon}</span> <span class="hljs-subst">{topLeftLat}</span>, <span class="hljs-subst">{bottomRightLon}</span> <span class="hljs-subst">{topLeftLat}</span>, <span class="hljs-subst">{bottomRightLon}</span> <span class="hljs-subst">{bottomRightLat}</span>, <span class="hljs-subst">{topLeftLon}</span> <span class="hljs-subst">{bottomRightLat}</span>, <span class="hljs-subst">{topLeftLon}</span> <span class="hljs-subst">{topLeftLat}</span>))&quot;</span>;
 
-resultSet, err := cli.Query(ctx, milvusclient.NewQueryOption(<span class="hljs-string">&quot;geo_collection&quot;</span>).
-    WithFilter(fmt.Sprintf(<span class="hljs-string">&quot;st_within(geo, &#x27;%s&#x27;)&quot;</span>, boundingBoxWKT)).
-    WithOutputFields(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
-<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    fmt.Println(err.Error())
-    <span class="hljs-keyword">return</span>
+<span class="hljs-keyword">var</span> queryResults = <span class="hljs-keyword">await</span> client.QueryAsync(<span class="hljs-keyword">new</span> QueryReq
+{
+    CollectionName = COLLECTION_NAME,
+    Expression = <span class="hljs-string">$&quot;st_within(geo, &#x27;<span class="hljs-subst">{boundingBoxWkt}</span>&#x27;)&quot;</span>,
+    Parameters = <span class="hljs-keyword">new</span> QueryParameters { OutputFields = { <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span> } }
+});
+<span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; queryResults.RowCount; i++)
+{
+    Console.WriteLine(<span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, queryResults.GetRow(i).Select(pair =&gt; <span class="hljs-string">$&quot;<span class="hljs-subst">{pair.Key}</span>=<span class="hljs-subst">{pair.Value}</span>&quot;</span>)));
 }
-
-fmt.Println(resultSet.GetColumn(<span class="hljs-string">&quot;name&quot;</span>))
-fmt.Println(resultSet.GetColumn(<span class="hljs-string">&quot;geo&quot;</span>))
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
-
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 5. Query geometric objects within a rectangular area ===&quot;</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/query&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;filter&quot;: &quot;st_within(geo, &#x27;</span>\&#x27;<span class="hljs-string">&#x27;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&#x27;</span>\&#x27;<span class="hljs-string">&#x27;)&quot;,
-    &quot;outputFields&quot;: [&quot;name&quot;, &quot;geo&quot;]
-}&#x27;</span>
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/query&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;,
+    \&quot;filter\&quot;: \&quot;st_within(geo, &#x27;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&#x27;)\&quot;,
+    \&quot;outputFields\&quot;: [\&quot;id\&quot;, \&quot;name\&quot;, \&quot;geo\&quot;]
+  }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h4 id="Example-2-Find-entities-within-1km-of-a-central-point" class="common-anchor-header">المثال 2: البحث عن الكيانات الواقعة في نطاق 1 كم من نقطة مركزية</h4><div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">center_point_lon, center_point_lat = <span class="hljs-number">13.403683</span>, <span class="hljs-number">52.520711</span>
 radius_meters = <span class="hljs-number">1000.0</span>
 central_point_wkt = <span class="hljs-string">f&quot;POINT(<span class="hljs-subst">{center_point_lon}</span> <span class="hljs-subst">{center_point_lat}</span>)&quot;</span>
 
-query_results = milvus_client.query(
+query_results = client.query(
     collection_name,
 <span class="highlighted-wrapper-line">    <span class="hljs-built_in">filter</span>=<span class="hljs-string">f&quot;st_dwithin(geo, &#x27;<span class="hljs-subst">{central_point_wkt}</span>&#x27;, <span class="hljs-subst">{radius_meters}</span>)&quot;</span>,</span>
     output_fields=[<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>]
 )
 <span class="hljs-keyword">for</span> ret <span class="hljs-keyword">in</span> query_results:
     <span class="hljs-built_in">print</span>(ret)
-    
-<span class="hljs-comment"># Expected output:</span>
-<span class="hljs-comment"># hit: {&#x27;id&#x27;: 4, &#x27;distance&#x27;: 0.9823770523071289, &#x27;entity&#x27;: {&#x27;name&#x27;: &#x27;Shop D&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408223 52.516876)&#x27;}}</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.QueryReq;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.QueryResp;
 
-<span class="hljs-type">float</span> <span class="hljs-variable">centerPointLon</span> <span class="hljs-operator">=</span> <span class="hljs-number">13.403683f</span>;
+<span class="hljs-comment"># Expected output:</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop A&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.39971 52.51801)&#x27;, &#x27;id&#x27;: 1}</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop B&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.403934 52.522877)&#x27;, &#x27;id&#x27;: 2}</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop C&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.405088 52.521124)&#x27;, &#x27;id&#x27;: 3}</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop D&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408223 52.516876)&#x27;, &#x27;id&#x27;: 4}</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop E&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.400092 52.521507)&#x27;, &#x27;id&#x27;: 5}</span>
+<span class="hljs-comment"># {&#x27;name&#x27;: &#x27;Shop F&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408529 52.519274)&#x27;, &#x27;id&#x27;: 6}</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">float</span> <span class="hljs-variable">centerPointLon</span> <span class="hljs-operator">=</span> <span class="hljs-number">13.403683f</span>;
 <span class="hljs-type">float</span> <span class="hljs-variable">centerPointLat</span> <span class="hljs-operator">=</span> <span class="hljs-number">52.520711f</span>;
 <span class="hljs-type">float</span> <span class="hljs-variable">radiusMeters</span> <span class="hljs-operator">=</span> <span class="hljs-number">1000.0f</span>;
 <span class="hljs-type">String</span> <span class="hljs-variable">centralPointWkt</span> <span class="hljs-operator">=</span> String.format(<span class="hljs-string">&quot;POINT(%f %f)&quot;</span>, centerPointLon, centerPointLat);
-String filter=String.format(<span class="hljs-string">&quot;st_dwithin(geo, &#x27;%s&#x27;, %f)&quot;</span>, centralPointWkt, radiusMeters);
+<span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> String.format(<span class="hljs-string">&quot;st_dwithin(geo, &#x27;%s&#x27;, %f)&quot;</span>, centralPointWkt, radiusMeters);
 <span class="hljs-type">QueryResp</span> <span class="hljs-variable">queryResp</span> <span class="hljs-operator">=</span> client.query(QueryReq.builder()
         .collectionName(COLLECTION_NAME)
         .filter(filter)
@@ -655,12 +1021,72 @@ System.out.println(<span class="hljs-string">&quot;Query results:&quot;</span>);
     System.out.println(result.getEntity());
 }
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">centralPointWkt := <span class="hljs-string">&quot;POINT(13.403683 52.520711)&quot;</span>
+
+filter := <span class="hljs-string">&quot;st_dwithin(geo, &#x27;&quot;</span> + centralPointWkt + <span class="hljs-string">&quot;&#x27;, 1000.0)&quot;</span>
+
+rs, err := client.Query(ctx, milvusclient.NewQueryOption(collectionName).
+    WithFilter(filter).
+    WithOutputFields(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+idCol := rs.GetColumn(<span class="hljs-string">&quot;id&quot;</span>)
+nameCol := rs.GetColumn(<span class="hljs-string">&quot;name&quot;</span>)
+geoCol := rs.GetColumn(<span class="hljs-string">&quot;geo&quot;</span>)
+<span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt; rs.ResultCount; i++ {
+    id, _ := idCol.GetAsInt64(i)
+    name, _ := nameCol.GetAsString(i)
+    geo, _ := geoCol.GetAsString(i)
+    log.Println(<span class="hljs-string">&quot;id:&quot;</span>, id, <span class="hljs-string">&quot;name:&quot;</span>, name, <span class="hljs-string">&quot;geo:&quot;</span>, geo)
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">central_point_wkt</span> = <span class="hljs-string">&quot;POINT(13.403683 52.520711)&quot;</span>;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;st_dwithin(geo, &#x27;{}&#x27;, 1000.0)&quot;</span>, central_point_wkt);
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">response</span> = client
+    .<span class="hljs-title function_ invoke__">query</span>(
+        QueryRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">filter</span>(filter)
+            .<span class="hljs-title function_ invoke__">output_fields</span>([<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>])
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">row</span> <span class="hljs-keyword">in</span> response.<span class="hljs-title function_ invoke__">results</span>().<span class="hljs-title function_ invoke__">rows</span>()? {
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, row.<span class="hljs-title function_ invoke__">to_entity_row</span>()?);
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">
+std::string filter = <span class="hljs-string">&quot;st_dwithin(geo, &#x27;POINT(13.403683 52.520711)&#x27;, 1000.0)&quot;</span>;
+<span class="hljs-keyword">auto</span> request = milvus::<span class="hljs-built_in">QueryRequest</span>()
+                       .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                       .<span class="hljs-built_in">WithFilter</span>(filter)
+                       .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;name&quot;</span>)
+                       .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;geo&quot;</span>);
+
+milvus::QueryResponse response;
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Query</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+milvus::EntityRows output_rows;
+status = response.<span class="hljs-built_in">Results</span>().<span class="hljs-built_in">OutputRows</span>(output_rows);
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; row : output_rows) {
+    std::cout &lt;&lt; <span class="hljs-string">&quot;\t&quot;</span> &lt;&lt; row &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> center_point_lon = <span class="hljs-number">13.403683</span>;
 <span class="hljs-keyword">const</span> center_point_lat = <span class="hljs-number">52.520711</span>;
 <span class="hljs-keyword">const</span> radius_meters = <span class="hljs-number">1000.0</span>;
 <span class="hljs-keyword">const</span> central_point_wkt = <span class="hljs-string">`POINT(<span class="hljs-subst">${center_point_lon}</span> <span class="hljs-subst">${center_point_lat}</span>)`</span>;
 
-<span class="hljs-keyword">const</span> query_results_dwithin = <span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">query</span>({
+<span class="hljs-keyword">const</span> query_results_dwithin = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">query</span>({
   <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&#x27;geo_collection&#x27;</span>,
 <span class="highlighted-wrapper-line">  <span class="hljs-attr">filter</span>: <span class="hljs-string">`st_dwithin(geo, &#x27;<span class="hljs-subst">${central_point_wkt}</span>&#x27;, <span class="hljs-subst">${radius_meters}</span>)`</span>,</span>
   <span class="hljs-attr">output_fields</span>: [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;geo&#x27;</span>],
@@ -669,42 +1095,47 @@ System.out.println(<span class="hljs-string">&quot;Query results:&quot;</span>);
     <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(ret);
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">centerPointLon, centerPointLat := <span class="hljs-number">13.403683</span>, <span class="hljs-number">52.520711</span>
-radiusMeters := <span class="hljs-number">1000.0</span>
-centralPointWKT := fmt.Sprintf(<span class="hljs-string">&quot;POINT(%f %f)&quot;</span>, centerPointLon, centerPointLat)
+<pre><code translate="no" class="language-csharp">
+<span class="hljs-built_in">float</span> centerPointLon = <span class="hljs-number">13.403683f</span>;
+<span class="hljs-built_in">float</span> centerPointLat = <span class="hljs-number">52.520711f</span>;
+<span class="hljs-built_in">float</span> radiusMeters = <span class="hljs-number">1000.0f</span>;
+<span class="hljs-built_in">string</span> centralPointWkt = <span class="hljs-string">$&quot;POINT(<span class="hljs-subst">{centerPointLon}</span> <span class="hljs-subst">{centerPointLat}</span>)&quot;</span>;
 
-filterExpr := fmt.Sprintf(<span class="hljs-string">&quot;st_dwithin(geo, &#x27;%s&#x27;, %f)&quot;</span>, centralPointWKT, radiusMeters)
-_, err = cli.Query(ctx, milvusclient.NewQueryOption(<span class="hljs-string">&quot;geo_collection&quot;</span>).
-    WithFilter(filterExpr).
-    WithOutputFields(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
-<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    fmt.Println(err.Error())
-    <span class="hljs-keyword">return</span>
+<span class="hljs-keyword">var</span> queryResults = <span class="hljs-keyword">await</span> client.QueryAsync(<span class="hljs-keyword">new</span> QueryReq
+{
+    CollectionName = COLLECTION_NAME,
+    Expression = <span class="hljs-string">$&quot;st_dwithin(geo, &#x27;<span class="hljs-subst">{centralPointWkt}</span>&#x27;, <span class="hljs-subst">{radiusMeters}</span>)&quot;</span>,
+    Parameters = <span class="hljs-keyword">new</span> QueryParameters { OutputFields = { <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span> } }
+});
+<span class="hljs-keyword">for</span> (<span class="hljs-built_in">int</span> i = <span class="hljs-number">0</span>; i &lt; queryResults.RowCount; i++)
+{
+    Console.WriteLine(<span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, queryResults.GetRow(i).Select(pair =&gt; <span class="hljs-string">$&quot;<span class="hljs-subst">{pair.Key}</span>=<span class="hljs-subst">{pair.Value}</span>&quot;</span>)));
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
-
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 6. Query geometric objects within a specified distance ===&quot;</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/query&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;filter&quot;: &quot;st_dwithin(geo, &#x27;</span>\&#x27;<span class="hljs-string">&#x27;POINT(13.403683 52.520711)&#x27;</span>\&#x27;<span class="hljs-string">&#x27;, 1000.0)&quot;,
-    &quot;outputFields&quot;: [&quot;name&quot;, &quot;geo&quot;]
-}&#x27;</span>
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/query&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;<span class="hljs-variable">${COLLECTION_NAME}</span>\&quot;,
+    \&quot;filter\&quot;: \&quot;st_dwithin(geo, &#x27;POINT(13.403683 52.520711)&#x27;, 1000.0)\&quot;,
+    \&quot;outputFields\&quot;: [\&quot;name\&quot;, \&quot;geo\&quot;]
+  }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h4 id="Example-3-Combine-vector-similarity-with-a-spatial-filter" class="common-anchor-header">المثال 3: دمج تشابه المتجهات مع مرشح مكاني</h4><div class="multipleCode">
    <a href="#python">بايثون</a>
  <a href="#java">   جافا</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python">vectors_to_search = rng.random((<span class="hljs-number">1</span>, dim))
-result = milvus_client.search(
+<pre><code translate="no" class="language-python">vectors_to_search = [[<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>]]
+result = client.search(
     collection_name,
     vectors_to_search,
     limit=<span class="hljs-number">3</span>,
@@ -714,20 +1145,15 @@ result = milvus_client.search(
 <span class="hljs-keyword">for</span> hits <span class="hljs-keyword">in</span> result:
     <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> hits:
         <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;hit: <span class="hljs-subst">{hit}</span>&quot;</span>)
-        
-<span class="hljs-comment"># Expected output:</span>
-<span class="hljs-comment"># hit: {&#x27;id&#x27;: 6, &#x27;distance&#x27;: 1.3406795263290405, &#x27;entity&#x27;: {&#x27;name&#x27;: &#x27;Shop F&#x27;, &#x27;geo&#x27;: &#x27;POINT (13.408529 52.519274)&#x27;}}</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.SearchReq;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.data.FloatVec;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.SearchResp;
 
-<span class="hljs-type">Random</span> <span class="hljs-variable">ran</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Random</span>();
-List&lt;Float&gt; vector = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
-<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">d</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; d &lt; DIM; ++d) {
-    vector.add(ran.nextFloat());
-}
-String filter=String.format(<span class="hljs-string">&quot;st_within(geo, &#x27;%s&#x27;)&quot;</span>, boundingBoxWkt);
+<span class="hljs-comment"># Expected output:</span>
+<span class="hljs-comment"># hit: {&#x27;id&#x27;: 4, &#x27;distance&#x27;: 1.1200000047683716, &#x27;entity&#x27;: {&#x27;geo&#x27;: &#x27;POINT (13.408223 52.516876)&#x27;, &#x27;name&#x27;: &#x27;Shop D&#x27;}}</span>
+<span class="hljs-comment"># hit: {&#x27;id&#x27;: 6, &#x27;distance&#x27;: 2.0, &#x27;entity&#x27;: {&#x27;geo&#x27;: &#x27;POINT (13.408529 52.519274)&#x27;, &#x27;name&#x27;: &#x27;Shop F&#x27;}}</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">boundingBoxWkt</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>;
+
+List&lt;Float&gt; vector = Arrays.asList(<span class="hljs-number">0.1f</span>, <span class="hljs-number">0.2f</span>, <span class="hljs-number">0.3f</span>, <span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span>);
+<span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> String.format(<span class="hljs-string">&quot;st_within(geo, &#x27;%s&#x27;)&quot;</span>, boundingBoxWkt);
 <span class="hljs-type">SearchReq</span> <span class="hljs-variable">request</span> <span class="hljs-operator">=</span> SearchReq.builder()
         .collectionName(COLLECTION_NAME)
         .data(Collections.singletonList(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FloatVec</span>(vector)))
@@ -743,55 +1169,138 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = statusR.getSearc
     }
 }
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">queryVector := []<span class="hljs-type">float32</span>{<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>}
+boundingBoxWkt := <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>
+
+filter := <span class="hljs-string">&quot;st_within(geo, &#x27;&quot;</span> + boundingBoxWkt + <span class="hljs-string">&quot;&#x27;)&quot;</span>
+
+resultSets, err := client.Search(ctx, milvusclient.NewSearchOption(collectionName, <span class="hljs-number">3</span>, []entity.Vector{entity.FloatVector(queryVector)}).
+    WithFilter(filter).
+    WithOutputFields(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+<span class="hljs-keyword">for</span> _, resultSet := <span class="hljs-keyword">range</span> resultSets {
+    idCol := resultSet.IDs
+    nameCol := resultSet.GetColumn(<span class="hljs-string">&quot;name&quot;</span>)
+    geoCol := resultSet.GetColumn(<span class="hljs-string">&quot;geo&quot;</span>)
+    <span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt; resultSet.ResultCount; i++ {
+        id, _ := idCol.GetAsInt64(i)
+        name, _ := nameCol.GetAsString(i)
+        geo, _ := geoCol.GetAsString(i)
+        log.Println(<span class="hljs-string">&quot;id:&quot;</span>, id, <span class="hljs-string">&quot;score:&quot;</span>, resultSet.Scores[i], <span class="hljs-string">&quot;name:&quot;</span>, name, <span class="hljs-string">&quot;geo:&quot;</span>, geo)
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">bounding_box_wkt</span> = <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-built_in">format!</span>(<span class="hljs-string">&quot;st_within(geo, &#x27;{}&#x27;)&quot;</span>, bounding_box_wkt);
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">response</span> = client
+    .<span class="hljs-title function_ invoke__">search</span>(
+        SearchRequest::<span class="hljs-title function_ invoke__">builder</span>()
+            .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+            .<span class="hljs-title function_ invoke__">vector_field</span>(<span class="hljs-string">&quot;embeddings&quot;</span>)
+            .<span class="hljs-title function_ invoke__">vectors</span>(SearchVectors::<span class="hljs-title function_ invoke__">Float</span>(<span class="hljs-built_in">vec!</span>[<span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.1f32</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>]]))
+            .<span class="hljs-title function_ invoke__">filter</span>(filter)
+            .<span class="hljs-title function_ invoke__">output_fields</span>([<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>])
+            .<span class="hljs-title function_ invoke__">limit</span>(<span class="hljs-number">3</span>)
+            .<span class="hljs-title function_ invoke__">build</span>()?,
+    )
+    .<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">result</span> <span class="hljs-keyword">in</span> response.<span class="hljs-title function_ invoke__">results</span>() {
+    <span class="hljs-keyword">for</span> <span class="hljs-variable">row</span> <span class="hljs-keyword">in</span> result.<span class="hljs-title function_ invoke__">rows</span>()? {
+        <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, row.<span class="hljs-title function_ invoke__">to_entity_row</span>()?);
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">
+std::vector&lt;<span class="hljs-type">float</span>&gt; query_vector = {<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>};
+std::string filter = <span class="hljs-string">&quot;st_within(geo, &#x27;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&#x27;)&quot;</span>;
+<span class="hljs-keyword">auto</span> request = milvus::<span class="hljs-built_in">SearchRequest</span>()
+                   .<span class="hljs-built_in">WithCollectionName</span>(collection_name)
+                   .<span class="hljs-built_in">WithAnnsField</span>(<span class="hljs-string">&quot;embeddings&quot;</span>)
+                   .<span class="hljs-built_in">WithLimit</span>(<span class="hljs-number">3</span>)
+                   .<span class="hljs-built_in">WithFilter</span>(filter)
+                   .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;name&quot;</span>)
+                   .<span class="hljs-built_in">AddOutputField</span>(<span class="hljs-string">&quot;geo&quot;</span>)
+                   .<span class="hljs-built_in">AddFloatVector</span>(query_vector);
+
+milvus::SearchResponse response;
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Search</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+<span class="hljs-keyword">auto</span> search_results = response.<span class="hljs-built_in">Results</span>();
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; result : search_results.<span class="hljs-built_in">Results</span>()) {
+    milvus::EntityRows output_rows;
+    status = result.<span class="hljs-built_in">OutputRows</span>(output_rows);
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; row : output_rows) {
+        std::cout &lt;&lt; <span class="hljs-string">&quot;\t&quot;</span> &lt;&lt; row &lt;&lt; std::endl;
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> vectors_to_search = [[<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>]];
-<span class="hljs-keyword">const</span> search_results = <span class="hljs-keyword">await</span> milvusClient.<span class="hljs-title function_">search</span>({
+<span class="hljs-keyword">const</span> bounding_box_wkt = <span class="hljs-string">`POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))`</span>;
+
+<span class="hljs-keyword">const</span> search_results = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">search</span>({
   <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&quot;geo_collection&quot;</span>,
-  <span class="hljs-attr">vectors</span>: vectors_to_search,
+  <span class="hljs-attr">data</span>: vectors_to_search,
   <span class="hljs-attr">limit</span>: <span class="hljs-number">3</span>,
   <span class="hljs-attr">output_fields</span>: [<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>],
-<span class="highlighted-wrapper-line">  <span class="hljs-attr">filter</span>: <span class="hljs-string">`st_within(geo, &#x27;<span class="hljs-subst">${bounding_box_wkt}</span>&#x27;)`</span>,</span>
+  <span class="hljs-attr">filter</span>: <span class="hljs-string">`st_within(geo, &#x27;<span class="hljs-subst">${bounding_box_wkt}</span>&#x27;)`</span>,
 });
-<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> hits <span class="hljs-keyword">of</span> search_results.<span class="hljs-property">results</span>) {
-  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> hit <span class="hljs-keyword">of</span> hits) {
-    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`hit: <span class="hljs-subst">${<span class="hljs-built_in">JSON</span>.stringify(hit)}</span>`</span>);
-  }
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> hit <span class="hljs-keyword">of</span> search_results.<span class="hljs-property">results</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`hit: <span class="hljs-subst">${<span class="hljs-built_in">JSON</span>.stringify(hit)}</span>`</span>);
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">queryVector := []<span class="hljs-type">float32</span>{<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>, <span class="hljs-number">0.7</span>, <span class="hljs-number">0.8</span>}
+<pre><code translate="no" class="language-csharp">
+<span class="hljs-built_in">string</span> boundingBoxWkt = <span class="hljs-string">&quot;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&quot;</span>;
 
-resultSets, err := cli.Search(ctx, milvusclient.NewSearchOption(
-    <span class="hljs-string">&quot;geo_collection&quot;</span>, <span class="hljs-comment">// collectionName</span>
-    <span class="hljs-number">3</span>,                <span class="hljs-comment">// limit</span>
-    []entity.Vector{entity.FloatVector(queryVector)},
-).WithANNSField(<span class="hljs-string">&quot;embeddings&quot;</span>).
-    WithFilter(filterExpr).
-    WithOutputFields(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span>))
-<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
-    fmt.Println(err.Error())
-    <span class="hljs-keyword">return</span>
-}
-
-<span class="hljs-keyword">for</span> _, rs := <span class="hljs-keyword">range</span> resultSets {
-    fmt.Println(<span class="hljs-string">&quot;IDs: &quot;</span>, rs.IDs)
-    fmt.Println(<span class="hljs-string">&quot;Scores: &quot;</span>, rs.Scores)
-}
+<span class="hljs-keyword">var</span> result = <span class="hljs-keyword">await</span> client.SearchAsync(<span class="hljs-keyword">new</span> SearchReq
+{
+    CollectionName = COLLECTION_NAME,
+    VectorFieldName = <span class="hljs-string">&quot;embeddings&quot;</span>,
+    Vectors = <span class="hljs-keyword">new</span>[] { <span class="hljs-keyword">new</span> ReadOnlyMemory&lt;<span class="hljs-built_in">float</span>&gt;(<span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.1f</span>, <span class="hljs-number">0.2f</span>, <span class="hljs-number">0.3f</span>, <span class="hljs-number">0.4f</span>, <span class="hljs-number">0.5f</span>, <span class="hljs-number">0.6f</span>, <span class="hljs-number">0.7f</span>, <span class="hljs-number">0.8f</span> }) },
+    Limit = <span class="hljs-number">3</span>,
+    Parameters = <span class="hljs-keyword">new</span> SearchParameters
+    {
+        OutputFields = { <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;geo&quot;</span> },
+        Expression = <span class="hljs-string">$&quot;st_within(geo, &#x27;<span class="hljs-subst">{boundingBoxWkt}</span>&#x27;)&quot;</span>
+    }
+});
+Console.WriteLine(result.SingleResults?.FirstOrDefault()?.Scores.Count ?? <span class="hljs-number">0</span>);
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
-<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># Define bounding box coordinates</span>
+TOP_LEFT_LON=13.403683
+TOP_LEFT_LAT=52.520711
+BOTTOM_RIGHT_LON=13.455868
+BOTTOM_RIGHT_LAT=52.495862
 
+<span class="hljs-comment"># Construct WKT polygon</span>
+BOUNDING_BOX_WKT=<span class="hljs-string">&quot;POLYGON((<span class="hljs-variable">${TOP_LEFT_LON}</span> <span class="hljs-variable">${TOP_LEFT_LAT}</span>, <span class="hljs-variable">${BOTTOM_RIGHT_LON}</span> <span class="hljs-variable">${TOP_LEFT_LAT}</span>, <span class="hljs-variable">${BOTTOM_RIGHT_LON}</span> <span class="hljs-variable">${BOTTOM_RIGHT_LAT}</span>, <span class="hljs-variable">${TOP_LEFT_LON}</span> <span class="hljs-variable">${BOTTOM_RIGHT_LAT}</span>, <span class="hljs-variable">${TOP_LEFT_LON}</span> <span class="hljs-variable">${TOP_LEFT_LAT}</span>))&quot;</span>
+
+<span class="hljs-comment"># Define query vector (same as the Go SDK query vector)</span>
+QUERY_VECTOR=<span class="hljs-string">&quot;[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]&quot;</span>
+<span class="hljs-built_in">echo</span> -e <span class="hljs-string">&quot;\n\n=== 7. Execute vector search with st_within filter (Geospatial + Vector Search) ===&quot;</span>
+<span class="hljs-comment"># Execute vector search with st_within filter (Geospatial + Vector Search)</span>
 curl --request POST \
---url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
---header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
---header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
--d <span class="hljs-string">&#x27;{
-    &quot;collectionName&quot;: &quot;geo_collection&quot;,
-    &quot;data&quot;: [[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]],
-    &quot;limit&quot;: 3,
-    &quot;filter&quot;: &quot;st_within(geo, &#x27;</span>\&#x27;<span class="hljs-string">&#x27;POLYGON((13.403683 52.520711, 13.455868 52.520711, 13.455868 52.495862, 13.403683 52.495862, 13.403683 52.520711))&#x27;</span>\&#x27;<span class="hljs-string">&#x27;)&quot;,
-    &quot;outputFields&quot;: [&quot;name&quot;, &quot;geo&quot;],
-    &quot;searchParams&quot;: {&quot;metricType&quot;: &quot;L2&quot;}
-}&#x27;</span>
+  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  --header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+  --data <span class="hljs-string">&quot;{
+    \&quot;collectionName\&quot;: \&quot;geo_collection\&quot;,
+    \&quot;data\&quot;: [<span class="hljs-variable">${QUERY_VECTOR}</span>],
+    \&quot;annsField\&quot;: \&quot;embeddings\&quot;,
+    \&quot;filter\&quot;: \&quot;st_within(geo, &#x27;<span class="hljs-variable">${BOUNDING_BOX_WKT}</span>&#x27;)\&quot;,
+    \&quot;limit\&quot;: 3,
+    \&quot;outputFields\&quot;: [\&quot;name\&quot;, \&quot;geo\&quot;]
+  }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Next-Accelerate-queries" class="common-anchor-header">التالي: تسريع الاستعلامات<button data-href="#Next-Accelerate-queries" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -808,7 +1317,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بشكل افتراضي، ستقوم الاستعلامات على حقول " <code translate="no">GEOMETRY</code> " التي لا تحتوي على فهرس بإجراء مسح كامل لجميع الصفوف، مما قد يؤدي إلى بطء الأداء عند التعامل مع مجموعات البيانات الكبيرة. لتسريع الاستعلامات الهندسية، قم بإنشاء فهرس " <code translate="no">RTREE</code> " لحقل "GEOMETRY" الخاص بك.</p>
+    </button></h2><p>بشكل افتراضي، ستقوم الاستعلامات على حقول « <code translate="no">GEOMETRY</code> » التي لا تحتوي على فهرس بإجراء مسح كامل لجميع الصفوف، مما قد يؤدي إلى بطء الأداء عند التعامل مع مجموعات البيانات الكبيرة. لتسريع الاستعلامات الهندسية، قم بإنشاء فهرس « <code translate="no">RTREE</code> » لحقل «GEOMETRY» الخاص بك.</p>
 <p>للحصول على التفاصيل، راجع <a href="/docs/ar/rtree.md">RTREE</a>.</p>
 <h2 id="FAQ" class="common-anchor-header">الأسئلة الشائعة<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -840,7 +1349,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لا، لا يمكن إدراج البيانات الهندسية في حقل ديناميكي. قبل إدراج البيانات الهندسية، تأكد من تعريف حقل <code translate="no">GEOMETRY</code> بشكل صريح في مخطط مجموعتك.</p>
+    </button></h3><p>لا، لا يمكن إدراج البيانات الهندسية في حقل ديناميكي. قبل إدراج البيانات الهندسية، تأكد من أن حقل <code translate="no">GEOMETRY</code> قد تم تعريفه صراحةً في مخطط مجموعتك.</p>
 <h3 id="Does-the-GEOMETRY-field-support-the-mmap-feature" class="common-anchor-header">هل يدعم حقل GEOMETRY ميزة mmap؟<button data-href="#Does-the-GEOMETRY-field-support-the-mmap-feature" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -857,7 +1366,7 @@ curl --request POST \
         ></path>
       </svg>
     </button></h3><p>نعم، يدعم حقل <code translate="no">GEOMETRY</code> ميزة mmap. لمزيد من المعلومات، راجع <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">استخدام mmap</a>.</p>
-<h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">هل يمكنني تعريف حقل GEOMETRY على أنه قابل للقيمة الفارغة أو تعيين قيمة افتراضية له؟<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
+<h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">هل يمكنني تعريف حقل GEOMETRY على أنه قابل للفراغ أو تعيين قيمة افتراضية له؟<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

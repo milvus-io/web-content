@@ -35,7 +35,7 @@ title: 管理资源组
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>一个资源组可以包含 Milvus 集群中的部分或全部查询节点。 您可以根据自身需求，灵活决定如何在资源组之间分配查询节点。例如，在多集合场景中，您可以将适当数量的查询节点分配给每个资源组，并将 Collections 加载到不同的资源组中，从而使每个 Collection 内的操作在物理上与其他 Collection 中的操作相互独立。</p>
+    </button></h2><p>一个资源组可以包含 Milvus 集群中的部分或全部查询节点。 您可以根据自身需求，灵活决定如何在资源组之间分配查询节点。例如，在多集合场景中，您可以为每个资源组分配适当数量的查询节点，并将 Collections 加载到不同的资源组中，从而使每个 Collection 内的操作在物理上与其他 Collection 中的操作相互独立。</p>
 <p>请注意，Milvus 实例在启动时会维护一个默认资源组来容纳所有查询节点，并将其命名为<strong>__default_resource_group</strong>。</p>
 <p>从 2.4.1 版本开始，Milvus 提供了声明式资源组 API，而旧版资源组 API 已被废弃。新的声明式 API 使用户能够实现幂等性，从而更轻松地在云原生环境中进行二次开发。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">资源组的概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ title: 管理资源组
 <li>当 Milvus 集群中的查询节点数量不足时，即<code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> ，总会存在某些资源组无法获得足够的查询节点。</li>
 <li>当 Milvus 集群中的查询节点数量过多时，即<code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code> ，冗余的查询节点将始终首先被分配到<strong>__default_resource_group</strong>中。</li>
 </ul>
-<p>当然，如果集群中的 QueryNodes 数量发生变化，Milvus 会持续尝试调整以满足最终条件。因此，您可以先应用资源组配置变更，然后执行 QueryNode 扩展。</p>
+<p>当然，如果集群中的 QueryNodes 数量发生变化，Milvus 会持续尝试调整以满足最终条件。因此，您可以先应用资源组配置更改，然后执行 QueryNodes 的弹性扩展。</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">使用声明式 API 管理资源组<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,7 +90,7 @@ title: 管理资源组
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>本页面上的所有代码示例均基于 PyMilvus 2.6.17。在运行这些代码之前，请先升级您的 PyMilvus 安装版本。</p>
+<p>本页面上的所有代码示例均基于 PyMilvus 2.6.18。在运行这些代码之前，请先升级您的 PyMilvus 安装版本。</p>
 </div>
 <ol>
 <li><p>创建资源组。</p>
@@ -136,7 +136,7 @@ node_num = <span class="hljs-number">0</span>
 <span class="hljs-comment">#   &lt;nodes:[]&gt;              // node detail info</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>在资源组之间迁移节点。</p>
-<p>您可能会注意到，该资源组目前尚无任何查询节点。请按以下步骤将部分节点从默认资源组迁移至您创建的资源组：
+<p>您可能会注意到，该资源组目前尚无任何查询节点。请按以下步骤将部分节点从默认资源组迁移到您创建的资源组中：
 假设集群的<strong>__default_resource_group</strong>中目前有 1 个 QueryNode，我们希望将其中一个节点迁移到新创建的<strong>资源组中</strong>。<code translate="no">update_resource_groups</code> 确保了多个配置更改的原子性，因此 Milvus 不会看到任何中间状态。</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
@@ -161,7 +161,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <span class="hljs-comment"># After a while, succeeded in moving 1 node(s) from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>将Collection和分区加载到资源组中。</p>
-<p>一旦资源组中存在查询节点，即可将 Collections 加载到该资源组中。以下代码片段假设名为<code translate="no">demo</code> 的 Collection 已存在。</p>
+<p>一旦资源组中存在查询节点，即可将Collection加载到该资源组中。以下代码片段假设名为<code translate="no">demo</code> 的Collection已存在。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
 
 collection_name = <span class="hljs-string">&quot;demo&quot;</span>
@@ -182,8 +182,8 @@ partition = <span class="hljs-string">&quot;Novels&quot;</span>
 milvus_client.load_partitions(collection, [partition], replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>请注意，<code translate="no">_resource_groups</code> 是可选参数，若未指定，Milvus 会将副本加载到默认资源组中的查询节点上。</p>
-<p>若要让 Milvus 将 Collections 的每个副本加载到不同的资源组中，请确保资源组的数量等于副本的数量。</p></li>
-<li><p>在资源组之间迁移副本。</p>
+<p>若要让 Milvus 将 Collection 的每个副本加载到不同的资源组中，请确保资源组的数量等于副本的数量。</p></li>
+<li><p>在资源组之间转移副本。</p>
 <p>Milvus 利用<a href="/docs/zh/v2.6.x/replica.md">副本</a>在分布于多个查询节点<a href="/docs/zh/v2.6.x/glossary.md#Segment">的分段之间</a>实现负载均衡。您可以按照以下步骤将 Collection 的某些副本从一个资源组移动到另一个资源组：</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>

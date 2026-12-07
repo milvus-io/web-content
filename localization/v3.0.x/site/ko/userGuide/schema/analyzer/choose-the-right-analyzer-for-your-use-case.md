@@ -1,9 +1,9 @@
 ---
 id: choose-the-right-analyzer-for-your-use-case.md
-title: 사용 사례에 적합한 분석기를 선택하세요
+title: 사용 사례에 적합한 분석기 선택하기
 summary: 참고 사항
 ---
-<h1 id="Choose-the-Right-Analyzer-for-Your-Use-Case" class="common-anchor-header">사용 사례에 적합한 분석기를 선택하세요<button data-href="#Choose-the-Right-Analyzer-for-Your-Use-Case" class="anchor-icon" translate="no">
+<h1 id="Choose-the-Right-Analyzer-for-Your-Use-Case" class="common-anchor-header">사용 사례에 적합한 분석기 선택하기<button data-href="#Choose-the-Right-Analyzer-for-Your-Use-Case" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: 참고 사항
         ></path>
       </svg>
     </button></h1><div class="alert note">
-<p>이 가이드는 분석기 선정에 대한 실질적인 의사 결정에 중점을 둡니다. 분석기 구성 요소 및 분석기 매개변수 추가 방법에 대한 기술적 세부 사항은 <a href="/docs/ko/analyzer-overview.md">‘분석기 개요’를</a> 참조하십시오.</p>
+<p>이 가이드는 분석기 선택에 대한 실질적인 의사 결정에 중점을 둡니다. 분석기 구성 요소 및 분석기 매개변수 추가 방법에 대한 기술적 세부 정보는 <a href="/docs/ko/analyzer-overview.md">‘분석기 개요’를</a> 참조하십시오.</p>
 </div>
 <h2 id="Understand-analyzers-in-2-minutes" class="common-anchor-header">2분 만에 분석기 이해하기<button data-href="#Understand-analyzers-in-2-minutes" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -36,7 +36,7 @@ summary: 참고 사항
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus에서 분석기는 이 필드에 저장된 텍스트를 처리하여 <a href="/docs/ko/full-text-search.md">전체 텍스트 검색</a> (BM25), <a href="/docs/ko/phrase-match.md">구문 일치</a> 또는 <a href="/docs/ko/keyword-match.md">텍스트 일치와</a> 같은 기능을 통해 검색이 가능하도록 만듭니다. 이를 원시 콘텐츠를 검색 가능한 토큰으로 변환하는 텍스트 프로세서로 생각하면 됩니다.</p>
+    </button></h2><p>Milvus에서 분석기는 이 필드에 저장된 텍스트를 처리하여 <a href="/docs/ko/full-text-search.md">전체 텍스트 검색</a> (BM25), <a href="/docs/ko/phrase-match.md">구문 일치</a> 또는 <a href="/docs/ko/keyword-match.md">텍스트 일치와</a> 같은 기능을 통해 검색이 가능하도록 만듭니다. 이를 원시 콘텐츠를 검색 가능한 토큰으로 변환하는 텍스트 프로세서로 생각하시면 됩니다.</p>
 <p>애널라이저는 다음과 같은 간단한 2단계 파이프라인으로 작동합니다:</p>
 <p><span class="img-wrapper">
   
@@ -46,10 +46,10 @@ summary: 참고 사항
  </span></p>
 <ol>
 <li><p><strong>토큰화(필수):</strong> 이 초기 단계에서는 <strong>토큰화기를</strong> 적용하여 연속된 텍스트 문자열을 토큰이라고 하는 개별적이고 의미 있는 단위로 분할합니다. 토큰화 방법은 언어와 콘텐츠 유형에 따라 크게 달라질 수 있습니다.</p></li>
-<li><p><strong>토큰 필터링(선택 사항):</strong> 토큰화 후, <strong>필터를</strong> 적용하여 토큰을 수정, 제거 또는 정제합니다. 이러한 작업에는 모든 토큰을 소문자로 변환하거나, 흔한 무의미한 단어(예: 스톱워드)를 제거하거나, 단어를 어근 형태로 축소(스템밍)하는 것이 포함될 수 있습니다.</p></li>
+<li><p><strong>토큰 필터링(선택 사항):</strong> 토큰화 후, <strong>필터를</strong> 적용하여 토큰을 수정, 제거 또는 정제합니다. 이러한 작업에는 모든 토큰을 소문자로 변환하거나, 흔한 무의미한 단어(예: 스톱워드)를 제거하거나, 단어를 어근 형태로 줄이는(스템밍) 작업이 포함될 수 있습니다.</p></li>
 </ol>
 <p><strong>예시</strong>:</p>
-<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot; 
+<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot;
        1. Tokenization → [&quot;Hello&quot;, &quot;World&quot;, &quot;!&quot;]
        2. Lowercase &amp; Punctuation Filtering → [&quot;hello&quot;, &quot;world&quot;]
 <button class="copy-code-btn"></button></code></pre>
@@ -68,7 +68,7 @@ summary: 참고 사항
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>부적절한 분석기를 선택하면 관련 문서를 검색할 수 없게 되거나 관련 없는 결과가 반환될 수 있습니다.</p>
+    </button></h2><p>부적절한 분석기를 선택하면 관련 문서를 검색할 수 없거나 관련 없는 결과가 반환될 수 있습니다.</p>
 <p>다음 표는 부적절한 분석기 선택으로 인해 발생하는 일반적인 문제를 요약하고, 검색 문제를 진단하기 위한 실질적인 해결책을 제시합니다.</p>
 <table>
    <tr>
@@ -87,7 +87,7 @@ summary: 참고 사항
    </tr>
    <tr>
      <td><p>과소 토큰화</p></td>
-     <td><p>여러 단어로 구성된 구의 구성 요소를 검색할 때, 해당 구 전체가 포함된 문서가 반환되지 않습니다.</p></td>
+     <td><p>여러 단어로 구성된 구의 일부를 검색할 때, 해당 구 전체가 포함된 문서가 반환되지 않습니다.</p></td>
      <td><p><code translate="no">"state-of-the-art"</code> → <code translate="no">['state-of-the-art']</code></p></td>
      <td><p>다음이 포함된 분석기 <a href="/docs/ko/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> 토큰화기를</p></td>
      <td><p>구두점과 공백을 기준으로 분할하는 <a href="/docs/ko/standard-tokenizer.md"><code translate="no">standard</code></a> 토큰화기를 사용하여 구두점과 공백을 기준으로 분할하고, 사용자 정의 <a href="/docs/ko/regex-filter.md">정규식</a> 필터를 사용하십시오.</p></td>
@@ -95,7 +95,7 @@ summary: 참고 사항
    <tr>
      <td><p>언어 불일치</p></td>
      <td><p>특정 언어에 대한 검색 결과가 무의미하거나 아예 표시되지 않습니다.</p></td>
-     <td><p>중국어 텍스트: <code translate="no">"机器学习"</code> → <code translate="no">['机器学习']</code> (토큰 1개)</p></td>
+     <td><p>중국어 텍스트: <code translate="no">"机器学习"</code> → <code translate="no">['机器学习']</code> (하나의 토큰)</p></td>
      <td><p><a href="/docs/ko/english-analyzer.md"><code translate="no">english</code></a> 분석기</p></td>
      <td><p>다음과 같은 언어별 분석기를 사용하십시오. <a href="/docs/ko/chinese-analyzer.md"><code translate="no">chinese</code></a>.</p></td>
    </tr>
@@ -104,7 +104,7 @@ summary: 참고 사항
      <td><p>사용자는 병음을 입력하지만, 색인된 텍스트는 한자를 사용합니다.</p></td>
      <td><p>중국어 텍스트: <code translate="no">"足球"</code>; 쿼리 텍스트: <code translate="no">"zuqiu"</code></p></td>
      <td><p>한자 토큰만 생성하는 분석기</p></td>
-     <td><p>다음과 같은 사용자 정의 분석기를 사용하십시오. <a href="/docs/ko/jieba-tokenizer.md"><code translate="no">jieba</code></a> 토큰화기 및 <a href="/docs/ko/pinyin-filter.md"><code translate="no">pinyin</code></a> 필터를 갖춘 사용자 정의 분석기를 사용하십시오.</p></td>
+     <td><p>다음과 같은 사용자 정의 분석기를 사용하십시오. <a href="/docs/ko/jieba-tokenizer.md"><code translate="no">jieba</code></a> 토큰화기 및 <a href="/docs/ko/pinyin-filter.md"><code translate="no">pinyin</code></a> 필터가 포함된 사용자 정의 분석기를 사용하십시오.</p></td>
    </tr>
 </table>
 <h2 id="First-question-Do-you-need-to-choose-an-analyzer" class="common-anchor-header">첫 번째 질문: 분석기를 선택해야 할까요?<button data-href="#First-question-Do-you-need-to-choose-an-analyzer" class="anchor-icon" translate="no">
@@ -138,10 +138,10 @@ summary: 참고 사항
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>전체 텍스트 검색과 같은 텍스트 검색 기능을 사용할 때 분석기를 명시적으로 지정하지 않으면, Milvus는 자동으로 <a href="/docs/ko/standard-analyzer.md"><code translate="no">standard</code></a> 분석기를 자동으로 사용합니다.</p>
+    </button></h3><p>전체 텍스트 검색과 같은 텍스트 검색 기능을 사용할 때 분석기를 명시적으로 지정하지 않으면, Milvus는 자동으로 <a href="/docs/ko/standard-analyzer.md"><code translate="no">standard</code></a> 분석기를 사용합니다.</p>
 <p><code translate="no">standard</code> 분석기는 다음과 같은 동작을 합니다:</p>
 <ul>
-<li><p>공백과 구두점을 기준으로 텍스트를 분할합니다.</p></li>
+<li><p>공백과 구두점을 기준으로 텍스트를 분할합니다</p></li>
 <li><p>모든 토큰을 소문자로 변환합니다</p></li>
 <li><p>내장된 일반적인 영어 스톱 워드 세트와 대부분의 구두점을 제거합니다</p></li>
 </ul>
@@ -164,7 +164,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이 표를 사용하여 기본 제공되는 ‘ <code translate="no">standard</code> ’ 분석기가 귀하의 요구 사항을 충족하는지 빠르게 확인하십시오. 충족하지 않는 경우, 다른 방법을 선택해야 합니다.</p>
+    </button></h3><p>이 표를 사용하여 기본 제공되는 <code translate="no">standard</code> 분석기가 귀하의 요구 사항을 충족하는지 빠르게 확인하십시오. 충족하지 않는 경우, 다른 방법을 선택해야 합니다.</p>
 <table>
    <tr>
      <th><p>콘텐츠</p></th>
@@ -176,7 +176,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
      <td><p>영어 블로그 게시물</p></td>
      <td><p>✅ 예</p></td>
      <td><p>기본 동작으로 충분합니다.</p></td>
-     <td><p>기본값을 사용하세요(별도의 구성이 필요하지 않음).</p></td>
+     <td><p>기본값을 사용합니다(별도의 구성이 필요 없음).</p></td>
    </tr>
    <tr>
      <td><p>중국어 문서</p></td>
@@ -200,25 +200,25 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
      <td><p>기술 문서</p></td>
      <td><p>❌ 아니요</p></td>
      <td><p><code translate="no">C++</code> 와 같은 용어에서 구두점이 제거됩니다.</p></td>
-     <td><p>토큰화기를 사용하여 사용자 정의 분석기를 생성하십시오 <a href="/docs/ko/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> 토큰화기와 <a href="/docs/ko/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a> 필터를 사용하여 사용자 정의 분석기를 만드십시오.</p></td>
+     <td><p>다음과 같은 <a href="/docs/ko/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> 토큰화기와 <a href="/docs/ko/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a> 필터를 사용하여 사용자 정의 분석기를 만드십시오.</p></td>
    </tr>
    <tr>
      <td><p>프랑스어/스페인어 텍스트와 같이 공백으로 구분된 언어</p></td>
      <td><p>⚠️ 주의</p></td>
      <td><p>악센트가 있는 문자(<code translate="no">café</code> 대 <code translate="no">cafe</code>)가 일치하지 않을 수 있습니다.</p></td>
-     <td><p>더 나은 결과를 얻으려면 <a href="/docs/ko/ascii-folding-filter.md"><code translate="no">asciifolding</code></a> 사용하는 사용자 정의 분석기를 권장합니다.</p></td>
+     <td><p>더 나은 결과를 얻으려면 <a href="/docs/ko/ascii-folding-filter.md"><code translate="no">asciifolding</code></a> 사용하는 사용자 정의 분석기를 사용하는 것이 좋습니다.</p></td>
    </tr>
    <tr>
      <td><p>다국어 또는 알 수 없는 언어</p></td>
-     <td><p>❌ 안 됨</p></td>
+     <td><p>❌ 아니요</p></td>
      <td><p><code translate="no">standard</code> 분석기에는 다양한 문자 집합과 토큰화 규칙을 처리하는 데 필요한 언어별 로직이 부족합니다.</p></td>
-     <td><p>유니코드 인식 토큰화를 위해 <a href="/docs/ko/icu-tokenizer.md"><code translate="no">icu</code></a> 유니코드 인식 토큰화를 수행하십시오. </p><p>또는 다국어 콘텐츠를 보다 정확하게 처리하기 위해 <a href="/docs/ko/multi-language-analyzers.md">다국어 분석기나</a> <a href="/docs/ko/language-identifier.md">언어 식별자를</a> 구성하는 것을 고려해 보십시오.</p></td>
+     <td><p>유니코드 인식 토큰화를 위해 <a href="/docs/ko/icu-tokenizer.md"><code translate="no">icu</code></a> 유니코드 인식 토큰화를 위한 토큰화기를 사용하십시오. </p><p>또는 다국어 콘텐츠를 보다 정확하게 처리하기 위해 <a href="/docs/ko/multi-language-analyzers.md">다국어 분석기나</a> <a href="/docs/ko/language-identifier.md">언어 식별자를</a> 구성하는 것을 고려해 보십시오.</p></td>
    </tr>
 </table>
 <p>기본 <code translate="no">standard</code> 분석기가 요구 사항을 충족하지 못하는 경우, 다른 분석기를 구현해야 합니다. 다음 두 가지 방법이 있습니다.</p>
 <ul>
 <li><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Path-A-Use-built-in-analyzers">내장 분석기를 사용하거나</a> </p></li>
-<li><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Path-B-Create-a-custom-analyzer">사용자 정의 분석기 생성</a></p></li>
+<li><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Path-B-Create-a-custom-analyzer">사용자 정의 분석기를 생성하는 방법</a></p></li>
 </ul>
 <h2 id="Path-A-Use-built-in-analyzers" class="common-anchor-header">방법 A: 내장 분석기 사용<button data-href="#Path-A-Use-built-in-analyzers" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -305,6 +305,16 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
         ></path>
       </svg>
     </button></h3><p>내장 분석기를 사용하려면 필드 스키마를 정의할 때 <code translate="no">analyzer_params</code> 에 해당 유형을 지정하기만 하면 됩니다.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Using built-in English analyzer</span>
 analyzer_params = {
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>
@@ -319,10 +329,75 @@ schema.add_field(
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>);
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {{<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>}};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;english&quot;</span> };
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Using built-in English analyzer</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;english&quot;</span>
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;type\&quot;:\&quot;english\&quot;}&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>자세한 사용법은 <a href="/docs/ko/full-text-search.md">전체 텍스트 검색</a>, <a href="/docs/ko/keyword-match.md">텍스트 일치</a> 또는 <a href="/docs/ko/phrase-match.md">구문 일치를</a> 참조하십시오.</p>
+<p>자세한 사용 방법은 <a href="/docs/ko/full-text-search.md">전체 텍스트 검색</a>, <a href="/docs/ko/keyword-match.md">텍스트 일치</a> 또는 <a href="/docs/ko/phrase-match.md">구문 일치를</a> 참조하십시오.</p>
 </div>
-<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">방법 B: 사용자 정의 분석기 만들기<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
+<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">방법 B: 사용자 정의 분석기 생성<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -337,7 +412,7 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Available-built-in-analyzers">내장 옵션이</a> 요구 사항을 충족하지 못하는 경우, 토큰화기와 일련의 필터를 결합하여 사용자 정의 분석기를 생성할 수 있습니다. 이를 통해 텍스트 처리 파이프라인을 완벽하게 제어할 수 있습니다.</p>
+    </button></h2><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Available-built-in-analyzers">내장 옵션으로</a> 요구 사항을 충족할 수 없는 경우, 토큰화기와 일련의 필터를 결합하여 사용자 정의 분석기를 생성할 수 있습니다. 이를 통해 텍스트 처리 파이프라인을 완전히 제어할 수 있습니다.</p>
 <h3 id="Step-1-Select-the-tokenizer-based-on-language" class="common-anchor-header">1단계: 언어에 따라 토큰화기 선택<button data-href="#Step-1-Select-the-tokenizer-based-on-language" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -354,18 +429,18 @@ schema.add_field(
         ></path>
       </svg>
     </button></h3><p>콘텐츠의 주 언어에 따라 토큰화기를 선택하십시오:</p>
-<h4 id="Western-languages" class="common-anchor-header">서구 언어</h4><p>공백으로 구분되는 언어의 경우 다음과 같은 옵션이 있습니다:</p>
+<h4 id="Western-languages" class="common-anchor-header">서양 언어</h4><p>공백으로 구분되는 언어의 경우 다음과 같은 옵션이 있습니다:</p>
 <table>
    <tr>
      <th><p>토큰화기</p></th>
-     <th><p>작동 원리</p></th>
-     <th><p>가장 적합한 대상</p></th>
+     <th><p>작동 방식</p></th>
+     <th><p>가장 적합한 경우</p></th>
      <th><p>예시</p></th>
    </tr>
    <tr>
      <td><p><a href="/docs/ko/standard-tokenizer.md"><code translate="no">standard</code></a></p></td>
      <td><p>공백과 구두점을 기준으로 텍스트를 분할합니다</p></td>
-     <td><p>일반 텍스트, 다양한 구두점 포함</p></td>
+     <td><p>일반 텍스트, 다양한 구두점이 혼합된 경우</p></td>
      <td><ul><li><p>입력: <code translate="no">"Hello, world! Visit example.com"</code></p></li><li><p>출력: <code translate="no">['Hello', 'world', 'Visit', 'example', 'com']</code></p></li></ul></td>
    </tr>
    <tr>
@@ -406,7 +481,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/ko/thai-tokenizer.md"><code translate="no">thai</code></a></p></td>
-     <td><p>태국어 텍스트를 단어 토큰으로 분할하고, 공백 및 구두점만으로 구성된 세그먼트를 걸러냅니다.</p></td>
+     <td><p>태국어 텍스트를 단어 토큰으로 분할하고, 공백 및 구두점만 포함된 세그먼트를 걸러냅니다.</p></td>
      <td><p>태국어 또는 태국어와 영어가 혼합된 텍스트를 위한 맞춤형 분석기 파이프라인</p></td>
      <td><ul><li><p>입력: <code translate="no">"สวัสดี! ทดสอบ, ระบบ Milvus"</code></p></li><li><p>출력: <code translate="no">['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus']</code></p></li></ul></td>
    </tr>
@@ -434,7 +509,7 @@ schema.add_field(
      <td><ul><li><p>입력: <code translate="no">"안녕하세요"</code></p></li><li><p>출력: <code translate="no">["안녕", "하", "세요"]</code></p></li></ul></td>
    </tr>
 </table>
-<h4 id="Multilingual-or-unknown-languages" class="common-anchor-header">다국어 또는 알 수 없는 언어</h4><p>문서 내에서 사용 언어가 예측 불가능하거나 여러 언어가 혼합된 콘텐츠의 경우:</p>
+<h4 id="Multilingual-or-unknown-languages" class="common-anchor-header">다국어 또는 미확인 언어</h4><p>문서 내에서 사용 언어가 예측 불가능하거나 여러 언어가 혼합된 콘텐츠의 경우:</p>
 <table>
    <tr>
      <th><p>토큰화기</p></th>
@@ -444,7 +519,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/ko/icu-tokenizer.md"><code translate="no">icu</code></a></p></td>
-     <td><p>유니코드 인식 토큰화 (International Components for Unicode)</p></td>
+     <td><p>유니코드 지원 토큰화 (International Components for Unicode)</p></td>
      <td><p>여러 문자 체계가 혼합된 경우, 알 수 없는 언어의 경우, 또는 간단한 토큰화가 충분한 경우</p></td>
      <td><ul><li><p>입력: <code translate="no">"Hello 世界 مرحبا"</code></p></li><li><p>출력: <code translate="no">['Hello', ' ', '世界', ' ', 'مرحبا']</code></p></li></ul></td>
    </tr>
@@ -452,10 +527,10 @@ schema.add_field(
 <p><strong>icu를 사용할 때</strong>:</p>
 <ul>
 <li><p>언어 식별이 사실상 불가능한 혼합 언어의 경우.</p></li>
-<li><p><a href="/docs/ko/multi-language-analyzers.md">다국어 분석기</a> 나 <a href="/docs/ko/language-identifier.md">언어 식별</a>기에 따른 부하를 원치 않는 경우.</p></li>
-<li><p>콘텐츠에 주 언어가 있으며, 전체적인 의미에 거의 영향을 미치지 않는 외국어 단어가 간혹 포함된 경우(예: 일본어나 프랑스어로 된 브랜드 이름이나 전문 용어가 산발적으로 포함된 영어 텍스트).</p></li>
+<li><p><a href="/docs/ko/multi-language-analyzers.md">다국어 분석기나</a> <a href="/docs/ko/language-identifier.md">언어 식별자에</a> 따른 부하를 원치 않는 경우.</p></li>
+<li><p>콘텐츠에 주 언어가 있으며, 전체적인 의미에 거의 영향을 주지 않는 외국어 단어가 간혹 포함된 경우(예: 일본어나 프랑스어로 된 브랜드 이름이나 전문 용어가 산발적으로 포함된 영어 텍스트).</p></li>
 </ul>
-<p><strong>대안</strong>: 다국어 콘텐츠를 보다 정밀하게 처리하려면 다국어 분석기나 언어 식별자를 사용하는 것을 고려해 보십시오. 자세한 내용은 <a href="/docs/ko/multi-language-analyzers.md">‘다국어 분석기’</a> 또는 <a href="/docs/ko/language-identifier.md">‘언어 식별자’를</a> 참조하십시오.</p>
+<p><strong>대안</strong>: 다국어 콘텐츠를 보다 정밀하게 처리하려면 다국어 분석기나 언어 식별자를 사용하는 것을 고려해 보십시오. 자세한 내용은 <a href="/docs/ko/multi-language-analyzers.md">다국어 분석기</a> 또는 <a href="/docs/ko/language-identifier.md">언어 식별자를</a> 참조하십시오.</p>
 <h3 id="Step-2-Add-filters-for-precision" class="common-anchor-header">2단계: 정확도를 높이기 위한 필터 추가<button data-href="#Step-2-Add-filters-for-precision" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -471,7 +546,7 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">토큰화기를 선택한</a> 후, 구체적인 검색 요구 사항과 콘텐츠 특성에 따라 필터를 적용합니다.</p>
+    </button></h3><p><a href="/docs/ko/choose-the-right-analyzer-for-your-use-case.md#Step-1-Select-the-tokenizer-based-on-language">토큰화기를 선택한</a> 후, 구체적인 검색 요구 사항과 콘텐츠 특성에 따라 필터를 적용하십시오.</p>
 <h4 id="Commonly-used-filters" class="common-anchor-header">일반적으로 사용되는 필터</h4><p>이러한 필터는 공백으로 구분되는 대부분의 언어 구성(영어, 프랑스어, 독일어, 스페인어 등)에 필수적이며, 검색 품질을 크게 향상시킵니다:</p>
 <table>
    <tr>
@@ -494,7 +569,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/ko/stop-filter.md"><code translate="no">stop</code></a></p></td>
-     <td><p>흔히 쓰이는 무의미한 단어 제거</p></td>
+     <td><p>흔히 쓰이지만 의미 없는 단어 제거</p></td>
      <td><p>대부분의 언어 — 특히 공백으로 구분되는 언어에 효과적</p></td>
      <td><ul><li><p>입력: <code translate="no">["the", "quick", "brown", "fox"]</code></p></li><li><p>출력: <code translate="no">[[], ['quick'], ['brown'], ['fox']]</code></p></li></ul></td>
    </tr>
@@ -512,7 +587,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/ko/ascii-folding-filter.md"><code translate="no">asciifolding</code></a></p></td>
-     <td><p>악센트가 붙은 문자를 ASCII 등가 문자로 변환</p></td>
+     <td><p>악센트 부호가 붙은 문자를 ASCII 등가 문자로 변환</p></td>
      <td><p>국제 콘텐츠, 사용자 생성 콘텐츠</p></td>
      <td><ul><li><p>입력: <code translate="no">["café", "naïve", "résumé"]</code></p></li><li><p>출력: <code translate="no">[['cafe'], ['naive'], ['resume']]</code></p></li></ul></td>
    </tr>
@@ -528,12 +603,12 @@ schema.add_field(
    <tr>
      <td><p><a href="/docs/ko/removepunct-filter.md"><code translate="no">removepunct</code></a></p></td>
      <td><p>구두점이 포함된 토큰 제거</p></td>
-     <td><p><code translate="no">jieba</code>, <code translate="no">lindera</code> 및 <code translate="no">icu</code> 토큰화기가 구두점을 독립된 토큰으로 반환하는 경우, 이를 정리합니다. <code translate="no">don't</code> 또는 <code translate="no">3.5kg</code> 과 같이 단어 내부에 구두점이 포함된 토큰은 완전히 제거됩니다. 이러한 토큰을 유지하려면 <a href="/docs/ko/regex-filter.md"><code translate="no">regex</code></a> 필터를 사용하여 이를 유지하십시오</p></td>
+     <td><p><code translate="no">jieba</code>, <code translate="no">lindera</code> 및 <code translate="no">icu</code> 토큰화기가 구두점을 독립된 토큰으로 반환하는 경우, 해당 토큰을 출력에서 제거합니다. <code translate="no">don't</code> 또는 <code translate="no">3.5kg</code> 과 같이 단어 내부에 구두점이 포함된 토큰은 완전히 제거됩니다. 이러한 토큰을 유지하려면 <a href="/docs/ko/regex-filter.md"><code translate="no">regex</code></a> 필터를 사용하여 이를 유지하십시오</p></td>
      <td><ul><li><p>입력: <code translate="no">["Hello", "!", "world"]</code></p></li><li><p>출력: <code translate="no">[['Hello'], ['world']]</code></p></li><li><p>입력: <code translate="no">["don't", "buy"]</code></p></li><li><p>출력: <code translate="no">[['buy']]</code></p></li></ul></td>
    </tr>
    <tr>
      <td><p><a href="/docs/ko/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a></p></td>
-     <td><p>영문자와 숫자만 남기기</p></td>
+     <td><p>문자와 숫자만 남기기</p></td>
      <td><p>기술적 내용, 깔끔한 텍스트 처리</p></td>
      <td><ul><li><p>입력: <code translate="no">["user123", "test@email.com"]</code></p></li><li><p>출력: <code translate="no">[['user123'], ['test', 'email', 'com']]</code></p></li></ul></td>
    </tr>
@@ -598,7 +673,17 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>사용자 정의 분석기를 생성하려면 ` <code translate="no">analyzer_params</code> ` 사전에서 토큰화기와 필터 목록을 정의합니다. 필터는 나열된 순서대로 적용됩니다.</p>
+    </button></h3><p>사용자 정의 분석기를 생성하려면 ` <code translate="no">analyzer_params</code> ` 사전에서 토큰화기와 필터 목록을 정의해야 합니다. 필터는 나열된 순서대로 적용됩니다.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Example: A custom analyzer for technical content</span>
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
@@ -613,6 +698,85 @@ schema.add_field(
     enable_analyzer=<span class="hljs-literal">True</span>,
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>));
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>},
+}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>]
+});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>}}
+};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>],
+};
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Example: A custom analyzer for technical content</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;whitespace&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span> }
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;tokenizer\&quot;:\&quot;whitespace\&quot;,\&quot;filter\&quot;:[\&quot;lowercase\&quot;,\&quot;alphanumonly\&quot;]}&quot;
+  }
+}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Final-Test-with-runanalyzer" class="common-anchor-header">최종: 다음을 사용하여 테스트 <code translate="no">run_analyzer</code><button data-href="#Final-Test-with-runanalyzer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -630,12 +794,144 @@ schema.add_field(
         ></path>
       </svg>
     </button></h3><p>컬렉션에 적용하기 전에 항상 구성을 검증하십시오:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Sample text to analyze</span>
 sample_text = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>
 
 <span class="hljs-comment"># Run analyzer with the defined configuration</span>
 result = client.run_analyzer(sample_text, analyzer_params)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, result)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
+<span class="hljs-keyword">import</span> java.util.HashMap;
+<span class="hljs-keyword">import</span> java.util.Map;
+<span class="hljs-keyword">import</span> java.util.Arrays;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.RunAnalyzerReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.RunAnalyzerResp;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
+<span class="hljs-keyword">import</span> java.util.List;
+
+<span class="hljs-type">ConnectConfig</span> <span class="hljs-variable">config</span> <span class="hljs-operator">=</span> ConnectConfig.builder().uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>).token(<span class="hljs-string">&quot;root:Milvus&quot;</span>).build();
+<span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(config);
+
+List&lt;String&gt; texts = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+texts.add(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+<span class="hljs-type">RunAnalyzerResp</span> <span class="hljs-variable">resp</span> <span class="hljs-operator">=</span> client.runAnalyzer(RunAnalyzerReq.builder()
+        .texts(texts)
+        .analyzerParams(analyzerParams)
+        .build());
+System.out.println(resp.getResults());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;encoding/json&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+)
+
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+bs, _ := json.Marshal(analyzerParams)
+texts := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>}
+option := milvusclient.NewRunAnalyzerOption(texts...).
+    WithAnalyzerParamsStr(<span class="hljs-type">string</span>(bs))
+result, err := client.RunAnalyzer(ctx, option)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+<span class="hljs-keyword">for</span> _, r := <span class="hljs-keyword">range</span> result {
+    <span class="hljs-keyword">for</span> _, token := <span class="hljs-keyword">range</span> r.Tokens {
+        fmt.Println(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, token.Text)
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+<span class="hljs-keyword">use</span> serde_json::json;
+
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">resp</span> = client.<span class="hljs-title function_ invoke__">run_analyzer</span>(RunAnalyzerRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">texts</span>(<span class="hljs-built_in">vec!</span>[<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>])
+        .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params)
+        .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, resp.<span class="hljs-title function_ invoke__">results</span>());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+milvus::RunAnalyzerRequest request;
+request.<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params);
+request.<span class="hljs-built_in">AddText</span>(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+
+milvus::RunAnalyzerResponse response;
+status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">MilvusClient</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>({ <span class="hljs-attr">address</span>: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>, <span class="hljs-attr">token</span>: <span class="hljs-string">&quot;root:Milvus&quot;</span> });
+
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">runAnalyzer</span>({
+  <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>,
+  analyzer_params,
+});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">results</span>);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
+<span class="hljs-keyword">using</span> Milvus.Client.V2;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Utility;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Responses.Utility;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+
+MilvusClientV2 client = <span class="hljs-keyword">new</span>(<span class="hljs-keyword">new</span> ConnectConfig
+{
+    Uri = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    Username = <span class="hljs-string">&quot;root&quot;</span>,
+    Password = <span class="hljs-string">&quot;Milvus&quot;</span>
+});
+
+<span class="hljs-comment">// Sample text to analyze</span>
+<span class="hljs-built_in">string</span> sampleText = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>;
+
+<span class="hljs-comment">// Run analyzer with the defined configuration</span>
+RunAnalyzerResp result = <span class="hljs-keyword">await</span> client.RunAnalyzerAsync(<span class="hljs-keyword">new</span> RunAnalyzerReq
+{
+    AnalyzerParams = analyzerParams,
+    Texts = [sampleText]
+});
+
+Console.WriteLine(<span class="hljs-string">&quot;Analyzer output: &quot;</span> + <span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, result.Results.SelectMany(r =&gt; r.Tokens).Select(t =&gt; t.Token)));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--data <span class="hljs-string">&#x27;{
+  &quot;text&quot;: [&quot;The Milvus vector database is built for scale!&quot;],
+  &quot;analyzerParams&quot;: &quot;{\&quot;type\&quot;: \&quot;english\&quot;}&quot;
+}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>확인해야 할 일반적인 문제:</p>
 <ul>
@@ -678,12 +974,12 @@ result = client.run_analyzer(sample_text, analyzer_params)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">standard</code> 토큰화기를 사용하여 소문자 변환, 언어별 어근 추출 및 스톱워드 제거 기능을 적용하십시오. 이 구성은 <code translate="no">language</code> 및 <code translate="no">stop_words</code> 매개변수를 수정하여 다른 유럽 언어에도 적용할 수 있습니다.</p>
+    </button></h3><p>소문자 변환, 언어별 어간 추출 및 스톱워드 제거 기능이 포함된 <code translate="no">standard</code> 토큰화기를 사용하십시오. 이 구성은 <code translate="no">language</code> 및 <code translate="no">stop_words</code> 매개변수를 수정하여 다른 유럽 언어에도 적용할 수 있습니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># French example</span>
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [
-        <span class="hljs-string">&quot;lowercase&quot;</span>, 
+        <span class="hljs-string">&quot;lowercase&quot;</span>,
         <span class="hljs-string">&quot;asciifolding&quot;</span>,  <span class="hljs-comment"># Handle accent marks</span>
         {
             <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;stemmer&quot;</span>,
@@ -851,18 +1147,63 @@ analyzer_params = {
       </svg>
     </button></h3><p>여러 언어가 혼합되어 있거나 문자 체계가 예측 불가능한 콘텐츠를 처리할 때는 <code translate="no">icu</code> 분석기를 먼저 사용해 보십시오. 이 유니코드 지원 분석기는 혼합된 문자 체계와 기호를 효과적으로 처리합니다.</p>
 <p><strong>기본 다국어 구성(어근 추출 없음)</strong>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
 }
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>},
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>}}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>],
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;icu&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span> }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: &quot;icu&quot;,
+  &quot;filter&quot;: [&quot;lowercase&quot;, &quot;asciifolding&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p><strong>고급 다국어 처리</strong>:</p>
-<p>서로 다른 언어 간 토큰 동작을 더 세밀하게 제어하려면:</p>
+<p>다양한 언어 간 토큰 동작을 더 세밀하게 제어하려면:</p>
 <ul>
-<li><p><strong>다국어 분석기</strong> 구성을 사용하십시오. 자세한 내용은 <a href="/docs/ko/multi-language-analyzers.md">다국어 분석기를</a> 참조하십시오.</p></li>
-<li><p>콘텐츠에 <strong>언어 식별자를</strong> 구현하십시오. 자세한 내용은 <a href="/docs/ko/language-identifier.md">‘언어 식별자’를</a> 참조하십시오.</p></li>
+<li><p><strong>다국어 분석기</strong> 구성을 사용하세요. 자세한 내용은 <a href="/docs/ko/multi-language-analyzers.md">다국어 분석기를</a> 참조하세요.</p></li>
+<li><p>콘텐츠에 <strong>언어 식별자를</strong> 구현하세요. 자세한 내용은 <a href="/docs/ko/language-identifier.md">‘언어 식별자’를</a> 참조하세요.</p></li>
 </ul>
-<h2 id="Integrate-with-text-retrieval-features" class="common-anchor-header">텍스트 검색 기능과 통합<button data-href="#Integrate-with-text-retrieval-features" class="anchor-icon" translate="no">
+<h2 id="Integrate-with-text-retrieval-features" class="common-anchor-header">텍스트 검색 기능과 연동<button data-href="#Integrate-with-text-retrieval-features" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

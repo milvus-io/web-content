@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>BM25 函式</strong>透過將原始文字轉換為<strong>稀疏向量</strong>，並根據詞彙相關性對文件進行評分，從而實現<a href="/docs/zh-hant/full-text-search.md">全文檢索</a>。它採用基於術語的比對與考量頻率的加權機制，以支援高效檢索與查詢術語高度匹配的文字文件。</p>
+    </button></h1><p><strong>BM25 函式</strong>透過將原始文字轉換為<strong>稀疏向量</strong>，並根據詞彙相關性對文件進行評分，從而實現<a href="/docs/zh-hant/full-text-search.md">全文檢索</a>。它採用基於術語的比對與考量出現頻率的加權機制，以支援高效檢索與查詢術語高度匹配的文字文件。</p>
 <p>作為本地文字函式，BM25 函式在 Milvus 內部執行，無需模型推論或外部整合。它為基於文字的搜尋情境提供確定性且透明的檢索機制。</p>
 <h2 id="How-BM25-works" class="common-anchor-header">BM25 的運作原理<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,27 +54,27 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>當文件被插入時，其原始文字會先由<strong><a href="/docs/zh-hant/analyzer-overview.md">分析器</a></strong>處理，將文字切分（tokenize）為個別詞項。</p>
+    </button></h3><p>當文件被插入時，其原始文字會先由<strong><a href="/docs/zh-hant/analyzer-overview.md">分析器</a></strong>進行處理，將文字切分（tokenize）為個別詞項。</p>
 <p>例如，以下文件：</p>
 <pre><code translate="no" class="language-plaintext">&quot;We are loving Milvus!&quot;
 <button class="copy-code-btn"></button></code></pre>
-<p>可解析為以下詞項：</p>
+<p>可分析為以下詞項：</p>
 <pre><code translate="no" class="language-plaintext">[&quot;we&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>接著，每份文件都會以詞頻（TF）表示法呈現，記錄每個詞彙在文件中出現的次數。例如：</p>
+<p>接著，每份文件都會以「詞頻（TF）」表示法呈現，記錄每個詞彙在文件中出現的次數。例如：</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;we&quot;: 1,
   &quot;love&quot;: 1,
   &quot;milvus&quot;: 1
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>與此同時，Milvus 會更新語料庫層級的統計資料，包括：</p>
+<p>與此同時，Milvus 會更新語料庫層級的統計數據，包括：</p>
 <ul>
 <li><p>每個詞彙的文件頻率 (DF)</p></li>
 <li><p>每個詞彙的文檔頻率 (DF)</p></li>
 <li><p>將每個詞彙映射至包含該詞彙之文檔的詞彙映射表</p></li>
 </ul>
-<p>文檔的 TF 表示會被插入到<strong>稀疏嵌入中</strong>，其中術語的 Posting 會被分區到各個節點上，以實現可擴展的檢索。</p>
+<p>文檔的 TF 表示會被插入到<strong>稀疏嵌入中</strong>，其中詞彙的 Posting 會被分區到各個節點上，以實現可擴展的檢索。</p>
 <h3 id="Query-text-process-Apply-IDF-weighting" class="common-anchor-header">查詢文字處理流程：套用 IDF 加權<button data-href="#Query-text-process-Apply-IDF-weighting" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -90,14 +90,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>當發出基於文字的查詢時，會由與<a href="/docs/zh-hant/bm25-function.md#Document-ingestion-From-text-to-sparse-representation">文件導入</a>時<strong>相同的分析器</strong>進行處理，以確保術語分割的一致性。</p>
+    </button></h3><p>當發出基於文字的查詢時，該查詢將由與<a href="/docs/zh-hant/bm25-function.md#Document-ingestion-From-text-to-sparse-representation">文件導入</a>時<strong>相同的分析器</strong>進行處理，以確保術語分割的一致性。</p>
 <p>例如，查詢：</p>
 <pre><code translate="no" class="language-plaintext">&quot;who loves Milvus?&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>可解析為：</p>
 <pre><code translate="no" class="language-plaintext">[&quot;who&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>對於每個查詢詞彙，Milvus 會從語料庫統計資料中查詢其<a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">反向文獻頻率</a>（IDF）。IDF 反映了該詞彙在整個資料集中的資訊量：較罕見的詞彙會獲得較高的權重，而常見詞彙則獲得較低的權重。</p>
+<p>對於每個查詢詞彙，Milvus 會從語料庫統計資料中查詢其<a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">反向文獻頻率</a>（IDF）。IDF 反映了該詞彙在整個資料集中的資訊豐富程度：較罕見的詞彙會獲得較高的權重，而常見詞彙則獲得較低的權重。</p>
 <p>從概念上來說，這會產生一組經 IDF 加權的查詢詞彙，例如：</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;who&quot;: 0.1,
@@ -120,9 +120,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>BM25 透過計算基於匹配查詢詞彙的相關性分數，來對文件進行排序。分數計算在<strong>詞彙層級</strong>進行，並在<strong>文件層級</strong>進行彙總。</p>
+    </button></h3><p>BM25 透過計算基於匹配查詢詞彙的相關性分數來對文件進行排序。分數計算在<strong>詞彙層級</strong>進行，並在<strong>文件層級</strong>進行彙總。</p>
 <p><strong>詞彙層級評分</strong></p>
-<p>對於出現在文件中的每個查詢詞，BM25 會計算一個詞級分數：</p>
+<p>對於出現在文件中的每個查詢詞彙，BM25 會計算詞彙層級的評分：</p>
 <pre><code translate="no" class="language-plaintext">term_score =
   IDF(term) ×
   TF_boost(term, document, k1) ×
@@ -130,12 +130,12 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>其中：</p>
 <ul>
-<li><p><strong>IDF(term)</strong>反映該詞彙在文集中的稀有程度</p></li>
+<li><p><strong>IDF(term)</strong>反映該詞彙在文獻集合中的稀有程度</p></li>
 <li><p><strong>TF_boost(…, k1)</strong>會隨詞彙頻率增加而上升，但當頻率持續增長時會趨於飽和</p></li>
 <li><p><strong>length_normalization(…, b)</strong>根據文件長度調整分數</p></li>
 </ul>
 <p><strong>文件層級評分與 Top-K 檢索</strong></p>
-<p>最終的文件分數是所有匹配查詢詞彙之詞彙層級分數的總和：</p>
+<p>最終的文件分數是所有匹配查詢詞彙之詞彙級分數的總和：</p>
 <pre><code translate="no" class="language-plaintext">document_score =
   sum of term_score over all matched query terms
 <button class="copy-code-btn"></button></code></pre>
@@ -155,18 +155,18 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在使用 BM25 函式之前，請規劃您的資料庫架構，以確保其支援詞彙全文字搜尋：</p>
+    </button></h2><p>在使用 BM25 函式之前，請規劃您的資料集架構，以確保其支援詞彙全文字搜尋：</p>
 <ul>
 <li><p><strong>用於儲存原始內容的文字欄位</strong></p>
-<p>您的資料庫必須包含一個<code translate="no">VARCHAR</code> 欄位，用以儲存原始文字。此欄位是將進行全文檢索處理的文字來源。</p></li>
-<li><p><strong>用於文字欄位的分析器</strong></p>
-<p>文字欄位必須啟用分析器。分析器定義了在 BM25 函式計算詞彙相關性之前，文字應如何進行分詞與正規化。</p>
-<p>預設情況下，Milvus 提供內建的分析器，會根據空白字元和標點符號對文字進行分詞。若您的應用程式需要自訂的分詞或正規化行為，您可以定義自訂分析器。詳情請參閱《<a href="/docs/zh-hant/choose-the-right-analyzer-for-your-use-case.md">根據您的使用情境選擇合適的分析器</a>》。</p></li>
+<p>您的資料庫必須包含一個 `<code translate="no">VARCHAR</code> ` 欄位，用以儲存原始文字。此欄位是將進行全文搜尋處理的文字來源。</p></li>
+<li><p><strong>文字欄位的分析器</strong></p>
+<p>文字欄位必須啟用分析器。分析器會定義在 BM25 函式計算詞彙相關性之前，文字應如何進行分詞與正規化。</p>
+<p>預設情況下，Milvus 提供內建分析器，會根據空白字元和標點符號對文字進行分詞。若您的應用程式需要自訂的分詞或正規化行為，您可以定義自訂分析器。詳情請參閱《<a href="/docs/zh-hant/choose-the-right-analyzer-for-your-use-case.md">根據您的使用情境選擇合適的分析器</a>》。</p></li>
 <li><p><strong>用於 BM25 輸出的稀疏向量</strong></p>
-<p>您的集合必須包含一個 `<code translate="no">SPARSE_FLOAT_VECTOR</code> ` 欄位，用以儲存由 BM25 函式所產生的稀疏表示。此欄位用於全文檢索過程中的索引建立與資料擷取。</p></li>
+<p>您的集合必須包含一個 `<code translate="no">SPARSE_FLOAT_VECTOR</code> ` 欄位，用以儲存由 BM25 函式產生的稀疏表示。此欄位用於全文檢索過程中的索引建立與資料擷取。</p></li>
 </ul>
 <p>在釐清這些架構層級的考量事項後，請繼續建立集合並使用 BM25 函式。</p>
-<h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">步驟 1：建立具有 BM25 函式的集合<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
+<h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">步驟 1：建立包含 BM25 函式的集合<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -185,7 +185,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">定義模式欄位</h4><p>您的集合模式必須包含至少三個必填欄位：</p>
 <ul>
 <li><p><strong>主欄位</strong>：用於唯一識別集合中的每個實體。</p></li>
-<li><p><strong>文字欄位</strong>（<code translate="no">VARCHAR</code> ）：儲存原始文字文件。必須設定<code translate="no">enable_analyzer=True</code> ，以便 Milvus 能處理文字以進行 BM25 相關性排序。預設情況下，Milvus 會使用 <a href="/docs/zh-hant/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/zh-hant/standard-analyzer.md"> 分析器進行</a>文字分析。若要設定其他分析器，請參閱《<a href="/docs/zh-hant/analyzer-overview.md">分析器概覽</a>》。</p></li>
+<li><p><strong>文字欄位</strong>（<code translate="no">VARCHAR</code> ）：儲存原始文字文件。必須設定<code translate="no">enable_analyzer=True</code> ，以便 Milvus 能處理文字以進行 BM25 相關性排序。預設情況下，Milvus 會使用 <a href="/docs/zh-hant/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/zh-hant/standard-analyzer.md"> 分析器</a>進行文字分析。若要設定其他分析器，請參閱《<a href="/docs/zh-hant/analyzer-overview.md">分析器概覽</a>》。</p></li>
 <li><p><strong>稀疏向量欄位</strong>（<code translate="no">SPARSE_FLOAT_VECTOR</code> ）：儲存由 BM25 函式自動生成的稀疏嵌入向量。</p></li>
 </ul>
 <div class="multipleCode">
@@ -194,6 +194,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -344,7 +345,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
         ]
     }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Define-the-BM25-function" class="common-anchor-header">定義 BM25 函式</h4><p>BM25 函式會將分詞後的文字轉換為支援 BM25 評分運算的稀疏向量。</p>
+<h4 id="Define-the-BM25-function" class="common-anchor-header">定義 BM25 函式</h4><p>BM25 函式會將分詞後的文字轉換為支援 BM25 評分演算法的稀疏向量。</p>
 <p>定義該函式並將其新增至您的資料結構：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -352,6 +353,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -446,6 +448,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -532,6 +535,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -639,13 +643,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>設定完資料集與索引後，您即可開始插入文字資料。在此過程中，您只需提供原始文字即可。我們先前定義的 BM25 函式會自動為每筆文字條目產生稀疏向量。</p>
+    </button></h2><p>設定完資料庫與索引後，您即可開始插入文字資料。在此過程中，您只需提供原始文字即可。我們先前定義的 BM25 函式會自動為每筆文字條目產生稀疏向量。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -756,6 +761,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

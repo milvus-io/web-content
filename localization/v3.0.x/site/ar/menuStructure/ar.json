@@ -235,7 +235,7 @@
             "children": []
           },
           {
-            "label": "طائر النقار",
+            "label": "نقار الخشب",
             "id": "woodpecker_architecture.md",
             "order": 5,
             "children": []
@@ -273,7 +273,7 @@
         "children": []
       },
       {
-        "label": "أنواع الوحدات المترية",
+        "label": "أنواع المقاييس",
         "id": "metric.md",
         "order": 7,
         "children": []
@@ -370,7 +370,7 @@
             "children": []
           },
           {
-            "label": "خدمة التسليم عند نقطة الاستلام",
+            "label": "خدمة التسليم عند النقطة المحددة",
             "id": "drop-collection.md",
             "order": 10,
             "children": []
@@ -407,7 +407,7 @@
             "children": []
           },
           {
-            "label": "المتجه المتفرق",
+            "label": "متجه متفرق",
             "id": "sparse_vector.md",
             "order": 4,
             "children": []
@@ -618,7 +618,7 @@
                     "children": []
                   },
                   {
-                    "label": "مُعرِّف اللغة",
+                    "label": "معرّف اللغة",
                     "id": "language-identifier.md",
                     "order": 6,
                     "children": []
@@ -667,7 +667,7 @@
                     "children": []
                   },
                   {
-                    "label": "Cncharonly",
+                    "label": "بشكل عام",
                     "id": "cncharonly-filter.md",
                     "order": 6,
                     "children": []
@@ -691,7 +691,7 @@
                     "children": []
                   },
                   {
-                    "label": "جهاز فصل المركبات",
+                    "label": "جهاز تفكيك المركبات",
                     "id": "decompounder-filter.md",
                     "order": 10,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "تعديل حقل المجموعة",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "تعديل مخطط المجموعة",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "تعديل مخطط المجموعة الخارجية",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "أفضل الممارسات",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "تصميم نموذج البيانات لعملية البحث",
@@ -794,7 +794,7 @@
             "children": []
           },
           {
-            "label": "كيانات «Upsert»",
+            "label": "الكيانات التي تخضع لعملية «Upsert»",
             "id": "upsert-entities.md",
             "order": 1,
             "children": []
@@ -814,7 +814,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "شرح الفهرس",
+            "label": "شرح المؤشر",
             "id": "index-explained.md",
             "order": 0,
             "children": []
@@ -912,7 +912,7 @@
             ]
           },
           {
-            "label": "فهارس المتجهات الثنائية",
+            "label": "الفهارس المتجهة الثنائية",
             "id": "binary-vector-indexes",
             "order": 3,
             "isMenu": true,
@@ -1136,7 +1136,7 @@
                 "children": []
               },
               {
-                "label": "عمليات المصفوفات",
+                "label": "مشغلات المصفوفات",
                 "id": "array-operators.md",
                 "order": 5,
                 "children": []
@@ -1160,7 +1160,7 @@
                 "children": []
               },
               {
-                "label": "مطابقة العضوية",
+                "label": "مباراة الأعضاء",
                 "id": "membership-match.md",
                 "order": 9,
                 "children": []
@@ -1309,7 +1309,7 @@
                 "children": []
               },
               {
-                "label": "Vertex AI",
+                "label": "فيرتكس إيه آي",
                 "id": "vertex-ai.md",
                 "order": 5,
                 "children": []
@@ -1439,13 +1439,13 @@
                     "children": []
                   },
                   {
-                    "label": "مُصنِّف نماذج اللغة الكبيرة (vLLM)",
+                    "label": "مُصنِّف vLLM",
                     "id": "vllm-ranker.md",
                     "order": 1,
                     "children": []
                   },
                   {
-                    "label": "مُصنِّف TEI",
+                    "label": "مصنف TEI",
                     "id": "tei-ranker.md",
                     "order": 2,
                     "children": []
@@ -1463,7 +1463,7 @@
                     "children": []
                   },
                   {
-                    "label": "برنامج SiliconFlow Ranker",
+                    "label": "برنامج تصنيف SiliconFlow",
                     "id": "siliconflow-ranker.md",
                     "order": 5,
                     "children": []
@@ -1497,7 +1497,7 @@
                 "children": []
               },
               {
-                "label": "ابدأ مع «سلسلة الوظائف»",
+                "label": "ابدأ في استخدام «سلسلة الوظائف»",
                 "id": "get-started-with-function-chain.md",
                 "order": 1,
                 "children": []
@@ -1543,7 +1543,7 @@
             "children": []
           },
           {
-            "label": "إجباري ضغط الدمج",
+            "label": "إجباري دمج وضغط",
             "id": "force-merge.md",
             "order": 2,
             "children": []
@@ -2076,7 +2076,7 @@
                 "children": []
               },
               {
-                "label": "طائر النقار",
+                "label": "نقار الخشب",
                 "id": "woodpecker.md",
                 "order": 1,
                 "children": []
@@ -2324,7 +2324,7 @@
                 "children": []
               },
               {
-                "label": "المستخدمون، والامتيازات، والأدوار",
+                "label": "المستخدمون، والصلاحيات، والأدوار",
                 "id": "users_and_roles.md",
                 "order": 1,
                 "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2505,7 +2505,7 @@
         ]
       },
       {
-        "label": "ميلفوس CDC",
+        "label": "ميلفوس سي دي سي",
         "id": "milvus_cdc",
         "order": 2,
         "children": [
@@ -2534,7 +2534,7 @@
             "children": []
           },
           {
-            "label": "الاستيراد الجماعي في عملية النسخ المتماثل في CDC",
+            "label": "الاستيراد الجماعي في عملية النسخ المتماثل لـ CDC",
             "id": "bulk_import_in_cdc_replication.md",
             "order": 4,
             "children": []
@@ -2658,7 +2658,7 @@
                 "children": []
               },
               {
-                "label": "جينا أي آي",
+                "label": "جينا AI",
                 "id": "embed-with-jina.md",
                 "order": 7,
                 "children": []
@@ -2676,7 +2676,7 @@
                 "children": []
               },
               {
-                "label": "ميسترال أي آي",
+                "label": "ميسترال AI",
                 "id": "embed-with-mistral-ai.md",
                 "order": 10,
                 "children": []
@@ -2784,7 +2784,7 @@
             "order": 0,
             "children": [
               {
-                "label": "الاستخدام الأساسي",
+                "label": "طرق الاستخدام الأساسية",
                 "id": "basic_usage_langchain.md",
                 "order": 1,
                 "children": []
@@ -2993,7 +2993,7 @@
             "children": []
           },
           {
-            "label": "MemPalace",
+            "label": "ميم بالاس",
             "id": "mempalace_with_milvus.md",
             "order": 6,
             "children": []
@@ -3103,7 +3103,7 @@
             "children": []
           },
           {
-            "label": "جينا أي آي",
+            "label": "جينا AI",
             "id": "integrate_with_jina.md",
             "order": 11,
             "children": []
@@ -3140,7 +3140,7 @@
             "children": []
           },
           {
-            "label": "ميسترال أي آي",
+            "label": "ميسترال AI",
             "id": "llama_agents_metadata.md",
             "order": 1,
             "children": []
@@ -3436,7 +3436,7 @@
         "children": []
       },
       {
-        "label": "البحث القمعي باستخدام التضمينات المتداخلة (Matryoshka Embeddings)",
+        "label": "البحث القمعي باستخدام تمثيلات «ماتريوشكا»",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []
@@ -3454,7 +3454,7 @@
         "children": []
       },
       {
-        "label": "البحث عن الصور باستخدام النص مع Milvus",
+        "label": "البحث عن الصور بناءً على النص باستخدام Milvus",
         "id": "text_image_search.md",
         "order": 16,
         "children": []
@@ -3535,7 +3535,7 @@
         "children": []
       },
       {
-        "label": "الأسئلة الشائعة المتعلقة بالتشغيل",
+        "label": "الأسئلة الشائعة المتعلقة بالعمليات",
         "id": "operational_faq.md",
         "order": 2,
         "children": []

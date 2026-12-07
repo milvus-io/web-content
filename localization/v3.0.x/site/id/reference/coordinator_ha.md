@@ -1,8 +1,8 @@
 ---
 id: coordinator_ha.md
 summary: >-
-  Pelajari tentang motivasi dan prosedur bagi koordinator Milvus untuk bekerja
-  dalam keadaan siaga aktif.
+  Pelajari tentang motivasi dan prosedur bagi para koordinator Milvus untuk
+  bertugas dalam status siaga aktif.
 title: Koordinator HA
 ---
 <h1 id="Coordinator-HA" class="common-anchor-header">Koordinator HA<button data-href="#Coordinator-HA" class="anchor-icon" translate="no">
@@ -20,7 +20,7 @@ title: Koordinator HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Seperti yang ditunjukkan dalam <a href="/docs/id/architecture_overview.md">arsitektur Milvus</a>, Milvus terdiri dari banyak komponen dan membuatnya bekerja secara terdistribusi. Di antara semua komponen, Milvus memastikan ketersediaan yang tinggi dari para pekerja melalui <a href="/docs/id/scaleout.md">peningkatan dan</a> penurunan skala dari node, menjadikan koordinator sebagai satu-satunya mata rantai yang lemah dalam rantai.</p>
+    </button></h1><p>Sebagaimana ditunjukkan dalam <a href="/docs/id/architecture_overview.md">arsitektur Milvus</a>, Milvus terdiri dari banyak komponen yang bekerja secara terdistribusi. Di antara semua komponen tersebut, Milvus memastikan ketersediaan tinggi para pekerja melalui <a href="/docs/id/scaleout.md">penskalaan ke atas dan ke samping</a> pada node-node, sehingga menjadikan koordinator sebagai satu-satunya titik lemah dalam rantai tersebut.</p>
 <h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,13 +36,15 @@ title: Koordinator HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dalam rilis 2.2.3, Milvus mengimplementasikan ketersediaan tinggi untuk koordinator untuk membuatnya bekerja dalam mode siaga aktif, memitigasi kemungkinan titik kegagalan tunggal (SPoF) yang dapat menyebabkan tidak tersedianya layanan.</p>
-<p>
+    </button></h2><p>Pada rilis 2.2.3, Milvus menerapkan ketersediaan tinggi untuk koordinator agar dapat beroperasi dalam mode aktif-standby, sehingga memitigasi potensi titik kegagalan tunggal (SPoF) yang dapat mengakibatkan layanan tidak tersedia.</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" />
-   </span> <span class="img-wrapper"> <span>Koordinator HA</span> </span></p>
-<p>Gambar di atas mengilustrasikan bagaimana koordinator bekerja dalam mode siaga aktif. Ketika sepasang koordinator memulai, mereka mendaftar ke etcd menggunakan ID server mereka dan bersaing untuk mendapatkan peran aktif. Koordinator yang berhasil menyewa peran aktif dari etcd akan mulai melayani, dan koordinator lain dalam pasangan tersebut akan tetap siaga, mengawasi peran aktif dan siap melayani jika koordinator aktif mati.</p>
-<h2 id="Enable-coordinator-HA" class="common-anchor-header">Aktifkan koordinator HA<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" /> 
+   <span>Ketersediaan Tinggi Koordinator</span>
+  
+ </span></p>
+<p>Gambar di atas menggambarkan bagaimana koordinator bekerja dalam mode aktif-siaga. Saat sepasang koordinator dimulai, mereka mendaftar ke etcd menggunakan ID server mereka dan bersaing untuk mendapatkan peran aktif. Koordinator yang berhasil mendapatkan peran aktif dari etcd akan mulai melayani, sedangkan koordinator lainnya dalam pasangan tersebut akan tetap dalam status siaga, memantau peran aktif, dan siap untuk melayani jika koordinator aktif mati.</p>
+<h2 id="Enable-coordinator-HA" class="common-anchor-header">Aktifkan HA koordinator<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -72,12 +74,12 @@ title: Koordinator HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk memulai beberapa koordinator dan membuat mereka bekerja dalam mode siaga aktif, anda harus membuat perubahan berikut ini pada berkas <code translate="no">values.yaml</code>.</p>
+    </button></h3><p>Untuk menjalankan beberapa koordinator dan membuatnya bekerja dalam mode aktif-siaga, Anda harus melakukan perubahan berikut pada berkas ` <code translate="no">values.yaml</code> `.</p>
 <ul>
-<li>Atur <code translate="no">xxxCoordinator.replicas</code> ke <code translate="no">2</code>.</li>
-<li>2. Atur <code translate="no">xxxCoordinator.activeStandby.enabled</code> menjadi <code translate="no">true</code>.</li>
+<li>Atur ` <code translate="no">xxxCoordinator.replicas</code> ` menjadi ` <code translate="no">2</code>`.</li>
+<li>Atur ` <code translate="no">xxxCoordinator.activeStandby.enabled</code> ` menjadi ` <code translate="no">true</code>`.</li>
 </ul>
-<p>Cuplikan kode berikut ini menggunakan RootCoord sebagai contoh. Anda dapat melakukan hal yang sama pada koordinator jenis lain.</p>
+<p>Potongan kode berikut menggunakan RootCoord sebagai contoh. Anda dapat melakukan hal yang sama untuk koordinator jenis lain.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoordinator:</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
   <span class="hljs-comment"># You can set the number of replicas greater than 1 only if you also need to set activeStandby.enabled to true.</span>
@@ -109,8 +111,8 @@ title: Koordinator HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk memulai beberapa koordinator dan membuatnya bekerja dalam mode siaga-aktif, Anda dapat menambahkan beberapa definisi ke berkas <code translate="no">docker-compose</code> yang Anda gunakan untuk memulai klaster Milvus.</p>
-<p>Cuplikan kode berikut ini menggunakan RootCoord sebagai contoh. Anda dapat melakukan hal yang sama pada koordinator jenis lain.</p>
+    </button></h3><p>Untuk memulai beberapa koordinator dan membuatnya bekerja dalam mode aktif-siaga, Anda dapat menambahkan beberapa definisi ke berkas ` <code translate="no">docker-compose</code> ` yang Anda gunakan untuk memulai kluster Milvus Anda.</p>
+<p>Potongan kode berikut menggunakan RootCoord sebagai contoh. Anda dapat melakukan hal yang sama untuk koordinator jenis lain.</p>
 <pre><code translate="no" class="language-yaml">  <span class="hljs-attr">rootcoord:</span>
     <span class="hljs-attr">container_name:</span> <span class="hljs-string">milvus-rootcoord</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v2.2.3</span>
@@ -159,35 +161,35 @@ title: Koordinator HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk memulai beberapa koordinator dan membuatnya bekerja dalam mode siaga aktif, Anda dapat</p>
+    </button></h3><p>Untuk menjalankan beberapa koordinator dan membuatnya bekerja dalam mode aktif-siaga, Anda dapat</p>
 <ol>
-<li><p>Unduh kode sumber Milvus ke drive lokal Anda, dan <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">mulai sebuah cluster Milvus dari kode sumber</a> sebagai berikut:</p>
+<li><p>Unduh kode sumber Milvus ke drive lokal Anda, lalu <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">jalankan kluster Milvus dari kode sumber tersebut</a> sebagai berikut:</p>
 <pre><code translate="no" class="language-shell">sudo ./scripts/start_cluster.sh
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus akan berjalan dengan hanya satu koordinator untuk setiap jenis pada akhir langkah ini.</p></li>
-<li><p>Perbarui <code translate="no">milvus.yaml</code> untuk mengubah nomor port dari koordinator setiap jenis. Berikut ini menggunakan <strong>rootCoord</strong> sebagai contoh.</p>
+<p>Pada akhir langkah ini, Milvus akan berjalan dengan hanya satu koordinator dari setiap jenis.</p></li>
+<li><p>Perbarui ` <code translate="no">milvus.yaml</code> ` untuk mengubah nomor port koordinator dari setiap jenis. Berikut ini menggunakan ` <strong>rootCoord</strong> ` sebagai contoh.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoord:</span>
   <span class="hljs-attr">address:</span> <span class="hljs-string">localhost</span>
   <span class="hljs-attr">port:</span> <span class="hljs-number">53100</span> <span class="hljs-comment"># change to 53001</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Mulai koordinator siaga.</p>
+<li><p>Jalankan koordinator standby.</p>
 <pre><code translate="no" class="language-shell">sudo nohup ./bin/milvus run rootcoord &gt; /tmp/rootcoord2.log 2&gt;&amp;1 &amp;
 <button class="copy-code-btn"></button></code></pre>
-<p>Pada akhir langkah ini, jalankan perintah berikut untuk memverifikasi bahwa dua proses koordinator ada.</p>
+<p>Pada akhir langkah ini, jalankan perintah berikut untuk memverifikasi bahwa terdapat dua proses koordinator.</p>
 <pre><code translate="no" class="language-shell">ps aux|grep milvus
 <button class="copy-code-btn"></button></code></pre>
-<p>Keluarannya seharusnya mirip dengan</p>
+<p>Hasilnya seharusnya mirip dengan</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">&gt; </span><span class="language-bash">ps aux|grep milvus</span>
 root        12813   0.7 0.2 410709648   82432   ??  S   5:18PM  0:33.28 ./bin/milvus run rootcoord
 root        12816   0.5 0.2 409487968   62352   ??  S   5:18PM  0:22.69 ./bin/milvus run proxy
 root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/milvus run rootcoord
 ...
 <button class="copy-code-btn"></button></code></pre>
-<p>Dan koordinator siaga mengeluarkan entri log setiap sepuluh detik sebagai berikut:</p>
+<p>Dan koordinator siaga akan menampilkan entri log setiap sepuluh detik sebagai berikut:</p>
 <pre><code translate="no" class="language-shell">[INFO] [sessionutil/session_util.go:649] [&quot;serverName: rootcoord is in STANDBY ...&quot;]
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Matikan koordinator aktif pada pasangan dan perhatikan perilaku koordinator siaga.</p>
-<p>Anda dapat menemukan bahwa dibutuhkan 60 detik bagi koordinator siaga untuk mengambil alih peran aktif.</p>
+<li><p>Matikan koordinator aktif dalam sepasang dan amati perilaku koordinator siaga.</p>
+<p>Anda akan melihat bahwa koordinator siaga membutuhkan waktu 60 detik untuk mengambil alih peran aktif.</p>
 <pre><code translate="no" class="language-shell">[2022/09/21 11:58:33.855 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord-15\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [INFO] [sessionutil/session_util.go:683] [&quot;stop watching ACTIVE key&quot;]
@@ -215,11 +217,11 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Koordinator HA dinonaktifkan secara default. Anda dapat mengaktifkan fitur ini secara manual dengan mengubah item berikut dalam file konfigurasi Milvus Anda.</p>
+    </button></h2><p>HA Koordinator dinonaktifkan secara default. Anda dapat mengaktifkan fitur ini secara manual dengan mengubah item berikut dalam berkas konfigurasi Milvus Anda.</p>
 <ul>
-<li><a href="/docs/id/configure_rootcoord.md#rootCoordactiveStandbyenabled">rootCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/id/configure_querycoord.md#queryCoordactiveStandbyenabled">queryCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/id/configure_datacoord.md#dataCoordactiveStandbyenabled">dataCoord.activeStandby.enabled</a></li>
+<li><code translate="no">rootCoord.activeStandby.enabled</code></li>
+<li><code translate="no">queryCoord.activeStandby.enabled</code></li>
+<li><code translate="no">dataCoord.activeStandby.enabled</code></li>
 </ul>
 <h2 id="Limits" class="common-anchor-header">Batasan<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -237,4 +239,4 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
         ></path>
       </svg>
     </button></h2><p>Saat ini, tidak ada jaminan konsistensi yang kuat antara layanan aktif dan siaga. Oleh karena itu, koordinator siaga perlu memuat ulang metadata saat mengambil alih peran aktif.</p>
-<p>Etcd melepaskan sewa hanya setelah sesi saat ini habis. Batas waktu sesi secara default adalah 60 detik. Oleh karena itu, ada jeda 60 detik antara saat koordinator aktif mati dan saat koordinator siaga mengambil alih peran aktif.</p>
+<p>Etcd melepaskan sewa (lease) hanya setelah sesi saat ini habis waktunya. Waktu habis sesi secara default adalah 60 detik. Oleh karena itu, terdapat jeda 60 detik antara saat koordinator aktif mati dan saat koordinator siaga mengambil alih peran aktif.</p>

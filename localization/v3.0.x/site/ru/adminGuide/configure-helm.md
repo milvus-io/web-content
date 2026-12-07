@@ -2,10 +2,10 @@
 id: configure-helm.md
 label: Helm
 related_key: configure
-summary: Настройте Milvus с помощью Helm Charts.
-title: Настройка Milvus с помощью Helm Charts
+summary: Настройте Milvus с помощью диаграмм Helm.
+title: Настройка Milvus с помощью Helm-чартов
 ---
-<h1 id="Configure-Milvus-with-Helm-Charts" class="common-anchor-header">Настройка Milvus с помощью Helm Charts<button data-href="#Configure-Milvus-with-Helm-Charts" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Helm-Charts" class="common-anchor-header">Настройка Milvus с помощью Helm-чартов<button data-href="#Configure-Milvus-with-Helm-Charts" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,10 +20,11 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>В этой теме описывается настройка компонентов Milvus и его сторонних зависимостей с помощью Helm Charts.</p>
+    </button></h1><p>В этом разделе описано, как настроить компоненты Milvus и его сторонние зависимости с помощью Helm Charts.</p>
 <div class="alert note">
-В текущем выпуске все параметры вступают в силу только после перезапуска Milvus.</div>
-<h2 id="Configure-Milvus-via-configuration-file" class="common-anchor-header">Настройка Milvus через файл конфигурации<button data-href="#Configure-Milvus-via-configuration-file" class="anchor-icon" translate="no">
+В текущей версии все параметры вступают в силу только после перезапуска Milvus.
+</div>
+<h2 id="Configure-Milvus-via-configuration-file" class="common-anchor-header">Настройка Milvus с помощью файла конфигурации<button data-href="#Configure-Milvus-via-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +40,7 @@ title: Настройка Milvus с помощью Helm Charts
         ></path>
       </svg>
     </button></h2><p>Вы можете настроить Milvus с помощью файла конфигурации <code translate="no">values.yaml</code>.</p>
-<h3 id="Download-a-configuration-file" class="common-anchor-header">Загрузить файл конфигурации<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
+<h3 id="Download-a-configuration-file" class="common-anchor-header">Загрузка файла конфигурации<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -54,7 +55,7 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml">Загрузите файл</a> <code translate="no">values.yaml</code> напрямую или с помощью следующей команды.</p>
+    </button></h3><p><a href="https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml">Загрузите</a> файл <code translate="no">values.yaml</code> напрямую или с помощью следующей команды.</p>
 <pre><code translate="no"><span class="hljs-variable">$ </span>wget <span class="hljs-symbol">https:</span>/<span class="hljs-regexp">/raw.githubusercontent.com/milvus</span>-io/milvus-helm/master/charts/milvus/values.yaml
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Modify-the-configuration-file" class="common-anchor-header">Изменение файла конфигурации<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
@@ -72,8 +73,8 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Настройте экземпляр Milvus в соответствии с вашими сценариями применения, изменив соответствующие параметры в <code translate="no">values.yaml</code>.</p>
-<p>В частности, найдите <code translate="no">extraConfigFiles</code> в <code translate="no">values.yaml</code> и поместите свои конфигурации в этот раздел следующим образом:</p>
+    </button></h3><p>Настройте свой экземпляр Milvus в соответствии с вашими сценариями применения, изменив соответствующие параметры в файле <code translate="no">values.yaml</code>.</p>
+<p>В частности, найдите файл « <code translate="no">extraConfigFiles</code> » в каталоге <code translate="no">values.yaml</code> и внесите в этот раздел следующие настройки:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># Extra configs for milvus.yaml</span>
 <span class="hljs-comment"># If set, this config will merge into milvus.yaml</span>
 <span class="hljs-comment"># Please follow the config structure in the milvus.yaml</span>
@@ -86,10 +87,11 @@ title: Настройка Milvus с помощью Helm Charts
     #    queryNodes:
     #      gracefulTime: 10
 </span><button class="copy-code-btn"></button></code></pre>
-<p>Дополнительные сведения о каждом параметре см. в следующих ссылках.</p>
+<p>Дополнительную информацию о каждом параметре см. по следующим ссылкам.</p>
 <p>Отсортировано по:</p>
 <div class="filter">
-<a href="#component">Компоненты или зависимости</a> <a href="#purpose">Цели конфигурации</a> </div>
+<a href="#component">Компоненты или зависимости</a> <a href="#purpose">Цели настройки</a> 
+</div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
@@ -110,25 +112,25 @@ title: Настройка Milvus с помощью Helm Charts
     </td>
     <td>
         <ul>
-            <li><a href="/docs/ru/configure_rootcoord.md">Корневой коорд</a></li>
+            <li><a href="/docs/ru/configure_rootcoord.md">Координат корня</a></li>
             <li><a href="/docs/ru/configure_proxy.md">Прокси</a></li>
-            <li><a href="/docs/ru/configure_querycoord.md">Координата запроса</a></li>
+            <li><a href="/docs/ru/configure_querycoord.md">Координатор запросов</a></li>
             <li><a href="/docs/ru/configure_querynode.md">Узел запроса</a></li>
-            <li><a href="/docs/ru/configure_indexnode.md">Индексный узел</a></li>
-            <li><a href="/docs/ru/configure_datacoord.md">Коорд данных</a></li>
+            <li><a href="/docs/ru/configure_indexnode.md">Узел индекса</a></li>
+            <li><a href="/docs/ru/configure_datacoord.md">Координаты данных</a></li>
             <li><a href="/docs/ru/configure_datanode.md">Узел данных</a></li>
             <li><a href="/docs/ru/configure_localstorage.md">Локальное хранилище</a></li>
             <li><a href="/docs/ru/configure_log.md">Журнал</a></li>
             <li><a href="/docs/ru/configure_msgchannel.md">Канал сообщений</a></li>
-            <li><a href="/docs/ru/configure_common.md">Общий</a></li>
+            <li><a href="/docs/ru/configure_common.md">Общие</a></li>
             <li><a href="/docs/ru/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/ru/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/ru/configure_indexcoord.md">Индексный коорд</a></li>
+            <li><a href="/docs/ru/configure_indexcoord.md">Координаты индекса</a></li>
             <li><a href="/docs/ru/configure_metastore.md">Метахранилище</a></li>
             <li><a href="/docs/ru/configure_mq.md">Очередь сообщений</a></li>
             <li><a href="/docs/ru/configure_tikv.md">Tikv</a></li>
-            <li><a href="/docs/ru/configure_trace.md">Трассировка</a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md">Квоты и лимиты</a></li>
+            <li><a href="/docs/ru/configure_trace.md">Трейс</a></li>
+            <li><a href="/docs/ru/configure_quotaandlimits.md">Квоты и ограничения</a></li>
         </ul>
     </td>
   </tr>
@@ -148,22 +150,22 @@ title: Настройка Milvus с помощью Helm Charts
     <td>Настройка производительности</td>
     <td>
         <ul>
-            <li><a href="/docs/ru/configure_querynode.md#queryNodegracefulTime"><code translate="no">queryNode.gracefulTime</code></a></li>
+            <li><a href="/docs/ru/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
             <li><a href="/docs/ru/configure_rootcoord.md#rootCoordminSegmentSizeToEnableIndex"><code translate="no">rootCoord.minSegmentSizeToEnableIndex</code></a></li>
             <li><a href="/docs/ru/configure_datacoord.md#dataCoordsegmentmaxSize"><code translate="no">dataCoord.segment.maxSize</code></a></li>
             <li><a href="/docs/ru/configure_datacoord.md#dataCoordsegmentsealProportion"><code translate="no">dataCoord.segment.sealProportion</code></a></li>
-            <li><a href="/docs/ru/configure_datanode.md#dataNodeflushinsertBufSize"><code translate="no">dataNode.flush.insertBufSize</code></a></li>
+            <li><a href="/docs/ru/configure_datanode.md#dataNodesegmentinsertBufSize"><code translate="no">dataNode.segment.insertBufSize</code></a></li>
             <li><a href="/docs/ru/configure_querycoord.md#queryCoordautoHandoff"><code translate="no">queryCoord.autoHandoff</code></a></li>
             <li><a href="/docs/ru/configure_querycoord.md#queryCoordautoBalance"><code translate="no">queryCoord.autoBalance</code></a></li>
-            <li><a href="/docs/ru/configure_localstorage.md#localStorageenabled"><code translate="no">localStorage.enabled</code></a></li>
+            <li><code translate="no">localStorage.enabled</code></li>
         </ul>
     </td>
   </tr>
   <tr>
-    <td>Данные и мета</td>
+    <td>Данные и метаданные</td>
     <td>
         <ul>
-            <li><a href="/docs/ru/configure_common.md#commonretentionDuration"><code translate="no">common.retentionDuration</code></a></li>
+            <li><code translate="no">common.retentionDuration</code></li>
             <li><a href="/docs/ru/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
             <li><a href="/docs/ru/configure_datacoord.md#dataCoordenableCompaction"><code translate="no">dataCoord.enableCompaction</code></a></li>
             <li><a href="/docs/ru/configure_datacoord.md#dataCoordenableGarbageCollection"><code translate="no">dataCoord.enableGarbageCollection</code></a></li>
@@ -184,7 +186,7 @@ title: Настройка Milvus с помощью Helm Charts
     </td>
   </tr>
   <tr>
-    <td>Квоты и лимиты</td>
+    <td>Квоты и ограничения</td>
     <td>
         <ul>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsddlenabled"><code translate="no">quotaAndLimits.ddl.enabled</code></a></li>
@@ -193,16 +195,16 @@ title: Настройка Milvus с помощью Helm Charts
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsindexRateenabled"><code translate="no">quotaAndLimits.indexRate.enabled</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsindexRatemax"><code translate="no">quotaAndLimits.indexRate.max</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsflushRateenabled"><code translate="no">quotaAndLimits.flushRate.enabled</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsflushmax"><code translate="no">quotaAndLimits.flush.max</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitscompationenabled"><code translate="no">quotaAndLimits.compation.enabled</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitscompactionmax"><code translate="no">quotaAndLimits.compaction.max</code></a></li>
+            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsflushRatemax"><code translate="no">quotaAndLimits.flushRate.max</code></a></li>
+            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitscompactionRateenabled"><code translate="no">quotaAndLimits.compactionRate.enabled</code></a></li>
+            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitscompactionRatemax"><code translate="no">quotaAndLimits.compactionRate.max</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdmlenabled"><code translate="no">quotaAndLimits.dml.enabled</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdmlinsertRatemax"><code translate="no">quotaAndLimits.dml.insertRate.max</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdmldeleteRatemax"><code translate="no">quotaAndLimits.dml.deleteRate.max</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdqlenabled"><code translate="no">quotaAndLimits.dql.enabled</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdqlsearchRatemax"><code translate="no">quotaAndLimits.dql.searchRate.max</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitsdqlqueryRatemax"><code translate="no">quotaAndLimits.dql.queryRate.max</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionenabled"><code translate="no">quotaAndLimits.limitWriting.ttProtection.enabled</code></a></li>
+            <li><code translate="no">quotaAndLimits.limitWriting.ttProtection.enabled</code></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionmaxTimeTickDelay"><code translate="no">quotaAndLimits.limitWriting.ttProtection.maxTimeTickDelay</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectionenabled"><code translate="no">quotaAndLimits.limitWriting.memProtection.enabled</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectiondataNodeMemoryLowWaterLevel"><code translate="no">quotaAndLimits.limitWriting.memProtection.dataNodeMemoryLowWaterLevel</code></a></li>
@@ -212,11 +214,11 @@ title: Настройка Milvus с помощью Helm Charts
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectionenabled"><code translate="no">quotaAndLimits.limitWriting.diskProtection.enabled</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectiondiskQuota"><code translate="no">quotaAndLimits.limitWriting.diskProtection.diskQuota</code></a></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitWritingforceDeny"><code translate="no">quotaAndLimits.limitWriting.forceDeny</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionenabled"><code translate="no">quotaAndLimits.limitReading.queueProtection.enabled</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionnqInQueueThreshold"><code translate="no">quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionqueueLatencyThreshold"><code translate="no">quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionenabled"><code translate="no">quotaAndLimits.limitReading.resultProtection.enabled</code></a></li>
-            <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionmaxReadResultRate"><code translate="no">quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></a></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.enabled</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.resultProtection.enabled</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></li>
             <li><a href="/docs/ru/configure_quotaandlimits.md#quotaAndLimitslimitReadingforceDeny"><code translate="no">quotaAndLimits.limitReading.forceDeny</code></a></li>
         </ul>
     </td>
@@ -224,7 +226,7 @@ title: Настройка Milvus с помощью Helm Charts
 </tbody>
 </table>
 </div>
-<p>Другие параметры, специфичные для установки Kubernetes, см. в разделе <a href="https://github.com/milvus-io/milvus-helm/tree/master/charts/milvus#configuration">Конфигурация Milvus Helm Chart</a>.</p>
+<p>Для других параметров, относящихся конкретно к установке Kubernetes, см. <a href="https://github.com/milvus-io/milvus-helm/tree/master/charts/milvus#configuration">«Настройка диаграммы Helm для Milvus</a>».</p>
 <h3 id="Start-Milvus" class="common-anchor-header">Запуск Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -240,7 +242,7 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Закончив модификацию файла конфигурации, вы можете запустить Milvus с помощью этого файла.</p>
+    </button></h3><p>Завершив изменение конфигурационного файла, вы можете запустить Milvus с помощью этого файла.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm upgrade my-release milvus/milvus -f values.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Configure-Milvus-via-command-line" class="common-anchor-header">Настройка Milvus через командную строку<button data-href="#Configure-Milvus-via-command-line" class="anchor-icon" translate="no">
@@ -258,7 +260,7 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Кроме того, вы можете обновить конфигурацию Milvus непосредственно с помощью команды Helm.</p>
+    </button></h2><p>В качестве альтернативы вы можете обновить конфигурацию Milvus напрямую с помощью команды Helm.</p>
 <h3 id="Check-the-configurable-parameters" class="common-anchor-header">Проверка настраиваемых параметров<button data-href="#Check-the-configurable-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -274,10 +276,10 @@ title: Настройка Milvus с помощью Helm Charts
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Перед обновлением можно проверить настраиваемые параметры с помощью диаграмм Helm.</p>
+    </button></h3><p>Перед обновлением вы можете проверить настраиваемые параметры с помощью диаграмм Helm.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm show values milvus/milvus</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Start-Milvus" class="common-anchor-header">Запуск Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
+<h3 id="Start-Milvus" class="common-anchor-header">Запустите Milvus<button data-href="#Start-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -312,13 +314,13 @@ title: Настройка Milvus с помощью Helm Charts
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Если вы хотите узнать, как отслеживать службы Milvus и создавать оповещения:</p>
+<li><p>Если вы хотите узнать, как отслеживать работу сервисов Milvus и настраивать оповещения:</p>
 <ul>
-<li>Узнайте о <a href="/docs/ru/monitor.md">мониторинге Milvus с помощью Prometheus Operator на Kubernetes</a>.</li>
-<li><a href="/docs/ru/visualize.md">Визуализация метрик Milvus в Grafana</a>.</li>
+<li>Ознакомьтесь с руководством <a href="/docs/ru/monitor.md">«Мониторинг Milvus с помощью Prometheus Operator в Kubernetes»</a></li>
+<li>Ознакомьтесь с материалом <a href="/docs/ru/visualize.md">«Визуализация метрик Milvus в Grafana</a>».</li>
 </ul></li>
-<li><p>Если вы ищете инструкции по выделению ресурсов:</p>
+<li><p>Если вам нужны инструкции по выделению ресурсов:</p>
 <ul>
-<li><a href="/docs/ru/allocate.md#standalone">Распределение ресурсов на Kubernetes</a></li>
+<li><a href="/docs/ru/allocate.md#standalone">Распределение ресурсов в Kubernetes</a></li>
 </ul></li>
 </ul>

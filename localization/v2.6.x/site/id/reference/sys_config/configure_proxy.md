@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
 ---
-<h1 id="proxy-related-Configurations" class="common-anchor-header">Konfigurasi terkait proxy<button data-href="#proxy-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="proxy-related-Configurations" class="common-anchor-header">Konfigurasi yang berkaitan dengan proxy<button data-href="#proxy-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Konfigurasi terkait proxy, digunakan untuk memvalidasi permintaan klien dan mengurangi hasil yang dikembalikan.</p>
+    </button></h1><p>Konfigurasi terkait proxy, yang digunakan untuk memvalidasi permintaan klien dan membatasi hasil yang dikembalikan.</p>
 <h2 id="proxytimeTickInterval" class="common-anchor-header"><code translate="no">proxy.timeTickInterval</code><button data-href="#proxytimeTickInterval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Interval di mana proxy menyinkronkan detak waktu, unit: ms.      </td>
+      <td>        Interval di mana proxy menyinkronkan tanda waktu, satuan: ms.      </td>
       <td>200</td>
     </tr>
   </tbody>
@@ -102,7 +102,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum pesan yang dapat disangga dalam aliran pesan timeTick dari proxy saat memproduksi pesan.      </td>
+      <td>        Jumlah maksimum pesan yang dapat disimpan dalam buffer di aliran pesan timeTick proxy saat menghasilkan pesan.      </td>
       <td>512</td>
     </tr>
   </tbody>
@@ -160,7 +160,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum field yang dapat dibuat saat membuat koleksi. Sangat TIDAK DIANJURKAN untuk mengatur maxFieldNum &gt;= 64.      </td>
+      <td>        Jumlah maksimum bidang yang dapat dibuat saat membuat koleksi. Sangat TIDAK DISARANKAN untuk menetapkan maxFieldNum &gt;= 64.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -189,7 +189,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum bidang vektor yang dapat ditentukan dalam koleksi. Rentang nilai: [1, 10].      </td>
+      <td>        Jumlah maksimum bidang vektor yang dapat ditentukan dalam sebuah koleksi. Rentang nilai: [1, 10].      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -218,7 +218,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum pecahan yang dapat dibuat saat membuat dalam koleksi.      </td>
+      <td>        Jumlah maksimum shard yang dapat dibuat saat membuat koleksi.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -247,7 +247,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum dimensi vektor yang dapat dimiliki saat membuat dalam koleksi.      </td>
+      <td>        Jumlah maksimum dimensi yang dapat dimiliki oleh sebuah vektor saat dibuat dalam sebuah koleksi.      </td>
       <td>32768</td>
     </tr>
   </tbody>
@@ -278,8 +278,8 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
     <tr>
       <td>
         <li>Apakah akan menghasilkan log gin.\n</li>      
-        <li>harap sesuaikan di Milvus yang disematkan: false</li>      </td>
-      <td>benar</td>
+        <li>silakan sesuaikan di Milvus yang tertanam: false</li>      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -307,7 +307,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        lewati jalur url untuk log gin   </td>
+      <td>        lewati jalur URL untuk log gin      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -336,7 +336,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jumlah maksimum tugas dalam antrean tugas proxy.      </td>
+      <td>        Jumlah maksimum tugas dalam antrian tugas proxy.      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -365,7 +365,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Nomor eksekusi bersamaan dari DDL di proxy.      </td>
+      <td>        Jumlah eksekusi DDL secara bersamaan di proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -394,7 +394,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Nomor eksekusi bersamaan dari DCL di proxy.      </td>
+      <td>        Jumlah eksekusi DCL secara bersamaan di proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -423,7 +423,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        sakelar untuk menentukan apakah proxy harus menggunakan kunci partisi untuk koleksi      </td>
+      <td>        opsi untuk menentukan apakah proxy harus menggunakan kunci partisi untuk koleksi tersebut      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -452,7 +452,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah akan mengaktifkan fitur log akses.      </td>
+      <td>        Apakah fitur log akses akan diaktifkan.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -481,7 +481,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah akan mengunggah file log akses lokal ke MinIO. Parameter ini dapat ditentukan ketika proxy.accessLog.filename tidak kosong.      </td>
+      <td>        Apakah akan mengunggah berkas log akses lokal ke MinIO. Parameter ini dapat ditentukan jika nilai proxy.accessLog.filename tidak kosong.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -510,7 +510,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jalur folder lokal tempat file log akses disimpan. Parameter ini dapat ditentukan bila proxy.accessLog.filename tidak kosong.      </td>
+      <td>        Jalur folder lokal tempat berkas log akses disimpan. Parameter ini dapat ditentukan jika proxy.accessLog.filename tidak kosong.      </td>
       <td>/tmp/milvus_access</td>
     </tr>
   </tbody>
@@ -534,12 +534,12 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   <thead>
     <tr>
       <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai default</th> 
+      <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Nama file log akses. Jika Anda membiarkan parameter ini kosong, log akses akan dicetak ke stdout.      </td>
+      <td>        Nama berkas log akses. Jika parameter ini dibiarkan kosong, log akses akan ditampilkan ke stdout.      </td>
       <td></td>
     </tr>
   </tbody>
@@ -568,7 +568,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum yang diizinkan untuk satu file log akses. Jika ukuran file log mencapai batas ini, proses rotasi akan dipicu. Proses ini akan menyegel file log akses saat ini, membuat file log baru, dan menghapus isi file log asli. Satuan MB.      </td>
+      <td>        Ukuran maksimum yang diperbolehkan untuk satu berkas log akses. Jika ukuran berkas log mencapai batas ini, proses rotasi akan dipicu. Proses ini mengunci berkas log akses saat ini, membuat berkas log baru, dan menghapus isi berkas log asli. Satuan: MB.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -597,7 +597,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Interval waktu maksimum yang diizinkan untuk merotasi file log akses tunggal. Setelah mencapai interval waktu yang ditentukan, proses rotasi akan dipicu, sehingga menghasilkan pembuatan file log akses baru dan menyegel file log akses sebelumnya. Satuan: detik     </td>
+      <td>        Interval waktu maksimum yang diizinkan untuk merotasi satu berkas log akses. Setelah mencapai interval waktu yang ditentukan, proses rotasi akan dipicu, yang mengakibatkan pembuatan berkas log akses baru dan penyegelan berkas sebelumnya. Satuan: detik      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -626,7 +626,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Jalur penyimpanan objek untuk mengunggah file log akses.      </td>
+      <td>        Jalur penyimpanan objek untuk mengunggah berkas log akses.      </td>
       <td>access_log/</td>
     </tr>
   </tbody>
@@ -655,7 +655,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Interval waktu yang diizinkan untuk mengunggah file log akses. Jika waktu pengunggahan file log melebihi interval ini, file akan dihapus. Mengatur nilai ke 0 akan menonaktifkan fitur ini.      </td>
+      <td>        Interval waktu yang diizinkan untuk mengunggah berkas log akses. Jika waktu pengunggahan berkas log melebihi interval ini, berkas tersebut akan dihapus. Menetapkan nilai ke 0 akan menonaktifkan fitur ini.      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -684,7 +684,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran log cache tulis, dalam byte. (Tutup cache tulis jika ukurannya 0)  </td>
+      <td>        Ukuran cache penulisan log, dalam byte. (Tutup cache penulisan jika ukurannya 0)      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -713,7 +713,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        interval waktu flush cache tulis otomatis, dalam detik. (Tutup flush otomatis jika intervalnya 0)  </td>
+      <td>        interval waktu pembersihan otomatis cache tulis, dalam detik. (Matikan pembersihan otomatis jika interval bernilai 0)      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -742,7 +742,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        interval waktu (dalam detik) bagi manajer koneksi untuk memindai info klien yang tidak aktif     </td>
+      <td>        interval waktu (dalam detik) bagi pengelola koneksi untuk memindai informasi klien yang tidak aktif      </td>
       <td>120</td>
     </tr>
   </tbody>
@@ -771,7 +771,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        durasi TTL info klien tidak aktif, dalam detik     </td>
+      <td>        Durasi TTL informasi klien yang tidak aktif, dalam detik      </td>
       <td>86400</td>
     </tr>
   </tbody>
@@ -800,7 +800,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        jumlah info klien maksimum yang harus dikelola proxy, hindari terlalu banyak info klien     </td>
+      <td>        Jumlah maksimum informasi klien yang harus dikelola oleh proxy, untuk menghindari terlalu banyak informasi klien      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -829,7 +829,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        detik. paksa hentikan simpul tanpa penghentian yang anggun      </td>
+      <td>        detik. memaksa penghentian node tanpa penghentian bertahap      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -858,8 +858,8 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        kueri yang waktu eksekusinya melebihi `slowQuerySpanInSeconds` dapat dianggap lambat, dalam hitungan detik.      </td>
-      <td>5</td>
+      <td>        ambang batas untuk deteksi kueri lambat dalam detik. Untuk permintaan Search/HybridSearch, waktu tersebut dibagi dengan nq untuk pengukuran per-kueri yang lebih akurat. Memicu log lambat, tampilan WebUI, dan metrik.      </td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
@@ -887,7 +887,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ukuran untuk kumpulan klien shardleader (node kueri)      </td>
+      <td>        ukuran untuk kumpulan klien shardleader (querynode)      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -916,7 +916,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah akan mengaktifkan server http    </td>
+      <td>        Apakah akan mengaktifkan server http      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -945,7 +945,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah akan mengaktifkan mode debug server http    </td>
+      <td>        Apakah mode debug server HTTP akan diaktifkan?      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -974,7 +974,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        api istirahat tingkat tinggi      </td>
+      <td>        API RESTful tingkat tinggi      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1003,7 +1003,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        high-level restful api, apakah klien http dapat menangani int64     </td>
+      <td>        API RESTful tingkat tinggi, apakah klien HTTP dapat menangani int64      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1032,7 +1032,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Apakah akan mengaktifkan middleware pprof pada port metrik      </td>
+      <td>        Apakah middleware pprof akan diaktifkan pada port metrik      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1061,7 +1061,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Alamat TCP/IP proxy. Jika tidak ditentukan, gunakan alamat pertama yang dapat di-unicast      </td>
+      <td>        Alamat TCP/IP proxy. Jika tidak ditentukan, gunakan alamat unicast pertama yang tersedia      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1090,7 +1090,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Port TCP proxy     </td>
+      <td>        Port TCP proxy      </td>
       <td>19530</td>
     </tr>
   </tbody>
@@ -1119,7 +1119,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh proxy, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh proxy, satuan: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1148,7 +1148,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh proxy, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh proxy, satuan: byte      </td>
       <td>67108864</td>
     </tr>
   </tbody>
@@ -1177,7 +1177,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh klien pada proxy, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh klien pada proxy, satuan: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1206,7 +1206,7 @@ summary: Pelajari cara mengonfigurasi proxy untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh klien pada proxy, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh klien di proxy, satuan: byte      </td>
       <td>67108864</td>
     </tr>
   </tbody>

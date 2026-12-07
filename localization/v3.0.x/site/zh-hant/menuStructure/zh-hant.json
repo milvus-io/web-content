@@ -80,7 +80,7 @@
                 "children": []
               },
               {
-                "label": "Docker (Linux)",
+                "label": "Docker（Linux）",
                 "id": "install_standalone-docker.md",
                 "order": 1,
                 "children": []
@@ -241,7 +241,7 @@
             "children": []
           },
           {
-            "label": "諾瓦爾",
+            "label": "諾瓦",
             "id": "knowhere.md",
             "order": 6,
             "children": []
@@ -249,7 +249,7 @@
         ]
       },
       {
-        "label": "位集",
+        "label": "Bitset",
         "id": "bitset.md",
         "order": 1,
         "children": []
@@ -279,7 +279,7 @@
         "children": []
       },
       {
-        "label": "記憶體內副本",
+        "label": "記憶體內複本",
         "id": "replica.md",
         "order": 8,
         "children": []
@@ -340,7 +340,7 @@
             "children": []
           },
           {
-            "label": "裝載與釋放",
+            "label": "裝填與釋放",
             "id": "load-and-release.md",
             "order": 5,
             "children": []
@@ -485,7 +485,7 @@
                 "children": []
               },
               {
-                "label": "索引 StructArray 欄位",
+                "label": "索引、結構體、陣列與欄位",
                 "id": "index-structarray-fields.md",
                 "order": 3,
                 "children": []
@@ -551,7 +551,7 @@
                     "children": []
                   },
                   {
-                    "label": "英文",
+                    "label": "英語",
                     "id": "english-analyzer.md",
                     "order": 1,
                     "children": []
@@ -588,7 +588,7 @@
                     "children": []
                   },
                   {
-                    "label": "空白字元",
+                    "label": "空白",
                     "id": "whitespace-tokenizer.md",
                     "order": 1,
                     "children": []
@@ -643,7 +643,7 @@
                     "children": []
                   },
                   {
-                    "label": "阿拉伯語標準化",
+                    "label": "阿拉伯語規範化",
                     "id": "arabic-normalization-filter.md",
                     "order": 2,
                     "children": []
@@ -655,7 +655,7 @@
                     "children": []
                   },
                   {
-                    "label": "僅限英數字",
+                    "label": "僅限字母數字",
                     "id": "alphanumonly-filter.md",
                     "order": 4,
                     "children": []
@@ -691,7 +691,7 @@
                     "children": []
                   },
                   {
-                    "label": "解複合劑",
+                    "label": "解合器",
                     "id": "decompounder-filter.md",
                     "order": 10,
                     "children": []
@@ -703,7 +703,7 @@
                     "children": []
                   },
                   {
-                    "label": "移除標點符號",
+                    "label": "移除穿孔",
                     "id": "removepunct-filter.md",
                     "order": 12,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "變更集合欄位",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "變更集合結構",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "變更外部集合模式",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "最佳實務",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "搜尋的資料模型設計",
@@ -1053,7 +1053,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "人工神經網路（ANN）的基本搜尋",
+            "label": "人工神經網路的基本搜尋",
             "id": "single-vector-search.md",
             "order": 0,
             "children": []
@@ -1077,7 +1077,7 @@
             "children": []
           },
           {
-            "label": "搜尋彙總",
+            "label": "搜尋聚合",
             "id": "search-aggregation.md",
             "order": 4,
             "children": []
@@ -1106,7 +1106,7 @@
             "order": 8,
             "children": [
               {
-                "label": "篩選機制解析",
+                "label": "關於過濾的說明",
                 "id": "boolean.md",
                 "order": 0,
                 "children": []
@@ -1209,7 +1209,7 @@
                 "children": []
               },
               {
-                "label": "使用 StructArray 進行範圍搜尋",
+                "label": "使用 StructArray 進行區間搜尋",
                 "id": "range-search-with-structarray.md",
                 "order": 2,
                 "children": []
@@ -1365,7 +1365,7 @@
             "children": []
           },
           {
-            "label": "重新排序函式",
+            "label": "重新排序函數",
             "id": "reranking",
             "order": 3,
             "isMenu": true,
@@ -1389,7 +1389,7 @@
                 "children": []
               },
               {
-                "label": "腐朽排名榜",
+                "label": "衰減排名表",
                 "id": "decay-ranker",
                 "isMenu": true,
                 "order": 3,
@@ -1427,7 +1427,7 @@
                 ]
               },
               {
-                "label": "模特排名榜",
+                "label": "模特評比系統",
                 "id": "model-ranker",
                 "order": 4,
                 "isMenu": true,
@@ -1439,7 +1439,7 @@
                     "children": []
                   },
                   {
-                    "label": "vLLM 排名系統",
+                    "label": "vLLM 排名器",
                     "id": "vllm-ranker.md",
                     "order": 1,
                     "children": []
@@ -1475,7 +1475,7 @@
                     "children": []
                   },
                   {
-                    "label": "Hugging Face 排名器",
+                    "label": "Hugging Face Ranker",
                     "id": "hugging-face-ranker.md",
                     "order": 7,
                     "children": []
@@ -1497,7 +1497,7 @@
                 "children": []
               },
               {
-                "label": "開始使用 Function Chain",
+                "label": "開始使用「函式鏈」",
                 "id": "get-started-with-function-chain.md",
                 "order": 1,
                 "children": []
@@ -1705,7 +1705,7 @@
             "children": []
           },
           {
-            "label": "資料庫架構設計",
+            "label": "資料庫結構設計",
             "id": "ai_prompts_schema_design",
             "isMenu": true,
             "order": 5,
@@ -1926,7 +1926,7 @@
                 "children": []
               },
               {
-                "label": "在 OpenShift 上部署",
+                "label": "部署至 OpenShift",
                 "id": "openshift.md",
                 "order": 4,
                 "children": []
@@ -2172,7 +2172,7 @@
             "children": []
           },
           {
-            "label": "規模依賴性",
+            "label": "規模相關性",
             "id": "scale-dependencies.md",
             "order": 3,
             "children": []
@@ -2271,7 +2271,7 @@
             ]
           },
           {
-            "label": "蹤跡",
+            "label": "Trace",
             "id": "trace",
             "order": 3,
             "isMenu": true,
@@ -2318,7 +2318,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "RBAC 概覽",
+                "label": "RBAC 概述",
                 "id": "rbac.md",
                 "order": 0,
                 "children": []
@@ -2356,7 +2356,7 @@
             ]
           },
           {
-            "label": "傳輸過程中的加密",
+            "label": "傳輸中的加密",
             "id": "tls.md",
             "order": 2,
             "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2534,7 +2534,7 @@
             "children": []
           },
           {
-            "label": "CDC 複製中的批次匯入",
+            "label": "CDC 複製中的批量匯入",
             "id": "bulk_import_in_cdc_replication.md",
             "order": 4,
             "children": []
@@ -2616,7 +2616,7 @@
         "order": 10,
         "children": [
           {
-            "label": "嵌入向量",
+            "label": "嵌入",
             "id": "embeddings",
             "order": 0,
             "isMenu": true,
@@ -3250,7 +3250,7 @@
             "children": []
           },
           {
-            "label": "個人識別資訊（PII）遮罩",
+            "label": "個人識別資訊遮罩",
             "id": "RAG_with_pii_and_milvus.md",
             "order": 4,
             "children": []
@@ -3424,7 +3424,7 @@
         "children": []
       },
       {
-        "label": "向量視覺化",
+        "label": "向量可視化",
         "id": "vector_visualization.md",
         "order": 11,
         "children": []

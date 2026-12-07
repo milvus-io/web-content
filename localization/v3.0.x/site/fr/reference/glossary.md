@@ -32,7 +32,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>AutoID est un attribut du champ primaire qui détermine s'il faut activer l'incrémentation automatique (AutoIncrement) pour ce champ. La valeur d'AutoID est définie en fonction d'un horodatage. Pour plus d'informations, reportez-vous à <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md">create_schema</a>.</p>
+    </button></h2><p>AutoID est un attribut du champ primaire qui détermine s'il faut activer la fonction AutoIncrement pour ce champ. La valeur d'AutoID est définie en fonction d'un horodatage. Pour plus d'informations, consultez la section <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md">create_schema</a>.</p>
 <h2 id="Auto-Index" class="common-anchor-header">Index automatique<button data-href="#Auto-Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -96,7 +96,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">Bulk Writer</a> est un outil de traitement des données fourni par les SDK Milvus (par exemple PyMilvus, Java SDK), conçu pour convertir des ensembles de données brutes dans un format compatible avec Milvus afin de permettre une importation efficace.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">Bulk Writer</a> est un outil de traitement des données fourni par les SDK Milvus (par exemple PyMilvus, Java SDK), conçu pour convertir des ensembles de données brutes dans un format compatible avec Milvus afin de garantir une importation efficace.</p>
 <h2 id="Bulk-Insert" class="common-anchor-header">Bulk Insert<button data-href="#Bulk-Insert" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -112,7 +112,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Bulk Insert</a> est une API qui améliore les performances d'écriture en permettant l'importation de plusieurs fichiers en une seule requête, optimisant ainsi les opérations sur les grands ensembles de données.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/utility/do_bulk_insert.md">Bulk Insert</a> est une API qui améliore les performances d'écriture en permettant l'importation de plusieurs fichiers en une seule requête, optimisant ainsi les opérations sur des ensembles de données volumineux.</p>
 <h2 id="Cardinal" class="common-anchor-header">Cardinal<button data-href="#Cardinal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -144,7 +144,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus utilise deux types de canaux, <a href="#pchannel">PChannel</a> et <a href="#vchannel">VChannel</a>, dans le cadre de l’architecture de son service de streaming. Chaque PChannel correspond à un flux WAL géré par <a href="/docs/fr/woodpecker_architecture.md">Woodpecker</a>, tandis que chaque VChannel correspond à un shard au sein d’une collection. Le service de streaming gère ces canaux afin de garantir la cohérence des données et la récupération en cas de panne.</p>
+    </button></h2><p>Milvus utilise deux types de canaux, <a href="#pchannel">PChannel</a> et <a href="#vchannel">VChannel</a>, dans le cadre de l’architecture de son service de streaming. Chaque PChannel correspond à un flux WAL géré par <a href="/docs/fr/woodpecker_architecture.md">Woodpecker</a>, tandis que chaque VChannel correspond à un fragment (shard) d’une collection. Le service de streaming gère ces canaux afin de garantir la cohérence des données et la récupération en cas de défaillance.</p>
 <h2 id="Collection" class="common-anchor-header">Collection<button data-href="#Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -176,7 +176,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Une dépendance est un programme dont un autre programme a besoin pour fonctionner. Les dépendances de Milvus comprennent etcd (qui stocke les métadonnées), MinIO ou S3 (stockage d’objets) et une file d’attente de messages telle que Woodpecker (qui gère les journaux d’instantanés). Pour plus d’informations, consultez la section <a href="https://milvus.io/docs/data-infra-integration-overview.md">Infrastructure de données</a>.</p>
+    </button></h2><p>Une dépendance est un programme dont un autre programme a besoin pour fonctionner. Les dépendances de Milvus comprennent etcd (qui stocke les métadonnées), MinIO ou S3 (stockage d’objets) et une file d’attente de messages telle que Woodpecker (qui gère les journaux de snapshots). Pour plus d’informations, consultez la section <a href="https://milvus.io/docs/data-infra-integration-overview.md">Infrastructure de données</a>.</p>
 <h2 id="Dynamic-schema" class="common-anchor-header">Schéma dynamique<button data-href="#Dynamic-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -192,7 +192,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le schéma dynamique vous permet d’insérer des entités comportant de nouveaux champs dans une collection sans modifier le schéma existant. Cela signifie que vous pouvez insérer des données sans connaître le schéma complet d’une collection et inclure des champs qui ne sont pas encore définis. Vous pouvez activer cette fonctionnalité sans schéma en activant le champ dynamique lors de la création d’une collection. Pour plus d’informations, consultez la section « <a href="/docs/fr/enable-dynamic-field.md">Activer le champ dynamique</a> ».</p>
+    </button></h2><p>Le schéma dynamique vous permet d’insérer des entités comportant de nouveaux champs dans une collection sans modifier le schéma existant. Cela signifie que vous pouvez insérer des données sans connaître le schéma complet d’une collection et inclure des champs qui ne sont pas encore définis. Vous pouvez activer cette fonctionnalité sans schéma en activant le champ dynamique lors de la création d’une collection. Pour plus d’informations, consultez la section <a href="/docs/fr/enable-dynamic-field.md">« Activer le champ dynamique</a> ».</p>
 <h2 id="Embeddings" class="common-anchor-header">Représentations vectorielles<button data-href="#Embeddings" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,7 +257,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus prend en charge le filtrage scalaire via la recherche avec des prédicats, ce qui vous permet de définir <a href="https://milvus.io/docs/boolean.md">des conditions de filtrage</a> au sein des requêtes et des recherches afin d’affiner les résultats.</p>
+    </button></h2><p>Milvus prend en charge le filtrage scalaire via la recherche avec des prédicats, ce qui vous permet de définir <a href="https://milvus.io/docs/boolean.md">des conditions de filtrage</a> dans les requêtes et les recherches afin d’affiner les résultats.</p>
 <h2 id="Filtered-search" class="common-anchor-header">Recherche filtrée<button data-href="#Filtered-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La recherche filtrée applique des filtres scalaires aux recherches vectorielles, ce qui vous permet d'affiner les résultats de recherche en fonction de critères spécifiques. Pour plus d'informations, consultez la section <a href="/docs/fr/single-vector-search.md#Filtered-search">Recherche filtrée</a>.</p>
+    </button></h2><p>La recherche filtrée applique des filtres scalaires aux recherches vectorielles, ce qui vous permet d'affiner les résultats de recherche en fonction de critères spécifiques. Pour plus d'informations, consultez la section <a href="/docs/fr/filtered-search.md#Filtered-Search">Recherche filtrée</a>.</p>
 <h2 id="Hybrid-search" class="common-anchor-header">Recherche hybride<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -321,7 +321,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/zilliztech/kafka-connect-milvus">Le connecteur Kafka-Milvus</a> désigne un connecteur de destination Kafka pour Milvus. Il vous permet de transférer en continu des données vectorielles de Kafka vers Milvus.</p>
+    </button></h2><p><a href="https://github.com/zilliztech/kafka-connect-milvus">Le connecteur Kafka-Milvus</a> désigne un connecteur de sortie Kafka pour Milvus. Il permet de transférer en continu des données vectorielles de Kafka vers Milvus.</p>
 <h2 id="Knowhere" class="common-anchor-header">Knowhere<button data-href="#Knowhere" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> est le moteur d’exécution vectorielle central de Milvus, qui intègre plusieurs bibliothèques de recherche de similarité vectorielle, notamment Faiss, Hnswlib et Annoy. Knowhere est également conçu pour prendre en charge le calcul hétérogène. Il détermine sur quel matériel (CPU ou GPU) exécuter la création d’index et les requêtes de recherche. C’est de là que Knowhere tire son nom : il « sait » où exécuter les opérations.</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> est le moteur d’exécution vectorielle central de Milvus, qui intègre plusieurs bibliothèques de recherche de similarité vectorielle, notamment Faiss, Hnswlib et Annoy. Knowhere est également conçu pour prendre en charge le calcul hétérogène. Il détermine sur quel matériel (CPU ou GPU) exécuter la création d’index et les requêtes de recherche. C’est de là que vient le nom de Knowhere : il « sait » où exécuter les opérations.</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">Instantané de journal<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -391,7 +391,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MemoryBuffer est un mode de déploiement allégé de Woodpecker qui met temporairement en mémoire tampon les écritures entrantes, puis les transfère périodiquement vers un stockage d’objets dans le cloud. Ce mode est particulièrement adapté aux charges de travail comportant de nombreux traitements par lots dans des déploiements à petite échelle ou des environnements de production qui privilégient la simplicité au détriment des performances. Pour plus d’informations, consultez <a href="/docs/fr/woodpecker_architecture.md">la section Architecture de Woodpecker</a>.</p>
+    </button></h2><p>MemoryBuffer est un mode de déploiement allégé de Woodpecker qui met temporairement en mémoire tampon les écritures entrantes, puis les transfère périodiquement vers un stockage d’objets dans le cloud. Ce mode est particulièrement adapté aux charges de travail comportant de nombreux lots dans des déploiements à petite échelle ou dans des environnements de production qui privilégient la simplicité au détriment des performances. Pour plus d’informations, consultez <a href="/docs/fr/woodpecker_architecture.md">la section Architecture de Woodpecker</a>.</p>
 <h2 id="Mmap" class="common-anchor-header">Mmap<button data-href="#Mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,7 +407,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Les fichiers mappés en mémoire permettent une gestion efficace des données en mappant directement le contenu des fichiers en mémoire. Cela s’avère particulièrement utile lorsque la mémoire est limitée et qu’il n’est pas possible de charger l’intégralité des données. Cette technique peut augmenter la capacité de stockage des données et maintenir les performances dans une certaine mesure. Cependant, si les données dépassent largement la capacité de la mémoire, les vitesses de recherche et de requête pourraient diminuer de manière significative. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/mmap.md">Stockage de données avec MMap</a> ».</p>
+    </button></h2><p>Les fichiers mappés en mémoire permettent une gestion efficace des données en mappant directement le contenu des fichiers en mémoire. Cela s’avère particulièrement utile lorsque la mémoire est limitée et qu’il n’est pas possible de charger l’intégralité des données. Cette technique peut augmenter la capacité de stockage des données tout en maintenant les performances dans une certaine mesure. Toutefois, si les données dépassent largement la capacité de la mémoire, les vitesses de recherche et de requête pourraient diminuer de manière significative. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/mmap.md">Stockage de données avec MMap</a> ».</p>
 <h2 id="Milvus-Backup" class="common-anchor-header">Milvus Backup<button data-href="#Milvus-Backup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -423,7 +423,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_backup_overview.md#Milvus-Backup">Milvus Backup</a> est un outil permettant de créer des copies des données, qui peuvent être utilisées pour restaurer les données d’origine en cas de perte.</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_backup_overview.md#Milvus-Backup">Milvus Backup</a> est un outil permettant de créer des copies de données, qui peuvent être utilisées pour restaurer les données d’origine en cas de perte.</p>
 <h2 id="Milvus-CDC" class="common-anchor-header">Milvus CDC<button data-href="#Milvus-CDC" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -503,7 +503,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans le cadre <a href="https://milvus.io/docs/install_standalone-docker.md">d'un déploiement autonome</a> de Milvus, toutes les opérations, y compris l'insertion de données, la création d'index et la recherche de similarité vectorielle, sont effectuées au sein d'un seul et même processus.</p>
+    </button></h2><p>Dans le cadre <a href="https://milvus.io/docs/install_standalone-docker.md">d’un déploiement autonome</a> de Milvus, toutes les opérations, y compris l’insertion de données, la création d’index et la recherche de similarité vectorielle, sont effectuées au sein d’un seul et même processus.</p>
 <h2 id="Multi-Vector" class="common-anchor-header">Multi-vecteurs<button data-href="#Multi-Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -535,7 +535,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Une partition est une subdivision d'une collection. Milvus prend en charge la division des données d'une collection en plusieurs parties sur le stockage physique. Ce processus s'appelle le partitionnement, et chaque partition peut contenir plusieurs segments. Pour plus d'informations, consultez la section « <a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">Gérer les partitions</a> ».</p>
+    </button></h2><p>Une partition est une subdivision d’une collection. Milvus prend en charge la division des données d’une collection en plusieurs parties sur le stockage physique. Ce processus s’appelle le partitionnement, et chaque partition peut contenir plusieurs segments. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/manage-partitions.md#Manage-Partitions">Gérer les partitions</a> ».</p>
 <h2 id="Partition-key" class="common-anchor-header">Clé de partition<button data-href="#Partition-key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -615,7 +615,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>QuorumBuffer est un mode de déploiement de Woodpecker conçu pour les charges de travail de lecture/écriture à haute fréquence et sensibles à la latence, nécessitant à la fois une réactivité en temps réel et une forte tolérance aux pannes. Il fonctionne comme un tampon d’écriture à haute vitesse avec des écritures par quorum à trois répliques, garantissant une forte cohérence et une haute disponibilité. Pour plus d’informations, consultez la section <a href="/docs/fr/woodpecker_architecture.md">« Architecture de Woodpecker</a> ».</p>
+    </button></h2><p>QuorumBuffer est un mode de déploiement de Woodpecker conçu pour les charges de travail de lecture/écriture à haute fréquence et sensibles à la latence, nécessitant à la fois une réactivité en temps réel et une forte tolérance aux pannes. Il fonctionne comme un tampon d’écriture à haute vitesse avec des écritures par quorum à trois répliques, garantissant une forte cohérence et une haute disponibilité. Pour plus d’informations, consultez <a href="/docs/fr/woodpecker_architecture.md">la section Architecture de Woodpecker</a>.</p>
 <h2 id="Range-search" class="common-anchor-header">Recherche par plage<button data-href="#Range-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La recherche par plage vous permet de trouver des vecteurs situés à une distance spécifiée de votre vecteur de recherche. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/single-vector-search.md#Range-search">Recherche par plage</a> ».</p>
+    </button></h2><p>La recherche par plage vous permet de trouver des vecteurs situés à une distance spécifiée de votre vecteur de recherche. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/range-search.md#Range-Search">Recherche par plage</a> ».</p>
 <h2 id="Schema" class="common-anchor-header">Schéma<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -647,7 +647,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le schéma correspond aux métadonnées qui définissent le type de données et les propriétés de celles-ci. Chaque collection dispose de son propre schéma de collection, qui définit tous les champs de la collection, l’activation de l’attribution automatique d’identifiants (clé primaire) et la description de la collection. Les schémas de champs sont également inclus dans les schémas de collection ; ils définissent le nom, le type de données et d’autres propriétés d’un champ. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/schema.md#Manage-Schema">Gérer le schéma</a> ».</p>
+    </button></h2><p>Le schéma correspond aux métadonnées qui définissent le type de données et les propriétés de celles-ci. Chaque collection dispose de son propre schéma de collection qui définit tous les champs de la collection, l’activation de l’attribution automatique d’identifiants (clé primaire) et la description de la collection. Les schémas de champs sont également inclus dans les schémas de collection ; ils définissent le nom, le type de données et d’autres propriétés d’un champ. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/schema.md#Manage-Schema">Gérer le schéma</a> ».</p>
 <h2 id="Search" class="common-anchor-header">Recherche<button data-href="#Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -680,7 +680,7 @@ title: Terminologie
         ></path>
       </svg>
     </button></h2><p>Un segment est un fichier de données créé automatiquement qui stocke les données insérées. Une collection peut contenir plusieurs segments, et chaque segment peut contenir de nombreuses entités. Lors d’une recherche par similarité vectorielle, Milvus examine chaque segment pour compiler les résultats de la recherche.</p>
-<p>Il existe deux types de segments : les segments en croissance et les segments scellés. Un segment en croissance continue de collecter de nouvelles données jusqu’à ce qu’il atteigne un seuil spécifique ou une limite de temps, après quoi il est scellé. Une fois scellé, un segment n’accepte plus de nouvelles données et est transféré vers un stockage d’objets. Dans le même temps, les données entrantes sont acheminées vers un nouveau segment en croissance. Le passage d’un segment en croissance à un segment scellé est déclenché soit par l’atteinte de la limite d’entités prédéfinie, soit par le dépassement de la durée maximale autorisée dans l’état « en croissance ». Pour plus d’informations, reportez-vous à <a href="https://milvus.io/docs/replica.md#Design-Details">la section</a> « <a href="https://milvus.io/docs/replica.md#Design-Details">Détails de conception</a> ».</p>
+<p>Il existe deux types de segments : les segments en croissance et les segments scellés. Un segment en croissance continue de collecter de nouvelles données jusqu’à ce qu’il atteigne un seuil spécifique ou une limite de temps, après quoi il est scellé. Une fois scellé, un segment n’accepte plus de nouvelles données et est transféré vers un stockage d’objets. Dans le même temps, les données entrantes sont acheminées vers un nouveau segment en croissance. Le passage d’un segment en croissance à un segment scellé est déclenché soit par l’atteinte de la limite d’entités prédéfinie, soit par le dépassement de la durée maximale autorisée dans l’état de croissance. Pour plus d’informations, reportez-vous à <a href="https://milvus.io/docs/replica.md#Design-Details">la section</a> « <a href="https://milvus.io/docs/replica.md#Design-Details">Détails de conception</a> ».</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Connecteur Spark-Milvus<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -712,7 +712,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus améliore les performances d’écriture des données en répartissant les opérations d’écriture sur plusieurs nœuds à l’aide de shards, organisés selon le hachage des clés primaires. Cela permet d’exploiter les capacités de calcul parallèle du cluster.</p>
+    </button></h2><p>Milvus améliore les performances d’écriture des données en répartissant les opérations d’écriture sur plusieurs nœuds à l’aide de shards, organisés selon le hachage des clés primaires. Cela permet de tirer parti des capacités de calcul parallèle du cluster.</p>
 <p><em>Le partitionnement permet de réduire la charge de lecture en spécifiant un nom de partition, tandis que le sharding répartit la charge d’écriture entre plusieurs serveurs.</em></p>
 <h2 id="Sparse-vector" class="common-anchor-header">Vecteur clairsemé<button data-href="#Sparse-vector" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -761,7 +761,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Les données non structurées, notamment les images, les vidéos, les fichiers audio et le langage naturel, sont des informations qui ne suivent pas de modèle ni de mode d’organisation prédéfini. Ce type de données représente environ 80 % des données mondiales et peut être converti en vecteurs à l’aide de divers modèles d’intelligence artificielle (IA) et d’apprentissage automatique (ML).</p>
+    </button></h2><p>Les données non structurées, notamment les images, les vidéos, les fichiers audio et le langage naturel, sont des informations qui ne suivent pas de modèle ou de mode d’organisation prédéfini. Ce type de données représente environ 80 % des données mondiales et peut être converti en vecteurs à l’aide de divers modèles d’intelligence artificielle (IA) et d’apprentissage automatique (ML).</p>
 <h2 id="VChannel" class="common-anchor-header">VChannel<button data-href="#VChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: Terminologie
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un vecteur d’embedding est une abstraction des caractéristiques de données non structurées, telles que les e-mails, les données de capteurs IoT, les photos Instagram, les structures protéiques, etc. Mathématiquement parlant, un vecteur d’embedding est un tableau de nombres à virgule flottante ou de valeurs binaires. Des techniques d’embedding modernes sont utilisées pour convertir des données non structurées en vecteurs d’embedding. Milvus prend en charge à la fois les vecteurs denses et clairsemés depuis la version 2.4.0.</p>
+    </button></h2><p>Un vecteur d’embedding est une abstraction des caractéristiques de données non structurées, telles que les e-mails, les données de capteurs IoT, les photos Instagram, les structures protéiques, etc. D’un point de vue mathématique, un vecteur d’embedding est un tableau de nombres à virgule flottante ou de valeurs binaires. Des techniques d’encodage modernes sont utilisées pour convertir des données non structurées en vecteurs d’encodage. Milvus prend en charge à la fois les vecteurs denses et clairsemés depuis la version 2.4.0.</p>
 <h2 id="WAL-Storage" class="common-anchor-header">Stockage WAL<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

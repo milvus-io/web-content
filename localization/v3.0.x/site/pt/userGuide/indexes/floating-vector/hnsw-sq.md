@@ -84,7 +84,7 @@ summary: >-
    <span>Hnsw Sq</span>
   
  </span></p>
-<p>Esta redução na precisão diminui drasticamente o consumo de memória e acelera o cálculo, mantendo ao mesmo tempo a estrutura essencial dos dados.</p>
+<p>Esta redução na precisão diminui drasticamente o consumo de memória e acelera o cálculo, mantendo a estrutura essencial dos dados.</p>
 <h3 id="SQ4U" class="common-anchor-header">SQ4U<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.8+</span><button data-href="#SQ4U" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -103,7 +103,7 @@ summary: >-
     </button></h3><p>Para cenários que exigem velocidade de consulta extrema e utilização mínima de memória, o Milvus apresenta o <code translate="no">SQ4U</code>, uma quantização escalar uniforme de 4 bits. Trata-se de uma forma agressiva de quantização escalar que comprime o valor de ponto flutuante de cada dimensão num inteiro sem sinal <strong>de 4 bits</strong>.</p>
 <p>O «U» em SQ4U significa «Uniforme». Ao contrário da quantização escalar não uniforme, que normalmente calcula os valores mínimo e máximo de forma independente para cada dimensão (quantização por dimensão), o SQ4U impõe uma estratégia <strong>de quantização uniforme global</strong>:</p>
 <ol>
-<li><p><strong>Estatísticas globais</strong>: O sistema calcula um <strong>único</strong> valor mínimo <code translate="no">vmin</code> e um <strong>único</strong> intervalo de valores <code translate="no">vdiff</code> que se aplica a <strong>todas as dimensões</strong> do vetor (ou a todo o segmento do vetor).</p></li>
+<li><p><strong>Estatísticas globais</strong>: o sistema calcula um <strong>único</strong> valor mínimo <code translate="no">vmin</code> e um <strong>único</strong> intervalo de valores <code translate="no">vdiff</code> que se aplica a <strong>todas as dimensões</strong> do vetor (ou a todo o segmento do vetor).</p></li>
 <li><p><strong>Mapeamento uniforme</strong>: O intervalo de valores global é dividido em 16 intervalos iguais. Cada valor de ponto flutuante no vetor, independentemente da dimensão a que pertença, é mapeado para um inteiro de 4 bits (0–15) utilizando estes parâmetros partilhados.</p></li>
 </ol>
 <p><strong>Vantagens de desempenho:</strong></p>
@@ -132,13 +132,13 @@ summary: >-
       </svg>
     </button></h3><p>O HNSW_SQ combina os pontos fortes do HNSW e do SQ para permitir uma pesquisa aproximada do vizinho mais próximo de forma eficiente. Eis como funciona o processo:</p>
 <ol>
-<li><p><strong>Compressão de dados:</strong> O SQ comprime os vetores utilizando o algoritmo « <code translate="no">sq_type</code> » (por exemplo, SQ6 ou SQ8), o que reduz a utilização de memória. Esta compressão pode diminuir a precisão, mas permite que o sistema lide com conjuntos de dados maiores.</p></li>
+<li><p><strong>Compressão de dados:</strong> O SQ comprime os vetores utilizando o algoritmo de compressão de vetores com deslocamento ( <code translate="no">sq_type</code>, por exemplo, SQ6 ou SQ8), o que reduz a utilização de memória. Esta compressão pode diminuir a precisão, mas permite que o sistema lide com conjuntos de dados maiores.</p></li>
 <li><p><strong>Construção do grafo:</strong> Os vetores comprimidos são utilizados para construir um grafo HNSW. Como os dados estão comprimidos, o grafo resultante é mais pequeno e mais rápido de pesquisar.</p></li>
 <li><p><strong>Recuperação de candidatos:</strong> Quando é fornecido um vetor de consulta, o algoritmo utiliza os dados comprimidos para identificar rapidamente um conjunto de vizinhos candidatos a partir do grafo HNSW.</p></li>
 <li><p><strong>(Opcional) Aperfeiçoamento dos resultados:</strong> Os resultados candidatos iniciais podem ser aperfeiçoados para uma maior precisão, com base nos seguintes parâmetros:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Controla se esta etapa de refinamento está ativada. Quando definido como « <code translate="no">true</code> », o sistema recalcula as distâncias utilizando representações de maior precisão ou não comprimidas.</p></li>
-<li><p><code translate="no">refine_type</code>: Especifica o nível de precisão dos dados utilizados durante o refinamento (por exemplo, SQ6, SQ8, BF16). Uma opção de maior precisão, como « <code translate="no">FP32</code> », pode produzir resultados mais precisos, mas requer mais memória. Esta deve exceder a precisão do conjunto de dados comprimido original definida por « <code translate="no">sq_type</code> ».</p></li>
+<li><p><code translate="no">refine_type</code>: Especifica o nível de precisão dos dados utilizados durante o refinamento (por exemplo, SQ6, SQ8, BF16). Uma opção de maior precisão, como « <code translate="no">FP32</code> », pode produzir resultados mais precisos, mas requer mais memória. Esta deve exceder a precisão do conjunto de dados comprimidos original definida por « <code translate="no">sq_type</code> ».</p></li>
 <li><p><code translate="no">refine_k</code>: Funciona como um fator de ampliação. Por exemplo, se o seu <em>«</em> top <em>k»</em> for 100 e « <code translate="no">refine_k</code> » for 2, o sistema reclassifica os 200 melhores candidatos e devolve os 100 melhores, melhorando a precisão global.</p></li>
 </ul></li>
 </ol>
@@ -251,7 +251,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A tabela seguinte lista os parâmetros que podem ser configurados no « <code translate="no">params</code> » ao <a href="/docs/pt/hnsw-sq.md#share-PRYPd4xBJonkoZxPpNWcdnebnNh">criar um índice</a>.</p>
+    </button></h3><p>A tabela seguinte lista os parâmetros que podem ser configurados no « <code translate="no">params</code> » ao <a href="/docs/pt/hnsw-sq.md#Build-index">criar um índice</a>.</p>
 <table>
    <tr>
      <th></th>
@@ -265,7 +265,7 @@ res = MilvusClient.search(
      <td><p><code translate="no">M</code></p></td>
      <td><p>Número máximo de ligações (ou arestas) que cada nó pode ter no grafo, incluindo tanto as arestas de saída como as de entrada.</p><p>Este parâmetro afeta diretamente tanto a construção do índice como a pesquisa.</p></td>
      <td><p><strong>Tipo</strong>: Número inteiro</p><p><strong>Intervalo</strong>: [2, 2048]</p><p><strong>Valor predefinido</strong>: <code translate="no">30</code> (até 30 arestas de saída e 30 arestas de entrada por nó)</p></td>
-     <td><p>Um valor de <code translate="no">M</code> mais elevado conduz geralmente a <strong>uma maior precisão</strong>, mas <strong>aumenta a sobrecarga de memória</strong> e <strong>torna mais lentas tanto a construção do índice como a pesquisa</strong>.</p><p>Considere aumentar o <code translate="no">M</code> para conjuntos de dados com elevada dimensionalidade ou quando for crucial obter uma elevada taxa de recuperação.</p><p>Considere diminuir o <code translate="no">M</code> quando a utilização de memória e a velocidade de pesquisa forem as principais preocupações.</p><p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [5, 100].</p></td>
+     <td><p>Um valor de <code translate="no">M</code> mais elevado geralmente conduz a <strong>uma maior precisão</strong>, mas <strong>aumenta a sobrecarga de memória</strong> e <strong>torna mais lentas tanto a construção do índice como a pesquisa</strong>.</p><p>Considere aumentar o <code translate="no">M</code> para conjuntos de dados com elevada dimensionalidade ou quando for crucial obter uma elevada taxa de recuperação.</p><p>Considere diminuir o <code translate="no">M</code> quando a utilização de memória e a velocidade de pesquisa forem as principais preocupações.</p><p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
@@ -325,7 +325,7 @@ res = MilvusClient.search(
      <td><p><code translate="no">ef</code></p></td>
      <td><p>Controla a amplitude da pesquisa durante a recuperação do vizinho mais próximo. Determina quantos nós são visitados e avaliados como potenciais vizinhos mais próximos. </p><p>Este parâmetro afeta apenas o processo de pesquisa e aplica-se exclusivamente à camada inferior do gráfico.</p></td>
      <td><p><strong>Tipo</strong>: Número inteiro</p><p><strong>Intervalo</strong>: [1, <em>int_max</em>]</p><p><strong>Valor predefinido</strong>: <code translate="no">max(limit, 16)</code> para a pesquisa kNN normal; <code translate="no">512</code> para a pesquisa por intervalo.</p><p>Para a pesquisa kNN normal, um valor explícito de ` <code translate="no">ef</code> ` deve ser maior ou igual a ` <code translate="no">limit</code> ` (o número de vizinhos mais próximos a devolver).</p></td>
-     <td><p>Um valor maior de <code translate="no">ef</code> geralmente leva a <strong>uma maior precisão de pesquisa</strong>, uma vez que são considerados mais vizinhos potenciais. No entanto, isto também <strong>aumenta o tempo de pesquisa</strong>.</p><p>Considere aumentar o valor de « <code translate="no">ef</code> » quando for essencial alcançar um elevado recall e a velocidade da pesquisa for menos importante.</p><p>Considere diminuir o « <code translate="no">ef</code> » para dar prioridade a pesquisas mais rápidas, especialmente em cenários em que uma ligeira redução na precisão seja aceitável.</p><p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [K, 10K].</p></td>
+     <td><p>Um valor maior de <code translate="no">ef</code> conduz geralmente a <strong>uma maior precisão de pesquisa</strong>, uma vez que são considerados mais vizinhos potenciais. No entanto, isto também <strong>aumenta o tempo de pesquisa</strong>.</p><p>Considere aumentar o valor de « <code translate="no">ef</code> » quando for essencial obter um elevado recall e a velocidade de pesquisa for menos importante.</p><p>Considere diminuir o « <code translate="no">ef</code> » para dar prioridade a pesquisas mais rápidas, especialmente em cenários em que uma ligeira redução na precisão seja aceitável.</p><p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>SQ</p></td>

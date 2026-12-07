@@ -20,7 +20,7 @@ title: 使用 Milvus Operator 安装 Milvus 集群
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>本页面介绍了如何使用<a href="https://github.com/zilliztech/milvus-operator">Milvus Operator</a> 在 Kubernetes 中启动一个 Milvus 实例。</p>
+    </button></h1><p>本页面介绍了如何使用<a href="https://github.com/zilliztech/milvus-operator">Milvus Operator</a> 在 Kubernetes 中启动 Milvus 实例。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -81,7 +81,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Operator 在<a href="https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/">Kubernetes 自定义资源</a>的基础上，定义了 Milvus 集群的自定义资源。定义自定义资源后，您可以通过声明式方式使用 K8s API 来管理 Milvus 部署堆栈，从而确保其可扩展性和高可用性。</p>
+    </button></h2><p>Milvus Operator 在<a href="https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/">Kubernetes 自定义资源</a>的基础上定义了 Milvus 集群的自定义资源。定义自定义资源后，您可以通过声明式方式使用 K8s API 来管理 Milvus 部署堆栈，从而确保其可扩展性和高可用性。</p>
 <div class="filter">
  <a href="#helm">Helm</a>
  <a href="#kubectl"> Kubectl</a>
@@ -175,18 +175,19 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>一旦 Milvus Operator Pod 开始运行，即可按以下步骤部署 Milvus 集群。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>上述命令将部署一个 Milvus 集群，该集群使用<strong>Woodpecker</strong>作为消息队列（推荐用于 v3.0.7），并包含所有新的架构组件，包括流式处理节点。</p>
+<p>上述命令将部署一个 Milvus 集群，该集群使用<strong>Woodpecker</strong>作为消息队列（推荐用于 v3.0.7 版本），并包含所有新的架构组件，包括流式处理节点。</p>
 <p><strong>此部署中的架构亮点：</strong></p>
 <ul>
 <li><strong>消息队列</strong>：<a href="/docs/zh/woodpecker.md">使用 Woodpecker</a>（可减少基础设施维护工作）</li>
 <li><strong>流式处理节点</strong>：已启用，以增强数据处理能力</li>
 <li><strong>Mix 协调器</strong>：整合了协调器组件，以提高效率</li>
 </ul>
-<p>若需自定义这些设置，建议您使用<a href="https://milvus.io/tools/sizing">Milvus 规格规划工具，</a>根据实际数据规模调整配置，然后下载相应的 YAML 文件。有关配置参数的更多信息，请参阅《<a href="https://milvus.io/docs/system_configuration.md">Milvus 系统配置检查清单</a>》。</p>
+<p>若需自定义这些设置，建议您使用<a href="https://milvus.io/tools/sizing">Milvus 容量规划工具，</a>根据实际数据规模调整配置，然后下载相应的 YAML 文件。有关配置参数的更多信息，请参阅《<a href="https://milvus.io/docs/system_configuration.md">Milvus 系统配置检查清单</a>》。</p>
 <div class="alert note">
 <ul>
-<li>版本名称仅应包含字母、数字和连字符。版本名称中不允许出现点号。</li>
-<li>您还可以以独立模式部署 Milvus 实例，此时其所有组件都包含在一个 Pod 中。要实现这一点，请将上述命令中的配置文件 URL 更改为<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
+<li>版本名称仅应包含字母、数字和连字符。版本名称中不允许使用点号。</li>
+<li>若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.7</code> ），请下载<code translate="no">milvus_cluster_woodpecker.yaml</code> ，并在运行<code translate="no">kubectl apply</code> 之前将<code translate="no">spec.components.image</code> 设置为<code translate="no">milvusdb/milvus:v3.0.7</code> 。</li>
+<li>您还可以以独立模式部署 Milvus 实例，此时其所有组件都包含在一个 Pod 中。要这样做，请将上述命令中的配置文件 URL 更改为<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
 <h3 id="2-Check-Milvus-cluster-status" class="common-anchor-header">2. 检查 Milvus 集群状态<button data-href="#2-Check-Milvus-cluster-status" class="anchor-icon" translate="no">
@@ -207,7 +208,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>运行以下命令以检查 Milvus 集群状态</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>当您的 Milvus 集群准备就绪后，上述命令的输出应类似于以下内容。如果“<code translate="no">status.status</code> ”字段仍显示为<code translate="no">Unhealthy</code> ，则说明您的 Milvus 集群仍在创建中。</p>
+<p>一旦您的 Milvus 集群准备就绪，上述命令的输出应类似于以下内容。如果“<code translate="no">status.status</code> ”字段仍显示为“<code translate="no">Unhealthy</code> ”，则说明您的 Milvus 集群仍在创建中。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -396,7 +397,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>此部署使用<strong>Woodpecker</strong>作为消息队列、<strong>etcd</strong>作为元数据存储，以及<strong>MinIO</strong>作为对象存储，所有这些均由 Milvus Operator 进行配置。若要使用 Operator 的其他后端，请参阅：</p>
+    </button></h2><p>此部署使用<strong>Woodpecker</strong>作为消息队列<strong>，etcd</strong>作为元数据存储<strong>，MinIO</strong>作为对象存储，所有这些均由 Milvus Operator 进行配置。若要使用 Operator 的其他后端，请参阅：</p>
 <ul>
 <li>消息队列：<a href="/docs/zh/woodpecker.md">Woodpecker</a>（默认）·<a href="/docs/zh/message_storage_operator.md#Configure-Pulsar">Pulsar</a>·<a href="/docs/zh/message_storage_operator.md#Configure-Kafka">Kafka</a>·<a href="/docs/zh/message_storage_operator.md#Configure-RocksMQ">RocksMQ</a></li>
 <li>对象存储：<a href="/docs/zh/object_storage_operator.md">使用 Milvus Operator 配置对象存储</a></li>
@@ -440,9 +441,9 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li><a href="/docs/zh/gcp.md">Google Cloud</a></li>
 <li><a href="/docs/zh/azure.md">Microsoft Azure</a></li>
 </ul></li>
-<li><p>探索<a href="/docs/zh/milvus-webui.md">Milvus WebUI</a>——一个用于 Milvus 可观测性和管理的直观 Web 界面。</p></li>
+<li><p>探索<a href="/docs/zh/milvus-webui.md">Milvus WebUI，</a>这是一个用于 Milvus 可观测性和管理的直观 Web 界面。</p></li>
 <li><p>探索<a href="/docs/zh/milvus_backup_overview.md">Milvus Backup</a>，一款用于 Milvus 数据备份的开源工具。</p></li>
 <li><p>了解<a href="/docs/zh/birdwatcher_overview.md">Birdwatcher</a>——一款用于调试 Milvus 并进行动态配置更新的开源工具。</p></li>
-<li><p>探索<a href="https://github.com/zilliztech/attu">Attu</a>——一款用于直观管理 Milvus 的开源图形用户界面工具。</p></li>
+<li><p>了解<a href="https://github.com/zilliztech/attu">Attu</a>——一款用于直观管理 Milvus 的开源图形界面工具。</p></li>
 <li><p><a href="/docs/zh/monitor.md">使用 Prometheus 监控 Milvus</a>。</p></li>
 </ul>

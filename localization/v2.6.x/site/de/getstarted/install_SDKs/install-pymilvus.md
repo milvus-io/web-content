@@ -61,7 +61,7 @@ title: Milvus Python SDK installieren
 <div class="alert note">
 Es wird empfohlen, eine PyMilvus-Version zu installieren, die mit der Version des von Ihnen installierten Milvus-Servers übereinstimmt. Weitere Informationen finden Sie in <a href="/docs/de/v2.6.x/release_notes.md">den Release Notes</a>.
 </div>
-<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">17</span>
+<pre><code translate="no"><span class="hljs-variable">$ </span>python3 -m pip install pymilvus==<span class="hljs-number">2.6</span>.<span class="hljs-number">18</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Verify-installation" class="common-anchor-header">Überprüfen Sie die Installation<button data-href="#Verify-installation" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -106,5 +106,5 @@ Es wird empfohlen, eine PyMilvus-Version zu installieren, die mit der Version de
 <li><a href="/docs/de/v2.6.x/single-vector-search.md">Suche nach einzelnen Vektoren</a></li>
 <li><a href="/docs/de/v2.6.x/multi-vector-search.md">Hybride Suche</a></li>
 </ul></li>
-<li><p><a href="/api-reference/pymilvus/v2.6.x/About.md">PyMilvus-API-Referenz</a> erkunden</p></li>
+<li><p>Entdecken Sie <a href="/api-reference/pymilvus/v2.6.x/About.md">die PyMilvus-API-Referenz</a></p></li>
 </ul>

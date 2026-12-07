@@ -4,7 +4,7 @@ title: Phrase MatchCompatible with Milvus 2.5.17+
 summary: >-
   구문 일치 기능을 사용하면 검색어 용어가 정확한 구문 그대로 포함된 문서를 검색할 수 있습니다. 기본적으로 단어들은 동일한 순서로, 서로
   바로 인접한 위치에 나타나야 합니다. 예를 들어, "robotics machine learning"을 검색어로 입력하면 "…typical
-  robotics machine learning models…"과 같은 텍스트가 일치합니다. 이 경우 "robotics", "machine",
+  robotics machine learning models…"와 같은 텍스트가 일치합니다. 이 경우 "robotics", "machine",
   "learning"이라는 단어가 다른 단어 없이 순서대로 나열되어 있습니다.
 beta: Milvus 2.5.17+
 ---
@@ -614,7 +614,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
     \&quot;schema\&quot;: <span class="hljs-variable">$schema</span>
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>After the collection is created, make sure the following necessary steps are performed before <a href="#use-phrase-match">using phrase match</a>:</p>
+<p>After the collection is created, make sure the following necessary steps are performed before <a href="#Use-phrase-match">using phrase match</a>:</p>
 <ul>
 <li><p>Entities are inserted into the collection;</p></li>
 <li><p>You have created an index on each vector field;</p></li>
@@ -622,7 +622,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
 </ul>
 <p><details></p>
 <p><summary>Show example code</summary></p>
-<p>The following self-contained example creates a separate <code translate="no">phrase_match_demo</code> collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the <code translate="no">tech_articles</code> dataset described in <a href="#example-dataset">Example dataset</a>.</p>
+<p>The following self-contained example creates a separate <code translate="no">phrase_match_demo</code> collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the <code translate="no">tech_articles</code> dataset described in <a href="#Example-dataset">Example dataset</a>.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
@@ -1098,7 +1098,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
      <td><p>"Learning advanced machine algorithms expands AI capabilities"</p></td>
    </tr>
 </table>
-<p>The query and search examples below use this dataset. The runnable example in <a href="#create-the-collection">Create the collection</a> inserts its own rows into a separate <code translate="no">phrase_match_demo</code> collection, so its printed output differs from the expected results below.</p>
+<p>The query and search examples below use this dataset. The runnable example in <a href="#Create-the-collection">Create the collection</a> inserts its own rows into a separate <code translate="no">phrase_match_demo</code> collection, so its printed output differs from the expected results below.</p>
 <h3 id="Query-with-phrase-match" class="common-anchor-header">Query with phrase match<button data-href="#Query-with-phrase-match" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

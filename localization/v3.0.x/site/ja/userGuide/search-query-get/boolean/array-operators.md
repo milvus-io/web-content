@@ -42,7 +42,7 @@ summary: Milvus には、ARRAY フィールドのフィルタリングや、ARRA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下の表は、Milvusで利用可能なARRAY演算子の一覧です。</p>
+    </button></h2><p>以下の表は、Milvus で利用可能な ARRAY 演算子の一覧です。</p>
 <table>
 <thead>
 <tr><th>演算子</th><th>使用場所</th><th>説明</th></tr>
@@ -52,8 +52,8 @@ summary: Milvus には、ARRAY フィールドのフィルタリングや、ARRA
 <tr><td><a href="#ARRAYCONTAINSALL">ARRAY_CONTAINS_ALL(識別子, 式)</a></td><td>フィルタ式</td><td>指定されたリスト内のすべての要素が ARRAY フィールドに存在するかどうかを調べます。</td></tr>
 <tr><td><a href="#ARRAYCONTAINSANY">ARRAY_CONTAINS_ANY(識別子, 式)</a></td><td>フィルタ式</td><td>指定されたリスト内のいずれかの要素が ARRAY フィールドに存在するかどうかを調べます。</td></tr>
 <tr><td><a href="#ARRAYLENGTH">ARRAY_LENGTH(識別子)</a></td><td>フィルタ式</td><td>ARRAY フィールド内の要素数を返し、フィルタリングのために比較演算子と組み合わせることができます。</td></tr>
-<tr><td><a href="#ARRAYAPPEND">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> with<code translate="no">field_ops</code></td><td>既存のARRAYフィールドにペイロード要素を追加します。Milvus v2.6.17以降で利用可能です。</td></tr>
-<tr><td><a href="#ARRAYREMOVE">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> と<code translate="no">field_ops</code></td><td>リクエストペイロード内の値と一致する要素を、既存のARRAYフィールドからすべて削除します。Milvus v2.6.17以降で利用可能です。</td></tr>
+<tr><td><a href="#ARRAY_APPEND--Milvus-2617">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> with<code translate="no">field_ops</code></td><td>既存のARRAYフィールドにペイロード要素を追加します。Milvus v2.6.17以降で利用可能です。</td></tr>
+<tr><td><a href="#ARRAY_REMOVE--Milvus-2617">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> with<code translate="no">field_ops</code></td><td>リクエストペイロード内の値と一致する要素を、既存のARRAYフィールドからすべて削除します。Milvus v2.6.17以降で利用可能です。</td></tr>
 </tbody>
 </table>
 <h2 id="ARRAYCONTAINS" class="common-anchor-header">ARRAY_CONTAINS<button data-href="#ARRAYCONTAINS" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ summary: Milvus には、ARRAY フィールドのフィルタリングや、ARRA
       </svg>
     </button></h2><p><code translate="no">ARRAY_CONTAINS</code> オペレータは、配列フィールドに特定の要素が存在するかどうかを確認します。これは、配列内に指定された要素が含まれるエンティティを検索したい場合に役立ちます。</p>
 <p><strong>例</strong></p>
-<p><code translate="no">history_temperatures</code> という配列フィールドがあり、そこに各年の観測最低気温が格納されているとします。配列に値<code translate="no">23</code> が含まれるすべてのエンティティを検索するには、次のフィルタ式を使用できます：</p>
+<p><code translate="no">history_temperatures</code> という配列フィールドがあり、そこに各年の観測最低気温が格納されているとします。配列に値<code translate="no">23</code> が含まれるすべてのエンティティを検索するには、次のフィルタ式を使用できます:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -163,7 +163,7 @@ summary: Milvus には、ARRAY フィールドのフィルタリングや、ARRA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">ARRAY_CONTAINS_ANY</code> 演算子は、指定されたリストの要素のいずれかが配列フィールドに含まれているかどうかを確認します。これは、配列に指定された値のうち少なくとも1つを含むエンティティをマッチさせたい場合に役立ちます。</p>
+    </button></h2><p><code translate="no">ARRAY_CONTAINS_ANY</code> 演算子は、指定されたリストの要素のいずれかが配列フィールドに含まれているかどうかを確認します。これは、配列に指定された値のうち少なくとも1つを含むエンティティを照合したい場合に役立ちます。</p>
 <p><strong>例</strong></p>
 <p><code translate="no">history_temperatures</code> 配列に<code translate="no">23</code> または<code translate="no">24</code> のいずれかが含まれるすべてのエンティティを検索するには、次のようにします。</p>
 <div class="multipleCode">
@@ -209,7 +209,7 @@ summary: Milvus には、ARRAY フィールドのフィルタリングや、ARRA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">ARRAY_LENGTH</code> は、配列フィールドの長さ（要素数）を返します。受け取るパラメータは、配列フィールドの識別子という1つだけです。</p>
+    </button></h2><p><code translate="no">ARRAY_LENGTH</code> は、配列フィールドの長さ（要素数）を返します。この関数は、配列フィールドの識別子という、ちょうど1つのパラメータを受け取ります。</p>
 <p><strong>例</strong></p>
 <p><code translate="no">history_temperatures</code> 配列の要素数が10未満であるすべてのエンティティを検索するには：</p>
 <div class="multipleCode">
@@ -392,8 +392,8 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">ARRAY_REMOVE</code> 演算子は、<code translate="no">upsert</code> リクエスト中に、リクエストペイロード内の値と一致する既存のARRAYフィールドからすべての要素を削除します。これはフィルタ式ではありません。現在の配列値を事前に照会することなく、配列から一致する値を削除したい場合に使用します。</p>
-<p>次の例は、プライマリキーが<code translate="no">1</code> であるエンティティの<code translate="no">tags</code> ARRAY フィールドから、<code translate="no">&quot;trial&quot;</code> を削除します：</p>
+    </button></h2><p><code translate="no">ARRAY_REMOVE</code> 演算子は、<code translate="no">upsert</code> リクエスト中に、リクエストペイロード内の値と一致する既存のARRAYフィールドからすべての要素を削除します。これはフィルタ式ではありません。現在の配列の値を事前に照会することなく、配列から一致する値を削除したい場合に使用します。</p>
+<p>次の例は、プライマリキーが `<code translate="no">1</code>` であるエンティティの `<code translate="no">tags</code> ` ARRAYフィールドから `<code translate="no">&quot;trial&quot;</code> ` を削除します：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -513,4 +513,4 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
       &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_remove&quot;}]
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">field_ops</code> を通じてフィールドに `<code translate="no">ARRAY_REMOVE</code> ` を添付すると、そのフィールドに対して部分更新のセマンティクスが有効になります。完全なワークフロー、サポートされている要素タイプ、および制限については、「<a href="/docs/ja/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">マージモードでの Upsert ARRAY フィールド</a>」を参照してください。</p>
+<p><code translate="no">field_ops</code> を通じてフィールドに `<code translate="no">ARRAY_REMOVE</code> ` を添付すると、そのフィールドに対して部分更新のセマンティクスが有効になります。完全なワークフロー、サポートされている要素タイプ、および制限については、「<a href="/docs/ja/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">マージモードでの ARRAY フィールドのアップサート</a>」を参照してください。</p>

@@ -2,11 +2,11 @@
 id: diskann.md
 title: DISKANN
 summary: >-
-  En escenarios a gran escala, donde los conjuntos de datos pueden incluir miles
-  de millones o incluso billones de vectores, los métodos estándar de indexación
-  en memoria (por ejemplo, HNSW, IVF_FLAT) a menudo no consiguen mantener el
-  ritmo debido a las limitaciones de memoria. DISKANN ofrece un enfoque basado
-  en disco que aborda estos retos manteniendo una alta precisión y velocidad de
+  En escenarios a gran escala, en los que los conjuntos de datos pueden incluir
+  miles de millones o incluso billones de vectores, los métodos estándar de
+  indexación en memoria (por ejemplo, HNSW, IVF_FLAT) a menudo no dan abasto
+  debido a las limitaciones de memoria. DISKANN ofrece un enfoque basado en
+  disco que resuelve estos retos manteniendo una alta precisión y velocidad de
   búsqueda cuando el tamaño del conjunto de datos supera la memoria RAM
   disponible.
 ---
@@ -25,8 +25,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>En escenarios a gran escala, donde los conjuntos de datos pueden incluir miles de millones o incluso billones de vectores, los métodos estándar de indexación en memoria (por ejemplo, <a href="/docs/es/hnsw.md">HNSW</a>, <a href="/docs/es/ivf-flat.md">IVF_FLAT</a>) a menudo no consiguen mantener el ritmo debido a las limitaciones de memoria. <strong>DISKANN</strong> ofrece un enfoque basado en disco que aborda estos retos manteniendo una alta precisión y velocidad de búsqueda cuando el tamaño del conjunto de datos supera la memoria RAM disponible.</p>
-<h2 id="Overview" class="common-anchor-header">Visión general<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p>En escenarios a gran escala, en los que los conjuntos de datos pueden incluir miles de millones o incluso billones de vectores, los métodos estándar de indexación en memoria (por ejemplo, <a href="/docs/es/hnsw.md">HNSW</a>, <a href="/docs/es/ivf-flat.md">IVF_FLAT</a>) a menudo no dan abasto debido a las limitaciones de memoria. <strong>DISKANN</strong> ofrece un enfoque basado en disco que aborda estos retos manteniendo una alta precisión y velocidad de búsqueda cuando el tamaño del conjunto de datos supera la RAM disponible.</p>
+<h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -43,10 +43,10 @@ summary: >-
       </svg>
     </button></h2><p><strong>DISKANN</strong> combina dos técnicas clave para una búsqueda vectorial eficiente:</p>
 <ul>
-<li><p><strong>Vamana Graph</strong> - Un índice <strong>basado en disco y en gráficos</strong> que conecta puntos de datos (o vectores) para una navegación eficiente durante la búsqueda.</p></li>
-<li><p><strong>Cuantización de productos (PQ)</strong>: método de compresión <strong>en memoria</strong> que reduce el tamaño de los vectores y permite calcular rápidamente distancias aproximadas entre vectores.</p></li>
+<li><p><strong>Vamana Graph</strong>: un índice <strong>basado en disco</strong> y <strong>en grafos</strong> que conecta puntos de datos (o vectores) para facilitar la navegación durante la búsqueda.</p></li>
+<li><p><strong>Cuantización de productos (PQ)</strong>: un método de compresión <strong>en memoria</strong> que reduce el tamaño de los vectores, lo que permite realizar cálculos rápidos y aproximados de la distancia entre vectores.</p></li>
 </ul>
-<h3 id="Index-construction" class="common-anchor-header">Construcción de índices<button data-href="#Index-construction" class="anchor-icon" translate="no">
+<h3 id="Index-construction" class="common-anchor-header">Construcción del índice<button data-href="#Index-construction" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -61,33 +61,35 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Vamana-graph" class="common-anchor-header">Gráfico Vamana</h4><p>El grafo Vamana es fundamental en la estrategia basada en disco de DISKANN. Puede manejar conjuntos de datos muy grandes porque no necesita residir completamente en memoria durante o después de su construcción.</p>
+    </button></h3><h4 id="Vamana-graph" class="common-anchor-header">Grafo Vamana</h4><p>El grafo Vamana es fundamental para la estrategia basada en disco de DISKANN. Puede gestionar conjuntos de datos muy grandes, ya que no necesita residir íntegramente en memoria ni durante ni después de su construcción.</p>
 <p>La siguiente figura muestra cómo se construye un grafo Vamana.</p>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/diskann.png" alt="Diskann" class="doc-image" id="diskann" />
-   </span> <span class="img-wrapper"> <span>Diskann</span> </span></p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/diskann.png" alt="Diskann" class="doc-image" id="diskann" /> 
+   <span>Diskann</span>
+  
+ </span></p>
 <ol>
-<li><p><strong>Conexiones aleatorias iniciales:</strong> Cada punto de datos (vector) se representa como un nodo en el grafo. Estos nodos se conectan inicialmente de forma aleatoria, formando una red densa. Normalmente, un nodo comienza con unas 500 aristas (o conexiones) para una conectividad amplia.</p></li>
-<li><p><strong>Perfeccionamiento para aumentar la eficiencia:</strong> El grafo aleatorio inicial se somete a un proceso de optimización para hacerlo más eficiente para la búsqueda. Esto implica dos pasos clave:</p>
+<li><p><strong>Conexiones aleatorias iniciales:</strong> cada punto de datos (vector) se representa como un nodo en el grafo. Estos nodos se conectan inicialmente de forma aleatoria, formando una red densa. Por lo general, un nodo parte de unas 500 aristas (o conexiones) para lograr una amplia conectividad.</p></li>
+<li><p><strong>Refinamiento para mejorar la eficiencia:</strong> El grafo aleatorio inicial se somete a un proceso de optimización para que resulte más eficiente a la hora de realizar búsquedas. Esto implica dos pasos clave:</p>
 <ul>
-<li><p><strong>Poda de aristas redundantes:</strong> El algoritmo descarta las conexiones innecesarias basándose en las distancias entre nodos. Este paso da prioridad a las aristas de mayor calidad.</p>
-<p>El parámetro <code translate="no">max_degree</code> restringe el número máximo de aristas por nodo. A mayor <code translate="no">max_degree</code>, el gráfico es más denso, lo que permite encontrar más vecinos relevantes (mayor recuperación), pero también aumenta el uso de memoria y el tiempo de búsqueda.</p></li>
-<li><p><strong>Añadir atajos estratégicos:</strong> Vamana introduce aristas de largo alcance que conectan puntos de datos alejados en el espacio vectorial. Estos atajos permiten que las búsquedas salten rápidamente a través del grafo, evitando los nodos intermedios y acelerando significativamente la navegación.</p>
-<p>El parámetro <code translate="no">search_list_size</code> determina la amplitud del proceso de refinamiento del grafo. Un valor más alto de <code translate="no">search_list_size</code> amplía la búsqueda de vecinos durante la construcción y puede mejorar la precisión final, pero aumenta el tiempo de construcción del índice.</p></li>
+<li><p><strong>Poda de aristas redundantes:</strong> el algoritmo descarta las conexiones innecesarias en función de las distancias entre los nodos. Este paso da prioridad a las aristas de mayor calidad.</p>
+<p>El parámetro « <code translate="no">max_degree</code> » limita el número máximo de aristas por nodo. Un valor más alto de « <code translate="no">max_degree</code> » da lugar a un grafo más denso, lo que puede permitir encontrar vecinos más relevantes (mayor recuperación), pero también aumenta el uso de memoria y el tiempo de búsqueda.</p></li>
+<li><p><strong>Añadir atajos estratégicos:</strong> Vamana introduce aristas de largo alcance, que conectan puntos de datos muy alejados entre sí en el espacio vectorial. Estos atajos permiten que las búsquedas salten rápidamente por el grafo, evitando nodos intermedios y acelerando significativamente la navegación.</p>
+<p>El parámetro « <code translate="no">search_list_size</code> » determina la amplitud del proceso de refinamiento del grafo. Un valor más alto de « <code translate="no">search_list_size</code> » amplía la búsqueda de vecinos durante la construcción y puede mejorar la precisión final, pero aumenta el tiempo de creación del índice.</p></li>
 </ul></li>
 </ol>
-<p>Para obtener más información sobre el ajuste de parámetros, consulte <a href="/docs/es/diskann.md#DISKANN-params">Parámetros de DISKANN</a>.</p>
-<h4 id="PQ" class="common-anchor-header">PQ</h4><p>DISKANN utiliza <strong>PQ</strong> para comprimir vectores de alta dimensión en representaciones más pequeñas<strong>(códigos PQ</strong>), que se almacenan en memoria para cálculos rápidos de distancias aproximadas.</p>
-<p>El parámetro <code translate="no">pq_code_budget_gb_ratio</code> gestiona el espacio de memoria dedicado a almacenar estos códigos PQ. Representa una relación entre el tamaño total de los vectores (en gigabytes) y el espacio asignado para almacenar los códigos PQ. Puede calcular el presupuesto real de códigos PQ (en gigabytes) con esta fórmula:</p>
+<p>Para obtener más información sobre el ajuste de parámetros, consulta <a href="/docs/es/diskann.md#DISKANN-params">los parámetros</a> de <a href="/docs/es/diskann.md#DISKANN-params">DISKANN</a>.</p>
+<h4 id="PQ" class="common-anchor-header">PQ</h4><p>DISKANN utiliza <strong>PQ</strong> para comprimir vectores de alta dimensión en representaciones más pequeñas (<strong>códigos PQ</strong>), que se almacenan en memoria para realizar cálculos rápidos de distancias aproximadas.</p>
+<p>El parámetro « <code translate="no">pq_code_budget_gb_ratio</code> » gestiona el espacio de memoria dedicado al almacenamiento de estos códigos PQ. Representa una relación entre el tamaño total de los vectores (en gigabytes) y el espacio asignado para almacenar los códigos PQ. Se puede calcular el presupuesto real para los códigos PQ (en gigabytes) con esta fórmula:</p>
 <pre><code translate="no" class="language-plaintext">PQ Code Budget (GB) = vec_field_size_gb * pq_code_budget_gb_ratio
 <button class="copy-code-btn"></button></code></pre>
-<p>donde</p>
+<p>donde:</p>
 <ul>
 <li><p><code translate="no">vec_field_size_gb</code> es el tamaño total de los vectores (en gigabytes).</p></li>
-<li><p><code translate="no">pq_code_budget_gb_ratio</code> es una proporción definida por el usuario, que representa la fracción del tamaño total de los datos reservada para los códigos PQ. Este parámetro permite un equilibrio entre la precisión de la búsqueda y los recursos de memoria. Para más información sobre el ajuste de parámetros, consulte <a href="/docs/es/diskann.md#share-CEVtdKUBuou0g7xHU1uc1rmYnsd">DISKANN configs</a>.</p></li>
+<li><p><code translate="no">pq_code_budget_gb_ratio</code> es una relación definida por el usuario, que representa la fracción del tamaño total de los datos reservada para los códigos PQ. Este parámetro permite encontrar un equilibrio entre la precisión de la búsqueda y los recursos de memoria. Para obtener más información sobre el ajuste de parámetros, consulta <a href="/docs/es/diskann.md#Configure-DISKANN">las configuraciones de DISKANN</a>.</p></li>
 </ul>
-<p>Para más detalles técnicos sobre el método PQ subyacente, consulte <a href="/docs/es/ivf-pq.md#share-MA6SdYG0io3EASxoSpyc7JW3nvc">IVF_PQ</a>.</p>
+<p>Para obtener detalles técnicos sobre el método PQ subyacente, consulte <a href="/docs/es/ivf-pq.md#PQ">IVF_PQ</a>.</p>
 <h3 id="Search-process" class="common-anchor-header">Proceso de búsqueda<button data-href="#Search-process" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -103,23 +105,25 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Una vez construido el índice (el gráfico Vamana en disco y los códigos PQ en memoria), DISKANN realiza las búsquedas RNA de la siguiente manera:</p>
-<p>
+    </button></h3><p>Una vez creado el índice (el grafo de Vamana en el disco y los códigos PQ en memoria), DISKANN realiza búsquedas ANN de la siguiente manera:</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/diskann-2.png" alt="Diskann 2" class="doc-image" id="diskann-2" />
-   </span> <span class="img-wrapper"> <span>Diskann 2</span> </span></p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/diskann-2.png" alt="Diskann 2" class="doc-image" id="diskann-2" /> 
+   <span>Diskann 2</span>
+  
+ </span></p>
 <ol>
-<li><p><strong>Consulta y punto de entrada:</strong> Se proporciona un vector de consulta para localizar a sus vecinos más cercanos. DISKANN parte de un punto de entrada seleccionado en el gráfico Vamana, a menudo un nodo cercano al centroide global del conjunto de datos. El centroide global representa la media de todos los vectores, lo que ayuda a minimizar la distancia transversal a través del grafo para encontrar los vecinos deseados.</p></li>
-<li><p><strong>Exploración de vecinos:</strong> El algoritmo reúne posibles vecinos candidatos (círculos en rojo en la figura) a partir de los bordes del nodo actual, aprovechando los códigos PQ en memoria para aproximar las distancias entre estos candidatos y el vector de consulta. Estos posibles vecinos candidatos son los nodos conectados directamente al punto de entrada seleccionado a través de aristas en el grafo Vamana.</p></li>
-<li><p><strong>Selección de nodos para el cálculo preciso de la distancia:</strong> A partir de los resultados aproximados, se selecciona un subconjunto de los vecinos más prometedores (círculos en verde en la figura) para realizar evaluaciones precisas de la distancia utilizando sus vectores originales sin comprimir. Para ello es necesario leer los datos del disco, lo que puede llevar mucho tiempo. DISKANN utiliza dos parámetros para controlar este delicado equilibrio entre precisión y velocidad:</p>
+<li><p><strong>Consulta y punto de entrada:</strong> Se proporciona un vector de consulta para localizar a sus vecinos más cercanos. DISKANN parte de un punto de entrada seleccionado en el grafo de Vamana, a menudo un nodo cercano al centroide global del conjunto de datos. El centroide global representa la media de todos los vectores, lo que ayuda a minimizar la distancia de recorrido por el grafo para encontrar los vecinos deseados.</p></li>
+<li><p><strong>Exploración del vecindario:</strong> El algoritmo recopila posibles vecinos candidatos (círculos en rojo en la figura) a partir de las aristas del nodo actual, aprovechando los códigos PQ en memoria para aproximar las distancias entre estos candidatos y el vector de consulta. Estos posibles vecinos candidatos son los nodos conectados directamente al punto de entrada seleccionado a través de aristas en el grafo de Vamana.</p></li>
+<li><p><strong>Selección de nodos para el cálculo preciso de la distancia:</strong> A partir de los resultados aproximados, se selecciona un subconjunto de los vecinos más prometedores (círculos en verde en la figura) para realizar evaluaciones precisas de la distancia utilizando sus vectores originales sin comprimir. Esto requiere leer datos del disco, lo que puede llevar mucho tiempo. DISKANN utiliza dos parámetros para controlar este delicado equilibrio entre precisión y velocidad:</p>
 <ul>
-<li><p><code translate="no">beam_width_ratio</code>: Un coeficiente que controla la amplitud de la búsqueda, determinando cuántos vecinos candidatos se seleccionan en paralelo para explorar sus vecinos. A mayor <code translate="no">beam_width_ratio</code>, la exploración es más amplia, lo que puede aumentar la precisión, pero también el coste computacional y la E/S del disco. La amplitud del haz, o el número de nodos seleccionados, se determina mediante la fórmula: <code translate="no">Beam width = Number of CPU cores * beam_width_ratio</code>.</p></li>
-<li><p><code translate="no">search_cache_budget_gb_ratio</code>: La proporción de memoria asignada para almacenar en caché los datos del disco a los que se accede con frecuencia. Este almacenamiento en caché ayuda a minimizar la E/S de disco, haciendo que las búsquedas repetidas sean más rápidas puesto que los datos ya están en memoria.</p></li>
+<li><p><code translate="no">beam_width_ratio</code>: Una relación que controla la amplitud de la búsqueda, determinando cuántos vecinos candidatos se seleccionan en paralelo para explorar a sus vecinos. Un valor mayor de « <code translate="no">beam_width_ratio</code> » da lugar a una exploración más amplia, lo que puede conducir a una mayor precisión, pero también aumenta el coste computacional y las E/S de disco. La amplitud del haz, o el número de nodos seleccionados, se determina mediante la fórmula: <code translate="no">Beam width = Number of CPU cores * beam_width_ratio</code>.</p></li>
+<li><p><code translate="no">search_cache_budget_gb_ratio</code>: La proporción de memoria asignada para almacenar en caché los datos del disco a los que se accede con frecuencia. Este almacenamiento en caché ayuda a minimizar las operaciones de E/S de disco, lo que agiliza las búsquedas repetidas, ya que los datos ya se encuentran en memoria.</p></li>
 </ul>
-<p>Para saber más sobre el ajuste de parámetros, consulte <a href="/docs/es/diskann.md#share-CEVtdKUBuou0g7xHU1uc1rmYnsd">DISKANN configs</a>.</p></li>
-<li><p><strong>Exploración iterativa:</strong> La búsqueda refina iterativamente el conjunto de candidatos, realizando repetidamente evaluaciones aproximadas (utilizando PQ) seguidas de comprobaciones precisas (utilizando vectores originales del disco) hasta que se encuentra un número suficiente de vecinos.</p></li>
+<p>Para obtener más información sobre el ajuste de parámetros, consulta <a href="/docs/es/diskann.md#Configure-DISKANN">las configuraciones</a> de <a href="/docs/es/diskann.md#Configure-DISKANN">DISKANN</a>.</p></li>
+<li><p><strong>Exploración iterativa:</strong> La búsqueda refina de forma iterativa el conjunto de candidatos, realizando repetidamente evaluaciones aproximadas (utilizando PQ) seguidas de comprobaciones precisas (utilizando vectores originales del disco) hasta que se encuentra un número suficiente de vecinos.</p></li>
 </ol>
-<h2 id="Enable-DISKANN-in-Milvus" class="common-anchor-header">Activar DISKANN en Milvus<button data-href="#Enable-DISKANN-in-Milvus" class="anchor-icon" translate="no">
+<h2 id="Enable-DISKANN-in-Milvus" class="common-anchor-header">Habilitar DISKANN en Milvus<button data-href="#Enable-DISKANN-in-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -134,36 +138,36 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Por defecto, <strong>DISKANN</strong> está desactivado en Milvus para dar prioridad a la velocidad de los índices en memoria para conjuntos de datos que caben cómodamente en RAM. Sin embargo, si está trabajando con conjuntos de datos masivos o desea aprovechar la escalabilidad de <strong>DISKANN</strong> y la optimización SSD, puede habilitarlo fácilmente.</p>
-<p>He aquí cómo activar DISKANN en Milvus:</p>
+    </button></h2><p>Por defecto, <strong>DISKANN</strong> está desactivado en Milvus para dar prioridad a la velocidad de los índices en memoria para los conjuntos de datos que caben cómodamente en la RAM. Sin embargo, si trabajas con conjuntos de datos masivos o deseas aprovechar la escalabilidad y la optimización de SSD <strong>de DISKANN</strong>, puedes activarlo fácilmente.</p>
+<p>A continuación se explica cómo habilitar DISKANN en Milvus:</p>
 <ol>
-<li><p><strong>Actualice el archivo de configuración de Milvus</strong></p>
+<li><p><strong>Actualiza el archivo de configuración de Milvus</strong></p>
 <ol>
-<li><p>Localice su archivo de configuración de Milvus<strong>.</strong> (Consulte la documentación de Milvus sobre Configuración para más detalles sobre cómo encontrar este archivo).</p></li>
-<li><p>Busque el parámetro <code translate="no">queryNode.enableDisk</code> y establezca su valor en <code translate="no">true</code>:</p>
+<li><p>Localiza tu archivo de configuración de Milvus<strong>.</strong> (Consulta la documentación de Milvus sobre configuración para obtener más detalles sobre cómo encontrar este archivo).</p></li>
+<li><p>Busca el parámetro « <code translate="no">queryNode.enableDisk</code> » y establece su valor en « <code translate="no">true</code> »:</p>
 <pre><code translate="no" class="language-yaml"> <span class="hljs-attr">queryNode:</span>
      <span class="hljs-attr">enableDisk:</span> <span class="hljs-literal">true</span> <span class="hljs-comment"># Enables query nodes to load and search using the on-disk index</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol></li>
 <li><p><strong>Optimizar el almacenamiento para DISKANN</strong></p></li>
 </ol>
-<p>Para asegurar el mejor rendimiento con DISKANN, se recomienda almacenar sus datos de Milvus en un SSD NVMe rápido. A continuación se explica cómo hacerlo para las implementaciones de Milvus Standalone y Cluster:</p>
+<p>Para garantizar el mejor rendimiento con DISKANN, se recomienda almacenar los datos de Milvus en un SSD NVMe rápido. A continuación se explica cómo hacerlo tanto para implementaciones de Milvus independientes como en clúster:</p>
 <ul>
-<li><p><strong>Milvus Independiente</strong></p>
+<li><p><strong>Milvus independiente</strong></p>
 <ul>
-<li><p>Monte el directorio de datos Milvus en un SSD NVMe dentro del contenedor Milvus. Puede hacerlo en el archivo <code translate="no">docker-compose.yml</code> o utilizando otras herramientas de gestión de contenedores.</p></li>
-<li><p>Por ejemplo, si su SSD NVMe está montado en <code translate="no">/mnt/nvme</code>, debería actualizar la sección <code translate="no">volumes</code>de su <code translate="no">docker-compose.yml</code> de la siguiente manera:</p></li>
+<li><p>Monta el directorio de datos de Milvus en un SSD NVMe dentro del contenedor de Milvus. Puedes hacerlo en el archivo ` <code translate="no">docker-compose.yml</code> ` o utilizando otras herramientas de gestión de contenedores.</p></li>
+<li><p>Por ejemplo, si su SSD NVMe está montado en <code translate="no">/mnt/nvme</code>, debería actualizar la sección « <code translate="no">volumes</code>» de su archivo « <code translate="no">docker-compose.yml</code> » de la siguiente manera:</p></li>
 </ul>
 <pre><code translate="no" class="language-yaml"> <span class="hljs-attr">volumes:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">/mnt/nvme/volumes/milvus:/var/lib/milvus</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>Cluster Milvus</strong></p>
+<li><p><strong>Clúster de Milvus</strong></p>
 <ul>
-<li><p>Monte el directorio de datos Milvus en un SSD NVMe en los contenedores QueryNode e IndexNode. Puede lograr esto a través de su configuración de orquestación de contenedores.</p></li>
-<li><p>Al montar los datos en un SSD NVMe en ambos tipos de nodo, se garantiza una velocidad rápida de lectura y escritura para las operaciones de búsqueda e indexación.</p></li>
+<li><p>Monta el directorio de datos de Milvus en un SSD NVMe tanto en los contenedores QueryNode como en los IndexNode. Puedes hacerlo a través de tu configuración de orquestación de contenedores.</p></li>
+<li><p>Al montar los datos en un SSD NVMe en ambos tipos de nodos, se garantizan velocidades rápidas de lectura y escritura tanto para las operaciones de búsqueda como para las de indexación.</p></li>
 </ul></li>
 </ul>
-<p>Una vez realizados estos cambios, reinicie su instancia de Milvus para que la configuración surta efecto. Ahora, Milvus aprovechará las capacidades de DISKANN para manejar grandes conjuntos de datos, ofreciendo una búsqueda vectorial eficiente y escalable.</p>
+<p>Una vez realizados estos cambios, reinicia tu instancia de Milvus para que la configuración surta efecto. Ahora, Milvus aprovechará las capacidades de DISKANN para gestionar grandes conjuntos de datos, ofreciendo una búsqueda vectorial eficiente y escalable.</p>
 <h2 id="Configure-DISKANN" class="common-anchor-header">Configurar DISKANN<button data-href="#Configure-DISKANN" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -179,7 +183,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Los parámetros relacionados con DISKANN sólo pueden configurarse a través de su archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>):</p>
+    </button></h2><p>Los parámetros relacionados con DISKANN solo se pueden configurar a través de su archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>):</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># milvus.yaml</span>
 <span class="hljs-attr">common:</span>
   <span class="hljs-attr">DiskIndex:</span>
@@ -189,7 +193,7 @@ summary: >-
     <span class="hljs-attr">SearchCacheBudgetGBRatio:</span> <span class="hljs-number">0.1</span> <span class="hljs-comment"># Ratio of cached node numbers to raw data</span>
     <span class="hljs-attr">BeamWidthRatio:</span> <span class="hljs-number">4</span> <span class="hljs-comment"># Ratio between the maximum number of IO requests per search iteration and CPU number</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para más detalles sobre las descripciones de los parámetros, consulte <a href="/docs/es/diskann.md#DISKANN-params">Parámetros de DISKANN</a>.</p>
+<p>Para obtener más información sobre la descripción de los parámetros, consulta <a href="/docs/es/diskann.md#DISKANN-params">los parámetros</a> de <a href="/docs/es/diskann.md#DISKANN-params">DISKANN</a>.</p>
 <h2 id="DISKANN-params" class="common-anchor-header">Parámetros de DISKANN<button data-href="#DISKANN-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -205,7 +209,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El ajuste fino de los parámetros de DISKANN le permite adaptar su comportamiento a su conjunto de datos específico y a la carga de trabajo de búsqueda, logrando el equilibrio adecuado entre velocidad, precisión y uso de memoria.</p>
+    </button></h2><p>El ajuste fino de los parámetros de DISKANN te permite adaptar su comportamiento a tu conjunto de datos específico y a tu carga de trabajo de búsqueda, logrando el equilibrio adecuado entre velocidad, precisión y uso de memoria.</p>
 <h3 id="Index-building-params" class="common-anchor-header">Parámetros de creación de índices<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -221,9 +225,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Estos parámetros influyen en el modo en que se construye el índice DISKANN. Su ajuste puede afectar al tamaño del índice, al tiempo de construcción y a la calidad de la búsqueda.</p>
+    </button></h3><p>Estos parámetros influyen en cómo se construye el índice de DISKANN. Ajustarlos puede afectar al tamaño del índice, al tiempo de creación y a la calidad de la búsqueda.</p>
 <div class="alert note">
-<p>Todos los parámetros de construcción del índice de la siguiente lista sólo pueden configurarse a través de su archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>)</p>
+<p>Todos los parámetros de creación del índice de la lista siguiente solo se pueden configurar a través de su archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>)</p>
 </div>
 <table>
    <tr>
@@ -236,36 +240,42 @@ summary: >-
    <tr>
      <td><p>Vamana</p></td>
      <td><p><code translate="no">MaxDegree</code></p></td>
-     <td><p>Controla el número máximo de conexiones (aristas) que puede tener cada punto de datos en el gráfico Vamana.</p></td>
-     <td><p><strong>Tipo</strong>: Entero <strong>Rango</strong>: [1, 512]</p>
+     <td><p>Controla el número máximo de conexiones (aristas) que puede tener cada punto de datos en el gráfico de Vamana.</p></td>
+     <td><p><strong>Tipo</strong>: Entero
+ <strong>Rango</strong>: [1, 512]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">56</code></p></td>
-     <td><p>Los valores más altos crean gráficos más densos, aumentando potencialmente la recuperación (encontrando resultados más relevantes) pero también incrementando el uso de memoria y el tiempo de construcción. 
- En la mayoría de los casos, se recomienda establecer un valor dentro de este rango: [10, 100].</p></td>
+     <td><p>Los valores más altos crean grafos más densos, lo que puede aumentar la recuperación (encontrar resultados más relevantes), pero también incrementa el uso de memoria y el tiempo de construcción. 
+ En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [10, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">SearchListSize</code></p></td>
-     <td><p>Durante la construcción del índice, este parámetro define el tamaño del grupo de candidatos utilizado cuando se buscan los vecinos más cercanos para cada nodo. Para cada nodo que se añade al grafo, el algoritmo mantiene una lista de los <code translate="no">search_list_size</code> mejores candidatos encontrados hasta el momento. La búsqueda de vecinos se detiene cuando esta lista ya no puede mejorarse. De esta lista final de candidatos, se seleccionan los mejores <code translate="no">max_degree</code> nodos para formar las aristas finales.</p></td>
-     <td><p><strong>Tipo</strong>: Entero <strong>Rango</strong>: [1, <em>int_max</em>]</p>
+     <td><p>Durante la construcción del índice, este parámetro define el tamaño del conjunto de candidatos que se utiliza al buscar los vecinos más cercanos para cada nodo. Por cada nodo que se añade al grafo, el algoritmo mantiene una lista de los mejores candidatos <code translate="no">search_list_size</code> encontrados hasta el momento. La búsqueda de vecinos se detiene cuando esta lista ya no puede mejorarse. De este conjunto final de candidatos, se seleccionan los <code translate="no">max_degree</code> primeros nodos para formar las aristas finales.</p></td>
+     <td><p><strong>Tipo</strong>: Entero
+ <strong>Rango</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">100</code></p></td>
-     <td><p>Un valor mayor de <code translate="no">search_list_size</code> aumenta la probabilidad de encontrar los verdaderos vecinos más cercanos de cada nodo, lo que puede dar lugar a un gráfico de mayor calidad y a un mejor rendimiento de la búsqueda (recall). Sin embargo, esto tiene el coste de un tiempo de construcción del índice significativamente mayor. Debe fijarse siempre en un valor mayor o igual que <code translate="no">max_degree</code>.</p></td>
+     <td><p>Un valor mayor de <code translate="no">search_list_size</code> aumenta la probabilidad de encontrar los verdaderos vecinos más cercanos para cada nodo, lo que puede dar lugar a un grafo de mayor calidad y a un mejor rendimiento de la búsqueda (recuerdo). Sin embargo, esto conlleva un tiempo de construcción del índice significativamente más largo. Siempre debe establecerse en un valor mayor o igual a <code translate="no">max_degree</code>.</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">SearchCacheBudgetGBRatio</code></p></td>
-     <td><p>Controla la cantidad de memoria asignada para almacenar en caché las partes del gráfico a las que se accede con más frecuencia durante la construcción del índice.</p></td>
-     <td><p><strong>Tipo</strong>: Float <strong>Rango</strong>: [0.0, 0.3)</p>
+     <td><p>Controla la cantidad de memoria asignada para almacenar en caché las partes del grafo a las que se accede con frecuencia durante la construcción del índice.</p></td>
+     <td><p><strong>Tipo</strong>: Float
+ <strong>Rango</strong>: [0,0; 0,3)</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">0.10</code></p></td>
-     <td><p>Un valor más alto asigna más memoria a la caché, reduciendo significativamente la E/S de disco pero consumiendo más memoria del sistema. Un valor más bajo utiliza menos memoria para el almacenamiento en caché, aumentando potencialmente la necesidad de acceso al disco. En la mayoría de los casos, se recomienda establecer un valor dentro de este rango: [0.0, 0.3).</p></td>
+     <td><p>Un valor más alto asigna más memoria al almacenamiento en caché, lo que reduce significativamente las operaciones de E/S de disco, pero consume más memoria del sistema. Un valor más bajo utiliza menos memoria para el almacenamiento en caché, lo que podría aumentar la necesidad de acceder al disco.
+En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [0,0; 0,3).</p></td>
    </tr>
    <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">PQCodeBudgetGBRatio</code></p></td>
      <td><p>Controla el tamaño de los códigos PQ (representaciones comprimidas de los puntos de datos) en comparación con el tamaño de los datos sin comprimir.</p></td>
-     <td><p><strong>Tipo</strong>: Flotante <strong>Rango</strong>: (0.0, 0.25]</p>
+     <td><p><strong>Tipo</strong>: Float
+ <strong>Rango</strong>: (0,0; 0,25]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">0.125</code></p></td>
-     <td><p>Una proporción más alta conduce a resultados de búsqueda más precisos al asignar una mayor proporción de memoria para los códigos PQ, almacenando efectivamente más información sobre los vectores originales. Sin embargo, esto requiere más memoria, lo que limita la capacidad para manejar grandes conjuntos de datos. Una proporción menor reduce el uso de memoria pero potencialmente sacrifica la precisión, ya que los códigos PQ más pequeños retienen menos información. Este enfoque es adecuado para situaciones en las que las limitaciones de memoria son un problema, ya que puede permitir la indexación de grandes conjuntos de datos.</p>
-<p>En la mayoría de los casos, se recomienda establecer un valor dentro de este intervalo: (0,0625, 0,25].</p></td>
+     <td><p>Una relación más alta da lugar a resultados de búsqueda más precisos, ya que se asigna una mayor proporción de memoria a los códigos PQ, lo que permite almacenar de forma efectiva más información sobre los vectores originales. Sin embargo, esto requiere más memoria, lo que limita la capacidad para gestionar grandes conjuntos de datos.
+ Una proporción menor reduce el uso de memoria, pero puede sacrificar la precisión, ya que los códigos PQ más pequeños conservan menos información. Este enfoque es adecuado para situaciones en las que las limitaciones de memoria son un problema, lo que podría permitir la indexación de conjuntos de datos más grandes.</p>
+<p>En la mayoría de los casos, recomendamos establecer un valor dentro de este intervalo: (0,0625; 0,25]</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Parámetros de búsqueda específicos del índice<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -283,10 +293,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Estos parámetros influyen en el modo en que DISKANN realiza las búsquedas. Su ajuste puede influir en la velocidad de búsqueda, la latencia y el uso de recursos.</p>
+    </button></h3><p>Estos parámetros influyen en la forma en que DISKANN realiza las búsquedas. Ajustarlos puede afectar a la velocidad de búsqueda, la latencia y el uso de recursos.</p>
 <div class="alert note">
-<p>Los parámetros <code translate="no">BeamWidthRatio</code> de la siguiente lista sólo pueden configurarse a través del archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>)</p>
-<p>Los <code translate="no">search_list</code> de la siguiente lista sólo pueden configurarse en los parámetros de búsqueda del SDK.</p>
+<p>El parámetro « <code translate="no">BeamWidthRatio</code> » de la lista siguiente solo se puede configurar a través del archivo de configuración de Milvus (<code translate="no">milvus.yaml</code>)</p>
+<p>Los « <code translate="no">search_list</code> » de la lista siguiente solo se pueden configurar en los parámetros de búsqueda del SDK.</p>
 </div>
 <table>
    <tr>
@@ -299,17 +309,20 @@ summary: >-
    <tr>
      <td><p>Vamana</p></td>
      <td><p><code translate="no">BeamWidthRatio</code></p></td>
-     <td><p>Controla el grado de paralelismo durante la búsqueda determinando el número máximo de peticiones de E/S de disco paralelas en relación con el número de núcleos de CPU disponibles.</p></td>
-     <td><p><strong>Tipo</strong>: Float <strong>Rango</strong>: [1, max(128 / número CPU, 16)]</p>
+     <td><p>Controla el grado de paralelismo durante la búsqueda determinando el número máximo de solicitudes de E/S de disco en paralelo en relación con el número de núcleos de CPU disponibles.</p></td>
+     <td><p><strong>Tipo</strong>: Float
+ <strong>Rango</strong>: [1, max(128 / número de CPU, 16)]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">4.0</code></p></td>
-     <td><p>Los valores más altos aumentan el paralelismo, lo que puede acelerar la búsqueda en sistemas con CPUs y SSDs potentes. En la mayoría de los casos, se recomienda establecer un valor dentro de este rango: [1.0, 4.0].</p></td>
+     <td><p>Los valores más altos aumentan el paralelismo, lo que puede acelerar la búsqueda en sistemas con CPU y SSD potentes. Sin embargo, establecer un valor demasiado alto podría provocar una contienda excesiva por los recursos.
+En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [1,0; 4,0].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">search_list</code></p></td>
-     <td><p>Durante una operación de búsqueda, este parámetro determina el tamaño de la reserva de candidatos que el algoritmo mantiene mientras recorre el gráfico. Un valor mayor aumenta las posibilidades de encontrar a los verdaderos vecinos más cercanos (mayor recall), pero también aumenta la latencia de la búsqueda.</p></td>
-     <td><p><strong>Tipo</strong>: Entero <strong>Rango</strong>: [1, <em>int_max</em>]</p>
+     <td><p>Durante una operación de búsqueda, este parámetro determina el tamaño del conjunto de candidatos que el algoritmo mantiene a medida que recorre el grafo. Un valor mayor aumenta las posibilidades de encontrar los verdaderos vecinos más cercanos (mayor recuperación), pero también aumenta la latencia de la búsqueda.</p></td>
+     <td><p><strong>Tipo</strong>: Entero
+ <strong>Rango</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">100</code></p></td>
-     <td><p>Para obtener un buen equilibrio entre rendimiento y precisión, se recomienda establecer este valor en un valor igual o ligeramente superior al número de resultados que desea recuperar (top_k).</p></td>
+     <td><p>Para lograr un buen equilibrio entre rendimiento y precisión, se recomienda establecer este valor igual o ligeramente superior al número de resultados que se desean recuperar (top_k).</p></td>
    </tr>
 </table>

@@ -2,10 +2,10 @@
 id: configure_operator.md
 label: Milvus Operator
 related_key: Milvus Operator
-summary: 'Erfahren Sie, wie Sie Milvus mit Milvus Operator konfigurieren können.'
-title: Konfigurieren Sie Milvus mit Milvus Operator
+summary: 'Erfahren Sie, wie Sie Milvus mit dem Milvus Operator konfigurieren.'
+title: Milvus mit Milvus Operator konfigurieren
 ---
-<h1 id="Configure-Milvus-with-Milvus-Operator" class="common-anchor-header">Konfigurieren Sie Milvus mit Milvus Operator<button data-href="#Configure-Milvus-with-Milvus-Operator" class="anchor-icon" translate="no">
+<h1 id="Configure-Milvus-with-Milvus-Operator" class="common-anchor-header">Milvus mit Milvus Operator konfigurieren<button data-href="#Configure-Milvus-with-Milvus-Operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,16 +20,17 @@ title: Konfigurieren Sie Milvus mit Milvus Operator
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>In einer Produktionsumgebung müssen Sie dem Milvus-Cluster Ressourcen auf der Grundlage des Maschinentyps und der Arbeitslast zuweisen. Sie können die Konfiguration während der Bereitstellung vornehmen oder die Konfigurationen aktualisieren, während der Cluster läuft.</p>
-<p>In diesem Thema wird beschrieben, wie Sie einen Milvus-Cluster bei der Installation mit Milvus Operator konfigurieren.</p>
-<p>Dieses Thema setzt voraus, dass Sie Milvus Operator installiert haben. Weitere Informationen finden Sie unter <a href="/docs/de/install_cluster-milvusoperator.md">Einsetzen von Milvus Operator</a>.</p>
+    </button></h1><p>In einer Produktionsumgebung müssen Sie dem Milvus-Cluster Ressourcen entsprechend dem Maschinentyp und der Arbeitslast zuweisen. Sie können die Konfiguration während der Bereitstellung vornehmen oder die Einstellungen aktualisieren, während der Cluster läuft.</p>
+<p>In diesem Abschnitt wird erläutert, wie Sie einen Milvus-Cluster konfigurieren, wenn Sie ihn mit dem Milvus Operator installieren.</p>
+<p>In diesem Abschnitt wird davon ausgegangen, dass Sie den Milvus Operator bereits bereitgestellt haben. Weitere Informationen finden Sie unter <a href="/docs/de/install_cluster-milvusoperator.md">„Milvus Operator bereitstellen</a> “.</p>
 <p>Die Konfiguration eines Milvus-Clusters mit Milvus Operator umfasst:</p>
 <ul>
 <li>Globale Ressourcenkonfigurationen</li>
 <li>Private Ressourcenkonfigurationen</li>
 </ul>
 <div class="alert note">
-Private Ressourcenkonfigurationen überschreiben die globalen Ressourcenkonfigurationen. Wenn Sie die Ressourcen global konfigurieren und gleichzeitig die private Ressource einer bestimmten Komponente angeben, wird die Komponente priorisiert und reagiert zuerst auf die privaten Konfigurationen.</div>
+Private Ressourcenkonfigurationen überschreiben globale Ressourcenkonfigurationen. Wenn Sie die Ressourcen global konfigurieren und gleichzeitig die private Ressource einer bestimmten Komponente festlegen, priorisiert die Komponente die privaten Konfigurationen und reagiert zuerst auf diese.
+</div>
 <h2 id="Configure-global-resources" class="common-anchor-header">Globale Ressourcen konfigurieren<button data-href="#Configure-global-resources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,10 +46,10 @@ Private Ressourcenkonfigurationen überschreiben die globalen Ressourcenkonfigur
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wenn Sie Milvus Operator verwenden, um einen Milvus-Cluster zu starten, müssen Sie eine Konfigurationsdatei angeben. In diesem Beispiel wird die Standardkonfigurationsdatei verwendet.</p>
+    </button></h2><p>Wenn Sie den Milvus Operator zum Starten eines Milvus-Clusters verwenden, müssen Sie eine Konfigurationsdatei angeben. Das hier gezeigte Beispiel verwendet die Standardkonfigurationsdatei.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kubectl</span> <span class="hljs-string">apply</span> <span class="hljs-string">-f</span> <span class="hljs-string">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_default.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Die Details der Konfigurationsdatei lauten wie folgt:</p>
+<p>Die Konfigurationsdatei enthält folgende Angaben:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -61,15 +62,15 @@ Private Ressourcenkonfigurationen überschreiben die globalen Ressourcenkonfigur
   <span class="hljs-attr">components:</span> {}
   <span class="hljs-attr">config:</span> {}
 <button class="copy-code-btn"></button></code></pre>
-<p>Das Feld <code translate="no">spec.components</code> enthält sowohl die globale als auch die private Ressourcenkonfiguration aller Milvus-Komponenten. Im Folgenden werden vier häufig verwendete Felder zur Konfiguration der globalen Ressource aufgeführt.</p>
+<p>Das Feld „ <code translate="no">spec.components</code> “ enthält sowohl die globale als auch die private Ressourcenkonfiguration aller Milvus-Komponenten. Im Folgenden sind vier häufig verwendete Felder zur Konfiguration globaler Ressourcen aufgeführt.</p>
 <ul>
 <li><code translate="no">image</code>: Das verwendete Milvus-Docker-Image.</li>
 <li><code translate="no">resources</code>: Die jeder Komponente zugewiesenen Rechenressourcen.</li>
-<li><code translate="no">tolerations</code> und <code translate="no">nodeSelector</code>: Die Planungsregeln für jede Milvus-Komponente im K8s-Cluster. Siehe <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/">Toleranzen</a> und <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/">nodeSelector</a> für weitere Informationen.</li>
+<li><code translate="no">tolerations</code> sowie „ <code translate="no">nodeSelector</code> “: Die Scheduling-Regeln für jede Milvus-Komponente im K8s-Cluster. Weitere Informationen finden Sie unter <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/">„tolerations“</a> und <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/">„nodeSelector</a> “.</li>
 <li><code translate="no">env</code>: Die Umgebungsvariablen.</li>
 </ul>
-<p>Wenn Sie weitere Felder konfigurieren möchten, lesen Sie die Dokumentation <a href="https://pkg.go.dev/github.com/zilliztech/milvus-operator/apis/milvus.io/v1beta1#ComponentSpec">hier</a>.</p>
-<p>Um globale Ressourcen für den Milvus-Cluster zu konfigurieren, erstellen Sie eine <code translate="no">milvuscluster_resource.yaml</code> Datei.</p>
+<p>Wenn Sie weitere Felder konfigurieren möchten, lesen Sie bitte die Dokumentation <a href="https://pkg.go.dev/github.com/zilliztech/milvus-operator/apis/milvus.io/v1beta1#ComponentSpec">hier</a>.</p>
+<p>Um globale Ressourcen für den Milvus-Cluster zu konfigurieren, erstellen Sie eine „ <code translate="no">milvuscluster_resource.yaml</code> “-Datei.</p>
 <h3 id="Example" class="common-anchor-header">Beispiel<button data-href="#Example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -85,7 +86,7 @@ Private Ressourcenkonfigurationen überschreiben die globalen Ressourcenkonfigur
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Das folgende Beispiel konfiguriert die globale Ressource für einen Milvus-Cluster.</p>
+    </button></h3><p>Im folgenden Beispiel werden globale Ressourcen für einen Milvus-Cluster konfiguriert.</p>
 <pre><code translate="no"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -106,11 +107,12 @@ Private Ressourcenkonfigurationen überschreiben die globalen Ressourcenkonfigur
         <span class="hljs-attr">cpu:</span> <span class="hljs-string">200m</span>
         <span class="hljs-attr">memory:</span> <span class="hljs-string">512Mi</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Führen Sie den folgenden Befehl aus, um die neuen Konfigurationen anzuwenden:</p>
+<p>Führen Sie den folgenden Befehl aus, um die neuen Konfigurationen zu übernehmen:</p>
 <pre><code translate="no"><span class="hljs-attribute">kubectl</span> apply -f milvuscluster_resource.yaml
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Die Cluster-Ressourcen werden entsprechend der Konfigurationsdatei aktualisiert, wenn ein Milvus-Cluster namens <code translate="no">my-release</code> im K8s-Cluster vorhanden ist. Andernfalls wird ein neuer Milvus-Cluster erstellt.</div>
+Die Cluster-Ressourcen werden entsprechend der Konfigurationsdatei aktualisiert, sofern im K8s-Cluster ein Milvus-Cluster mit dem Namen „ <code translate="no">my-release</code> “ vorhanden ist. Andernfalls wird ein neuer Milvus-Cluster erstellt.
+</div>
 <h2 id="Configure-private-resources" class="common-anchor-header">Private Ressourcen konfigurieren<button data-href="#Configure-private-resources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,18 +128,20 @@ Die Cluster-Ressourcen werden entsprechend der Konfigurationsdatei aktualisiert,
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ursprünglich umfasst ein Milvus-Cluster in Milvus 2.0 sieben Komponenten: Proxy, Root Coord, Data Coord, Query Coord, Index Node, Data Node und Query Node. Mit Milvus 2.1.0 wird jedoch eine neue Komponente, Mix Coord, veröffentlicht. Mix Coord umfasst alle Koordinatorenkomponenten. Daher bedeutet das Starten eines Mix-Koordinators, dass Sie keine anderen Koordinatoren, einschließlich Root-Koordinator, Datenkoordinator und Abfragekoordinator, installieren und starten müssen.</p>
-<p>Zur Konfiguration der einzelnen Komponenten werden die folgenden Felder verwendet:</p>
+    </button></h2><p>Ursprünglich umfasste ein Milvus-Cluster in Milvus 2.0 sieben Komponenten: Proxy, Root-Coord, Data-Coord, Query-Coord, Index-Knoten, Datenknoten und Abfrageknoten. Mit Milvus 2.1.0 wurde jedoch eine neue Komponente namens „Mix-Coord“ eingeführt. Mix-Coord umfasst alle Koordinator-Komponenten. Wenn Sie also einen „Mix-Coord“ starten, müssen Sie keine weiteren Koordinatoren wie „Root-Coord“, „Data-Coord“ und „Query-Coord“ installieren und starten.</p>
+<p>Zu den gängigen Feldern, die zur Konfiguration der einzelnen Komponenten verwendet werden, gehören:</p>
 <ul>
 <li><code translate="no">replica</code>: Die Anzahl der Replikate jeder Komponente.</li>
-<li><code translate="no">port</code>: Die Nummer des Listen-Ports der einzelnen Komponenten.</li>
-<li>Die vier in der globalen Ressourcenkonfiguration häufig verwendeten Felder: <code translate="no">image</code>, <code translate="no">env</code>, <code translate="no">nodeSelector</code>, <code translate="no">tolerations</code>, <code translate="no">resources</code> (siehe oben). Weitere konfigurierbare Felder finden Sie, wenn Sie auf die einzelnen Komponenten in <a href="https://pkg.go.dev/github.com/zilliztech/milvus-operator/apis/milvus.io/v1beta1#MilvusComponents">dieser Dokumentation</a> klicken.</li>
+<li><code translate="no">port</code>: Die Nummer des Listen-Ports jeder Komponente.</li>
+<li>Die vier häufig verwendeten Felder in der globalen Ressourcenkonfiguration: „ <code translate="no">image</code> “, „ <code translate="no">env</code> “, „ <code translate="no">nodeSelector</code> “, „ <code translate="no">tolerations</code> “ und „ <code translate="no">resources</code> “ (siehe oben). Weitere konfigurierbare Felder finden Sie, wenn Sie in <a href="https://pkg.go.dev/github.com/zilliztech/milvus-operator/apis/milvus.io/v1beta1#MilvusComponents">dieser Dokumentation</a> auf die jeweilige Komponente klicken.</li>
 </ul>
 <div class="alert note">
-Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens "serviceType". Dieses Feld definiert den Typ des Dienstes, den Milvus im K8s-Cluster bereitstellt.</div>
-<p>Um die Ressourcen für eine bestimmte Komponente zu konfigurieren, fügen Sie zunächst den Komponentennamen in das Feld unter <code translate="no">spec.componets</code> ein und konfigurieren dann die privaten Ressourcen.</p>
+Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens `serviceType`. Dieses Feld definiert die Art des Dienstes, den Milvus im K8s-Cluster bereitstellt.
+</div>
+<p>Um Ressourcen für eine bestimmte Komponente zu konfigurieren, fügen Sie zunächst den Komponentennamen in das Feld unter „ <code translate="no">spec.componets</code> “ ein und konfigurieren Sie anschließend deren private Ressourcen.</p>
 <div class="filter">
-<a href="#component">Komponenten oder Abhängigkeiten</a> <a href="#purpose">Konfigurationszwecke</a> </div>
+<a href="#component">Komponenten oder Abhängigkeiten</a> <a href="#purpose">Konfigurationszwecke</a> 
+</div>
 <div class="filter-component table-wrapper">
 <table id="component">
 <thead>
@@ -158,25 +162,25 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
     </td>
     <td>
         <ul>
-            <li><a href="/docs/de/configure_rootcoord.md">Root-Koordinate</a></li>
+            <li><a href="/docs/de/configure_rootcoord.md">Root-Koordinator</a></li>
             <li><a href="/docs/de/configure_proxy.md">Proxy</a></li>
-            <li><a href="/docs/de/configure_querycoord.md">Abfrage-Koordinate</a></li>
+            <li><a href="/docs/de/configure_querycoord.md">Abfragekoordinator</a></li>
             <li><a href="/docs/de/configure_querynode.md">Abfrageknoten</a></li>
-            <li><a href="/docs/de/configure_indexnode.md">Index-Knoten</a></li>
-            <li><a href="/docs/de/configure_datacoord.md">Daten-Koordinate</a></li>
-            <li><a href="/docs/de/configure_datanode.md">Daten-Knoten</a></li>
+            <li><a href="/docs/de/configure_indexnode.md">Indexknoten</a></li>
+            <li><a href="/docs/de/configure_datacoord.md">Datenkoordinate</a></li>
+            <li><a href="/docs/de/configure_datanode.md">Datenknoten</a></li>
             <li><a href="/docs/de/configure_localstorage.md">Lokaler Speicher</a></li>
             <li><a href="/docs/de/configure_log.md">Protokoll</a></li>
             <li><a href="/docs/de/configure_msgchannel.md">Nachrichtenkanal</a></li>
-            <li><a href="/docs/de/configure_common.md">Gemeinsame</a></li>
+            <li><a href="/docs/de/configure_common.md">Allgemein</a></li>
             <li><a href="/docs/de/configure_gpu.md">GPU</a></li>
             <li><a href="/docs/de/configure_grpc.md">GRPC</a></li>
-            <li><a href="/docs/de/configure_indexcoord.md">Index-Koordinate</a></li>
-            <li><a href="/docs/de/configure_metastore.md">Metaspeicher</a></li>
-            <li><a href="/docs/de/configure_mq.md">Nachrichten-Warteschlange</a></li>
+            <li><a href="/docs/de/configure_indexcoord.md">Indexkoordinate</a></li>
+            <li><a href="/docs/de/configure_metastore.md">Metastore</a></li>
+            <li><a href="/docs/de/configure_mq.md">Nachrichtenwarteschlange</a></li>
             <li><a href="/docs/de/configure_tikv.md">Tikv</a></li>
-            <li><a href="/docs/de/configure_trace.md">Verfolgung</a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md">Quoten und Limits</a></li>
+            <li><a href="/docs/de/configure_trace.md">Trace</a></li>
+            <li><a href="/docs/de/configure_quotaandlimits.md">Kontingente und Grenzwerte</a></li>
         </ul>
     </td>
   </tr>
@@ -196,14 +200,14 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
     <td>Leistungsoptimierung</td>
     <td>
         <ul>
-            <li><a href="/docs/de/configure_querynode.md#queryNodegracefulTime"><code translate="no">queryNode.gracefulTime</code></a></li>
+            <li><a href="/docs/de/configure_common.md#commongracefulTime"><code translate="no">common.gracefulTime</code></a></li>
             <li><a href="/docs/de/configure_rootcoord.md#rootCoordminSegmentSizeToEnableIndex"><code translate="no">rootCoord.minSegmentSizeToEnableIndex</code></a></li>
             <li><a href="/docs/de/configure_datacoord.md#dataCoordsegmentmaxSize"><code translate="no">dataCoord.segment.maxSize</code></a></li>
             <li><a href="/docs/de/configure_datacoord.md#dataCoordsegmentsealProportion"><code translate="no">dataCoord.segment.sealProportion</code></a></li>
-            <li><a href="/docs/de/configure_datanode.md#dataNodeflushinsertBufSize"><code translate="no">dataNode.flush.insertBufSize</code></a></li>
+            <li><a href="/docs/de/configure_datanode.md#dataNodesegmentinsertBufSize"><code translate="no">dataNode.segment.insertBufSize</code></a></li>
             <li><a href="/docs/de/configure_querycoord.md#queryCoordautoHandoff"><code translate="no">queryCoord.autoHandoff</code></a></li>
             <li><a href="/docs/de/configure_querycoord.md#queryCoordautoBalance"><code translate="no">queryCoord.autoBalance</code></a></li>
-            <li><a href="/docs/de/configure_localstorage.md#localStorageenabled"><code translate="no">localStorage.enabled</code></a></li>
+            <li><code translate="no">localStorage.enabled</code></li>
         </ul>
     </td>
   </tr>
@@ -211,7 +215,7 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
     <td>Daten und Metadaten</td>
     <td>
         <ul>
-            <li><a href="/docs/de/configure_common.md#commonretentionDuration"><code translate="no">common.retentionDuration</code></a></li>
+            <li><code translate="no">common.retentionDuration</code></li>
             <li><a href="/docs/de/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
             <li><a href="/docs/de/configure_datacoord.md#dataCoordenableCompaction"><code translate="no">dataCoord.enableCompaction</code></a></li>
             <li><a href="/docs/de/configure_datacoord.md#dataCoordenableGarbageCollection"><code translate="no">dataCoord.enableGarbageCollection</code></a></li>
@@ -232,7 +236,7 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
     </td>
   </tr>
   <tr>
-    <td>Quoten und Limits</td>
+    <td>Kontingente und Grenzwerte</td>
     <td>
         <ul>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitsmaxCollectionNumPerDB"><code translate="no">quotaAndLimits.limits.maxCollectionNumPerDB</code></a></li>
@@ -242,9 +246,9 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsindexRateenabled"><code translate="no">quotaAndLimits.indexRate.enabled</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsindexRatemax"><code translate="no">quotaAndLimits.indexRate.max</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsflushRateenabled"><code translate="no">quotaAndLimits.flushRate.enabled</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsflushmax"><code translate="no">quotaAndLimits.flush.max</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitscompationenabled"><code translate="no">quotaAndLimits.compation.enabled</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitscompactionmax"><code translate="no">quotaAndLimits.compaction.max</code></a></li>
+            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsflushRatemax"><code translate="no">quotaAndLimits.flushRate.max</code></a></li>
+            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitscompactionRateenabled"><code translate="no">quotaAndLimits.compactionRate.enabled</code></a></li>
+            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitscompactionRatemax"><code translate="no">quotaAndLimits.compactionRate.max</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdmlenabled"><code translate="no">quotaAndLimits.dml.enabled</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdmlinsertRatemax"><code translate="no">quotaAndLimits.dml.insertRate.max</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdmlinsertRatecollectionmax"><code translate="no">quotaAndLimits.dml.insertRate.collection.max</code></a></li>
@@ -255,7 +259,7 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdqlsearchRatecollectionmax"><code translate="no">quotaAndLimits.dql.searchRate.collection.max</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdqlqueryRatemax"><code translate="no">quotaAndLimits.dql.queryRate.max</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitsdqlqueryRatecollectionmax"><code translate="no">quotaAndLimits.dql.queryRate.collection.max</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionenabled"><code translate="no">quotaAndLimits.limitWriting.ttProtection.enabled</code></a></li>
+            <li><code translate="no">quotaAndLimits.limitWriting.ttProtection.enabled</code></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingttProtectionmaxTimeTickDelay"><code translate="no">quotaAndLimits.limitWriting.ttProtection.maxTimeTickDelay</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectionenabled"><code translate="no">quotaAndLimits.limitWriting.memProtection.enabled</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingmemProtectiondataNodeMemoryLowWaterLevel"><code translate="no">quotaAndLimits.limitWriting.memProtection.dataNodeMemoryLowWaterLevel</code></a></li>
@@ -266,11 +270,11 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectiondiskQuota"><code translate="no">quotaAndLimits.limitWriting.diskProtection.diskQuota</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingdiskProtectiondiskQuotaPerCollection"><code translate="no">quotaAndLimits.limitWriting.diskProtection.diskQuotaPerCollection</code></a></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitWritingforceDeny"><code translate="no">quotaAndLimits.limitWriting.forceDeny</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionenabled"><code translate="no">quotaAndLimits.limitReading.queueProtection.enabled</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionnqInQueueThreshold"><code translate="no">quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingqueueProtectionqueueLatencyThreshold"><code translate="no">quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionenabled"><code translate="no">quotaAndLimits.limitReading.resultProtection.enabled</code></a></li>
-            <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingresultProtectionmaxReadResultRate"><code translate="no">quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></a></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.enabled</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.nqInQueueThreshold</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.queueProtection.queueLatencyThreshold</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.resultProtection.enabled</code></li>
+            <li><code translate="no">quotaAndLimits.limitReading.resultProtection.maxReadResultRate</code></li>
             <li><a href="/docs/de/configure_quotaandlimits.md#quotaAndLimitslimitReadingforceDeny"><code translate="no">quotaAndLimits.limitReading.forceDeny</code></a></li>
         </ul>
     </td>
@@ -293,7 +297,7 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Das folgende Beispiel konfiguriert die Replikate und Rechenressourcen von Proxy und Datanode in der Datei <code translate="no">milvuscluster.yaml</code>.</p>
+    </button></h3><p>Das folgende Beispiel konfiguriert die Replikate und Rechenressourcen von Proxy und Datanode in der Datei „ <code translate="no">milvuscluster.yaml</code> “.</p>
 <pre><code translate="no"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -337,11 +341,12 @@ Außerdem gibt es bei der Konfiguration des Proxys ein zusätzliches Feld namens
   <span class="hljs-attr">dependencies:</span> {}
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Dieses Beispiel konfiguriert nicht nur globale Ressourcen, sondern auch private Rechenressourcen für Root-Koordinator und Proxy. Wenn Sie diese Konfigurationsdatei zum Starten eines Milvus-Clusters verwenden, werden die Konfigurationen der privaten Ressourcen auf Root-Coord und Proxy angewendet, während die übrigen Komponenten der Konfiguration der globalen Ressourcen folgen.</div>
-<p>Führen Sie den folgenden Befehl aus, um die neuen Konfigurationen anzuwenden:</p>
+In diesem Beispiel werden nicht nur globale Ressourcen, sondern auch private Rechenressourcen für den Root-Coord und den Proxy konfiguriert. Wenn Sie diese Konfigurationsdatei zum Starten eines Milvus-Clusters verwenden, werden die Konfigurationen der privaten Ressourcen auf den Root-Coord und den Proxy angewendet, während die übrigen Komponenten der globalen Ressourcenkonfiguration folgen.
+</div>
+<p>Führen Sie den folgenden Befehl aus, um die neuen Konfigurationen zu übernehmen:</p>
 <pre><code translate="no"><span class="hljs-attribute">kubectl</span> apply -f milvuscluster.yaml
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Whats-next" class="common-anchor-header">Wie geht es weiter?<button data-href="#Whats-next" class="anchor-icon" translate="no">
+<h2 id="Whats-next" class="common-anchor-header">Was kommt als Nächstes<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -357,9 +362,10 @@ Dieses Beispiel konfiguriert nicht nur globale Ressourcen, sondern auch private 
         ></path>
       </svg>
     </button></h2><ul>
-<li>Erfahren Sie, wie Sie die folgenden Milvus-Abhängigkeiten mit Milvus Operator verwalten können:<ul>
-<li><a href="/docs/de/object_storage_operator.md">Konfigurieren Sie Objektspeicher mit Milvus Operator</a></li>
-<li><a href="/docs/de/meta_storage_operator.md">Konfigurieren Sie Meta-Speicher mit Milvus Operator</a></li>
-<li><a href="/docs/de/message_storage_operator.md">Konfigurieren Sie den Nachrichtenspeicher mit Milvus Operator</a></li>
+<li>Erfahren Sie, wie Sie die folgenden Milvus-Abhängigkeiten mit dem Milvus Operator verwalten:
+<ul>
+<li><a href="/docs/de/object_storage_operator.md">Objektspeicher mit dem Milvus Operator konfigurieren</a></li>
+<li><a href="/docs/de/meta_storage_operator.md">Meta-Speicher mit dem Milvus Operator konfigurieren</a></li>
+<li><a href="/docs/de/message_storage_operator.md">Konfigurieren Sie den Nachrichtenspeicher mit dem Milvus Operator</a></li>
 </ul></li>
 </ul>

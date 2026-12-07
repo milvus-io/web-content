@@ -18,7 +18,7 @@ summary: ARRAY 字段用于存储一组具有相同数据类型的有序元素�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>ARRAY 字段用于存储由相同数据类型的元素组成的有序列表。</p>
+    </button></h1><p>ARRAY 字段用于存储同一数据类型的有序元素列表。</p>
 <p>以下是一个关于 ARRAY 字段如何存储数据的示例：</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;pop&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;rock&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
@@ -41,13 +41,13 @@ summary: ARRAY 字段用于存储一组具有相同数据类型的有序元素�
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>默认值</strong>：ARRAY字段不支持默认值。不过，您可以将<code translate="no">nullable</code> 属性设置为<code translate="no">True</code> ，以允许空值。详情请参阅<a href="/docs/zh/nullable-and-default.md">“可为空与默认值</a>”。</li>
+<li><strong>默认值</strong>：ARRAY字段不支持默认值。不过，您可以将<code translate="no">nullable</code> 属性设置为<code translate="no">True</code> ，以允许空值。有关详细信息，请参阅<a href="/docs/zh/nullable-and-default.md">“可为空与默认值</a>”。</li>
 </ul>
 <ul>
-<li><strong>数据类型：</strong>ARRAY字段中的所有元素必须具有相同的数据类型，该类型由<code translate="no">element_type</code> 参数定义。当<code translate="no">element_type</code> 设置为<code translate="no">VARCHAR</code> 时，您还必须指定<code translate="no">max_length</code> ，该参数定义了每个数组元素允许的最大字节数。<code translate="no">element_type</code> 支持Milvus支持的任何标量数据类型，但<code translate="no">JSON</code> 除外。对于<code translate="no">element_type=STRUCT</code> ，请使用StructArray字段并提供<code translate="no">struct_schema</code> ；详情请<a href="/docs/zh/create-structarray-field.md">参阅StructArray</a>。 顶级 ARRAY 字段不能包含向量或嵌套数组，且其各个元素不能为空；在 Milvus 3.0.6 及更高版本中，这些形式仅适用于 StructArray 字段内的子字段。</li>
+<li><strong>数据类型：</strong>ARRAY字段中的所有元素必须具有相同的数据类型，该类型由<code translate="no">element_type</code> 参数定义。当<code translate="no">element_type</code> 设置为<code translate="no">VARCHAR</code> 时，您还必须指定<code translate="no">max_length</code> ，该参数定义了每个数组元素允许的最大字节数。<code translate="no">element_type</code> 支持Milvus支持的任何标量数据类型，但<code translate="no">JSON</code> 除外。对于<code translate="no">element_type=STRUCT</code> ，请使用StructArray字段并提供<code translate="no">struct_schema</code> ；详情请参<a href="/docs/zh/create-structarray-field.md">阅StructArray</a>。 顶级 ARRAY 字段不能包含向量或嵌套数组，且其各个元素不能为空；在 Milvus 3.0.6 及更高版本中，这些形式仅适用于 StructArray 字段内的子字段。</li>
 </ul>
 <ul>
-<li><p><strong>数组容量</strong>：ARRAY 字段中的元素数量必须小于或等于创建数组时定义的最大容量，该容量由<code translate="no">max_capacity</code> 指定。该值必须大于 0，且不得超过<code translate="no">proxy.maxArrayCapacity</code> （默认值为<strong>4096</strong>）。</p></li>
+<li><p><strong>数组容量</strong>：ARRAY 字段中的元素数量必须小于或等于创建数组时定义的最大容量，具体由<code translate="no">max_capacity</code> 指定。该值必须大于 0，且不得超过<code translate="no">proxy.maxArrayCapacity</code> （默认值为<strong>4096</strong>）。</p></li>
 <li><p><strong>文本匹配</strong>：<code translate="no">TEXT_MATCH</code> 、<code translate="no">TEXT_MATCH_FUZZY</code> 和<code translate="no">PHRASE_MATCH</code> 仅支持<code translate="no">VARCHAR</code> 和<code translate="no">TEXT</code> 字段；若将其应用于 ARRAY 字段，将返回错误。<code translate="no">enable_analyzer</code> 和<code translate="no">enable_match</code> 对 ARRAY 字段无效。有关文本匹配的详细信息，请参阅<a href="/docs/zh/keyword-match.md">“文本匹配”</a>。</p></li>
 <li><p><strong>字符串处理</strong>：数组字段中的字符串值将按原样存储，不会进行语义转义或转换。例如，<code translate="no">'a&quot;b'</code> 、<code translate="no">&quot;a'b&quot;</code> 、<code translate="no">'a\'b'</code> 和<code translate="no">&quot;a\&quot;b&quot;</code> 将按输入形式存储，而<code translate="no">'a'b'</code> 和<code translate="no">&quot;a&quot;b&quot;</code> 则被视为无效值。</p></li>
 </ul>
@@ -72,7 +72,7 @@ summary: ARRAY 字段用于存储一组具有相同数据类型的有序元素�
 <li><p>将<code translate="no">element_type</code> 设置为元素的共享数据类型。</p></li>
 <li><p>将 `<code translate="no">max_capacity</code> ` 设置为元素的最大数量。</p></li>
 </ol>
-<p>以下是如何定义包含 ARRAY 字段的 Collection Schema：</p>
+<p>以下是定义包含 ARRAY 字段的 Collection Schema 的方法：</p>
 <div class="alert note">
 <p>若要插入未在Schema中定义的字段，请启用<a href="/docs/zh/enable-dynamic-field.md">Dynamic Field</a>。</p>
 </div>
@@ -374,7 +374,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>向量字段需要索引；标量索引则是可选的。此示例请求<code translate="no">AUTOINDEX</code> 上的<code translate="no">embedding</code> 和<code translate="no">tags</code> 。有关显式 ARRAY 索引选择和过滤器支持，请参阅<a href="#Array-index-support">“数组索引支持”</a>。</p>
+    </button></h2><p>向量字段需要索引；标量索引则为可选。此示例请求<code translate="no">AUTOINDEX</code> 上的<code translate="no">embedding</code> 和<code translate="no">tags</code> 。有关显式 ARRAY 索引选择和过滤器支持，请参阅<a href="#Array-index-support">“数组索引支持”</a>。</p>
 <div class="alert note">
 <blockquote>
 <p>标量索引（包括<code translate="no">AUTOINDEX</code> ）不支持递归 ARRAY 字段或包含可为空元素的数组。有关普通数组过滤器的<a href="/docs/zh/array_data_type.md#Array-index-support">信息</a>，请参阅<a href="/docs/zh/array_data_type.md#Array-index-support">“数组索引支持”</a>；有关子字段规则的信息，<a href="/docs/zh/index-structarray-fields.md#Create-scalar-indexes">请参阅“索引 StructArray 字段”</a>。</p>
@@ -505,7 +505,7 @@ IndexParam[] indexes =
 <p>以下过滤器可以使用符合条件的数组索引：</p>
 <table>
 <thead>
-<tr><th>过滤器</th><th>索引行为</th></tr>
+<tr><th>筛选器</th><th>索引行为</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>、<code translate="no">ARRAY_CONTAINS_ANY</code> 、<code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code> ，或符合条件的自动选择，均可不考虑位置地查找元素。</td></tr>
@@ -872,7 +872,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>除了插入完整数组外，在 Milvus v2.6.17 及更高版本中，<code translate="no">ARRAY</code> 字段还支持<code translate="no">upsert</code> API 上的<code translate="no">ARRAY_APPEND</code> 和<code translate="no">ARRAY_REMOVE</code> 部分更新操作符。这些操作符允许您向现有数组追加元素或移除匹配的元素，而无需先检索其当前值，从而避免了客户端的“读取-修改-写入”模式。 有关详细信息，请参阅<a href="/docs/zh/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">“合并模式下 ARRAY 字段的 Upsert 操作</a>”。</p>
+<p>除了插入完整数组外，在 Milvus v2.6.17 及更高版本中，<code translate="no">ARRAY</code> 字段还支持<code translate="no">upsert</code> API 上的<code translate="no">ARRAY_APPEND</code> 和<code translate="no">ARRAY_REMOVE</code> 部分更新操作符。这些操作符允许您向现有数组追加元素或移除匹配的元素，而无需先检索其当前值，从而避免了客户端的“读取-修改-写入”模式。 有关详细信息，请参阅<a href="/docs/zh/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">“合并模式下 ARRAY 字段的 Upsert 操作</a>”。</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">使用过滤表达式进行查询<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"

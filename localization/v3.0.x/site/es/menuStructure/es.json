@@ -517,7 +517,7 @@
             "children": []
           },
           {
-            "label": "Campos que admiten valores nulos",
+            "label": "Campos nulos",
             "id": "nullable-and-default.md",
             "order": 14,
             "children": []
@@ -745,26 +745,26 @@
           {
             "label": "Modificar campo de la colección",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Modificar el esquema de la colección",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "Modificar el esquema de la colección externa",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Buenas prácticas",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Diseño del modelo de datos para la búsqueda",
@@ -964,7 +964,7 @@
                 "children": []
               },
               {
-                "label": "BITMAP",
+                "label": "IMAGEN DE MAPA DE PÍXELES",
                 "id": "bitmap.md",
                 "order": 1,
                 "children": []
@@ -1053,7 +1053,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Búsqueda básica con redes neuronales artificiales (RNA)",
+            "label": "Búsqueda básica con redes neuronales artificiales",
             "id": "single-vector-search.md",
             "order": 0,
             "children": []
@@ -1253,7 +1253,7 @@
             "children": []
           },
           {
-            "label": "Utilizar clave de partición",
+            "label": "Utilizar la clave de partición",
             "id": "use-partition-key.md",
             "order": 16,
             "children": []
@@ -1389,13 +1389,13 @@
                 "children": []
               },
               {
-                "label": "Clasificación de descomposición",
+                "label": "Clasificación de la descomposición",
                 "id": "decay-ranker",
                 "isMenu": true,
                 "order": 3,
                 "children": [
                   {
-                    "label": "Descripción general de Decay Ranker",
+                    "label": "Descripción general del Decay Ranker",
                     "id": "decay-ranker-overview.md",
                     "order": 0,
                     "children": []
@@ -1457,7 +1457,7 @@
                     "children": []
                   },
                   {
-                    "label": "Ranker de IA de Voyage",
+                    "label": "Ranker de Voyage AI",
                     "id": "voyage-ai-ranker.md",
                     "order": 4,
                     "children": []
@@ -2160,7 +2160,7 @@
             "children": []
           },
           {
-            "label": "Escala independiente",
+            "label": "Báscula independiente",
             "id": "scale-standalone.md",
             "order": 1,
             "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2634,7 +2634,7 @@
                 "children": []
               },
               {
-                "label": "Transformadores de oraciones",
+                "label": "Transformadores de frases",
                 "id": "embed-with-sentence-transform.md",
                 "order": 2,
                 "children": []
@@ -2708,7 +2708,7 @@
             ]
           },
           {
-            "label": "Reordenadores",
+            "label": "Rerankers",
             "id": "rerankers",
             "order": 1,
             "isMenu": true,
@@ -3436,7 +3436,7 @@
         "children": []
       },
       {
-        "label": "Búsqueda en embudo con representaciones «matrioska»",
+        "label": "Búsqueda en embudo con representaciones Matryoshka",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []
@@ -3460,7 +3460,7 @@
         "children": []
       },
       {
-        "label": "Generación de expresiones de filtro de consultas de Milvus con modelos de lenguaje a gran escala",
+        "label": "Generación de expresiones de filtro de consultas de Milvus con modelos de lenguaje de gran tamaño",
         "id": "generating_milvus_query_filter_expressions.md",
         "order": 17,
         "children": []

@@ -48,7 +48,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus wählt anhand empirischer Daten automatisch den am besten geeigneten Indextyp und die optimalen Parameter für ein bestimmtes Feld aus. Dies ist ideal für Situationen, in denen Sie die spezifischen Indexparameter nicht selbst steuern müssen. Weitere Informationen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>.</p>
+    </button></h2><p>Milvus wählt anhand empirischer Daten automatisch den am besten geeigneten Indextyp und die passenden Parameter für ein bestimmtes Feld aus. Dies ist ideal für Situationen, in denen Sie die spezifischen Indexparameter nicht selbst steuern müssen. Weitere Informationen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/add_index.md">add_index</a>.</p>
 <h2 id="Attu" class="common-anchor-header">Attu<button data-href="#Attu" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -80,7 +80,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="/docs/de/birdwatcher_overview.md">Birdwatcher</a> ist ein Debugging-Tool für Milvus, das eine Verbindung zu etcd herstellt und es Ihnen ermöglicht, den Status des Milvus-Servers zu überwachen und Anpassungen in Echtzeit vorzunehmen. Es unterstützt zudem etcd-Dateisicherungen und unterstützt Entwickler so bei der Fehlerbehebung.</p>
+    </button></h2><p><a href="/docs/de/birdwatcher_overview.md">Birdwatcher</a> ist ein Debugging-Tool für Milvus, das eine Verbindung zu etcd herstellt und es Ihnen ermöglicht, den Status des Milvus-Servers zu überwachen und Anpassungen in Echtzeit vorzunehmen. Es unterstützt zudem etcd-Dateisicherungen und hilft Entwicklern so bei der Fehlerbehebung.</p>
 <h2 id="Bulk-Writer" class="common-anchor-header">Bulk Writer<button data-href="#Bulk-Writer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -128,7 +128,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Cardinal, entwickelt von Zilliz Cloud, ist ein hochmoderner Vektorsuchalgorithmus, der eine beispiellose Suchqualität und -leistung bietet. Dank seines innovativen Designs und umfangreicher Optimierungen übertrifft Cardinal Knowhere um ein Vielfaches bis hin zu einer Größenordnung und bewältigt dabei adaptiv vielfältige Produktionsszenarien wie variierende K-Größen, hohe Filterung, unterschiedliche Datenverteilungen und so weiter.</p>
+    </button></h2><p>Cardinal, entwickelt von Zilliz Cloud, ist ein hochmoderner Vektorsuchalgorithmus, der eine beispiellose Suchqualität und -leistung bietet. Dank seines innovativen Designs und umfangreicher Optimierungen übertrifft Cardinal Knowhere um ein Vielfaches bis zu einer Größenordnung und bewältigt dabei adaptiv vielfältige Produktionsszenarien, wie z. B. unterschiedliche K-Größen, hohe Filterung, verschiedene Datenverteilungen und so weiter.</p>
 <h2 id="Channel" class="common-anchor-header">Channel<button data-href="#Channel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -208,7 +208,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus bietet integrierte Embedding-Funktionen, die mit gängigen Embedding-Anbietern zusammenarbeiten. Bevor Sie eine Sammlung in Milvus erstellen, können Sie diese Funktionen nutzen, um Embeddings für Ihre Datensätze zu generieren, wodurch der Prozess der Datenaufbereitung und der Vektorsuche optimiert wird. Um Embeddings in der Praxis zu erstellen, lesen Sie den Abschnitt <a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">„Verwendung des PyMilvus-Modells zur Generierung von Text-Embeddings</a>“.</p>
+    </button></h2><p>Milvus bietet integrierte Embedding-Funktionen, die mit gängigen Embedding-Anbietern kompatibel sind. Bevor Sie eine Sammlung in Milvus erstellen, können Sie diese Funktionen nutzen, um Embeddings für Ihre Datensätze zu generieren, wodurch der Prozess der Datenaufbereitung und der Vektorsuche optimiert wird. Um Embeddings in der Praxis zu erstellen, lesen Sie den Abschnitt <a href="https://github.com/milvus-io/bootcamp/blob/master/bootcamp/model/embedding_functions.ipynb">„Verwendung des PyMilvus-Modells zur Generierung von Text-Embeddings</a>“.</p>
 <h2 id="Entity" class="common-anchor-header">Entität<button data-href="#Entity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bei der gefilterten Suche werden skalare Filter auf Vektorsuchen angewendet, sodass Sie die Suchergebnisse anhand spezifischer Kriterien verfeinern können. Weitere Informationen finden Sie unter <a href="/docs/de/single-vector-search.md#Filtered-search">„Gefilterte Suche</a>“.</p>
+    </button></h2><p>Bei der gefilterten Suche werden skalare Filter auf Vektorsuchen angewendet, sodass Sie die Suchergebnisse anhand spezifischer Kriterien verfeinern können. Weitere Informationen finden Sie unter <a href="/docs/de/filtered-search.md#Filtered-Search">„Gefilterte Suche</a>“.</p>
 <h2 id="Hybrid-search" class="common-anchor-header">Hybride Suche<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -289,7 +289,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">Die hybride Suche</a> ist seit Milvus 2.4.0 eine API für die hybride Suche. Sie können mehrere Vektorfelder durchsuchen und diese miteinander kombinieren. Bei einer Vektorsuche in Kombination mit einer skalaren Feldfilterung spricht man von einer „gefilterten Suche“. Weitere Informationen finden Sie unter <a href="/docs/de/multi-vector-search.md">„Hybride Suche</a>“.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">Die hybride Suche</a> ist seit Milvus 2.4.0 eine API für die hybride Suche. Sie können mehrere Vektorfelder durchsuchen und diese zusammenführen. Bei einer Vektorsuche in Kombination mit einer skalaren Feldfilterung spricht man von einer „gefilterten Suche“. Weitere Informationen finden Sie unter <a href="/docs/de/multi-vector-search.md">„Hybride Suche</a>“.</p>
 <h2 id="Index" class="common-anchor-header">Index<button data-href="#Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -305,7 +305,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ein Vektorindex ist eine aus Rohdaten abgeleitete, neu organisierte Datenstruktur, die den Prozess der Vektorähnlichkeitssuche erheblich beschleunigen kann. Milvus unterstützt eine Vielzahl von Indextypen sowohl für Vektorfelder als auch für Skalarfelder. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/index.md">„Vektorindex-Typen</a>“.</p>
+    </button></h2><p>Ein Vektorindex ist eine aus Rohdaten abgeleitete, neu organisierte Datenstruktur, die den Prozess der Vektorähnlichkeitssuche erheblich beschleunigen kann. Milvus unterstützt eine breite Palette von Indextypen sowohl für Vektorfelder als auch für Skalarfelder. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/index.md">„Vektorindextypen</a>“.</p>
 <h2 id="Kafka-Milvus-Connector" class="common-anchor-header">Kafka-Milvus-Konnektor<button data-href="#Kafka-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> ist die zentrale Vektor-Ausführungs-Engine von Milvus, die mehrere Bibliotheken für die Vektorähnlichkeitssuche integriert, darunter Faiss, Hnswlib und Annoy. Knowhere ist zudem für heterogenes Computing ausgelegt. Es steuert, auf welcher Hardware (CPU oder GPU) die Indizierung und Suchanfragen ausgeführt werden. Daher hat Knowhere seinen Namen erhalten – es weiß, wo die Operationen ausgeführt werden müssen.</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a> ist die zentrale Vektor-Ausführungs-Engine von Milvus, die mehrere Bibliotheken für die Vektorähnlichkeitssuche integriert, darunter Faiss, Hnswlib und Annoy. Knowhere ist zudem für heterogenes Rechnen ausgelegt. Es steuert, auf welcher Hardware (CPU oder GPU) die Indizierung und Suchanfragen ausgeführt werden. Daher rührt auch der Name „Knowhere“ – es weiß, wo die Operationen ausgeführt werden müssen.</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">Log-Snapshot<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -375,7 +375,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ähnlichkeitsmetriktypen werden verwendet, um Ähnlichkeiten zwischen Vektoren zu messen. Derzeit unterstützt Milvus den euklidischen Abstand (L2), das Skalarprodukt (IP), die Kosinusähnlichkeit (COSINE) sowie binäre Metriktypen. Sie können den für Ihr Szenario am besten geeigneten Metriktyp auswählen. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/metric.md">Ähnlichkeitsmetriken</a>.</p>
+    </button></h2><p>Ähnlichkeitsmetriktypen werden verwendet, um Ähnlichkeiten zwischen Vektoren zu messen. Derzeit unterstützt Milvus den euklidischen Abstand (L2), das Skalarprodukt (IP), die Kosinusähnlichkeit (COSINE) sowie binäre Metriktypen. Sie können je nach Ihrem Anwendungsszenario den am besten geeigneten Metriktyp auswählen. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/metric.md">Ähnlichkeitsmetriken</a>.</p>
 <h2 id="MemoryBuffer" class="common-anchor-header">MemoryBuffer<button data-href="#MemoryBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -439,7 +439,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (Change Data Capture) ist ein Tool, mit dem Datenänderungen von einem Milvus-Cluster auf einen anderen repliziert werden, um eine Disaster Recovery im Primär-Standby-Modus zu ermöglichen.</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_cdc_overview.md">Milvus CDC</a> (Change Data Capture) ist ein Tool, mit dem Datenänderungen von einem Milvus-Cluster auf einen anderen repliziert werden, um eine Disaster-Recovery-Lösung mit Primär-Standby-Konfiguration zu ermöglichen.</p>
 <h2 id="Milvus-CLI" class="common-anchor-header">Milvus-CLI<button data-href="#Milvus-CLI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -488,7 +488,7 @@ title: Begriffe
         ></path>
       </svg>
     </button></h2><p>Bei <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">der Cluster-Bereitstellung</a> von Milvus werden Dienste von einer Gruppe von Knoten bereitgestellt, um hohe Verfügbarkeit und einfache Skalierbarkeit zu gewährleisten.</p>
-<h2 id="Milvus-standalone" class="common-anchor-header">Milvus Standalone<button data-href="#Milvus-standalone" class="anchor-icon" translate="no">
+<h2 id="Milvus-standalone" class="common-anchor-header">Milvus-Standalone<button data-href="#Milvus-standalone" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -551,7 +551,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Das Partitionsschlüssel-Attribut eines Feldes ermöglicht die Aufteilung von Entitäten in verschiedene Partitionen auf der Grundlage ihrer Partitionsschlüsselwerte. Diese Gruppierung stellt sicher, dass Entitäten mit demselben Schlüsselwert zusammen gespeichert werden. Dies kann Suchvorgänge beschleunigen, da das System bei Abfragen, die nach dem Partitionsschlüsselfeld gefiltert werden, irrelevante Partitionen überspringen kann. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">„Partitionsschlüssel verwenden</a>“.</p>
+    </button></h2><p>Das Partitionsschlüssel-Attribut eines Feldes ermöglicht die Aufteilung von Entitäten in verschiedene Partitionen auf der Grundlage ihrer Partitionsschlüsselwerte. Diese Gruppierung stellt sicher, dass Entitäten mit demselben Schlüsselwert zusammen gespeichert werden. Dies kann Suchvorgänge beschleunigen, da das System bei Abfragen, die nach dem Partitionsschlüsselfeld gefiltert werden, irrelevante Partitionen umgehen kann. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/use-partition-key.md#Use-Partition-Key">„Partitionsschlüssel verwenden</a>“.</p>
 <h2 id="PChannel" class="common-anchor-header">PChannel<button data-href="#PChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -567,7 +567,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PChannel steht für „Physical Channel“. Jeder PChannel entspricht einem von Woodpecker verwalteten WAL-Stream. Standardmäßig wird beim Start des Milvus-Clusters eine Gruppe von PChannels zugewiesen, um Protokolle zu speichern, die das Einfügen, Löschen und Aktualisieren von Daten aufzeichnen. Weitere Informationen finden Sie unter <a href="/docs/de/streaming_service.md">„Streaming-Dienst</a>“.</p>
+    </button></h2><p>PChannel steht für „physikalischer Kanal“. Jeder PChannel entspricht einem von Woodpecker verwalteten WAL-Stream. Standardmäßig wird beim Start des Milvus-Clusters eine Gruppe von PChannels zugewiesen, um Protokolle zu speichern, die das Einfügen, Löschen und Aktualisieren von Daten aufzeichnen. Weitere Informationen finden Sie unter <a href="/docs/de/streaming_service.md">„Streaming-Dienst</a>“.</p>
 <h2 id="PyMilvus" class="common-anchor-header">PyMilvus<button data-href="#PyMilvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -583,7 +583,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PyMilvus ist ein Python-SDK für Milvus. Der Quellcode ist als Open Source auf <a href="https://github.com/milvus-io/pymilvus">GitHub</a> verfügbar. Sie können flexibel zwischen MilvusClient (neue Version des Python-SDK) und dem ursprünglichen ORM-Modul wählen, um mit Milvus zu kommunizieren.</p>
+    </button></h2><p>PyMilvus ist ein Python-SDK für Milvus. Der Quellcode ist als Open Source auf <a href="https://github.com/milvus-io/pymilvus">GitHub</a> verfügbar. Sie haben die Wahl zwischen MilvusClient (neue Version des Python-SDK) und dem ursprünglichen ORM-Modul für die Kommunikation mit Milvus.</p>
 <h2 id="Query" class="common-anchor-header">Abfrage<button data-href="#Query" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mit der Bereichssuche können Sie Vektoren finden, die innerhalb einer bestimmten Entfernung zu Ihrem Suchvektor liegen. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/single-vector-search.md#Range-search">„Bereichssuche</a>“.</p>
+    </button></h2><p>Mit der Bereichssuche können Sie Vektoren finden, die innerhalb einer bestimmten Entfernung zu Ihrem Suchvektor liegen. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/range-search.md#Range-Search">„Bereichssuche</a>“.</p>
 <h2 id="Schema" class="common-anchor-header">Schema<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -663,7 +663,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/search.md">„Suche“</a> ist eine API, die eine Vektorähnlichkeitssuche durchführt und für deren Ausführung Vektordaten benötigt. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/single-vector-search.md">„Einzelvektor-Suche</a>“.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/search.md">„Suche“</a> ist eine API, die eine Vektorähnlichkeitssuche durchführt und für deren Ausführung Vektordaten benötigt. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/single-vector-search.md">„Einzelvektorsuche</a>“.</p>
 <h2 id="Segment" class="common-anchor-header">Segment<button data-href="#Segment" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -680,7 +680,7 @@ title: Begriffe
         ></path>
       </svg>
     </button></h2><p>Ein Segment ist eine automatisch erstellte Datendatei, in der eingefügte Daten gespeichert werden. Eine Sammlung kann mehrere Segmente enthalten, und jedes Segment kann zahlreiche Entitäten umfassen. Während einer Vektorähnlichkeitssuche untersucht Milvus jedes Segment, um Suchergebnisse zusammenzustellen.</p>
-<p>Es gibt zwei Arten von Segmenten: wachsende und versiegelte. Ein wachsendes Segment sammelt so lange neue Daten, bis es einen bestimmten Schwellenwert oder ein Zeitlimit erreicht; danach wird es versiegelt. Sobald ein Segment versiegelt ist, nimmt es keine neuen Daten mehr auf und wird in den Objektspeicher übertragen. In der Zwischenzeit werden eingehende Daten an ein neues wachsendes Segment weitergeleitet. Der Übergang von einem wachsenden zu einem versiegelten Segment wird entweder durch das Erreichen des vordefinierten Entitätslimits oder durch das Überschreiten der maximal zulässigen Dauer im wachsenden Zustand ausgelöst. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/replica.md#Design-Details">„Design-Details</a>“.</p>
+<p>Es gibt zwei Arten von Segmenten: wachsende und versiegelte. Ein wachsendes Segment sammelt so lange neue Daten, bis es einen bestimmten Schwellenwert oder eine zeitliche Grenze erreicht; danach wird es versiegelt. Sobald ein Segment versiegelt ist, nimmt es keine neuen Daten mehr auf und wird in den Objektspeicher übertragen. In der Zwischenzeit werden eingehende Daten an ein neues wachsendes Segment weitergeleitet. Der Übergang von einem wachsenden zu einem versiegelten Segment wird entweder durch das Erreichen des vordefinierten Entitätslimits oder durch das Überschreiten der maximal zulässigen Dauer im wachsenden Zustand ausgelöst. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/replica.md#Design-Details">„Design-Details</a>“.</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Spark-Milvus-Konnektor<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -712,7 +712,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus verbessert die Leistung beim Schreiben von Daten, indem Schreibvorgänge mithilfe von Shards auf mehrere Knoten verteilt werden, die auf der Grundlage des Hashwerts der Primärschlüssel organisiert sind. Dadurch werden die parallelen Rechenkapazitäten des Clusters genutzt.</p>
+    </button></h2><p>Milvus verbessert die Leistung beim Schreiben von Daten, indem Schreibvorgänge mithilfe von Shards auf mehrere Knoten verteilt werden, die auf der Grundlage der Hash-Berechnung von Primärschlüsseln organisiert sind. Dadurch werden die parallelen Rechenkapazitäten des Clusters genutzt.</p>
 <p><em>Die Partitionierung dient dazu, die Leseauslastung durch die Angabe eines Partitionsnamens zu reduzieren, während das Sharding die Schreibauslastung auf mehrere Server verteilt.</em></p>
 <h2 id="Sparse-vector" class="common-anchor-header">Spärlicher Vektor<button data-href="#Sparse-vector" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -729,7 +729,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Spärliche Vektoren stellen Wörter oder Phrasen mithilfe von Vektor-Embeddings dar, bei denen die meisten Elemente Null sind und nur ein Element ungleich Null das Vorhandensein eines bestimmten Wortes anzeigt. Spärliche Vektormodelle wie SPLADEv2 übertreffen dichte Modelle bei der domänenübergreifenden Wissenssuche, der Berücksichtigung von Schlüsselwörtern und der Interpretierbarkeit. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">„Sparse Vectors</a>“.</p>
+    </button></h2><p>Sparse-Vektoren stellen Wörter oder Phrasen mithilfe von Vektor-Embeddings dar, bei denen die meisten Elemente Null sind und nur ein Element ungleich Null das Vorhandensein eines bestimmten Wortes anzeigt. Sparse-Vektor-Modelle wie SPLADEv2 übertreffen dichte Modelle bei der domänenübergreifenden Wissenssuche, der Berücksichtigung von Schlüsselwörtern und der Interpretierbarkeit. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">„Sparse Vectors</a>“.</p>
 <h2 id="Streaming-Service" class="common-anchor-header">Streaming-Dienst<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -761,7 +761,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Unstrukturierte Daten, darunter Bilder, Videos, Audiodateien und natürliche Sprache, sind Informationen, die keinem vordefinierten Modell oder einer festgelegten Organisationsstruktur folgen. Dieser Datentyp macht etwa 80 % der weltweiten Daten aus und kann mithilfe verschiedener Modelle der künstlichen Intelligenz (KI) und des maschinellen Lernens (ML) in Vektoren umgewandelt werden.</p>
+    </button></h2><p>Unstrukturierte Daten, darunter Bilder, Videos, Audiodateien und natürliche Sprache, sind Informationen, die keinem vordefinierten Modell oder einer festgelegten Organisationsform folgen. Dieser Datentyp macht etwa 80 % der weltweiten Daten aus und kann mithilfe verschiedener Modelle der künstlichen Intelligenz (KI) und des maschinellen Lernens (ML) in Vektoren umgewandelt werden.</p>
 <h2 id="VChannel" class="common-anchor-header">VChannel<button data-href="#VChannel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -809,7 +809,7 @@ title: Begriffe
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Der Write-Ahead-Log-Speicher (WAL) bildet die Grundlage für die Datenbeständigkeit und -konsistenz in verteilten Systemen. Bevor eine Änderung festgeschrieben wird, wird sie zunächst in einem Protokoll aufgezeichnet – so wird sichergestellt, dass Sie im Falle eines Ausfalls genau an der Stelle weitermachen können, an der Sie aufgehört haben. Milvus verwendet Woodpecker als WAL-Speichersystem, das sowohl den MemoryBuffer- als auch den QuorumBuffer-Modus unterstützt. Weitere Informationen finden Sie unter <a href="/docs/de/woodpecker_architecture.md">„Woodpecker-Architektur</a>“.</p>
+    </button></h2><p>Der Write-Ahead-Log-Speicher (WAL) bildet die Grundlage für die Datenbeständigkeit und -konsistenz in verteilten Systemen. Bevor eine Änderung festgeschrieben wird, wird sie zunächst in einem Protokoll aufgezeichnet – so wird sichergestellt, dass Sie im Falle eines Ausfalls genau dort weitermachen können, wo Sie aufgehört haben. Milvus nutzt Woodpecker als WAL-Speichersystem, das sowohl den MemoryBuffer- als auch den QuorumBuffer-Modus unterstützt. Weitere Informationen finden Sie unter <a href="/docs/de/woodpecker_architecture.md">„Woodpecker-Architektur</a>“.</p>
 <h2 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

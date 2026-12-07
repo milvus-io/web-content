@@ -43,7 +43,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>Valores predefinidos</strong>: Os campos ARRAY não suportam valores predefinidos. No entanto, pode definir o atributo « <code translate="no">nullable</code> » como « <code translate="no">True</code> » para permitir valores nulos. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">«Nullable &amp; Default</a>».</li>
+<li><strong>Valores por predefinição</strong>: Os campos ARRAY não suportam valores por predefinição. No entanto, pode definir o atributo « <code translate="no">nullable</code> » como « <code translate="no">True</code> » para permitir valores nulos. Para mais detalhes, consulte <a href="/docs/pt/nullable-and-default.md">«Nullable &amp; Default</a>».</li>
 </ul>
 <ul>
 <li><strong>Tipo de dados:</strong> Todos os elementos num campo ARRAY devem partilhar o mesmo tipo de dados, que é definido pelo parâmetro « <code translate="no">element_type</code> ». Quando « <code translate="no">element_type</code> » está definido como « <code translate="no">VARCHAR</code> », deve também especificar « <code translate="no">max_length</code> », que define o número máximo de bytes permitido para cada elemento da matriz. O campo « <code translate="no">element_type</code> » aceita qualquer tipo de dados escalares suportado pelo Milvus, com exceção de « <code translate="no">JSON</code> ». Para « <code translate="no">element_type=STRUCT</code> », utilize um campo «StructArray» e forneça um « <code translate="no">struct_schema</code> »; para mais detalhes, consulte <a href="/docs/pt/create-structarray-field.md">«StructArray</a>». Um campo ARRAY de nível superior não pode conter vetores ou matrizes aninhadas, e os seus elementos não podem ser nulos individualmente; estas formas só estão disponíveis para subcampos dentro de um campo StructArray no Milvus 3.0.6 e versões posteriores.</li>
@@ -379,7 +379,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
     </button></h2><p>Os campos vetoriais requerem índices; os índices escalares são opcionais. Este exemplo solicita <code translate="no">AUTOINDEX</code> em <code translate="no">embedding</code> e <code translate="no">tags</code>. Para opções explícitas de índices ARRAY e suporte a filtros, consulte <a href="#Array-index-support">Suporte a índices de matriz</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Os índices escalares, incluindo <code translate="no">AUTOINDEX</code>, não suportam campos ARRAY recursivos nem matrizes com elementos nulos. Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">Suporte a índices de matriz</a> para filtros de matrizes comuns e <a href="/docs/pt/index-structarray-fields.md#Create-scalar-indexes">Indexar campos StructArray</a> para regras de subcampos.</p>
+<p>Os índices escalares, incluindo <code translate="no">AUTOINDEX</code>, não suportam campos ARRAY recursivos nem matrizes com elementos nulos. Consulte <a href="/docs/pt/array_data_type.md#Array-index-support">«Suporte a índices de matriz»</a> para filtros de matrizes comuns e <a href="/docs/pt/index-structarray-fields.md#Create-scalar-indexes">«Índices de campos StructArray»</a> para regras de subcampos.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
@@ -503,7 +503,7 @@ IndexParam[] indexes =
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
-<p>Também é possível solicitar <code translate="no">AUTOINDEX</code>; consulte <a href="/docs/pt/scalar_index.md#AUTOINDEX-behavior">Índice escalar</a> para as seleções ARRAY predefinidas.</p>
+<p>Também é possível solicitar <code translate="no">AUTOINDEX</code>; consulte <a href="/docs/pt/scalar_index.md#AUTOINDEX-behavior">Índice escalar</a> para conhecer as seleções ARRAY predefinidas.</p>
 <p>Os seguintes filtros podem utilizar índices de matriz elegíveis:</p>
 <table>
 <thead>
@@ -511,7 +511,7 @@ IndexParam[] indexes =
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code> ou uma seleção automática elegível pode procurar elementos independentemente da posição.</td></tr>
-<tr><td><code translate="no">==</code> em todo o array ou <code translate="no">!=</code> em arrays booleanos, inteiros ou VARCHAR</td><td><code translate="no">INVERTED</code> pode encontrar candidatos e, em seguida, verificar as matrizes originais quanto à ordem e ao comprimento. A comparação « <code translate="no">BITMAP</code> » não serve este caminho de candidatos.</td></tr>
+<tr><td><code translate="no">==</code> de todo o array ou <code translate="no">!=</code> em arrays booleanos, inteiros ou VARCHAR</td><td><code translate="no">INVERTED</code> pode encontrar candidatos e, em seguida, verificar as matrizes originais quanto à ordem e ao comprimento. A comparação « <code translate="no">BITMAP</code> » não serve este caminho de candidatos.</td></tr>
 <tr><td>Comparações de matriz completa em matrizes de ponto flutuante</td><td>Recorre à varredura.</td></tr>
 <tr><td>Acesso a elementos, como <code translate="no">tags[0]</code>, ou comprimento da matriz</td><td>A indexação de pertença a elementos não fornece pesquisa por índice para estas operações.</td></tr>
 </tbody>
@@ -874,7 +874,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Para além da inserção de matrizes completas, os campos « <code translate="no">ARRAY</code> » também suportam os operadores de atualização parcial « <code translate="no">ARRAY_APPEND</code> » e « <code translate="no">ARRAY_REMOVE</code> » na API « <code translate="no">upsert</code> » no Milvus v2.6.17 e versões posteriores. Estes permitem-lhe acrescentar elementos ou remover elementos correspondentes de uma matriz existente sem ter de recuperar primeiro o seu valor atual, o que evita o padrão «leitura-modificação-gravação» do lado do cliente. Para mais detalhes, consulte <a href="/docs/pt/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">«Upsert de campos ARRAY no modo de fusão</a>».</p>
+<p>Para além da inserção de matrizes completas, os campos « <code translate="no">ARRAY</code> » também suportam os operadores de atualização parcial « <code translate="no">ARRAY_APPEND</code> » e « <code translate="no">ARRAY_REMOVE</code> » na API « <code translate="no">upsert</code> » no Milvus v2.6.17 e versões posteriores. Estes permitem-lhe acrescentar elementos ou remover elementos correspondentes de uma matriz existente sem ter de recuperar primeiro o seu valor atual, o que evita o padrão «leitura-modificação-gravação» do lado do cliente. Para mais detalhes, consulte <a href="/docs/pt/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">«Upsert de campos ARRAY no modo de fusão</a>».</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">Consulta com expressões de filtro<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"

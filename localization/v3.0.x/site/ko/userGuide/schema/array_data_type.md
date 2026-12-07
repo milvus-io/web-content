@@ -46,12 +46,12 @@ summary: >-
 <li><strong>기본값</strong>: ARRAY 필드는 기본값을 지원하지 않습니다. 그러나 <code translate="no">nullable</code> 속성을 <code translate="no">True</code> 로 설정하여 null 값을 허용할 수 있습니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">‘Nullable 및 기본값’을</a> 참조하십시오.</li>
 </ul>
 <ul>
-<li><strong>데이터 유형:</strong> ARRAY 필드의 모든 요소는 <code translate="no">element_type</code> 매개변수로 정의된 동일한 데이터 유형을 가져야 합니다. <code translate="no">element_type</code> 가 <code translate="no">VARCHAR</code> 로 설정된 경우, 각 배열 요소에 허용되는 최대 바이트 수를 정의하는 <code translate="no">max_length</code> 도 함께 지정해야 합니다. <code translate="no">element_type</code> 는 <code translate="no">JSON</code> 을 제외하고 Milvus에서 지원하는 모든 스칼라 데이터 유형을 허용합니다. <code translate="no">element_type=STRUCT</code> 의 경우 StructArray 필드를 사용하고 <code translate="no">struct_schema</code> 를 지정해야 합니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md">StructArray를</a> 참조하십시오. 최상위 ARRAY 필드는 벡터나 중첩된 배열을 포함할 수 없으며, 각 요소가 개별적으로 null일 수 없습니다. 이러한 형식은 Milvus 3.0.6 이상 버전에서 StructArray 필드 내부의 하위 필드에서만 사용할 수 있습니다.</li>
+<li><strong>데이터 유형:</strong> ARRAY 필드의 모든 요소는 <code translate="no">element_type</code> 매개변수로 정의된 동일한 데이터 유형을 가져야 합니다. <code translate="no">element_type</code> 가 <code translate="no">VARCHAR</code> 로 설정된 경우, 각 배열 요소에 허용되는 최대 바이트 수를 정의하는 <code translate="no">max_length</code> 도 함께 지정해야 합니다. <code translate="no">element_type</code> 는 <code translate="no">JSON</code> 을 제외하고 Milvus에서 지원하는 모든 스칼라 데이터 유형을 허용합니다. <code translate="no">element_type=STRUCT</code> 의 경우 StructArray 필드를 사용하고 <code translate="no">struct_schema</code> 를 지정해야 합니다. 자세한 내용은 <a href="/docs/ko/create-structarray-field.md">StructArray를</a> 참조하십시오. 최상위 ARRAY 필드는 벡터나 중첩 배열을 포함할 수 없으며, 각 요소가 개별적으로 null일 수 없습니다. 이러한 형식은 Milvus 3.0.6 및 이후 버전에서 StructArray 필드 내의 하위 필드에서만 사용할 수 있습니다.</li>
 </ul>
 <ul>
-<li><p><strong>배열 용량</strong>: ARRAY 필드의 요소 수는 <code translate="no">max_capacity</code> 에 명시된 대로, 배열 생성 시 정의된 최대 용량 이하여야 합니다. 이 값은 0보다 커야 하며, <code translate="no">proxy.maxArrayCapacity</code>(기본값은 <strong>4096</strong>)을 초과해서는 안 됩니다.</p></li>
-<li><p><strong>텍스트 일치</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> 및 <code translate="no">PHRASE_MATCH</code> 는 <code translate="no">VARCHAR</code> 및 <code translate="no">TEXT</code> 필드만 지원하며, 이를 ARRAY 필드에 적용하면 오류가 발생합니다. <code translate="no">enable_analyzer</code> 및 <code translate="no">enable_match</code> 는 ARRAY 필드에 아무런 영향을 미치지 않습니다. 텍스트 일치에 대한 자세한 내용은 <a href="/docs/ko/keyword-match.md">‘텍스트 일치’를</a> 참조하십시오.</p></li>
-<li><p><strong>문자열 처리</strong>: 배열 필드의 문자열 값은 의미적 이스케이프 처리나 변환 없이 있는 그대로 저장됩니다. 예를 들어, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code> 및 <code translate="no">&quot;a\&quot;b&quot;</code> 는 입력된 그대로 저장되는 반면, <code translate="no">'a'b'</code> 및 <code translate="no">&quot;a&quot;b&quot;</code> 는 유효하지 않은 값으로 간주됩니다.</p></li>
+<li><p><strong>배열 용량</strong>: ARRAY 필드의 요소 수는 <code translate="no">max_capacity</code> 에 명시된 대로 배열 생성 시 정의된 최대 용량 이하여야 합니다. 이 값은 0보다 커야 하며, <code translate="no">proxy.maxArrayCapacity</code>(기본값은 <strong>4096</strong>)을 초과해서는 안 됩니다.</p></li>
+<li><p><strong>텍스트 일치</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> 및 <code translate="no">PHRASE_MATCH</code> 는 <code translate="no">VARCHAR</code> 및 <code translate="no">TEXT</code> 필드만 지원하며, 이를 ARRAY 필드에 적용하면 오류가 발생합니다. <code translate="no">enable_analyzer</code> 및 <code translate="no">enable_match</code> 는 ARRAY 필드에 아무런 영향을 미치지 않습니다. 텍스트 일치에 대한 자세한 내용은 <a href="/docs/ko/keyword-match.md">텍스트 일치를</a> 참조하십시오.</p></li>
+<li><p><strong>문자열 처리</strong>: 배열 필드의 문자열 값은 의미론적 이스케이프 처리나 변환 없이 있는 그대로 저장됩니다. 예를 들어, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code> 및 <code translate="no">&quot;a\&quot;b&quot;</code> 는 입력된 그대로 저장되는 반면, <code translate="no">'a'b'</code> 및 <code translate="no">&quot;a&quot;b&quot;</code> 는 유효하지 않은 값으로 간주됩니다.</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">ARRAY 필드 추가<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -70,9 +70,9 @@ summary: >-
       </svg>
     </button></h2><p>컬렉션 스키마에 ARRAY 필드를 추가하려면 다음 매개변수를 설정하십시오.</p>
 <ol>
-<li><p>필드 데이터 유형을 ‘ <code translate="no">ARRAY</code> ’로 설정합니다.</p></li>
+<li><p>필드 데이터 유형을 ` <code translate="no">ARRAY</code>`로 설정합니다.</p></li>
 <li><p><code translate="no">element_type</code> 을 요소들의 공통 데이터 유형으로 설정합니다.</p></li>
-<li><p><code translate="no">max_capacity</code> 를 요소의 최대 개수로 설정합니다.</p></li>
+<li><p><code translate="no">max_capacity</code> 를 요소의 최대 개수로 설정하십시오.</p></li>
 </ol>
 <p>ARRAY 필드가 포함된 컬렉션 스키마를 정의하는 방법은 다음과 같습니다:</p>
 <div class="alert note">
@@ -493,7 +493,7 @@ IndexParam[] indexes =
 <button class="copy-code-btn"></button></code></pre>
 <p><details id="Array-index-support">
 <summary><strong>배열 인덱스 지원: 인덱스 유형 및 가속화된 필터</strong></summary></p>
-<p>일반 ARRAY 필드에 대한 스칼라 인덱스는 해당 필드의 요소를 인덱싱합니다. 다음의 명시적 인덱스 유형 중에서 선택하십시오:</p>
+<p>일반 ARRAY 필드의 스칼라 인덱스는 해당 필드의 요소를 인덱싱합니다. 다음의 명시적 인덱스 유형 중에서 선택하십시오:</p>
 <table>
 <thead>
 <tr><th>요소 유형</th><th>명시적 인덱스 유형</th></tr>
@@ -504,16 +504,16 @@ IndexParam[] indexes =
 </tbody>
 </table>
 <p><code translate="no">AUTOINDEX</code> 도 요청할 수 있습니다. 기본 ARRAY 선택 항목에 대해서는 <a href="/docs/ko/scalar_index.md#AUTOINDEX-behavior">스칼라 인덱스를</a> 참조하십시오.</p>
-<p>다음 필터에서는 유효한 배열 인덱스를 사용할 수 있습니다:</p>
+<p>다음 필터는 유효한 배열 인덱스를 사용할 수 있습니다:</p>
 <table>
 <thead>
 <tr><th>필터</th><th>인덱스 동작</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code> 또는 유효한 자동 선택은 위치에 관계없이 요소를 조회할 수 있습니다.</td></tr>
-<tr><td>부울, 정수 또는 VARCHAR 배열에 대한 전체 배열 <code translate="no">==</code> 또는 <code translate="no">!=</code> </td><td><code translate="no">INVERTED</code> 을 통해 후보를 찾은 후, 원본 배열의 순서와 길이를 확인합니다. ` <code translate="no">BITMAP</code> `은 이 후보 경로를 처리하지 않습니다.</td></tr>
+<tr><td>부울, 정수 또는 VARCHAR 배열에 대한 전체 배열 <code translate="no">==</code> 또는 <code translate="no">!=</code> </td><td><code translate="no">INVERTED</code> 을 통해 후보를 찾은 다음, 원본 배열의 순서와 길이를 확인합니다. ` <code translate="no">BITMAP</code> `은 이 후보 경로를 처리하지 않습니다.</td></tr>
 <tr><td>부동 소수점 배열에 대한 전체 배열 비교</td><td>스캔으로 대체됩니다.</td></tr>
-<tr><td><code translate="no">tags[0]</code> 와 같은 요소 액세스 또는 배열 길이</td><td>요소 멤버십 인덱싱은 이러한 연산에 대한 인덱스 조회를 제공하지 않습니다.</td></tr>
+<tr><td><code translate="no">tags[0]</code> 와 같은 요소 액세스 또는 배열 길이</td><td>이러한 연산에 대해서는 요소 소속 인덱싱을 통한 인덱스 조회가 제공되지 않습니다.</td></tr>
 </tbody>
 </table>
 <p>식 구문에 대해서는 <a href="/docs/ko/array-operators.md">ARRAY 연산자를</a> 참조하십시오.</p>
@@ -874,7 +874,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>전체 배열 삽입 외에도, Milvus v2.6.17 이상 버전의 <code translate="no">upsert</code> API에서 ` <code translate="no">ARRAY</code> ` 필드는 ` <code translate="no">ARRAY_APPEND</code> ` 및 ` <code translate="no">ARRAY_REMOVE</code> ` 부분 업데이트 연산자를 지원합니다. 이를 통해 기존 배열의 현재 값을 먼저 가져오지 않고도 요소를 추가하거나 일치하는 요소를 제거할 수 있어, 클라이언트 측의 읽기-수정-쓰기(read-modify-write) 패턴을 피할 수 있습니다. 자세한 내용은 <a href="/docs/ko/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">병합 모드에서 ARRAY 필드의 업서트(Upsert</a>)를 참조하십시오.</p>
+<p>전체 배열 삽입 외에도, Milvus v2.6.17 이상 버전의 <code translate="no">upsert</code> API에서 ` <code translate="no">ARRAY</code> ` 필드는 ` <code translate="no">ARRAY_APPEND</code> ` 및 ` <code translate="no">ARRAY_REMOVE</code> ` 부분 업데이트 연산자를 지원합니다. 이를 통해 기존 배열의 현재 값을 먼저 조회하지 않고도 요소를 추가하거나 일치하는 요소를 제거할 수 있어, 클라이언트 측의 읽기-수정-쓰기(read-modify-write) 패턴을 피할 수 있습니다. 자세한 내용은 <a href="/docs/ko/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">병합 모드에서 ARRAY 필드 업서트(Upsert)</a>를 참조하십시오.</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">필터 표현식을 사용한 쿼리<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"

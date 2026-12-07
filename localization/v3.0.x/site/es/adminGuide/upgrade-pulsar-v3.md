@@ -4,7 +4,7 @@ related_key: upgrade pulsar v3
 summary: >-
   Descubre cómo actualizar Pulsar de la versión V2 a la V3 en Milvus para poder
   utilizar la última versión de Milvus v2.5.x.
-title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
+title: Actualizar Pulsar en Milvus de la versión V2 a la V3
 ---
 <h1 id="Upgrading-Pulsar-​" class="common-anchor-header">Actualización de Pulsar ​<button data-href="#Upgrading-Pulsar-​" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -26,9 +26,9 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
 <p>Si prefieres utilizar Pulsar V2 con Milvus v2.5.x, consulta <a href="/docs/es/use-pulsar-v2.md">«Utilizar Pulsar V2 con Milvus v2.5.x</a>».</p>
 <div class="alert note">
 <ol>
-<li><p>El proceso de actualización requiere una breve interrupción del servicio (suele durar entre unos minutos y más de diez minutos, dependiendo de la cantidad de datos).​</p></li>
+<li><p>El proceso de actualización requiere una breve interrupción del servicio (suele durar entre unos minutos y más de diez, dependiendo de la cantidad de datos).​</p></li>
 <li><p>Antes de la operación, debe detener todos los clientes en ejecución para que dejen de escribir datos en Milvus. De lo contrario, los datos escritos podrían perderse.​</p></li>
-<li><p>Este artículo da por supuesto que Milvus está instalado en el espacio de nombres <code translate="no">default</code> y se denomina <code translate="no">my-release</code>. Modifica los parámetros con tu propio espacio de nombres y nombre de versión al ejecutar los comandos copiados de esta página.​</p></li>
+<li><p>Este artículo da por hecho que Milvus está instalado en el espacio de nombres <code translate="no">default</code> y se denomina <code translate="no">my-release</code>. Modifica los parámetros con tu propio espacio de nombres y nombre de versión al ejecutar los comandos copiados de esta página.​</p></li>
 <li><p>Asegúrese de que su entorno de trabajo dispone de permisos en el espacio de nombres mencionado anteriormente dentro del clúster de Kubernetes y de que están instalados los siguientes comandos:​</p>
 <p>a. <code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b. <code translate="no">helm</code> &gt;= 3.14.0​</p>
@@ -91,7 +91,7 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
     </button></h3><p>En este paso, debe asegurarse de que los datos existentes en Pulsar se hayan conservado en el servicio de almacenamiento de objetos. Hay dos métodos disponibles, y puede elegir el que mejor se adapte a sus necesidades.</p>
 <h4 id="Approach-1-Using-Attu" class="common-anchor-header">Método 1: Uso de Attu</h4><p>Si solo tienes un número reducido de colecciones en tu implementación de Milvus en producción, con pocos segmentos, puedes utilizar Attu para conservar los datos en el servicio de almacenamiento de objetos.</p>
 <ol>
-<li><p>Seleccione todas las colecciones de todas sus bases de datos, acceda al panel « <code translate="no">Segments</code> » (Gestión de datos) y haga clic en el botón « <code translate="no">Flush</code> » (Guardar en el servicio de almacenamiento de objetos).​</p>
+<li><p>Seleccione todas las colecciones de todas sus bases de datos, acceda al panel « <code translate="no">Segments</code> » (Gestión de datos) y haga clic en el botón « <code translate="no">Flush</code> » (Guardar en almacenamiento de objetos).​</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu-select-collection.png" alt="Segment panel of a collection" class="doc-image" id="segment-panel-of-a-collection" /> 
@@ -148,7 +148,7 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cat</span> flushing_segments.json|  curl -X GET 127.0.0.1:9091/api/v1/persist/state -d @/dev/stdin ​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Cuando haya terminado, deberías ver la siguiente salida​</p>
+<p>Cuando haya finalizado, deberías ver la siguiente salida​</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;flushed&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">}</span>​
 
 <button class="copy-code-btn"></button></code></pre></li>
@@ -156,7 +156,7 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kill</span> <span class="hljs-string">$pid​</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Salida:</p>
+<p>Salida:​</p>
 <pre><code translate="no" class="language-yaml">[<span class="hljs-number">1</span>]  <span class="hljs-string">+</span> <span class="hljs-number">8116 </span><span class="hljs-string">terminated</span>  <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">port-forward</span> <span class="hljs-string">deploy/my-release-milvus-proxy</span> <span class="hljs-number">9091</span><span class="hljs-string">:9091</span>                      <span class="hljs-string">​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
@@ -181,7 +181,7 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
 <li><p>Para usuarios de Milvus Helm</p>
 <p>Si has instalado Milvus utilizando el gráfico Helm de Milvus, ve a <a href="#Delete-Pulsar-V2-using-Helm">«Eliminar Pulsar v2 con Helm</a>».</p></li>
 <li><p>Para usuarios de Milvus Operator</p>
-<p>Si has instalado Milvus mediante Milvus Operator, ve a <a href="#Delete-Pulsar-V2-using-Milvus-Operator">«Eliminar Pulsar V2 con Milvus Operator</a>».</p></li>
+<p>Si has instalado Milvus mediante Milvus Operator, ve a <a href="#Delete-Pulsar-V2-using-Milvus-Operator">«Eliminar Pulsar v2 con Milvus Operator</a>».</p></li>
 </ul>
 <h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">Eliminar Pulsar V2 con Helm</h4><p>Si has instalado Milvus mediante el gráfico de Helm de Milvus, sigue los pasos que se indican a continuación para detener el pod de Milvus y eliminar la implementación de Pulsar v2.</p>
 <ol>
@@ -201,7 +201,7 @@ title: Actualizar Pulsar en Milvus de la versión 2 a la versión 3
 release <span class="hljs-string">&quot;my-release&quot;</span> uninstalled​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Es necesario borrar la lista de PVC y PV de Pulsar (reclamaciones de volumen persistente y volumen persistente)​</p>
+<li><p>Es necesario eliminar los PVC y PV de Pulsar (reclamaciones de volumen persistente y volumen persistente)​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get pvc -lapp=pulsar,release=my-release |grep -v NAME |awk <span class="hljs-string">&#x27;{print $1}&#x27;</span> &gt; pulsar-pvcs.txt​
 kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL:.spec.volumeName|grep -v VOL &gt; pulsar-pvs.txt​
 <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Volume Claims:&quot;</span>​
@@ -250,14 +250,14 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h4 id="Delete-Pulsar-V2-using-Milvus-Operator" class="common-anchor-header">Elimina Pulsar V2 utilizando el operador Milvus</h4><p>Si has instalado Milvus mediante el operador Milvus, sigue los pasos que se indican a continuación para detener el pod de Milvus y eliminar el despliegue de Pulsar V2.</p>
+<h4 id="Delete-Pulsar-V2-using-Milvus-Operator" class="common-anchor-header">Eliminar Pulsar V2 mediante el operador Milvus</h4><p>Si has instalado Milvus mediante el operador Milvus, sigue los pasos que se indican a continuación para detener el pod de Milvus y eliminar el despliegue de Pulsar V2.</p>
 <ol>
 <li><p>Guarda el manifiesto actual de Milvus en <code translate="no">milvus.yaml</code> para utilizarlo más adelante​.</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get milvus my-release -o yaml &gt; milvus.yaml​
 <span class="hljs-built_in">head</span> milvus.yaml -n 20​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Resultado:​</p>
+<p>Salida:​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1​</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus​</span>
 <span class="hljs-string">metadata:​</span>
@@ -347,9 +347,9 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
     </button></h3><p>En este paso, debes iniciar los pods de Pulsar V3 y Milvus. Hay dos secciones independientes disponibles:</p>
 <ul>
 <li><p>Para usuarios de Helm</p>
-<p>Si has instalado Milvus utilizando el gráfico Helm de Milvus, ve a <a href="#For-Helm-User">«Para usuarios de Helm</a>».</p></li>
+<p>Si ha instalado Milvus utilizando el gráfico Helm de Milvus, vaya a <a href="#Delete-Pulsar-V2-using-Helm">«Eliminar Pulsar V2 con Helm</a>».</p></li>
 <li><p>Para usuarios de Milvus Operator</p>
-<p>Si ha instalado Milvus mediante Milvus Operator, vaya a <a href="#For-Milvus-Operator-User">«Para usuarios de Milvus Operator</a>».</p></li>
+<p>Si ha instalado Milvus mediante Milvus Operator, vaya a <a href="#Delete-Pulsar-V2-using-Milvus-Operator">«Eliminar Pulsar V2 con Milvus Operator</a>».</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Iniciar Pulsar V3 con Helm</h4><ol>
 <li><p>Edita el archivo « <code translate="no">values.yaml</code> » guardado en el paso anterior.</p>
@@ -368,14 +368,14 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
 helm repo update zilliztech​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Resultado​</p>
+<p>Resultado</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-string">&quot;zilliztech&quot;</span> already exists with the same configuration, skipping​
 Hang tight <span class="hljs-keyword">while</span> we grab the latest from your chart repositories...​
 ...Successfully got an update from the <span class="hljs-string">&quot;zilliztech&quot;</span> chart repository​
 Update Complete. ⎈Happy Helming!⎈​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Instala tu versión de Milvus con la última versión del gráfico de Helm utilizando el archivo « <code translate="no">values.yaml</code> » editado​</p>
+<li><p>Instala tu versión de Milvus con la versión más reciente del gráfico de Helm utilizando el archivo « <code translate="no">values.yaml</code> » editado​</p>
 <pre><code translate="no" class="language-bash">helm -n default install my-release zilliztech/milvus --reset-values -f values.yaml​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -389,7 +389,7 @@ TEST SUITE: None​
 
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Comprueba los pods para ver si todos se han programado y están en ejecución con <code translate="no">kubectl -n default get pods</code>.</p>
-<p>Puede tardar unos minutos en iniciarse todos los pods​</p>
+<p>Puede que los pods tarden unos minutos en iniciarse​</p>
 <p>El resultado es similar a:​</p>
 <pre><code translate="no" class="language-bash">NAME                                          READY   STATUS      RESTARTS   AGE​
 my-release-etcd-0                             1/1     Running     0          4m3s​
@@ -448,9 +448,9 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">milvus.milvus.io/my-release</span> <span class="hljs-string">created​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Comprueba los pods para ver si todos se han programado y están en ejecución con <code translate="no">kubectl -n default get pods</code>.</p>
+<li><p>Comprueba los pods para ver si todos se han programado y están en ejecución con « <code translate="no">kubectl -n default get pods</code> ».</p>
 <p>Puede que los pods tarden unos minutos en iniciarse.​</p>
-<p>El resultado es similar a este:​</p>
+<p>El resultado será similar a este:​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">NAME</span>                                            <span class="hljs-string">READY</span>   <span class="hljs-string">STATUS</span>      <span class="hljs-string">RESTARTS</span>   <span class="hljs-string">AGE​</span>
 <span class="hljs-string">my-release-etcd-0</span>                               <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">65m​</span>
 <span class="hljs-string">my-release-milvus-datanode-57fd59ff58-5mdrk</span>     <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">93s​</span>

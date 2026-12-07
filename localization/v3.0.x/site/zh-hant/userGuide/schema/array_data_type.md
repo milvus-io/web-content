@@ -1,7 +1,7 @@
 ---
 id: array_data_type.md
 title: 陣列欄位
-summary: ARRAY 欄位用於儲存一組具有相同資料類型的有序元素。以下是一個關於 ARRAY 欄位如何儲存資料的範例：
+summary: ARRAY 欄位用於儲存一組具有相同資料型別且按順序排列的元素。以下是一個關於 ARRAY 欄位如何儲存資料的範例：
 ---
 <h1 id="Array-Field" class="common-anchor-header">陣列欄位<button data-href="#Array-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,7 +18,7 @@ summary: ARRAY 欄位用於儲存一組具有相同資料類型的有序元素�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>ARRAY 欄位用於儲存同一資料類型的元素所組成的有序清單。</p>
+    </button></h1><p>ARRAY 欄位用於儲存一組具有相同資料類型的元素所組成的有序清單。</p>
 <p>以下是一個關於 ARRAY 欄位如何儲存資料的範例：</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;pop&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;rock&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;classic&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
@@ -44,7 +44,7 @@ summary: ARRAY 欄位用於儲存一組具有相同資料類型的有序元素�
 <li><strong>預設值</strong>：ARRAY 欄位不支援預設值。不過，您可以將 `<code translate="no">nullable</code> ` 屬性設定為 `<code translate="no">True</code> `，以允許空值。詳細資訊請參閱「<a href="/docs/zh-hant/nullable-and-default.md">可為空與預設值</a>」。</li>
 </ul>
 <ul>
-<li><strong>資料類型：</strong>ARRAY 欄位中的所有元素必須具有相同資料類型，該類型由<code translate="no">element_type</code> 參數定義。當<code translate="no">element_type</code> 設定為<code translate="no">VARCHAR</code> 時，您還必須指定<code translate="no">max_length</code> ，該參數定義每個陣列元素允許的最大位元組數。<code translate="no">element_type</code> 接受 Milvus 支援的任何標量資料型別，惟<code translate="no">JSON</code> 除外。若為<code translate="no">element_type=STRUCT</code> ，請使用 StructArray 欄位並提供<code translate="no">struct_schema</code> ；詳情請參閱<a href="/docs/zh-hant/create-structarray-field.md">StructArray</a>。 頂層的 ARRAY 欄位無法包含向量或嵌套陣列，且其各元素不得為 null；在 Milvus 3.0.6 及後續版本中，此類形式僅適用於 StructArray 欄位內的子欄位。</li>
+<li><strong>資料類型：</strong>ARRAY 欄位中的所有元素必須具有相同資料類型，該類型由<code translate="no">element_type</code> 參數定義。當<code translate="no">element_type</code> 設定為<code translate="no">VARCHAR</code> 時，您還必須指定<code translate="no">max_length</code> ，該參數定義每個陣列元素允許的最大位元組數。<code translate="no">element_type</code> 接受 Milvus 支援的任何標量資料類型，惟<code translate="no">JSON</code> 除外。若為<code translate="no">element_type=STRUCT</code> ，請使用 StructArray 欄位並提供<code translate="no">struct_schema</code> ；詳情請參閱<a href="/docs/zh-hant/create-structarray-field.md">StructArray</a>。 頂層的 ARRAY 欄位無法包含向量或嵌套陣列，且其各元素不得為 null；在 Milvus 3.0.6 及後續版本中，此類形式僅適用於 StructArray 欄位內的子欄位。</li>
 </ul>
 <ul>
 <li><p><strong>陣列容量</strong>：ARRAY 欄位中的元素數量必須小於或等於建立陣列時所定義的最大容量，如<code translate="no">max_capacity</code> 所規定。該值必須大於 0，且不得超過<code translate="no">proxy.maxArrayCapacity</code> ，其預設值為<strong>4096</strong>。</p></li>
@@ -872,7 +872,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>除了插入完整的陣列外，在 Milvus v2.6.17 及後續版本中，<code translate="no">ARRAY</code> 欄位亦支援<code translate="no">upsert</code> API 上的<code translate="no">ARRAY_APPEND</code> 和<code translate="no">ARRAY_REMOVE</code> 部分更新運算子。這些運算子讓您無需先擷取陣列的當前值，即可向現有陣列追加元素或移除符合條件的元素，從而避免了客戶端端的「讀取-修改-寫入」模式。 詳情請參閱「<a href="/docs/zh-hant/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">合併模式下對 ARRAY 欄位的 Upsert</a>」。</p>
+<p>除了插入完整陣列外，在 Milvus v2.6.17 及後續版本中，<code translate="no">ARRAY</code> 欄位亦支援<code translate="no">upsert</code> API 上的<code translate="no">ARRAY_APPEND</code> 和<code translate="no">ARRAY_REMOVE</code> 部分更新運算子。這些運算子讓您無需先擷取陣列的當前值，即可向現有陣列追加元素或移除符合條件的元素，從而避免了客戶端端的「讀取-修改-寫入」模式。 詳細資訊請參閱「<a href="/docs/zh-hant/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">合併模式下對 ARRAY 欄位的 Upsert</a>」。</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">使用篩選表達式進行查詢<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1006,7 +1006,7 @@ Console.WriteLine(res);
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;pk&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若要擷取 `<code translate="no">ratings</code> ` 的第一個元素值大於 4 的實體：</p>
+<p>若要擷取 `<code translate="no">ratings</code> ` 陣列首個元素的值大於 4 的實體：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

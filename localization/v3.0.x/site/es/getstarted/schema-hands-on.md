@@ -71,7 +71,7 @@ summary: >-
 <li><p>Buscar imágenes similares a una imagen de referencia o que coincidan con una descripción textual</p></li>
 <li><p>Buscar productos por atributos como el nombre, la categoría o la marca</p></li>
 <li><p>Filtrar elementos en función de metadatos estructurados (por ejemplo, fecha de publicación, etiquetas, valoraciones)</p></li>
-<li><p>Combinar varios criterios en consultas híbridas (p. ej., en la búsqueda visual, teniendo en cuenta la similitud semántica tanto de las imágenes como de sus pies de foto)</p></li>
+<li><p>Combinar varios criterios en consultas híbridas (por ejemplo, en la búsqueda visual, teniendo en cuenta la similitud semántica tanto de las imágenes como de sus pies de foto)</p></li>
 </ul></li>
 <li><p><strong>Métodos de búsqueda:</strong> elige las técnicas de búsqueda adecuadas que se ajusten a los tipos de consultas que realizarán tus usuarios. Los distintos métodos sirven para fines diferentes y, a menudo, pueden combinarse para obtener resultados más potentes:</p>
 <ul>
@@ -80,7 +80,7 @@ summary: >-
 <li><p><strong>Filtrado por metadatos</strong>: además de la búsqueda vectorial, aplica restricciones como intervalos de fechas, categorías o etiquetas.</p></li>
 </ul></li>
 </ul>
-<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Traduce los requisitos empresariales en un modelo de datos de búsqueda<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
+<h3 id="Translates-Business-Requirements-into-a-Search-Data-Model" class="common-anchor-header">Traduce los requisitos empresariales a un modelo de datos de búsqueda<button data-href="#Translates-Business-Requirements-into-a-Search-Data-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -103,7 +103,7 @@ summary: >-
 <li><p>Descripciones de texto → cadena</p></li>
 <li><p>Incrustaciones de imágenes o documentos → vectores densos o dispersos</p></li>
 <li><p>Categorías, etiquetas o indicadores → cadena, matriz y booleano</p></li>
-<li><p>Atributos numéricos como precio o valoración → entero o flotante</p></li>
+<li><p>Atributos numéricos como el precio o la valoración → entero o flotante</p></li>
 <li><p>Información estructurada, como los datos del autor → JSON</p></li>
 </ul></li>
 </ul>
@@ -123,7 +123,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>En Milvus, el modelo de datos se expresa a través de un esquema de colección. Diseñar los campos adecuados dentro de un esquema de colección es clave para permitir una recuperación eficaz. Cada campo define un tipo concreto de datos almacenados en la colección y desempeña un papel específico en el proceso de búsqueda. A alto nivel, Milvus admite dos tipos principales de campos: <strong>campos vectoriales</strong> y <strong>campos escalares</strong>.</p>
+    </button></h2><p>En Milvus, el modelo de datos se expresa a través de un esquema de colección. Diseñar los campos adecuados dentro de un esquema de colección es clave para permitir una recuperación eficaz. Cada campo define un tipo concreto de datos almacenados en la colección y desempeña un papel específico en el proceso de búsqueda. A gran escala, Milvus admite dos tipos principales de campos: <strong>campos vectoriales</strong> y <strong>campos escalares</strong>.</p>
 <p>Ahora puedes mapear tu modelo de datos en un esquema de campos, incluyendo vectores y cualquier campo escalar auxiliar. Asegúrate de que cada campo se corresponda con los atributos de tu modelo de datos; presta especial atención al tipo de vector (denso o disperso) y a su dimensión.</p>
 <h3 id="Vector-Field" class="common-anchor-header">Campo vectorial<button data-href="#Vector-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -174,7 +174,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A la hora de diseñar un esquema, no basta con asignar simplemente los datos a los campos utilizando los tipos de datos admitidos. Es esencial comprender a fondo las relaciones entre los campos y las estrategias disponibles para su configuración. Tener en cuenta las características clave durante la fase de diseño garantiza que el esquema no solo cumpla con los requisitos inmediatos de gestión de datos, sino que también sea escalable y adaptable a las necesidades futuras. Al integrar cuidadosamente estas características, puedes crear una arquitectura de datos sólida que maximice las capacidades de Milvus y respalde tu estrategia y tus objetivos generales en materia de datos. A continuación se ofrece una descripción general de las características clave para crear un esquema de colección:</p>
+    </button></h2><p>Al diseñar un esquema, no basta con asignar simplemente los datos a los campos utilizando los tipos de datos admitidos. Es esencial comprender a fondo las relaciones entre los campos y las estrategias disponibles para su configuración. Tener en cuenta las características clave durante la fase de diseño garantiza que el esquema no solo cumpla con los requisitos inmediatos de gestión de datos, sino que también sea escalable y adaptable a las necesidades futuras. Al integrar cuidadosamente estas características, puedes crear una arquitectura de datos sólida que maximice las capacidades de Milvus y respalde tu estrategia y tus objetivos generales en materia de datos. A continuación se ofrece una descripción general de las características clave para crear un esquema de colección:</p>
 <h3 id="Primary-Key" class="common-anchor-header">Clave primaria<button data-href="#Primary-Key" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -225,7 +225,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Un analizador es una herramienta esencial para procesar y transformar datos de texto. Su función principal es convertir el texto sin procesar en tokens y estructurarlos para su indexación y recuperación. Lo hace tokenizando la cadena, eliminando las palabras vacías y reduciendo las palabras individuales a tokens.</p>
-<p>Para obtener más detalles, consulta <a href="/docs/es/analyzer-overview.md">«Descripción general</a> del <a href="/docs/es/analyzer-overview.md">analizador</a>».</p>
+<p>Para obtener más detalles, consulte <a href="/docs/es/analyzer-overview.md">«Descripción general</a> del <a href="/docs/es/analyzer-overview.md">analizador</a>».</p>
 <h3 id="Function" class="common-anchor-header">Función<button data-href="#Function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -271,7 +271,7 @@ summary: >-
    </tr>
    <tr>
      <td><p>article_id (<code translate="no">INT64</code>)</p></td>
-     <td><p>generada automáticamente con la opción <code translate="no">auto_id</code></p></td>
+     <td><p>generado automáticamente con la opción <code translate="no">auto_id</code></p></td>
      <td><p><a href="/docs/es/get-and-scalar-query.md">Consulta mediante Get</a></p></td>
      <td><p>Y</p></td>
      <td><p>N</p></td>
@@ -344,21 +344,30 @@ summary: >-
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
 
 schema = MilvusClient.create_schema()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
 <span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
 <span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.CreateCollectionReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
+<span class="hljs-keyword">import</span> io.milvus.common.clientenum.FunctionType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
+<span class="hljs-keyword">import</span> java.util.*;
 
-<span class="hljs-comment">// 1. Connect to Milvus server</span>
+<span class="hljs-comment">// 1. Connect to the Milvus server</span>
 <span class="hljs-type">ConnectConfig</span> <span class="hljs-variable">connectConfig</span> <span class="hljs-operator">=</span> ConnectConfig.builder()
         .uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
+        .token(<span class="hljs-string">&quot;root:Milvus&quot;</span>)
         .build();
 
 <span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(connectConfig);
@@ -366,13 +375,36 @@ schema = MilvusClient.create_schema()
 <span class="hljs-comment">// 2. Create an empty schema</span>
 CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class="hljs-variable">schema</span> <span class="hljs-operator">=</span> client.createSchema();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">MilvusClient</span>, <span class="hljs-title class_">DataType</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+)
+
+schema := entity.NewSchema()
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>();
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+
+<span class="hljs-keyword">auto</span> client = milvus::MilvusClientV2::<span class="hljs-built_in">Create</span>();
+
+milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, <span class="hljs-string">&quot;root:Milvus&quot;</span>};
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Connect</span>(connect_param);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::CollectionSchema&gt;();
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">MilvusClient</span>, <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">FunctionType</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
 
 <span class="hljs-comment">//Skip this step using JavaScript</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
 
-schema := entity.NewSchema()
+CollectionSchema schema = <span class="hljs-keyword">new</span>();
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Skip this step using cURL</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -395,23 +427,21 @@ schema := entity.NewSchema()
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType
-
-schema.add_field(field_name=<span class="hljs-string">&quot;article_id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>, auto_id=<span class="hljs-literal">True</span>, description=<span class="hljs-string">&quot;article id&quot;</span>)
+<pre><code translate="no" class="language-python">schema.add_field(field_name=<span class="hljs-string">&quot;article_id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>, auto_id=<span class="hljs-literal">True</span>, description=<span class="hljs-string">&quot;article id&quot;</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;title&quot;</span>, datatype=DataType.VARCHAR, enable_analyzer=<span class="hljs-literal">True</span>, enable_match=<span class="hljs-literal">True</span>, max_length=<span class="hljs-number">200</span>, description=<span class="hljs-string">&quot;article title&quot;</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;timestamp&quot;</span>, datatype=DataType.INT32, description=<span class="hljs-string">&quot;publish date&quot;</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;text&quot;</span>, datatype=DataType.VARCHAR, max_length=<span class="hljs-number">2000</span>, enable_analyzer=<span class="hljs-literal">True</span>, description=<span class="hljs-string">&quot;article text content&quot;</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;text_dense_vector&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=<span class="hljs-number">768</span>, description=<span class="hljs-string">&quot;text dense vector&quot;</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;text_sparse_vector&quot;</span>, datatype=DataType.SPARSE_FLOAT_VECTOR, description=<span class="hljs-string">&quot;text sparse vector&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
-
-schema.addField(AddFieldReq.builder()
+<pre><code translate="no" class="language-java">schema.addField(AddFieldReq.builder()
         .fieldName(<span class="hljs-string">&quot;article_id&quot;</span>)
         .dataType(DataType.Int64)
         .isPrimaryKey(<span class="hljs-literal">true</span>)
@@ -427,7 +457,7 @@ schema.addField(AddFieldReq.builder()
 schema.addField(AddFieldReq.builder()
         .fieldName(<span class="hljs-string">&quot;timestamp&quot;</span>)
         .dataType(DataType.Int32)
-        .build())
+        .build());
 schema.addField(AddFieldReq.builder()
         .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
         .dataType(DataType.VarChar)
@@ -443,41 +473,6 @@ schema.addField(AddFieldReq.builder()
         .fieldName(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>)
         .dataType(DataType.SparseFloatVector)
         .build());
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> fields = [
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;article_id&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int64</span>,
-        <span class="hljs-attr">is_primary_key</span>: <span class="hljs-literal">true</span>,
-        <span class="hljs-attr">auto_id</span>: <span class="hljs-literal">true</span>
-    },
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;title&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
-        <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
-        <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
-        <span class="hljs-attr">enable_match</span>: <span class="hljs-literal">true</span>
-    },
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;timestamp&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int32</span>
-    },
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
-        <span class="hljs-attr">max_length</span>: <span class="hljs-number">2000</span>,
-        <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>
-    },
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text_dense_vector&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">FloatVector</span>,
-        <span class="hljs-attr">dim</span>: <span class="hljs-number">768</span>
-    },
-    {
-        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text_sparse_vector&quot;</span>,
-        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">SparseFloatVector</span>
-    }
-]
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go">schema.WithField(entity.NewField().
     WithName(<span class="hljs-string">&quot;article_id&quot;</span>).
@@ -512,6 +507,91 @@ schema.addField(AddFieldReq.builder()
     WithDataType(entity.FieldTypeSparseVector).
     WithDescription(<span class="hljs-string">&quot;text sparse vector&quot;</span>),
 )
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = schema
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;article_id&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::Int64)
+        .<span class="hljs-title function_ invoke__">primary_key</span>(<span class="hljs-literal">true</span>)
+        .<span class="hljs-title function_ invoke__">auto_id</span>(<span class="hljs-literal">true</span>)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;article id&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;title&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+        .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+        .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+        .<span class="hljs-title function_ invoke__">enable_match</span>(<span class="hljs-literal">true</span>)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;article title&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;timestamp&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::Int32)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;publish date&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+        .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">2000</span>)
+        .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;article text content&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text_dense_vector&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::FloatVector)
+        .<span class="hljs-title function_ invoke__">dimension</span>(<span class="hljs-number">768</span>)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;text dense vector&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>)
+        .<span class="hljs-title function_ invoke__">data_type</span>(DataType::SparseFloatVector)
+        .<span class="hljs-title function_ invoke__">description</span>(<span class="hljs-string">&quot;text sparse vector&quot;</span>));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">schema-&gt;<span class="hljs-built_in">AddField</span>({<span class="hljs-string">&quot;article_id&quot;</span>, milvus::DataType::INT64, <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>});
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;title&quot;</span>, milvus::DataType::VARCHAR)
+                    .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>).<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>).<span class="hljs-built_in">EnableMatch</span>(<span class="hljs-literal">true</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;timestamp&quot;</span>, milvus::DataType::INT32));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                    .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">2000</span>).<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text_dense_vector&quot;</span>, milvus::DataType::FLOAT_VECTOR).<span class="hljs-built_in">WithDimension</span>(<span class="hljs-number">768</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>, milvus::DataType::SPARSE_FLOAT_VECTOR));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> fields = [
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;article_id&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int64</span>,
+        <span class="hljs-attr">is_primary_key</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">autoID</span>: <span class="hljs-literal">true</span>
+    },
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;title&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+        <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+        <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">enable_match</span>: <span class="hljs-literal">true</span>
+    },
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;timestamp&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">Int32</span>
+    },
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+        <span class="hljs-attr">max_length</span>: <span class="hljs-number">2000</span>,
+        <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>
+    },
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text_dense_vector&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">FloatVector</span>,
+        <span class="hljs-attr">dim</span>: <span class="hljs-number">768</span>
+    },
+    {
+        <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text_sparse_vector&quot;</span>,
+        <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">SparseFloatVector</span>
+    }
+]
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;article_id&quot;</span>, DataType.Int64, isPrimaryKey: <span class="hljs-literal">true</span>, autoId: <span class="hljs-literal">true</span>, description: <span class="hljs-string">&quot;article id&quot;</span>));
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;title&quot;</span>, <span class="hljs-number">200</span>, description: <span class="hljs-string">&quot;article title&quot;</span>, enableAnalyzer: <span class="hljs-literal">true</span>, enableMatch: <span class="hljs-literal">true</span>));
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;timestamp&quot;</span>, DataType.Int32, description: <span class="hljs-string">&quot;publish date&quot;</span>));
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">2000</span>, description: <span class="hljs-string">&quot;article text content&quot;</span>, enableAnalyzer: <span class="hljs-literal">true</span>));
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;text_dense_vector&quot;</span>, DataType.FloatVector, description: <span class="hljs-string">&quot;text dense vector&quot;</span>) { Dimension = <span class="hljs-number">768</span> });
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>, DataType.SparseFloatVector, description: <span class="hljs-string">&quot;text sparse vector&quot;</span>));
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> fields=<span class="hljs-string">&#x27;[
     {
@@ -549,7 +629,7 @@ schema.addField(AddFieldReq.builder()
     },
     {
        &quot;fieldName&quot;: &quot;text_sparse_vector&quot;,
-       &quot;dataType&quot;: &quot;SparseFloatVector&quot;,
+       &quot;dataType&quot;: &quot;SparseFloatVector&quot;
     }
 ]&#x27;</span>
 
@@ -560,7 +640,7 @@ schema.addField(AddFieldReq.builder()
 <button class="copy-code-btn"></button></code></pre>
 <p>En este ejemplo, se especifican los siguientes atributos para los campos:</p>
 <ul>
-<li><p>Clave primaria: se utiliza <code translate="no">article_id</code> como clave primaria, lo que permite la asignación automática de claves primarias para las entidades entrantes.</p></li>
+<li><p>Clave primaria: se utiliza el « <code translate="no">article_id</code> » como clave primaria, lo que permite la asignación automática de claves primarias para las entidades entrantes.</p></li>
 <li><p>Clave de partición: se asigna « <code translate="no">timestamp</code> » como clave de partición, lo que permite filtrar por particiones. Esto podría ser</p></li>
 <li><p>Analizador de texto: se aplica un analizador de texto a dos campos de cadena, « <code translate="no">title</code> » y « <code translate="no">text</code> », para permitir la coincidencia de texto y la búsqueda de texto completo, respectivamente.</p></li>
 </ul>
@@ -583,13 +663,14 @@ schema.addField(AddFieldReq.builder()
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
- <a href="#javascript">   NodeJS</a>
  <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
  <a href="#bash">   cURL</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Function, FunctionType
-
-bm25_function = Function(
+<pre><code translate="no" class="language-python">bm25_function = Function(
     name=<span class="hljs-string">&quot;text_bm25&quot;</span>,
     input_field_names=[<span class="hljs-string">&quot;text&quot;</span>],
     output_field_names=[<span class="hljs-string">&quot;text_sparse_vector&quot;</span>],
@@ -598,21 +679,34 @@ bm25_function = Function(
 
 schema.add_function(bm25_function)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.common.clientenum.FunctionType;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
-
-<span class="hljs-keyword">import</span> java.util.*;
-
-schema.addFunction(Function.builder()
+<pre><code translate="no" class="language-java">schema.addFunction(Function.builder()
         .functionType(FunctionType.BM25)
         .name(<span class="hljs-string">&quot;text_bm25&quot;</span>)
         .inputFieldNames(Collections.singletonList(<span class="hljs-string">&quot;text&quot;</span>))
         .outputFieldNames(Collections.singletonList(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>))
         .build());
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> <span class="hljs-title class_">FunctionType</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
-
-<span class="hljs-keyword">const</span> functions = [
+<pre><code translate="no" class="language-go">function := entity.NewFunction().
+    WithName(<span class="hljs-string">&quot;text_bm25&quot;</span>).
+    WithInputFields(<span class="hljs-string">&quot;text&quot;</span>).
+    WithOutputFields(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>).
+    WithType(entity.FunctionTypeBM25)
+schema.WithFunction(function)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = schema.<span class="hljs-title function_ invoke__">add_function</span>(
+    Function::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text_bm25&quot;</span>)
+        .<span class="hljs-title function_ invoke__">function_type</span>(FunctionType::Bm25)
+        .<span class="hljs-title function_ invoke__">input_fields</span>([<span class="hljs-string">&quot;text&quot;</span>])
+        .<span class="hljs-title function_ invoke__">output_fields</span>([<span class="hljs-string">&quot;text_sparse_vector&quot;</span>]),
+);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::FunctionPtr function = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::Function&gt;(<span class="hljs-string">&quot;text_bm25&quot;</span>, milvus::FunctionType::BM25);
+function-&gt;<span class="hljs-built_in">AddInputFieldName</span>(<span class="hljs-string">&quot;text&quot;</span>);
+function-&gt;<span class="hljs-built_in">AddOutputFieldName</span>(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>);
+schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> functions = [
     {
       <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;text_bm25&#x27;</span>,
       <span class="hljs-attr">description</span>: <span class="hljs-string">&#x27;bm25 function&#x27;</span>,
@@ -621,14 +715,14 @@ schema.addFunction(Function.builder()
       <span class="hljs-attr">output_field_names</span>: [<span class="hljs-string">&#x27;text_sparse_vector&#x27;</span>],
       <span class="hljs-attr">params</span>: {},
     },
-]；
+];
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">function := entity.NewFunction().
-    WithName(<span class="hljs-string">&quot;text_bm25&quot;</span>).
-    WithInputFields(<span class="hljs-string">&quot;text&quot;</span>).
-    WithOutputFields(<span class="hljs-string">&quot;text_sparse_vector&quot;</span>).
-    WithType(entity.FunctionTypeBM25)
-schema.WithFunction(function)
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">var</span> bm25Function = <span class="hljs-keyword">new</span> Function(
+    <span class="hljs-string">&quot;text_bm25&quot;</span>,
+    FunctionType.Bm25,
+    inputFieldNames: <span class="hljs-keyword">new</span>[] { <span class="hljs-string">&quot;text&quot;</span> },
+    outputFieldNames: <span class="hljs-keyword">new</span>[] { <span class="hljs-string">&quot;text_sparse_vector&quot;</span> });
+schema.Functions.Add(bm25Function);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> myFunctions=<span class="hljs-string">&#x27;[
     {
@@ -642,11 +736,11 @@ schema.WithFunction(function)
 
 <span class="hljs-built_in">export</span> schema=<span class="hljs-string">&quot;{
     \&quot;autoID\&quot;: true,
-    \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>
+    \&quot;fields\&quot;: <span class="hljs-variable">$fields</span>,
     \&quot;functions\&quot;: <span class="hljs-variable">$myFunctions</span>
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>En este ejemplo se añade una función BM25 integrada en el esquema, utilizando el campo <code translate="no">text</code> como entrada y almacenando los vectores dispersos resultantes en el campo <code translate="no">text_sparse_vector</code>.</p>
+<p>En este ejemplo se añade una función BM25 integrada en el esquema, utilizando el campo « <code translate="no">text</code> » como entrada y almacenando los vectores dispersos resultantes en el campo « <code translate="no">text_sparse_vector</code> ».</p>
 <h2 id="Next-Steps" class="common-anchor-header">Próximos pasos<button data-href="#Next-Steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -703,7 +703,7 @@
                     "children": []
                   },
                   {
-                    "label": "Rimuovi il punto",
+                    "label": "Rimuovi il foro",
                     "id": "removepunct-filter.md",
                     "order": 12,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "Modifica campo della raccolta",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Modifica lo schema della raccolta",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "Modifica dello schema della raccolta esterna",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Migliori pratiche",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Progettazione del modello di dati per la ricerca",
@@ -794,7 +794,7 @@
             "children": []
           },
           {
-            "label": "Entità Upsert",
+            "label": "Entità \"upsert\"",
             "id": "upsert-entities.md",
             "order": 1,
             "children": []
@@ -1439,7 +1439,7 @@
                     "children": []
                   },
                   {
-                    "label": "vLLM Ranker",
+                    "label": "Classificatore vLLM",
                     "id": "vllm-ranker.md",
                     "order": 1,
                     "children": []
@@ -1497,13 +1497,13 @@
                 "children": []
               },
               {
-                "label": "Introduzione a Function Chain",
+                "label": "Inizia a utilizzare Function Chain",
                 "id": "get-started-with-function-chain.md",
                 "order": 1,
                 "children": []
               },
               {
-                "label": "Ricalcolo del ranking nella ricerca ibrida con catena di funzioni",
+                "label": "Ricalcolo del ranking nella ricerca ibrida con la catena di funzioni",
                 "id": "rerank-hybrid-search-with-function-chain.md",
                 "order": 2,
                 "children": []
@@ -1515,7 +1515,7 @@
                 "children": []
               },
               {
-                "label": "Scegli tra la catena di funzioni e le funzioni di riordinamento",
+                "label": "Scegliere tra la catena di funzioni e le funzioni di riordino",
                 "id": "choose-between-function-chain-and-rerank-functions.md",
                 "order": 4,
                 "children": []
@@ -1835,7 +1835,7 @@
         ]
       },
       {
-        "label": "Abilità di Milvus",
+        "label": "Abilità Milvus",
         "id": "milvus_skill",
         "order": 2,
         "externalLink": "https://github.com/zilliztech/milvus-skill",
@@ -1849,7 +1849,7 @@
         "children": []
       },
       {
-        "label": "Server MCP per Claude Code",
+        "label": "Server MCP per il codice Claude",
         "id": "mcp_claude_context",
         "order": 4,
         "externalLink": "https://github.com/zilliztech/claude-context",
@@ -2012,7 +2012,7 @@
             "children": []
           },
           {
-            "label": "Configurazione della cache dei chunk",
+            "label": "Configura la cache dei chunk",
             "id": "chunk_cache.md",
             "order": 3,
             "children": []
@@ -2356,7 +2356,7 @@
             ]
           },
           {
-            "label": "Crittografia durante il trasferimento",
+            "label": "Crittografia in transito",
             "id": "tls.md",
             "order": 2,
             "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2444,7 +2444,7 @@
                 "isMenu": true,
                 "children": [
                   {
-                    "label": "Backup e ripristino in un’unica istanza",
+                    "label": "Backup e ripristino in un'unica istanza",
                     "id": "single-instance-backup-and-restore.md",
                     "order": 0,
                     "children": []
@@ -2456,7 +2456,7 @@
                     "children": []
                   },
                   {
-                    "label": "Migrazione tra istanze in diversi bucket",
+                    "label": "Migrazione tra istanze in bucket diversi",
                     "id": "cross-bucket-backup-and-restore.md",
                     "order": 2,
                     "children": []

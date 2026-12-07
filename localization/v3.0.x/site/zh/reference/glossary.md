@@ -80,8 +80,8 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="/docs/zh/birdwatcher_overview.md">Birdwatcher</a>是 Milvus 的调试工具，它通过连接 etcd，允许您监控 Milvus 服务器的状态并进行实时调整。它还支持 etcd 文件备份，有助于开发人员进行故障排查。</p>
-<h2 id="Bulk-Writer" class="common-anchor-header">Bulk Writer<button data-href="#Bulk-Writer" class="anchor-icon" translate="no">
+    </button></h2><p><a href="/docs/zh/birdwatcher_overview.md">Birdwatcher</a>是 Milvus 的调试工具，它连接到 etcd，允许您监控 Milvus 服务器的状态并实时进行调整。它还支持 etcd 文件备份，有助于开发人员进行故障排除。</p>
+<h2 id="Bulk-Writer" class="common-anchor-header">批量写入器<button data-href="#Bulk-Writer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -96,7 +96,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">批量写入器是</a>Milvus SDK（例如 PyMilvus、Java SDK）提供的一款数据处理工具，旨在将原始数据集转换为与 Milvus 兼容的格式，以实现高效导入。</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">Bulk Writer</a>是 Milvus SDK（例如 PyMilvus、Java SDK）提供的一款数据处理工具，旨在将原始数据集转换为与 Milvus 兼容的格式，以实现高效导入。</p>
 <h2 id="Bulk-Insert" class="common-anchor-header">批量插入<button data-href="#Bulk-Insert" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -128,7 +128,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>由 Zilliz Cloud 开发的 Cardinal 是一种尖端的向量搜索算法，可提供无与伦比的搜索质量和性能。凭借其创新的设计和广泛的优化，Cardinal 的性能比 Knowhere 高出数倍至一个数量级，同时还能自适应地处理各种生产场景，例如不同的 K 值、高过滤率、不同的数据分布等。</p>
+    </button></h2><p>Cardinal 由 Zilliz Cloud 开发，是一种尖端的向量搜索算法，可提供无与伦比的搜索质量和性能。凭借其创新的设计和广泛的优化，Cardinal 的性能比 Knowhere 高出数倍至一个数量级，同时还能自适应地处理各种生产场景，例如不同的 K 值、高过滤率、不同的数据分布等。</p>
 <h2 id="Channel" class="common-anchor-header">Channel<button data-href="#Channel" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -192,7 +192,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>动态模式允许您在不修改现有Schema的情况下，向Collection中插入包含新字段的实体。这意味着您无需了解Collection的完整Schema即可插入数据，并可包含尚未定义的字段。您可以在创建Collection时启用“Dynamic Field”功能，从而启用此无Schema能力。有关更多信息，请参阅<a href="/docs/zh/enable-dynamic-field.md">“启用Dynamic Field”</a>。</p>
+    </button></h2><p>动态模式允许您在不修改现有Schema的情况下，向Collection中插入包含新字段的实体。这意味着您无需了解Collection的完整Schema即可插入数据，并且可以包含尚未定义的字段。您可以在创建Collection时启用“Dynamic Field”选项，以启用此无Schema功能。有关更多信息，请参阅<a href="/docs/zh/enable-dynamic-field.md">《启用Dynamic Field》</a>。</p>
 <h2 id="Embeddings" class="common-anchor-header">Embeddings<button data-href="#Embeddings" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,7 +241,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Collection 中的字段相当于 RDBMS 中的表列。字段可以是用于结构化数据（例如数字、字符串）的标量字段，也可以是用于嵌入向量的向量字段。</p>
+    </button></h2><p>Milvus 集合中的字段相当于 RDBMS 中的表列。字段可以是用于结构化数据（例如数字、字符串）的标量字段，也可以是用于嵌入向量的向量字段。</p>
 <h2 id="Filter" class="common-anchor-header">过滤<button data-href="#Filter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,7 +273,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>过滤搜索将标量过滤器应用于向量搜索，使您能够根据特定条件优化搜索结果。有关更多信息，请参阅<a href="/docs/zh/single-vector-search.md#Filtered-search">“过滤搜索”</a>。</p>
+    </button></h2><p>过滤搜索将标量过滤器应用于向量搜索，使您能够根据特定条件优化搜索结果。有关更多信息，请参阅<a href="/docs/zh/filtered-search.md#Filtered-Search">“过滤搜索”</a>。</p>
 <h2 id="Hybrid-search" class="common-anchor-header">混合搜索<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -289,7 +289,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>自 Milvus 2.4.0 起，<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">混合搜索（Hybrid Search）</a>作为一种混合搜索 API 正式推出。您可以搜索多个向量字段并将其融合。对于结合了标量字段过滤的向量搜索，称为“过滤搜索”。有关更多信息，请参阅<a href="/docs/zh/multi-vector-search.md">混合搜索</a>。</p>
+    </button></h2><p>自 Milvus 2.4.0 起<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">，混合搜索（Hybrid Search）</a>作为一种混合搜索 API 正式推出。您可以搜索多个向量字段并将其融合。对于结合了标量字段过滤的向量搜索，通常称为“过滤搜索”。有关更多信息，请参阅《<a href="/docs/zh/multi-vector-search.md">混合搜索</a>》。</p>
 <h2 id="Index" class="common-anchor-header">索引<button data-href="#Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -305,7 +305,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>向量索引是从原始数据衍生而来的重组数据结构，可大幅加速向量相似度搜索过程。Milvus 支持面向向量字段和标量字段的多种索引类型。有关更多信息，请参阅《<a href="https://milvus.io/docs/index.md">向量索引类型</a>》。</p>
+    </button></h2><p>向量索引是从原始数据衍生而来的重组数据结构，可大幅加速向量相似度搜索过程。Milvus 支持多种适用于向量字段和标量字段的索引类型。有关更多信息，请参阅《<a href="https://milvus.io/docs/index.md">向量索引类型</a>》。</p>
 <h2 id="Kafka-Milvus-Connector" class="common-anchor-header">Kafka-Milvus 连接器<button data-href="#Kafka-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -337,7 +337,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a>是 Milvus 的核心向量执行引擎，集成了多个向量相似度搜索库，包括 Faiss、Hnswlib 和 Annoy。 Knowhere 还专为支持异构计算而设计。它能够控制在何种硬件（CPU 或 GPU）上执行索引构建和搜索请求。这也正是 Knowhere 名称的由来——它“知道”该在何处执行操作。</p>
+    </button></h2><p><a href="https://milvus.io/docs/knowhere.md#Knowhere">Knowhere</a>是 Milvus 的核心向量执行引擎，集成了多个向量相似度搜索库，包括 Faiss、Hnswlib 和 Annoy。 Knowhere 还专为支持异构计算而设计。它能够控制在何种硬件（CPU 或 GPU）上执行索引构建和搜索请求。正因如此，Knowhere 得名——它“知道”该在何处执行操作。</p>
 <!-- ## Log broker
 <p>The <a href="https://milvus.io/docs/four_layers.md#Log-broker">log broker</a> is a publish-subscribe system that supports playback. It is responsible for streaming data persistence, execution of reliable asynchronous queries, event notification, and return of query results. It also ensures integrity of the incremental data when the worker nodes recover from system breakdown. --></p>
 <h2 id="Log-snapshot" class="common-anchor-header">日志快照<button data-href="#Log-snapshot" class="anchor-icon" translate="no">
@@ -375,7 +375,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>相似度度量类型用于衡量向量之间的相似性。目前，Milvus 支持欧几里得距离（L2）、内积（IP）、余弦相似度（COSINE）以及二进制度量类型。您可以根据具体场景选择最合适的度量类型。更多信息，请参阅《<a href="https://milvus.io/docs/metric.md">相似度度量》</a>。</p>
+    </button></h2><p>相似度度量类型用于衡量向量之间的相似性。目前，Milvus 支持欧几里得距离（L2）、内积（IP）、余弦相似度（COSINE）以及二进制度量类型。您可以根据具体场景选择最合适的度量类型。有关更多信息，请参阅《<a href="https://milvus.io/docs/metric.md">相似度度量》</a>。</p>
 <h2 id="MemoryBuffer" class="common-anchor-header">MemoryBuffer<button data-href="#MemoryBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,7 +407,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>内存映射文件通过将文件内容直接映射到内存中，实现高效的数据处理。当内存受限且无法加载全部数据时，此功能尤为有用。该技术可在一定程度上提升数据容量并维持性能。但是，如果数据量远超内存容量，搜索和查询速度可能会显著下降。 有关更多信息，请参阅《<a href="https://milvus.io/docs/mmap.md">支持 MMap 的数据存储</a>》。</p>
+    </button></h2><p>内存映射文件通过将文件内容直接映射到内存中，实现高效的数据处理。当内存受限且无法加载全部数据时，此方法尤为有用。该技术可在一定程度上提升数据容量并保持性能。但是，如果数据量远超内存容量，搜索和查询速度可能会显著下降。 有关更多信息，请参阅《<a href="https://milvus.io/docs/mmap.md">支持 MMap 的数据存储</a>》。</p>
 <h2 id="Milvus-Backup" class="common-anchor-header">Milvus 备份<button data-href="#Milvus-Backup" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -423,7 +423,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/milvus_backup_overview.md#Milvus-Backup">Milvus Backup</a>是一款用于创建数据副本的工具，可在发生数据丢失事件后用于恢复原始数据。</p>
+    </button></h2><p><a href="https://milvus.io/docs/milvus_backup_overview.md#Milvus-Backup">Milvus 备份</a>是一款用于创建数据副本的工具，可在发生数据丢失事件后用于恢复原始数据。</p>
 <h2 id="Milvus-CDC" class="common-anchor-header">Milvus CDC<button data-href="#Milvus-CDC" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -503,7 +503,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus<a href="https://milvus.io/docs/install_standalone-docker.md">Standalone 的独立部署模式下</a>，所有操作（包括数据插入、索引构建和向量相似度搜索）均在一个单一进程中完成。</p>
+    </button></h2><p>在 Milvus<a href="https://milvus.io/docs/install_standalone-docker.md">Standalone 的独立部署中</a>，所有操作（包括数据插入、索引构建和向量相似度搜索）均在一个单一进程中完成。</p>
 <h2 id="Multi-Vector" class="common-anchor-header">多向量<button data-href="#Multi-Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -567,7 +567,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PChannel 代表物理通道。每个 PChannel 对应一个由 Woodpecker 管理的 WAL 流。默认情况下，在启动 Milvus 集群时，系统会分配一组 PChannel 来存储记录数据插入、删除和更新的日志。有关更多信息，请参阅<a href="/docs/zh/streaming_service.md">“流式服务”</a>。</p>
+    </button></h2><p>PChannel 代表物理通道。每个 PChannel 对应一个由 Woodpecker 管理的 WAL 流。默认情况下，在 Milvus 集群启动时，会分配一组 PChannel 来存储记录数据插入、删除和更新的日志。有关更多信息，请参阅<a href="/docs/zh/streaming_service.md">“流式服务”</a>。</p>
 <h2 id="PyMilvus" class="common-anchor-header">PyMilvus<button data-href="#PyMilvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,7 +599,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/query.md">查询（Query）</a>是一种 API，它使用指定的布尔表达式作为过滤条件来执行标量过滤。有关更多信息，请参阅<a href="https://milvus.io/docs/get-and-scalar-query.md#Use-Basic-Operators">“获取与标量查询”</a>。</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Vector/query.md">Query</a>是一个 API，用于根据指定的布尔表达式作为过滤条件执行标量过滤。有关更多信息，请参阅<a href="https://milvus.io/docs/get-and-scalar-query.md#Use-Basic-Operators">“Get &amp; 标量查询”</a>。</p>
 <h2 id="QuorumBuffer" class="common-anchor-header">QuorumBuffer<button data-href="#QuorumBuffer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -615,7 +615,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>QuorumBuffer 是 Woodpecker 的一种部署模式，专为对延迟敏感、需要同时具备实时响应能力和强容错能力的高频读写工作负载而设计。它作为高速写入缓冲区运行，采用三副本多数投票写入机制，确保强一致性和高可用性。更多信息请参阅《<a href="/docs/zh/woodpecker_architecture.md">Woodpecker 架构</a>》。</p>
+    </button></h2><p>QuorumBuffer 是 Woodpecker 的一种部署模式，专为对延迟敏感、且需要同时具备实时响应能力和强容错性的高频读写工作负载而设计。它作为高速写入缓冲区运行，采用三副本多数投票写入机制，确保强一致性和高可用性。更多信息请参阅《<a href="/docs/zh/woodpecker_architecture.md">Woodpecker 架构</a>》。</p>
 <h2 id="Range-search" class="common-anchor-header">范围搜索<button data-href="#Range-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>范围搜索允许您查找位于搜索向量指定距离范围内的向量。有关更多信息，请参阅<a href="https://milvus.io/docs/single-vector-search.md#Range-search">范围搜索</a>。</p>
+    </button></h2><p>范围搜索允许您查找位于搜索向量指定距离范围内的向量。有关更多信息，请参阅<a href="https://milvus.io/docs/range-search.md#Range-Search">范围搜索</a>。</p>
 <h2 id="Schema" class="common-anchor-header">Schema<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -679,8 +679,8 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>分段是自动创建的数据文件，用于存储插入的数据。一个 Collection 可能包含多个分段，每个分段可容纳大量实体。在向量相似度搜索过程中，Milvus 会检查每个分段以生成搜索结果。</p>
-<p>分段分为两种类型：增长型和封存型。增长型分段会持续收集新数据，直到达到特定阈值或时间限制，之后便会转为封存型。一旦封存，分段将不再接受新数据，并被转移到对象存储中。 与此同时，新数据将被路由到一个新的增长型分段中。从增长型分段转换为密封型分段，是由达到预定义的实体限制或超过增长状态的最大允许持续时间所触发的。有关更多信息，请参阅《<a href="https://milvus.io/docs/replica.md#Design-Details">设计细节》</a>。</p>
+    </button></h2><p>分段是自动生成的数据文件，用于存储插入的数据。一个 Collection 可能包含多个分段，每个分段可容纳大量实体。在向量相似度搜索过程中，Milvus 会检查每个分段以生成搜索结果。</p>
+<p>分段分为两种类型：增长型和封存型。增长型分段会持续收集新数据，直到达到特定阈值或时间限制，之后便会转为封存型。一旦封存，分段将不再接受新数据，并被转移到对象存储中。 与此同时，新数据将被路由到一个新的增长型分段中。从增长型分段过渡到密封型分段，是由达到预定义的实体限制或超过增长状态的最大允许持续时间触发的。有关更多信息，请参阅《<a href="https://milvus.io/docs/replica.md#Design-Details">设计细节》</a>。</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Spark-Milvus 连接器<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -729,7 +729,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>稀疏向量使用向量 Embeddings 来表示单词或短语，其中大多数元素为零，仅有一个非零元素表示特定单词的存在。诸如 SPLADEv2 之类的稀疏向量模型在域外知识搜索、关键词感知和可解释性方面优于稠密模型。 有关更多信息，请参阅《<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">稀疏向量》</a>。</p>
+    </button></h2><p>稀疏向量使用向量Embeddings来表示单词或短语，其中大多数元素为零，仅有一个非零元素表示特定单词的存在。稀疏向量模型（如 SPLADEv2）在域外知识搜索、关键词感知和可解释性方面优于稠密模型。 有关更多信息，请参阅《<a href="https://milvus.io/docs/sparse_vector.md#Sparse-Vector">稀疏向量》</a>。</p>
 <h2 id="Streaming-Service" class="common-anchor-header">流式服务<button data-href="#Streaming-Service" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -745,7 +745,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>流式服务是 Milvus 内部流式系统模块的一个概念，它基于写前日志（WAL）构建，以支持各种与流式处理相关的功能。这些功能包括流式数据摄取/订阅、集群状态的故障恢复、流式数据转换为历史数据，以及对不断增长的数据进行查询。 该服务由流式协调器、流式节点集群和流式客户端组件构成。更多信息，请参阅《<a href="/docs/zh/streaming_service.md">流式服务</a>》。</p>
+    </button></h2><p>流式服务是 Milvus 内部流式系统模块的一个概念，它基于写前日志（WAL）构建，以支持各种与流式处理相关的功能。这些功能包括流式数据摄取/订阅、集群状态的故障恢复、将流式数据转换为历史数据，以及对不断增长的数据进行查询。 该服务由流式协调器、流式节点集群和流式客户端组件构成。更多信息，请参阅《<a href="/docs/zh/streaming_service.md">流式服务</a>》。</p>
 <h2 id="Unstructured-data" class="common-anchor-header">非结构化数据<button data-href="#Unstructured-data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>嵌入向量是对非结构化数据（如电子邮件、物联网传感器数据、Instagram 照片、蛋白质结构等）的特征抽象。从数学角度讲，嵌入向量是一个由浮点数或二进制数组成的数组。 现代嵌入技术用于将非结构化数据转换为嵌入向量。自 2.4.0 版本起，Milvus 同时支持稠密向量和稀疏向量。</p>
+    </button></h2><p>嵌入向量是对非结构化数据（如电子邮件、物联网传感器数据、Instagram 照片、蛋白质结构等）的特征抽象。从数学角度讲，嵌入向量是一组浮点数或二进制数组成的数组。 现代嵌入技术用于将非结构化数据转换为嵌入向量。自 2.4.0 版本起，Milvus 同时支持稠密向量和稀疏向量。</p>
 <h2 id="WAL-Storage" class="common-anchor-header">WAL 存储<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -841,4 +841,4 @@ title: 术语
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://zilliz.com/">Zilliz Cloud</a> 上的全托管 Milvus 服务，具备更多企业级功能和高度优化的性能。</p>
+    </button></h2><p><a href="https://zilliz.com/">Zilliz Cloud</a> 上的全托管 Milvus，具备更多企业级功能和高度优化的性能。</p>

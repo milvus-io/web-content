@@ -2,9 +2,9 @@
 id: configure_proxy.md
 related_key: configure
 group: system_configuration.md
-summary: 學習如何設定 Milvus 的代理。
+summary: 瞭解如何為 Milvus 設定代理伺服器。
 ---
-<h1 id="proxy-related-Configurations" class="common-anchor-header">代理相關組態<button data-href="#proxy-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="proxy-related-Configurations" class="common-anchor-header">與代理伺服器相關的設定<button data-href="#proxy-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: 學習如何設定 Milvus 的代理。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>proxy 的相關設定，用來驗證用戶端的請求，並減少傳回的結果。</p>
+    </button></h1><p>與代理伺服器相關的設定，用於驗證客戶端請求並篩選回傳的結果。</p>
 <h2 id="proxytimeTickInterval" class="common-anchor-header"><code translate="no">proxy.timeTickInterval</code><button data-href="#proxytimeTickInterval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理同步時間刻度的間隔，單位：毫秒。      </td>
+      <td>        代理伺服器同步時間標記的間隔，單位：毫秒。      </td>
       <td>200</td>
     </tr>
   </tbody>
@@ -73,7 +73,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        毫秒，進行元件健康檢查的間隔      </td>
+      <td>        毫秒，執行元件健康檢查的間隔時間      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -102,7 +102,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        當產生訊息時，proxy 的 timeTick 訊息串流可以緩衝的最大訊息數。      </td>
+      <td>        在產生訊息時，代理伺服器的 timeTick 訊息流中可緩衝的訊息最大數量。      </td>
       <td>512</td>
     </tr>
   </tbody>
@@ -131,7 +131,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        可在 Milvus 中建立的名稱或別名的最大長度，包括集合名稱、集合別名、分割區名稱和欄位名稱。      </td>
+      <td>        在 Milvus 中可建立的名稱或別名之最大長度，包括集合名稱、集合別名、分區名稱及欄位名稱。      </td>
       <td>255</td>
     </tr>
   </tbody>
@@ -160,7 +160,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        在集合中建立欄位時，可建立的最大欄位數。強烈建議設定 maxFieldNum &gt;=64。      </td>
+      <td>        在建立集合時，可建立的欄位最大數量。強烈不建議將 maxFieldNum 設定為 &gt;= 64。      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -189,7 +189,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        可在集合中指定的向量欄位最大數目。值範圍：[1, 10].      </td>
+      <td>        在集合中可指定的向量欄位最大數量。數值範圍：[1, 10]。      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -218,7 +218,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        在集合中建立分片時，可建立的最大分片數。      </td>
+      <td>        在集合中建立時，可建立的分片最大數量。      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -247,7 +247,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        在集合中建立時，向量的最大尺寸數。      </td>
+      <td>        在集合中建立向量時，該向量可擁有的維度最大數量。      </td>
       <td>32768</td>
     </tr>
   </tbody>
@@ -277,9 +277,9 @@ summary: 學習如何設定 Milvus 的代理。
   <tbody>
     <tr>
       <td>
-        <li>是否產生吟唱日誌。</li>      
-        <li>請在內嵌的 Milvus 中調整：false</li>      </td>
-      <td>真</td>
+        <li>是否產生 gin 日誌。\n</li>      
+        <li>請在嵌入式 Milvus 中進行調整：false</li>      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -307,7 +307,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        跳過 gin 日誌的 URL 路徑      </td>
+      <td>        跳過 gin 日誌的網址路徑      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -336,7 +336,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理任務佇列中的最大任務數。      </td>
+      <td>        代理伺服器任務佇列中的最大任務數。      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -365,7 +365,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理 DDL 的同時執行數。      </td>
+      <td>        代理伺服器上 DDL 的並行執行數量。      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -394,7 +394,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理伺服器中 DCL 的同時執行數。      </td>
+      <td>        代理伺服器上 DCL 的並行執行數。      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -423,8 +423,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理是否必須使用收集的分割區金鑰的開關      </td>
-      <td>假</td>
+      <td>        用於指定代理是否必須對該集合使用分區鍵的開關      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -452,7 +452,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        是否啟用存取記錄功能。      </td>
+      <td>        是否啟用存取日誌功能。      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -481,8 +481,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        是否上傳本機存取日誌檔案到 MinIO。此參數可在 proxy.accessLog.filename 不為空時指定。      </td>
-      <td>假</td>
+      <td>        是否將本機存取日誌檔案上傳至 MinIO。當 proxy.accessLog.filename 非空時，可指定此參數。      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -510,7 +510,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        儲存存取記錄檔案的本機資料夾路徑。此參數可在 proxy.accessLog.filename 不為空時指定。      </td>
+      <td>        存儲存取日誌檔案的本地資料夾路徑。當 proxy.accessLog.filename 不為空時，可指定此參數。      </td>
       <td>/tmp/milvus_access</td>
     </tr>
   </tbody>
@@ -539,7 +539,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        存取記錄檔案的名稱。如果將此參數留空，存取日誌會列印到 stdout。      </td>
+      <td>        存取日誌檔案的名稱。若將此參數留空，存取日誌將輸出至 stdout。      </td>
       <td></td>
     </tr>
   </tbody>
@@ -568,7 +568,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        單一存取記錄檔允許的最大大小。如果日誌檔案大小達到此限制，就會啟動輪替程序。此程序會封鎖目前的存取記錄檔，建立新的記錄檔，並清除原始記錄檔的內容。單位：MB。      </td>
+      <td>        單一存取日誌檔案的最大允許大小。若日誌檔案大小達到此限制，將觸發輪替程序。此程序會封存當前的存取日誌檔案、建立新的日誌檔案，並清除原始日誌檔案的內容。單位：MB。      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -597,7 +597,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        允許輪換單一存取記錄檔的最大時間間隔。達到指定的時間間隔時，會觸發輪換程序，建立新的存取記錄檔，並封存先前的存取記錄檔。單位：秒      </td>
+      <td>        單一存取日誌檔案允許的輪替最大時間間隔。當達到指定時間間隔時，將觸發輪替程序，進而建立新的存取日誌檔案並封存前一個檔案。單位：秒      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -626,7 +626,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        上傳存取記錄檔案的物件儲存路徑。      </td>
+      <td>        上傳存取日誌檔案的物件儲存路徑。      </td>
       <td>access_log/</td>
     </tr>
   </tbody>
@@ -655,7 +655,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        允許上傳存取記錄檔的時間間隔。如果日誌檔案的上傳時間超過此時間間隔，檔案會被刪除。將值設定為 0 會停用此功能。      </td>
+      <td>        上傳存取日誌檔案所允許的時間間隔。若日誌檔案的上傳時間超過此間隔，該檔案將會被刪除。將此值設定為 0 可停用此功能。      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -684,7 +684,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        寫入快取記憶體的記錄大小，位元組。(如果大小為 0，則關閉寫快取記憶體)      </td>
+      <td>        寫入快取的日誌大小，單位為位元組。（若大小為 0，則關閉寫入快取）      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -713,7 +713,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        自動沖洗寫入快取記憶體的時間間隔，以秒為單位。(若間隔為 0 則關閉自動刷新)      </td>
+      <td>        自動沖洗寫入快取的時間間隔，單位為秒。（若間隔為 0，則關閉自動沖洗）      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -742,7 +742,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        連線管理員掃描非動態用戶端資訊的時間間隔 (秒)     </td>
+      <td>        連線管理員掃描非活躍客戶端資訊的間隔時間（以秒為單位）      </td>
       <td>120</td>
     </tr>
   </tbody>
@@ -771,7 +771,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        非作用中用戶端資訊 TTL 持續時間 (秒)     </td>
+      <td>        非活躍客戶端資訊的 TTL 持續時間（以秒為單位）      </td>
       <td>86400</td>
     </tr>
   </tbody>
@@ -800,7 +800,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理應管理的最大用戶端資訊數，避免用戶端資訊過多      </td>
+      <td>        代理伺服器應管理的客戶端資訊最大數量，以避免客戶端資訊過多      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -829,7 +829,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        強制停止節點而不優先停止      </td>
+      <td>        秒。強制停止節點，不進行平穩關機      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -858,8 +858,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        執行時間超過 `slowQuerySpanInSeconds` 的查詢會被視為慢速，以秒為單位。      </td>
-      <td>5</td>
+      <td>        用於偵測慢查詢的閾值（單位：秒）。針對 Search/HybridSearch 請求，該時間會除以 nq，以獲得更精確的每筆查詢測量結果。此設定會觸發慢查詢日誌、WebUI 顯示及相關指標。      </td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
@@ -887,7 +887,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        shardleader (querynode) 用戶端池的大小      </td>
+      <td>        分片領導者（查詢節點）的客戶端池大小      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -916,8 +916,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        是否啟用 http 伺服器      </td>
-      <td>真</td>
+      <td>        是否啟用 HTTP 伺服器      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -945,8 +945,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        是否啟用 http 伺服器除錯模式      </td>
-      <td>假</td>
+      <td>        是否啟用 HTTP 伺服器除錯模式      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -974,7 +974,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        高階穩定 api   </td>
+      <td>        高階 RESTful API      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1003,8 +1003,8 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        高階穩定 api，http 用戶端是否可以處理 int64     </td>
-      <td>真</td>
+      <td>        高階 RESTful API，HTTP 客戶端是否能處理 int64      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -1032,7 +1032,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        是否在 metrics 連接埠上啟用 pprof 中介軟體      </td>
+      <td>        是否在指標埠上啟用 pprof 中介軟體      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1061,7 +1061,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理的 TCP/IP 位址。如果未指定，則使用第一個可單點傳送的位址。      </td>
+      <td>        代理伺服器的 TCP/IP 位址。若未指定，則使用第一個可進行單播的位址      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1090,7 +1090,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理的 TCP 埠   </td>
+      <td>        代理伺服器的 TCP 埠號      </td>
       <td>19530</td>
     </tr>
   </tbody>
@@ -1119,7 +1119,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理可傳送的每個 RPC 請求的最大大小，單位：位元組      </td>
+      <td>        代理伺服器可傳送的每個 RPC 請求的最大大小，單位：位元組      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1177,7 +1177,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理上的用戶端可以傳送的每個 RPC 請求的最大大小，單位：位元組      </td>
+      <td>        代理伺服器上的客戶端可傳送的每個 RPC 請求的最大大小，單位：位元組      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1206,7 +1206,7 @@ summary: 學習如何設定 Milvus 的代理。
   </thead>
   <tbody>
     <tr>
-      <td>        代理用戶端可以接收的每個 RPC 請求的最大大小，單位：位元組      </td>
+      <td>        代理伺服器上的客戶端可接收的每個 RPC 請求的最大大小，單位：位元組      </td>
       <td>67108864</td>
     </tr>
   </tbody>

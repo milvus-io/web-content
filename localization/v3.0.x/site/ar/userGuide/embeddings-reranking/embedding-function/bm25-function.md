@@ -3,9 +3,10 @@ id: bm25-function.md
 title: وظيفة BM25
 summary: >-
   تتيح وظيفة BM25 إمكانية البحث عن النص الكامل من خلال تحويل النص الخام إلى
-  متجهات متفرقة وتقييم المستندات بناءً على مدى صلتها المعجمية. وتطبق هذه الوظيفة
-  مطابقةً قائمةً بالمصطلحات وترجيحًا يراعي التكرار لدعم الاسترجاع الفعال
-  للمستندات النصية التي تتطابق بشكل وثيق مع مصطلحات الاستعلام.
+  متجهات متفرقة وتقييم المستندات بناءً على مدى صلتها المعجمية. وتستخدم هذه
+  الوظيفة المطابقة القائمة على المصطلحات والترجيح الذي يأخذ التكرار في الاعتبار
+  لدعم الاسترجاع الفعال للمستندات النصية التي تتطابق بشكل وثيق مع مصطلحات
+  الاستعلام.
 ---
 <h1 id="BM25-Function" class="common-anchor-header">وظيفة BM25<button data-href="#BM25-Function" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,7 +23,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>تتيح <strong>وظيفة BM25</strong> إمكانية <a href="/docs/ar/full-text-search.md">البحث عن النص الكامل</a> من خلال تحويل النص الخام إلى <strong>متجهات متفرقة</strong> وتقييم المستندات بناءً على الصلة المعجمية. وتطبق هذه الوظيفة مطابقةً قائمةً على المصطلحات وترجيحًا يراعي التكرار لدعم الاسترجاع الفعال للمستندات النصية التي تتطابق بشكل وثيق مع مصطلحات الاستعلام.</p>
+    </button></h1><p>تتيح <strong>وظيفة BM25</strong> <a href="/docs/ar/full-text-search.md">إمكانية البحث عن النص الكامل</a> من خلال تحويل النص الخام إلى <strong>متجهات متفرقة</strong> وتقييم المستندات بناءً على الصلة المعجمية. وتطبق هذه الوظيفة مطابقةً قائمةً على المصطلحات وترجيحًا يراعي التكرار لدعم الاسترجاع الفعال للمستندات النصية التي تتطابق بشكل وثيق مع مصطلحات الاستعلام.</p>
 <p>باعتبارها وظيفة نصية محلية، تعمل وظيفة BM25 داخل Milvus ولا تتطلب استدلال النموذج أو عمليات تكامل خارجية. وهي توفر آلية استرجاع حتمية وشفافة لسيناريوهات البحث النصي.</p>
 <h2 id="How-BM25-works" class="common-anchor-header">كيف تعمل BM25<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -40,7 +41,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>خوارزمية <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a> هي خوارزمية لتقييم الصلة استنادًا إلى المصطلحات تُستخدم على نطاق واسع في استرجاع النص الكامل. في Milvus، يتم تنفيذ BM25 كمسار استرجاع متفرق يحول النص إلى تمثيلات مرجحة بالمصطلحات ويسترجع أفضل <em>K</em> مستندات باستخدام فهارس متفرقة موزعة.</p>
-<p>يتكون سير العمل الإجمالي من مسارين متماثلين: <strong>استيعاب المستندات</strong> <strong>ومعالجة نص الاستعلام</strong>، اللذين يشتركان في نفس منطق تحليل النص.</p>
+<p>يتكون سير العمل العام من مسارين متماثلين: <strong>استيعاب المستندات</strong> <strong>ومعالجة نص الاستعلام،</strong> اللذين يشتركان في نفس منطق تحليل النص.</p>
 <h3 id="Document-ingestion-From-text-to-sparse-representation" class="common-anchor-header">استيعاب المستندات: من النص إلى التمثيل المتفرق<button data-href="#Document-ingestion-From-text-to-sparse-representation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -72,12 +73,12 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>في الوقت نفسه، يقوم Milvus بتحديث الإحصائيات على مستوى المجموعة النصية، بما في ذلك:</p>
 <ul>
-<li><p>تكرار المصطلح في الوثيقة (DF)</p></li>
+<li><p>تكرار المصطلح في المستند (DF)</p></li>
 <li><p>متوسط طول الوثيقة</p></li>
 <li><p>قوائم النشر التي تربط كل مصطلح بالوثائق التي تحتوي عليه</p></li>
 </ul>
 <p>يتم إدراج تمثيل TF للوثيقة في <strong>التضمينات المتفرقة</strong>، حيث يتم تقسيم نشر المصطلحات عبر العقد من أجل استرجاع قابل للتوسع.</p>
-<h3 id="Query-text-process-Apply-IDF-weighting" class="common-anchor-header">عملية معالجة نص الاستعلام: تطبيق ترجيح IDF<button data-href="#Query-text-process-Apply-IDF-weighting" class="anchor-icon" translate="no">
+<h3 id="Query-text-process-Apply-IDF-weighting" class="common-anchor-header">عملية نص الاستعلام: تطبيق ترجيح IDF<button data-href="#Query-text-process-Apply-IDF-weighting" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -99,7 +100,7 @@ summary: >-
 <p>يمكن تحليله إلى:</p>
 <pre><code translate="no" class="language-plaintext">[&quot;who&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>بالنسبة لكل مصطلح في الاستعلام، يبحث Milvus عن <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">تردد الوثيقة العكسي</a> (IDF) الخاص به من إحصائيات المجموعة النصية. يعكس IDF مدى إفادة المصطلح عبر مجموعة البيانات بأكملها: حيث تحصل المصطلحات الأقل شيوعًا على أوزان أعلى، بينما تحصل المصطلحات الشائعة على أوزان أقل.</p>
+<p>بالنسبة لكل مصطلح في الاستعلام، يبحث Milvus عن <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">تكراره العكسي في الوثيقة</a> (IDF) من إحصائيات المجموعة النصية. يعكس IDF مدى إفادة المصطلح عبر مجموعة البيانات بأكملها: حيث تحصل المصطلحات النادرة على أوزان أعلى، بينما تحصل المصطلحات الشائعة على أوزان أقل.</p>
 <p>من الناحية النظرية، ينتج عن ذلك مجموعة من مصطلحات الاستعلام المرجحة بـ IDF، مثل:</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;who&quot;: 0.1,
@@ -124,7 +125,7 @@ summary: >-
       </svg>
     </button></h3><p>يقوم BM25 بترتيب الوثائق عن طريق حساب درجة الصلة بناءً على مصطلحات الاستعلام المتطابقة. يتم إجراء التقييم على <strong>مستوى المصطلح</strong> ويتم تجميعه على <strong>مستوى الوثيقة</strong>.</p>
 <p><strong>التقييم على مستوى المصطلح</strong></p>
-<p>لكل مصطلح استعلام يظهر في وثيقة ما، يحسب BM25 درجة على مستوى المصطلح:</p>
+<p>لكل مصطلح استعلام يظهر في وثيقة، يحسب BM25 درجة على مستوى المصطلح:</p>
 <pre><code translate="no" class="language-plaintext">term_score =
   IDF(term) ×
   TF_boost(term, document, k1) ×
@@ -132,12 +133,12 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>حيث:</p>
 <ul>
-<li><p><strong>IDF(المصطلح)</strong> يعكس مدى ندرة المصطلح في المجموعة</p></li>
-<li><p><strong>TF_boost(…, k1)</strong> يزداد مع تكرار المصطلح ولكنه يصل إلى حد أقصى مع زيادة التكرار</p></li>
+<li><p>يعكس<strong>IDF(المصطلح)</strong> مدى ندرة المصطلح في المجموعة</p></li>
+<li><p><strong>TF_boost(…, k1)</strong> يزداد مع تكرار المصطلح ولكنه يصل إلى حد التشبع مع زيادة التكرار</p></li>
 <li><p><strong>length_normalization(…, b)</strong> يضبط التقييم بناءً على طول الوثيقة</p></li>
 </ul>
-<p><strong>التقييم على مستوى المستند واسترجاع أفضل K نتائج</strong></p>
-<p>الدرجة النهائية للوثيقة هي مجموع الدرجات على مستوى المصطلحات لجميع مصطلحات الاستعلام المطابقة:</p>
+<p><strong>التقييم على مستوى الوثيقة واسترجاع أفضل K نتائج</strong></p>
+<p>الدرجة النهائية للوثيقة هي مجموع الدرجات على مستوى المصطلح لجميع مصطلحات الاستعلام المطابقة:</p>
 <pre><code translate="no" class="language-plaintext">document_score =
   sum of term_score over all matched query terms
 <button class="copy-code-btn"></button></code></pre>
@@ -165,7 +166,7 @@ summary: >-
 <p>يجب أن يكون محلل النص مفعلًا في حقل النص. يحدد المحلل كيفية تقطيع النص إلى رموز وتوحيدها قبل أن تحسب وظيفة BM25 مدى الصلة المعجمية.</p>
 <p>بشكل افتراضي، يوفر Milvus محللًا مدمجًا يقوم بتقسيم النص إلى رموز بناءً على المسافات البيضاء وعلامات الترقيم. إذا كان تطبيقك يتطلب سلوكًا مخصصًا لتقسيم النص إلى رموز أو تطبيعه، فيمكنك تعريف محلل مخصص. راجع <a href="/docs/ar/choose-the-right-analyzer-for-your-use-case.md">«اختيار المحلل المناسب لحالة الاستخدام الخاصة بك» للحصول على</a> التفاصيل.</p></li>
 <li><p><strong>متجه متفرق لإخراج BM25</strong></p>
-<p>يجب أن تتضمن مجموعتك حقل « <code translate="no">SPARSE_FLOAT_VECTOR</code> » لتخزين التمثيلات المتفرقة التي تولدها دالة BM25. يُستخدم هذا الحقل للفهرسة والاسترجاع أثناء البحث عن النص الكامل.</p></li>
+<p>يجب أن تتضمن مجموعتك حقلًا من نوع « <code translate="no">SPARSE_FLOAT_VECTOR</code> » لتخزين التمثيلات المتفرقة التي تولدها دالة BM25. يُستخدم هذا الحقل للفهرسة والاسترجاع أثناء البحث عن النص الكامل.</p></li>
 </ul>
 <p>بعد تحديد هذه الاعتبارات على مستوى المخطط، تابع إنشاء المجموعة واستخدام دالة BM25.</p>
 <h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">الخطوة 1: إنشاء مجموعة باستخدام دالة BM25<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
@@ -187,7 +188,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">تحديد حقول المخطط</h4><p>يجب أن يتضمن مخطط المجموعة الخاص بك ثلاثة حقول إلزامية على الأقل:</p>
 <ul>
 <li><p><strong>الحقل الأساسي</strong>: يحدد بشكل فريد كل كيان في المجموعة.</p></li>
-<li><p><strong>حقل النص</strong> (<code translate="no">VARCHAR</code>): يخزن المستندات النصية الأولية. يجب تعيين <code translate="no">enable_analyzer=True</code> حتى يتمكن Milvus من معالجة النص لترتيب الصلة باستخدام BM25. بشكل افتراضي، يستخدم Milvus <a href="/docs/ar/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ar/standard-analyzer.md"> المحلل</a> لتحليل النص. لتكوين محلل مختلف، راجع <a href="/docs/ar/analyzer-overview.md">نظرة عامة</a> على <a href="/docs/ar/analyzer-overview.md">المحلل</a>.</p></li>
+<li><p><strong>حقل النص</strong> (<code translate="no">VARCHAR</code>): يخزن مستندات النص الخام. يجب تعيين <code translate="no">enable_analyzer=True</code> حتى يتمكن Milvus من معالجة النص لترتيب الصلة باستخدام BM25. بشكل افتراضي، يستخدم Milvus <a href="/docs/ar/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ar/standard-analyzer.md"> المحلل</a> لتحليل النص. لتكوين محلل مختلف، راجع <a href="/docs/ar/analyzer-overview.md">نظرة عامة</a> على <a href="/docs/ar/analyzer-overview.md">المحلل</a>.</p></li>
 <li><p><strong>حقل المتجهات المتفرقة</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): يخزن التضمينات المتفرقة التي يتم إنشاؤها تلقائيًا بواسطة دالة BM25.</p></li>
 </ul>
 <div class="multipleCode">
@@ -196,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -346,7 +348,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
         ]
     }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Define-the-BM25-function" class="common-anchor-header">تحديد دالة BM25</h4><p>تقوم دالة BM25 بتحويل النص المقسم إلى رموز إلى متجهات متفرقة تدعم نظام التقييم BM25.</p>
+<h4 id="Define-the-BM25-function" class="common-anchor-header">تحديد دالة BM25</h4><p>تقوم دالة BM25 بتحويل النص المُقسَّم إلى رموز إلى متجهات متفرقة تدعم نظام التقييم BM25.</p>
 <p>قم بتعريف الدالة وإضافتها إلى مخططك:</p>
 <div class="multipleCode">
    <a href="#python">بايثون</a>
@@ -354,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -448,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -534,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -625,7 +630,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بمجرد إنشاء المجموعة باستخدام دالة BM25، يمكنك إدراج نص وإجراء عمليات بحث لغوية استنادًا إلى استعلام نصي.</p>
+<p>بمجرد إنشاء المجموعة باستخدام دالة BM25، يمكنك إدراج نص وإجراء عمليات بحث لغوية بناءً على استعلام نصي.</p>
 <h2 id="Step-2-Insert-text-data-into-the-collection" class="common-anchor-header">الخطوة 2: إدراج البيانات النصية في المجموعة<button data-href="#Step-2-Insert-text-data-into-the-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -648,6 +653,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -758,6 +764,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

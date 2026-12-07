@@ -54,12 +54,10 @@ summary: >-
 <p>A coleção de destino também pode armazenar campos não incluídos no seu esquema predefinido, caso o esquema permita campos dinâmicos. O campo <strong>$meta</strong> é um campo JSON reservado para conter campos dinâmicos e os seus valores em pares chave-valor. No diagrama acima, os campos <strong>dynamic_field_1</strong> e <strong>dynamic_field_2</strong> e os respetivos valores serão guardados como pares chave-valor no campo <strong>$meta</strong>.</p></li>
 </ul>
 <p>O código seguinte mostra como configurar o esquema para a coleção ilustrada no diagrama acima.</p>
-<div class="language-python">
-<p>Para obter mais informações, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> na referência do SDK.</p>
-</div>
-<div class="language-java">
-<p>Para obter mais informações, consulte <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> na referência do SDK.</p>
-</div>
+<ul>
+<li><strong>Python</strong>: Para mais detalhes, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> na referência do SDK.</li>
+<li><strong>Java</strong>: Para mais detalhes, consulte <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> na referência do SDK.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -206,7 +204,7 @@ schema.verify()
             .fieldName(<span class="hljs-string">&quot;sparse_vector&quot;</span>)
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     <span class="hljs-keyword">return</span> schema;
 }
 <button class="copy-code-btn"></button></code></pre>
@@ -225,7 +223,7 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Um campo <a href="/docs/pt/array-of-structs.md">StructArray</a> é representado de forma diferente em cada formato de ficheiro-fonte. O leitor de importação espera uma das seguintes formas:</p>
+    </button></h2><p>Um campo <a href="/docs/pt/array-of-structs.md">StructArray</a> é representado de forma diferente consoante o formato do ficheiro-fonte. O leitor de importação espera uma das seguintes estruturas:</p>
 <table>
 <thead>
 <tr><th>Formato</th><th>Formato do campo StructArray</th></tr>
@@ -233,19 +231,19 @@ schema.verify()
 <tbody>
 <tr><td>JSON, JSONL</td><td>O valor do campo é uma lista de objetos, um por elemento Struct, indexada pelo nome do subcampo: <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>.</td></tr>
 <tr><td>CSV</td><td>A célula contém o mesmo texto JSON que o formato JSON. O <code translate="no">nullkey</code> configurado para a tarefa de importação ou um JSON <code translate="no">null</code> marca um valor StructArray nulo.</td></tr>
-<tr><td>Parquet</td><td>Uma coluna por campo do StructArray com o tipo <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, um elemento filho «struct» por subcampo. Um subcampo escalar é um elemento filho escalar, um subcampo vetorial é uma lista do seu tipo de elemento, como <code translate="no">list&lt;float32&gt;</code>, e um subcampo de matriz (Milvus 3.0.6 e versões posteriores) é um elemento filho <code translate="no">list&lt;T&gt;</code>.</td></tr>
+<tr><td>Parquet</td><td>Uma coluna por campo StructArray com o tipo <code translate="no">list&lt;struct&lt;...&gt;&gt;</code>, um elemento filho «struct» por subcampo. Um subcampo escalar é um elemento filho escalar, um subcampo vetorial é uma lista do seu tipo de elemento, como <code translate="no">list&lt;float32&gt;</code>, e um subcampo de matriz (Milvus 3.0.6 e versões posteriores) é um elemento filho <code translate="no">list&lt;T&gt;</code>.</td></tr>
 <tr><td>NumPy</td><td>Não suportado. Os ficheiros NumPy contêm um ficheiro por campo de nível superior e não têm representação para um campo StructArray. Utilize ficheiros JSON, CSV ou Parquet para coleções que tenham um campo StructArray.</td></tr>
 </tbody>
 </table>
 <p>As seguintes regras aplicam-se aos valores StructArray em todos os formatos suportados:</p>
 <ul>
 <li><p>Utilize nomes de subcampos dentro de cada elemento Struct, e não percursos como <code translate="no">chunks[text]</code>. Colunas planas ou chaves com nomes como <code translate="no">chunks[text]</code> são rejeitadas.</p></li>
-<li><p>Um elemento Struct, por si só, não pode ser nulo, como por exemplo <code translate="no">[null, {...}]</code>. Um valor StructArray completo só pode ser nulo quando o campo StructArray for nulo. Antes do Milvus 3.0.6, cada elemento Struct tinha de fornecer todos os subcampos.</p></li>
+<li><p>Um elemento Struct, por si só, não pode ser nulo, como, por exemplo, <code translate="no">[null, {...}]</code>. Um valor StructArray completo só pode ser nulo quando o campo StructArray for nulo. Antes do Milvus 3.0.6, cada elemento Struct tinha de fornecer todos os subcampos.</p></li>
 <li><p>Chaves ou elementos filhos do Parquet que não sejam subcampos da coleção, incluindo subcampos omitidos, são ignorados.</p></li>
-<li><p>A partir do Milvus 3.0.6, uma chave em falta ou um valor « <code translate="no">null</code> » para um subcampo com elementos nulos é importado como um valor nulo para esse elemento Struct, pelo que os ficheiros criados antes da adição de um subcampo são importados sem o mesmo. Um ` <code translate="no">null</code> ` em qualquer outro local faz com que a importação falhe. Para um subcampo de matriz, ` <code translate="no">null</code> ` é uma matriz interna nula, e ` <code translate="no">null</code> ` dentro da matriz interna é um valor interno nulo quando o subcampo o permite.</p></li>
+<li><p>A partir do Milvus 3.0.6, uma chave em falta ou um valor « <code translate="no">null</code> » para um subcampo com elementos nulos é importado como um valor nulo para esse elemento Struct; assim, os ficheiros criados antes da adição de um subcampo são importados sem ele. Um ` <code translate="no">null</code> ` em qualquer outro local faz com que a importação falhe. Para um subcampo de matriz, ` <code translate="no">null</code> ` é uma matriz interna nula, e ` <code translate="no">null</code> ` dentro da matriz interna é um valor interno nulo quando o subcampo o permite.</p></li>
 <li><p>A partir do Milvus 3.0.6, a importação de binlog, como a restauração de uma cópia de segurança, e a importação a partir de uma fonte de instantâneo são rejeitadas para coleções que tenham subcampos com elementos nulos ou subcampos de matriz escalar.</p></li>
 </ul>
-<p><a href="#Set-up-BulkWriter">O</a> pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> suporta as formas de StructArray acima em todos os formatos suportados, incluindo subcampos com elementos nulos e valores de StructArray nulos. Utilize as mesmas formas de linha nas chamadas <code translate="no">add_row()</code> do gravador.</p>
+<p><a href="#Set-up-BulkWriter">O</a> pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> suporta as formas de StructArray acima em todos os formatos suportados, incluindo subcampos com elementos nulos e valores de StructArray nulos. Utilize as mesmas formas de linha nas chamadas ` <code translate="no">add_row()</code> ` do gravador.</p>
 <p>Para os limites do lado do esquema, consulte <a href="/docs/pt/structarray-limits.md#Import-and-storage-limits">Limites do StructArray</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurar o BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -262,9 +260,9 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>O BulkWriter</strong> é uma ferramenta concebida para converter conjuntos de dados brutos num formato adequado para importação através da API de importação RESTful. Oferece dois tipos de gravadores:</p>
+    </button></h2><p><strong>O BulkWriter</strong> é uma ferramenta concebida para converter conjuntos de dados brutos num formato adequado para importação através da API de importação RESTful. Oferece dois tipos de escritores:</p>
 <ul>
-<li><strong>LocalBulkWriter</strong>: Lê o conjunto de dados designado e transforma-o num formato fácil de utilizar.</li>
+<li><strong>LocalBulkWriter</strong>: Lê o conjunto de dados designado e transforma-o num formato de fácil utilização.</li>
 <li><strong>RemoteBulkWriter</strong>: executa a mesma tarefa que o LocalBulkWriter, mas, além disso, transfere os ficheiros de dados convertidos para um bucket de armazenamento de objetos remoto especificado.</li>
 </ul>
 <p><strong>O</strong><strong>RemoteBulkWriter</strong> difere do <strong>LocalBulkWriter</strong> na medida em que transfere os ficheiros de dados convertidos para um bucket de armazenamento de objetos de destino.</p>
@@ -289,8 +287,8 @@ schema.verify()
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> LocalBulkWriter, BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = LocalBulkWriter(
     schema=schema,
@@ -312,26 +310,11 @@ writer = LocalBulkWriter(
 
 <span class="hljs-type">LocalBulkWriter</span> <span class="hljs-variable">localBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalBulkWriter</span>(localBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
-<div class="language-python">
-<p>Ao criar um <strong>LocalBulkWriter</strong>, deve:</p>
+<p>Ao criar um <strong>LocalBulkWriter</strong>, configure os seguintes parâmetros:</p>
 <ul>
-<li>Referenciar o esquema criado em <code translate="no">schema</code>.</li>
-<li>Definir ` <code translate="no">local_path</code> ` como o diretório de saída.</li>
-<li>Definir ` <code translate="no">file_type</code> ` para o tipo de ficheiro de saída.</li>
-<li>Se o seu conjunto de dados contiver um grande número de registos, recomenda-se que segmente os seus dados, definindo ` <code translate="no">segment_size</code> ` para um valor adequado.</li>
+<li><strong>Python</strong>: Faça referência ao esquema criado em <code translate="no">schema</code>, defina <code translate="no">local_path</code> como o diretório de saída, defina <code translate="no">file_type</code> como o tipo de ficheiro de saída e, opcionalmente, defina <code translate="no">segment_size</code> para segmentar conjuntos de dados de grande dimensão. Para mais detalhes, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> na referência do SDK.</li>
+<li><strong>Java</strong>: Faça referência ao esquema criado em <code translate="no">CollectionSchema()</code>, defina o diretório de saída em <code translate="no">withLocalPath()</code>, defina o tipo de ficheiro de saída em <code translate="no">withFileType()</code> e, opcionalmente, defina <code translate="no">withChunkSize()</code> para segmentar conjuntos de dados de grande dimensão.</li>
 </ul>
-<p>Para obter detalhes sobre as definições dos parâmetros, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> na referência do SDK.</p>
-</div>
-<div class="language-java">
-<p>Ao criar um <strong>LocalBulkWriter</strong>, deve:</p>
-<ul>
-<li>Referenciar o esquema criado em « <code translate="no">CollectionSchema()</code> ».</li>
-<li>Definir o diretório de saída em ` <code translate="no">withLocalPath()</code>`.</li>
-<li>Definir o tipo de ficheiro de saída em ` <code translate="no">withFileType()</code>`.</li>
-<li>Se o seu conjunto de dados contiver um grande número de registos, recomenda-se que segmente os seus dados definindo <code translate="no">withChunkSize()</code> para um valor adequado.</li>
-</ul>
-<p>Para obter detalhes sobre as definições dos parâmetros, consulte LocalBulkWriter na referência do SDK.</p>
-</div>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">Configurar o RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -347,14 +330,14 @@ writer = LocalBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Em vez de gravar os dados acrescentados num ficheiro local, um <strong>RemoteBulkWriter</strong> grava-os num bucket remoto. Por isso, deve configurar um objeto <strong>ConnectParam</strong> antes de criar um <strong>RemoteBulkWriter</strong>.</p>
+    </button></h3><p>Em vez de gravar os dados anexados num ficheiro local, um <strong>RemoteBulkWriter</strong> grava-os num bucket remoto. Por isso, deve configurar um objeto <strong>ConnectParam</strong> antes de criar um <strong>RemoteBulkWriter</strong>.</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> RemoteBulkWriter
-<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 <span class="hljs-comment"># Third-party constants</span>
 ACCESS_KEY=<span class="hljs-string">&quot;minioadmin&quot;</span>
@@ -371,8 +354,8 @@ conn = RemoteBulkWriter.S3ConnectParam(
 )
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -399,14 +382,14 @@ writer = RemoteBulkWriter(
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RemoteBulkWriter</span>(bulkWriterParam);
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>Assim que os parâmetros de ligação estiverem prontos, pode referenciá-los no ` <strong>RemoteBulkWriter</strong> ` da seguinte forma:</p>
+<p>Assim que os parâmetros de ligação estiverem prontos, pode referenciá-los no <strong>RemoteBulkWriter</strong> da seguinte forma:</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -429,12 +412,12 @@ writer = RemoteBulkWriter(
 <span class="hljs-type">RemoteBulkWriter</span> <span class="hljs-variable">remoteBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RemoteBulkWriter</span>(remoteBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
 <div class="language-python">
-<p>Os parâmetros para criar um <strong>RemoteBulkWriter</strong> são praticamente os mesmos que os de um <strong>LocalBulkWriter</strong>, exceto <code translate="no">connect_param</code>. Para mais detalhes sobre as definições dos parâmetros, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/RemoteBulkWriter.md">RemoteBulkWriter</a> e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/S3ConnectParam.md">ConnectParam</a> na referência do SDK.</p>
+<p>Os parâmetros para criar um <strong>RemoteBulkWriter</strong> são praticamente os mesmos que os de um <strong>LocalBulkWriter</strong>, exceto <code translate="no">connect_param</code>. Para obter detalhes sobre as definições dos parâmetros, consulte <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/RemoteBulkWriter.md">RemoteBulkWriter</a> e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/S3ConnectParam.md">ConnectParam</a> na referência do SDK.</p>
 </div>
 <div class="language-java">
-<p>Os parâmetros para criar um <strong>`RemoteBulkWriter`</strong> são praticamente os mesmos que os de um <strong>`LocalBulkWriter`</strong>, exceto ` <code translate="no">StorageConnectParam</code>`. Para mais detalhes sobre as definições dos parâmetros, consulte `RemoteBulkWriter` e `StorageConnectParam` na referência do SDK.</p>
+<p>Os parâmetros para criar um <strong>`RemoteBulkWriter`</strong> são praticamente os mesmos que os de um <strong>`LocalBulkWriter`</strong>, exceto ` <code translate="no">StorageConnectParam</code>`. Para mais detalhes sobre as configurações dos parâmetros, consulte `RemoteBulkWriter` e `StorageConnectParam` na referência do SDK.</p>
 </div>
-<h2 id="Start-writing" class="common-anchor-header">Iniciar a gravação<button data-href="#Start-writing" class="anchor-icon" translate="no">
+<h2 id="Start-writing" class="common-anchor-header">Começar a escrever<button data-href="#Start-writing" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -449,12 +432,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>Um ` <strong>BulkWriter</strong> ` tem dois métodos: ` <code translate="no">append_row()</code> ` adiciona uma linha a partir de um conjunto de dados de origem e ` <code translate="no">commit()</code> ` confirma as linhas adicionadas num ficheiro local ou num bucket remoto.</p>
-</div>
-<div class="language-java">
-<p>Um <strong>BulkWriter</strong> tem dois métodos: <code translate="no">appendRow()</code> adiciona uma linha a partir de um conjunto de dados de origem e <code translate="no">commit()</code> submete as linhas adicionadas a um ficheiro local ou a um bucket remoto.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: Um <strong>`BulkWriter`</strong> disponibiliza ` <code translate="no">append_row()</code> ` para adicionar uma linha a partir de um conjunto de dados de origem e ` <code translate="no">commit()</code> ` para confirmar as linhas adicionadas num ficheiro local ou num bucket remoto.</li>
+<li><strong>Java</strong>: Um <strong>BulkWriter</strong> disponibiliza <code translate="no">appendRow()</code> para adicionar uma linha a partir de um conjunto de dados de origem e <code translate="no">commit()</code> para submeter as linhas adicionadas a um ficheiro local ou a um bucket remoto.</li>
+</ul>
 <p>Para fins de demonstração, o código seguinte acrescenta dados gerados aleatoriamente.</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
@@ -467,7 +448,7 @@ writer = RemoteBulkWriter(
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_str</span>(<span class="hljs-params">length=<span class="hljs-number">5</span></span>):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>.join(random.choices(letters + digits, k=length))
 
 <span class="hljs-comment"># optional input for binary vector:</span>
@@ -656,7 +637,7 @@ writer = RemoteBulkWriter(
     List&lt;List&lt;String&gt;&gt; batchFiles = uploadData();
 }
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-the-results" class="common-anchor-header">Verificar os resultados<button data-href="#Verify-the-results" class="anchor-icon" translate="no">
+<h2 id="Verify-the-result" class="common-anchor-header">Verifique o resultado<button data-href="#Verify-the-result" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -671,12 +652,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>Para verificar os resultados, pode obter o caminho de saída real imprimindo a propriedade ` <code translate="no">batch_files</code> ` do escritor.</p>
-</div>
-<div class="language-java">
-<p>Para verificar os resultados, pode obter o caminho de saída real imprimindo o método ` <code translate="no">getBatchFiles()</code> ` do escritor.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: Obtenha o caminho de saída real imprimindo a propriedade ` <code translate="no">batch_files</code> ` do escritor.</li>
+<li><strong>Java</strong>: Obtenha o caminho de saída real chamando o método ` <code translate="no">getBatchFiles()</code> ` do escritor.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -689,26 +668,26 @@ writer = RemoteBulkWriter(
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// localBulkWriter.getBatchFiles();</span>
 remoteBulkWriter.getBatchFiles();
 
-<span class="hljs-comment">// </span>
+<span class="hljs-comment">//</span>
 
 <span class="hljs-comment">// Close the BulkWriter</span>
 <span class="hljs-keyword">try</span> {
     localBulkWriter.close();
-    remoteBulkWriter.close();            
+    remoteBulkWriter.close();
 } <span class="hljs-keyword">catch</span> (Exception e) {
     <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> handle exception</span>
     e.printStackTrace();
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>O BulkWriter</strong> gera um UUID, cria uma subpasta utilizando o UUID no diretório de saída fornecido e coloca todos os ficheiros gerados nessa subpasta. <a href="https://assets.zilliz.com/bulk_writer.zip">Clique aqui</a> para descarregar os dados de exemplo preparados.</p>
+<p><strong>O `BulkWriter`</strong> gera um UUID, cria uma subpasta utilizando o UUID no diretório de saída fornecido e coloca todos os ficheiros gerados nessa subpasta. <a href="https://assets.zilliz.com/bulk_writer.zip">Clique aqui</a> para descarregar os dados de exemplo preparados.</p>
 <p>As estruturas de pastas possíveis são as seguintes:</p>
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.json 
+│       └── 1.json
 
 <span class="hljs-comment"># Parquet</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.parquet 
+│       └── 1.parquet
 <button class="copy-code-btn"></button></code></pre>

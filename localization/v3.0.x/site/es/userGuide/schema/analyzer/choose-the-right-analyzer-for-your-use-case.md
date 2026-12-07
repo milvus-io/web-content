@@ -37,7 +37,7 @@ summary: Notas
         ></path>
       </svg>
     </button></h2><p>En Milvus, un analizador procesa el texto almacenado en este campo para que sea consultable mediante funciones como <a href="/docs/es/full-text-search.md">la búsqueda de texto completo</a> (BM25), <a href="/docs/es/phrase-match.md">la coincidencia de frases</a> o <a href="/docs/es/keyword-match.md">la coincidencia de texto</a>. Piensa en él como un procesador de texto que transforma tu contenido sin procesar en tokens consultables.</p>
-<p>Un analizador funciona mediante un proceso sencillo de dos etapas:</p>
+<p>Un analizador funciona mediante un sencillo proceso de dos etapas:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/analyzer-workflow.png" alt="Analyzer Workflow" class="doc-image" id="analyzer-workflow" /> 
@@ -45,11 +45,11 @@ summary: Notas
   
  </span></p>
 <ol>
-<li><p><strong>Tokenización (obligatoria):</strong> en esta etapa inicial se aplica un <strong>tokenizador</strong> para dividir una cadena continua de texto en unidades discretas y significativas denominadas «tokens». El método de tokenización puede variar significativamente en función del idioma y del tipo de contenido.</p></li>
+<li><p><strong>Tokenización (obligatoria):</strong> En esta etapa inicial se aplica un <strong>tokenizador</strong> para dividir una cadena continua de texto en unidades discretas y significativas denominadas tokens. El método de tokenización puede variar significativamente en función del idioma y del tipo de contenido.</p></li>
 <li><p><strong>Filtrado de tokens (opcional):</strong> Tras la tokenización, se aplican <strong>filtros</strong> para modificar, eliminar o refinar los tokens. Estas operaciones pueden incluir convertir todos los tokens a minúsculas, eliminar palabras comunes sin significado (como las palabras vacías) o reducir las palabras a su forma raíz (derivación).</p></li>
 </ol>
 <p><strong>Ejemplo</strong>:</p>
-<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot; 
+<pre><code translate="no" class="language-plaintext">Input: &quot;Hello World!&quot;
        1. Tokenization → [&quot;Hello&quot;, &quot;World&quot;, &quot;!&quot;]
        2. Lowercase &amp; Punctuation Filtering → [&quot;hello&quot;, &quot;world&quot;]
 <button class="copy-code-btn"></button></code></pre>
@@ -80,7 +80,7 @@ summary: Notas
    </tr>
    <tr>
      <td><p>Tokenización excesiva</p></td>
-     <td><p>Las consultas de texto que incluyen términos técnicos, identificadores o URL no encuentran documentos relevantes.</p></td>
+     <td><p>Las consultas de texto que contienen términos técnicos, identificadores o URL no encuentran documentos relevantes.</p></td>
      <td><ul><li><p><code translate="no">"user_id"</code> → <code translate="no">['user', 'id']</code></p></li><li><p><code translate="no">"C++"</code> → <code translate="no">['c']</code></p></li></ul></td>
      <td><p><a href="/docs/es/standard-analyzer.md"><code translate="no">standard</code></a> analizador</p></td>
      <td><p>Utiliza un <a href="/docs/es/whitespace-tokenizer.md"><code translate="no">whitespace</code></a> tokenizador; combínalo con un <a href="/docs/es/alphanumonly-filter.md"><code translate="no">alphanumonly</code></a> filtro.</p></td>
@@ -123,7 +123,7 @@ summary: Notas
         ></path>
       </svg>
     </button></h2><p>En muchos casos de uso, no es necesario hacer nada especial. Veamos si este es tu caso.</p>
-<h3 id="Default-behavior-standard-analyzer" class="common-anchor-header">Comportamiento predeterminado: el analizador « <code translate="no">standard</code> »<button data-href="#Default-behavior-standard-analyzer" class="anchor-icon" translate="no">
+<h3 id="Default-behavior-standard-analyzer" class="common-anchor-header">Comportamiento por defecto: el analizador « <code translate="no">standard</code> »<button data-href="#Default-behavior-standard-analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -262,11 +262,11 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
      <td><p><a href="/docs/es/standard-analyzer.md"><code translate="no">standard</code></a></p></td>
      <td><p>La mayoría de los idiomas que utilizan espacios para separar palabras (inglés, francés, alemán, español, etc.)</p></td>
      <td><ul><li><p>Tokenizador: <code translate="no">standard</code></p></li><li><p>Filtros: <code translate="no">lowercase</code></p></li></ul></td>
-     <td><p>Analizador de uso general para el procesamiento inicial del texto. En escenarios monolingües, los analizadores específicos para cada idioma (como <code translate="no">english</code>) ofrecen un mejor rendimiento.</p></td>
+     <td><p>Analizador de uso general para el procesamiento inicial del texto. En casos monolingües, los analizadores específicos para cada idioma (como <code translate="no">english</code>) ofrecen un mejor rendimiento.</p></td>
    </tr>
    <tr>
      <td><p><a href="/docs/es/english-analyzer.md"><code translate="no">english</code></a></p></td>
-     <td><p>Dedicado al inglés, que aplica la derivación y la eliminación de palabras vacías para una mejor correspondencia semántica en inglés</p></td>
+     <td><p>Dedicado al inglés, que aplica la derivación y la eliminación de palabras vacías para una mejor coincidencia semántica en inglés</p></td>
      <td><ul><li><p>Tokenizador: <code translate="no">standard</code></p></li><li><p>Filtros: <code translate="no">lowercase</code>, <code translate="no">stemmer</code>, <code translate="no">stop</code></p></li></ul></td>
      <td><p>Recomendado para contenidos exclusivamente en inglés frente a <code translate="no">standard</code>.</p></td>
    </tr>
@@ -274,7 +274,7 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
      <td><p><a href="/docs/es/chinese-analyzer.md"><code translate="no">chinese</code></a></p></td>
      <td><p>Chino</p></td>
      <td><ul><li><p>Tokenizador: <code translate="no">jieba</code></p></li><li><p>Filtros: <code translate="no">cnalphanumonly</code></p></li></ul></td>
-     <td><p>Actualmente utiliza el diccionario de chino simplificado de forma predeterminada.</p></td>
+     <td><p>Actualmente utiliza por defecto el diccionario de chino simplificado.</p></td>
    </tr>
    <tr>
      <td><p><a href="/docs/es/arabic-analyzer.md"><code translate="no">arabic</code></a></p></td>
@@ -304,7 +304,17 @@ Output: [&#x27;the&#x27;, &#x27;milvus&#x27;, &#x27;vector&#x27;, &#x27;database
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Para utilizar un analizador integrado, basta con especificar su tipo en el campo « <code translate="no">analyzer_params</code> » al definir el esquema del campo.</p>
+    </button></h3><p>Para utilizar un analizador integrado, basta con especificar su tipo en el <code translate="no">analyzer_params</code> al definir el esquema de tu campo.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Using built-in English analyzer</span>
 analyzer_params = {
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>
@@ -319,10 +329,75 @@ schema.add_field(
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>);
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {{<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;english&quot;</span>}};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = { <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;english&quot;</span> };
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Using built-in English analyzer</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;english&quot;</span>
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;type\&quot;:\&quot;english\&quot;}&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Para obtener información detallada sobre su uso, consulta <a href="/docs/es/full-text-search.md">«Búsqueda de texto completo</a>», <a href="/docs/es/keyword-match.md">«Coincidencia de texto</a>» o <a href="/docs/es/phrase-match.md">«Coincidencia de frases</a>».</p>
+<p>Para obtener información detallada sobre su uso, consulta <a href="/docs/es/full-text-search.md">Búsqueda de texto completo</a>, <a href="/docs/es/keyword-match.md">Coincidencia de texto</a> o <a href="/docs/es/phrase-match.md">Coincidencia de frases</a>.</p>
 </div>
-<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">Opción B: Crear un analizador personalizado<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
+<h2 id="Path-B-Create-a-custom-analyzer" class="common-anchor-header">Vía B: Crear un analizador personalizado<button data-href="#Path-B-Create-a-custom-analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -364,7 +439,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/es/standard-tokenizer.md"><code translate="no">standard</code></a></p></td>
-     <td><p>Divide el texto basándose en espacios y signos de puntuación</p></td>
+     <td><p>Divide el texto en función de los espacios y los signos de puntuación</p></td>
      <td><p>Texto general, puntuación variada</p></td>
      <td><ul><li><p>Entrada: <code translate="no">"Hello, world! Visit example.com"</code></p></li><li><p>Salida: <code translate="no">['Hello', 'world', 'Visit', 'example', 'com']</code></p></li></ul></td>
    </tr>
@@ -396,7 +471,7 @@ schema.add_field(
      <td><ul><li><p>Entrada: <code translate="no">"机器学习算法"</code></p></li><li><p>Salida: <code translate="no">["机器", "学习", "算法"]</code></p></li></ul></td>
    </tr>
 </table>
-<h5 id="Thai" class="common-anchor-header">Tailandés</h5><p>Para la mayoría de los textos en tailandés, utiliza el <a href="/docs/es/thai-analyzer.md"><code translate="no">thai</code></a> . Utilice el <a href="/docs/es/thai-tokenizer.md"><code translate="no">thai</code></a> solo cuando necesites crear un flujo de análisis personalizado.</p>
+<h5 id="Thai" class="common-anchor-header">Tailandés</h5><p>Para la mayoría de los textos en tailandés, utiliza el <a href="/docs/es/thai-analyzer.md"><code translate="no">thai</code></a> analizador integrado. Utilice el <a href="/docs/es/thai-tokenizer.md"><code translate="no">thai</code></a> solo cuando necesites crear un flujo de análisis personalizado.</p>
 <table>
    <tr>
      <th><p>Tokenizador</p></th>
@@ -406,7 +481,7 @@ schema.add_field(
    </tr>
    <tr>
      <td><p><a href="/docs/es/thai-tokenizer.md"><code translate="no">thai</code></a></p></td>
-     <td><p>Segmenta el texto tailandés en tokens de palabras y elimina los espacios en blanco y los segmentos que solo contienen signos de puntuación</p></td>
+     <td><p>Segmenta el texto en tailandés en tokens de palabras y elimina los espacios en blanco y los segmentos que solo contienen signos de puntuación</p></td>
      <td><p>Flujos de análisis personalizados para texto en tailandés o mixto (tailandés/inglés)</p></td>
      <td><ul><li><p>Entrada: <code translate="no">"สวัสดี! ทดสอบ, ระบบ Milvus"</code></p></li><li><p>Salida: <code translate="no">['สวัสดี', 'ทดสอบ', 'ระบบ', 'Milvus']</code></p></li></ul></td>
    </tr>
@@ -415,7 +490,7 @@ schema.add_field(
    <tr>
      <th><p>Idioma</p></th>
      <th><p>Tokenizador</p></th>
-     <th><p>Opciones de diccionario</p></th>
+     <th><p>Opciones del diccionario</p></th>
      <th><p>Ideal para</p></th>
      <th><p>Ejemplos</p></th>
    </tr>
@@ -423,7 +498,7 @@ schema.add_field(
      <td><p>Japonés</p></td>
      <td><p><a href="/docs/es/lindera-tokenizer.md"><code translate="no">lindera</code></a></p></td>
      <td><p><a href="https://taku910.github.io/mecab/">ipadic</a> (uso general), <a href="https://github.com/neologd/mecab-ipadic-neologd">ipadic-neologd</a> (términos modernos), <a href="https://clrd.ninjal.ac.jp/unidic/">unidic</a> (académico)</p></td>
-     <td><p>Análisis morfológico con tratamiento de nombres propios</p></td>
+     <td><p>Análisis morfológico con gestión de nombres propios</p></td>
      <td><ul><li><p>Entrada: <code translate="no">"東京都渋谷区"</code></p></li><li><p>Salida: <code translate="no">["東京", "都", "渋谷", "区"]</code></p></li></ul></td>
    </tr>
    <tr>
@@ -520,7 +595,7 @@ schema.add_field(
 <h4 id="Token-filtering" class="common-anchor-header">Filtrado de tokens</h4><p>Controla qué tokens se conservan en función del contenido o la longitud de los caracteres:</p>
 <table>
    <tr>
-     <th><p>Filtrar</p></th>
+     <th><p>Filtro</p></th>
      <th><p>Cómo funciona</p></th>
      <th><p>Cuándo utilizarlo</p></th>
      <th><p>Ejemplos</p></th>
@@ -599,6 +674,16 @@ schema.add_field(
         ></path>
       </svg>
     </button></h3><p>Para crear tu analizador personalizado, debes definir el tokenizador y una lista de filtros en el diccionario « <code translate="no">analyzer_params</code> ». Los filtros se aplican en el orden en que aparecen en la lista.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Example: A custom analyzer for technical content</span>
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
@@ -613,6 +698,85 @@ schema.add_field(
     enable_analyzer=<span class="hljs-literal">True</span>,
 <span class="highlighted-wrapper-line">    analyzer_params=analyzer_params,</span>
 )
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>));
+
+schema.addField(AddFieldReq.builder()
+        .fieldName(<span class="hljs-string">&quot;text&quot;</span>)
+        .dataType(DataType.VarChar)
+        .maxLength(<span class="hljs-number">200</span>)
+        .enableAnalyzer(<span class="hljs-literal">true</span>)
+        .analyzerParams(analyzerParams)
+        .build());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>},
+}
+
+schema.WithField(entity.NewField().
+    WithName(<span class="hljs-string">&quot;text&quot;</span>).
+    WithDataType(entity.FieldTypeVarChar).
+    WithMaxLength(<span class="hljs-number">200</span>).
+    WithEnableAnalyzer(<span class="hljs-literal">true</span>).
+    WithAnalyzerParams(analyzerParams))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>]
+});
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;text&quot;</span>)
+    .<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar)
+    .<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>)
+    .<span class="hljs-title function_ invoke__">enable_analyzer</span>(<span class="hljs-literal">true</span>)
+    .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;whitespace&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>}}
+};
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;text&quot;</span>, milvus::DataType::VARCHAR)
+                     .<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>)
+                     .<span class="hljs-built_in">EnableAnalyzer</span>(<span class="hljs-literal">true</span>)
+                     .<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;whitespace&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span>],
+};
+
+<span class="hljs-keyword">const</span> schema = [
+  {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;text&quot;</span>,
+    <span class="hljs-attr">data_type</span>: <span class="hljs-title class_">DataType</span>.<span class="hljs-property">VarChar</span>,
+    <span class="hljs-attr">max_length</span>: <span class="hljs-number">200</span>,
+    <span class="hljs-attr">enable_analyzer</span>: <span class="hljs-literal">true</span>,
+    analyzer_params,
+  },
+];
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Example: A custom analyzer for technical content</span>
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;whitespace&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;alphanumonly&quot;</span> }
+};
+
+<span class="hljs-comment">// Applying analyzer config to target VARCHAR field in your collection schema</span>
+schema.Fields.Add(FieldSchema.CreateVarchar(<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-number">200</span>, enableAnalyzer: <span class="hljs-literal">true</span>, analyzerParams: analyzerParams));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> textField=<span class="hljs-string">&#x27;{
+  &quot;fieldName&quot;: &quot;text&quot;,
+  &quot;dataType&quot;: &quot;VarChar&quot;,
+  &quot;elementTypeParams&quot;: {
+    &quot;max_length&quot;: 200,
+    &quot;enable_analyzer&quot;: true,
+    &quot;analyzer_params&quot;: &quot;{\&quot;tokenizer\&quot;:\&quot;whitespace\&quot;,\&quot;filter\&quot;:[\&quot;lowercase\&quot;,\&quot;alphanumonly\&quot;]}&quot;
+  }
+}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h3 id="Final-Test-with-runanalyzer" class="common-anchor-header">Final: Prueba con <code translate="no">run_analyzer</code><button data-href="#Final-Test-with-runanalyzer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -629,7 +793,17 @@ schema.add_field(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Valida siempre tu configuración antes de aplicarla a una colección:</p>
+    </button></h3><p>Comprueba siempre tu configuración antes de aplicarla a una colección:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Sample text to analyze</span>
 sample_text = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>
 
@@ -637,9 +811,131 @@ sample_text = <span class="hljs-string">&quot;The Milvus vector database is buil
 result = client.run_analyzer(sample_text, analyzer_params)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, result)
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.common.DataType;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
+<span class="hljs-keyword">import</span> java.util.HashMap;
+<span class="hljs-keyword">import</span> java.util.Map;
+<span class="hljs-keyword">import</span> java.util.Arrays;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
+<span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.RunAnalyzerReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.RunAnalyzerResp;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
+<span class="hljs-keyword">import</span> java.util.List;
+
+<span class="hljs-type">ConnectConfig</span> <span class="hljs-variable">config</span> <span class="hljs-operator">=</span> ConnectConfig.builder().uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>).token(<span class="hljs-string">&quot;root:Milvus&quot;</span>).build();
+<span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(config);
+
+List&lt;String&gt; texts = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+texts.add(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+<span class="hljs-type">RunAnalyzerResp</span> <span class="hljs-variable">resp</span> <span class="hljs-operator">=</span> client.runAnalyzer(RunAnalyzerReq.builder()
+        .texts(texts)
+        .analyzerParams(analyzerParams)
+        .build());
+System.out.println(resp.getResults());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;encoding/json&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+)
+
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+bs, _ := json.Marshal(analyzerParams)
+texts := []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>}
+option := milvusclient.NewRunAnalyzerOption(texts...).
+    WithAnalyzerParamsStr(<span class="hljs-type">string</span>(bs))
+result, err := client.RunAnalyzer(ctx, option)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+}
+
+<span class="hljs-keyword">for</span> _, r := <span class="hljs-keyword">range</span> result {
+    <span class="hljs-keyword">for</span> _, token := <span class="hljs-keyword">range</span> r.Tokens {
+        fmt.Println(<span class="hljs-string">&quot;Analyzer output:&quot;</span>, token.Text)
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+<span class="hljs-keyword">use</span> serde_json::json;
+
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">resp</span> = client.<span class="hljs-title function_ invoke__">run_analyzer</span>(RunAnalyzerRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">texts</span>(<span class="hljs-built_in">vec!</span>[<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>])
+        .<span class="hljs-title function_ invoke__">analyzer_params</span>(analyzer_params)
+        .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, resp.<span class="hljs-title function_ invoke__">results</span>());
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+
+milvus::RunAnalyzerRequest request;
+request.<span class="hljs-built_in">WithAnalyzerParams</span>(analyzer_params);
+request.<span class="hljs-built_in">AddText</span>(<span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>);
+
+milvus::RunAnalyzerResponse response;
+status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, response);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">MilvusClient</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@zilliz/milvus2-sdk-node&quot;</span>;
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>({ <span class="hljs-attr">address</span>: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>, <span class="hljs-attr">token</span>: <span class="hljs-string">&quot;root:Milvus&quot;</span> });
+
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">runAnalyzer</span>({
+  <span class="hljs-attr">text</span>: <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>,
+  analyzer_params,
+});
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(result.<span class="hljs-property">results</span>);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
+<span class="hljs-keyword">using</span> Milvus.Client.V2;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Utility;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Responses.Utility;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+
+MilvusClientV2 client = <span class="hljs-keyword">new</span>(<span class="hljs-keyword">new</span> ConnectConfig
+{
+    Uri = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    Username = <span class="hljs-string">&quot;root&quot;</span>,
+    Password = <span class="hljs-string">&quot;Milvus&quot;</span>
+});
+
+<span class="hljs-comment">// Sample text to analyze</span>
+<span class="hljs-built_in">string</span> sampleText = <span class="hljs-string">&quot;The Milvus vector database is built for scale!&quot;</span>;
+
+<span class="hljs-comment">// Run analyzer with the defined configuration</span>
+RunAnalyzerResp result = <span class="hljs-keyword">await</span> client.RunAnalyzerAsync(<span class="hljs-keyword">new</span> RunAnalyzerReq
+{
+    AnalyzerParams = analyzerParams,
+    Texts = [sampleText]
+});
+
+Console.WriteLine(<span class="hljs-string">&quot;Analyzer output: &quot;</span> + <span class="hljs-built_in">string</span>.Join(<span class="hljs-string">&quot;, &quot;</span>, result.Results.SelectMany(r =&gt; r.Tokens).Select(t =&gt; t.Token)));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--data <span class="hljs-string">&#x27;{
+  &quot;text&quot;: [&quot;The Milvus vector database is built for scale!&quot;],
+  &quot;analyzerParams&quot;: &quot;{\&quot;type\&quot;: \&quot;english\&quot;}&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p>Problemas habituales que hay que comprobar:</p>
 <ul>
-<li><p><strong>Exceso de tokenización</strong>: los términos técnicos se dividen incorrectamente</p></li>
+<li><p><strong>Tokenización excesiva</strong>: los términos técnicos se dividen incorrectamente</p></li>
 <li><p><strong>Tokenización insuficiente</strong>: frases que no se separan correctamente</p></li>
 <li><p><strong>Tóquenes que faltan</strong>: términos importantes que se han filtrado</p></li>
 </ul>
@@ -683,7 +979,7 @@ result = client.run_analyzer(sample_text, analyzer_params)
 analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [
-        <span class="hljs-string">&quot;lowercase&quot;</span>, 
+        <span class="hljs-string">&quot;lowercase&quot;</span>,
         <span class="hljs-string">&quot;asciifolding&quot;</span>,  <span class="hljs-comment"># Handle accent marks</span>
         {
             <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;stemmer&quot;</span>,
@@ -766,7 +1062,7 @@ analyzer_params = {
 <div class="alert note">
 <p>En el caso del chino simplificado, « <code translate="no">cnalphanumonly</code> » elimina todos los tokens excepto los caracteres chinos, el texto alfanumérico y los dígitos. Esto evita que la puntuación afecte a la calidad de la búsqueda.</p>
 </div>
-<p>Si los usuarios pueden buscar texto en chino escribiendo pinyin, utiliza un analizador personalizado con el tokenizador « <code translate="no">jieba</code> » y el <a href="/docs/es/pinyin-filter.md"><code translate="no">pinyin</code></a> filtro en lugar del analizador integrado « <code translate="no">chinese</code> ».</p>
+<p>Si es posible que los usuarios busquen texto en chino escribiendo pinyin, utiliza un analizador personalizado con el tokenizador « <code translate="no">jieba</code> » y el <a href="/docs/es/pinyin-filter.md"><code translate="no">pinyin</code></a> filtro en lugar del analizador integrado « <code translate="no">chinese</code> ».</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;jieba&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;pinyin&quot;</span>]
@@ -787,7 +1083,7 @@ analyzer_params = {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilice el tokenizador « <code translate="no">lindera</code> » con el diccionario y los filtros de japonés para eliminar la puntuación y controlar la longitud de los tokens:</p>
+    </button></h3><p>Utilice el tokenizador « <code translate="no">lindera</code> » con el diccionario japonés y los filtros para eliminar la puntuación y controlar la longitud de los tokens:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: {
         <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
@@ -818,7 +1114,7 @@ analyzer_params = {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Al igual que con el japonés, utilice el tokenizador « <code translate="no">lindera</code> » con el diccionario coreano:</p>
+    </button></h3><p>Al igual que con el japonés, utiliza el tokenizador « <code translate="no">lindera</code> » con el diccionario coreano:</p>
 <pre><code translate="no" class="language-json">analyzer_params = <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;tokenizer&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
         <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lindera&quot;</span><span class="hljs-punctuation">,</span>
@@ -849,17 +1145,62 @@ analyzer_params = {
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Cuando trabajes con contenido que abarque varios idiomas o utilice alfabetos de forma impredecible, empieza por el analizador <code translate="no">icu</code>. Este analizador, compatible con Unicode, gestiona eficazmente los alfabetos y símbolos mixtos.</p>
+    </button></h3><p>Cuando trabajes con contenido que abarque varios idiomas o utilice alfabetos de forma impredecible, empieza con el analizador <code translate="no">icu</code>. Este analizador, compatible con Unicode, gestiona eficazmente los alfabetos y símbolos mixtos.</p>
 <p><strong>Configuración multilingüe básica (sin derivación)</strong>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
 }
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+analyzerParams.put(<span class="hljs-string">&quot;filter&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: []any{<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>},
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;filter&quot;</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>]
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+    {<span class="hljs-string">&quot;filter&quot;</span>, {<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>}}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+  <span class="hljs-attr">tokenizer</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+  <span class="hljs-attr">filter</span>: [<span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span>],
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-string">&quot;icu&quot;</span>,
+    [<span class="hljs-string">&quot;filter&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;lowercase&quot;</span>, <span class="hljs-string">&quot;asciifolding&quot;</span> }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: &quot;icu&quot;,
+  &quot;filter&quot;: [&quot;lowercase&quot;, &quot;asciifolding&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p><strong>Procesamiento multilingüe avanzado</strong>:</p>
-<p>Para un mejor control sobre el comportamiento de los tokens en diferentes idiomas:</p>
+<p>Para un mejor control del comportamiento de los tokens en diferentes idiomas:</p>
 <ul>
-<li><p>Utiliza una configuración <strong>de analizador multilingüe</strong>. Para obtener más información, consulta <a href="/docs/es/multi-language-analyzers.md">Analizadores multilingües</a>.</p></li>
+<li><p>Utiliza una configuración <strong>de analizador multilingüe</strong>. Para obtener más detalles, consulta <a href="/docs/es/multi-language-analyzers.md">Analizadores multilingües</a>.</p></li>
 <li><p>Implementa un <strong>identificador de idioma</strong> en tu contenido. Para más detalles, consulta <a href="/docs/es/language-identifier.md">«Identificador</a> de <a href="/docs/es/language-identifier.md">idioma</a>».</p></li>
 </ul>
 <h2 id="Integrate-with-text-retrieval-features" class="common-anchor-header">Integración con funciones de recuperación de texto<button data-href="#Integrate-with-text-retrieval-features" class="anchor-icon" translate="no">
@@ -882,7 +1223,7 @@ analyzer_params = {
 <li><p><strong>Búsqueda de texto completo</strong></p>
 <p>Los analizadores influyen directamente en la búsqueda de texto completo basada en BM25 a través de la generación de vectores dispersos. Utiliza el mismo analizador tanto para la indexación como para las consultas a fin de garantizar una tokenización coherente. Los analizadores específicos para cada idioma suelen ofrecer una puntuación BM25 mejor que los genéricos. Para obtener más detalles sobre la implementación, consulta <a href="/docs/es/full-text-search.md">«Búsqueda de texto completo</a>».</p></li>
 <li><p><strong>Coincidencia de texto</strong></p>
-<p>Las operaciones de coincidencia de texto realizan una coincidencia exacta de tokens entre las consultas y el contenido indexado basándose en el resultado de su analizador. Para obtener más detalles sobre la implementación, consulte <a href="/docs/es/keyword-match.md">«Coincidencia de texto</a>».</p></li>
+<p>Las operaciones de coincidencia de texto realizan una coincidencia exacta de tokens entre las consultas y el contenido indexado basándose en el resultado de su analizador. Para obtener detalles sobre la implementación, consulte <a href="/docs/es/keyword-match.md">«Coincidencia de texto</a>».</p></li>
 <li><p><strong>Coincidencia de frases</strong></p>
-<p>La coincidencia de frases requiere una tokenización coherente en expresiones de varias palabras para mantener los límites y el significado de las frases. Para obtener detalles sobre la implementación, consulta <a href="/docs/es/phrase-match.md">«Coincidencia de frases</a>».</p></li>
+<p>La coincidencia de frases requiere una tokenización coherente en expresiones de varias palabras para mantener los límites de las frases y su significado. Para obtener detalles sobre la implementación, consulta <a href="/docs/es/phrase-match.md">«Coincidencia de frases</a>».</p></li>
 </ul>

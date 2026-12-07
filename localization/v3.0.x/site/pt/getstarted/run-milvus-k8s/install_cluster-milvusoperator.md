@@ -95,7 +95,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
   --<span class="hljs-built_in">wait</span> --wait-for-jobs \
   https://github.com/zilliztech/milvus-operator/releases/download/v1.3.7/milvus-operator-1.3.7.tgz</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Verá um resultado semelhante ao seguinte após o término do processo de instalação.</p>
+<p>Após a conclusão do processo de instalação, verá um resultado semelhante ao seguinte.</p>
 <pre><code translate="no" class="language-shell">NAME: milvus-operator
 LAST DEPLOYED: Thu Jul  7 13:18:40 2022
 NAMESPACE: milvus-operator
@@ -121,7 +121,7 @@ CRD Documentation can be found in https://github.com/zilliztech/milvus-operator/
 <p>Execute o comando seguinte para instalar o Milvus Operator com o <code translate="no">kubectl</code>.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/deploy/manifests/deployment.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Após a conclusão do processo de instalação, irá ver um resultado semelhante ao seguinte.</p>
+<p>Após a conclusão do processo de instalação, verá um resultado semelhante ao seguinte.</p>
 <pre><code translate="no" class="language-shell">namespace/milvus-operator created
 customresourcedefinition.apiextensions.k8s.io/milvusclusters.milvus.io created
 serviceaccount/milvus-operator-controller-manager created
@@ -137,7 +137,7 @@ service/milvus-operator-controller-manager-metrics-service created
 service/milvus-operator-webhook-service created
 deployment.apps/milvus-operator-controller-manager created
 <button class="copy-code-btn"></button></code></pre>
-<p>Pode verificar se o pod do Milvus Operator está a funcionar da seguinte forma:</p>
+<p>Pode verificar se o pod do Milvus Operator está a ser executado da seguinte forma:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get pods -n milvus-operator</span>
 
 NAME                               READY   STATUS    RESTARTS   AGE
@@ -188,6 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>O nome da versão deve conter apenas letras, números e traços. Não são permitidos pontos no nome da versão.</li>
+<li>Para implementar uma versão específica do Milvus (por exemplo, <code translate="no">v3.0.7</code>), descarregue <code translate="no">milvus_cluster_woodpecker.yaml</code> e defina <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.7</code> antes de executar <code translate="no">kubectl apply</code>.</li>
 <li>Também pode implementar uma instância do Milvus no modo autónomo, em que todos os seus componentes estão contidos num único pod. Para tal, altere o URL do ficheiro de configuração no comando acima para <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -209,7 +210,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Execute o seguinte comando para verificar o estado do cluster do Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Assim que o seu cluster Milvus estiver pronto, a saída do comando acima deverá ser semelhante à seguinte. Se o campo « <code translate="no">status.status</code> » permanecer como « <code translate="no">Unhealthy</code> », o seu cluster Milvus ainda está a ser criado.</p>
+<p>Assim que o seu cluster Milvus estiver pronto, o resultado do comando acima deverá ser semelhante ao seguinte. Se o campo « <code translate="no">status.status</code> » permanecer como « <code translate="no">Unhealthy</code> », o seu cluster Milvus ainda está a ser criado.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -275,7 +276,7 @@ my-release-minio-3                               1/1     Running   0          2m
 <div class="alert note">
 <p>Se tiver implementado o Milvus no modo autónomo, altere o nome do pod de « <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> » para « <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code> ».</p>
 </div>
-<p>Em seguida, execute o comando seguinte para redirecionar uma porta local para a porta em que o Milvus está a funcionar.</p>
+<p>Em seguida, execute o comando seguinte para reencaminhar uma porta local para a porta em que o Milvus está a funcionar.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530</span>
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -402,7 +403,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <ul>
 <li>Fila de mensagens: <a href="/docs/pt/woodpecker.md">Woodpecker</a> (padrão) · <a href="/docs/pt/message_storage_operator.md#Configure-Pulsar">Pulsar</a> · <a href="/docs/pt/message_storage_operator.md#Configure-Kafka">Kafka</a> · <a href="/docs/pt/message_storage_operator.md#Configure-RocksMQ">RocksMQ</a></li>
 <li>Armazenamento de objetos: <a href="/docs/pt/object_storage_operator.md">Configurar o armazenamento de objetos com o Milvus Operator</a></li>
-<li>Metadados: <a href="/docs/pt/meta_storage_operator.md">Configurar o etcd com o Milvus Operator</a></li>
+<li>Metadados: <a href="/docs/pt/meta_storage_operator.md">Configure o etcd com o Milvus Operator</a></li>
 </ul>
 <div class="alert note">
 <p>O Storage V3 está desativado por predefinição. Ative-o antes de utilizar funcionalidades que dependam dele. Para conhecer os requisitos e as considerações de compatibilidade, consulte <a href="/docs/pt/storage-v3.md">Storage V3</a>.</p>

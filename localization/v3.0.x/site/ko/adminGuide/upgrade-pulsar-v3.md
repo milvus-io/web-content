@@ -22,13 +22,13 @@ title: Milvus에서 Pulsar를 V2에서 V3로 업그레이드하기
         ></path>
       </svg>
     </button></h1><p>이 문서에서는 Pulsar V2가 포함된 Milvus 배포 환경이 이미 정상적으로 작동 중인 경우, Pulsar 구성 요소를 V2에서 V3로 업그레이드하는 절차를 설명합니다.​</p>
-<p>Milvus v2.5부터 <strong>milvus-helm</strong> 및 <strong>milvus-operator는</strong> 일부 버그와 보안 취약점을 해결하기 위해 기본적으로 Pulsar V3를 사용합니다.​ Milvus 2.5는 Pulsar 2.x와 호환되지만, Pulsar V3로의 업그레이드는 선택 사항입니다. 안정성과 성능을 향상시키기 위해 Pulsar V3로 업그레이드할 것을 권장합니다.</p>
+<p>Milvus v2.5부터 <strong>milvus-helm</strong> 및 <strong>milvus-operator는</strong> 일부 버그와 보안 취약점을 수정하기 위해 기본적으로 Pulsar V3를 사용합니다.​ Milvus 2.5는 Pulsar 2.x와 호환되지만, Pulsar V3로의 업그레이드는 선택 사항입니다. 안정성과 성능을 향상시키기 위해 Pulsar V3로 업그레이드할 것을 권장합니다.</p>
 <p>Milvus v2.5.x에서 Pulsar V2를 계속 사용하고자 하는 경우, <a href="/docs/ko/use-pulsar-v2.md">‘Milvus v2.5.x에서 Pulsar V2 사용하기’ 문서를</a> 참조하십시오.</p>
 <div class="alert note">
 <ol>
-<li><p>업그레이드 과정에는 잠시 서비스 중단이 필요합니다(데이터 양에 따라 보통 몇 분에서 10분 이상 소요됩니다).​</p></li>
+<li><p>업그레이드 과정에는 잠시 서비스가 중단됩니다(데이터 양에 따라 보통 몇 분에서 10분 이상 소요됩니다).​</p></li>
 <li><p>작업 전에 Milvus에 데이터를 기록 중인 모든 실행 중인 클라이언트를 중지해야 합니다. 그렇지 않으면 기록된 데이터가 손실될 수 있습니다.​</p></li>
-<li><p>이 문서는 Milvus가 <code translate="no">default</code> 네임스페이스에 설치되어 있고, 이름이 <code translate="no">my-release</code> 인 것으로 가정합니다. 이 페이지에서 복사한 명령어를 실행할 때는 해당 매개변수를 사용자의 네임스페이스와 릴리스 이름으로 변경해 주십시오.​</p></li>
+<li><p>이 문서는 Milvus가 <code translate="no">default</code> 네임스페이스에 설치되어 있고, 이름이 <code translate="no">my-release</code> 인 것으로 가정합니다. 이 페이지에서 복사한 명령어를 실행할 때는 해당 매개변수를 사용자의 네임스페이스 및 릴리스 이름으로 변경해 주십시오.​</p></li>
 <li><p>사용 중인 작업 환경이 Kubernetes 클러스터 내의 앞서 언급한 네임스페이스에 대한 권한을 가지고 있으며, 다음 명령어가 설치되어 있는지 확인하십시오:​</p>
 <p>a. <code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b. <code translate="no">helm</code> &gt;= 3.14.0​</p>
@@ -73,7 +73,7 @@ title: Milvus에서 Pulsar를 V2에서 V3로 업그레이드하기
         ></path>
       </svg>
     </button></h2><p>이 섹션에서는 Milvus에서 Pulsar를 V2에서 V3로 업그레이드하는 자세한 절차를 설명합니다.</p>
-<h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">Pulsar에서 소비되지 않은 데이터를 영구 저장<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
+<h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">Pulsar에서 처리되지 않은 데이터를 영구 저장<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -88,17 +88,17 @@ title: Milvus에서 Pulsar를 V2에서 V3로 업그레이드하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이 단계에서는 펄사(Pulsar)에 있는 기존 데이터가 오브젝트 스토리지 서비스에 영구 저장되었는지 확인해야 합니다.​ 두 가지 방법이 있으며, 필요에 맞는 방법을 선택할 수 있습니다.​</p>
+    </button></h3><p>이 단계에서는 Pulsar에 있는 기존 데이터가 오브젝트 스토리지 서비스에 영구 저장되었는지 확인해야 합니다.​ 두 가지 방법이 있으며, 필요에 맞는 방법을 선택할 수 있습니다.​</p>
 <h4 id="Approach-1-Using-Attu" class="common-anchor-header">방법 1: Attu 사용</h4><p>현재 운영 중인 Milvus 배포 환경에 컬렉션 수가 적고 세그먼트도 많지 않은 경우, Attu를 사용하여 데이터를 오브젝트 스토리지 서비스에 영구 저장할 수 있습니다.​</p>
 <ol>
-<li><p>모든 데이터베이스의 컬렉션을 모두 선택한 후, ‘ <code translate="no">Segments</code> ’ 패널로 이동하여 ‘ <code translate="no">Flush</code> ’ 버튼을 클릭합니다.</p>
+<li><p>모든 데이터베이스의 모든 컬렉션을 선택한 후, ‘ <code translate="no">Segments</code> ’ 패널로 이동하여 ‘ <code translate="no">Flush</code> ’ 버튼을 클릭합니다.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu-select-collection.png" alt="Segment panel of a collection" class="doc-image" id="segment-panel-of-a-collection" /> 
    <span>컬렉션의 세그먼트 패널</span>
   
  </span></p></li>
-<li><p>그런 다음 표시되는 팝업 창에서 ‘ <code translate="no">Flush</code> ’을 다시 클릭합니다.​</p>
+<li><p>그런 다음 팝업 창에서 ‘ <code translate="no">Flush</code> ’을 다시 클릭합니다.​</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-flush-prompt.png" alt="Data flush prompt in Attu" class="doc-image" id="data-flush-prompt-in-attu" /> 
@@ -176,21 +176,21 @@ title: Milvus에서 Pulsar를 V2에서 V3로 업그레이드하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이 단계에서는 Milvus 포드를 중지하고 Pulsar V2 배포를 삭제해야 합니다.​ 다음 두 가지 방법이 있습니다:</p>
+    </button></h3><p>이 단계에서는 Milvus 포드를 중지하고 Pulsar V2 배포를 삭제해야 합니다. 다음 두 가지 방법이 있습니다:</p>
 <ul>
 <li><p>Milvus Helm 사용자용</p>
 <p>Milvus Helm 차트를 사용하여 Milvus를 설치한 경우, <a href="#Delete-Pulsar-V2-using-Helm">‘Helm을 사용하여 Pulsar V2 삭제’</a> 섹션으로 이동하십시오.</p></li>
 <li><p>Milvus Operator 사용자용</p>
 <p>Milvus Operator를 사용하여 Milvus를 설치한 경우, <a href="#Delete-Pulsar-V2-using-Milvus-Operator">‘Milvus Operator를 사용하여 Pulsar V2 삭제</a>’ 섹션으로 이동하십시오.</p></li>
 </ul>
-<h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">Helm을 사용하여 Pulsar V2 삭제</h4><p>Milvus Helm 차트를 사용하여 Milvus를 설치한 경우, 아래 단계에 따라 Milvus 포드를 중지하고 Pulsar V2 배포를 삭제하십시오.</p>
+<h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">Helm을 사용하여 Pulsar V2 삭제하기</h4><p>Milvus Helm 차트를 사용하여 Milvus를 설치한 경우, 아래 단계에 따라 Milvus 포드를 중지하고 Pulsar V2 배포를 삭제하십시오.</p>
 <ol>
 <li><p>나중에 복구할 수 있도록 현재 Milvus 릴리스 값을 <code translate="no">values.yaml</code> 에 저장하십시오:​</p>
 <pre><code translate="no" class="language-bash">helm -n default get values my-release -o yaml &gt; values.yaml​
 <span class="hljs-built_in">cat</span> values.yaml​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>다음 명령어를 사용하여 Milvus 및 모든 종속성을 중지하십시오. 데이터 볼륨에 대해서는 걱정하지 않으셔도 됩니다. 기본적으로 유지됩니다.​</p>
+<li><p>명령을 사용하여 Milvus 및 모든 종속성을 중지하십시오. 데이터 볼륨에 대해서는 걱정하지 않으셔도 됩니다. 기본적으로 유지됩니다.​</p>
 <pre><code translate="no" class="language-bash">helm -n default uninstall my-release​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -201,7 +201,7 @@ title: Milvus에서 Pulsar를 V2에서 V3로 업그레이드하기
 release <span class="hljs-string">&quot;my-release&quot;</span> uninstalled​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Pulsar PVC(Persistent Volume Claim) 및 PV(Persistent Volume) 목록을 정리해야 합니다​</p>
+<li><p>Pulsar PVC(지속적 볼륨 청구) 및 PV(지속적 볼륨) 목록을 정리해야 합니다​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get pvc -lapp=pulsar,release=my-release |grep -v NAME |awk <span class="hljs-string">&#x27;{print $1}&#x27;</span> &gt; pulsar-pvcs.txt​
 kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL:.spec.volumeName|grep -v VOL &gt; pulsar-pvs.txt​
 <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Volume Claims:&quot;</span>​
@@ -306,7 +306,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <pre><code translate="no" class="language-bash">milvus.milvus.io/my-release patched​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Milvus를 중지하고 Pulsar V2를 삭제하십시오. etcd 및 오브젝트 스토리지 데이터 볼륨에 대해서는 걱정하지 마십시오. 이들은 기본적으로 유지됩니다.​</p>
+<li><p>Milvus를 중지하고 Pulsar V2를 삭제하십시오. etcd 및 오브젝트 스토리지 데이터 볼륨에 대해서는 걱정하지 마십시오. 이 데이터들은 기본적으로 유지됩니다.​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">false</span>​
 kubectl -n default get milvus my-release​
 kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">true</span>​
@@ -344,12 +344,12 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이 단계에서는 Pulsar V3 및 Milvus 포드를 시작해야 합니다.​ 다음 두 가지 섹션이 제공됩니다:</p>
+    </button></h3><p>이 단계에서는 Pulsar V3 및 Milvus 포드를 시작해야 합니다. 다음 두 가지 섹션이 제공됩니다:</p>
 <ul>
 <li><p>Helm 사용자용</p>
-<p>Milvus Helm 차트를 사용하여 Milvus를 설치한 경우, <a href="#For-Helm-User">‘Helm 사용자용’ 섹션</a>으로 이동하십시오.</p></li>
+<p>Milvus Helm 차트를 사용하여 Milvus를 설치한 경우, <a href="#Delete-Pulsar-V2-using-Helm">‘Helm을 사용하여 Pulsar V2 삭제’</a> 섹션으로 이동하십시오.</p></li>
 <li><p>Milvus Operator 사용자용</p>
-<p>Milvus Operator를 사용하여 Milvus를 설치한 경우, <a href="#For-Milvus-Operator-User">‘Milvus Operator 사용자용’</a> 섹션으로 이동하십시오.</p></li>
+<p>Milvus Operator를 사용하여 Milvus를 설치한 경우, <a href="#Delete-Pulsar-V2-using-Milvus-Operator">‘Milvus Operator를 사용하여 Pulsar V2 삭제</a>’ 섹션으로 이동하십시오.</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Helm을 사용하여 Pulsar V3 시작하기</h4><ol>
 <li><p>이전 단계에서 저장한 ` <code translate="no">values.yaml</code> ` 파일을 편집하십시오.</p>
@@ -389,7 +389,7 @@ TEST SUITE: None​
 
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p><code translate="no">kubectl -n default get pods</code> 를 사용하여 모든 파드가 스케줄링되고 실행 중인지 확인합니다.</p>
-<p>모든 포드가 시작되는 데 몇 분 정도 걸릴 수 있습니다​</p>
+<p>모든 포드가 시작되기까지 몇 분 정도 걸릴 수 있습니다​</p>
 <p>출력 결과는 다음과 같습니다:​</p>
 <pre><code translate="no" class="language-bash">NAME                                          READY   STATUS      RESTARTS   AGE​
 my-release-etcd-0                             1/1     Running     0          4m3s​
@@ -449,7 +449,7 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p><code translate="no">kubectl -n default get pods</code> 를 사용하여 모든 포드가 스케줄링되어 실행 중인지 확인하십시오. ​</p>
-<p>모든 포드가 시작되는 데 몇 분이 걸릴 수 있습니다.​</p>
+<p>모든 포드가 시작되기까지 몇 분 정도 걸릴 수 있습니다.​</p>
 <p>출력 결과는 다음과 같습니다:​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">NAME</span>                                            <span class="hljs-string">READY</span>   <span class="hljs-string">STATUS</span>      <span class="hljs-string">RESTARTS</span>   <span class="hljs-string">AGE​</span>
 <span class="hljs-string">my-release-etcd-0</span>                               <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">65m​</span>

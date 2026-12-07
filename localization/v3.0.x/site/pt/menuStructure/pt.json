@@ -745,26 +745,26 @@
           {
             "label": "Alterar o campo da coleção",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "Alterar o esquema da coleção",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
-            "label": "Alterar o esquema de cobrança externa",
+            "label": "Alterar o esquema de cobrança externo",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "Melhores práticas",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "Conceção do modelo de dados para a pesquisa",
@@ -1371,7 +1371,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "Classificador Ponderado",
+                "label": "Classificador ponderado",
                 "id": "weighted-ranker.md",
                 "order": 0,
                 "children": []
@@ -1389,7 +1389,7 @@
                 "children": []
               },
               {
-                "label": "Classificação de Decay",
+                "label": "Classificação de Decadência",
                 "id": "decay-ranker",
                 "isMenu": true,
                 "order": 3,
@@ -1407,7 +1407,7 @@
                     "children": []
                   },
                   {
-                    "label": "Decadência exponencial",
+                    "label": "Decaimento exponencial",
                     "id": "exponential-decay.md",
                     "order": 2,
                     "children": []
@@ -1503,7 +1503,7 @@
                 "children": []
               },
               {
-                "label": "Reclassificação da pesquisa híbrida com cadeia de funções",
+                "label": "Reordenar a pesquisa híbrida com cadeia de funções",
                 "id": "rerank-hybrid-search-with-function-chain.md",
                 "order": 2,
                 "children": []
@@ -1543,7 +1543,7 @@
             "children": []
           },
           {
-            "label": "Forçar a compactação da fusão",
+            "label": "Forçar a compactação por fusão",
             "id": "force-merge.md",
             "order": 2,
             "children": []
@@ -1849,7 +1849,7 @@
         "children": []
       },
       {
-        "label": "Servidor MCP para o código Claude",
+        "label": "Servidor MCP para o Código Claude",
         "id": "mcp_claude_context",
         "order": 4,
         "externalLink": "https://github.com/zilliztech/claude-context",
@@ -2154,7 +2154,7 @@
         "isMenu": true,
         "children": [
           {
-            "label": "Cluster de escala",
+            "label": "Conjunto de escalas",
             "id": "scaleout.md",
             "order": 0,
             "children": []
@@ -2229,7 +2229,7 @@
                 "children": []
               },
               {
-                "label": "Painel de Controlo da Milvus Metrics",
+                "label": "Painel de controlo da Milvus Metrics",
                 "id": "metrics_dashboard.md",
                 "order": 3,
                 "children": []
@@ -2336,7 +2336,7 @@
                 "children": []
               },
               {
-                "label": "Conceder Privilégios",
+                "label": "Conceder privilégios",
                 "id": "grant_privileges.md",
                 "order": 3,
                 "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus WebUI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -3363,7 +3363,7 @@
         "children": []
       },
       {
-        "label": "Criar o RAG com o Milvus",
+        "label": "Criar um RAG com o Milvus",
         "id": "build-rag-with-milvus.md",
         "order": 1,
         "children": []
@@ -3436,7 +3436,7 @@
         "children": []
       },
       {
-        "label": "Pesquisa em funil com incorporações Matryoshka",
+        "label": "Pesquisa em funil com representações Matryoshka",
         "id": "funnel_search_with_matryoshka.md",
         "order": 13,
         "children": []
@@ -3489,7 +3489,7 @@
             "children": []
           },
           {
-            "label": "Pesquisa de semelhança de áudio",
+            "label": "Pesquisa por semelhança de áudio",
             "id": "audio_similarity_search.md",
             "order": 8,
             "children": []

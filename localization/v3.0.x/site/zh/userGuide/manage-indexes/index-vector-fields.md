@@ -1,7 +1,7 @@
 ---
 id: index-vector-fields.md
 order: 1
-summary: 本指南将向您详细介绍如何在 Collection 中对向量字段创建和管理索引的基本操作。
+summary: 本指南将向您详细介绍如何在 Collection 中的向量字段上创建和管理索引的基本操作。
 title: 向量场的索引
 ---
 <h1 id="Index-Vector-Fields" class="common-anchor-header">向量场的索引<button data-href="#Index-Vector-Fields" class="anchor-icon" translate="no">
@@ -38,8 +38,8 @@ title: 向量场的索引
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 利用存储在索引文件中的元数据，将您的数据组织成一种专门的结构，从而在搜索或查询过程中能够快速检索所需信息。</p>
-<p>Milvus 提供了多种索引类型和度量，用于对字段值进行排序，从而实现高效的相似度搜索。下表列出了针对不同向量字段类型所支持的索引类型和度量。 目前，Milvus 支持多种类型的向量数据，包括浮点Embeddings（通常称为浮点向量或密集向量）、二进制Embeddings（也称为二进制向量）以及稀疏Embeddings（也称为稀疏向量）。有关详细信息，请参阅《<a href="/docs/zh/index.md">内存索引</a>与<a href="/docs/zh/metric.md">相似度度量</a>》。</p>
+    </button></h2><p>Milvus 利用存储在索引文件中的元数据，将您的数据组织成一种专门的结构，从而在搜索或查询过程中便于快速检索所需信息。</p>
+<p>Milvus 提供了多种索引类型和度量，用于对字段值进行排序，从而实现高效的相似度搜索。下表列出了针对不同向量字段类型所支持的索引类型和度量。 目前，Milvus 支持多种类型的向量数据，包括浮点嵌入（通常称为浮点向量或密集向量）、二进制嵌入（也称为二进制向量）以及稀疏嵌入（也称为稀疏向量）。有关详细信息，请参阅《<a href="/docs/zh/index.md">内存索引与</a> <a href="/docs/zh/metric.md">相似度度量</a>》。</p>
 <div class="filter">
  <a href="#floating">浮点Embeddings</a>
  <a href="#binary"> 二进制Embeddings</a>
@@ -99,10 +99,10 @@ title: 向量场的索引
 </tbody>
 </table>
 <div class="alert note">
-<p>从 Milvus 2.5.4 开始，<code translate="no">SPARSE_WAND</code> 已被废弃。建议改用<code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> 以实现等效功能并保持兼容性。有关更多信息，请参阅<a href="/docs/zh/sparse_vector.md#Set-index-params-for-vector-field">“稀疏向量”</a>。</p>
+<p>从 Milvus 2.5.4 开始，<code translate="no">SPARSE_WAND</code> 已被废弃。建议改用<code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> 以实现等效功能并保持兼容性。有关更多信息，请参阅<a href="/docs/zh/sparse_vector.md#Set-Index-Parameters">“稀疏向量”</a>。</p>
 </div>
 </div>
-<p>建议为向量字段和标量字段中频繁访问的字段创建索引。</p>
+<p>建议为向量字段和标量字段中频繁访问的字段均创建索引。</p>
 <h2 id="Preparations" class="common-anchor-header">准备工作<button data-href="#Preparations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -118,17 +118,17 @@ title: 向量场的索引
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="/docs/zh/manage-collections.md">如“管理 Collections</a>”部分所述，当在<a href="/docs/zh/manage-collections.md">Collection</a> 创建请求中指定了以下任一条件时，Milvus 会在创建 Collection 时自动生成索引并将其加载到内存中：</p>
+    </button></h2><p><a href="/docs/zh/manage-collections.md">如“管理 Collections</a>”部分所述，当在<a href="/docs/zh/manage-collections.md">Collection</a> 创建请求中指定以下任一条件时，Milvus 会在创建 Collection 时自动生成索引并将其加载到内存中：</p>
 <ul>
 <li><p>向量字段的维数和度量类型，或者</p></li>
 <li><p>Schema和索引参数。</p></li>
 </ul>
-<p>下面的代码片段对现有代码进行了调整，用于连接 Milvus 实例并创建 Collection，但未指定其索引参数。在这种情况下，该 Collection 没有索引，且未被加载到内存中。</p>
+<p>下面的代码片段重用了现有代码，用于连接 Milvus 实例并创建 Collection，但未指定其索引参数。在这种情况下，该 Collection 没有索引，且未被加载到内存中。</p>
 <div class="language-python">
-<p>要为索引做好准备，请使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> 连接到 Milvus 服务器，并使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>， <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>以及 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>。</p>
+<p>为准备索引，请使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> 连接到 Milvus 服务器，并使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>， <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>，以及 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>。</p>
 </div>
 <div class="language-java">
-<p>为准备索引，请使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> 连接到 Milvus 服务器，并使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>、 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>，以及 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>。</p>
+<p>为准备索引，请使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Client/MilvusClientV2.md"><code translate="no">MilvusClientV2</code></a> 连接到 Milvus 服务器，并使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createSchema.md"><code translate="no">createSchema()</code></a>、 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/addField.md"><code translate="no">addField()</code></a>以及 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Collections/createCollection.md"><code translate="no">createCollection()</code></a>。</p>
 </div>
 <div class="language-javascript">
 <p>为准备索引，请使用 <a href="https://milvus.io/api-reference/node/v2.4.x/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> 连接到 Milvus 服务器，并使用 <a href="https://milvus.io/api-reference/node/v2.4.x/Collections/createCollection.md"><code translate="no">createCollection()</code></a>。</p>
@@ -246,7 +246,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>要为Collection创建索引或对Collection进行索引，请使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> 来准备索引参数，并使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> 来创建索引。</p>
 </div>
 <div class="language-javascript">
-<p>要为Collection创建索引或对Collection进行索引，请使用 <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>。</p>
+<p>要为Collection创建索引或对Collection进行索引，请使用。 <a href="https://milvus.io/api-reference/node/v2.4.x/Management/createIndex.md"><code translate="no">createIndex()</code></a>。</p>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -329,7 +329,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>用于衡量向量之间相似度的算法。可能的取值为<strong>IP</strong>、<strong>L2</strong>、<strong>COSINE</strong>、<strong>JACCARD</strong>、<strong>HAMMING</strong>。仅当指定字段为向量字段时，此参数才可用。有关详细信息，请参阅<a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Milvus 支持的索引</a>。</td>
+      <td>用于衡量向量之间相似度的算法。可能的取值为<strong>IP</strong>、<strong>L2</strong>、<strong>COSINE</strong>、<strong>JACCARD</strong>、<strong>HAMMING</strong>。仅当指定字段为向量字段时，此参数才可用。有关更多信息，请参阅<a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Milvus 支持的索引</a>。</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
@@ -353,7 +353,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>控制索引的构建方式与客户端请求之间的关系。有效值：<br><ul><li><code translate="no">True</code> (默认)：客户端会等待索引完全构建完毕后才返回。这意味着在该过程完成之前，您将无法获得响应。</li><li><code translate="no">False</code>：客户端在收到请求后立即返回，索引在后台构建。要查询索引创建是否已完成，请使用<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>方法。</li></ul></td>
+      <td>控制索引的构建方式与客户端请求之间的关系。有效值：<br><ul><li><code translate="no">True</code> (默认)：客户端将等待索引完全构建完毕后才返回。这意味着在该过程完成之前，您将无法获得响应。</li><li><code translate="no">False</code>：客户端在收到请求后立即返回，索引在后台构建。要查询索引创建是否已完成，请使用<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>方法。</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -371,11 +371,11 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">indexName</code></td>
-      <td>应用此对象后生成的索引文件的名称。</td>
+      <td>应用此对象后生成的索引文件名称。</td>
     </tr>
     <tr>
       <td><code translate="no">indexType</code></td>
-      <td>用于排列特定字段中数据的算法名称。有关适用的算法，请参阅<a href="https://milvus.io/docs/index.md">内存索引</a>和<a href="https://milvus.io/docs/disk_index.md">磁盘索引</a>。</td>
+      <td>用于对特定字段中的数据进行排序的算法名称。有关适用的算法，请参阅<a href="https://milvus.io/docs/index.md">“内存索引</a>”和<a href="https://milvus.io/docs/disk_index.md">“磁盘索引”</a>。</td>
     </tr>
     <tr>
       <td><code translate="no">metricType</code></td>
@@ -445,7 +445,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>要查看索引详细信息，请使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> 来列出索引名称，并使用 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> 来获取索引详细信息。</p>
 </div>
 <div class="language-java">
-<p>要查看索引详细信息，请使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 来获取索引详情。</p>
+<p>要查看索引详细信息，请使用 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 来获取索引的详细信息。</p>
 </div>
 <div class="language-javascript">
 <p>要查看索引详细信息，请使用 <a href="https://milvus.io/api-reference/node/v2.4.x/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 以获取索引详情。</p>

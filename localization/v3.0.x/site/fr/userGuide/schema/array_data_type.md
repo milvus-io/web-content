@@ -52,7 +52,7 @@ summary: >-
 <ul>
 <li><p><strong>Capacité du tableau</strong>: le nombre d’éléments d’un champ ARRAY doit être inférieur ou égal à la capacité maximale définie lors de la création du tableau, comme spécifié par <code translate="no">max_capacity</code>. La valeur doit être supérieure à 0 et ne doit pas dépasser <code translate="no">proxy.maxArrayCapacity</code>, dont la valeur par défaut est <strong>4096</strong>.</p></li>
 <li><p><strong>Correspondance de texte</strong>: les fonctions <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> et <code translate="no">PHRASE_MATCH</code> ne prennent en charge que les champs de type « <code translate="no">VARCHAR</code> » et « <code translate="no">TEXT</code> » ; leur application à un champ de type «ARRAY» génère une erreur. Les fonctions <code translate="no">enable_analyzer</code> et <code translate="no">enable_match</code> n’ont aucun effet sur les champs de type «ARRAY». Pour plus de détails sur la correspondance de texte, reportez-vous à <a href="/docs/fr/keyword-match.md">la section Correspondance de texte</a>.</p></li>
-<li><p><strong>Gestion des chaînes de caractères</strong>: les valeurs de type chaîne dans les champs de type « Array » sont stockées telles quelles, sans échappement sémantique ni conversion. Par exemple, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code> et <code translate="no">&quot;a\&quot;b&quot;</code> sont stockées telles qu’elles ont été saisies, tandis que <code translate="no">'a'b'</code> et <code translate="no">&quot;a&quot;b&quot;</code> sont considérées comme des valeurs non valides.</p></li>
+<li><p><strong>Gestion des chaînes de caractères</strong>: les valeurs de type chaîne de caractères dans les champs de type « Array » sont stockées telles quelles, sans échappement sémantique ni conversion. Par exemple, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code> et <code translate="no">&quot;a\&quot;b&quot;</code> sont stockées telles qu’elles ont été saisies, tandis que <code translate="no">'a'b'</code> et <code translate="no">&quot;a&quot;b&quot;</code> sont considérées comme des valeurs non valides.</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">Ajouter un champ ARRAY<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -380,7 +380,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
     </button></h2><p>Les champs vectoriels nécessitent des index ; les index scalaires sont facultatifs. Cet exemple demande l’ <code translate="no">AUTOINDEX</code> sur <code translate="no">embedding</code> et <code translate="no">tags</code>. Pour connaître les choix d’index ARRAY explicites et la prise en charge des filtres, consultez la <a href="#Array-index-support">section Prise en charge des index ARRAY</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Les index scalaires, y compris <code translate="no">AUTOINDEX</code>, ne prennent pas en charge les champs ARRAY récursifs ni les tableaux contenant des éléments pouvant être nuls. Consultez la section « <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index ARRAY</a> » pour les filtres de tableaux ordinaires et la section « <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Index des champs StructArray</a> » pour les règles relatives aux sous-champs.</p>
+<p>Les index scalaires, y compris <code translate="no">AUTOINDEX</code>, ne prennent pas en charge les champs ARRAY récursifs ni les tableaux contenant des éléments pouvant être nuls. Consultez la section « <a href="/docs/fr/array_data_type.md#Array-index-support">Prise en charge des index ARRAY</a> » pour les filtres de tableaux ordinaires et la section « <a href="/docs/fr/index-structarray-fields.md#Create-scalar-indexes">Indexation des champs StructArray</a> » pour les règles relatives aux sous-champs.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
@@ -512,9 +512,9 @@ IndexParam[] indexes =
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code>, ou une sélection automatique éligible peut rechercher des éléments quelle que soit leur position.</td></tr>
-<tr><td><code translate="no">==</code> sur l’ensemble du tableau ou <code translate="no">!=</code> sur des tableaux de type booléen, entier ou VARCHAR</td><td><code translate="no">INVERTED</code> peuvent identifier des candidats, puis vérifier l’ordre et la longueur des tableaux d’origine. La fonction « <code translate="no">BITMAP</code> » ne prend pas en charge ce chemin de sélection.</td></tr>
-<tr><td>Comparaisons sur l’ensemble du tableau pour les tableaux à virgule flottante</td><td>Recourent au balayage.</td></tr>
-<tr><td>Accès aux éléments, tel que l’ <code translate="no">tags[0]</code>, ou à la longueur du tableau</td><td>L'indexation par appartenance à un élément ne fournit pas de recherche par index pour ces opérations.</td></tr>
+<tr><td><code translate="no">==</code> sur l'ensemble du tableau ou <code translate="no">!=</code> sur des tableaux de type booléen, entier ou VARCHAR</td><td><code translate="no">INVERTED</code> peuvent identifier des candidats, puis vérifier l’ordre et la longueur des tableaux d’origine. L’ <code translate="no">BITMAP</code> ne suit pas cette piste de candidats.</td></tr>
+<tr><td>Comparaisons sur l’ensemble du tableau pour les tableaux à virgule flottante</td><td>Recours au balayage.</td></tr>
+<tr><td>Accès aux éléments, tel que l’ <code translate="no">tags[0]</code>, ou la longueur du tableau</td><td>L'indexation par appartenance à un élément ne fournit pas de recherche par index pour ces opérations.</td></tr>
 </tbody>
 </table>
 <p>Pour la syntaxe des expressions, voir <a href="/docs/fr/array-operators.md">Opérateurs ARRAY</a>.</p>
@@ -875,7 +875,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Au-delà de l’insertion de tableaux complets, les champs de type « <code translate="no">ARRAY</code> » prennent également en charge les opérateurs de mise à jour partielle « <code translate="no">ARRAY_APPEND</code> » et « <code translate="no">ARRAY_REMOVE</code> » de l’API « <code translate="no">upsert</code> » dans Milvus v2.6.17 et versions ultérieures. Ceux-ci vous permettent d’ajouter des éléments à un tableau existant ou d’en supprimer certains sans avoir à récupérer au préalable sa valeur actuelle, ce qui évite le modèle «lecture-modification-écriture» côté client. Pour plus de détails, consultez la section « <a href="/docs/fr/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert des champs ARRAY en mode fusion</a> ».</p>
+<p>Au-delà de l’insertion de tableaux complets, les champs de type « <code translate="no">ARRAY</code> » prennent également en charge les opérateurs de mise à jour partielle « <code translate="no">ARRAY_APPEND</code> » et « <code translate="no">ARRAY_REMOVE</code> » de l’API « <code translate="no">upsert</code> » dans Milvus v2.6.17 et versions ultérieures. Ceux-ci vous permettent d’ajouter des éléments à un tableau existant ou d’en supprimer certains sans avoir à récupérer au préalable sa valeur actuelle, ce qui évite le modèle «lecture-modification-écriture» côté client. Pour plus de détails, consultez la section « <a href="/docs/fr/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">Upsert des champs ARRAY en mode fusion</a> ».</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">Requête avec des expressions de filtrage<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1303,4 +1303,4 @@ SearchResp searchResp = <span class="hljs-keyword">await</span> client.SearchAsy
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;embedding&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pour les filtres de contenance et de longueur, voir <a href="/docs/fr/array-operators.md">Opérateurs ARRAY</a>.</p>
+<p>Pour les filtres de contenance et de longueur, consultez la section <a href="/docs/fr/array-operators.md">Opérateurs ARRAY</a>.</p>

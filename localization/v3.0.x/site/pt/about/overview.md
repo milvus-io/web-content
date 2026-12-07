@@ -43,7 +43,7 @@ summary: >-
     display: none !important;
   }
 </style>
-<p>A Zilliz adota o nome Milvus para a sua base de dados vetorial de código aberto, de alto desempenho e altamente escalável, que funciona de forma eficiente numa ampla variedade de ambientes, desde um portátil até sistemas distribuídos em grande escala. Está disponível tanto como software de código aberto como serviço na nuvem.</p>
+<p>A Zilliz adota o nome Milvus para a sua base de dados vetorial de código aberto, de alto desempenho e altamente escalável, que funciona de forma eficiente numa ampla variedade de ambientes, desde um computador portátil até sistemas distribuídos em grande escala. Está disponível tanto como software de código aberto como serviço na nuvem.</p>
 <p>Desenvolvido pela Zilliz e em breve doado à LF AI &amp; Data Foundation, sob a égide da Linux Foundation, o Milvus tornou-se um dos principais projetos de bases de dados vetoriais de código aberto a nível mundial. É distribuído sob a licença Apache 2.0, e a maioria dos colaboradores são especialistas da comunidade de computação de alto desempenho (HPC), especializados na construção de sistemas em grande escala e na otimização de código sensível ao hardware. Entre os principais colaboradores contam-se profissionais da Zilliz, ARM, NVIDIA, AMD, Intel, Meta, IBM, Salesforce, Alibaba e Microsoft.</p>
 <p>Curiosamente, todos os projetos de código aberto da Zilliz têm nomes de aves, uma convenção de nomenclatura que simboliza a liberdade, a visão de futuro e a evolução ágil da tecnologia.</p>
 <h2 id="Unstructured-Data-Embeddings-and-Milvus" class="common-anchor-header">Dados não estruturados, embeddings e Milvus<button data-href="#Unstructured-Data-Embeddings-and-Milvus" class="anchor-icon" translate="no">
@@ -69,7 +69,7 @@ summary: >-
    <span>Dados não estruturados, embeddings e o Milvus</span>
   
  </span></p>
-<p>O Milvus oferece três modos de implementação, abrangendo uma vasta gama de escalas de dados — desde a prototipagem local em Jupyter Notebooks até a enormes clusters do Kubernetes que gerem dezenas de milhares de milhões de vetores:</p>
+<p>O Milvus oferece três modos de implementação, abrangendo uma vasta gama de escalas de dados — desde a prototipagem local em Jupyter Notebooks até a enormes clusters de Kubernetes que gerem dezenas de milhares de milhões de vetores:</p>
 <ul>
 <li>O Milvus Lite é uma biblioteca Python que pode ser facilmente integrada nas suas aplicações. Sendo uma versão leve do Milvus, é ideal para prototipagem rápida em Jupyter Notebooks ou para execução em dispositivos de borda com recursos limitados. <a href="/docs/pt/milvus_lite.md">Saiba mais</a>.</li>
 <li>O Milvus Standalone é uma implementação de servidor numa única máquina, com todos os componentes agrupados numa única imagem Docker para uma implementação conveniente. <a href="/docs/pt/install_standalone-docker.md">Saiba mais</a>.</li>
@@ -94,7 +94,7 @@ summary: >-
 <p><strong>Otimização adaptada ao hardware</strong>: Para adaptar o Milvus a vários ambientes de hardware, otimizámos o seu desempenho especificamente para muitas arquiteturas e plataformas de hardware, incluindo AVX512, SIMD, GPUs e SSD NVMe.</p>
 <p><strong>Algoritmos de pesquisa avançados</strong>: O Milvus suporta uma vasta gama de algoritmos de indexação/pesquisa na memória e no disco, incluindo IVF, HNSW, DiskANN e outros, todos eles profundamente otimizados. Em comparação com implementações populares como o FAISS e o HNSWLib, o Milvus oferece um desempenho 30% a 70% superior.</p>
 <p><strong>Motor de pesquisa em C++</strong>: Mais de 80% do desempenho de uma base de dados vetorial é determinado pelo seu motor de pesquisa. O Milvus utiliza C++ para este componente crítico devido ao elevado desempenho da linguagem, à otimização de baixo nível e à gestão eficiente de recursos. Mais importante ainda, o Milvus integra inúmeras otimizações de código sensíveis ao hardware, que vão desde a vetorização ao nível da linguagem de montagem até à paralelização e agendamento multithread, para tirar pleno partido das capacidades do hardware.</p>
-<p><strong>Orientado por colunas</strong>: O Milvus é um sistema de base de dados vetorial orientado por colunas. As principais vantagens decorrem dos padrões de acesso aos dados. Ao executar consultas, uma base de dados orientada para colunas lê apenas os campos específicos envolvidos na consulta, em vez de linhas inteiras, o que reduz significativamente a quantidade de dados acedidos. Além disso, as operações em dados baseados em colunas podem ser facilmente vetorizadas, permitindo que as operações sejam aplicadas em colunas inteiras de uma só vez, melhorando ainda mais o desempenho.</p>
+<p><strong>Orientado para colunas</strong>: O Milvus é um sistema de base de dados vetorial orientado para colunas. As principais vantagens decorrem dos padrões de acesso aos dados. Ao executar consultas, uma base de dados orientada para colunas lê apenas os campos específicos envolvidos na consulta, em vez de linhas inteiras, o que reduz significativamente a quantidade de dados acedidos. Além disso, as operações em dados baseados em colunas podem ser facilmente vetorizadas, permitindo que as operações sejam aplicadas em colunas inteiras de uma só vez, melhorando ainda mais o desempenho.</p>
 <h2 id="What-Makes-Milvus-so-Scalable" class="common-anchor-header">O que torna o Milvus tão escalável<button data-href="#What-Makes-Milvus-so-Scalable" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -110,16 +110,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Em 2022, o Milvus suportava vetores na ordem dos mil milhões e, em 2023, escalou para dezenas de mil milhões com estabilidade consistente, impulsionando cenários de grande escala para mais de 300 grandes empresas, incluindo a Salesforce, PayPal, Shopee, Airbnb, eBay, NVIDIA, IBM, AT&amp;T, LINE, ROBLOX, Inflection, etc.</p>
+    </button></h2><p>Em 2022, o Milvus suportava vetores na ordem dos mil milhões e, em 2023, escalou para dezenas de mil milhões com estabilidade consistente, impulsionando cenários de grande escala para mais de 300 grandes empresas, incluindo a Salesforce, o PayPal, a Shopee, a Airbnb, o eBay, a NVIDIA, IBM, AT&amp;T, LINE, ROBLOX, Inflection, etc.</p>
 <p>A arquitetura de sistema nativa da nuvem e altamente desacoplada do Milvus garante que o sistema possa expandir-se continuamente à medida que os dados crescem:</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/milvus_architecture_2_6.png" alt="Highly decoupled system architecture of Milvus" class="doc-image" id="highly-decoupled-system-architecture-of-milvus" /> 
-   <span>Arquitetura de sistema altamente desacoplada da Milvus</span>
+   <span>Arquitetura de sistema altamente desacoplada do Milvus</span>
   
  </span></p>
-<p>O próprio Milvus é totalmente sem estado, pelo que pode ser facilmente dimensionado com a ajuda do Kubernetes ou de nuvens públicas. Além disso, os componentes do Milvus estão bem desacoplados, sendo que as três tarefas mais críticas — pesquisa, inserção de dados e indexação/compactação — foram concebidas como processos facilmente paralelizáveis, com a lógica complexa separada. Isto garante que o nó de consulta, o nó de dados e o nó de índice correspondentes possam ser dimensionados tanto verticalmente como horizontalmente de forma independente, otimizando o desempenho e a eficiência de custos.</p>
-<h2 id="Types-of-Searches-Supported-by-Milvus" class="common-anchor-header">Tipos de pesquisas suportadas pelo Milvus<button data-href="#Types-of-Searches-Supported-by-Milvus" class="anchor-icon" translate="no">
+<p>O próprio Milvus é totalmente «stateless», pelo que pode ser facilmente dimensionado com a ajuda do Kubernetes ou de nuvens públicas. Além disso, os componentes do Milvus estão bem desacoplados, com as três tarefas mais críticas — pesquisa, inserção de dados e indexação/compactação — concebidas como processos facilmente paralelizáveis, com a lógica complexa separada. Isto garante que o nó de consulta, o nó de dados e o nó de índice correspondentes possam ser dimensionados tanto verticalmente como horizontalmente de forma independente, otimizando o desempenho e a eficiência de custos.</p>
+<h2 id="Types-of-Searches-Supported-by-Milvus" class="common-anchor-header">Tipos de pesquisas suportados pelo Milvus<button data-href="#Types-of-Searches-Supported-by-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -136,14 +136,14 @@ summary: >-
       </svg>
     </button></h2><p>O Milvus suporta vários tipos de funções de pesquisa para satisfazer as exigências de diferentes casos de utilização:</p>
 <ul>
-<li><a href="/docs/pt/single-vector-search.md#Basic-search">Pesquisa ANN</a>: Encontra os K vetores mais próximos do seu vetor de consulta.</li>
-<li><a href="/docs/pt/single-vector-search.md#Filtered-search">Pesquisa com filtragem</a>: Realiza uma pesquisa ANN sob condições de filtragem especificadas.</li>
-<li><a href="/docs/pt/single-vector-search.md#Range-search">Pesquisa por intervalo</a>: Encontra vetores dentro de um raio especificado a partir do seu vetor de consulta.</li>
+<li><a href="/docs/pt/single-vector-search.md#Single-Vector-Search">Pesquisa ANN</a>: Encontra os K vetores mais próximos do seu vetor de consulta.</li>
+<li><a href="/docs/pt/filtered-search.md#Filtered-Search">Pesquisa com filtragem</a>: Realiza uma pesquisa ANN sob condições de filtragem especificadas.</li>
+<li><a href="/docs/pt/range-search.md#Range-Search">Pesquisa por intervalo</a>: Encontra vetores dentro de um raio especificado a partir do seu vetor de consulta.</li>
 <li><a href="/docs/pt/multi-vector-search.md">Pesquisa híbrida</a>: Realiza uma pesquisa ANN com base em vários campos vetoriais.</li>
 <li><a href="/docs/pt/full-text-search.md">Pesquisa de texto completo</a>: Pesquisa de texto completo com base no BM25.</li>
 <li><a href="/docs/pt/weighted-ranker.md">Reordenação</a>: Ajusta a ordem dos resultados da pesquisa com base em critérios adicionais ou num algoritmo secundário, refinando os resultados iniciais da pesquisa ANN.</li>
-<li><a href="/docs/pt/get-and-scalar-query.md#Get-Entities-by-ID">Recuperação</a>: Recupera dados pelas suas chaves primárias.</li>
-<li><a href="/docs/pt/get-and-scalar-query.md#Use-Basic-Operators">Consulta</a>: Recupera dados utilizando expressões específicas.</li>
+<li><a href="/docs/pt/get-and-scalar-query.md#Use-Get">Recuperação</a>: Recupera dados pelas suas chaves primárias.</li>
+<li><a href="/docs/pt/get-and-scalar-query.md#Use-Query">Consulta</a>: Recupera dados utilizando expressões específicas.</li>
 </ul>
 <h2 id="Comprehensive-Feature-Set" class="common-anchor-header">Conjunto abrangente de funcionalidades<button data-href="#Comprehensive-Feature-Set" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -231,7 +231,7 @@ summary: >-
 <li><p><strong>Suporte a vários tipos de índices vetoriais e aceleração por hardware</strong></p>
 <p>O Milvus separa o sistema do motor de pesquisa vetorial principal, permitindo-lhe suportar todos os principais tipos de índices vetoriais otimizados para diferentes cenários, incluindo HNSW, IVF, FLAT (força bruta), SCANN e DiskANN, com variações <a href="/docs/pt/index-explained.md">baseadas em quantização</a> e <a href="/docs/pt/mmap.md">mmap</a>. O Milvus otimiza a pesquisa vetorial para funcionalidades avançadas, tais como <a href="/docs/pt/boolean.md">a filtragem de metadados</a> e <a href="/docs/pt/range-search.md">a pesquisa por intervalo</a>. Além disso, o Milvus implementa aceleração por hardware para melhorar o desempenho da pesquisa vetorial e suporta a indexação por GPU, como <a href="/docs/pt/gpu-cagra.md">o CAGRA</a> da NVIDIA.</p></li>
 <li><p><strong>Multilocação flexível e armazenamento «quente»/«frio»</strong></p>
-<p>O Milvus suporta <a href="/docs/pt/multi_tenancy.md#Multi-tenancy-strategies">a multilocação</a> através do isolamento ao nível da base de dados, coleção, partição ou chave de partição. Escolha uma estratégia de isolamento com base no número de locatários, no controlo de acesso e na carga de trabalho. Com <a href="/docs/pt/tiered-storage-overview.md">o armazenamento em camadas</a>, disponível no Milvus 2.6.4 e versões posteriores, os QueryNodes armazenam em cache dados provenientes do armazenamento de objetos persistente, conforme necessário. Isto pode reduzir os requisitos de recursos locais, mas uma consulta que necessite de dados não armazenados em cache implica E/S adicional e pode apresentar uma latência mais elevada. Configure <a href="/docs/pt/warm-up.md">o «Warm Up»</a> e <a href="/docs/pt/eviction.md">a evicção</a> de acordo com os seus padrões de acesso e avalie tanto as consultas «cold» como as «warm».</p></li>
+<p>O Milvus suporta <a href="/docs/pt/multi_tenancy.md#Multi-tenancy-strategies">a multilocação</a> através do isolamento ao nível da base de dados, da coleção, da partição ou da chave de partição. Escolha uma estratégia de isolamento com base no número de locatários, no controlo de acesso e na carga de trabalho. Com <a href="/docs/pt/tiered-storage-overview.md">o armazenamento em camadas</a>, disponível no Milvus 2.6.4 e versões posteriores, os QueryNodes armazenam em cache dados provenientes do armazenamento de objetos persistente, conforme necessário. Isto pode reduzir os requisitos de recursos locais, mas uma consulta que necessite de dados não armazenados em cache implica I/O adicional e pode apresentar uma latência mais elevada. Configure <a href="/docs/pt/warm-up.md">o «Warm Up»</a> e <a href="/docs/pt/eviction.md">a evicção</a> de acordo com os seus padrões de acesso e avalie tanto as consultas «cold» como as «warm».</p></li>
 <li><p><strong>Vetor esparso para pesquisa de texto completo e pesquisa híbrida</strong></p>
 <p>Para além da pesquisa semântica através de vetores densos, o Milvus também suporta nativamente <a href="/docs/pt/full-text-search.md">a pesquisa de texto completo</a> com o BM25, bem como incorporações esparsas aprendidas, tais como o SPLADE e o BGE-M3. Os utilizadores podem armazenar vetores esparsos e vetores densos na mesma coleção e definir funções para reclassificar os resultados de múltiplas solicitações de pesquisa. Veja exemplos de <a href="/docs/pt/full_text_search_with_milvus.md">pesquisa híbrida com pesquisa semântica + pesquisa de texto completo</a>.</p></li>
 <li><p><strong>Segurança de dados e controlo de acesso granular</strong></p>
@@ -254,7 +254,7 @@ summary: >-
       </svg>
     </button></h3><ul>
 <li><p>Integrações de modelos de incorporação
-Os modelos de incorporação convertem dados não estruturados na sua representação numérica num espaço de dados de alta dimensão, para que possa armazená-los no Milvus. Atualmente, o PyMilvus, o SDK em Python, integra vários modelos de incorporação para que possa preparar rapidamente os seus dados em incorporações vetoriais. Para mais detalhes, consulte <a href="/docs/pt/embeddings.md">a Visão Geral da Incorporação</a>.</p></li>
+Os modelos de incorporação convertem dados não estruturados na sua representação numérica num espaço de dados de alta dimensão, para que possa armazená-los no Milvus. Atualmente, o PyMilvus, o SDK para Python, integra vários modelos de incorporação para que possa preparar rapidamente os seus dados em incorporações vetoriais. Para mais detalhes, consulte <a href="/docs/pt/embeddings.md">a Visão Geral da Incorporação</a>.</p></li>
 <li><p>Integrações de modelos de reclassificação
 No domínio da recuperação de informação e da IA generativa, um reclassificador é uma ferramenta essencial que otimiza a ordem dos resultados das pesquisas iniciais. O PyMilvus também integra vários modelos de reclassificação para otimizar a ordem dos resultados devolvidos pelas pesquisas iniciais. Para mais detalhes, consulte <a href="/docs/pt/rerankers-overview.md">a Visão Geral dos Reclassificadores</a>.</p></li>
 <li><p>Integrações com o LangChain e outras ferramentas de IA
@@ -281,11 +281,11 @@ O Attu é uma interface gráfica intuitiva e multifuncional que o ajuda a gerir 
 <li><p>Birdwatcher
 O Birdwatcher é uma ferramenta de depuração para o Milvus. Ao utilizá-la para se ligar ao etcd, pode verificar o estado do seu sistema Milvus ou configurá-lo em tempo real. Para mais detalhes, consulte o <a href="/docs/pt/birdwatcher_overview.md">BirdWatcher</a>.</p></li>
 <li><p>Integrações com o Prometheus e o Grafana
-O Prometheus é um conjunto de ferramentas de código aberto para monitorização e alertas de sistemas no Kubernetes. O Grafana é uma plataforma de visualização de código aberto que se pode ligar a todas as fontes de dados. Pode utilizar o Prometheus e o Grafana como prestadores de serviços de monitorização para monitorizar visualmente o desempenho do Milvus distribuído. Para mais detalhes, consulte <a href="/docs/pt/monitor.md">«Implementação de serviços de monitorização</a>».</p></li>
+O Prometheus é um conjunto de ferramentas de código aberto para monitorização e alertas do sistema no Kubernetes. O Grafana é uma plataforma de visualização de código aberto que se pode ligar a todas as fontes de dados. Pode utilizar o Prometheus e o Grafana como prestadores de serviços de monitorização para monitorizar visualmente o desempenho do Milvus distribuído. Para mais detalhes, consulte <a href="/docs/pt/monitor.md">«Implementação de serviços de monitorização</a>».</p></li>
 <li><p>Milvus Backup
-O Milvus Backup é uma ferramenta que permite aos utilizadores efetuar cópias de segurança e restaurar dados do Milvus. Disponibiliza tanto uma CLI como uma API para se adaptar a diferentes cenários de aplicação. Para mais detalhes, consulte <a href="/docs/pt/milvus_backup_overview.md">Milvus Backup</a>.</p></li>
+O Milvus Backup é uma ferramenta que permite aos utilizadores efetuar cópias de segurança e restaurar dados do Milvus. Disponibiliza tanto a CLI como a API para se adaptar a diferentes cenários de aplicação. Para mais detalhes, consulte <a href="/docs/pt/milvus_backup_overview.md">Milvus Backup</a>.</p></li>
 <li><p>Milvus Capture Data Change (CDC)
-O Milvus CDC pode replicar alterações de dados de um cluster do Milvus para outro, para recuperação de desastres em configuração primário-de reserva. Para mais detalhes, consulte <a href="/docs/pt/milvus_cdc_overview.md">Milvus CDC</a>.</p></li>
+O Milvus CDC pode replicar alterações de dados de um cluster do Milvus para outro, para recuperação de desastres em modo primário-de reserva. Para mais detalhes, consulte <a href="/docs/pt/milvus_cdc_overview.md">Milvus CDC</a>.</p></li>
 <li><p>Conectores do Milvus
 O Milvus disponibiliza um conjunto de conectores para que possa integrar o Milvus de forma transparente com ferramentas de terceiros, como o Apache Spark. Atualmente, pode utilizar o nosso Conector Spark para enviar os seus dados do Milvus para o Apache Spark, para processamento de aprendizagem automática. Para mais detalhes, consulte <a href="/docs/pt/integrate_with_spark.md">Conector Spark-Milvus</a>.</p></li>
 <li><p>Serviços de Transmissão de Vetores (VTS)

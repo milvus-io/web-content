@@ -2,7 +2,7 @@
 id: text-highlighter.md
 title: Text HighlighterCompatible with Milvus 2.6.8+
 summary: >-
-  Milvus 中的高亮工具通过将文本字段中匹配的术语包裹在可自定义的标签中，对其进行标注。高亮功能有助于解释文档为何匹配，提高结果的可读性，并支持在搜索和
+  Milvus 中的高亮功能通过将文本字段中的匹配术语包裹在可自定义的标签中，对其进行标注。高亮功能有助于解释文档为何匹配，提高结果的可读性，并支持在搜索和
   RAG 应用中实现丰富的渲染效果。
 beta: Milvus 2.6.8+
 ---

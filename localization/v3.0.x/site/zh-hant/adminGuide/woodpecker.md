@@ -37,7 +37,7 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
       </svg>
     </button></h2><ul>
 <li>在 Milvus 3.x 中，Woodpecker 是<strong>預設的</strong>WAL／訊息佇列，作為記錄服務提供有序寫入與復原功能。無需外部訊息佇列服務（例如 Pulsar 或 Kafka）。</li>
-<li>Woodpecker 可以<strong>內嵌於</strong>Milvus/streaming 節點中運行（預設），或作為擁有獨立 Pod<strong>的專用服務</strong>運行（僅限分散式/叢集環境）。</li>
+<li>Woodpecker 可以<strong>內嵌於</strong>Milvus/流式處理節點中運行（預設），或作為擁有獨立 Pod 的<strong>專用服務</strong>運行（僅限分散式/叢集環境）。</li>
 <li>它支援三種<code translate="no">storage.type</code> 模式：物件儲存（<code translate="no">minio</code> ，預設）、本地檔案系統（<code translate="no">local</code> ）以及專用的<code translate="no">service</code> 。請參閱「<a href="#Deployment-modes">部署模式</a>」。</li>
 </ul>
 <h2 id="Quick-start" class="common-anchor-header">快速入門<button data-href="#Quick-start" class="anchor-icon" translate="no">
@@ -125,7 +125,7 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
 </ul></li>
 <li><code translate="no">woodpecker.logstore</code>
 <ul>
-<li>控制日誌區段的同步／刷新／壓縮／讀取政策。這些是調整吞吐量與延遲的主要控制項。</li>
+<li>控制日誌區段的同步／刷新／壓縮／讀取政策。這些是調整吞吐量與延遲的主要控制參數。</li>
 </ul></li>
 <li><code translate="no">woodpecker.storage</code>
 <ul>
@@ -156,12 +156,12 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
 <tbody>
 <tr><td><code translate="no">minio</code> （預設）</td><td>嵌入於 Milvus/串流節點中</td><td>物件儲存（MinIO／S3 相容）</td><td>受支援</td><td>受支援</td></tr>
 <tr><td><code translate="no">local</code></td><td>內建於 Milvus/串流節點中</td><td>本機檔案系統</td><td>支援</td><td>有限（所有節點都需要共用檔案系統，例如 NFS）</td></tr>
-<tr><td><code translate="no">service</code></td><td><strong>專用的 Woodpecker 服務</strong>（擁有自己的 Pod）</td><td>物件儲存（MinIO／S3 相容）</td><td><strong>不支援</strong></td><td>受支援</td></tr>
+<tr><td><code translate="no">service</code></td><td><strong>專用的 Woodpecker 服務</strong>（擁有專屬的 Pod）</td><td>物件儲存（MinIO／S3 相容）</td><td><strong>不支援</strong></td><td>受支援</td></tr>
 </tbody>
 </table>
 <p>備註：</p>
 <ul>
-<li>在<code translate="no">minio</code> 下，Woodpecker 與 Milvus 共用相同的物件儲存（MinIO/S3/GCS/OSS 等）。</li>
+<li>在<code translate="no">minio</code> 模式下，Woodpecker與Milvus共用相同的物件儲存（MinIO/S3/GCS/OSS等）。</li>
 <li>在「<code translate="no">local</code> 」模式下，單節點本機磁碟僅適用於「獨立模式」。若所有 Pod 皆可存取共用檔案系統（例如 NFS），則「叢集模式」亦可使用「<code translate="no">local</code> 」。</li>
 <li><strong><code translate="no">service</code> 此模式將 Woodpecker 作為獨立且可自主擴展的服務運行，僅適用於分散式／叢集部署。</strong>獨立部署則使用內嵌模式（<code translate="no">minio</code> 或<code translate="no">local</code> ）。</li>
 </ul>
@@ -180,7 +180,7 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下對照表彙整了當 Woodpecker 配置為<code translate="no">storage.type=minio</code> 時，目前已知的物件儲存後端相容性。此資訊基於<a href="https://github.com/zilliztech/woodpecker/discussions/150">GitHub 討論串 #150</a>。</p>
+    </button></h2><p>以下對照表摘要了當 Woodpecker 配置為<code translate="no">storage.type=minio</code> 時，目前已知的物件儲存後端相容性。此資訊基於<a href="https://github.com/zilliztech/woodpecker/discussions/150">GitHub 討論 #150</a>。</p>
 <table>
 <thead>
 <tr><th>供應商／服務</th><th>狀態</th><th>備註</th></tr>
@@ -188,10 +188,10 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
 <tbody>
 <tr><td>Azure Blob Storage</td><td>受支援</td><td>使用原生 Azure SDK。</td></tr>
 <tr><td>AWS S3</td><td>已支援</td><td>原生 S3，並完全支援條件寫入。</td></tr>
-<tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>已支援</td><td>完整支援 S3 條件寫入功能。</td></tr>
+<tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>已支援</td><td>完全支援 S3 條件寫入。</td></tr>
 <tr><td>阿里雲 OSS</td><td>已支援</td><td>透過其 S3 相容介面提供支援。</td></tr>
 <tr><td>騰訊 COS</td><td>支援</td><td>透過其 S3 相容介面提供支援。</td></tr>
-<tr><td>Google Cloud Storage (GCS)</td><td>支援</td><td>透過 S3 互通模式支援。</td></tr>
+<tr><td>Google Cloud Storage (GCS)</td><td>受支援</td><td>透過 S3 互通模式支援。</td></tr>
 <tr><td>華為雲 OBS</td><td>不支援</td><td>缺乏所需的「條件寫入」語義。</td></tr>
 <tr><td>VAST Data</td><td>受支援</td><td>經社群驗證；僅適用於非版本化儲存桶。</td></tr>
 <tr><td>其他 S3 相容儲存服務</td><td>部分</td><td>取決於是否完全支援 S3 條件寫入語義。</td></tr>
@@ -237,7 +237,7 @@ summary: 了解 Woodpecker 如何在 Milvus 中作為預設訊息佇列（WAL）
 <pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>此範例將 Woodpecker 設定為訊息佇列，並啟用串流節點。首次啟動時，拉取映像檔可能需要一些時間；請等待直到所有 Pod 都準備就緒：</p>
+<p>此範例將 Woodpecker 設定為訊息佇列，並啟用串流節點。若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.7</code> ），請先下載<code translate="no">milvus_cluster_woodpecker.yaml</code> ，並將<code translate="no">spec.components.image</code> 設定為<code translate="no">milvusdb/milvus:v3.0.7</code> ，再執行<code translate="no">kubectl apply</code> 。首次啟動時，拉取映像檔可能需要一些時間；請等待直到所有 Pod 都準備就緒：</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -259,7 +259,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>執行以下指令以解除安裝 Milvus 叢集。</p>
 <pre><code translate="no" class="language-bash">kubectl delete milvus my-release
 <button class="copy-code-btn"></button></code></pre>
-<p>若需調整 Woodpecker 參數，請參照「<a href="#Configuration">配置</a>」章節中的設定說明。</p>
+<p>若需調整 Woodpecker 參數，請依照「<a href="#Configuration">設定</a>」章節所述的設定步驟操作。</p>
 <h3 id="Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="common-anchor-header">在 Kubernetes 上為 Milvus 叢集啟用 Woodpecker（Helm Chart，storage=minio）<button data-href="#Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -310,12 +310,12 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在 Milvus 3.x 中，Docker 獨立部署<strong>預設會使用</strong> <strong>Woodpecker，並以本機檔案系統</strong>作為其 WAL 後端 — 無需額外設定。請參照《<a href="/docs/zh-hant/install_standalone-docker.md">在 Docker 中執行 Milvus</a>》：</p>
+    </button></h3><p>在 Milvus 3.x 中，Docker 獨立部署<strong>預設會使用</strong> <strong>Woodpecker，並以本機檔案系統</strong>作為其 WAL 後端 — 無需額外配置。請參照《<a href="/docs/zh-hant/install_standalone-docker.md">在 Docker 中執行 Milvus</a>》：</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp
 curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh -o standalone_embed.sh
 bash standalone_embed.sh start
 <button class="copy-code-btn"></button></code></pre>
-<p>若要調整 Woodpecker，請在首次啟動後編輯生成的 `<code translate="no">user.yaml</code> ` 檔案，並執行 `<code translate="no">bash standalone_embed.sh restart</code> ` 以套用變更（執行 `<code translate="no">start</code> ` 會重新生成 `<code translate="no">user.yaml</code>`，因此請使用 `<code translate="no">restart</code>` 來套用編輯內容）：</p>
+<p>若要調整 Woodpecker，請在首次啟動後編輯生成的 `<code translate="no">user.yaml</code> ` 檔案，並執行 `<code translate="no">bash standalone_embed.sh restart</code> ` 以套用變更（執行 `<code translate="no">start</code> ` 會重新生成 `<code translate="no">user.yaml</code>`，因此請使用 `<code translate="no">restart</code>` 套用編輯內容）：</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># user.yaml</span>
 <span class="hljs-attr">woodpecker:</span>
   <span class="hljs-attr">logstore:</span>
@@ -378,19 +378,20 @@ docker restart milvus-standalone
 <p>Woodpecker<strong>服務模式是</strong> <strong>Milvus 3.0</strong>的一項功能。對於分散式／叢集部署，您可以透過設定 `<code translate="no">streaming.woodpecker.embedded=false</code>`，將 Woodpecker<strong>作為專用服務</strong>（獨立 Pod）運行，而非嵌入至串流節點中：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>此設定會將 Woodpecker 部署為專用的 StatefulSet（<code translate="no">my-release-milvus-woodpecker</code> ，預設 4 個複本），由無頭服務作為前端，並透過<code translate="no">18080</code> （服務）、<code translate="no">17946</code> （閒聊）及<code translate="no">9091</code> （指標）這三個埠進行閒聊式叢集，儲存後端則採用 MinIO。 該服務需要<strong>3</strong>個節點的法定人數；預設的<strong>4</strong>個複本既能維持法定人數，又能容忍單一節點故障，因此請勿將 `<code translate="no">woodpecker.replicaCount</code> ` 設定為低於 3。該叢集還包含一個獨立的 `<code translate="no">woodpecker</code> ` Pod 集合：</p>
+<p>此設定會將 Woodpecker 部署為專用的 StatefulSet（<code translate="no">my-release-milvus-woodpecker</code> ，預設 4 個複本），由無頭服務作為前端，並透過<code translate="no">18080</code> （服務）、<code translate="no">17946</code> （閒聊）及<code translate="no">9091</code> （指標）這三個埠進行閒聊式叢集化，儲存後端則使用 MinIO。 該服務需要<strong>3</strong>個節點的法定人數；預設的<strong>4</strong>個複本可在容忍單一節點故障的同時維持法定人數，因此請勿將 `<code translate="no">woodpecker.replicaCount</code> ` 設定為低於 3。該叢集隨後將包含一個獨立的<code translate="no">woodpecker</code> Pod 集合：</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">3</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Woodpecker 的<code translate="no">service</code> 模式僅適用於<strong>分散式／叢集部署</strong>— 獨立部署則會執行內嵌式 Woodpecker（<code translate="no">minio</code> 或<code translate="no">local</code> ）。Milvus Operator 目前尚不支援 Woodpecker 服務模式。</p>
+<p>Woodpecker 的<code translate="no">service</code> 模式僅適用於<strong>分散式／叢集部署</strong>— 獨立部署會執行內嵌式 Woodpecker（<code translate="no">minio</code> 或<code translate="no">local</code> ）。Milvus Operator 目前尚不支援 Woodpecker 服務模式。</p>
 </div>
 <h2 id="Throughput-tuning-tips" class="common-anchor-header">吞吐量調校要點<button data-href="#Throughput-tuning-tips" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -427,7 +428,7 @@ docker restart milvus-standalone
 <ul>
 <li>儲存端
 <ul>
-<li><strong>物件儲存（MinIO／S3 相容）</strong>：提高並發數並增大物件大小（避免使用微小物件）。注意網路與儲存桶的頻寬限制。單一 SSD 上的 MinIO 節點，本地頻寬通常上限約為 100 MB/s；單一 EC2 連線至 S3 則可達到 GB/s。</li>
+<li><strong>物件儲存（MinIO／S3 相容）</strong>：提高並發數並增大物件大小（避免使用微小物件）。請留意網路與儲存桶的頻寬限制。單一 SSD 上的 MinIO 節點，其本地頻寬通常上限約為 100 MB/s；單一 EC2 連線至 S3 則可達到 GB/s 級別。</li>
 <li><strong>本機／共用檔案系統（本機）</strong>：優先選用 NVMe／高速硬碟。確保檔案系統能妥善處理小量寫入及 fsync 延遲。</li>
 </ul></li>
 <li>Woodpecker 調整參數
@@ -438,7 +439,7 @@ docker restart milvus-standalone
 </ul></li>
 <li>客戶端／應用程式端
 <ul>
-<li>使用較大的批次大小，並增加並發寫入者／客戶端數量。</li>
+<li>使用較大的批次大小，並增加並行寫入者／客戶端數量。</li>
 <li>控制刷新／索引建置的時機（在觸發前先進行批次彙總），以避免頻繁的小量寫入。</li>
 </ul></li>
 </ul>
@@ -457,7 +458,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>服務模式在維持以物件儲存為後端的 WAL 高寫入吞吐量的同時，還增加了低延遲（請參閱「<a href="#Latency">延遲」</a>）。 上述儲存端與客戶端側的調校方法依然適用；此外，由於 Woodpecker 作為獨立服務運行，您可以透過增加複本（<code translate="no">woodpecker.replicaCount</code> ，預設為 4）來水平擴展寫入容量，且寫入操作可受益於單次 RTT 法定人數複製，以及能避免經由中介伺服器轉發的拓撲感知讀取。</p>
+    </button></h3><p>服務模式在維持以物件儲存為後端的 WAL 高寫入吞吐量的同時，還增加了低延遲（請參閱「<a href="#Latency">延遲」</a>）。 上述儲存端與客戶端側的調校方法依然適用；此外，由於 Woodpecker 以獨立服務形式運行，您可以透過增加複本（<code translate="no">woodpecker.replicaCount</code> ，預設為 4）來水平擴展寫入容量，且寫入操作可受益於單 RTT 法定人數複製，以及能避免經由中介伺服器轉發的拓撲感知讀取。</p>
 <p><strong>批次插入示範</strong>— 請使用以下指令測量寫入吞吐量：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 <span class="hljs-keyword">import</span> random
@@ -531,7 +532,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Woodpecker 是一款專為物件儲存設計的雲原生 WAL，在吞吐量、成本與延遲之間取得權衡。輕量級的嵌入式模式優先考量成本與吞吐量的優化，因為多數情境僅需在特定時間內完成資料寫入，而非要求個別寫入請求具備低延遲。 因此，Woodpecker 採用批次寫入機制，針對本地檔案系統儲存後端，預設間隔為 10 毫秒；針對 MinIO 類型的儲存後端，預設間隔則為 200 毫秒。在寫入速度較慢的情況下，最大延遲等於間隔時間加上沖洗時間。</p>
+    </button></h3><p>Woodpecker 是一款專為物件儲存設計的雲原生 WAL，在吞吐量、成本與延遲之間取得平衡。輕量級的嵌入式模式優先考量成本與吞吐量的優化，因為多數情境僅需在特定時間內完成資料寫入，而非要求個別寫入請求具備低延遲。 因此，Woodpecker 採用批次寫入機制，其預設間隔時間為：針對本地檔案系統儲存後端為 10 毫秒，針對 MinIO 類型的儲存後端則為 200 毫秒。在寫入速度較慢的情況下，最大延遲等於間隔時間加上沖洗時間。</p>
 <p>請注意，批次插入不僅由時間間隔觸發，亦受批次大小影響，其預設值為 2MB。</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">服務模式（Milvus 3.0+）<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -548,12 +549,12 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>服務模式在維持低成本的同時，可實現<strong>毫秒級的寫入延遲</strong>——與傳統的三副本本地磁碟 WAL 處於同一量級。在典型的三副本跨可用區域（AZ）部署中，寫入延遲維持在毫秒範圍內。其實現方式如下：</p>
+    </button></h3><p>服務模式在保持低成本的同時，可實現<strong>毫秒級的寫入延遲</strong>——與傳統的三副本本地磁碟 WAL 處於同一量級。在典型的三副本、跨可用區域（AZ）部署中，寫入延遲維持在毫秒範圍內。其實現方式如下：</p>
 <ul>
 <li><strong>單 RTT 法定數寫入</strong>— 由客戶端驅動的複製可在單次往返內完成法定數寫入，跨可用區域流量固定為兩個副本的資料量（相較於基於中介/領導節點的複製通常會產生額外約 1/3 的跨可用區域流量）。</li>
 <li><strong>拓撲感知單跳讀取</strong>— 每次讀取皆直接連線至最近的副本，而非透過中介節點轉發，從而避免了基於中介節點系統中隨機的跨可用區域讀取（約佔跨可用區域讀取流量的 2/3）。</li>
 <li><strong>區段滾動後立即上傳至物件儲存</strong>— 每個區段皆追蹤其完整生命週期，並在滾動後立即上傳至物件儲存，在維持低延遲的同時，將本地磁碟佔用空間與儲存成本控制在低水平。</li>
-<li><strong>無持續的節點對節點複製</strong>— 日誌持久化至充當共享儲存的物件儲存中，因此故障轉移時僅需重新上傳存活的副本（無需複製整個節點），擴展能力不受節點間複製頻寬限制，且大規模節點更換不會引發複製風暴。</li>
+<li><strong>無持續的節點對節點複製</strong>— 日誌持久化至充當共享儲存的物件儲存中，因此故障轉移時僅需重新上傳存活的副本（無需複製整個節點），擴展性不受節點間複製頻寬限制，且大規模節點更換不會引發複製風暴。</li>
 </ul>
 <p>在跨可用區域（AZ）部署中，相較於基於中介軟體的日誌系統，此服務模式還能節省約<strong>1/3 的寫入流量</strong>及<strong>2/3 的讀取</strong>流量。完整的設計與成本分析，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構</a>》。</p>
 <p>有關架構、部署模式（MemoryBuffer / QuorumBuffer）及效能的詳細資訊，請參閱《<a href="/docs/zh-hant/woodpecker_architecture.md">Woodpecker 架構</a>》。</p>
@@ -588,7 +589,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在 Milvus 2.6.x 中，Woodpecker 內嵌於 Milvus 並包含在<strong>Milvus 映像中</strong>。下表記錄了各 Milvus 發行版所使用的 Woodpecker 函式庫；無需部署或升級獨立的 Woodpecker 伺服器映像。 請升級 Milvus 以更新內嵌的 Woodpecker 函式庫。每個版本範圍均包含兩個端點。</p>
+    </button></h3><p>在 Milvus 2.6.x 中，Woodpecker 以嵌入式方式運行於 Milvus 內，並包含在<strong>Milvus 映像中</strong>。下表記錄了各 Milvus 發行版所使用的 Woodpecker 函式庫；無需部署或升級獨立的 Woodpecker 伺服器映像。 請升級 Milvus 以更新內嵌的 Woodpecker 函式庫。每個版本範圍均包含兩個端點。</p>
 <table>
 <thead>
 <tr><th>Milvus 發行版</th><th>內嵌 Woodpecker 函式庫</th><th>依賴來源</th></tr>
@@ -599,10 +600,10 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.3–v2.6.5</td><td><code translate="no">v0.1.6</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.3/pkg/go.mod">首次發行</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.5/pkg/go.mod">最後發行</a></td></tr>
 <tr><td>v2.6.6</td><td><code translate="no">v0.1.11</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.6/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v2.6.7</td><td><code translate="no">v0.1.12</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v2.6.8–v2.6.12</td><td><code translate="no">v0.1.13</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.8/pkg/go.mod">首次發布</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.12/pkg/go.mod">最新發布</a></td></tr>
+<tr><td>v2.6.8–v2.6.12</td><td><code translate="no">v0.1.13</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.8/pkg/go.mod">首次發行</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.12/pkg/go.mod">最新發行</a></td></tr>
 <tr><td>v2.6.13–v2.6.15</td><td><code translate="no">v0.1.14-0.20260317120738-e47dc37481fd</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.13/pkg/go.mod">首次發行</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.15/pkg/go.mod">最後發行</a></td></tr>
 <tr><td>v2.6.16–v2.6.17</td><td><code translate="no">v0.1.14-0.20260427080535-9dc9b3189baa</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.16/pkg/go.mod">首次發行</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.17/pkg/go.mod">最後發行</a></td></tr>
-<tr><td>v2.6.18–v2.6.23</td><td><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.18/pkg/go.mod">首次發布</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.23/pkg/go.mod">最後發布</a></td></tr>
+<tr><td>v2.6.18–v2.6.23</td><td><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.18/pkg/go.mod">首次發行</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.23/pkg/go.mod">最後發行</a></td></tr>
 <tr><td>v2.6.24–v2.6.25</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">首次發布</a>·<a href="https://github.com/milvus-io/milvus/blob/v2.6.25/pkg/go.mod">最後發布</a></td></tr>
 </tbody>
 </table>
@@ -622,7 +623,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>自 Milvus 3.0 起，支援 Woodpecker 服務模式。<strong>Woodpecker 客戶端函式庫</strong>已內建於 Milvus 映像中，而<strong>Woodpecker 伺服器映像</strong>則會獨立發布並部署。請使用<code translate="no">woodpecker.image.tag</code> 來設定伺服器映像版本。</p>
+    </button></h3><p>自 Milvus 3.0 起，已支援 Woodpecker 服務模式。<strong>Woodpecker 客戶端函式庫</strong>已內建於 Milvus 映像中，而<strong>Woodpecker 伺服器映像</strong>則會獨立發布並部署。請使用<code translate="no">woodpecker.image.tag</code> 來設定伺服器映像版本。</p>
 <p>客戶端與舊版伺服器版本向下相容。升級 Milvus 時，建議同時將 Woodpecker 服務映像升級至下表對應的版本，以確保客戶端與伺服器皆能獲得該版本的修正。伺服器欄位列出建議的搭配組合；該欄位並未指定最低相容的伺服器版本。</p>
 <table>
 <thead>
@@ -657,10 +658,10 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><th>Milvus 系列</th><th>最新的 Milvus 穩定版本</th><th>內建的 Woodpecker 函式庫／客戶端</th><th>建議的服務映像標籤</th></tr>
 </thead>
 <tbody>
-<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">v2.6.25</a></td><td><code translate="no">v0.1.44</code> (嵌入式)</td><td>不適用</td></tr>
+<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">v2.6.25</a></td><td><code translate="no">v0.1.44</code> (內嵌)</td><td>不適用</td></tr>
 <tr><td>3.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.3">v3.0.3</a></td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td></tr>
 </tbody>
 </table>
-<p>我們建議<strong>您</strong>升級至<strong>所選 Milvus 發行版本系列中的最新穩定修補版本，</strong>以取得最新的修正程式，包括捆綁的 Woodpecker 函式庫更新。若要查看較新版本，請參閱<a href="https://github.com/milvus-io/milvus/releases">Milvus 發行清單及</a>目標版本的<code translate="no">pkg/go.mod</code><a href="https://github.com/milvus-io/milvus/releases">頁面</a>；上表所列為指定日期當下可用的發行版本。</p>
-<p>若採用<strong>Woodpecker 服務模式</strong>，我們建議<strong>使用 Milvus 3.0.3 或更新版本，並搭配 Woodpecker v0.1.46 或更新版本</strong>。在服務模式下升級 Milvus 時，請一併將獨立部署的 Woodpecker 伺服器映像檔更新至對應的建議版本。</p>
+<p>我們建議<strong>您</strong>升級至<strong>所選 Milvus 發行版本系列中的最新穩定修補版本，</strong>以取得最新修正程式，包括捆綁的 Woodpecker 函式庫更新。若要查看較新版本，請參閱<a href="https://github.com/milvus-io/milvus/releases">Milvus 發行清單以及</a>目標版本的<code translate="no">pkg/go.mod</code> 頁面；上表所列為指定日期當下可用的發行版本。</p>
+<p>若採用<strong>Woodpecker 服務模式</strong>，我們建議<strong>使用 Milvus 3.0.3 或更新版本，並搭配 Woodpecker v0.1.46 或更新版本</strong>。在服務模式下升級 Milvus 時，請一併將獨立部署的 Woodpecker 伺服器映像檔更新至相應的建議版本。</p>
 <p>有關升級步驟，請參閱《<a href="/docs/zh-hant/upgrade_milvus_cluster-helm.md">使用 Helm 升級 Milvus 叢集</a>》、<a href="/docs/zh-hant/upgrade_milvus_cluster-operator.md">《使用 Milvus Operator 升級 Milvus 叢集</a>》或《<a href="/docs/zh-hant/upgrade_milvus_standalone-docker.md">使用 Docker Compose 升級 Milvus 獨立執行環境</a>》。</p>

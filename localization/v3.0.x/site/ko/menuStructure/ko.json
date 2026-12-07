@@ -185,7 +185,7 @@
         ]
       },
       {
-        "label": "Milvus 서버에 연결",
+        "label": "Milvus 서버에 연결하기",
         "id": "connect-to-milvus-server.md",
         "order": 3,
         "children": []
@@ -293,7 +293,7 @@
     ]
   },
   {
-    "label": "사용자 가이드",
+    "label": "사용자 안내서",
     "id": "userguide",
     "isMenu": true,
     "order": 3,
@@ -322,7 +322,7 @@
             "children": []
           },
           {
-            "label": "외부 컬렉션 생성",
+            "label": "외부 컬렉션 만들기",
             "id": "create-an-external-collection.md",
             "order": 2,
             "children": []
@@ -389,7 +389,7 @@
             "children": []
           },
           {
-            "label": "주 필드 및 자동 식별자",
+            "label": "주 필드 및 자동 식별(AutoID)",
             "id": "primary-field.md",
             "order": 1,
             "children": []
@@ -517,7 +517,7 @@
             "children": []
           },
           {
-            "label": "Null 허용 필드",
+            "label": "Null이 허용되는 필드",
             "id": "nullable-and-default.md",
             "order": 14,
             "children": []
@@ -643,7 +643,7 @@
                     "children": []
                   },
                   {
-                    "label": "아랍권과의 관계 정상화",
+                    "label": "아랍어 표준화",
                     "id": "arabic-normalization-filter.md",
                     "order": 2,
                     "children": []
@@ -691,7 +691,7 @@
                     "children": []
                   },
                   {
-                    "label": "분해기",
+                    "label": "탈화합기",
                     "id": "decompounder-filter.md",
                     "order": 10,
                     "children": []
@@ -709,7 +709,7 @@
                     "children": []
                   },
                   {
-                    "label": "정규 표현식",
+                    "label": "정규식",
                     "id": "regex-filter.md",
                     "order": 13,
                     "children": []
@@ -745,26 +745,26 @@
           {
             "label": "컬렉션 필드 변경",
             "id": "alter-collection-field.md",
-            "order": 16,
+            "order": 17,
             "children": []
           },
           {
             "label": "컬렉션 스키마 변경",
             "id": "add-fields-to-an-existing-collection.md",
-            "order": 17,
+            "order": 18,
             "children": []
           },
           {
             "label": "외부 컬렉션 스키마 변경",
             "id": "alter-external-collection-schema.md",
-            "order": 18,
+            "order": 19,
             "children": []
           },
           {
             "label": "모범 사례",
             "id": "best-practices",
             "isMenu": true,
-            "order": 19,
+            "order": 20,
             "children": [
               {
                 "label": "검색을 위한 데이터 모델 설계",
@@ -938,7 +938,7 @@
             ]
           },
           {
-            "label": "희소 벡터 인덱스",
+            "label": "스파스 벡터 인덱스",
             "id": "sparse-vector-indexes",
             "order": 4,
             "isMenu": true,
@@ -1083,7 +1083,7 @@
             "children": []
           },
           {
-            "label": "주키 검색",
+            "label": "기본 키 검색",
             "id": "primary-key-search.md",
             "order": 5,
             "children": []
@@ -1303,7 +1303,7 @@
                 "children": []
               },
               {
-                "label": "베드록",
+                "label": "기초 암반",
                 "id": "bedrock.md",
                 "order": 4,
                 "children": []
@@ -1371,7 +1371,7 @@
             "isMenu": true,
             "children": [
               {
-                "label": "가중 순위 산정기",
+                "label": "가중 순위 결정기",
                 "id": "weighted-ranker.md",
                 "order": 0,
                 "children": []
@@ -1509,7 +1509,7 @@
                 "children": []
               },
               {
-                "label": "XGBoost를 사용하여 재순위 지정",
+                "label": "XGBoost를 이용한 재순위 지정",
                 "id": "rerank-with-xgboost.md",
                 "order": 3,
                 "children": []
@@ -1888,7 +1888,7 @@
                 "children": []
               },
               {
-                "label": "Milvus Operator와 함께",
+                "label": "Milvus Operator를 사용하여",
                 "id": "configure_operator.md",
                 "order": 2,
                 "children": []
@@ -2058,7 +2058,7 @@
             ]
           },
           {
-            "label": "객체 스토리지",
+            "label": "오브젝트 스토리지",
             "id": "object-storage.md",
             "order": 2,
             "children": []
@@ -2130,7 +2130,7 @@
                     "children": []
                   },
                   {
-                    "label": "펄서 ↔ 딱따구리",
+                    "label": "펄서 ↔ 우드페커",
                     "id": "switch-pulsar-woodpecker.md",
                     "order": 2,
                     "children": []
@@ -2172,7 +2172,7 @@
             "children": []
           },
           {
-            "label": "스케일 종속성",
+            "label": "스케일 관련 종속성",
             "id": "scale-dependencies.md",
             "order": 3,
             "children": []
@@ -2330,7 +2330,7 @@
                 "children": []
               },
               {
-                "label": "프릴리저 그룹",
+                "label": "프리빌리지 그룹",
                 "id": "privilege_group.md",
                 "order": 2,
                 "children": []
@@ -2372,7 +2372,7 @@
       {
         "label": "Milvus 웹 UI",
         "id": "milvus-webui.md",
-        "order": "12",
+        "order": 12,
         "children": []
       }
     ]
@@ -2450,7 +2450,7 @@
                     "children": []
                   },
                   {
-                    "label": "동일 버킷 내 인스턴스 간 마이그레이션",
+                    "label": "동일한 버킷 내 인스턴스 간 마이그레이션",
                     "id": "shared-bucket-backup-and-restore.md",
                     "order": 1,
                     "children": []
@@ -2589,7 +2589,7 @@
         "children": []
       },
       {
-        "label": "Milvus 크기 조정 도구",
+        "label": "Milvus 사이즈 측정 도구",
         "id": "sizing",
         "order": 7,
         "externalLink": "https://milvus.io/tools/sizing/",
@@ -2658,7 +2658,7 @@
                 "children": []
               },
               {
-                "label": "지나 AI",
+                "label": "Jina AI",
                 "id": "embed-with-jina.md",
                 "order": 7,
                 "children": []
@@ -2744,7 +2744,7 @@
                 "children": []
               },
               {
-                "label": "지나 AI",
+                "label": "Jina AI",
                 "id": "rerankers-jina.md",
                 "order": 5,
                 "children": []
@@ -2952,7 +2952,7 @@
         ]
       },
       {
-        "label": "요원들",
+        "label": "에이전트",
         "id": "integrate-agents",
         "order": 4,
         "children": [
@@ -3103,13 +3103,13 @@
             "children": []
           },
           {
-            "label": "지나 AI",
+            "label": "Jina AI",
             "id": "integrate_with_jina.md",
             "order": 11,
             "children": []
           },
           {
-            "label": "트웰브 랩스",
+            "label": "Twelve Labs",
             "id": "video_search_with_twelvelabs_and_milvus.md",
             "order": 12,
             "children": []

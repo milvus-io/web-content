@@ -1,8 +1,8 @@
 ---
 id: coordinator_ha.md
 summary: >-
-  Découvrez la motivation et la procédure des coordinateurs Milvus pour
-  travailler en veille active.
+  Découvrez les motivations et la procédure permettant aux coordinateurs Milvus
+  de travailler en « veille active ».
 title: Coordinateur HA
 ---
 <h1 id="Coordinator-HA" class="common-anchor-header">Coordinateur HA<button data-href="#Coordinator-HA" class="anchor-icon" translate="no">
@@ -20,8 +20,8 @@ title: Coordinateur HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Comme le montre l'<a href="/docs/fr/architecture_overview.md">architecture</a> Milvus, Milvus est constitué de nombreux composants qui fonctionnent de manière distribuée. Parmi tous les composants, Milvus assure la haute disponibilité des travailleurs grâce à la <a href="/docs/fr/scaleout.md">mise à l'échelle des</a> nœuds, ce qui fait des coordinateurs le seul maillon faible de la chaîne.</p>
-<h2 id="Overview" class="common-anchor-header">Vue d'ensemble<button data-href="#Overview" class="anchor-icon" translate="no">
+    </button></h1><p>Comme le montre <a href="/docs/fr/architecture_overview.md">l’architecture de Milvus</a>, ce système se compose de nombreux composants qui fonctionnent de manière distribuée. Parmi tous ces composants, Milvus garantit la haute disponibilité des nœuds de travail grâce à <a href="/docs/fr/scaleout.md">l’évolutivité verticale et horizontale</a> des nœuds, ce qui fait des coordinateurs le seul maillon faible de la chaîne.</p>
+<h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,13 +36,15 @@ title: Coordinateur HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans la version 2.2.3, Milvus met en œuvre la haute disponibilité pour les coordinateurs afin qu'ils fonctionnent en mode actif-standby, en atténuant les éventuels points de défaillance uniques (SPoF) qui peuvent entraîner l'indisponibilité du service.</p>
-<p>
+    </button></h2><p>Dans la version 2.2.3, Milvus met en œuvre la haute disponibilité pour les coordinateurs afin de leur permettre de fonctionner en mode actif-de secours, atténuant ainsi les éventuels points de défaillance uniques (SPoF) susceptibles d’entraîner l’indisponibilité du service.</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" />
-   </span> <span class="img-wrapper"> <span>Coordinateur HA</span> </span></p>
-<p>La figure ci-dessus illustre le fonctionnement des coordinateurs en mode actif-veille. Lorsqu'une paire de coordinateurs démarre, ils s'enregistrent auprès d'etcd en utilisant leur ID de serveur et sont en compétition pour le rôle actif. Le coordinateur qui réussit à louer le rôle actif auprès de l'etcd commencera à servir, et l'autre coordinateur de la paire restera en veille, surveillant le rôle actif et prêt à servir si le coordinateur actif meurt.</p>
-<h2 id="Enable-coordinator-HA" class="common-anchor-header">Activer le coordinateur HA<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/coordinator_ha.png" alt="Coordinator HA" class="doc-image" id="coordinator-ha" /> 
+   <span>Haute disponibilité des coordinateurs</span>
+  
+ </span></p>
+<p>La figure ci-dessus illustre le fonctionnement des coordinateurs en mode actif-veille. Lorsqu’une paire de coordinateurs démarre, ils s’enregistrent auprès d’etcd à l’aide de leur identifiant de serveur et se disputent le rôle actif. Le coordinateur qui parvient à obtenir le rôle actif auprès d’etcd commence à fournir le service, tandis que l’autre coordinateur de la paire reste en veille, surveillant le rôle actif et prêt à prendre le relais en cas de défaillance du coordinateur actif.</p>
+<h2 id="Enable-coordinator-HA" class="common-anchor-header">Activer la haute disponibilité des coordinateurs<button data-href="#Enable-coordinator-HA" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -72,12 +74,12 @@ title: Coordinateur HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire travailler en mode actif-standby, vous devez apporter les modifications suivantes à votre fichier <code translate="no">values.yaml</code>.</p>
+    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire fonctionner en mode actif-de réserve, vous devez apporter les modifications suivantes à votre fichier ` <code translate="no">values.yaml</code> `.</p>
 <ul>
-<li>Remplacez <code translate="no">xxxCoordinator.replicas</code> par <code translate="no">2</code>.</li>
-<li>Remplacez <code translate="no">xxxCoordinator.activeStandby.enabled</code> par <code translate="no">true</code>.</li>
+<li>Définissez <code translate="no">xxxCoordinator.replicas</code> sur <code translate="no">2</code>.</li>
+<li>Définissez ` <code translate="no">xxxCoordinator.activeStandby.enabled</code> ` sur ` <code translate="no">true</code>`.</li>
 </ul>
-<p>L'extrait de code suivant utilise RootCoord comme exemple. Vous pouvez faire de même pour les coordinateurs d'autres types.</p>
+<p>L'extrait de code suivant utilise RootCoord à titre d'exemple. Vous pouvez procéder de la même manière pour d'autres types de coordinateurs.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoordinator:</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
   <span class="hljs-comment"># You can set the number of replicas greater than 1 only if you also need to set activeStandby.enabled to true.</span>
@@ -109,8 +111,8 @@ title: Coordinateur HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire travailler en mode actif-standby, vous pouvez ajouter quelques définitions au fichier <code translate="no">docker-compose</code> que vous utilisez pour démarrer votre cluster Milvus.</p>
-<p>L'extrait de code suivant utilise RootCoord comme exemple. Vous pouvez faire de même pour les coordinateurs d'autres types.</p>
+    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire fonctionner en mode actif-de secours, vous pouvez ajouter certaines définitions au fichier ` <code translate="no">docker-compose</code> ` que vous utilisez pour démarrer votre cluster Milvus.</p>
+<p>L'extrait de code suivant utilise RootCoord à titre d'exemple. Vous pouvez procéder de la même manière pour d'autres types de coordinateurs.</p>
 <pre><code translate="no" class="language-yaml">  <span class="hljs-attr">rootcoord:</span>
     <span class="hljs-attr">container_name:</span> <span class="hljs-string">milvus-rootcoord</span>
     <span class="hljs-attr">image:</span> <span class="hljs-string">milvusdb/milvus:v2.2.3</span>
@@ -159,13 +161,13 @@ title: Coordinateur HA
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire fonctionner en mode actif-veille, vous pouvez</p>
+    </button></h3><p>Pour démarrer plusieurs coordinateurs et les faire fonctionner en mode actif-de réserve, vous pouvez</p>
 <ol>
-<li><p>Télécharger le code source de Milvus sur votre disque local et <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">démarrer un cluster Milvus à partir du code source</a> comme suit :</p>
+<li><p>Télécharger le code source de Milvus sur votre disque local, puis <a href="https://github.com/milvus-io/milvus/blob/master/DEVELOPMENT.md">démarrer un cluster Milvus à partir de ce code source</a> comme suit :</p>
 <pre><code translate="no" class="language-shell">sudo ./scripts/start_cluster.sh
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus fonctionne avec un seul coordinateur de chaque type à la fin de cette étape.</p></li>
-<li><p>Mettez à jour <code translate="no">milvus.yaml</code> pour modifier le numéro de port du coordinateur de chaque type. Ce qui suit utilise <strong>rootCoord</strong> comme exemple.</p>
+<p>À l’issue de cette étape, Milvus ne fonctionne qu’avec un seul coordinateur de chaque type.</p></li>
+<li><p>Modifiez le fichier ` <code translate="no">milvus.yaml</code> ` pour changer le numéro de port du coordinateur de chaque type. L'exemple suivant utilise ` <strong>rootCoord</strong> `.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">rootCoord:</span>
   <span class="hljs-attr">address:</span> <span class="hljs-string">localhost</span>
   <span class="hljs-attr">port:</span> <span class="hljs-number">53100</span> <span class="hljs-comment"># change to 53001</span>
@@ -176,18 +178,18 @@ title: Coordinateur HA
 <p>À la fin de cette étape, exécutez la commande suivante pour vérifier que deux processus de coordinateur existent.</p>
 <pre><code translate="no" class="language-shell">ps aux|grep milvus
 <button class="copy-code-btn"></button></code></pre>
-<p>La sortie doit être similaire à</p>
+<p>La sortie devrait ressembler à ceci :</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">&gt; </span><span class="language-bash">ps aux|grep milvus</span>
 root        12813   0.7 0.2 410709648   82432   ??  S   5:18PM  0:33.28 ./bin/milvus run rootcoord
 root        12816   0.5 0.2 409487968   62352   ??  S   5:18PM  0:22.69 ./bin/milvus run proxy
 root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/milvus run rootcoord
 ...
 <button class="copy-code-btn"></button></code></pre>
-<p>Et le coordinateur en attente produit une entrée de journal toutes les dix secondes, comme suit :</p>
+<p>Et le coordinateur de secours génère une entrée de journal toutes les dix secondes, comme suit :</p>
 <pre><code translate="no" class="language-shell">[INFO] [sessionutil/session_util.go:649] [&quot;serverName: rootcoord is in STANDBY ...&quot;]
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Tuez le coordinateur actif d'une paire et observez le comportement du coordinateur en attente.</p>
-<p>Vous pouvez constater qu'il faut 60 secondes au coordinateur en attente pour reprendre le rôle actif.</p>
+<li><p>Arrêtez le coordinateur actif d’une paire et observez le comportement du coordinateur de secours.</p>
+<p>Vous constaterez qu’il faut 60 secondes au coordinateur de secours pour prendre le relais du rôle actif.</p>
 <pre><code translate="no" class="language-shell">[2022/09/21 11:58:33.855 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [DEBUG] [sessionutil/session_util.go:677] [&quot;watch the ACTIVE key&quot;] [DELETE=&quot;key:\&quot;by-dev/meta/session/rootcoord-15\&quot; mod_revision:167 &quot;]
 [2022/09/21 11:58:33.856 +08:00] [INFO] [sessionutil/session_util.go:683] [&quot;stop watching ACTIVE key&quot;]
@@ -200,7 +202,7 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
 [2022/09/21 11:58:33.859 +08:00] [DEBUG] [components/root_coord.go:58] [&quot;RootCoord successfully started&quot;]
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h2 id="Related-configuration-items" class="common-anchor-header">Éléments de configuration connexes<button data-href="#Related-configuration-items" class="anchor-icon" translate="no">
+<h2 id="Related-configuration-items" class="common-anchor-header">Éléments de configuration associés<button data-href="#Related-configuration-items" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -215,11 +217,11 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Coordinator HA est désactivé par défaut. Vous pouvez activer cette fonction manuellement en modifiant les éléments suivants dans votre fichier de configuration Milvus.</p>
+    </button></h2><p>La haute disponibilité (HA) du coordinateur est désactivée par défaut. Vous pouvez activer cette fonctionnalité manuellement en modifiant les éléments suivants dans votre fichier de configuration Milvus.</p>
 <ul>
-<li><a href="/docs/fr/configure_rootcoord.md#rootCoordactiveStandbyenabled">rootCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/fr/configure_querycoord.md#queryCoordactiveStandbyenabled">queryCoord.activeStandby.enabled</a></li>
-<li><a href="/docs/fr/configure_datacoord.md#dataCoordactiveStandbyenabled">dataCoord.activeStandby.enabled</a></li>
+<li><code translate="no">rootCoord.activeStandby.enabled</code></li>
+<li><code translate="no">queryCoord.activeStandby.enabled</code></li>
+<li><code translate="no">dataCoord.activeStandby.enabled</code></li>
 </ul>
 <h2 id="Limits" class="common-anchor-header">Limites<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -236,5 +238,5 @@ root        17739   0.1 0.3 410289872   91792 s003  SN  6:01PM  0:00.30 ./bin/mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Actuellement, il n'y a pas de garantie de cohérence forte entre le service actif et le service en attente. Par conséquent, le coordinateur en attente doit recharger les métadonnées lorsqu'il reprend le rôle actif.</p>
-<p>Etcd ne libère un bail que lorsque la session en cours a expiré. Le délai d'expiration de la session est fixé par défaut à 60 secondes. Il y a donc un intervalle de 60 secondes entre le moment où le coordinateur actif meurt et le moment où le coordinateur en attente reprend le rôle actif.</p>
+    </button></h2><p>Actuellement, il n’existe aucune garantie de cohérence forte entre le service actif et le service de secours. Par conséquent, le coordinateur de secours doit recharger les métadonnées lorsqu’il prend le relais du rôle actif.</p>
+<p>Etcd ne libère un bail qu’une fois le délai d’expiration de la session en cours écoulé. Le délai d’expiration de la session est fixé par défaut à 60 secondes. Il existe donc un intervalle de 60 secondes entre le moment où le coordinateur actif cesse de fonctionner et celui où le coordinateur de secours prend le relais.</p>

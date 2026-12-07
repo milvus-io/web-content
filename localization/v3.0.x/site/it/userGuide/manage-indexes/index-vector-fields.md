@@ -57,7 +57,7 @@ title: Campi vettoriali degli indici
 </thead>
 <tbody>
   <tr>
-    <td class="tg-0pky"><ul><li>Distanza euclidea (L2)</li><li>Prodotto interno (IP)</li><li>Somiglianza cosinusoidale (COSINE)</li></td>
+    <td class="tg-0pky"><ul><li>Distanza euclidea (L2)</li><li>Prodotto interno (IP)</li><li>Somiglianza coseno (COSINE)</li></td>
     <td class="tg-0pky" rowspan="2"><ul><li>FLAT</li><li>IVF_FLAT</li><li>IVF_SQ8</li><li>IVF_PQ</li><li>GPU_IVF_FLAT</li><li>GPU_IVF_PQ</li><li>HNSW</li><li>DISKANN</li></ul></td>
   </tr>
 </tbody>
@@ -101,7 +101,7 @@ title: Campi vettoriali degli indici
 </tbody>
 </table>
 <div class="alert note">
-<p>A partire dalla versione 2.5.4 di Milvus, l'indice " <code translate="no">SPARSE_WAND</code> " è stato deprecato. Si raccomanda invece di utilizzare " <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> " per ottenere la stessa funzionalità, mantenendo la compatibilità. Per ulteriori informazioni, consultare la sezione " <a href="/docs/it/sparse_vector.md#Set-index-params-for-vector-field">Vettore sparso</a>".</p>
+<p>A partire dalla versione 2.5.4 di Milvus, l'indice " <code translate="no">SPARSE_WAND</code> " è stato deprecato. Si raccomanda invece di utilizzare " <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> " per ottenere la stessa funzionalità, mantenendo la compatibilità. Per ulteriori informazioni, consultare la sezione " <a href="/docs/it/sparse_vector.md#Set-Index-Parameters">Vettore sparso</a>".</p>
 </div>
 </div>
 <p>Si raccomanda di creare indici sia per i campi vettoriali che per quelli scalari a cui si accede frequentemente.</p>
@@ -242,7 +242,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
         ></path>
       </svg>
     </button></h2><div class="language-python">
-<p>Per creare un indice per una raccolta o indicizzare una raccolta, utilizzare <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> per preparare i parametri di indicizzazione e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> per creare l’indice.</p>
+<p>Per creare un indice per una raccolta o indicizzare una raccolta, utilizzare <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> per preparare i parametri di indicizzazione e <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> per creare l'indice.</p>
 </div>
 <div class="language-java">
 <p>Per creare un indice per una collezione o indicizzare una collezione, utilizzare <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> per preparare i parametri dell'indice e <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> per creare l'indice.</p>
@@ -331,7 +331,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>L'algoritmo utilizzato per misurare la somiglianza tra i vettori. I valori possibili sono <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Questa opzione è disponibile solo quando il campo specificato è un campo vettoriale. Per ulteriori informazioni, consultare la sezione <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Indici supportati in Milvus</a>.</td>
+      <td>L'algoritmo utilizzato per misurare la similarità tra i vettori. I valori possibili sono <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Questa opzione è disponibile solo quando il campo specificato è un campo vettoriale. Per ulteriori informazioni, consultare la sezione <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Indici supportati in Milvus</a>.</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Controlla la modalità di creazione dell’indice in relazione alla richiesta del client. Valori validi:<br><ul><li><code translate="no">True</code> (impostazione predefinita): il client attende che l’indice sia completamente costruito prima di restituire un risultato. Ciò significa che non si otterrà alcuna risposta finché il processo non sarà completato.</li><li><code translate="no">False</code>: Il client restituisce immediatamente la risposta dopo aver ricevuto la richiesta, mentre l’indice viene costruito in background. Per verificare se la creazione dell’indice è stata completata, utilizzare il metodo <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Controlla la modalità di creazione dell’indice in relazione alla richiesta del client. Valori validi:<br><ul><li><code translate="no">True</code> (impostazione predefinita): il client attende che l’indice sia completamente costruito prima di restituire una risposta. Ciò significa che non si otterrà alcuna risposta finché il processo non sarà completato.</li><li><code translate="no">False</code>: Il client restituisce immediatamente la risposta dopo aver ricevuto la richiesta, mentre l’indice viene creato in background. Per verificare se la creazione dell’indice è stata completata, utilizzare il metodo <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -373,7 +373,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">indexName</code></td>
-      <td>Il nome del file di indice generato dopo l'applicazione di questo oggetto.</td>
+      <td>Il nome del file di indice generato dopo l’applicazione di questo oggetto.</td>
     </tr>
     <tr>
       <td><code translate="no">indexType</code></td>
@@ -425,7 +425,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 </table>
 <div class="admonition note">
 <p><strong>Note</strong></p>
-<p>Attualmente è possibile creare un solo file di indice per ciascun campo di una collezione.</p>
+<p>Attualmente è possibile creare un solo file di indice per ciascun campo di una raccolta.</p>
 </div>
 <h2 id="Check-Index-Details" class="common-anchor-header">Verifica i dettagli dell'indice<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
       <svg translate="no"

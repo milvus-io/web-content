@@ -2,7 +2,7 @@
 id: milvus_adopters.md
 title: Milvusの導入企業
 related_key: Milvus adopters
-summary: 本番環境でMilvusを導入している企業についてご覧ください。
+summary: 本番環境のアプリケーションでMilvusを導入している企業についてご覧ください。
 ---
 <h1 id="Milvus-Adopters" class="common-anchor-header">Milvusの導入企業<button data-href="#Milvus-Adopters" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,11 +19,11 @@ summary: 本番環境でMilvusを導入している企業についてご覧く�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvusは、NvidiaやRobloxなどの著名企業から支持を得ており、エンタープライズユーザーの間でトップクラスのベクトルデータベースとして位置づけられています。以下は、Milvusを自社アプリケーションに導入した企業のリストです。</p>
+    </button></h1><p>Milvusは、NvidiaやRobloxなどの著名企業からの支持を得て、エンタープライズユーザーの間でトップクラスのベクトルデータベースとしての地位を確立しています。以下は、Milvusを自社のアプリケーションに導入に成功した企業のリストです。</p>
 <p><span class="img-wrapper">
   
-   <img translate="no" src="https://assets.zilliz.com/20260610_143629_77f671dcda.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
-   <span>Milvus導入企業</span>
+   <img translate="no" src="https://assets.zilliz.com/milvus_adopters_filevine_row_aligned_5bd9148a8f.png" alt="Milvus Adopters" class="doc-image" id="milvus-adopters" /> 
+   <span>Milvusの導入企業</span>
   
  </span></p>
-<p><a href="https://milvus.io/use-cases">Milvusのユースケースページ</a>をご覧いただき、業界をリードする企業がどのようにMilvusを活用してAIアプリケーションを強化し、ビジネスの成長を加速させているかをご確認ください。</p>
+<p><a href="https://milvus.io/use-cases">Milvusのユースケースページ</a>をご覧いただき、業界をリードする企業がMilvusを活用してAIアプリケーションを強化し、ビジネスの成長を加速させている様子をご覧ください。</p>

@@ -57,7 +57,7 @@ title: Campos vetoriais indexados
 </thead>
 <tbody>
   <tr>
-    <td class="tg-0pky"><ul><li>Distância euclidiana (L2)</li><li>Produto escalar (IP)</li><li>Semelhança cosinusoidal (COSINE)</li></td>
+    <td class="tg-0pky"><ul><li>Distância euclidiana (L2)</li><li>Produto interno (IP)</li><li>Semelhança cosinusoidal (COSINE)</li></td>
     <td class="tg-0pky" rowspan="2"><ul><li>FLAT</li><li>IVF_FLAT</li><li>IVF_SQ8</li><li>IVF_PQ</li><li>GPU_IVF_FLAT</li><li>GPU_IVF_PQ</li><li>HNSW</li><li>DISKANN</li></ul></td>
   </tr>
 </tbody>
@@ -90,7 +90,7 @@ title: Campos vetoriais indexados
 <tbody>
   <tr>
     <td class="tg-0pky">IP</td>
-    <td class="tg-0pky">ÍNDICE_INVERTO_ESPARSO</td>
+    <td class="tg-0pky">ÍNDICE_INVERTO_DILUÍDO</td>
   </tr>
 </tbody>
 <tbody>
@@ -101,7 +101,7 @@ title: Campos vetoriais indexados
 </tbody>
 </table>
 <div class="alert note">
-<p>A partir do Milvus 2.5.4, o ` <code translate="no">SPARSE_WAND</code> ` está a ser descontinuado. Em vez disso, recomenda-se a utilização de ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> ` para obter equivalência, mantendo a compatibilidade. Para mais informações, consulte <a href="/docs/pt/sparse_vector.md#Set-index-params-for-vector-field">«Vetor esparso</a>».</p>
+<p>A partir do Milvus 2.5.4, o ` <code translate="no">SPARSE_WAND</code> ` está a ser descontinuado. Em vez disso, recomenda-se a utilização de ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> ` para obter equivalência, mantendo a compatibilidade. Para mais informações, consulte <a href="/docs/pt/sparse_vector.md#Set-Index-Parameters">«Vetor esparso</a>».</p>
 </div>
 </div>
 <p>Recomenda-se criar índices tanto para o campo vetorial como para os campos escalares que são acedidos com frequência.</p>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Controla a forma como o índice é construído em relação ao pedido do cliente. Valores válidos:<br><ul><li><code translate="no">True</code> (padrão): O cliente aguarda até que o índice esteja totalmente construído antes de responder. Isto significa que não receberá uma resposta até que o processo esteja concluído.</li><li><code translate="no">False</code>: O cliente responde imediatamente após a receção do pedido e o índice é construído em segundo plano. Para saber se a criação do índice foi concluída, utilize o método <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Controla a forma como o índice é construído em relação ao pedido do cliente. Valores válidos:<br><ul><li><code translate="no">True</code> (padrão): O cliente aguarda até que o índice esteja totalmente construído antes de retornar. Isto significa que não receberá uma resposta até que o processo esteja concluído.</li><li><code translate="no">False</code>: O cliente responde imediatamente após a receção do pedido e o índice é construído em segundo plano. Para saber se a criação do índice foi concluída, utilize o método <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -407,7 +407,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
-      <td>O tipo do índice a criar.</td>
+      <td>O tipo de índice a criar.</td>
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
@@ -425,7 +425,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 </table>
 <div class="admonition note">
 <p><strong>notas</strong></p>
-<p>Atualmente, só é possível criar um ficheiro de índice por cada campo numa coleção.</p>
+<p>Atualmente, só é possível criar um ficheiro de índice para cada campo numa coleção.</p>
 </div>
 <h2 id="Check-Index-Details" class="common-anchor-header">Verificar detalhes do índice<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -574,7 +574,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
       </svg>
     </button></h2><p>Pode simplesmente eliminar um índice se este já não for necessário.</p>
 <div class="alert note">
-<p>Antes de eliminar um índice, certifique-se de que este foi primeiro libertado.</p>
+<p>Antes de eliminar um índice, certifique-se de que este foi previamente libertado.</p>
 </div>
 <div class="language-python">
 <p>Para eliminar um índice, utilize <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/drop_index.md"><code translate="no">drop_index()</code></a>.</p>

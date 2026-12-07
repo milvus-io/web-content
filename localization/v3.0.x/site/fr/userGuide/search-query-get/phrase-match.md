@@ -7,8 +7,8 @@ summary: >-
   défaut, les mots doivent apparaître dans le même ordre et être directement
   adjacents les uns aux autres. Par exemple, une requête sur « robotique
   apprentissage automatique » correspond à un texte tel que « …modèles typiques
-  de robotique et d’apprentissage automatique… », où les mots « robotique », «
-  machine » et « apprentissage » apparaissent à la suite les uns des autres,
+  d'apprentissage automatique en robotique… », où les mots « robotique », «
+  apprentissage » et « automatique » apparaissent à la suite les uns des autres,
   sans aucun autre mot entre eux.
 beta: Milvus 2.5.17+
 ---
@@ -618,7 +618,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
     \&quot;schema\&quot;: <span class="hljs-variable">$schema</span>
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>After the collection is created, make sure the following necessary steps are performed before <a href="#use-phrase-match">using phrase match</a>:</p>
+<p>After the collection is created, make sure the following necessary steps are performed before <a href="#Use-phrase-match">using phrase match</a>:</p>
 <ul>
 <li><p>Entities are inserted into the collection;</p></li>
 <li><p>You have created an index on each vector field;</p></li>
@@ -626,7 +626,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
 </ul>
 <p><details></p>
 <p><summary>Show example code</summary></p>
-<p>The following self-contained example creates a separate <code translate="no">phrase_match_demo</code> collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the <code translate="no">tech_articles</code> dataset described in <a href="#example-dataset">Example dataset</a>.</p>
+<p>The following self-contained example creates a separate <code translate="no">phrase_match_demo</code> collection, inserts five documents, builds a vector index, and loads the collection. The query and search examples later on this page use the <code translate="no">tech_articles</code> dataset described in <a href="#Example-dataset">Example dataset</a>.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
@@ -1102,7 +1102,7 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
      <td><p>"Learning advanced machine algorithms expands AI capabilities"</p></td>
    </tr>
 </table>
-<p>The query and search examples below use this dataset. The runnable example in <a href="#create-the-collection">Create the collection</a> inserts its own rows into a separate <code translate="no">phrase_match_demo</code> collection, so its printed output differs from the expected results below.</p>
+<p>The query and search examples below use this dataset. The runnable example in <a href="#Create-the-collection">Create the collection</a> inserts its own rows into a separate <code translate="no">phrase_match_demo</code> collection, so its printed output differs from the expected results below.</p>
 <h3 id="Query-with-phrase-match" class="common-anchor-header">Query with phrase match<button data-href="#Query-with-phrase-match" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

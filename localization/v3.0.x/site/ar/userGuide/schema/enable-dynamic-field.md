@@ -3,7 +3,7 @@ id: enable-dynamic-field.md
 title: Dynamic Field
 summary: >-
   يتيح لك Milvus إدراج كيانات ذات هياكل مرنة ومتطورة من خلال ميزة خاصة تُسمى
-  «الحقل الديناميكي». يتم تنفيذ هذا الحقل كحقل JSON مخفي باسم $meta، والذي يقوم
+  «الحقل الديناميكي». يتم تنفيذ هذا الحقل كحقل JSON مخفي يُسمى $meta، والذي يقوم
   تلقائيًا بتخزين أي حقول في بياناتك لم يتم تعريفها صراحةً في مخطط المجموعة.
 ---
 <h1 id="Dynamic-Field" class="common-anchor-header">Dynamic Field<button data-href="#Dynamic-Field" class="anchor-icon" translate="no">
@@ -1053,7 +1053,7 @@ indexParams.Add(<span class="hljs-keyword">new</span> IndexParam(<span class="hl
 <div class="alert note">
 <ul>
 <li><p>If type conversion fails (e.g. value <code translate="no">&quot;not_a_number&quot;</code> cannot be converted to a number), the value is skipped and unindexed.</p></li>
-<li><p>For details on cast function parameters, refer to <a href="/docs/ar/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion">JSON Field</a>.</p></li>
+<li><p>For details on cast function parameters, refer to <a href="/docs/ar/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">JSON Field</a>.</p></li>
 </ul>
 </div>
 <h3 id="Apply-indexes-to-the-collection" class="common-anchor-header">Apply indexes to the collection<button data-href="#Apply-indexes-to-the-collection" class="anchor-icon" translate="no">

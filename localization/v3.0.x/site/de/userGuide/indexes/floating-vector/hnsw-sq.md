@@ -2,12 +2,12 @@
 id: hnsw-sq.md
 title: HNSW_SQ
 summary: >-
-  HNSW_SQ kombiniert Hierarchical Navigable Small World (HNSW)-Graphen mit
+  HNSW_SQ kombiniert HNSW-Graphen (Hierarchical Navigable Small World) mit
   skalarer Quantisierung (SQ) und schafft so eine fortschrittliche Methode zur
   Vektorindizierung, die einen steuerbaren Kompromiss zwischen Größe und
   Genauigkeit bietet. Im Vergleich zu Standard-HNSW gewährleistet dieser
   Indextyp eine hohe Abfragegeschwindigkeit, während die Indexerstellungszeit
-  nur geringfügig zunimmt.
+  geringfügig zunimmt.
 ---
 <h1 id="HNSWSQ" class="common-anchor-header">HNSW_SQ<button data-href="#HNSWSQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -40,7 +40,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>HNSW_SQ kombiniert zwei Indizierungstechniken: <strong>HNSW</strong> für schnelle graphbasierte Navigation und <strong>SQ</strong> für effiziente Vektorkomprimierung.</p>
+    </button></h2><p>HNSW_SQ kombiniert zwei Indizierungstechniken: <strong>HNSW</strong> für schnelle, graphbasierte Navigation und <strong>SQ</strong> für effiziente Vektorkomprimierung.</p>
 <h3 id="HNSW" class="common-anchor-header">HNSW<button data-href="#HNSW" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -75,7 +75,7 @@ summary: >-
       </svg>
     </button></h3><p>SQ ist eine Methode zur Komprimierung von Vektoren, bei der diese mit weniger Bits dargestellt werden. Beispiel:</p>
 <ul>
-<li><p><strong>SQ8</strong> verwendet 8 Bit und ordnet Werte 256 Stufen zu.  Weitere Informationen finden Sie unter <a href="/docs/de/ivf-sq8.md#SQ8">IVF_SQ8</a>.</p></li>
+<li><p><strong>SQ8</strong> verwendet 8 Bit und ordnet Werte 256 Stufen zu. Weitere Informationen finden Sie unter <a href="/docs/de/ivf-sq8.md#SQ8">IVF_SQ8</a>.</p></li>
 <li><p><strong>SQ6</strong> verwendet 6 Bits zur Darstellung jedes Gleitkommawerts, was zu 64 diskreten Stufen führt.</p></li>
 </ul>
 <p><span class="img-wrapper">
@@ -100,20 +100,20 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Für Szenarien, die extreme Abfragegeschwindigkeit und minimalen Speicherbedarf erfordern, führt Milvus „ <code translate="no">SQ4U</code> “ ein, eine 4-Bit-Uniform-Skalarkwantisierung. Dabei handelt es sich um eine aggressive Form der Skalarkwantisierung, die den Gleitkommawert jeder Dimension in eine <strong>4-Bit-Ganzzahl</strong> ohne Vorzeichen komprimiert.</p>
+    </button></h3><p>Für Szenarien, die extreme Abfragegeschwindigkeit und minimalen Speicherbedarf erfordern, führt Milvus „ <code translate="no">SQ4U</code> “ ein, eine 4-Bit-Uniform-Scalar-Quantisierung. Dabei handelt es sich um eine aggressive Form der Skalarquantisierung, die den Gleitkommawert jeder Dimension in eine <strong>4-Bit-Ganzzahl</strong> ohne Vorzeichen komprimiert.</p>
 <p>Das „U“ in SQ4U steht für „Uniform“ (gleichmäßig). Im Gegensatz zur nicht-gleichmäßigen Skalarquantisierung, bei der Minimal- und Maximalwerte typischerweise für jede Dimension unabhängig voneinander berechnet werden (dimensionale Quantisierung), wendet SQ4U eine <strong>globale gleichmäßige Quantisierungsstrategie</strong> an:</p>
 <ol>
 <li><p><strong>Globale Statistik</strong>: Das System berechnet einen <strong>einzigen</strong> Minimalwert <code translate="no">vmin</code> und einen <strong>einzigen</strong> Wertebereich <code translate="no">vdiff</code>, der für <strong>alle Dimensionen</strong> des Vektors (oder des gesamten Vektorsegments) gilt.</p></li>
-<li><p><strong>Einheitliche Zuordnung</strong>: Der globale Wertebereich wird in 16 gleich große Intervalle unterteilt. Jeder Gleitkommawert im Vektor wird – unabhängig davon, zu welcher Dimension er gehört – mithilfe dieser gemeinsamen Parameter auf eine 4-Bit-Ganzzahl (0–15) abgebildet.</p></li>
+<li><p><strong>Einheitliche Abbildung</strong>: Der globale Wertebereich wird in 16 gleiche Intervalle unterteilt. Jeder Gleitkommawert im Vektor wird – unabhängig davon, zu welcher Dimension er gehört – mithilfe dieser gemeinsamen Parameter auf eine 4-Bit-Ganzzahl (0–15) abgebildet.</p></li>
 </ol>
 <p><strong>Leistungsvorteile:</strong></p>
 <ul>
 <li><p><strong>8-fache Kompressionsrate:</strong> Reduziert die Größe um das 8-Fache im Vergleich zu „ <code translate="no">FP32</code> “ und um das 2-Fache im Vergleich zu „ <code translate="no">SQ8</code> “, wodurch der Druck auf die Speicherbandbreite – oft der Engpass bei der Vektorsuche – deutlich verringert wird.</p></li>
-<li><p><strong>SIMD-Optimierung:</strong> Die kompakte Struktur ermöglicht es modernen CPUs (AVX2/AVX-512), mehr Dimensionen pro Takt zu verarbeiten. Entscheidend ist, dass durch die Verwendung globaler Parameter das Laden variierender Skalierungs- und Offset-Werte während der Abstandsberechnung entfällt, wodurch die Befehlspipeline vollständig ausgelastet bleibt.</p></li>
+<li><p><strong>SIMD-Optimierung:</strong> Die kompakte Struktur ermöglicht es modernen CPUs (AVX2/AVX-512), mehr Dimensionen pro Takt zu verarbeiten. Entscheidend ist, dass durch die Verwendung globaler Parameter keine variierenden Skalierungs- und Offset-Werte während der Abstandsberechnung geladen werden müssen, wodurch die Befehlspipeline vollständig ausgelastet bleibt.</p></li>
 <li><p><strong>Cache-Effizienz:</strong> Kleinere Vektorgrößen bedeuten, dass mehr Daten in den CPU-Cache passen, wodurch die durch Speicherzugriffe verursachte Latenz reduziert wird.</p></li>
 </ul>
 <div class="alert note">
-<p>Aufgrund der gemeinsamen Nutzung globaler Parameter erzielt SQ4U die beste Leistung bei normalisierten Daten oder Datensätzen mit konsistenten Werteverteilungen über alle Dimensionen hinweg.</p>
+<p>Aufgrund der gemeinsamen Nutzung globaler Parameter erzielt SQ4U die besten Ergebnisse bei normalisierten Daten oder Datensätzen mit konsistenten Werteverteilungen über alle Dimensionen hinweg.</p>
 </div>
 <h3 id="HNSW-+-SQ" class="common-anchor-header">HNSW + SQ<button data-href="#HNSW-+-SQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -130,15 +130,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW_SQ kombiniert die Stärken von HNSW und SQ, um eine effiziente annähernde Suche nach dem nächsten Nachbarn zu ermöglichen. So funktioniert der Prozess:</p>
+    </button></h3><p>HNSW_SQ kombiniert die Stärken von HNSW und SQ, um eine effiziente ungefähre Suche nach dem nächsten Nachbarn zu ermöglichen. So funktioniert der Prozess:</p>
 <ol>
 <li><p><strong>Datenkomprimierung:</strong> SQ komprimiert die Vektoren mithilfe der „ <code translate="no">sq_type</code> “ (z. B. SQ6 oder SQ8), wodurch der Speicherbedarf reduziert wird. Diese Komprimierung kann zwar die Genauigkeit verringern, ermöglicht es dem System jedoch, größere Datensätze zu verarbeiten.</p></li>
-<li><p><strong>Graphenerstellung:</strong> Die komprimierten Vektoren werden zum Aufbau eines HNSW-Graphs verwendet. Da die Daten komprimiert sind, ist der resultierende Graph kleiner und lässt sich schneller durchsuchen.</p></li>
+<li><p><strong>Graphenerstellung:</strong> Die komprimierten Vektoren werden zur Erstellung eines HNSW-Graphs verwendet. Da die Daten komprimiert sind, ist der resultierende Graph kleiner und lässt sich schneller durchsuchen.</p></li>
 <li><p><strong>Abruf von Kandidaten:</strong> Wenn ein Abfragevektor bereitgestellt wird, nutzt der Algorithmus die komprimierten Daten, um schnell eine Gruppe potenzieller Nachbarn aus dem HNSW-Graphen zu identifizieren.</p></li>
-<li><p><strong>(Optional) Ergebnisverfeinerung:</strong> Die anfänglichen Kandidatenergebnisse können zur Verbesserung der Genauigkeit anhand der folgenden Parameter verfeinert werden:</p>
+<li><p><strong>(Optional) Ergebnisverfeinerung:</strong> Die anfänglichen Kandidatenergebnisse können auf der Grundlage der folgenden Parameter verfeinert werden, um eine höhere Genauigkeit zu erzielen:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Legt fest, ob dieser Verfeinerungsschritt aktiviert ist. Bei der Einstellung „ <code translate="no">true</code> “ berechnet das System die Abstände neu, wobei Darstellungen mit höherer Präzision oder unkomprimierte Darstellungen verwendet werden.</p></li>
-<li><p><code translate="no">refine_type</code>: Legt die Präzisionsstufe der bei der Verfeinerung verwendeten Daten fest (z. B. SQ6, SQ8, BF16). Eine Wahl mit höherer Präzision wie „ <code translate="no">FP32</code> “ kann genauere Ergebnisse liefern, erfordert jedoch mehr Speicherplatz. Diese muss die Präzision des ursprünglichen komprimierten Datensatzes, die durch „ <code translate="no">sq_type</code> “ festgelegt ist, übersteigen.</p></li>
+<li><p><code translate="no">refine_type</code>: Legt die Präzisionsstufe der bei der Verfeinerung verwendeten Daten fest (z. B. SQ6, SQ8, BF16). Eine Wahl mit höherer Präzision wie „ <code translate="no">FP32</code> “ kann genauere Ergebnisse liefern, erfordert jedoch mehr Speicherplatz. Diese muss die Präzision des ursprünglichen komprimierten Datensatzes um „ <code translate="no">sq_type</code> “ übersteigen.</p></li>
 <li><p><code translate="no">refine_k</code>: Dient als Vergrößerungsfaktor. Wenn beispielsweise Ihr „top <em>k“</em> 100 und „ <code translate="no">refine_k</code> “ 2 beträgt, führt das System eine Neureihung der 200 besten Kandidaten durch und gibt die besten 100 zurück, wodurch die Gesamtgenauigkeit verbessert wird.</p></li>
 </ul></li>
 </ol>
@@ -251,26 +251,26 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Die folgende Tabelle listet die Parameter auf, die bei <a href="/docs/de/hnsw-sq.md#share-PRYPd4xBJonkoZxPpNWcdnebnNh">der Erstellung eines Indexes</a> in „ <code translate="no">params</code> “ konfiguriert werden können.</p>
+    </button></h3><p>Die folgende Tabelle listet die Parameter auf, die in „ <code translate="no">params</code> “ beim <a href="/docs/de/hnsw-sq.md#Build-index">Erstellen eines Indexes</a> konfiguriert werden können.</p>
 <table>
    <tr>
      <th></th>
      <th><p>Parameter</p></th>
      <th><p>Beschreibung</p></th>
      <th><p>Wertebereich</p></th>
-     <th><p>Empfehlung zur Optimierung</p></th>
+     <th><p>Optimierungsempfehlung</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
      <td><p>Maximale Anzahl von Verbindungen (oder Kanten), die jeder Knoten im Graphen haben kann, einschließlich ausgehender und eingehender Kanten.</p><p>Dieser Parameter wirkt sich direkt sowohl auf die Indexerstellung als auch auf die Suche aus.</p></td>
      <td><p><strong>Typ</strong>: Ganzzahl</p><p><strong>Bereich</strong>: [2, 2048]</p><p><strong>Standardwert</strong>: <code translate="no">30</code> (bis zu 30 ausgehende und 30 eingehende Kanten pro Knoten)</p></td>
-     <td><p>Ein größerer Wert für „ <code translate="no">M</code> “ führt im Allgemeinen zu <strong>einer höheren Genauigkeit</strong>, <strong>erhöht</strong> jedoch <strong>den Speicherbedarf</strong> und <strong>verlangsamt sowohl die Indexerstellung als auch die Suche</strong>.</p><p>Erhöhen Sie den Wert von „ <code translate="no">M</code> “ bei Datensätzen mit hoher Dimensionalität oder wenn ein hoher Recall entscheidend ist.</p><p>Erwägen Sie eine Verringerung von „ <code translate="no">M</code> “, wenn Speicherverbrauch und Suchgeschwindigkeit im Vordergrund stehen.</p><p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [5, 100].</p></td>
+     <td><p>Ein größerer Wert für „ <code translate="no">M</code> “ führt im Allgemeinen zu <strong>einer höheren Genauigkeit</strong>, <strong>erhöht</strong> jedoch <strong>den Speicherbedarf</strong> und <strong>verlangsamt sowohl die Indexerstellung als auch die Suche</strong>.</p><p>Erhöhen Sie den Wert „ <code translate="no">M</code> “ bei Datensätzen mit hoher Dimensionalität oder wenn ein hoher Recall entscheidend ist.</p><p>Erwägen Sie eine Verringerung von „ <code translate="no">M</code> “, wenn Speicherverbrauch und Suchgeschwindigkeit im Vordergrund stehen.</p><p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
-     <td><p>Anzahl der potenziellen Nachbarn, die bei der Indexerstellung für eine Verbindung in Betracht gezogen werden.</p><p>Für jedes neue Element wird ein größerer Pool an Kandidaten ausgewertet, doch die maximale Anzahl der tatsächlich hergestellten Verbindungen wird weiterhin durch ` <code translate="no">M</code>` begrenzt.</p></td>
+     <td><p>Anzahl der potenziellen Nachbarn, die bei der Indexerstellung für eine Verbindung in Betracht gezogen werden.</p><p>Für jedes neue Element wird ein größerer Pool von Kandidaten ausgewertet, doch die maximale Anzahl der tatsächlich hergestellten Verbindungen wird weiterhin durch ` <code translate="no">M</code>` begrenzt.</p></td>
      <td><p><strong>Typ</strong>: Ganzzahl</p><p><strong>Bereich</strong>: [1, <em>int_max</em>]</p><p><strong>Standardwert</strong>: <code translate="no">360</code></p></td>
      <td><p>Ein höherer Wert für „ <code translate="no">efConstruction</code> “ führt in der Regel zu einem <strong>genaueren Index</strong>, da mehr potenzielle Verbindungen untersucht werden. Dies führt jedoch auch zu <strong>einer längeren Indizierungszeit und einem erhöhten Speicherbedarf</strong> während der Erstellung.</p><p>Erwägen Sie eine Erhöhung von ` <code translate="no">efConstruction</code> `, um die Genauigkeit zu verbessern, insbesondere in Szenarien, in denen die Indizierungszeit weniger kritisch ist.</p><p>Erwägen Sie eine Verringerung von „ <code translate="no">efConstruction</code> “, um die Indexerstellung zu beschleunigen, wenn Ressourcenbeschränkungen eine Rolle spielen.</p><p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [50, 500].</p></td>
    </tr>
@@ -325,7 +325,7 @@ res = MilvusClient.search(
      <td><p><code translate="no">ef</code></p></td>
      <td><p>Steuert die Suchbreite bei der Suche nach dem nächsten Nachbarn. Er bestimmt, wie viele Knoten besucht und als potenzielle nächste Nachbarn bewertet werden. </p><p>Dieser Parameter wirkt sich nur auf den Suchvorgang aus und gilt ausschließlich für die unterste Ebene des Graphen.</p></td>
      <td><p><strong>Typ</strong>: Ganzzahl</p><p><strong>Bereich</strong>: [1, <em>int_max</em>]</p><p><strong>Standardwert</strong>: <code translate="no">max(limit, 16)</code> für die gewöhnliche kNN-Suche; <code translate="no">512</code> für die Bereichssuche.</p><p>Bei der gewöhnlichen kNN-Suche muss ein expliziter Wert für „ <code translate="no">ef</code> “ größer oder gleich „ <code translate="no">limit</code> “ sein (die Anzahl der zurückzugebenden nächsten Nachbarn).</p></td>
-     <td><p>Ein größerer Wert für „ <code translate="no">ef</code> “ führt im Allgemeinen zu <strong>einer höheren Suchgenauigkeit</strong>, da mehr potenzielle Nachbarn berücksichtigt werden. Dies <strong>verlängert</strong> jedoch auch <strong>die Suchzeit</strong>.</p><p>Erwägen Sie eine Erhöhung von ` <code translate="no">ef</code> `, wenn das Erreichen eines hohen Recall-Werts entscheidend ist und die Suchgeschwindigkeit weniger wichtig ist.</p><p>Erwägen Sie eine Verringerung von „ <code translate="no">ef</code> “, um schnellere Suchvorgänge zu priorisieren, insbesondere in Szenarien, in denen eine leichte Verringerung der Genauigkeit akzeptabel ist.</p><p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [K, 10K].</p></td>
+     <td><p>Ein größerer Wert für „ <code translate="no">ef</code> “ führt im Allgemeinen zu <strong>einer höheren Suchgenauigkeit</strong>, da mehr potenzielle Nachbarn berücksichtigt werden. Dies <strong>verlängert</strong> jedoch auch <strong>die Suchzeit</strong>.</p><p>Erwägen Sie eine Erhöhung von ` <code translate="no">ef</code> `, wenn das Erreichen eines hohen Recall-Werts entscheidend ist und die Suchgeschwindigkeit weniger wichtig ist.</p><p>Erwägen Sie eine Verringerung von „ <code translate="no">ef</code> “, um einer schnelleren Suche Vorrang zu geben, insbesondere in Szenarien, in denen eine leichte Verringerung der Genauigkeit akzeptabel ist.</p><p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>SQ</p></td>

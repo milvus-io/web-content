@@ -28,7 +28,7 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
 <ol>
 <li><p>Proses peningkatan versi memerlukan penghentian layanan sementara (biasanya memakan waktu sekitar beberapa menit hingga lebih dari sepuluh menit, tergantung pada jumlah data).​</p></li>
 <li><p>Sebelum melakukan operasi ini, Anda harus menghentikan semua klien yang sedang berjalan agar tidak menulis data ke Milvus. Jika tidak, data yang ditulis mungkin akan hilang.​</p></li>
-<li><p>Artikel ini mengasumsikan bahwa Milvus diinstal di namespace <code translate="no">default</code> dan diberi nama <code translate="no">my-release</code>. Silakan ubah parameter tersebut sesuai dengan namespace dan nama rilis Anda sendiri saat menjalankan perintah yang disalin dari halaman ini.</p></li>
+<li><p>Artikel ini mengasumsikan bahwa Milvus diinstal di namespace <code translate="no">default</code> dan diberi nama <code translate="no">my-release</code>. Silakan ubah parameter tersebut sesuai dengan namespace dan nama rilis Anda sendiri saat menjalankan perintah yang disalin dari halaman ini.​</p></li>
 <li><p>Pastikan lingkungan kerja Anda memiliki izin di bawah namespace yang disebutkan di atas dalam kluster Kubernetes dan perintah-perintah berikut telah terinstal:​</p>
 <p>a. <code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b. <code translate="no">helm</code> &gt;= 3.14.0​</p>
@@ -51,7 +51,7 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Proses peningkatan mencakup langkah-langkah berikut:</p>
+    </button></h2><p>Proses peningkatan versi mencakup langkah-langkah berikut:</p>
 <ol>
 <li><p><a href="#Persist-data-not-consumed-in-Pulsar">Simpan data yang belum digunakan di Pulsar​.</a></p></li>
 <li><p><a href="#Stop-Milvus-and-delete-Pulsar-V2">Hentikan Milvus dan hapus Pulsar V2​.</a></p></li>
@@ -72,7 +72,7 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bagian ini menjelaskan prosedur terperinci untuk melakukan peningkatan versi Pulsar dari V2 ke V3 di Milvus.</p>
+    </button></h2><p>Bagian ini menjelaskan prosedur terperinci untuk meng-upgrade Pulsar dari V2 ke V3 di Milvus.​</p>
 <h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">Simpan data yang belum digunakan di Pulsar<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -144,7 +144,7 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
 }<span class="hljs-string">​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Periksa apakah semua segmen telah di-flush.​</p>
+<li><p>Periksa apakah semua segmen telah dikosongkan.​</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cat</span> flushing_segments.json|  curl -X GET 127.0.0.1:9091/api/v1/persist/state -d @/dev/stdin ​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -179,13 +179,13 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
     </button></h3><p>Pada langkah ini, Anda perlu menghentikan pod Milvus dan menghapus deployment Pulsar V2. Terdapat dua bagian terpisah yang tersedia:</p>
 <ul>
 <li><p>Untuk pengguna Helm Milvus</p>
-<p>Jika Anda telah menginstal Milvus menggunakan chart Helm Milvus, buka bagian <a href="#Delete-Pulsar-V2-using-Helm">Hapus Pulsar v2 menggunakan Helm</a>.</p></li>
+<p>Jika Anda telah menginstal Milvus menggunakan chart Helm Milvus, buka bagian " <a href="#Delete-Pulsar-V2-using-Helm">Hapus Pulsar v2 menggunakan Helm</a>".</p></li>
 <li><p>Untuk pengguna Milvus Operator</p>
 <p>Jika Anda telah menginstal Milvus menggunakan Milvus Operator, buka bagian " <a href="#Delete-Pulsar-V2-using-Milvus-Operator">Hapus Pulsar v2 menggunakan Milvus Operator</a>".</p></li>
 </ul>
 <h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">Hapus Pulsar V2 menggunakan Helm</h4><p>Jika Anda telah menginstal Milvus menggunakan chart Milvus Helm, ikuti langkah-langkah di bawah ini untuk menghentikan pod Milvus dan menghapus deployment Pulsar V2.</p>
 <ol>
-<li><p>Simpan nilai rilis Milvus saat ini ke <code translate="no">values.yaml</code> untuk pemulihan di kemudian hari:​</p>
+<li><p>Simpan nilai rilis Milvus saat ini ke <code translate="no">values.yaml</code> untuk pemulihan nanti:​</p>
 <pre><code translate="no" class="language-bash">helm -n default get values my-release -o yaml &gt; values.yaml​
 <span class="hljs-built_in">cat</span> values.yaml​
 
@@ -194,7 +194,7 @@ title: Meningkatkan versi Pulsar di Milvus dari V2 ke V3
 <pre><code translate="no" class="language-bash">helm -n default uninstall my-release​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Hasil​</p>
+<p>Output​</p>
 <pre><code translate="no" class="language-bash">These resources were kept due to the resource policy:​
 [PersistentVolumeClaim] my-release-minio​
 ​
@@ -298,7 +298,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
         <span class="hljs-attr">pvcDeletion:</span> <span class="hljs-literal">true</span><span class="hljs-string">​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Gunakan <code translate="no">kubectl patch</code> untuk mempertahankan data etcd &amp; penyimpanan serta menghapus data Pulsar saat menghapus Milvus​.</p>
+<li><p>Gunakan ` <code translate="no">kubectl patch</code> ` untuk mempertahankan data etcd &amp; penyimpanan serta menghapus data Pulsar saat menghapus Milvus​.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">patch</span> <span class="hljs-string">milvus</span> <span class="hljs-string">my-release</span> <span class="hljs-string">--patch-file</span> <span class="hljs-string">patch.yaml</span> <span class="hljs-string">--type=merge​</span>
 
 <button class="copy-code-btn"></button></code></pre>
@@ -347,11 +347,11 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
     </button></h3><p>Pada langkah ini, Anda perlu memulai pod Pulsar V3 dan Milvus.​ Terdapat dua bagian terpisah yang tersedia:</p>
 <ul>
 <li><p>Untuk Pengguna Helm</p>
-<p>Jika Anda telah menginstal Milvus menggunakan chart Helm Milvus, buka bagian <a href="#For-Helm-User">Untuk Pengguna Helm</a>.</p></li>
+<p>Jika Anda telah menginstal Milvus menggunakan chart Helm Milvus, buka bagian " <a href="#Delete-Pulsar-V2-using-Helm">Hapus Pulsar V2 menggunakan Helm</a>".</p></li>
 <li><p>Untuk pengguna Milvus Operator</p>
-<p>Jika Anda telah menginstal Milvus menggunakan Milvus Operator, buka bagian <a href="#For-Milvus-Operator-User">Untuk Pengguna Milvus Operator</a>.</p></li>
+<p>Jika Anda telah menginstal Milvus menggunakan Milvus Operator, lanjutkan ke bagian " <a href="#Delete-Pulsar-V2-using-Milvus-Operator">Hapus Pulsar V2 menggunakan Milvus Operator</a>".</p></li>
 </ul>
-<h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Jalankan Pulsar V3 dan gunakan Helm</h4><ol>
+<h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">Jalankan Pulsar V3 menggunakan Helm</h4><ol>
 <li><p>Edit berkas ` <code translate="no">values.yaml</code> ` yang disimpan pada langkah sebelumnya.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change the following:​</span>
 <span class="hljs-string">pulsar:​</span>
@@ -416,7 +416,7 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
 <h4 id="Start-Pulsar-V3-and-using-Milvus-Operator" class="common-anchor-header">Mulai Pulsar V3 dan gunakan Milvus Operator</h4><ol>
-<li><p>Edit berkas ` <code translate="no">milvus.yaml</code> ` yang disimpan pada langkah sebelumnya.</p>
+<li><p>Edit berkas ` <code translate="no">milvus.yaml</code> ` yang disimpan pada langkah sebelumnya​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change the followings fields:​</span>
 <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1​</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus​</span>

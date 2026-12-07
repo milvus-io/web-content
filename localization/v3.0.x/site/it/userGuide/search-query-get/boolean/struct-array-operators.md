@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Gli operatori StructArray filtrano le entità valutando i predicati sui sottocampi scalari all'interno di un campo StructArray. Utilizzare questa pagina come riferimento sintattico per l'operatore ` <code translate="no">element_filter</code>`, la famiglia di operatori ` <code translate="no">MATCH_*</code> ` e i predicati a livello di riga sui percorsi StructArray.</p>
+    </button></h1><p>Gli operatori StructArray filtrano le entità valutando i predicati sui sottocampi scalari all'interno di un campo StructArray. Utilizzare questa pagina come riferimento sintattico per l'<code translate="no">element_filter</code>, la famiglia di operatori <code translate="no">MATCH_*</code> e i predicati a livello di riga sui percorsi StructArray.</p>
 <p>Il filtraggio StructArray prevede due famiglie di operatori e un insieme di predicati di percorso a livello di riga:</p>
 <table>
 <thead>
@@ -31,10 +31,10 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">element_filter</code></td><td>Corrispondenza Elementi Struct che soddisfano un predicato scalare.</td><td>Nella ricerca a livello di elemento, i risultati corrispondenti possono includere gli offset degli elementi. Nelle query a livello di riga o nella ricerca filtrata, la struttura dei risultati dipende dall’API e dai campi di output.</td></tr>
 <tr><td><code translate="no">MATCH_*</code></td><td>Seleziona le entità in base al numero di elementi Struct che soddisfano un predicato scalare.</td><td>Filtraggio a livello di riga. Questi operatori non restituiscono di per sé gli offset degli elementi.</td></tr>
-<tr><td>Predicati di percorso a livello di riga</td><td>Verifica la posizione di un elemento, conta gli elementi Struct o verifica i valori dei sottocampi tra gli elementi senza un predicato " <code translate="no">$[...]</code> ".</td><td>Filtraggio a livello di riga. Questi predicati non restituiscono offset degli elementi.</td></tr>
+<tr><td>Predicati di percorso a livello di riga</td><td>Verifica la posizione di un elemento, conta gli elementi Struct o verifica i valori dei sottocampi tra gli elementi senza un predicato di tipo " <code translate="no">$[...]</code> ".</td><td>Filtraggio a livello di riga. Questi predicati non restituiscono offset degli elementi.</td></tr>
 </tbody>
 </table>
-<p>Utilizzare sottocampi scalari e sottocampi array in Milvus 3.0.6 e versioni successive negli operatori StructArray. I sottocampi vettoriali sono utilizzati dai percorsi di ricerca vettoriali e non costituiscono input per i predicati scalari.</p>
+<p>Utilizzare i sottocampi scalari e, a partire da Milvus 3.0.6, i sottocampi array negli operatori StructArray. I sottocampi vettoriali sono utilizzati dai percorsi di ricerca vettoriali e non costituiscono input per i predicati scalari.</p>
 <h2 id="When-to-use-which-operator" class="common-anchor-header">Quando utilizzare quale operatore<button data-href="#When-to-use-which-operator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -58,7 +58,7 @@ summary: >-
 <tbody>
 <tr><td>Limitare la ricerca vettoriale a livello di elemento agli elementi che soddisfano condizioni scalari.</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>Soddisfare più condizioni scalari all'interno dello stesso elemento Struct.</td><td><code translate="no">element_filter</code></td></tr>
-<tr><td>Restituisce solo le entità in cui almeno un elemento Struct soddisfa un predicato.</td><td><code translate="no">MATCH_ANY</code></td></tr>
+<tr><td>Restituire solo le entità in cui almeno un elemento Struct soddisfa un predicato.</td><td><code translate="no">MATCH_ANY</code></td></tr>
 <tr><td>Restituire solo le entità in cui tutti gli elementi Struct soddisfano un predicato.</td><td><code translate="no">MATCH_ALL</code></td></tr>
 <tr><td>Restituisce solo le entità in cui almeno, al massimo o esattamente <code translate="no">N</code> elementi Struct soddisfano un predicato.</td><td><code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code> o <code translate="no">MATCH_EXACT</code></td></tr>
 <tr><td>Controlla l'elemento Struct in una posizione specifica, come il primo blocco.</td><td>Un percorso posizionale come <code translate="no">chunks[0][section]</code></td></tr>
@@ -145,7 +145,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Utilizzare <code translate="no">element_filter(structArrayField, predicate)</code> per trovare corrispondenze con gli elementi Struct in un campo StructArray.</p>
-<p>All’interno del predicato, utilizzare ` <code translate="no">$[subfield]</code> ` per fare riferimento a un sottocampo scalare dell’elemento Struct corrente.</p>
+<p>All'interno del predicato, utilizzare ` <code translate="no">$[subfield]</code> ` per fare riferimento a un sottocampo scalare dell'elemento Struct corrente.</p>
 <pre><code translate="no" class="language-text">element_filter(chunks, $[section] == &quot;index&quot;)
 <button class="copy-code-btn"></button></code></pre>
 <p>Sia l’Entità A che l’Entità B soddisfano la condizione: tutti e sette gli elementi mostrati hanno ` <code translate="no">section</code> ` impostato su ` <code translate="no">&quot;index&quot;</code>`.</p>
@@ -160,8 +160,8 @@ category == &quot;index&quot; &amp;&amp; element_filter(chunks, $[quality_score]
 # Incorrect
 element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;index&quot;
 <button class="copy-code-btn"></button></code></pre>
-<p>L’esempio <code translate="no">category</code> illustra l’ordinamento delle espressioni indipendentemente dai dati di esempio, che non definiscono <code translate="no">category</code>.</p>
-<p><code translate="no">element_filter</code> può comparire solo una volta in un’espressione di filtro. Non annidare <code translate="no">element_filter</code> o <code translate="no">MATCH_*</code> all’interno di un altro <code translate="no">element_filter</code>.</p>
+<p>L'esempio <code translate="no">category</code> illustra l'ordinamento delle espressioni indipendentemente dai dati di esempio, che non definiscono <code translate="no">category</code>.</p>
+<p><code translate="no">element_filter</code> può comparire una sola volta in un’espressione di filtro. Non annidare <code translate="no">element_filter</code> o <code translate="no">MATCH_*</code> all’interno di un altro <code translate="no">element_filter</code>.</p>
 <h2 id="Match-Family-Operators" class="common-anchor-header">Operatori della famiglia Match<button data-href="#Match-Family-Operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -190,7 +190,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
 <tr><td><code translate="no">MATCH_EXACT(field, predicate, threshold=N)</code></td><td>Esattament <code translate="no">N</code> i elementi Struct soddisfano il predicato.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">MATCH_ANY</code> sia " <code translate="no">element_filter</code> " che " " possono entrambi indicare che almeno un elemento Struct soddisfa un predicato. Utilizza " <code translate="no">MATCH_ANY</code> " quando è necessario solo un filtro a livello di riga. Utilizza " <code translate="no">element_filter</code> " quando sono necessari vincoli a livello di elemento, come ad esempio il filtraggio degli elementi Struct che partecipano alla ricerca vettoriale a livello di elemento.</p>
+<p><code translate="no">MATCH_ANY</code> sia " <code translate="no">element_filter</code> " che " " possono entrambi indicare che almeno un elemento Struct soddisfa un predicato. Utilizzare " <code translate="no">MATCH_ANY</code> " quando è necessario solo un filtro a livello di riga. Utilizzare " <code translate="no">element_filter</code> " quando sono necessari vincoli a livello di elemento, come il filtraggio degli elementi Struct che partecipano alla ricerca vettoriale a livello di elemento.</p>
 <h3 id="MATCHANY" class="common-anchor-header">MATCH_ANY<button data-href="#MATCHANY" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -206,11 +206,11 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">MATCH_ANY</code> restituisce il valore " <code translate="no">true</code> " se almeno un elemento dello StructArray soddisfa il predicato.</p>
+    </button></h3><p><code translate="no">MATCH_ANY</code> restituisce il valore " <code translate="no">true</code> " se almeno un elemento di StructArray soddisfa il predicato.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[section] == &quot;index&quot;)
 <button class="copy-code-btn"></button></code></pre>
 <p>Sia l’Entità A che l’Entità B corrispondono perché ciascuna ha almeno un elemento con <code translate="no">section</code> impostato su <code translate="no">&quot;index&quot;</code>.</p>
-<p>Per uno StructArray vuoto, <code translate="no">MATCH_ANY</code> restituisce <code translate="no">false</code>.</p>
+<p>Per un StructArray vuoto, <code translate="no">MATCH_ANY</code> restituisce <code translate="no">false</code>.</p>
 <h3 id="MATCHALL" class="common-anchor-header">MATCH_ALL<button data-href="#MATCHALL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -249,7 +249,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
     </button></h3><p><code translate="no">MATCH_LEAST</code> restituisce <code translate="no">true</code> se il numero di elementi che soddisfano il predicato è maggiore o uguale a <code translate="no">threshold</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_LEAST(chunks, $[quality_score] &gt; 0.9, threshold=2)
 <button class="copy-code-btn"></button></code></pre>
-<p>Solo l’Entità B soddisfa la condizione: l’Entità A ha zero elementi qualificanti, mentre l’Entità B ne ha tre.</p>
+<p>Solo l’Entità B soddisfa il criterio: l’Entità A ha zero elementi qualificanti, mentre l’Entità B ne ha tre.</p>
 <p>Per <code translate="no">MATCH_LEAST</code>, <code translate="no">threshold</code> deve essere un numero intero positivo.</p>
 <h3 id="MATCHMOST" class="common-anchor-header">MATCH_MOST<button data-href="#MATCHMOST" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -340,7 +340,7 @@ chunks[0][page] in [1, 2, 3]
 0.8 &lt; chunks[0][quality_score] &lt; 0.95
 <button class="copy-code-btn"></button></code></pre>
 <p>Per l’Entità A e l’Entità B, il primo predicato di sezione corrisponde a entrambe le entità, il secondo predicato di punteggio corrisponde solo all’Entità B e l’intervallo di punteggio rigoroso non corrisponde a nessuna delle due. Il predicato <code translate="no">page</code> è un esempio generico; i dati di esempio non definiscono <code translate="no">page</code>.</p>
-<p>I percorsi posizionali supportano il confronto, i predicati " <code translate="no">in</code>", " <code translate="no">not in</code>" e gli intervalli concatenati sui sottocampi scalari. Un'entità non corrisponde quando il suo campo StructArray non ha alcun elemento in quella posizione.</p>
+<p>I percorsi posizionali supportano il confronto, i predicati « <code translate="no">in</code> », « <code translate="no">not in</code> » e gli intervalli concatenati sui sottocampi scalari. Un’entità non corrisponde quando il suo campo StructArray non contiene alcun elemento in quella posizione.</p>
 <h3 id="ARRAY-operators" class="common-anchor-header">Operatori ARRAY<button data-href="#ARRAY-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -367,7 +367,7 @@ chunks[<span class="hljs-number">0</span>][tags] == [<span class="hljs-string">&
 array_length(chunks[<span class="hljs-number">0</span>][tags]) &gt;= <span class="hljs-number">2</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">array_contains*</code>, <code translate="no">==</code> e <code translate="no">!=</code> sull’intero percorso del sottocampo dell’array, come ad esempio <code translate="no">array_contains(chunks[tags], &quot;tuning&quot;)</code>, vengono rifiutati poiché tale percorso contiene un array interno per ogni elemento della struttura. Utilizzare invece <code translate="no">MATCH_ANY(chunks, array_contains($[tags], &quot;tuning&quot;))</code>.</p>
-<h4 id="Count-Struct-elements" class="common-anchor-header">Conteggio degli elementi Struct</h4><p>Utilizzare <code translate="no">array_length(structArrayField)</code> per filtrare in base al numero di elementi Struct in un'entità. <code translate="no">array_length</code> su un percorso di sottocampo, come ad esempio <code translate="no">array_length(chunks[section])</code>, restituisce lo stesso conteggio, poiché ogni sottocampo contiene un valore per ogni elemento Struct.</p>
+<h4 id="Count-Struct-elements" class="common-anchor-header">Conta gli elementi Struct</h4><p>Utilizzare <code translate="no">array_length(structArrayField)</code> per filtrare in base al numero di elementi Struct in un'entità. <code translate="no">array_length</code> su un percorso di sottocampo, come ad esempio <code translate="no">array_length(chunks[section])</code>, restituisce lo stesso conteggio, poiché ogni sottocampo contiene un valore per ogni elemento Struct.</p>
 <pre><code translate="no" class="language-text"># Articles with at least three chunks.
 array_length(chunks) &gt;= 3
 
@@ -377,8 +377,8 @@ array_length(chunks) == 1
 <p>I predicati di conteggio del campo padre corrispondono a entrambe le entità per <code translate="no">&gt;= 3</code> e a nessuna per <code translate="no">== 1</code>. È inoltre possibile contare i valori su un percorso di sottocampo:</p>
 <pre><code translate="no" class="language-text">ARRAY_LENGTH(chunks[quality_score]) == 3
 <button class="copy-code-btn"></button></code></pre>
-<p>Solo l’entità B soddisfa il criterio, poiché il suo sottocampo <code translate="no">quality_score</code> contiene tre valori.</p>
-<h4 id="Test-subfield-values-across-elements" class="common-anchor-header">Verifica i valori dei sottocampi tra gli elementi</h4><p>Ad esempio, verificare se un punteggio di qualità è uguale a <code translate="no">0.74</code>:</p>
+<p>Solo l’entità B soddisfa la condizione, poiché il suo sottocampo <code translate="no">quality_score</code> contiene tre valori.</p>
+<h4 id="Test-subfield-values-across-elements" class="common-anchor-header">Verifica dei valori dei sottocampi tra gli elementi</h4><p>Ad esempio, verificare se un punteggio di qualità è uguale a <code translate="no">0.74</code>:</p>
 <pre><code translate="no" class="language-text">ARRAY_CONTAINS(chunks[quality_score], 0.74)
 <button class="copy-code-btn"></button></code></pre>
 <p>Solo l’Entità A corrisponde.</p>
@@ -417,7 +417,7 @@ chunks is null
 # Entities that have a chunks value.
 chunks is not null
 <button class="copy-code-btn"></button></code></pre>
-<p>Per quanto riguarda l’applicabilità, consultare <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">Limiti relativi agli schemi dinamici e nullabili</a>. L’entità A e l’entità B hanno entrambe valori StructArray non NULL.</p>
+<p>Per informazioni sull’applicabilità, consultare <a href="/docs/it/structarray-limits.md#Nullable-and-dynamic-schema-limits">Limiti relativi agli schemi dinamici e nullabili</a>. L’entità A e l’entità B hanno entrambe valori StructArray non NULL.</p>
 <h2 id="Supported-predicates" class="common-anchor-header">Predicati supportati<button data-href="#Supported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -440,12 +440,12 @@ chunks is not null
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td>Predicati scalari come <code translate="no">$[has_code] == true</code> o <code translate="no">!($[has_code] == true)</code>. Evitare espressioni booleane nude come <code translate="no">$[has_code]</code>.</td></tr>
-<tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td>confronto, intervallo concatenato, <code translate="no">in</code>, <code translate="no">not in</code>, espressioni aritmetiche con <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, <code translate="no">/</code> o <code translate="no">%</code> seguite da un confronto, e combinazioni logiche.</td></tr>
+<tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td>confronto, intervallo concatenato, <code translate="no">in</code>, <code translate="no">not in</code>, espressioni aritmetiche con <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, <code translate="no">/</code> o <code translate="no">%</code> seguite da un confronto e combinazioni logiche.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td>Confronto, intervallo concatenato, <code translate="no">in</code>, <code translate="no">not in</code>, espressioni aritmetiche con <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code> o <code translate="no">/</code> seguite da un confronto e combinazioni logiche. L’operatore <code translate="no">%</code> non è supportato per i sottocampi in virgola mobile.</td></tr>
 <tr><td><code translate="no">VARCHAR</code></td><td>Confronto di stringhe, intervallo concatenato, <code translate="no">in</code>, <code translate="no">not in</code>, <code translate="no">like</code>, <code translate="no">=~</code>, <code translate="no">!~</code> e combinazioni logiche.</td></tr>
 <tr><td>Sottocampi scalari <code translate="no">ARRAY</code> (Milvus 3.0.6 e versioni successive)</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> e <code translate="no">array_length</code> su <code translate="no">$[tags]</code>, oltre a <code translate="no">$[tags] is null</code> e <code translate="no">$[tags] is not null</code>. Gli operatori di confronto, <code translate="no">in</code> e <code translate="no">like</code> su <code translate="no">$[tags]</code> vengono rifiutati.</td></tr>
 <tr><td>Qualsiasi sottocampo con elemento nullabile (Milvus 3.0.6 e versioni successive)</td><td><code translate="no">$[subfield] is null</code> e <code translate="no">$[subfield] is not null</code> verificano se il valore nell’elemento Struct corrente è nullo. Su un sottocampo che non può contenere valori nulli, <code translate="no">is null</code> è sempre falso.</td></tr>
-<tr><td>Sottocampi vettoriali</td><td>Non sono supportati come input per i predicati scalari di <code translate="no">$[...]</code>, ad eccezione di <code translate="no">$[emb] is null</code> e <code translate="no">$[emb] is not null</code> su un sottocampo vettoriale di un elemento nullabile in Milvus 3.0.6 e versioni successive. Utilizzare invece i sottocampi vettoriali tramite la ricerca EmbeddingList o la ricerca vettoriale a livello di elemento.</td></tr>
+<tr><td>Sottocampi vettoriali</td><td>Non supportati come input per i predicati scalari di <code translate="no">$[...]</code>, ad eccezione di <code translate="no">$[emb] is null</code> e <code translate="no">$[emb] is not null</code> su un sottocampo vettoriale con elementi nullabili in Milvus 3.0.6 e versioni successive. Utilizzare invece i sottocampi vettoriali tramite la ricerca EmbeddingList o la ricerca vettoriale a livello di elemento.</td></tr>
 </tbody>
 </table>
 <p>Gli operatori logici quali <code translate="no">&amp;&amp;</code>, <code translate="no">||</code> e <code translate="no">!</code> si applicano alle espressioni dei predicati. Ad esempio, scrivere <code translate="no">!($[has_code] == true)</code> anziché <code translate="no">!$[has_code]</code>.</p>
@@ -464,12 +464,12 @@ chunks is not null
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A partire da Milvus 3.0.6, un sottocampo con elementi nullabili può contenere un valore nullo in un elemento Struct. I valori nulli seguono la logica a tre valori nei predicati StructArray:</p>
+    </button></h2><p>A partire da Milvus 3.0.6, un sottocampo con elemento nullabile può contenere un valore nullo in un elemento Struct. I valori nulli seguono la logica a tre valori nei predicati StructArray:</p>
 <ul>
-<li><p>Un predicato di confronto, del tipo « <code translate="no">in</code> », « <code translate="no">like</code> » o aritmetico su un valore nullo di un sottocampo è considerato «unknown» anziché «false». « <code translate="no">&amp;&amp;</code> », « <code translate="no">\|\|</code> » e « <code translate="no">!</code> » propagano risultati «unknown», quindi « <code translate="no">!($[lang] == &quot;en&quot;)</code> » rimane «unknown» quando « <code translate="no">$[lang]</code> » è nullo.</p></li>
+<li><p>Un confronto, un predicato di tipo « <code translate="no">in</code> », « <code translate="no">like</code> » o aritmetico su un valore nullo di un sottocampo è considerato «unknown» anziché «false». « <code translate="no">&amp;&amp;</code> », « <code translate="no">\|\|</code> » e « <code translate="no">!</code> » propagano risultati «unknown», quindi « <code translate="no">!($[lang] == &quot;en&quot;)</code> » rimane «unknown» quando « <code translate="no">$[lang]</code> » è nullo.</p></li>
 <li><p><code translate="no">element_filter</code> mantiene solo gli elementi Struct il cui predicato è vero. Gli elementi sconosciuti non vengono abbinati.</p></li>
-<li><p><code translate="no">MATCH_*</code> Conta un elemento sconosciuto come un errore. <code translate="no">MATCH_ALL</code> è falso quando un qualsiasi elemento è sconosciuto, mentre un StructArray vuoto soddisfa comunque <code translate="no">MATCH_ALL</code>.</p></li>
-<li><p><code translate="no">$[subfield] is null</code> e <code translate="no">$[subfield] is not null</code> sono sempre veri o falsi. Essi rilevano la validità dell’elemento corrente, pertanto <code translate="no">$[lang] is null</code> corrisponde esattamente agli elementi il cui valore <code translate="no">lang</code> è nullo.</p></li>
+<li><p><code translate="no">MATCH_*</code> conta un elemento sconosciuto come un errore. <code translate="no">MATCH_ALL</code> è falso quando un qualsiasi elemento è sconosciuto, mentre un StructArray vuoto soddisfa comunque <code translate="no">MATCH_ALL</code>.</p></li>
+<li><p><code translate="no">$[subfield] is null</code> e <code translate="no">$[subfield] is not null</code> sono sempre veri o falsi. Essi leggono la validità dell’elemento corrente, quindi <code translate="no">$[lang] is null</code> corrisponde esattamente agli elementi il cui valore <code translate="no">lang</code> è nullo.</p></li>
 <li><p>Su un sottocampo di un array, <code translate="no">array_contains*</code> su <code translate="no">$[tags]</code> ignora i valori interni null e non corrisponde mai a un array interno null, <code translate="no">array_length($[tags])</code> conta i valori interni null e <code translate="no">$[tags] is null</code> è vero solo per un array interno null.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Chunks whose language is unknown.</span>
@@ -481,7 +481,7 @@ MATCH_ALL(chunks, $[lang] <span class="hljs-keyword">is</span> <span class="hljs
 <span class="hljs-comment"># Entities with at least one chunk tagged &quot;tuning&quot;.</span>
 MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning&quot;</span>))
 <button class="copy-code-btn"></button></code></pre>
-<p>I percorsi posizionali a livello di riga seguono la stessa regola: <code translate="no">chunks[0][lang] == &quot;en&quot;</code> è sconosciuto quando il valore <code translate="no">lang</code> del primo elemento è nullo, quando l’entità non ha alcun elemento in quella posizione o quando il campo StructArray è nullo; pertanto, l’entità non viene individuata.</p>
+<p>I percorsi posizionali a livello di riga seguono la stessa regola: <code translate="no">chunks[0][lang] == &quot;en&quot;</code> è sconosciuto quando il valore <code translate="no">lang</code> del primo elemento è nullo, quando l’entità non ha alcun elemento in quella posizione o quando il campo StructArray è nullo, quindi l’entità non corrisponde.</p>
 <h3 id="Find-entities-with-missing-vectors-in-StructArray-elements" class="common-anchor-header">Trovare entità con vettori mancanti negli elementi StructArray<button data-href="#Find-entities-with-missing-vectors-in-StructArray-elements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -498,7 +498,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
         ></path>
       </svg>
     </button></h3><p>Supponiamo che ogni prodotto memorizzi parti della propria descrizione in un campo StructArray denominato <code translate="no">chunks</code>. Ogni blocco ha un sottocampo vettoriale denominato <code translate="no">embedding</code> che ammette il valore NULL quando il relativo vettore è mancante. Il prodotto A ha due blocchi e in uno di essi manca il vettore. Entrambi i blocchi del prodotto B contengono vettori.</p>
-<p>Per la configurazione dello schema, consultare <a href="/docs/it/create-structarray-field.md#Allow-null-values-in-Struct-elements">Consentire valori NULL negli elementi Struct</a>.</p>
+<p>Per la configurazione dello schema, consultare <a href="/docs/it/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">Consentire valori NULL negli elementi Struct</a>.</p>
 <p>Per individuare i prodotti con almeno una porzione priva di vettore, passare questo filtro a ` <code translate="no">query()</code>`.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
@@ -558,7 +558,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <li><p>Nei percorsi posizionali, scrivere la posizione dell’elemento prima del nome del sottocampo: <code translate="no">chunks[0][section]</code>, non <code translate="no">chunks[section][0]</code>.</p></li>
 </ul>
 <ul>
-<li>Utilizzare <code translate="no">IS NULL</code> e <code translate="no">IS NOT NULL</code> solo sul campo StructArray completo, ad esempio <code translate="no">chunks is null</code>, oppure, a partire da Milvus 3.0.6, su <code translate="no">$[subfield]</code> all’interno di <code translate="no">element_filter</code> o <code translate="no">MATCH_*</code>. Non utilizzarli su un percorso di sottocampo come <code translate="no">chunks[section]</code>.</li>
+<li>Utilizzare <code translate="no">IS NULL</code> e <code translate="no">IS NOT NULL</code> solo sul campo StructArray completo, ad esempio <code translate="no">chunks is null</code>, oppure, a partire da Milvus 3.0.6, su <code translate="no">$[subfield]</code> all’interno di <code translate="no">element_filter</code> o <code translate="no">MATCH_*</code>. Non utilizzarli in un percorso di sottocampo come <code translate="no">chunks[section]</code>.</li>
 </ul>
 <ul>
 <li><p>Non utilizzare l'indice su un sottocampo di un array. <code translate="no">$[tags][0]</code> e <code translate="no">chunks[0][tags][0]</code> non sono supportati.</p></li>

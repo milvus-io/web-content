@@ -22,7 +22,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
         ></path>
       </svg>
     </button></h1><p>توضح هذه المقالة الإجراءات التي يجب اتباعها لترقية مكون Pulsar الخاص بك من الإصدار V2 إلى الإصدار V3 إذا كان لديك بالفعل نشر Milvus يعمل مع Pulsar V2.​</p>
-<p>ابتداءً من الإصدار Milvus v2.5، سيستخدم كل من <strong>milvus-helm</strong> و <strong>milvus-operator</strong> Pulsar الإصدار 3 بشكل افتراضي لإصلاح بعض الأخطاء والثغرات الأمنية.​ على الرغم من أن Milvus 2.5 متوافق مع Pulsar 2.x، فإن الترقية إلى Pulsar الإصدار 3 اختيارية. ولتحسين الاستقرار والأداء، نوصي بالترقية إلى Pulsar الإصدار 3.</p>
+<p>اعتبارًا من الإصدار Milvus v2.5، سيستخدم كل من <strong>milvus-helm</strong> و <strong>milvus-operator</strong> Pulsar V3 بشكل افتراضي لإصلاح بعض الأخطاء والثغرات الأمنية.​ على الرغم من أن Milvus 2.5 متوافق مع Pulsar 2.x، فإن الترقية إلى Pulsar الإصدار 3 اختيارية. ولتحسين الاستقرار والأداء، نوصي بالترقية إلى Pulsar الإصدار 3.</p>
 <p>إذا كنت تفضل استخدام Pulsar V2 مع Milvus v2.5.x، فاقرأ <a href="/docs/ar/use-pulsar-v2.md">«استخدام Pulsar V2 مع Milvus v2.5.x</a>».</p>
 <div class="alert note">
 <ol>
@@ -33,7 +33,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
 <p>أ. <code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>ب. <code translate="no">helm</code> &gt;= 3.14.0​</p>
 <p>ج. <code translate="no">cat</code> و <code translate="no">grep</code> و <code translate="no">awk</code> لعمليات معالجة السلاسل​</p>
-<p>د. <code translate="no">curl</code> أو <strong>Attu v2.4+</strong> للتفاعل مع واجهة برمجة تطبيقات إدارة milvus​</p></li>
+<p>د. <code translate="no">curl</code> أو <strong>Attu الإصدار 2.4 أو أحدث</strong> للتفاعل مع واجهة برمجة تطبيقات إدارة Milvus​</p></li>
 </ol>
 </div>
 <h2 id="Roadmap" class="common-anchor-header">خريطة الطريق<button data-href="#Roadmap" class="anchor-icon" translate="no">
@@ -53,7 +53,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
       </svg>
     </button></h2><p>تتضمن عملية الترقية الخطوات التالية:</p>
 <ol>
-<li><p><a href="#Persist-data-not-consumed-in-Pulsar">حفظ البيانات التي لم يتم استهلاكها في Pulsar​.</a></p></li>
+<li><p><a href="#Persist-data-not-consumed-in-Pulsar">حفظ البيانات غير المستهلكة في Pulsar​.</a></p></li>
 <li><p><a href="#Stop-Milvus-and-delete-Pulsar-V2">إيقاف تشغيل Milvus وحذف Pulsar V2​.</a></p></li>
 <li><p><a href="#Start-Pulsar-V3-and-Milvus">تشغيل Pulsar V3 و Milvus​.</a></p></li>
 </ol>
@@ -91,14 +91,14 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
     </button></h3><p>في هذه الخطوة، عليك التأكد من أن البيانات الموجودة في Pulsar قد تم حفظها في خدمة تخزين الكائنات​. هناك طريقتان متاحتان، ويمكنك اختيار الطريقة التي تناسب احتياجاتك​.</p>
 <h4 id="Approach-1-Using-Attu" class="common-anchor-header">الطريقة 1: استخدام Attu</h4><p>إذا كان لديك عدد قليل فقط من المجموعات في نشر Milvus العامل الخاص بك مع عدد قليل من المقاطع، فيمكنك استخدام Attu لحفظ البيانات في خدمة تخزين الكائنات.</p>
 <ol>
-<li><p>حدد كل مجموعة في جميع قواعد البيانات الخاصة بك، وانتقل إلى لوحة " <code translate="no">Segments</code> " (المجموعات)، وانقر على زر " <code translate="no">Flush</code> " (تحديد المجموعات)​</p>
+<li><p>حدد كل مجموعة في جميع قواعد البيانات الخاصة بك، وانتقل إلى لوحة « <code translate="no">Segments</code> » (المجموعات)، وانقر على زر « <code translate="no">Flush</code> » (تحديد المجموعات)​</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu-select-collection.png" alt="Segment panel of a collection" class="doc-image" id="segment-panel-of-a-collection" /> 
    <span>لوحة الشرائح الخاصة بمجموعة ما</span>
   
  </span></p></li>
-<li><p>ثم في النافذة المنبثقة، انقر على « <code translate="no">Flush</code> » مرة أخرى.</p>
+<li><p>ثم في النافذة المنبثقة، انقر فوق « <code translate="no">Flush</code> » مرة أخرى.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/data-flush-prompt.png" alt="Data flush prompt in Attu" class="doc-image" id="data-flush-prompt-in-attu" /> 
@@ -126,7 +126,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">pid=8116​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>تشغيل الإجراء الخاص بحفظ جميع البيانات التي تم إدخالها من Pulsar إلى Ojbect Storage​.</p>
+<li><p>تشغيل الإجراء الخاص بتخزين جميع البيانات التي تم إدخالها من Pulsar إلى Object Storage.</p>
 <pre><code translate="no" class="language-bash">curl 127.0.0.1:9091/api/v1/collections \​
 |curl 127.0.0.1:9091/api/v1/persist -d @/dev/stdin\​
 |jq <span class="hljs-string">&#x27;.flush_coll_segIDs&#x27;</span>| jq <span class="hljs-string">&#x27;[.[] | .data[]]&#x27;</span> | jq <span class="hljs-string">&#x27;{segmentIDs: (.)}&#x27;</span> \​
@@ -148,7 +148,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">cat</span> flushing_segments.json|  curl -X GET 127.0.0.1:9091/api/v1/persist/state -d @/dev/stdin ​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>عند الانتهاء، ستظهر النتيجة التالية​</p>
+<p>عند الانتهاء، سترى الناتج التالي​</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;flushed&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">}</span>​
 
 <button class="copy-code-btn"></button></code></pre></li>
@@ -156,7 +156,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kill</span> <span class="hljs-string">$pid​</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<p>الناتج:​</p>
+<p>الناتج:</p>
 <pre><code translate="no" class="language-yaml">[<span class="hljs-number">1</span>]  <span class="hljs-string">+</span> <span class="hljs-number">8116 </span><span class="hljs-string">terminated</span>  <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">port-forward</span> <span class="hljs-string">deploy/my-release-milvus-proxy</span> <span class="hljs-number">9091</span><span class="hljs-string">:9091</span>                      <span class="hljs-string">​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
@@ -201,7 +201,7 @@ title: ترقية Pulsar في Milvus من الإصدار V2 إلى الإصدا�
 release <span class="hljs-string">&quot;my-release&quot;</span> uninstalled​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>يجب مسح قائمة PVCs و PVs الخاصة بـ Pulsar (مطالبات وحدات التخزين الدائمة ووحدات التخزين الدائمة)​</p>
+<li><p>يجب مسح قائمة PVCs و PVs الخاصة بـ Pulsar (مطالبات الحجم الدائم والحجم الدائم)​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get pvc -lapp=pulsar,release=my-release |grep -v NAME |awk <span class="hljs-string">&#x27;{print $1}&#x27;</span> &gt; pulsar-pvcs.txt​
 kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL:.spec.volumeName|grep -v VOL &gt; pulsar-pvs.txt​
 <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Volume Claims:&quot;</span>​
@@ -210,7 +210,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <span class="hljs-built_in">cat</span> pulsar-pvs.txt​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>الناتج​</p>
+<p>المخرجات​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">Volume</span> <span class="hljs-string">Claims:​</span>
 <span class="hljs-string">my-release-pulsar-bookie-journal-my-release-pulsar-bookie-0​</span>
 <span class="hljs-string">my-release-pulsar-bookie-journal-my-release-pulsar-bookie-1​</span>
@@ -237,7 +237,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <span class="hljs-string">persistentvolumeclaim</span> <span class="hljs-string">&quot;my-release-pulsar-zookeeper-data-my-release-pulsar-zookeeper-0&quot;</span> <span class="hljs-string">deleted​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>(اختياري) اعتمادًا على فئة التخزين التي توفر PVC، قد تحتاج أيضًا إلى إزالة PV يدويًا.</p>
+<li><p>(اختياري) اعتمادًا على فئة التخزين التي توفر PVC، قد تحتاج أيضًا إلى إزالة PV يدويًّا.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">cat</span> <span class="hljs-string">pulsar-pvs.txt</span> <span class="hljs-string">|xargs</span> <span class="hljs-string">-I</span> {} <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">delete</span> <span class="hljs-string">pvc</span> {} <span class="hljs-string">--wait=false​</span>
 
 <button class="copy-code-btn"></button></code></pre>
@@ -347,9 +347,9 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
     </button></h3><p>في هذه الخطوة، تحتاج إلى تشغيل وحدات Pulsar V3 وMilvus. هناك قسمان منفصلان متاحان:</p>
 <ul>
 <li><p>لمستخدمي Helm</p>
-<p>إذا كنت قد قمت بتثبيت Milvus باستخدام مخطط Milvus Helm، فانتقل إلى <a href="#For-Helm-User">"لمستخدمي Helm"</a>.</p></li>
+<p>إذا كنت قد قمت بتثبيت Milvus باستخدام مخطط Milvus Helm، فانتقل إلى " <a href="#Delete-Pulsar-V2-using-Helm">حذف Pulsar V2 باستخدام Helm</a>".</p></li>
 <li><p>لمستخدمي Milvus Operator</p>
-<p>إذا كنت قد قمت بتثبيت Milvus باستخدام Milvus Operator، فانتقل إلى <a href="#For-Milvus-Operator-User">"لمستخدمي Milvus Operator"</a>.</p></li>
+<p>إذا كنت قد قمت بتثبيت Milvus باستخدام Milvus Operator، فانتقل إلى " <a href="#Delete-Pulsar-V2-using-Milvus-Operator">حذف Pulsar V2 باستخدام Milvus Operator</a>".</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">تشغيل Pulsar V3 باستخدام Helm</h4><ol>
 <li><p>قم بتحرير ملف « <code translate="no">values.yaml</code> » الذي تم حفظه في الخطوة السابقة.</p>
@@ -375,11 +375,11 @@ Hang tight <span class="hljs-keyword">while</span> we grab the latest from your 
 Update Complete. ⎈Happy Helming!⎈​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>قم بتثبيت إصدار Milvus الخاص بك باستخدام أحدث إصدار من مخطط Helm باستخدام ملف <code translate="no">values.yaml</code> الذي تم تعديله​</p>
+<li><p>قم بتثبيت إصدار Milvus الخاص بك باستخدام أحدث إصدار من مخطط Helm باستخدام ملف " <code translate="no">values.yaml</code> " الذي تم تعديله​</p>
 <pre><code translate="no" class="language-bash">helm -n default install my-release zilliztech/milvus --reset-values -f values.yaml​
 
 <button class="copy-code-btn"></button></code></pre>
-<p>النتيجة</p>
+<p>النتيجة​</p>
 <pre><code translate="no" class="language-bash">NAME: my-release​
 LAST DEPLOYED: Fri Nov 22 15:31:27 2024​
 NAMESPACE: default​
@@ -450,7 +450,7 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>تحقق من البودات لمعرفة ما إذا كانت جميعها قد تمت جدولتها وتشغيلها​ باستخدام <code translate="no">kubectl -n default get pods</code>. ​</p>
 <p>قد يستغرق الأمر بضع دقائق حتى تبدأ جميع الوحدات في العمل.</p>
-<p>سيكون الناتج كما يلي:​</p>
+<p>تكون النتيجة كما يلي:​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">NAME</span>                                            <span class="hljs-string">READY</span>   <span class="hljs-string">STATUS</span>      <span class="hljs-string">RESTARTS</span>   <span class="hljs-string">AGE​</span>
 <span class="hljs-string">my-release-etcd-0</span>                               <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">65m​</span>
 <span class="hljs-string">my-release-milvus-datanode-57fd59ff58-5mdrk</span>     <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">93s​</span>

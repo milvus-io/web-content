@@ -4,9 +4,9 @@ title: Функция BM25
 summary: >-
   Функция BM25 обеспечивает полнотекстовый поиск путем преобразования исходного
   текста в разреженные векторы и оценки документов на основе лексической
-  релевантности. Она использует сопоставление по терминам и взвешивание с учетом
-  частотности для обеспечения эффективного поиска текстовых документов, которые
-  максимально соответствуют терминам запроса.
+  релевантности. Она использует терминологическое сопоставление и взвешивание с
+  учетом частотности для обеспечения эффективного поиска текстовых документов,
+  которые максимально соответствуют терминам запроса.
 ---
 <h1 id="BM25-Function" class="common-anchor-header">Функция BM25<button data-href="#BM25-Function" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -23,7 +23,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>Функция BM25</strong> обеспечивает <a href="/docs/ru/full-text-search.md">полнотекстовый поиск</a> путем преобразования исходного текста в <strong>разреженные векторы</strong> и оценки документов на основе лексической релевантности. Она использует сопоставление на основе терминов и взвешивание с учетом частотности для обеспечения эффективного поиска текстовых документов, которые точно соответствуют терминам запроса.</p>
+    </button></h1><p><strong>Функция BM25</strong> обеспечивает <a href="/docs/ru/full-text-search.md">полнотекстовый поиск</a> путем преобразования исходного текста в <strong>разреженные векторы</strong> и оценки документов на основе лексической релевантности. Она использует сопоставление на основе терминов и взвешивание с учетом частотности для обеспечения эффективного поиска текстовых документов, которые наиболее точно соответствуют терминам запроса.</p>
 <p>Являясь локальной текстовой функцией, BM25 работает внутри Milvus и не требует инференса модели или внешних интеграций. Она обеспечивает детерминированный и прозрачный механизм поиска для сценариев текстового поиска.</p>
 <h2 id="How-BM25-works" class="common-anchor-header">Как работает BM25<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -40,7 +40,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Алгоритм <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a> — это алгоритм оценки релевантности на основе терминов, широко используемый при полнотекстовом поиске. В Milvus BM25 реализован в виде конвейера поиска с разреженными индексами, который преобразует текст в представления с весовыми коэффициентами терминов и извлекает <em>K</em> лучших документов с помощью распределенных разреженных индексов.</p>
+    </button></h2><p>Алгоритм <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25</a> — это алгоритм оценки релевантности на основе терминов, широко используемый при полнотекстовом поиске. В Milvus BM25 реализован в виде конвейера поиска по разреженным векторам, который преобразует текст в представления с весовыми коэффициентами терминов и извлекает <em>K</em> лучших документов с помощью распределенных разреженных индексов.</p>
 <p>Общий рабочий процесс состоит из двух симметричных путей: <strong>загрузки документов</strong> и <strong>обработки текста запроса</strong>, которые используют одну и ту же логику анализа текста.</p>
 <h3 id="Document-ingestion-From-text-to-sparse-representation" class="common-anchor-header">Загрузка документов: от текста к разреженному представлению<button data-href="#Document-ingestion-From-text-to-sparse-representation" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,7 +64,7 @@ summary: >-
 <p>может быть разбит на следующие термины:</p>
 <pre><code translate="no" class="language-plaintext">[&quot;we&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>Затем каждый документ представляется в виде представления частоты терминов (TF), которое фиксирует, сколько раз каждый термин встречается в документе. Например:</p>
+<p>Затем каждый документ представляется в виде частотного вектора терминов (TF), который фиксирует, сколько раз каждый термин встречается в документе. Например:</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;we&quot;: 1,
   &quot;love&quot;: 1,
@@ -73,7 +73,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>Одновременно Milvus обновляет статистику на уровне корпуса, включая:</p>
 <ul>
-<li><p>частоту встречаемости в документах (DF) каждого термина</p></li>
+<li><p>частоту появления каждого термина в документах (DF)</p></li>
 <li><p>среднюю длину документа</p></li>
 <li><p>списки сопоставлений, которые связывают каждый термин с документами, в которых он встречается</p></li>
 </ul>
@@ -93,15 +93,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Когда подается текстовый запрос, он обрабатывается <strong>тем же анализатором</strong>, что и при <a href="/docs/ru/bm25-function.md#Document-ingestion-From-text-to-sparse-representation">загрузке документов</a>, что обеспечивает согласованную сегментацию терминов.</p>
+    </button></h3><p>Когда подается текстовый запрос, он обрабатывается <strong>тем же анализатором</strong>, что и при <a href="/docs/ru/bm25-function.md#Document-ingestion-From-text-to-sparse-representation">поступлении документов</a>, что обеспечивает согласованную сегментацию терминов.</p>
 <p>Например, запрос:</p>
 <pre><code translate="no" class="language-plaintext">&quot;who loves Milvus?&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>может быть разбит на:</p>
 <pre><code translate="no" class="language-plaintext">[&quot;who&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>Для каждого термина запроса Milvus определяет его <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">обратную частоту в документах</a> (IDF) на основе статистики корпуса. IDF отражает информативность термина по всему набору данных: более редкие термины получают более высокие веса, а распространённые — более низкие.</p>
-<p>Концептуально это приводит к получению набора терминов запроса, взвешенных по IDF, например:</p>
+<p>Для каждого термина запроса Milvus ищет его <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">обратную частоту в документах</a> (IDF) в статистике корпуса. IDF отражает, насколько информативен термин по всему набору данных: более редкие термины получают более высокие веса, а распространённые — более низкие.</p>
+<p>Концептуально это приводит к формированию набора терминов запроса, взвешенных по IDF, например:</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;who&quot;: 0.1,
   &quot;love&quot;: 0.5,
@@ -133,7 +133,7 @@ summary: >-
 <button class="copy-code-btn"></button></code></pre>
 <p>Где:</p>
 <ul>
-<li><p><strong>IDF(термин)</strong> отражает, насколько редко данный термин встречается в коллекции</p></li>
+<li><p><strong>IDF(термин)</strong> отражает, насколько редко встречается данный термин в коллекции</p></li>
 <li><p><strong>TF_boost(…, k1)</strong> увеличивается с ростом частоты термина, но достигает насыщения по мере увеличения частоты</p></li>
 <li><p><strong>length_normalization(…, b)</strong> корректирует оценку с учётом длины документа</p></li>
 </ul>
@@ -160,16 +160,16 @@ summary: >-
       </svg>
     </button></h2><p>Перед использованием функции BM25 спланируйте схему коллекции, чтобы она поддерживала лексический полнотекстовый поиск:</p>
 <ul>
-<li><p><strong>Текстовое поле для исходного содержимого</strong></p>
+<li><p><strong>Текстовое поле для исходного контента</strong></p>
 <p>Ваша коллекция должна содержать поле « <code translate="no">VARCHAR</code> » для хранения необработанного текста. Это поле является источником текста, который будет обрабатываться для полнотекстового поиска.</p></li>
 <li><p><strong>Анализатор для текстового поля</strong></p>
 <p>Для текстового поля должен быть включен анализатор. Анализатор определяет, как текст токенизируется и нормализуется перед вычислением лексической релевантности функцией BM25.</p>
 <p>По умолчанию Milvus предоставляет встроенный анализатор, который разбивает текст на токены на основе пробелов и знаков препинания. Если вашему приложению требуется настраиваемое поведение токенизации или нормализации, вы можете определить собственный анализатор. Подробности см. в разделе <a href="/docs/ru/choose-the-right-analyzer-for-your-use-case.md">«Выбор подходящего анализатора для вашего сценария использования</a> ».</p></li>
-<li><p><strong>Разреженный вектор для вывода BM25</strong></p>
+<li><p><strong>Редкий вектор для вывода BM25</strong></p>
 <p>Ваша коллекция должна содержать поле « <code translate="no">SPARSE_FLOAT_VECTOR</code> » для хранения разреженных представлений, сгенерированных функцией BM25. Это поле используется для индексирования и извлечения результатов при полнотекстовом поиске.</p></li>
 </ul>
-<p>После того как эти вопросы, касающиеся уровня схемы, будут решены, приступайте к созданию коллекции и использованию функции BM25.</p>
-<h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">Шаг 1. Создание коллекции с функцией BM25<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
+<p>После того как эти моменты, касающиеся схемы, будут учтены, приступайте к созданию коллекции и использованию функции BM25.</p>
+<h2 id="Step-1-Create-a-collection-with-a-BM25-function" class="common-anchor-header">Шаг 1: Создание коллекции с функцией BM25<button data-href="#Step-1-Create-a-collection-with-a-BM25-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -185,10 +185,10 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Чтобы использовать функцию BM25, необходимо определить её при создании коллекции. Функция становится частью схемы коллекции и применяется автоматически при вставке данных и поиске.</p>
-<h4 id="Define-schema-fields" class="common-anchor-header">Определение полей схемы</h4><p>Схема вашей коллекции должна включать как минимум три обязательных поля:</p>
+<h4 id="Define-schema-fields" class="common-anchor-header">Определите поля схемы</h4><p>Схема вашей коллекции должна включать как минимум три обязательных поля:</p>
 <ul>
 <li><p><strong>Основной поле</strong>: однозначно идентифицирует каждую сущность в коллекции.</p></li>
-<li><p><strong>Текстовое поле</strong> (<code translate="no">VARCHAR</code>): хранит исходные текстовые документы. Необходимо установить параметр « <code translate="no">enable_analyzer=True</code> », чтобы Milvus мог обрабатывать текст для ранжирования релевантности по алгоритму BM25. По умолчанию Milvus использует <a href="/docs/ru/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ru/standard-analyzer.md"> анализатор</a> для анализа текста. Чтобы настроить другой анализатор, см. раздел <a href="/docs/ru/analyzer-overview.md">«Обзор анализаторов</a>».</p></li>
+<li><p><strong>Текстовое поле</strong> (<code translate="no">VARCHAR</code>): хранит исходные текстовые документы. Необходимо установить параметр « <code translate="no">enable_analyzer=True</code> », чтобы Milvus мог обрабатывать текст для ранжирования по релевантности с помощью BM25. По умолчанию Milvus использует <a href="/docs/ru/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/ru/standard-analyzer.md"> анализатор</a> для анализа текста. Чтобы настроить другой анализатор, см. раздел <a href="/docs/ru/analyzer-overview.md">«Обзор анализаторов</a>».</p></li>
 <li><p><strong>Поле разреженных векторов</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): хранит разреженные вложения, автоматически сгенерированные функцией BM25.</p></li>
 </ul>
 <div class="multipleCode">
@@ -197,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -355,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -449,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -535,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -649,6 +653,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -752,13 +757,14 @@ milvus::InsertResponse response;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>После добавления данных в коллекцию вы можете выполнять полнотекстовый поиск с использованием текстовых запросов в исходном виде. Milvus автоматически преобразует ваш запрос в разреженный вектор и ранжирует найденные результаты поиска с помощью алгоритма BM25, а затем возвращает topK (<code translate="no">limit</code>) результатов.</p>
+    </button></h2><p>После добавления данных в коллекцию вы можете выполнять полнотекстовый поиск с помощью текстовых запросов. Milvus автоматически преобразует ваш запрос в разреженный вектор и ранжирует найденные результаты поиска с помощью алгоритма BM25, а затем возвращает topK (<code translate="no">limit</code>) результатов.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

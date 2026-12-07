@@ -38,8 +38,8 @@ title: ベクトル場のインデックス
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusは、インデックスファイルに格納されたメタデータを活用して、データを専用の構造で整理し、検索やクエリ実行時に必要な情報を迅速に取得できるようにします。</p>
-<p>Milvus は、効率的な類似度検索のためにフィールド値をソートするための、いくつかのインデックスタイプとメトリクスを提供しています。以下の表は、さまざまなベクトルフィールドタイプでサポートされているインデックスタイプとメトリクスの一覧です。 現在、Milvus は、浮動小数点埋め込み（一般に浮動小数点ベクトルまたは密ベクトルと呼ばれる）、バイナリ埋め込み（バイナリベクトルとも呼ばれる）、および疎埋め込み（疎ベクトルとも呼ばれる）を含む、さまざまな種類のベクトルデータをサポートしています。詳細については、「<a href="/docs/ja/index.md">インメモリインデックスと</a> <a href="/docs/ja/metric.md">類似度メトリック</a>」を参照してください。</p>
+    </button></h2><p>Milvusは、インデックスファイルに格納されたメタデータを活用して、データを専用の構造で整理し、検索やクエリ実行時に要求された情報を迅速に取得できるようにします。</p>
+<p>Milvus は、効率的な類似度検索のためにフィールド値をソートするための、いくつかのインデックスタイプとメトリクスを提供しています。以下の表は、さまざまなベクトルフィールドタイプでサポートされているインデックスタイプとメトリクスの一覧です。 現在、Milvusは、浮動小数点埋め込み（一般に浮動小数点ベクトルまたは密ベクトルと呼ばれる）、バイナリ埋め込み（バイナリベクトルとも呼ばれる）、およびスパース埋め込み（スパースベクトルとも呼ばれる）など、さまざまな種類のベクトルデータをサポートしています。詳細については、「<a href="/docs/ja/index.md">インメモリインデックスと</a> <a href="/docs/ja/metric.md">類似度メトリクス</a>」を参照してください。</p>
 <div class="filter">
  <a href="#floating">浮動小数点埋め込み</a>
  <a href="#binary"> バイナリ埋め込み</a>
@@ -99,7 +99,7 @@ title: ベクトル場のインデックス
 </tbody>
 </table>
 <div class="alert note">
-<p>Milvus 2.5.4 以降、<code translate="no">SPARSE_WAND</code> は非推奨となっています。代わりに、互換性を維持しつつ同等の機能を得るために、<code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> を使用することを推奨します。詳細については、「<a href="/docs/ja/sparse_vector.md#Set-index-params-for-vector-field">Sparse Vector</a>」を参照してください。</p>
+<p>Milvus 2.5.4 以降、<code translate="no">SPARSE_WAND</code> は非推奨となっています。代わりに、互換性を維持しつつ同等の機能を得るために、<code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> を使用することを推奨します。詳細については、「<a href="/docs/ja/sparse_vector.md#Set-Index-Parameters">Sparse Vector</a>」を参照してください。</p>
 </div>
 </div>
 <p>頻繁にアクセスされるベクトルフィールドとスカラーフィールドの両方に対して、インデックスを作成することを推奨します。</p>
@@ -240,7 +240,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
         ></path>
       </svg>
     </button></h2><div class="language-python">
-<p>コレクションのインデックスを作成するか、コレクションをインデックス化するには、 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> を使用してインデックスパラメータを準備し、 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> を使用してインデックスを作成します。</p>
+<p>コレクションのインデックスを作成するには、 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/prepare_index_params.md"><code translate="no">prepare_index_params()</code></a> を使用してインデックスパラメータを準備し、 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/create_index.md"><code translate="no">create_index()</code></a> を使用してインデックスを作成します。</p>
 </div>
 <div class="language-java">
 <p>コレクションのインデックスを作成したり、コレクションにインデックスを適用したりするには、 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/IndexParam.md"><code translate="no">IndexParam</code></a> を使用してインデックスパラメータを準備し、 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/createIndex.md"><code translate="no">createIndex()</code></a> を使用してインデックスを作成します。</p>
@@ -353,7 +353,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>クライアントのリクエストに関連して、インデックスの構築方法を制御します。有効な値：<br><ul><li><code translate="no">True</code> (デフォルト): クライアントは、インデックスの構築が完全に完了するまで待機してから応答を返します。つまり、処理が完了するまで応答は得られません。</li><li><code translate="no">False</code>: クライアントはリクエストを受信後すぐに応答を返し、インデックスはバックグラウンドで構築されます。インデックスの作成が完了したかどうかを確認するには、<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>メソッドを使用してください。</li></ul></td>
+      <td>クライアントのリクエストに関連して、インデックスの構築方法を制御します。有効な値：<br><ul><li><code translate="no">True</code> (デフォルト): クライアントは、インデックスの構築が完全に完了するまで待機してから返答します。つまり、プロセスが完了するまで応答は得られません。</li><li><code translate="no">False</code>: クライアントはリクエストを受信後すぐに応答を返し、インデックスはバックグラウンドで構築されます。インデックスの作成が完了したかどうかを確認するには、<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>メソッドを使用してください。</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -379,7 +379,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metricType</code></td>
-      <td>インデックスに使用する距離メトリック。指定可能な値は、<strong>IP</strong>、<strong>L2</strong>、<strong>COSINE</strong>、<strong>JACCARD</strong>、<strong>HAMMING</strong> です。</td>
+      <td>インデックスに使用する距離メトリック。取り得る値は、<strong>IP</strong>、<strong>L2</strong>、<strong>COSINE</strong>、<strong>JACCARD</strong>、<strong>HAMMING</strong> です。</td>
     </tr>
     <tr>
       <td><code translate="no">extraParams</code></td>
@@ -575,7 +575,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>インデックスを削除する前に、まずそのインデックスが解放されていることを確認してください。</p>
 </div>
 <div class="language-python">
-<p>インデックスを削除するには、次のコマンドを使用します <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/drop_index.md"><code translate="no">drop_index()</code></a>を使用します。</p>
+<p>インデックスを削除するには、 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/drop_index.md"><code translate="no">drop_index()</code></a>を使用します。</p>
 </div>
 <div class="language-java">
 <p>インデックスを削除するには、次のコマンドを使用します <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>を使用します。</p>

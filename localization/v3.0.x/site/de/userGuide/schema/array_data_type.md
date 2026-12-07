@@ -46,11 +46,11 @@ summary: >-
 <li><strong>Standardwerte</strong>: ARRAY-Felder unterstützen keine Standardwerte. Sie können jedoch das Attribut „ <code translate="no">nullable</code> “ auf „ <code translate="no">True</code> “ setzen, um Nullwerte zuzulassen. Weitere Informationen finden Sie unter <a href="/docs/de/nullable-and-default.md">„Nullable &amp; Default</a>“.</li>
 </ul>
 <ul>
-<li><strong>Datentyp:</strong> Alle Elemente in einem ARRAY-Feld müssen denselben Datentyp aufweisen, der durch den Parameter „ <code translate="no">element_type</code> “ definiert wird. Wenn „ <code translate="no">element_type</code> “ auf „ <code translate="no">VARCHAR</code> “ gesetzt ist, müssen Sie zusätzlich „ <code translate="no">max_length</code> “ angeben, wodurch die maximal zulässige Byteanzahl für jedes Array-Element festgelegt wird. Das Feld „ <code translate="no">element_type</code> “ akzeptiert jeden von Milvus unterstützten skalaren Datentyp, mit Ausnahme von „ <code translate="no">JSON</code> “. Verwenden Sie für „ <code translate="no">element_type=STRUCT</code> “ ein „StructArray“-Feld und geben Sie „ <code translate="no">struct_schema</code> “ an; Einzelheiten finden Sie unter <a href="/docs/de/create-structarray-field.md">„StructArray</a>“. Ein ARRAY-Feld auf oberster Ebene kann keine Vektoren oder verschachtelte Arrays enthalten, und seine Elemente dürfen einzeln nicht null sein; diese Formen sind in Milvus 3.0.6 und höher nur für Unterfelder innerhalb eines StructArray-Feldes verfügbar.</li>
+<li><strong>Datentyp:</strong> Alle Elemente in einem ARRAY-Feld müssen denselben Datentyp aufweisen, der durch den Parameter „ <code translate="no">element_type</code> “ definiert wird. Wenn „ <code translate="no">element_type</code> “ auf „ <code translate="no">VARCHAR</code> “ gesetzt ist, müssen Sie zusätzlich „ <code translate="no">max_length</code> “ angeben, wodurch die maximal zulässige Byteanzahl für jedes Array-Element festgelegt wird. Das Feld „ <code translate="no">element_type</code> “ akzeptiert jeden von Milvus unterstützten skalaren Datentyp, mit Ausnahme von „ <code translate="no">JSON</code> “. Verwenden Sie für „ <code translate="no">element_type=STRUCT</code> “ ein „StructArray“-Feld und geben Sie ein „ <code translate="no">struct_schema</code> “ an; Einzelheiten finden Sie unter <a href="/docs/de/create-structarray-field.md">„StructArray</a>“. Ein ARRAY-Feld auf oberster Ebene kann keine Vektoren oder verschachtelte Arrays enthalten, und seine Elemente dürfen einzeln nicht null sein; diese Formen sind in Milvus 3.0.6 und höher nur für Unterfelder innerhalb eines StructArray-Feldes verfügbar.</li>
 </ul>
 <ul>
 <li><p><strong>Array-Kapazität</strong>: Die Anzahl der Elemente in einem ARRAY-Feld muss kleiner oder gleich der maximalen Kapazität sein, die bei der Erstellung des Arrays definiert wurde, wie unter <code translate="no">max_capacity</code> angegeben. Der Wert muss größer als 0 sein und darf <code translate="no">proxy.maxArrayCapacity</code> nicht überschreiten, dessen Standardwert <strong>4096</strong> ist.</p></li>
-<li><p><strong>Textabgleich</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> und <code translate="no">PHRASE_MATCH</code> unterstützen nur Felder vom Typ „ <code translate="no">VARCHAR</code> “ und „ <code translate="no">TEXT</code> “; die Anwendung auf ein ARRAY-Feld führt zu einer Fehlermeldung. <code translate="no">enable_analyzer</code> und <code translate="no">enable_match</code> haben keine Auswirkung auf ARRAY-Felder. Weitere Informationen zum Textabgleich finden Sie unter <a href="/docs/de/keyword-match.md">„Textabgleich</a>“.</p></li>
+<li><p><strong>Textabgleich</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code> und <code translate="no">PHRASE_MATCH</code> unterstützen nur Felder vom Typ „ <code translate="no">VARCHAR</code> “ und „ <code translate="no">TEXT</code> “; die Anwendung dieser Funktionen auf ein ARRAY-Feld führt zu einem Fehler. <code translate="no">enable_analyzer</code> und <code translate="no">enable_match</code> haben keine Auswirkung auf ARRAY-Felder. Weitere Informationen zum Textabgleich finden Sie unter <a href="/docs/de/keyword-match.md">„Textabgleich</a>“.</p></li>
 <li><p><strong>Zeichenfolgenverarbeitung: Zeichenfolgen</strong>werte in Array-Feldern werden unverändert gespeichert, ohne semantische Escaping-Zeichen oder Konvertierung. Beispielsweise werden „ <code translate="no">'a&quot;b'</code> “, „ <code translate="no">&quot;a'b&quot;</code> “, „ <code translate="no">'a\'b'</code> “ und „ <code translate="no">&quot;a\&quot;b&quot;</code> “ so gespeichert, wie sie eingegeben wurden, während „ <code translate="no">'a'b'</code> “ und „ <code translate="no">&quot;a&quot;b&quot;</code> “ als ungültige Werte betrachtet werden.</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">ARRAY-Feld hinzufügen<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
@@ -492,8 +492,8 @@ IndexParam[] indexes =
     ]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><details id="Array-index-support">
-<summary><strong>Unterstützung von Array-Indizes: Indextypen und beschleunigte Filter</strong></summary></p>
-<p>Skalare Indizes auf einem gewöhnlichen ARRAY-Feld indizieren dessen Elemente. Wählen Sie aus den folgenden expliziten Indextypen:</p>
+<summary><strong>Unterstützung für Array-Indizes: Indextypen und beschleunigte Filter</strong></summary></p>
+<p>Skalare Indizes für ein gewöhnliches ARRAY-Feld indizieren dessen Elemente. Wählen Sie aus den folgenden expliziten Indextypen:</p>
 <table>
 <thead>
 <tr><th>Elementtyp</th><th>Explizite Indextypen</th></tr>
@@ -511,8 +511,8 @@ IndexParam[] indexes =
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>, „ <code translate="no">ARRAY_CONTAINS_ANY</code> “, <code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>, „ <code translate="no">BITMAP</code> “ oder eine zulässige automatische Auswahl können Elemente unabhängig von ihrer Position abrufen.</td></tr>
-<tr><td>„Whole-array“ ( <code translate="no">==</code> ) oder „ <code translate="no">!=</code> “ bei booleschen, ganzzahligen oder VARCHAR-Arrays</td><td><code translate="no">INVERTED</code> können Kandidaten ermitteln; anschließend werden die ursprünglichen Arrays auf Reihenfolge und Länge überprüft. „ <code translate="no">BITMAP</code> “ unterstützt diesen Kandidatenpfad nicht.</td></tr>
-<tr><td>Array-weite Vergleiche bei Gleitkomma-Arrays</td><td>Weichen auf das Durchsuchen aus.</td></tr>
+<tr><td>„Whole-array“ ( <code translate="no">==</code> ) oder „ <code translate="no">!=</code> “ bei booleschen, ganzzahligen oder VARCHAR-Arrays</td><td><code translate="no">INVERTED</code> können Kandidaten ermitteln; anschließend werden die ursprünglichen Arrays auf Reihenfolge und Länge überprüft. „ <code translate="no">BITMAP</code> “ bedient diesen Kandidatenpfad nicht.</td></tr>
+<tr><td>Array-weite Vergleiche bei Gleitkomma-Arrays</td><td>Weichen auf das Durchsuchen zurück.</td></tr>
 <tr><td>Elementzugriff, wie z. B. „ <code translate="no">tags[0]</code> “ oder Array-Länge</td><td>Die Indizierung der Elementzugehörigkeit bietet für diese Operationen keine Indexsuche.</td></tr>
 </tbody>
 </table>
@@ -874,7 +874,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Neben dem Einfügen vollständiger Arrays unterstützen „ <code translate="no">ARRAY</code> “-Felder in der „ <code translate="no">upsert</code> “-API ab Milvus v2.6.17 auch die Operatoren für partielle Aktualisierungen „ <code translate="no">ARRAY_APPEND</code> “ und „ <code translate="no">ARRAY_REMOVE</code> “. Damit können Sie Elemente an ein bestehendes Array anhängen oder übereinstimmende Elemente daraus entfernen, ohne zuvor dessen aktuellen Wert abzurufen. Dadurch wird das clientseitige „Read-Modify-Write“-Muster vermieden. Weitere Informationen finden Sie unter <a href="/docs/de/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">„Upsert von ARRAY-Feldern im Merge-Modus</a>“.</p>
+<p>Neben dem Einfügen vollständiger Arrays unterstützen „ <code translate="no">ARRAY</code> “-Felder in der „ <code translate="no">upsert</code> “-API ab Milvus v2.6.17 auch die Operatoren für partielle Aktualisierungen „ <code translate="no">ARRAY_APPEND</code> “ und „ <code translate="no">ARRAY_REMOVE</code> “. Damit können Sie Elemente an ein bestehendes Array anhängen oder übereinstimmende Elemente daraus entfernen, ohne zuvor dessen aktuellen Wert abzurufen. Dadurch wird das clientseitige „Read-Modify-Write“-Muster vermieden. Weitere Informationen finden Sie unter <a href="/docs/de/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">„Upsert von ARRAY-Feldern im Merge-Modus</a>“.</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">Abfrage mit Filterausdrücken<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -892,7 +892,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
         ></path>
       </svg>
     </button></h2><p>Verwenden Sie nach dem Einfügen von Entitäten die Methode „ <code translate="no">query</code> “, um Entitäten abzurufen, die den angegebenen Filterausdrücken entsprechen.</p>
-<p>So rufen Sie Entitäten ab, bei denen ` <code translate="no">tags</code> ` nicht null ist:</p>
+<p>So rufen Sie Entitäten ab, bei denen „ <code translate="no">tags</code> “ nicht null ist:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

@@ -2,8 +2,8 @@
 id: hugging-face-tei.md
 title: Hugging Face TEICompatible with Milvus 2.6.x
 summary: >-
-  Hugging Face 文本嵌入推理（TEI）是专为文本嵌入模型设计的高性能推理服务器。本指南介绍如何将 Hugging Face TEI 与
-  Milvus 结合使用，以高效生成文本嵌入。
+  Hugging Face 文本嵌入推理（TEI）是一款专为文本嵌入模型设计的高性能推理服务器。本指南将介绍如何结合 Milvus 使用 Hugging
+  Face TEI 来高效生成文本嵌入。
 beta: Milvus 2.6.x
 ---
 <h1 id="Hugging-Face-TEI" class="common-anchor-header">Hugging Face TEI<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#Hugging-Face-TEI" class="anchor-icon" translate="no">
@@ -21,17 +21,17 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Hugging Face<a href="https://huggingface.co/docs/text-embeddings-inference/en/index">文本嵌入推理（TEI）</a>是专为文本嵌入模型设计的高性能推理服务器。本指南介绍了如何将 Hugging Face TEI 与 Milvus 结合使用，以高效生成文本嵌入。</p>
-<p>TEI 可与 Hugging Face 中枢的许多文本嵌入模型配合使用，包括</p>
+    </button></h1><p>Hugging Face<a href="https://huggingface.co/docs/text-embeddings-inference/en/index">文本嵌入推理（TEI）</a>是一款专为文本嵌入模型设计的高性能推理服务器。本指南将介绍如何结合 Milvus 使用 Hugging Face TEI 来高效生成文本嵌入。</p>
+<p>TEI 支持 Hugging Face Hub 上的多种文本嵌入模型，包括：</p>
 <ul>
 <li><p>BAAI/bge-* 系列</p></li>
-<li><p>Sentence-transformers/* 系列</p></li>
+<li><p>Sentence Transformers/* 系列</p></li>
 <li><p>E5 模型</p></li>
 <li><p>GTE 模型</p></li>
-<li><p>以及更多</p></li>
+<li><p>以及更多模型</p></li>
 </ul>
 <div class="alert note">
-<p>有关支持模型的最新列表，请参阅<a href="https://github.com/huggingface/text-embeddings-inference">TEI GitHub 存储库</a>和<a href="https://huggingface.co/models?pipeline_tag=text-embedding">Hugging Face 中枢</a>。</p>
+<p>有关支持模型的最新列表，请参阅<a href="https://github.com/huggingface/text-embeddings-inference">TEI GitHub 仓库</a>和<a href="https://huggingface.co/models?pipeline_tag=text-embedding">Hugging Face Hub</a>。</p>
 </div>
 <h2 id="TEI-deployment" class="common-anchor-header">TEI 部署<button data-href="#TEI-deployment" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -48,7 +48,7 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在为 Milvus 配置 TEI 功能之前，您需要有一个正在运行的 TEI 服务。Milvus 支持两种 TEI 部署方法：</p>
+    </button></h2><p>在配置 Milvus 与 TEI 功能之前，您需要确保 TEI 服务正在运行。Milvus 支持两种 TEI 部署方式：</p>
 <h3 id="Standard-deployment-external" class="common-anchor-header">标准部署（外部）<button data-href="#Standard-deployment-external" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -64,10 +64,10 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>您可以使用来自 Hugging Face 的官方方法，将 TEI 作为独立服务进行部署。这种方法为您的 TEI 服务提供了最大的灵活性和控制权。</p>
-<p>有关使用 Docker 或其他方法部署 TEI 的详细说明，请参阅<a href="https://huggingface.co/docs/text-embeddings-inference/en/quick_tour#deploy">Hugging Face Text Embeddings Inference 官方文档</a>。</p>
-<p>部署后，请记下您的 TEI 服务端点（如<code translate="no">http://localhost:8080</code> ），因为<a href="/docs/zh/hugging-face-tei.md#Use-embedding-function-">在 Milvus 中使用 TEI 功能</a>时会用到它。</p>
-<h3 id="Milvus-Helm-Chart-deployment-integrated" class="common-anchor-header">Milvus Helm 图表部署（已集成）<button data-href="#Milvus-Helm-Chart-deployment-integrated" class="anchor-icon" translate="no">
+    </button></h3><p>您可以使用 Hugging Face 提供的官方方法将 TEI 作为独立服务进行部署。此方法可让您对 TEI 服务拥有最大的灵活性和控制权。</p>
+<p>有关使用 Docker 或其他方法部署 TEI 的详细说明，请参阅<a href="https://huggingface.co/docs/text-embeddings-inference/en/quick_tour#deploy">Hugging Face 文本嵌入推理（Text Embeddings Inference）官方文档</a>。</p>
+<p>部署完成后，请记下您的 TEI 服务端点（例如：<code translate="no">http://localhost:8080</code> ），因为<a href="/docs/zh/hugging-face-tei.md#Use-embedding-function">在 Milvus 中使用 TEI 功能时</a>需要用到它。</p>
+<h3 id="Milvus-Helm-Chart-deployment-integrated" class="common-anchor-header">Milvus Helm Chart 部署（集成式）<button data-href="#Milvus-Helm-Chart-deployment-integrated" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -82,8 +82,8 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>对于 Kubernetes 环境，Milvus 通过其 Helm 图表提供了集成部署选项。这通过与 Milvus 一起部署和配置 TEI 简化了流程。</p>
-<p>在 Milvus Helm 部署中启用 TEI：</p>
+    </button></h3><p>对于 Kubernetes 环境，Milvus 通过其 Helm 图表提供了一种集成部署选项。这通过在部署和配置 Milvus 时同步部署和配置 TEI，从而简化了整个流程。</p>
+<p>要在 Milvus Helm 部署中启用 TEI：</p>
 <ol>
 <li><p>配置<strong>values.yaml</strong>以启用 TEI：</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">tei:</span>
@@ -116,10 +116,10 @@ beta: Milvus 2.6.x
 helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -n &lt;your-milvus-namespace&gt;
 <button class="copy-code-btn"></button></code></pre>
 <p><div class="alert note"></p>
-<p>使用 Helm 图表部署时，TEI 服务将可在 Kubernetes 集群中访问<code translate="no">http://my-release-milvus-tei:80</code> （使用您的版本名称）。在 TEI 功能配置中将其用作端点。</p>
+<p>使用 Helm 图表部署时，您可在 Kubernetes 集群内通过<code translate="no">http://my-release-milvus-tei:80</code> （请替换为您的发布名称）访问 TEI 服务。请在 TEI 函数配置中将此地址用作端点。</p>
 <p></div></p></li>
 </ol>
-<h2 id="Configuration-in-Milvus" class="common-anchor-header">在 Milvus 中配置<button data-href="#Configuration-in-Milvus" class="anchor-icon" translate="no">
+<h2 id="Configuration-in-Milvus" class="common-anchor-header">Milvus 中的配置<button data-href="#Configuration-in-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -134,8 +134,8 @@ helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>部署 TEI 服务后，您需要在定义 TEI Embeddings 功能时提供其端点。在大多数情况下，不需要额外的配置，因为 TEI 在 Milvus 中是默认启用的。</p>
-<p>不过，如果您的 TEI 服务是使用 API 密钥验证（<code translate="no">--api-key</code> 标志）部署的，则需要配置 Milvus 以使用此密钥：</p>
+    </button></h2><p>部署 TEI 服务后，在定义 TEI 嵌入函数时，您需要提供该服务的端点。在大多数情况下，无需进行额外配置，因为 Milvus 默认已启用 TEI。</p>
+<p>但是，如果您的 TEI 服务是使用 API 密钥认证部署的（<code translate="no">--api-key</code> 标志），则需要配置 Milvus 以使用该密钥：</p>
 <ol>
 <li><p><strong>在<code translate="no">credential</code> 部分定义 API 密钥：</strong></p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># milvus.yaml</span>
@@ -143,7 +143,7 @@ helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -
   <span class="hljs-attr">tei_key:</span>  <span class="hljs-comment"># You can use any label name</span>
     <span class="hljs-attr">apikey:</span> <span class="hljs-string">&lt;YOUR_TEI_API_KEY&gt;</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p><strong>在 milvus.yaml 中引用凭证：</strong></p>
+<li><p><strong>在 milvus.yaml 中引用该凭据：</strong></p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">function:</span>
   <span class="hljs-attr">textEmbedding:</span>
     <span class="hljs-attr">providers:</span>
@@ -152,7 +152,7 @@ helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -
         <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span> <span class="hljs-comment"># enabled by default. no action required.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 </ol>
-<h2 id="Use-embedding-function" class="common-anchor-header">使用 Embeddings 函数<button data-href="#Use-embedding-function" class="anchor-icon" translate="no">
+<h2 id="Use-embedding-function" class="common-anchor-header">使用嵌入函数<button data-href="#Use-embedding-function" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -167,8 +167,8 @@ helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>配置 TEI 服务后，请按照以下步骤定义和使用嵌入函数。</p>
-<h3 id="Step-1-Define-schema-fields" class="common-anchor-header">步骤 1：定义 Schema 字段<button data-href="#Step-1-Define-schema-fields" class="anchor-icon" translate="no">
+    </button></h2><p>配置好 TEI 服务后，请按照以下步骤定义和使用嵌入函数。</p>
+<h3 id="Step-1-Define-schema-fields" class="common-anchor-header">步骤 1：定义Schema字段<button data-href="#Step-1-Define-schema-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -183,13 +183,13 @@ helm upgrade my-release milvus/milvus -f values.yaml --reset-then-reuse-values -
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要使用嵌入函数，请创建一个具有特定 Schema 的 Collections。此 Schema 必须至少包含三个必要字段：</p>
+    </button></h3><p>要使用嵌入函数，请创建一个具有特定Schema的Collection。该Schema必须包含至少三个必填字段：</p>
 <ul>
-<li><p>主字段，用于唯一标识 Collections 中的每个实体。</p></li>
-<li><p>标量字段，用于存储要嵌入的原始数据。</p></li>
-<li><p>一个向量字段，用于存储函数将为标量字段生成的向量嵌入。</p></li>
+<li><p>主字段，用于唯一标识Collection中的每个实体。</p></li>
+<li><p>用于存储待嵌入原始数据的标量字段。</p></li>
+<li><p>一个向量字段，用于存储该函数将为标量字段生成的向量Embeddings。</p></li>
 </ul>
-<p>下面的示例定义了一个 Schema 模式，其中一个标量字段<code translate="no">&quot;document&quot;</code> 用于存储文本数据，一个向量字段<code translate="no">&quot;dense_vector&quot;</code> 用于存储将由函数模块生成的嵌入。切记要设置向量维数 (<code translate="no">dim</code>) 以匹配所选嵌入模型的输出。</p>
+<p>以下示例定义了一个Schema，其中包含一个用于存储文本数据的标量字段<code translate="no">&quot;document&quot;</code> ，以及一个用于存储由Function模块生成的Embeddings向量的向量字段<code translate="no">&quot;dense_vector&quot;</code> 。请务必将向量维度（<code translate="no">dim</code> ）设置为与所选Embeddings模型的输出相匹配。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType, CollectionSchema, FieldSchema
 
 <span class="hljs-comment"># Assume you have connected to Milvus</span>
@@ -204,7 +204,7 @@ schema.add_field(<span class="hljs-string">&quot;document&quot;</span>, DataType
 <span class="hljs-comment"># IMPORTANT: Set dim to exactly match the TEI model&#x27;s output dimension</span>
 schema.add_field(<span class="hljs-string">&quot;dense_vector&quot;</span>, DataType.FLOAT_VECTOR, dim=<span class="hljs-number">1024</span>) <span class="hljs-comment"># Store embedding vectors (example dimension)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Step-2-Add-embedding-function-to-schema" class="common-anchor-header">第 2 步：向 Schema 添加嵌入函数<button data-href="#Step-2-Add-embedding-function-to-schema" class="anchor-icon" translate="no">
+<h3 id="Step-2-Add-embedding-function-to-schema" class="common-anchor-header">步骤 2：向 Schema 添加嵌入函数<button data-href="#Step-2-Add-embedding-function-to-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -219,9 +219,9 @@ schema.add_field(<span class="hljs-string">&quot;dense_vector&quot;</span>, Data
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 中的 Function 模块会自动将标量字段中存储的原始数据转换为嵌入数据，并将其存储到明确定义的向量字段中。</p>
-<p>下面的示例添加了一个 Function 模块 (<code translate="no">tei_func</code>)，该模块将标量域<code translate="no">&quot;document&quot;</code> 转换为嵌入，将得到的向量存储到之前定义的<code translate="no">&quot;dense_vector&quot;</code> 向量域中。</p>
-<p>定义好嵌入函数后，将其添加到 Collections Schema 中。这将指示 Milvus 使用指定的嵌入函数来处理和存储文本数据的嵌入。</p>
+    </button></h3><p>Milvus 中的 Function 模块会自动将存储在标量字段中的原始数据转换为 Embeddings，并将其存储到显式定义的向量字段中。</p>
+<p>下面的示例添加了一个 Function 模块（<code translate="no">tei_func</code> ），该模块将标量字段<code translate="no">&quot;document&quot;</code> 转换为 Embeddings，并将生成的向量存储在之前定义的<code translate="no">&quot;dense_vector&quot;</code> 向量字段中。</p>
+<p>定义好嵌入函数后，将其添加到 Collection Schema 中。这将指示 Milvus 使用指定的嵌入函数来处理并存储来自文本数据的 Embeddings。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 3. Define TEI embedding function</span>
 text_embedding_function = Function(
     name=<span class="hljs-string">&quot;tei_func&quot;</span>,                            <span class="hljs-comment"># Unique identifier for this embedding function</span>
@@ -246,60 +246,60 @@ schema.add_function(text_embedding_function)
 <table>
    <tr>
      <th><p><strong>参数</strong></p></th>
-     <th><p><strong>需要吗？</strong></p></th>
+     <th><p><strong>必填？</strong></p></th>
      <th><p><strong>描述</strong></p></th>
      <th><p><strong>示例值</strong></p></th>
    </tr>
    <tr>
      <td><p><code translate="no">provider</code></p></td>
      <td><p>是</p></td>
-     <td><p>Embeddings 模型提供者。设置为 "TEI"。</p></td>
-     <td><p>"TEI</p></td>
+     <td><p>Embeddings模型提供者。请设置为“TEI”。</p></td>
+     <td><p>“TEI”</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">endpoint</code></p></td>
      <td><p>是</p></td>
      <td><p>指向已部署 TEI 服务的网络地址。如果通过 Milvus Helm Chart 部署，这通常是内部服务地址。</p></td>
-     <td><p>"http://localhost:8080"、"http://my-release-milvus-tei:80"</p></td>
+     <td><p>“http://localhost:8080”、“http://my-release-milvus-tei:80”</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">truncate</code></p></td>
      <td><p>否</p></td>
-     <td><p>是否截断超过模型最大长度的输入文本。默认为假。</p></td>
-     <td><p>真</p></td>
+     <td><p>是否截断超过模型最大长度的输入文本。默认值为 false。</p></td>
+     <td><p>"true"</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">truncation_direction</code></p></td>
      <td><p>否</p></td>
-     <td><p>截断为 true 时有效。指定从左侧还是右侧截断。默认为右侧。</p></td>
-     <td><p>"左"</p></td>
+     <td><p>当 truncate 为 true 时生效。指定从左侧还是右侧截断。默认值为右侧。</p></td>
+     <td><p>"left"</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">max_client_batch_size</code></p></td>
-     <td><p>无</p></td>
-     <td><p>Milvus 客户端发送到 TEI 的最大批量大小。默认为 32。</p></td>
+     <td><p>否</p></td>
+     <td><p>Milvus 客户端发送给 TEI 的最大批处理大小。默认值为 32。</p></td>
      <td><p>64</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">prompt_name</code></p></td>
      <td><p>否</p></td>
-     <td><p>(高级）指定 Sentence Transformers 配置提示字典中的键。用于某些需要特定提示格式的模型。TEI 支持可能有限，并取决于 Hub 上的模型配置。</p></td>
-     <td><p>"your_prompt_key</p></td>
+     <td><p>（高级）指定 Sentence Transformers 配置提示词典中的一个键。用于某些需要特定提示格式的模型。TEI 的支持可能有限，且取决于 Hub 上该模型的配置。</p></td>
+     <td><p>"your_prompt_key"</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ingestion_prompt</code></p></td>
-     <td><p>无</p></td>
-     <td><p>(高级）指定在数据插入（摄取）阶段使用的提示。取决于所使用的 TEI 模型；模型必须支持提示。</p></td>
-     <td><p>"passage："</p></td>
+     <td><p>否</p></td>
+     <td><p>(高级) 指定在数据插入（摄入）阶段要使用的提示。取决于所使用的 TEI 模型；该模型必须支持提示。</p></td>
+     <td><p>"passage: "</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">search_prompt</code></p></td>
-     <td><p>无</p></td>
-     <td><p>(高级）指定在搜索阶段使用的提示。取决于所使用的 TEI 模型；模型必须支持提示。</p></td>
-     <td><p>查询"</p></td>
+     <td><p>否</p></td>
+     <td><p>(高级) 指定在搜索阶段要使用的提示。取决于所使用的 TEI 模型；该模型必须支持提示。</p></td>
+     <td><p>"query: "</p></td>
    </tr>
 </table>
-<h2 id="Next-steps" class="common-anchor-header">下一步<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">后续步骤<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -314,4 +314,4 @@ schema.add_function(text_embedding_function)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>配置完 Embeddings 功能后，请参阅功能<a href="/docs/zh/embedding-function-overview.md">概述</a>，了解有关索引配置、数据插入示例和语义搜索操作的其他指导。</p>
+    </button></h2><p>配置好嵌入函数后，请参阅《<a href="/docs/zh/embedding-function-overview.md">函数概述</a>》，以获取有关索引配置、数据插入示例和语义搜索操作的更多指导。</p>

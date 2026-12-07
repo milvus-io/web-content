@@ -19,7 +19,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Zugehörige Konfiguration des Proxys, der zur Validierung von Client-Anfragen und zur Reduzierung der zurückgegebenen Ergebnisse verwendet wird.</p>
+    </button></h1><p>Zugehörige Proxy-Konfiguration, die zur Validierung von Client-Anfragen und zur Reduzierung der zurückgegebenen Ergebnisse dient.</p>
 <h2 id="proxytimeTickInterval" class="common-anchor-header"><code translate="no">proxy.timeTickInterval</code><button data-href="#proxytimeTickInterval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Das Intervall, in dem der Proxy den Zeitticker synchronisiert, Einheit: ms.      </td>
+      <td>        Das Intervall, in dem der Proxy den Zeit-Tick synchronisiert, Einheit: ms.      </td>
       <td>200</td>
     </tr>
   </tbody>
@@ -73,7 +73,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        ms, das Intervall, in dem der Proxy den Zustand der Komponente überprüft      </td>
+      <td>        ms, das Intervall für die Überprüfung des Zustands der Komponente      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -102,7 +102,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Anzahl von Nachrichten, die im timeTick-Nachrichtenstrom des Proxys gepuffert werden können, wenn Nachrichten produziert werden.      </td>
+      <td>        Die maximale Anzahl an Nachrichten, die beim Erzeugen von Nachrichten im „timeTick“-Nachrichtenstrom des Proxys gepuffert werden können.      </td>
       <td>512</td>
     </tr>
   </tbody>
@@ -131,7 +131,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Länge des Namens oder Alias, der in Milvus erstellt werden kann, einschließlich Sammlungsname, Sammlungsalias, Partitionsname und Feldname.      </td>
+      <td>        Die maximale Länge des Namens oder Alias, der in Milvus erstellt werden kann, einschließlich des Sammlungsnamens, des Sammlungsalias, des Partitionsnamens und des Feldnamens.      </td>
       <td>255</td>
     </tr>
   </tbody>
@@ -160,7 +160,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Anzahl von Feldern, die beim Erstellen einer Sammlung erstellt werden können. Es wird dringend abgeraten, maxFieldNum &gt;= 64 zu setzen.      </td>
+      <td>        Die maximale Anzahl an Feldern, die beim Anlegen einer Sammlung erstellt werden können. Es wird DRINGEND davon abgeraten, maxFieldNum &gt;= 64 festzulegen.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -218,7 +218,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Anzahl von Scherben, die bei der Erstellung einer Sammlung erstellt werden können.      </td>
+      <td>        Die maximale Anzahl an Shards, die beim Erstellen einer Sammlung angelegt werden können.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -247,7 +247,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Anzahl der Dimensionen, die ein Vektor beim Erstellen in einer Sammlung haben kann.      </td>
+      <td>        Die maximale Anzahl an Dimensionen, die ein Vektor beim Erstellen in einer Sammlung haben kann.      </td>
       <td>32768</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
     <tr>
       <td>
         <li>Ob Gin-Protokolle erstellt werden sollen.\n</li>      
-        <li>bitte in eingebettetem Milvus einstellen: false</li>      </td>
+        <li>Bitte im eingebetteten Milvus anpassen: false</li>      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -307,7 +307,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Url-Pfad für Gin-Logs auslassen      </td>
+      <td>        URL-Pfad für Gin-Protokoll überspringen      </td>
       <td>/</td>
     </tr>
   </tbody>
@@ -365,7 +365,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die Anzahl der gleichzeitigen Ausführung von DDL am Proxy.      </td>
+      <td>        Die Anzahl der gleichzeitig ausgeführten DDL-Befehle am Proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -394,7 +394,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die Anzahl der gleichzeitigen Ausführung von DCL am Proxy.      </td>
+      <td>        Die Anzahl der gleichzeitig ausgeführten DCL-Befehle am Proxy.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -423,8 +423,8 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Schalter, ob der Proxy einen Partitionsschlüssel für die Sammlung verwenden muss    </td>
-      <td>falsch</td>
+      <td>        Schalter, der festlegt, ob der Proxy den Partitionsschlüssel für die Sammlung verwenden muss      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -481,7 +481,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Ob lokale Zugriffsprotokolldateien zu MinIO hochgeladen werden sollen. Dieser Parameter kann angegeben werden, wenn proxy.accessLog.filename nicht leer ist.      </td>
+      <td>        Gibt an, ob lokale Zugriffsprotokolldateien auf MinIO hochgeladen werden sollen. Dieser Parameter kann angegeben werden, wenn „proxy.accessLog.filename“ nicht leer ist.      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -510,7 +510,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Der Pfad des lokalen Ordners, in dem die Zugriffsprotokolldatei gespeichert wird. Dieser Parameter kann angegeben werden, wenn proxy.accessLog.filename nicht leer ist.      </td>
+      <td>        Der Pfad des lokalen Ordners, in dem die Zugriffsprotokolldatei gespeichert wird. Dieser Parameter kann angegeben werden, wenn „proxy.accessLog.filename“ nicht leer ist.      </td>
       <td>/tmp/milvus_access</td>
     </tr>
   </tbody>
@@ -563,12 +563,12 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   <thead>
     <tr>
       <th class="width80">Beschreibung</th>
-      <th class="width20">Voreinstellung Wert</th> 
+      <th class="width20">Standardwert</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximal zulässige Größe für eine einzelne Zugriffsprotokolldatei. Wenn die Größe der Protokolldatei diese Grenze erreicht, wird ein Rotationsprozess ausgelöst. Dieser Prozess versiegelt die aktuelle Zugriffsprotokolldatei, erstellt eine neue Protokolldatei und löscht den Inhalt der ursprünglichen Protokolldatei. Einheit: MB.      </td>
+      <td>        Die maximal zulässige Größe für eine einzelne Zugriffsprotokolldatei. Wenn die Größe der Protokolldatei diese Grenze erreicht, wird ein Rotationsprozess ausgelöst. Dieser Prozess sperrt die aktuelle Zugriffsprotokolldatei, erstellt eine neue Protokolldatei und löscht den Inhalt der ursprünglichen Protokolldatei. Einheit: MB.      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -597,7 +597,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Das maximal zulässige Zeitintervall für die Rotation einer einzelnen Zugriffsprotokolldatei. Bei Erreichen des angegebenen Zeitintervalls wird ein Rotationsprozess ausgelöst, der zur Erstellung einer neuen Zugriffsprotokolldatei und zur Versiegelung der vorherigen Datei führt. Einheit: Sekunden      </td>
+      <td>        Das maximal zulässige Zeitintervall für die Rotation einer einzelnen Zugriffsprotokolldatei. Bei Erreichen des angegebenen Zeitintervalls wird ein Rotationsprozess ausgelöst, der zur Erstellung einer neuen Zugriffsprotokolldatei und zur Sperrung der vorherigen führt. Einheit: Sekunden      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -626,7 +626,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Der Pfad des Objektspeichers für das Hochladen von Zugriffsprotokolldateien.      </td>
+      <td>        Der Pfad des Objektspeichers zum Hochladen von Zugriffsprotokolldateien.      </td>
       <td>access_log/</td>
     </tr>
   </tbody>
@@ -655,7 +655,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Das zulässige Zeitintervall für das Hochladen von Zugriffsprotokolldateien. Wenn die Hochladezeit einer Protokolldatei dieses Intervall überschreitet, wird die Datei gelöscht. Wird der Wert auf 0 gesetzt, wird diese Funktion deaktiviert.      </td>
+      <td>        Das zulässige Zeitintervall für das Hochladen von Zugriffsprotokolldateien. Wenn die Upload-Zeit einer Protokolldatei dieses Intervall überschreitet, wird die Datei gelöscht. Durch Setzen des Werts auf 0 wird diese Funktion deaktiviert.      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -684,7 +684,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Größe des Protokolls des Schreibcaches, in Byte. (Schreibcache schließen, wenn Größe 0 war)    </td>
+      <td>        Größe des Schreib-Cache-Protokolls in Byte. (Schreib-Cache schließen, wenn die Größe 0 war)      </td>
       <td>0</td>
     </tr>
   </tbody>
@@ -708,12 +708,12 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   <thead>
     <tr>
       <th class="width80">Beschreibung</th>
-      <th class="width20">Voreinstellung Wert</th> 
+      <th class="width20">Standardwert</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Zeitintervall für das automatische Flushen des Schreibcaches, in Sekunden. (Auto-Flush schließen, wenn das Intervall 0 war)    </td>
+      <td>        Zeitintervall für das automatische Leeren des Schreib-Caches in Sekunden. (Automatisches Leeren deaktivieren, wenn das Intervall 0 war)      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -742,7 +742,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        das Zeitintervall (in Sekunden), in dem der Verbindungsmanager inaktive Client-Informationen überprüft      </td>
+      <td>        Das Zeitintervall (in Sekunden), in dem der Verbindungsmanager inaktive Client-Informationen überprüft      </td>
       <td>120</td>
     </tr>
   </tbody>
@@ -800,7 +800,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        die maximale Anzahl von Client-Infos, die der Proxy verwalten soll, um zu viele Client-Infos zu vermeiden      </td>
+      <td>        Die maximale Anzahl an Client-Informationen, die der Proxy verwalten soll; vermeidet zu viele Client-Informationen      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -829,7 +829,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Sekunden. erzwingt das Anhalten des Knotens ohne ordnungsgemäßes Anhalten      </td>
+      <td>        Sekunden. Erzwingt das Herunterfahren des Knotens ohne sanften Abbruch.      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -858,8 +858,8 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Abfrage, deren Ausführungszeit den Wert `slowQuerySpanInSeconds` überschreitet, kann als langsam angesehen werden, in Sekunden.      </td>
-      <td>5</td>
+      <td>        Schwellenwert für die Erkennung langsamer Abfragen in Sekunden. Bei Search-/HybridSearch-Anfragen wird die Zeit durch nq geteilt, um eine genauere Messung pro Abfrage zu ermöglichen. Löst das Slow-Log, die Anzeige in der WebUI und Metriken aus.      </td>
+      <td>1</td>
     </tr>
   </tbody>
 </table>
@@ -887,7 +887,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        die Größe für den Shardleader(Querynode)-Client-Pool      </td>
+      <td>        Größe des Client-Pools für den Shardleader (Querynode)      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -916,7 +916,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Ob der http-Server aktiviert werden soll    </td>
+      <td>        Ob der HTTP-Server aktiviert werden soll      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -945,8 +945,8 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Ob der Debug-Modus für den http-Server aktiviert werden soll    </td>
-      <td>falsch</td>
+      <td>        Ob der Debug-Modus des HTTP-Servers aktiviert werden soll      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -974,7 +974,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        high-level restful api   </td>
+      <td>        High-Level-RESTful-API      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1003,7 +1003,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        high-level restful api, ob der http-Client mit int64 umgehen kann    </td>
+      <td>        High-Level-RESTful-API: Gibt an, ob der HTTP-Client mit int64 umgehen kann      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1032,7 +1032,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Ob pprof-Middleware auf dem Metrics-Port aktiviert werden soll    </td>
+      <td>        Gibt an, ob die pprof-Middleware am Metrik-Port aktiviert werden soll      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -1061,7 +1061,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        TCP/IP-Adresse des Proxys. Wenn nicht angegeben, wird die erste unicastbare Adresse verwendet.      </td>
+      <td>        TCP/IP-Adresse des Proxys. Falls nicht angegeben, wird die erste Unicast-Adresse verwendet      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1119,7 +1119,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die der Proxy senden kann, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die der Proxy senden kann, Einheit: Byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1148,7 +1148,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die der Proxy empfangen kann, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die der Proxy empfangen kann, Einheit: Byte      </td>
       <td>67108864</td>
     </tr>
   </tbody>
@@ -1177,7 +1177,7 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients am Proxy senden können, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients über den Proxy senden können, Einheit: Byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1206,8 +1206,8 @@ summary: 'Erfahren Sie, wie Sie den Proxy für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf dem Proxy empfangen können, Einheit: Byte    </td>
-      <td>67108864</td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf dem Proxy empfangen können, Einheit: Byte      </td>
+      <td>67.108.864</td>
     </tr>
   </tbody>
 </table>

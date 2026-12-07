@@ -25,7 +25,7 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p><strong>La fonction BM25</strong> permet d’ <a href="/docs/fr/full-text-search.md">effectuer une recherche en texte intégral</a> en transformant le texte brut en <strong>vecteurs clairsemés</strong> et en attribuant un score aux documents en fonction de leur pertinence lexicale. Elle applique une correspondance basée sur les termes et une pondération tenant compte de la fréquence afin de faciliter la recherche efficace de documents textuels correspondant étroitement aux termes de la requête.</p>
-<p>En tant que fonction textuelle locale, la fonction BM25 s'exécute au sein de Milvus et ne nécessite ni inférence de modèle ni intégrations externes. Elle offre un mécanisme de recherche déterministe et transparent pour les scénarios de recherche textuelle.</p>
+<p>En tant que fonction textuelle locale, la fonction BM25 s’exécute au sein de Milvus et ne nécessite ni inférence de modèle ni intégrations externes. Elle offre un mécanisme de recherche déterministe et transparent pour les scénarios de recherche textuelle.</p>
 <h2 id="How-BM25-works" class="common-anchor-header">Fonctionnement de BM25<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -58,7 +58,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Lorsqu’un document est inséré, son texte brut est d’abord traité par un <strong><a href="/docs/fr/analyzer-overview.md">analyseur</a></strong>, qui le segment en termes individuels.</p>
+    </button></h3><p>Lorsqu’un document est inséré, son texte brut est d’abord traité par un <strong><a href="/docs/fr/analyzer-overview.md">analyseur</a></strong>, qui le tokenise en termes individuels.</p>
 <p>Par exemple, le document :</p>
 <pre><code translate="no" class="language-plaintext">&quot;We are loving Milvus!&quot;
 <button class="copy-code-btn"></button></code></pre>
@@ -76,7 +76,7 @@ summary: >-
 <ul>
 <li><p>la fréquence du document (DF) de chaque terme</p></li>
 <li><p>la longueur moyenne des documents</p></li>
-<li><p>les listes de postage qui associent chaque terme aux documents qui le contiennent</p></li>
+<li><p>les listes de posting qui associent chaque terme aux documents qui le contiennent</p></li>
 </ul>
 <p>La représentation TF du document est intégrée dans <strong>des représentations clairsemées</strong>, où les postings des termes sont répartis entre les nœuds pour permettre une recherche évolutive.</p>
 <h3 id="Query-text-process-Apply-IDF-weighting" class="common-anchor-header">Traitement du texte de la requête : application de la pondération IDF<button data-href="#Query-text-process-Apply-IDF-weighting" class="anchor-icon" translate="no">
@@ -135,7 +135,7 @@ summary: >-
 <p>Où :</p>
 <ul>
 <li><p><strong>IDF(terme)</strong> reflète la rareté du terme dans la collection</p></li>
-<li><p><strong>TF_boost(…, k1)</strong> augmente avec la fréquence du terme mais atteint une valeur maximale à mesure que la fréquence augmente</p></li>
+<li><p><strong>TF_boost(…, k1)</strong> augmente avec la fréquence du terme mais atteint un plateau à mesure que la fréquence augmente</p></li>
 <li><p><strong>length_normalization(…, b)</strong> ajuste le score en fonction de la longueur du document</p></li>
 </ul>
 <p><strong>Notation au niveau du document et recherche Top-K</strong></p>
@@ -189,7 +189,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">Définir les champs du schéma</h4><p>Le schéma de votre collection doit inclure au moins trois champs obligatoires :</p>
 <ul>
 <li><p><strong>Champ principal</strong>: identifie de manière unique chaque entité de la collection.</p></li>
-<li><p><strong>Champ texte</strong> (<code translate="no">VARCHAR</code>) : stocke les documents texte bruts. Vous devez définir l'<code translate="no">enable_analyzer=True</code> afin que Milvus puisse traiter le texte pour le classement par pertinence BM25. Par défaut, Milvus utilise l' <a href="/docs/fr/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/fr/standard-analyzer.md"> analyzer</a> pour l’analyse de texte. Pour configurer un autre analyzer, consultez la section <a href="/docs/fr/analyzer-overview.md">Présentation des analyzers</a>.</p></li>
+<li><p><strong>Champ texte</strong> (<code translate="no">VARCHAR</code>) : stocke les documents texte bruts. Vous devez définir l’ <code translate="no">enable_analyzer=True</code> afin que Milvus puisse traiter le texte pour le classement par pertinence BM25. Par défaut, Milvus utilise l’ <a href="/docs/fr/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/fr/standard-analyzer.md"> analyseur</a> pour l’analyse de texte. Pour configurer un autre analyseur, consultez la section <a href="/docs/fr/analyzer-overview.md">Présentation des analyseurs</a>.</p></li>
 <li><p><strong>Champ de vecteurs clairsemés</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>) : stocke les représentations clairsemées générées automatiquement par la fonction BM25.</p></li>
 </ul>
 <div class="multipleCode">
@@ -198,6 +198,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -348,7 +349,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
         ]
     }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Define-the-BM25-function" class="common-anchor-header">Définir la fonction BM25</h4><p>La fonction BM25 convertit le texte tokenisé en vecteurs creux prenant en charge le classement BM25.</p>
+<h4 id="Define-the-BM25-function" class="common-anchor-header">Définir la fonction BM25</h4><p>La fonction BM25 convertit le texte tokenisé en vecteurs creux prenant en charge le score BM25.</p>
 <p>Définissez la fonction et ajoutez-la à votre schéma :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -356,6 +357,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -450,6 +452,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -536,6 +539,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -650,6 +654,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -760,6 +765,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

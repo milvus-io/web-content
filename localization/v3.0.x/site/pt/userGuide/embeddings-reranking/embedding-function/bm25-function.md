@@ -2,12 +2,11 @@
 id: bm25-function.md
 title: Função BM25
 summary: >-
-  A função BM25 permite a pesquisa de texto completo, transformando texto bruto
-  em vetores esparsos e atribuindo pontuações aos documentos com base na
-  relevância lexical. Aplica a correspondência baseada em termos e uma
-  ponderação que tem em conta a frequência, para facilitar a recuperação
-  eficiente de documentos de texto que correspondam estreitamente aos termos da
-  consulta.
+  A função BM25 permite a pesquisa de texto completo, transformando o texto
+  bruto em vetores esparsos e atribuindo pontuações aos documentos com base na
+  relevância lexical. Aplica a correspondência baseada em termos e a ponderação
+  que tem em conta a frequência, para permitir a recuperação eficiente de
+  documentos de texto que correspondam de forma próxima aos termos da consulta.
 ---
 <h1 id="BM25-Function" class="common-anchor-header">Função BM25<button data-href="#BM25-Function" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -75,7 +74,7 @@ summary: >-
 <p>Ao mesmo tempo, o Milvus atualiza as estatísticas ao nível do corpus, incluindo:</p>
 <ul>
 <li><p>a frequência do documento (DF) de cada termo</p></li>
-<li><p>o comprimento médio dos documentos</p></li>
+<li><p>o comprimento médio do documento</p></li>
 <li><p>listas de postagem que mapeiam cada termo para os documentos que o contêm</p></li>
 </ul>
 <p>A representação TF do documento é inserida em <strong>embeddings esparsas</strong>, onde as postagens de termos são repartidas pelos nós para permitir uma recuperação escalável.</p>
@@ -101,7 +100,7 @@ summary: >-
 <p>pode ser analisada da seguinte forma:</p>
 <pre><code translate="no" class="language-plaintext">[&quot;who&quot;, &quot;love&quot;, &quot;milvus&quot;]
 <button class="copy-code-btn"></button></code></pre>
-<p>Para cada termo da consulta, o Milvus consulta a sua <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">frequência inversa do documento</a> (IDF) a partir das estatísticas do corpus. O IDF reflete o quão informativo um termo é em todo o conjunto de dados: os termos mais raros recebem pesos mais elevados, enquanto os termos comuns recebem pesos mais baixos.</p>
+<p>Para cada termo da consulta, o Milvus procura a sua <a href="https://en.wikipedia.org/wiki/Tf%E2%80%93idf">frequência inversa de documento</a> (IDF) nas estatísticas do corpus. O IDF reflete o quão informativo um termo é em todo o conjunto de dados: os termos mais raros recebem pesos mais elevados, enquanto os termos comuns recebem pesos mais baixos.</p>
 <p>Conceitualmente, isto produz um conjunto de termos de consulta ponderados por IDF, tais como:</p>
 <pre><code translate="no" class="language-plaintext">{
   &quot;who&quot;: 0.1,
@@ -124,7 +123,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O BM25 classifica os documentos calculando uma pontuação de relevância com base nos termos da consulta correspondentes. A pontuação é realizada ao <strong>nível</strong> do <strong>termo</strong> e agregada ao <strong>nível</strong> do <strong>documento</strong>.</p>
+    </button></h3><p>O BM25 classifica os documentos calculando uma pontuação de relevância com base nos termos de consulta correspondentes. A pontuação é realizada ao <strong>nível</strong> do <strong>termo</strong> e agregada ao <strong>nível</strong> do <strong>documento</strong>.</p>
 <p><strong>Pontuação ao nível do termo</strong></p>
 <p>Para cada termo de consulta que aparece num documento, o BM25 calcula uma pontuação ao nível do termo:</p>
 <pre><code translate="no" class="language-plaintext">term_score =
@@ -135,7 +134,7 @@ summary: >-
 <p>Onde:</p>
 <ul>
 <li><p><strong>IDF(termo)</strong> reflete a raridade do termo na coleção</p></li>
-<li><p><strong>TF_boost(…, k1)</strong> aumenta com a frequência do termo, mas satura à medida que a frequência cresce</p></li>
+<li><p><strong>TF_boost(…, k1)</strong> aumenta com a frequência do termo, mas atinge um limite à medida que a frequência cresce</p></li>
 <li><p><strong>length_normalization(…, b)</strong> ajusta a pontuação com base no comprimento do documento</p></li>
 </ul>
 <p><strong>Pontuação ao nível do documento e recuperação Top-K</strong></p>
@@ -189,7 +188,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">Definir campos do esquema</h4><p>O esquema da sua coleção deve incluir, pelo menos, três campos obrigatórios:</p>
 <ul>
 <li><p><strong>Campo primário</strong>: identifica de forma única cada entidade na coleção.</p></li>
-<li><p><strong>Campo de texto</strong> (<code translate="no">VARCHAR</code>): Armazena documentos de texto em bruto. É necessário definir « <code translate="no">enable_analyzer=True</code> » para que o Milvus possa processar o texto para a classificação de relevância BM25. Por predefinição, o Milvus utiliza o <a href="/docs/pt/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/pt/standard-analyzer.md"> analisador</a> para a análise de texto. Para configurar um analisador diferente, consulte a <a href="/docs/pt/analyzer-overview.md">Visão Geral do Analisador</a>.</p></li>
+<li><p><strong>Campo de texto</strong> (<code translate="no">VARCHAR</code>): Armazena documentos de texto bruto. É necessário definir « <code translate="no">enable_analyzer=True</code> » para que o Milvus possa processar o texto para a classificação de relevância BM25. Por predefinição, o Milvus utiliza o <a href="/docs/pt/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/pt/standard-analyzer.md"> analisador</a> para a análise de texto. Para configurar um analisador diferente, consulte a <a href="/docs/pt/analyzer-overview.md">Visão Geral do Analisador</a>.</p></li>
 <li><p><strong>Campo de vetor esparso</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): Armazena embeddings esparsas geradas automaticamente pela função BM25.</p></li>
 </ul>
 <div class="multipleCode">
@@ -198,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -356,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -450,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -536,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -650,6 +653,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -760,6 +764,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

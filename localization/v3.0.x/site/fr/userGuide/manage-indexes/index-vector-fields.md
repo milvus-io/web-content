@@ -3,7 +3,7 @@ id: index-vector-fields.md
 order: 1
 summary: >-
   Ce guide vous explique les opérations de base permettant de créer et de gérer
-  des index sur les champs vectoriels d'une collection.
+  des index sur des champs vectoriels dans une collection.
 title: Champs vectoriels indexés
 ---
 <h1 id="Index-Vector-Fields" class="common-anchor-header">Champs vectoriels indexés<button data-href="#Index-Vector-Fields" class="anchor-icon" translate="no">
@@ -23,7 +23,7 @@ title: Champs vectoriels indexés
       </svg>
     </button></h1><p>Ce guide vous explique les opérations de base relatives à la création et à la gestion d'index sur les champs vectoriels d'une collection.</p>
 <div class="alert warning">
-<p>Cette page est obsolète. Pour connaître la dernière implémentation, reportez-vous à <a href="/docs/fr/ivf-flat.md">IVF_FLAT</a>, <a href="/docs/fr/hnsw.md">HNSW</a> et autres.</p>
+<p>Cette page est obsolète. Pour connaître la dernière implémentation, consultez <a href="/docs/fr/ivf-flat.md">IVF_FLAT</a>, <a href="/docs/fr/hnsw.md">HNSW</a> et autres.</p>
 </div>
 <h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,7 +41,7 @@ title: Champs vectoriels indexés
         ></path>
       </svg>
     </button></h2><p>En exploitant les métadonnées stockées dans un fichier d’index, Milvus organise vos données selon une structure spécialisée, facilitant ainsi la récupération rapide des informations demandées lors des recherches ou des requêtes.</p>
-<p>Milvus propose plusieurs types d’index et de métriques pour trier les valeurs des champs, afin d’optimiser les recherches par similarité. Le tableau suivant répertorie les types d’index et les métriques pris en charge pour différents types de champs vectoriels. Actuellement, Milvus prend en charge divers types de données vectorielles, notamment les représentations en virgule flottante (souvent appelées vecteurs en virgule flottante ou vecteurs denses), les représentations binaires (également appelées vecteurs binaires) et les représentations clairsemées (également appelées vecteurs clairsemés). Pour plus de détails, consultez les sections « <a href="/docs/fr/index.md">Index en mémoire</a> » et « <a href="/docs/fr/metric.md">Métriques de similarité</a> ».</p>
+<p>Milvus propose plusieurs types d’index et de métriques pour trier les valeurs des champs, afin d’optimiser les recherches par similarité. Le tableau suivant répertorie les types d’index et les métriques pris en charge pour différents types de champs vectoriels. Actuellement, Milvus prend en charge divers types de données vectorielles, notamment les représentations en virgule flottante (souvent appelées vecteurs en virgule flottante ou vecteurs denses), les représentations binaires (également appelées vecteurs binaires) et les représentations clairsemées (également appelées vecteurs clairsemés). Pour plus de détails, reportez-vous aux sections « <a href="/docs/fr/index.md">Index en mémoire</a> » et « <a href="/docs/fr/metric.md">Métriques de similarité</a> ».</p>
 <div class="filter">
  <a href="#floating">Représentations à virgule flottante</a>
  <a href="#binary"> Représentations binaires</a>
@@ -101,10 +101,10 @@ title: Champs vectoriels indexés
 </tbody>
 </table>
 <div class="alert note">
-<p>À partir de Milvus 2.5.4, l'index « <code translate="no">SPARSE_WAND</code> » est obsolète. Il est recommandé d'utiliser à la place l'index « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> » pour obtenir une équivalence tout en conservant la compatibilité. Pour plus d'informations, consultez la section « <a href="/docs/fr/sparse_vector.md#Set-index-params-for-vector-field">Vecteur clairsemé</a> ».</p>
+<p>À partir de Milvus 2.5.4, l'index « <code translate="no">SPARSE_WAND</code> » est obsolète. Il est recommandé d'utiliser à la place l'index « <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> » pour obtenir une équivalence tout en conservant la compatibilité. Pour plus d'informations, consultez la section « <a href="/docs/fr/sparse_vector.md#Set-Index-Parameters">Vecteur clairsemé</a> ».</p>
 </div>
 </div>
-<p>Il est recommandé de créer des index à la fois pour le champ vectoriel et pour les champs scalaires fréquemment consultés.</p>
+<p>Il est recommandé de créer des index tant pour les champs vectoriels que pour les champs scalaires fréquemment consultés.</p>
 <h2 id="Preparations" class="common-anchor-header">Préparatifs<button data-href="#Preparations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -120,7 +120,7 @@ title: Champs vectoriels indexés
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Comme expliqué dans <a href="/docs/fr/manage-collections.md">la section « Gérer les collections</a> », Milvus génère automatiquement un index et le charge en mémoire lors de la création d’une collection si l’une des conditions suivantes est spécifiée dans la requête de création de collection :</p>
+    </button></h2><p>Comme expliqué dans <a href="/docs/fr/manage-collections.md">la section « Gérer les collections</a> », Milvus génère automatiquement un index et le charge en mémoire lors de la création d’une collection si l’une des conditions suivantes est spécifiée dans la requête de création de la collection :</p>
 <ul>
 <li><p>La dimensionnalité du champ vectoriel et le type de métrique, ou</p></li>
 <li><p>Le schéma et les paramètres d’index.</p></li>
@@ -331,7 +331,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>Algorithme utilisé pour mesurer la similarité entre les vecteurs. Les valeurs possibles sont <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Cette option n’est disponible que lorsque le champ spécifié est un champ vectoriel. Pour plus d’informations, consultez la section « <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Index pris en charge par Milvus</a> ».</td>
+      <td>L'algorithme utilisé pour mesurer la similarité entre les vecteurs. Les valeurs possibles sont <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Cette option n'est disponible que lorsque le champ spécifié est un champ vectoriel. Pour plus d'informations, consultez la section « <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">Index pris en charge par Milvus</a> ».</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Contrôle la manière dont l’index est construit en fonction de la requête du client. Valeurs valides :<br><ul><li><code translate="no">True</code> (par défaut) : le client attend que l’index soit entièrement construit avant de renvoyer une réponse. Cela signifie que vous n’obtiendrez pas de réponse tant que le processus n’est pas terminé.</li><li><code translate="no">False</code>: Le client renvoie une réponse immédiatement après réception de la requête et l’index est construit en arrière-plan. Pour savoir si la création de l’index est terminée, utilisez la méthode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
+      <td>Contrôle la manière dont l’index est construit par rapport à la requête du client. Valeurs valides :<br><ul><li><code translate="no">True</code> (par défaut) : le client attend que l’index soit entièrement construit avant de renvoyer une réponse. Cela signifie que vous n’obtiendrez pas de réponse tant que le processus n’est pas terminé.</li><li><code translate="no">False</code>: Le client renvoie une réponse immédiatement après réception de la requête et l'index est construit en arrière-plan. Pour savoir si la création de l'index est terminée, utilisez la méthode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -444,7 +444,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
       </svg>
     </button></h2><p>Une fois l'index créé, vous pouvez consulter ses détails.</p>
 <div class="language-python">
-<p>Pour consulter les détails de l'index, utilisez <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> pour lister les noms d'index et <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> pour obtenir les détails de l’index.</p>
+<p>Pour consulter les détails de l'index, utilisez <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> pour lister les noms d'index et <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> pour obtenir les détails de l'index.</p>
 </div>
 <div class="language-java">
 <p>Pour consulter les détails de l'index, utilisez <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> pour obtenir les détails de l'index.</p>

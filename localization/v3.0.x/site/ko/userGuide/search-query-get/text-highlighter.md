@@ -2,7 +2,7 @@
 id: text-highlighter.md
 title: Text HighlighterCompatible with Milvus 2.6.8+
 summary: >-
-  Milvus의 하이라이터는 텍스트 필드에서 일치하는 용어를 사용자 정의 가능한 태그로 감싸서 주석을 달아줍니다. 하이라이트 기능은 문서가 왜
+  Milvus의 하이라이터는 텍스트 필드에서 일치하는 용어를 사용자 정의 가능한 태그로 감싸서 주석을 달아줍니다. 하이라이팅 기능은 문서가 왜
   일치하는지 설명하는 데 도움을 주고, 결과의 가독성을 높이며, 검색 및 RAG 애플리케이션에서 풍부한 렌더링을 지원합니다.
 beta: Milvus 2.6.8+
 ---

@@ -99,7 +99,7 @@ title: 벡터 필드 인덱스
 </tbody>
 </table>
 <div class="alert note">
-<p>Milvus 2.5.4부터 ` <code translate="no">SPARSE_WAND</code> `는 더 이상 사용되지 않습니다. 대신, 호환성을 유지하면서 동등한 기능을 얻으려면 ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> `를 사용하는 것이 권장됩니다. 자세한 내용은 <a href="/docs/ko/sparse_vector.md#Set-index-params-for-vector-field">‘Sparse Vector’를</a> 참조하십시오.</p>
+<p>Milvus 2.5.4 버전부터 ` <code translate="no">SPARSE_WAND</code> `는 더 이상 사용되지 않습니다. 대신, 호환성을 유지하면서 동등한 기능을 얻으려면 ` <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> `를 사용하는 것이 권장됩니다. 자세한 내용은 <a href="/docs/ko/sparse_vector.md#Set-Index-Parameters">'Sparse Vector'를</a> 참조하십시오.</p>
 </div>
 </div>
 <p>자주 액세스되는 벡터 필드와 스칼라 필드 모두에 대해 인덱스를 생성하는 것이 권장됩니다.</p>
@@ -353,7 +353,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>클라이언트의 요청과 관련하여 인덱스가 구축되는 방식을 제어합니다. 유효한 값:<br><ul><li><code translate="no">True</code> (기본값): 클라이언트는 인덱스가 완전히 구축될 때까지 기다린 후 반환합니다. 즉, 프로세스가 완료될 때까지 응답을 받을 수 없습니다.</li><li><code translate="no">False</code>: 클라이언트는 요청을 수신하자마자 즉시 응답을 반환하며, 인덱스는 백그라운드에서 구축됩니다. 인덱스 생성이 완료되었는지 확인하려면 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a> 메서드를 사용하십시오.</li></ul></td>
+      <td>클라이언트의 요청과 관련하여 인덱스가 구축되는 방식을 제어합니다. 유효한 값:<br><ul><li><code translate="no">True</code> (기본값): 클라이언트는 인덱스가 완전히 구축될 때까지 기다린 후 반환합니다. 즉, 프로세스가 완료될 때까지 응답을 받을 수 없습니다.</li><li><code translate="no">False</code>: 클라이언트는 요청을 수신한 직후 즉시 응답을 반환하며, 인덱스는 백그라운드에서 구축됩니다. 인덱스 생성이 완료되었는지 확인하려면 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">describe_index()</a> 메서드를 사용하십시오.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -409,7 +409,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>벡터 거리를 측정하는 데 사용되는 메트릭 유형입니다.</td>
+      <td>벡터 거리를 측정하는 데 사용되는 메트릭 유형.</td>
     </tr>
     <tr>
       <td><code translate="no">index_name</code></td>
@@ -442,10 +442,10 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
       </svg>
     </button></h2><p>인덱스를 생성한 후에는 해당 인덱스의 세부 정보를 확인할 수 있습니다.</p>
 <div class="language-python">
-<p>인덱스 세부 정보를 확인하려면 다음을 사용하십시오. <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> 를 사용하여 인덱스 이름을 나열하고 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> 를 사용하여 인덱스 세부 정보를 가져옵니다.</p>
+<p>인덱스 세부 정보를 확인하려면 다음을 사용하십시오. <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/list_indexes.md"><code translate="no">list_indexes()</code></a> 를 사용하여 인덱스 이름을 나열하고 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md"><code translate="no">describe_index()</code></a> 명령어를 사용하여 인덱스 세부 정보를 가져옵니다.</p>
 </div>
 <div class="language-java">
-<p>인덱스 세부 정보를 확인하려면 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 명령어를 사용하여 인덱스 세부 정보를 확인하십시오.</p>
+<p>인덱스 세부 정보를 확인하려면 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 명령어를 사용하여 인덱스 세부 정보를 가져옵니다.</p>
 </div>
 <div class="language-javascript">
 <p>인덱스 세부 정보를 확인하려면 <a href="https://milvus.io/api-reference/node/v2.4.x/Management/describeIndex.md"><code translate="no">describeIndex()</code></a> 를 사용하여 인덱스 세부 정보를 확인합니다.</p>
@@ -581,7 +581,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p>인덱스를 삭제하려면 다음을 사용하십시오 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>를 사용하십시오.</p>
 </div>
 <div class="language-javascript">
-<p>인덱스를 삭제하려면 다음을 사용하십시오. <a href="https://milvus.io/api-reference/node/v2.4.x/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
+<p>인덱스를 삭제하려면 다음을 사용하십시오 <a href="https://milvus.io/api-reference/node/v2.4.x/Management/dropIndex.md"><code translate="no">dropIndex()</code></a>.</p>
 </div>
 <div class="multipleCode">
    <a href="#python">Python</a>

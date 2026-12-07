@@ -18,11 +18,11 @@ summary: توفر Milvus مشغلات ARRAY لتصفية حقول ARRAY وتحد
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يوفر Milvus مشغلات المصفوفات لتصفية حقول المصفوفات وتحديث قيم حقول المصفوفات جزئيًا.</p>
+    </button></h1><p>يوفر Milvus مشغلات ARRAY لتصفية حقول ARRAY وتحديث قيم حقول ARRAY جزئيًا.</p>
 <div class="alert note">
 <p>يجب أن تكون جميع العناصر داخل المصفوفة من نفس النوع، ويتم التعامل مع الهياكل المتداخلة داخل المصفوفات على أنها سلاسل نصية عادية. لذلك، عند العمل مع حقول المصفوفات، يُنصح بتجنب التداخل المفرط والتأكد من أن هياكل البيانات الخاصة بك مسطحة قدر الإمكان لتحقيق الأداء الأمثل.</p>
 </div>
-<p>تغطي مشغلات ARRAY في Milvus سيناريوهين للاستخدام:</p>
+<p>تغطي مشغلات المصفوفات في Milvus سيناريوهين للاستخدام:</p>
 <ul>
 <li><p>تعبيرات التصفية للاستعلام والبحث.</p></li>
 <li><p>التحديثات الجزئية في طلبات « <code translate="no">upsert</code> ».</p></li>
@@ -52,8 +52,8 @@ summary: توفر Milvus مشغلات ARRAY لتصفية حقول ARRAY وتحد
 <tr><td><a href="#ARRAYCONTAINSALL">ARRAY_CONTAINS_ALL(المعرف، التعبير)</a></td><td>تعبير التصفية</td><td>يتحقق مما إذا كانت جميع العناصر الموجودة في قائمة محددة موجودة في حقل ARRAY.</td></tr>
 <tr><td><a href="#ARRAYCONTAINSANY">ARRAY_CONTAINS_ANY(المعرف، التعبير)</a></td><td>تعبير التصفية</td><td>يتحقق مما إذا كان أي عنصر في قائمة محددة موجودًا في حقل ARRAY.</td></tr>
 <tr><td><a href="#ARRAYLENGTH">ARRAY_LENGTH(المعرف)</a></td><td>تعبير التصفية</td><td>تُرجع عدد العناصر في حقل ARRAY ويمكن دمجها مع عوامل المقارنة للتصفية.</td></tr>
-<tr><td><a href="#ARRAYAPPEND">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> مع <code translate="no">field_ops</code></td><td>يُضيف عناصر الحمولة إلى حقل ARRAY موجود. متوفر في Milvus الإصدار 2.6.17 والإصدارات الأحدث.</td></tr>
-<tr><td><a href="#ARRAYREMOVE">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> مع <code translate="no">field_ops</code></td><td>يزيل كل عنصر من حقل ARRAY موجود يتطابق مع قيمة في حمولة الطلب. متوفر في Milvus الإصدار 2.6.17 والإصدارات الأحدث.</td></tr>
+<tr><td><a href="#ARRAY_APPEND--Milvus-2617">ARRAY_APPEND</a></td><td><code translate="no">upsert</code> مع <code translate="no">field_ops</code></td><td>يُضيف عناصر الحمولة إلى حقل ARRAY موجود. متوفر في Milvus الإصدار 2.6.17 والإصدارات الأحدث.</td></tr>
+<tr><td><a href="#ARRAY_REMOVE--Milvus-2617">ARRAY_REMOVE</a></td><td><code translate="no">upsert</code> مع <code translate="no">field_ops</code></td><td>يزيل كل عنصر من حقل ARRAY موجود يتطابق مع قيمة في حمولة الطلب. متوفر في Milvus الإصدار 2.6.17 والإصدارات الأحدث.</td></tr>
 </tbody>
 </table>
 <h2 id="ARRAYCONTAINS" class="common-anchor-header">ARRAY_CONTAINS<button data-href="#ARRAYCONTAINS" class="anchor-icon" translate="no">
@@ -209,7 +209,7 @@ summary: توفر Milvus مشغلات ARRAY لتصفية حقول ARRAY وتحد
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تُرجع دالة <code translate="no">ARRAY_LENGTH</code> طول (عدد عناصر) حقل المصفوفة. وهي تقبل معلمة واحدة فقط: معرف حقل المصفوفة.</p>
+    </button></h2><p>تُرجع <code translate="no">ARRAY_LENGTH</code> طول (عدد عناصر) حقل المصفوفة. وهي تقبل معلمة واحدة فقط: معرف حقل المصفوفة.</p>
 <p><strong>مثال</strong></p>
 <p>للعثور على جميع الكيانات التي يحتوي مصفوفة <code translate="no">history_temperatures</code> الخاصة بها على أقل من 10 عناصر:</p>
 <div class="multipleCode">
@@ -376,7 +376,7 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
       &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_append&quot;}]
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يتيح إضافة <code translate="no">ARRAY_APPEND</code> إلى حقل عبر <code translate="no">field_ops</code> إمكانية التحديث الجزئي لهذا الحقل. للاطلاع على سير العمل الكامل وأنواع العناصر المدعومة والحدود، راجع <a href="/docs/ar/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">حقول ARRAY في وضع الدمج (Upsert</a>).</p>
+<p>يتيح ربط <code translate="no">ARRAY_APPEND</code> بحقل عبر <code translate="no">field_ops</code> إمكانية التحديث الجزئي لهذا الحقل. للاطلاع على سير العمل الكامل وأنواع العناصر المدعومة والحدود، راجع <a href="/docs/ar/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">حقول ARRAY في وضع الدمج (Upsert</a>).</p>
 <h2 id="ARRAYREMOVE" class="common-anchor-header">ARRAY_REMOVE<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.17+</span><button data-href="#ARRAYREMOVE" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -392,7 +392,7 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يقوم عامل التشغيل <code translate="no">ARRAY_REMOVE</code> بإزالة كل عنصر من حقل ARRAY موجود يطابق قيمة في حمولة الطلب أثناء طلب <code translate="no">upsert</code>. وهو ليس تعبير تصفية. استخدمه عندما تريد إزالة القيم المطابقة من المصفوفة دون الاستعلام أولاً عن قيمة المصفوفة الحالية.</p>
+    </button></h2><p>يقوم عامل التشغيل <code translate="no">ARRAY_REMOVE</code> بإزالة كل عنصر من حقل ARRAY موجود يطابق قيمة في حمولة الطلب أثناء طلب <code translate="no">upsert</code>. وهو ليس تعبير تصفية. استخدمه عندما تريد إزالة القيم المطابقة من مصفوفة دون الاستعلام أولاً عن قيمة المصفوفة الحالية.</p>
 <p>يزيل المثال التالي <code translate="no">&quot;trial&quot;</code> من حقل ARRAY الخاص بـ <code translate="no">tags</code> للكيان الذي يكون مفتاحه الأساسي هو <code translate="no">1</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -513,4 +513,4 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
       &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_remove&quot;}]
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يتيح ربط <code translate="no">ARRAY_REMOVE</code> بحقل عبر <code translate="no">field_ops</code> إمكانية التحديث الجزئي لهذا الحقل. للاطلاع على سير العمل الكامل وأنواع العناصر المدعومة والحدود، راجع <a href="/docs/ar/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">حقول ARRAY في وضع الدمج (Upsert</a>).</p>
+<p>يؤدي ربط <code translate="no">ARRAY_REMOVE</code> بحقل عبر <code translate="no">field_ops</code> إلى تمكين دلالات التحديث الجزئي لهذا الحقل. للاطلاع على سير العمل الكامل وأنواع العناصر المدعومة والحدود، راجع <a href="/docs/ar/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">حقول ARRAY في وضع الدمج (Upsert</a>).</p>

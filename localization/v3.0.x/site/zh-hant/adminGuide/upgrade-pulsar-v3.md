@@ -25,13 +25,13 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
 <div class="alert note">
 <ol>
 <li><p>升級過程需要短暫的中斷服務（通常耗時數分鐘至十多分鐘不等，視資料量而定）。​</p></li>
-<li><p>操作前，您需要停止所有正在運行的客戶端向 Milvus 寫入資料。否則，已寫入的資料可能會遺失。​</p></li>
+<li><p>操作前，您需停止所有正在運行的客戶端向 Milvus 寫入資料。否則，已寫入的資料可能會遺失。​</p></li>
 <li><p>本文假設 Milvus 安裝於命名空間<code translate="no">default</code> ，且命名為<code translate="no">my-release</code> 。執行從本頁複製的指令時，請將參數替換為您自己的命名空間及版本名稱。​</p></li>
 <li><p>請確保您的工作環境在 Kubernetes 叢集的上述命名空間下具備權限，且已安裝以下指令：​</p>
 <p>a.<code translate="no">kubectl</code> &gt;= 1.20​</p>
 <p>b.<code translate="no">helm</code> &gt;= 3.14.0​</p>
 <p>c.<code translate="no">cat</code> 、<code translate="no">grep</code> 、<code translate="no">awk</code> ，用於字串處理操作​</p>
-<p>d. 需使用<code translate="no">curl</code> 或<strong>Attu v2.4+</strong>才能與 Milvus 管理 API 進行互動​</p></li>
+<p>d.<code translate="no">curl</code> 或<strong>Attu v2.4+</strong>，用於與 Milvus 管理 API 互動​</p></li>
 </ol>
 </div>
 <h2 id="Roadmap" class="common-anchor-header">發展藍圖<button data-href="#Roadmap" class="anchor-icon" translate="no">
@@ -53,7 +53,7 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
 <ol>
 <li><p><a href="#Persist-data-not-consumed-in-Pulsar">將 Pulsar 中未被使用的資料進行持久化​。</a></p></li>
 <li><p><a href="#Stop-Milvus-and-delete-Pulsar-V2">停止 Milvus 並刪除 Pulsar V2​。</a></p></li>
-<li><p><a href="#Start-Pulsar-V3-and-Milvus">啟動 Pulsar V3 和 Milvus​。</a></p></li>
+<li><p><a href="#Start-Pulsar-V3-and-Milvus">啟動 Pulsar V3 及 Milvus​。</a></p></li>
 </ol>
 <h2 id="Procedures" class="common-anchor-header">操作步驟<button data-href="#Procedures" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -71,7 +71,7 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
         ></path>
       </svg>
     </button></h2><p>本節提供在 Milvus 中將 Pulsar 從 V2 升級至 V3 的詳細操作步驟。</p>
-<h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">將 Pulsar 中未被消耗的資料持久化<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
+<h3 id="Persist-data-not-consumed-in-Pulsar" class="common-anchor-header">將 Pulsar 中未被消耗的資料永久儲存<button data-href="#Persist-data-not-consumed-in-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -86,14 +86,14 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在此步驟中，您需要確保 Pulsar 中的現有資料已儲存至物件儲存服務。​共有兩種方法可供選擇，您可以根據需求選擇適合的方式。​</p>
+    </button></h3><p>在此步驟中，您需要確保 Pulsar 中的現有資料已備份至物件儲存服務。​共有兩種方法可供選擇，您可以根據需求選擇適合的方式。​</p>
 <h4 id="Approach-1-Using-Attu" class="common-anchor-header">方法 1：使用 Attu</h4><p>若您當前的 Milvus 部署中僅有少量集合且分段數量不多，可使用 Attu 將資料持久化至物件儲存服務。​</p>
 <ol>
 <li><p>選取所有資料庫中的每個集合，進入「<code translate="no">Segments</code> 」面板，點擊「<code translate="no">Flush</code> 」按鈕​</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/attu-select-collection.png" alt="Segment panel of a collection" class="doc-image" id="segment-panel-of-a-collection" /> 
-   <span>集合的「分段」面板</span>
+   <span>集合的「Segment」面板</span>
   
  </span></p></li>
 <li><p>接著在彈出視窗中，再次點擊「<code translate="no">Flush</code> 」。​</p>
@@ -150,7 +150,7 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;flushed&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">}</span>​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>停止後台的 `<code translate="no">kubectl port-forward</code> ` 程序​</p>
+<li><p>停止後台的 `<code translate="no">kubectl port-forward</code> ` 進程​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">kill</span> <span class="hljs-string">$pid​</span>
 
 <button class="copy-code-btn"></button></code></pre>
@@ -174,16 +174,16 @@ title: 將 Milvus 中的 Pulsar 從 V2 升級至 V3
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在此步驟中，您需要停止 Milvus Pod 並刪除 Pulsar V2 部署​。此處提供兩個獨立的區段：</p>
+    </button></h3><p>在此步驟中，您需要停止 Milvus Pod 並刪除 Pulsar V2 部署。​ 共有兩個獨立的區段可供選擇：</p>
 <ul>
-<li><p>適用於 Milvus Helm 使用者</p>
+<li><p>針對使用 Milvus Helm 的使用者</p>
 <p>若您是透過 Milvus Helm 圖表安裝 Milvus，請參閱「<a href="#Delete-Pulsar-V2-using-Helm">使用 Helm 刪除 Pulsar V2</a>」。</p></li>
 <li><p>針對 Milvus Operator 使用者</p>
-<p>若您是透過 Milvus Operator 安裝 Milvus，請參閱「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">使用 Milvus Operator 刪除 Pulsar V2</a>」。</p></li>
+<p>若您是透過 Milvus Operator 安裝 Milvus，請參閱「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">使用 Milvus Operator 刪除 Pulsar v2</a>」。</p></li>
 </ul>
 <h4 id="Delete-Pulsar-V2-using-Helm" class="common-anchor-header">使用 Helm 刪除 Pulsar V2</h4><p>若您是透過 Milvus Helm 圖表安裝 Milvus，請依照以下步驟停止 Milvus Pod 並刪除 Pulsar V2 部署。</p>
 <ol>
-<li><p>將當前的 Milvus 發行版值儲存至 `<code translate="no">values.yaml</code> `，以便日後還原：​</p>
+<li><p>將當前的 Milvus 發行版本值儲存至 `<code translate="no">values.yaml</code> `，以便日後還原：​</p>
 <pre><code translate="no" class="language-bash">helm -n default get values my-release -o yaml &gt; values.yaml​
 <span class="hljs-built_in">cat</span> values.yaml​
 
@@ -239,7 +239,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">cat</span> <span class="hljs-string">pulsar-pvs.txt</span> <span class="hljs-string">|xargs</span> <span class="hljs-string">-I</span> {} <span class="hljs-string">kubectl</span> <span class="hljs-string">-n</span> <span class="hljs-string">default</span> <span class="hljs-string">delete</span> <span class="hljs-string">pvc</span> {} <span class="hljs-string">--wait=false​</span>
 
 <button class="copy-code-btn"></button></code></pre>
-<p>若輸出 NotFound 錯誤亦屬正常，表示該 PVC 已由 Kubernetes 控制器刪除。​</p>
+<p>若輸出 NotFound 錯誤亦屬正常，因該 PV 已由 Kubernetes 控制器刪除。​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-f590a4de-df31-4ca8-a424-007eac3c619a&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-17b0e215-3e14-4d14-901e-1a1dda9ff5a3&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
 <span class="hljs-attr">Error from server (NotFound):</span> <span class="hljs-string">persistentvolumeclaims</span> <span class="hljs-string">&quot;pvc-72f83c25-6ea1-45ee-9559-0b783f2c530b&quot;</span> <span class="hljs-string">not</span> <span class="hljs-string">found​</span>
@@ -250,7 +250,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 </ol>
 <h4 id="Delete-Pulsar-V2-using-Milvus-Operator" class="common-anchor-header">使用 Milvus Operator 刪除 Pulsar V2</h4><p>若您是透過 Milvus Operator 安裝 Milvus，請依照以下步驟停止 Milvus Pod 並刪除 Pulsar V2 部署。</p>
 <ol>
-<li><p>將當前的 Milvus 配置檔儲存至 `<code translate="no">milvus.yaml</code> ` 以供日後使用​。</p>
+<li><p>將當前的 Milvus 配置檔儲存至<code translate="no">milvus.yaml</code> 以供日後使用​。</p>
 <pre><code translate="no" class="language-bash">kubectl -n default get milvus my-release -o yaml &gt; milvus.yaml​
 <span class="hljs-built_in">head</span> milvus.yaml -n 20​
 
@@ -278,7 +278,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
   <span class="hljs-string">components:​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>建立一個內容如下所示的 `<code translate="no">patch.yaml</code> ` 檔案。</p>
+<li><p>建立一個內容如下所示的<code translate="no">patch.yaml</code> 檔案。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># a patch to retain etcd &amp; storage data and delete pulsar data while delete milvus​</span>
 <span class="hljs-string">spec:​</span>
   <span class="hljs-string">dependencies:​</span>
@@ -304,7 +304,7 @@ kubectl -n default get pvc -lapp=pulsar,release=my-release -o custom-columns=VOL
 <pre><code translate="no" class="language-bash">milvus.milvus.io/my-release patched​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>停止 Milvus 並刪除 Pulsar V2。無需擔心 etcd 及物件儲存資料卷，這些資料卷預設會被保留。​</p>
+<li><p>停止 Milvus 並刪除 Pulsar V2。無需擔心 etcd 及物件儲存資料卷，它們預設會被保留。​</p>
 <pre><code translate="no" class="language-bash">kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">false</span>​
 kubectl -n default get milvus my-release​
 kubectl -n default delete milvus my-release --<span class="hljs-built_in">wait</span>=<span class="hljs-literal">true</span>​
@@ -342,15 +342,15 @@ milvus.milvus.io <span class="hljs-string">&quot;my-release&quot;</span> deleted
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在此步驟中，您需要啟動 Pulsar V3 和 Milvus Pod。​ 共有兩個獨立的區段可供選擇：</p>
+    </button></h3><p>在此步驟中，您需要啟動 Pulsar V3 和 Milvus Pod​。此處提供兩個獨立的區段：</p>
 <ul>
 <li><p>適用於 Helm 使用者</p>
-<p>若您是透過 Milvus Helm 圖表安裝 Milvus，請前往「<a href="#For-Helm-User">針對 Helm 使用者</a>」部分。</p></li>
-<li><p>適用於 Milvus Operator 使用者</p>
-<p>若您是透過 Milvus Operator 安裝 Milvus，請前往<a href="#For-Milvus-Operator-User">「適用於 Milvus Operator 使用者」</a>部分。</p></li>
+<p>若您是透過 Milvus Helm 圖表安裝 Milvus，請參閱「<a href="#Delete-Pulsar-V2-using-Helm">使用 Helm 刪除 Pulsar V2</a>」。</p></li>
+<li><p>針對 Milvus Operator 使用者</p>
+<p>若您是透過 Milvus Operator 安裝 Milvus，請參閱「<a href="#Delete-Pulsar-V2-using-Milvus-Operator">使用 Milvus Operator 刪除 Pulsar V2</a>」。</p></li>
 </ul>
 <h4 id="Start-Pulsar-V3-and-using-Helm" class="common-anchor-header">啟動 Pulsar V3 並使用 Helm</h4><ol>
-<li><p>編輯上一步驟中儲存的 `<code translate="no">values.yaml</code> ` 檔案。​</p>
+<li><p>編輯前一步驟中儲存的 `<code translate="no">values.yaml</code> ` 檔案。​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># change the following:​</span>
 <span class="hljs-string">pulsar:​</span>
   <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span> <span class="hljs-comment"># set to false​</span>
@@ -373,7 +373,7 @@ Hang tight <span class="hljs-keyword">while</span> we grab the latest from your 
 Update Complete. ⎈Happy Helming!⎈​
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>使用已編輯的 `<code translate="no">values.yaml</code> `，以最新版本的 Helm 圖表安裝您的 Milvus 發佈版本​</p>
+<li><p>使用已編輯的 `<code translate="no">values.yaml</code> `，安裝最新 Helm 圖表版本的 Milvus 發佈版本​</p>
 <pre><code translate="no" class="language-bash">helm -n default install my-release zilliztech/milvus --reset-values -f values.yaml​
 
 <button class="copy-code-btn"></button></code></pre>
@@ -446,8 +446,8 @@ my-release-pulsarv3-zookeeper-2               1/1     Running     0          4m2
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">milvus.milvus.io/my-release</span> <span class="hljs-string">created​</span>
 
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>檢查 Pod，確認所有 Pod 是否已透過<code translate="no">kubectl -n default get pods</code> 完成排程並正在運行​。​</p>
-<p>所有 Pod 可能需要幾分鐘才能全部啟動​</p>
+<li><p>檢查 Pod，確認所有 Pod 是否皆已排程並執行，且使用<code translate="no">kubectl -n default get pods</code> 。​</p>
+<p>所有 Pod 可能需要幾分鐘才能全部啟動。​</p>
 <p>輸出結果如下：​</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">NAME</span>                                            <span class="hljs-string">READY</span>   <span class="hljs-string">STATUS</span>      <span class="hljs-string">RESTARTS</span>   <span class="hljs-string">AGE​</span>
 <span class="hljs-string">my-release-etcd-0</span>                               <span class="hljs-number">1</span><span class="hljs-string">/1</span>     <span class="hljs-string">Running</span>     <span class="hljs-number">0</span>          <span class="hljs-string">65m​</span>

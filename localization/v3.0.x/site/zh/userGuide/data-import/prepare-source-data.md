@@ -2,7 +2,7 @@
 id: prepare-source-data.md
 order: 0
 title: 准备源数据
-summary: 本页介绍了在开始向Collection中批量插入数据之前，您应考虑的一些事项。
+summary: 本页面讨论了在开始向Collection中批量插入数据之前，您应该考虑的一些事项。
 ---
 <h1 id="Prepare-Source-Data" class="common-anchor-header">准备源数据<button data-href="#Prepare-Source-Data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -43,7 +43,7 @@ summary: 本页介绍了在开始向Collection中批量插入数据之前，您�
   
  </span></p>
 <p>您应仔细检查数据，并据此设计目标Collection的Schema。</p>
-<p>以上图中的 JSON 数据为例，行列表中有两个实体，每行包含六个字段。Schema 有选择地包含了其中的四个：<strong>id</strong>、<strong>向量</strong>、<strong>scalar_1</strong> 和<strong>scalar_2</strong>。</p>
+<p>以上图中的 JSON 数据为例，行列表中有两个实体，每行包含六个字段。Collection Schema 有选择地包含了其中的四个：<strong>id</strong>、<strong>向量</strong>、<strong>scalar_1</strong> 和<strong>scalar_2</strong>。</p>
 <p>设计Schema时还需考虑以下两点：</p>
 <ul>
 <li><p><strong>是否启用 AutoID</strong></p>
@@ -52,12 +52,10 @@ summary: 本页介绍了在开始向Collection中批量插入数据之前，您�
 <p>如果Schema启用了Dynamic Field，目标Collection还可以存储其预定义Schema中未包含的字段。<strong>$meta</strong>字段是一个保留的 JSON 字段，用于以键值对的形式存储 Dynamic Field 字段及其值。在上图中，<strong>dynamic_field_1</strong>和<strong>dynamic_field_2</strong>字段及其值将作为键值对保存在<strong>$meta</strong>字段中。</p></li>
 </ul>
 <p>以下代码展示了如何为上图所示的Collection设置Schema。</p>
-<div class="language-python">
-<p>如需了解更多信息，请参阅 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> 以及 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> SDK 参考文档。</p>
-</div>
-<div class="language-java">
-<p>如需了解更多信息，请参阅 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> SDK 参考文档中的相关内容。</p>
-</div>
+<ul>
+<li><strong>Python</strong>：有关详细信息，请参阅 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> 以及 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> SDK 参考文档。</li>
+<li><strong>Java</strong>：有关详细信息，请参阅 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> SDK 参考文档中的相关内容。</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -204,7 +202,7 @@ schema.verify()
             .fieldName(<span class="hljs-string">&quot;sparse_vector&quot;</span>)
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     <span class="hljs-keyword">return</span> schema;
 }
 <button class="copy-code-btn"></button></code></pre>
@@ -223,24 +221,24 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>不同源文件格式对<a href="/docs/zh/array-of-structs.md">StructArray</a>字段的处理方式各不相同。导入读取器期望其具有以下形状之一：</p>
+    </button></h2><p>不同源文件格式对<a href="/docs/zh/array-of-structs.md">StructArray</a>字段的处理方式各不相同。导入读取器期望遇到以下形状之一：</p>
 <table>
 <thead>
 <tr><th>格式</th><th>StructArray 字段形状</th></tr>
 </thead>
 <tbody>
-<tr><td>JSON、JSONL</td><td>字段值是一个对象列表，每个 Struct 元素对应一个对象，键名即为子字段名称：<code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code> 。</td></tr>
+<tr><td>JSON、JSONL</td><td>字段值是一个对象列表，每个 Struct 元素对应一个对象，键名为子字段名称：<code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code> 。</td></tr>
 <tr><td>CSV</td><td>该单元格包含与 JSON 格式相同的 JSON 文本。为导入作业配置的<code translate="no">nullkey</code> 或 JSON<code translate="no">null</code> 表示 StructArray 值为空。</td></tr>
-<tr><td>Parquet</td><td>每个 StructArray 字段对应一列，类型为<code translate="no">list&lt;struct&lt;...&gt;&gt;</code> ，每个子字段对应一个 struct 子节点。标量子字段对应标量子节点，向量字段对应其元素类型的列表（例如<code translate="no">list&lt;float32&gt;</code> ），而数组子字段（Milvus 3.0.6 及更高版本）对应<code translate="no">list&lt;T&gt;</code> 子节点。</td></tr>
+<tr><td>Parquet</td><td>每个 StructArray 字段对应一列，类型为<code translate="no">list&lt;struct&lt;...&gt;&gt;</code> ，每个子字段对应一个 struct 子节点。标量子字段对应标量子节点，向量子字段对应其元素类型的列表（例如<code translate="no">list&lt;float32&gt;</code> ），而数组子字段（Milvus 3.0.6 及更高版本）对应<code translate="no">list&lt;T&gt;</code> 子节点。</td></tr>
 <tr><td>NumPy</td><td>不支持。NumPy 文件按顶级字段存储，每个顶级字段对应一个文件，且无法表示 StructArray 字段。对于包含 StructArray 字段的 Collections，请使用 JSON、CSV 或 Parquet 文件。</td></tr>
 </tbody>
 </table>
 <p>以下规则适用于所有受支持格式中的 StructArray 值：</p>
 <ul>
 <li><p>在每个 Struct 元素内部应使用子字段名称，而非路径（例如<code translate="no">chunks[text]</code> ）。名称为<code translate="no">chunks[text]</code> 的扁平列或键将被拒绝。</p></li>
-<li><p>Struct 元素本身不能为空，例如<code translate="no">[null, {...}]</code> 。只有当 StructArray 字段允许为空时，整个 StructArray 值才可为空。在 Milvus 3.0.6 之前，每个 Struct 元素都必须提供所有子字段。</p></li>
+<li><p>Struct 元素本身不能为空，例如<code translate="no">[null, {...}]</code> 。只有当 StructArray 字段允许为空时，整个 StructArray 值才可为空。在 Milvus 3.0.6 之前，每个 Struct 元素必须提供所有子字段。</p></li>
 <li><p>不属于 Collection 子字段的键或 Parquet 子节点（包括已删除的子字段）将被忽略。</p></li>
-<li><p>从 Milvus 3.0.6 开始，对于元素可为空的子字段，缺失的键或<code translate="no">null</code> 值在导入时将作为该 Struct 元素的空值处理，因此子字段添加之前生成的文件在导入时将不包含该子字段。 在其他任何位置出现的 `<code translate="no">null</code> ` 都会导致导入失败。对于数组子字段，当子字段允许时，`<code translate="no">null</code> ` 是一个空的内部数组，而内部数组中的 `<code translate="no">null</code> ` 是一个空的内部值。</p></li>
+<li><p>从 Milvus 3.0.6 开始，对于元素可为空的子字段，缺失的键或<code translate="no">null</code> 值在导入时将作为该 Struct 元素的空值处理，因此子字段添加之前写入的文件在导入时将不包含该子字段。 在其他任何位置出现的 `<code translate="no">null</code> ` 都会导致导入失败。对于数组子字段，当子字段允许时，`<code translate="no">null</code> ` 是一个空的内部数组，而内部数组中的 `<code translate="no">null</code> ` 是一个空的内部值。</p></li>
 <li><p>从 Milvus 3.0.6 开始，对于包含元素可为空子字段或标量数组子字段的 Collection，二进制日志导入（如备份还原）和快照源导入将被拒绝。</p></li>
 </ul>
 <p>pymilvus<a href="#Set-up-BulkWriter">BulkWriter</a>在所有受支持的格式中均支持上述 StructArray 结构，包括元素可为空的子字段和可为空的 StructArray 值。请在写入器的<code translate="no">add_row()</code> 调用中使用相同的行结构。</p>
@@ -287,8 +285,8 @@ schema.verify()
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> LocalBulkWriter, BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = LocalBulkWriter(
     schema=schema,
@@ -310,27 +308,12 @@ writer = LocalBulkWriter(
 
 <span class="hljs-type">LocalBulkWriter</span> <span class="hljs-variable">localBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalBulkWriter</span>(localBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
-<div class="language-python">
-<p>创建<strong>LocalBulkWriter</strong> 时，您应：</p>
+<p>创建<strong>LocalBulkWriter</strong> 时，请配置以下参数：</p>
 <ul>
-<li>在 `<code translate="no">schema</code>` 中引用已创建的 Schema。</li>
-<li>将 `<code translate="no">local_path</code> ` 设置为输出目录。</li>
-<li>将 `<code translate="no">file_type</code> ` 设置为输出文件类型。</li>
-<li>如果您的数据集包含大量记录，建议您通过将 `<code translate="no">segment_size</code> ` 设置为适当的值来对数据进行分段。</li>
+<li><strong>Python</strong>：引用在<code translate="no">schema</code> 中创建的 Schema，将<code translate="no">local_path</code> 设置为输出目录，将<code translate="no">file_type</code> 设置为输出文件类型，并可选地将<code translate="no">segment_size</code> 设置为对大型数据集进行分段。有关详细信息，请参阅 SDK 参考中的<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a>。</li>
+<li><strong>Java</strong>：在<code translate="no">CollectionSchema()</code> 中引用已创建的 Schema，在<code translate="no">withLocalPath()</code> 中设置输出目录，在<code translate="no">withFileType()</code> 中设置输出文件类型，并可选地设置<code translate="no">withChunkSize()</code> 以对大型数据集进行分段。</li>
 </ul>
-<p>有关参数设置的详细信息，请参阅 SDK 参考中的<a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a>。</p>
-</div>
-<div class="language-java">
-<p>创建<strong>LocalBulkWriter</strong> 时，您应：</p>
-<ul>
-<li>在 `<code translate="no">CollectionSchema()</code>` 中引用已创建的 Schema。</li>
-<li>在<code translate="no">withLocalPath()</code> 中设置输出目录。</li>
-<li>在 `<code translate="no">withFileType()</code>` 中设置输出文件类型。</li>
-<li>如果您的数据集包含大量记录，建议您通过将 `<code translate="no">withChunkSize()</code> ` 设置为适当的值来对数据进行分段。</li>
-</ul>
-<p>有关参数设置的详细信息，请参阅 SDK 参考中的 LocalBulkWriter。</p>
-</div>
-<h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">设置 RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
+<h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">配置 RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -345,14 +328,14 @@ writer = LocalBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>与将追加的数据提交到本地文件不同，<strong>RemoteBulkWriter</strong>会将数据提交到远程存储桶。因此，在创建<strong>RemoteBulkWriter</strong> 之前，应先设置一个<strong>ConnectParam</strong>对象。</p>
+    </button></h3><p><strong>RemoteBulkWriter</strong>不会将追加的数据提交到本地文件，而是将其提交到远程存储桶。因此，在创建<strong>RemoteBulkWriter</strong> 之前，应先设置一个<strong>ConnectParam</strong>对象。</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> RemoteBulkWriter
-<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 <span class="hljs-comment"># Third-party constants</span>
 ACCESS_KEY=<span class="hljs-string">&quot;minioadmin&quot;</span>
@@ -369,8 +352,8 @@ conn = RemoteBulkWriter.S3ConnectParam(
 )
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -397,14 +380,14 @@ writer = RemoteBulkWriter(
     <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RemoteBulkWriter</span>(bulkWriterParam);
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>准备好连接参数后，可在<strong>RemoteBulkWriter</strong>中按如下方式引用它：</p>
+<p>准备好连接参数后，您可以在<strong>RemoteBulkWriter</strong>中按如下方式引用它：</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -447,12 +430,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p><strong>BulkWriter</strong>具有两个方法：<code translate="no">append_row()</code> 用于从源数据集添加一行，<code translate="no">commit()</code> 用于将已添加的行提交到本地文件或远程存储桶。</p>
-</div>
-<div class="language-java">
-<p><strong>BulkWriter</strong>提供两个方法：<code translate="no">appendRow()</code> 用于从源数据集添加一行，<code translate="no">commit()</code> 用于将添加的行提交到本地文件或远程存储桶。</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>：<strong>BulkWriter</strong>提供<code translate="no">append_row()</code> 用于从源数据集添加一行，并提供<code translate="no">commit()</code> 用于将添加的行提交到本地文件或远程存储桶。</li>
+<li><strong>Java</strong>：<strong>BulkWriter</strong>提供<code translate="no">appendRow()</code> 用于从源数据集添加一行，并提供<code translate="no">commit()</code> 用于将添加的行提交到本地文件或远程存储桶。</li>
+</ul>
 <p>为便于演示，以下代码将随机生成的数据追加到数据集后。</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
@@ -465,7 +446,7 @@ writer = RemoteBulkWriter(
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_str</span>(<span class="hljs-params">length=<span class="hljs-number">5</span></span>):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>.join(random.choices(letters + digits, k=length))
 
 <span class="hljs-comment"># optional input for binary vector:</span>
@@ -654,7 +635,7 @@ writer = RemoteBulkWriter(
     List&lt;List&lt;String&gt;&gt; batchFiles = uploadData();
 }
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-the-results" class="common-anchor-header">验证结果<button data-href="#Verify-the-results" class="anchor-icon" translate="no">
+<h2 id="Verify-the-result" class="common-anchor-header">验证结果<button data-href="#Verify-the-result" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -669,12 +650,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>要检查结果，您可以通过打印写入器的<code translate="no">batch_files</code> 属性来获取实际的输出路径。</p>
-</div>
-<div class="language-java">
-<p>要检查结果，您可以通过打印写入器的<code translate="no">getBatchFiles()</code> 方法来获取实际输出路径。</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>：通过打印写入器的<code translate="no">batch_files</code> 属性来获取实际输出路径。</li>
+<li><strong>Java</strong>：通过调用写入器的<code translate="no">getBatchFiles()</code> 方法获取实际输出路径。</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -687,12 +666,12 @@ writer = RemoteBulkWriter(
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// localBulkWriter.getBatchFiles();</span>
 remoteBulkWriter.getBatchFiles();
 
-<span class="hljs-comment">// </span>
+<span class="hljs-comment">//</span>
 
 <span class="hljs-comment">// Close the BulkWriter</span>
 <span class="hljs-keyword">try</span> {
     localBulkWriter.close();
-    remoteBulkWriter.close();            
+    remoteBulkWriter.close();
 } <span class="hljs-keyword">catch</span> (Exception e) {
     <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> handle exception</span>
     e.printStackTrace();
@@ -703,10 +682,10 @@ remoteBulkWriter.getBatchFiles();
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.json 
+│       └── 1.json
 
 <span class="hljs-comment"># Parquet</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.parquet 
+│       └── 1.parquet
 <button class="copy-code-btn"></button></code></pre>

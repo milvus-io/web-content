@@ -41,14 +41,14 @@ summary: ARRAYフィールドには、同じデータ型の要素が順序付き
         ></path>
       </svg>
     </button></h2><ul>
-<li><strong>デフォルト値</strong>：ARRAYフィールドはデフォルト値をサポートしていません。ただし、<code translate="no">nullable</code> 属性を<code translate="no">True</code> に設定することで、NULL値を許可することができます。詳細については、「<a href="/docs/ja/nullable-and-default.md">Nullable &amp; Default</a>」を参照してください。</li>
+<li><strong>デフォルト値</strong>：ARRAYフィールドはデフォルト値をサポートしていません。ただし、<code translate="no">nullable</code> 属性を<code translate="no">True</code> に設定することで、NULL値を許可することができます。詳細については、<a href="/docs/ja/nullable-and-default.md">「NULL許容およびデフォルト値</a>」を参照してください。</li>
 </ul>
 <ul>
 <li><code translate="no">element_type</code> データ型：<strong></strong>ARRAYフィールド内のすべての要素は、<code translate="no">element_type</code> パラメータで定義される同一のデータ型でなければなりません。 が<code translate="no">VARCHAR</code> に設定されている場合は、各配列要素に許可される最大バイト数を定義する<code translate="no">max_length</code> も指定する必要があります。<code translate="no">element_type</code> は、<code translate="no">JSON</code> を除き、Milvusがサポートするあらゆるスカラーデータ型を受け入れます。<code translate="no">element_type=STRUCT</code> の場合は、StructArrayフィールドを使用し、<code translate="no">struct_schema</code> を指定してください。詳細については、<a href="/docs/ja/create-structarray-field.md">StructArray</a>を参照してください。 最上位の ARRAY フィールドには、ベクトルやネストされた配列を格納することはできず、その要素を個別に null に設定することもできません。これらの形式は、Milvus 3.0.6 以降の StructArray フィールド内のサブフィールドでのみ利用可能です。</li>
 </ul>
 <ul>
 <li><p><strong>配列の容量</strong>：ARRAY フィールドの要素数は、<code translate="no">max_capacity</code> で指定されているように、配列の作成時に定義された最大容量以下でなければなりません。この値は 0 より大きく、<code translate="no">proxy.maxArrayCapacity</code> （デフォルトは<strong>4096</strong>）を超えてはなりません。</p></li>
-<li><p><strong>テキストマッチ</strong>：<code translate="no">TEXT_MATCH</code> 、<code translate="no">TEXT_MATCH_FUZZY</code> 、および<code translate="no">PHRASE_MATCH</code> は、<code translate="no">VARCHAR</code> および<code translate="no">TEXT</code> フィールドのみをサポートしています。これらを ARRAY フィールドに適用すると、エラーが返されます。<code translate="no">enable_analyzer</code> および<code translate="no">enable_match</code> は、ARRAY フィールドには影響しません。テキストマッチの詳細については、<a href="/docs/ja/keyword-match.md">「テキストマッチ」</a>を参照してください。</p></li>
+<li><p><strong>テキストマッチ</strong>：<code translate="no">TEXT_MATCH</code> 、<code translate="no">TEXT_MATCH_FUZZY</code> 、および<code translate="no">PHRASE_MATCH</code> は、<code translate="no">VARCHAR</code> および<code translate="no">TEXT</code> フィールドのみをサポートしています。これらを ARRAY フィールドに適用するとエラーが返されます。<code translate="no">enable_analyzer</code> および<code translate="no">enable_match</code> は、ARRAY フィールドに対して何の効果もありません。テキストマッチの詳細については、<a href="/docs/ja/keyword-match.md">「テキストマッチ」</a>を参照してください。</p></li>
 <li><p><strong>文字列の取り扱い</strong>：配列フィールド内の文字列値は、意味的なエスケープや変換を行わずに、そのままの形で格納されます。たとえば、<code translate="no">'a&quot;b'</code> 、<code translate="no">&quot;a'b&quot;</code> 、<code translate="no">'a\'b'</code> 、および<code translate="no">&quot;a\&quot;b&quot;</code> は入力されたまま格納されますが、<code translate="no">'a'b'</code> および<code translate="no">&quot;a&quot;b&quot;</code> は無効な値とみなされます。</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">ARRAYフィールドの追加<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
@@ -490,7 +490,7 @@ IndexParam[] indexes =
     ]&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><details id="Array-index-support">
-<summary><strong>配列インデックスのサポート：インデックス型と高速化されたフィルター</strong></summary></p>
+<summary><strong>配列インデックスのサポート：インデックス型と高速化されたフィルタ</strong></summary></p>
 <p>通常のARRAYフィールドに対するスカラーインデックスは、その要素をインデックス付けします。以下の明示的なインデックス型から選択してください：</p>
 <table>
 <thead>
@@ -501,7 +501,7 @@ IndexParam[] indexes =
 <tr><td><code translate="no">FLOAT</code>,<code translate="no">DOUBLE</code></td><td><code translate="no">INVERTED</code></td></tr>
 </tbody>
 </table>
-<p><code translate="no">AUTOINDEX</code> を指定することも可能です。デフォルトの ARRAY 選択については、「<a href="/docs/ja/scalar_index.md#AUTOINDEX-behavior">スカラーインデックス</a>」を参照してください。</p>
+<p><code translate="no">AUTOINDEX</code> も指定可能です。デフォルトの ARRAY 選択については、「<a href="/docs/ja/scalar_index.md#AUTOINDEX-behavior">スカラーインデックス</a>」を参照してください。</p>
 <p>以下のフィルターでは、対象となる配列インデックスを使用できます：</p>
 <table>
 <thead>
@@ -509,8 +509,8 @@ IndexParam[] indexes =
 </thead>
 <tbody>
 <tr><td><code translate="no">ARRAY_CONTAINS</code>、<code translate="no">ARRAY_CONTAINS_ANY</code> 、<code translate="no">ARRAY_CONTAINS_ALL</code></td><td><code translate="no">INVERTED</code>,<code translate="no">BITMAP</code> 、または対象となる自動選択は、位置に関係なく要素を検索できます。</td></tr>
-<tr><td>ブール型、整数型、またはVARCHAR配列に対する「配列全体」の<code translate="no">==</code> または<code translate="no">!=</code> </td><td><code translate="no">INVERTED</code> で候補が見つかった場合、元の配列の順序と長さを確認します。<code translate="no">BITMAP</code> では、この候補パスは処理されません。</td></tr>
-<tr><td>浮動小数点配列に対する配列全体のxml-ph-0000@deepl.internalまたはxml-ph-0001@deepl.internal</td><td>スキャンにフォールバックします。</td></tr>
+<tr><td>ブール型、整数型、またはVARCHAR型の配列に対する「配列全体」の<code translate="no">==</code> または<code translate="no">!=</code> </td><td><code translate="no">INVERTED</code> で候補が見つかった場合、元の配列の順序と長さを確認します。<code translate="no">BITMAP</code> はこの候補パスを処理しません。</td></tr>
+<tr><td>浮動小数点配列に対する配列全体の比較</td><td>スキャンにフォールバックします。</td></tr>
 <tr><td><code translate="no">tags[0]</code> などの要素アクセス、または配列の長さ</td><td>要素メンバーシップによるインデックス指定では、これらの操作に対するインデックス検索は提供されません。</td></tr>
 </tbody>
 </table>
@@ -872,7 +872,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>完全な配列の挿入に加え、<code translate="no">ARRAY</code> フィールドは、Milvus v2.6.17以降の<code translate="no">upsert</code> APIにおける<code translate="no">ARRAY_APPEND</code> および<code translate="no">ARRAY_REMOVE</code> の部分更新演算子もサポートしています。これらを使用すると、現在の値を事前に取得することなく、既存の配列に要素を追加したり、一致する要素を削除したりできます。これにより、クライアント側の「読み取り-変更-書き込み」パターンを回避できます。 詳細については、「<a href="/docs/ja/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">マージモードでのARRAYフィールドのアップサート</a>」を参照してください。</p>
+<p>完全な配列の挿入に加え、<code translate="no">ARRAY</code> フィールドは、Milvus v2.6.17以降の<code translate="no">upsert</code> APIにおける<code translate="no">ARRAY_APPEND</code> および<code translate="no">ARRAY_REMOVE</code> の部分更新演算子もサポートしています。これらを使用すると、現在の値を事前に取得することなく、既存の配列に要素を追加したり、一致する要素を削除したりできます。これにより、クライアント側の「読み取り-変更-書き込み」パターンを回避できます。 詳細については、「<a href="/docs/ja/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">マージモードでのARRAYフィールドのアップサート</a>」を参照してください。</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">フィルタ式を使用したクエリ<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -273,8 +273,8 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pencarian yang difilter menerapkan filter skalar ke pencarian vektor, sehingga Anda dapat menyempurnakan hasil pencarian berdasarkan kriteria tertentu. Untuk informasi lebih lanjut, lihat <a href="/docs/id/single-vector-search.md#Filtered-search">Pencarian yang difilter</a>.</p>
-<h2 id="Hybrid-search" class="common-anchor-header">Pencarian hibrida<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
+    </button></h2><p>Pencarian yang difilter menerapkan filter skalar ke pencarian vektor, sehingga Anda dapat mempersempit hasil pencarian berdasarkan kriteria tertentu. Untuk informasi lebih lanjut, lihat <a href="/docs/id/filtered-search.md#Filtered-Search">Pencarian yang difilter</a>.</p>
+<h2 id="Hybrid-search" class="common-anchor-header">Pencarian Hibrida<button data-href="#Hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -289,7 +289,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">Pencarian Hibrida</a> adalah API untuk pencarian hibrida sejak Milvus 2.4.0. Anda dapat mencari beberapa bidang vektor dan menggabungkannya. Untuk pencarian vektor yang dikombinasikan dengan penyaringan bidang skalar, hal ini disebut sebagai "pencarian yang disaring". Untuk informasi lebih lanjut, lihat <a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a>.</p>
+    </button></h2><p><a href="https://milvus.io/api-reference/pymilvus/v2.4.x/ORM/Collection/hybrid_search.md">Pencarian Hibrida</a> adalah API untuk pencarian hibrida sejak Milvus 2.4.0. Anda dapat mencari beberapa bidang vektor dan menggabungkannya. Untuk pencarian vektor yang dikombinasikan dengan penyaringan bidang skalar, hal ini disebut sebagai "pencarian yang difilter". Untuk informasi lebih lanjut, lihat <a href="/docs/id/multi-vector-search.md">Pencarian Hibrida</a>.</p>
 <h2 id="Index" class="common-anchor-header">Indeks<button data-href="#Index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -355,7 +355,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Snapshot log adalah log biner, unit yang lebih kecil dalam segmen yang mencatat dan menangani pembaruan serta perubahan yang dilakukan pada data di Milvus. Data dari suatu segmen disimpan dalam beberapa binlog. Terdapat tiga jenis binlog di Milvus: InsertBinlog, DeleteBinlog, dan DDLBinlog. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/four_layers.md#Meta-storage">Penyimpanan Meta</a>.</p>
+    </button></h2><p>Snapshot log adalah log biner, unit yang lebih kecil dalam segmen yang mencatat dan menangani pembaruan serta perubahan yang dilakukan pada data di Milvus. Data dari suatu segmen disimpan dalam beberapa binlog. Ada tiga jenis binlog di Milvus: InsertBinlog, DeleteBinlog, dan DDLBinlog. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/four_layers.md#Meta-storage">Penyimpanan Meta</a>.</p>
 <!-- ## Log subscriber
 <p>Log subscribers subscribe to the log sequence to update the local data and provide services in the form of read-only copies. --></p>
 <!-- ## Message storage
@@ -391,7 +391,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>MemoryBuffer adalah mode penerapan Woodpecker yang ringan yang menyimpan sementara penulisan yang masuk dalam memori dan secara berkala mengosongkannya ke penyimpanan objek cloud. Mode ini paling cocok untuk beban kerja batch yang berat dalam penerapan skala kecil atau lingkungan produksi yang mengutamakan kesederhanaan daripada kinerja. Untuk informasi lebih lanjut, lihat <a href="/docs/id/woodpecker_architecture.md">Arsitektur Woodpecker</a>.</p>
+    </button></h2><p>MemoryBuffer adalah mode penerapan Woodpecker yang ringan yang menyimpan sementara penulisan yang masuk dalam memori dan secara berkala mengosongkannya ke penyimpanan objek cloud. Mode ini paling cocok untuk beban kerja yang banyak menggunakan batch dalam penerapan skala kecil atau lingkungan produksi yang mengutamakan kesederhanaan daripada kinerja. Untuk informasi lebih lanjut, lihat <a href="/docs/id/woodpecker_architecture.md">Arsitektur Woodpecker</a>.</p>
 <h2 id="Mmap" class="common-anchor-header">Mmap<button data-href="#Mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -455,7 +455,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">Milvus Command-Line Interface</a> (CLI) adalah alat baris perintah yang mendukung koneksi basis data, operasi data, serta impor dan ekspor data. Berdasarkan <a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK</a>, alat ini memungkinkan eksekusi perintah melalui terminal menggunakan prompt baris perintah interaktif.</p>
+    </button></h2><p><a href="https://milvus.io/docs/cli_overview.md">Milvus Command-Line Interface</a> (CLI) adalah alat baris perintah yang mendukung koneksi database, operasi data, serta impor dan ekspor data. Berdasarkan <a href="https://github.com/milvus-io/pymilvus">Milvus Python SDK</a>, alat ini memungkinkan eksekusi perintah melalui terminal menggunakan prompt baris perintah interaktif.</p>
 <h2 id="Milvus-Migration" class="common-anchor-header">Migrasi Milvus<button data-href="#Milvus-Migration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -488,7 +488,7 @@ title: Istilah
         ></path>
       </svg>
     </button></h2><p>Dalam <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">penerapan</a> Milvus berbasis <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">kluster</a>, layanan disediakan oleh sekelompok node untuk mencapai ketersediaan tinggi dan skalabilitas yang mudah.</p>
-<h2 id="Milvus-standalone" class="common-anchor-header">Milvus standalone<button data-href="#Milvus-standalone" class="anchor-icon" translate="no">
+<h2 id="Milvus-standalone" class="common-anchor-header">Milvus mandiri<button data-href="#Milvus-standalone" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -503,7 +503,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dalam <a href="https://milvus.io/docs/install_standalone-docker.md">implementasi</a> Milvus <a href="https://milvus.io/docs/install_standalone-docker.md">standalone</a>, semua operasi termasuk penyisipan data, pembuatan indeks, dan pencarian kesamaan vektor diselesaikan dalam satu proses tunggal.</p>
+    </button></h2><p>Dalam <a href="https://milvus.io/docs/install_standalone-docker.md">penerapan</a> Milvus <a href="https://milvus.io/docs/install_standalone-docker.md">standalone</a>, semua operasi termasuk penyisipan data, pembuatan indeks, dan pencarian kesamaan vektor diselesaikan dalam satu proses tunggal.</p>
 <h2 id="Multi-Vector" class="common-anchor-header">Multi-Vektor<button data-href="#Multi-Vector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -567,7 +567,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>PChannel adalah singkatan dari saluran fisik. Setiap PChannel sesuai dengan aliran WAL yang dikelola oleh Woodpecker. Secara default, sekelompok PChannel akan ditetapkan untuk menyimpan log yang mencatat penyisipan, penghapusan, dan pembaruan data saat klaster Milvus dimulai. Untuk informasi lebih lanjut, lihat <a href="/docs/id/streaming_service.md">Layanan Streaming</a>.</p>
+    </button></h2><p>PChannel adalah singkatan dari saluran fisik. Setiap PChannel sesuai dengan aliran WAL yang dikelola oleh Woodpecker. Secara default, sekelompok PChannel akan ditugaskan untuk menyimpan log yang mencatat penyisipan, penghapusan, dan pembaruan data saat klaster Milvus dimulai. Untuk informasi lebih lanjut, lihat <a href="/docs/id/streaming_service.md">Layanan Streaming</a>.</p>
 <h2 id="PyMilvus" class="common-anchor-header">PyMilvus<button data-href="#PyMilvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -631,7 +631,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pencarian rentang memungkinkan Anda menemukan vektor yang berada dalam jarak tertentu dari vektor pencarian Anda. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/single-vector-search.md#Range-search">Pencarian rentang</a>.</p>
+    </button></h2><p>Pencarian rentang memungkinkan Anda menemukan vektor yang berada dalam jarak tertentu dari vektor pencarian Anda. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/range-search.md#Range-Search">Pencarian rentang</a>.</p>
 <h2 id="Schema" class="common-anchor-header">Skema<button data-href="#Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -680,7 +680,7 @@ title: Istilah
         ></path>
       </svg>
     </button></h2><p>Segmen adalah berkas data yang dibuat secara otomatis untuk menyimpan data yang dimasukkan. Sebuah koleksi dapat berisi beberapa segmen, dan setiap segmen dapat menampung banyak entitas. Selama pencarian kesamaan vektor, Milvus memeriksa setiap segmen untuk menyusun hasil pencarian.</p>
-<p>Ada dua jenis segmen: segmen yang sedang berkembang dan segmen yang disegel. Segmen yang sedang berkembang terus mengumpulkan data baru hingga mencapai ambang batas tertentu atau batas waktu, setelah itu segmen tersebut disegel. Setelah disegel, segmen tidak lagi menerima data baru dan dipindahkan ke penyimpanan objek. Sementara itu, data yang masuk dialihkan ke segmen growing yang baru. Transisi dari segmen growing ke segmen sealed dipicu baik oleh tercapainya batas entitas yang telah ditentukan sebelumnya maupun oleh melebihi durasi maksimum yang diizinkan dalam status growing. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/replica.md#Design-Details">Detail Desain</a>.</p>
+<p>Ada dua jenis segmen: segmen yang sedang berkembang dan segmen yang disegel. Segmen yang sedang berkembang terus mengumpulkan data baru hingga mencapai ambang batas tertentu atau batas waktu, setelah itu segmen tersebut disegel. Setelah disegel, segmen tidak lagi menerima data baru dan dipindahkan ke penyimpanan objek. Sementara itu, data yang masuk dialihkan ke segmen growing yang baru. Transisi dari segmen growing ke segmen sealed dipicu baik karena mencapai batas entitas yang telah ditentukan sebelumnya maupun karena melebihi durasi maksimum yang diizinkan dalam status growing. Untuk informasi lebih lanjut, lihat <a href="https://milvus.io/docs/replica.md#Design-Details">Detail Desain</a>.</p>
 <h2 id="Spark-Milvus-Connector" class="common-anchor-header">Konektor Spark-Milvus<button data-href="#Spark-Milvus-Connector" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -696,7 +696,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://github.com/zilliztech/spark-milvus">Konektor Spark-Milvus</a> menyediakan integrasi yang mulus antara Apache Spark dan Milvus, menggabungkan fitur pemrosesan data dan pembelajaran mesin (ML) dari Apache Spark dengan kemampuan penyimpanan dan pencarian data vektor dari Milvus.</p>
+    </button></h2><p><a href="https://github.com/zilliztech/spark-milvus">Konektor Spark-Milvus</a> menyediakan integrasi tanpa hambatan antara Apache Spark dan Milvus, menggabungkan fitur pemrosesan data dan pembelajaran mesin (ML) dari Apache Spark dengan kemampuan penyimpanan dan pencarian data vektor dari Milvus.</p>
 <h2 id="Shard" class="common-anchor-header">Shard<button data-href="#Shard" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -793,7 +793,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Vektor embedding adalah abstraksi fitur dari data tidak terstruktur, seperti email, data sensor IoT, foto Instagram, struktur protein, dan lainnya. Secara matematis, vektor embedding adalah array bilangan floating-point atau biner. Teknik embedding modern digunakan untuk mengubah data tidak terstruktur menjadi vektor embedding. Milvus mendukung vektor padat dan vektor jarang sejak versi 2.4.0.</p>
+    </button></h2><p>Vektor embedding adalah abstraksi fitur dari data tidak terstruktur, seperti email, data sensor IoT, foto Instagram, struktur protein, dan lainnya. Secara matematis, vektor embedding adalah array angka floating-point atau biner. Teknik embedding modern digunakan untuk mengubah data tidak terstruktur menjadi vektor embedding. Milvus mendukung vektor padat dan vektor jarang sejak versi 2.4.0.</p>
 <h2 id="WAL-Storage" class="common-anchor-header">Penyimpanan WAL<button data-href="#WAL-Storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -809,7 +809,7 @@ title: Istilah
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Penyimpanan Write-Ahead Log (WAL) merupakan fondasi ketahanan dan konsistensi data dalam sistem terdistribusi. Sebelum perubahan apa pun dikonfirmasi, perubahan tersebut terlebih dahulu dicatat dalam log—sehingga memastikan bahwa, jika terjadi kegagalan, Anda dapat memulihkan data persis dari titik terakhir yang ditinggalkan. Milvus menggunakan Woodpecker sebagai sistem penyimpanan WAL-nya, yang mendukung mode MemoryBuffer dan QuorumBuffer. Untuk informasi lebih lanjut, lihat <a href="/docs/id/woodpecker_architecture.md">Arsitektur Woodpecker</a>.</p>
+    </button></h2><p>Penyimpanan Write-Ahead Log (WAL) merupakan fondasi ketahanan dan konsistensi data dalam sistem terdistribusi. Sebelum perubahan apa pun dikonfirmasi, perubahan tersebut terlebih dahulu dicatat dalam log—sehingga memastikan bahwa, jika terjadi kegagalan, Anda dapat memulihkan data tepat dari titik di mana proses terhenti. Milvus menggunakan Woodpecker sebagai sistem penyimpanan WAL-nya, yang mendukung mode MemoryBuffer dan QuorumBuffer. Untuk informasi lebih lanjut, lihat <a href="/docs/id/woodpecker_architecture.md">Arsitektur Woodpecker</a>.</p>
 <h2 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

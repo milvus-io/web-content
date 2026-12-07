@@ -43,21 +43,19 @@ summary: 이 페이지에서는 컬렉션에 데이터를 일괄 삽입하기 �
   
  </span></p>
 <p>데이터를 면밀히 검토하고 그에 따라 대상 컬렉션의 스키마를 설계해야 합니다.</p>
-<p>위 다이어그램의 JSON 데이터를 예로 들면, 행 목록에는 두 개의 엔티티가 있으며 각 행에는 여섯 개의 필드가 있습니다. 컬렉션 스키마에는 <strong>id</strong>, <strong>vector</strong>, <strong>scalar_1</strong>, <strong>scalar_2</strong> 등 네 가지 필드만 선택적으로 포함됩니다.</p>
-<p>스키마를 설계할 때 고려해야 할 두 가지 사항이 더 있습니다:</p>
+<p>위 다이어그램의 JSON 데이터를 예로 들면, 행 목록에는 두 개의 엔티티가 있으며 각 행은 여섯 개의 필드를 가지고 있습니다. 컬렉션 스키마에는 <strong>id</strong>, <strong>vector</strong>, <strong>scalar_1</strong>, <strong>scalar_2</strong> 등 네 가지 필드만 선택적으로 포함됩니다.</p>
+<p>스키마를 설계할 때 고려해야 할 사항이 두 가지 더 있습니다:</p>
 <ul>
 <li><p><strong>AutoID 활성화 여부</strong></p>
-<p><strong>id</strong> 필드는 컬렉션의 기본 필드 역할을 합니다. 기본 필드의 값이 자동으로 증가하도록 하려면 스키마에서 <strong>AutoID를</strong> 활성화할 수 있습니다. 이 경우 소스 데이터의 각 행에서 <strong>id</strong> 필드를 제외해야 합니다.</p></li>
+<p><strong>id</strong> 필드는 컬렉션의 기본 필드 역할을 합니다. 기본 필드가 자동으로 증가하도록 하려면 스키마에서 <strong>AutoID를</strong> 활성화할 수 있습니다. 이 경우 소스 데이터의 각 행에서 <strong>id</strong> 필드를 제외해야 합니다.</p></li>
 <li><p><strong>동적 필드 활성화 여부</strong></p>
 <p>스키마에서 동적 필드를 허용하는 경우, 대상 컬렉션은 미리 정의된 스키마에 포함되지 않은 필드도 저장할 수 있습니다. <strong>$meta</strong> 필드는 동적 필드와 그 값을 키-값 쌍으로 저장하기 위한 예약된 JSON 필드입니다. 위 다이어그램에서 <strong>dynamic_field_1</strong> 및 <strong>dynamic_field_2</strong> 필드와 해당 값은 <strong>$meta</strong> 필드에 키-값 쌍으로 저장됩니다.</p></li>
 </ul>
 <p>다음 코드는 위 다이어그램에 표시된 컬렉션에 대한 스키마를 설정하는 방법을 보여줍니다.</p>
-<div class="language-python">
-<p>자세한 내용은 다음을 참조하십시오. <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> 및 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> SDK 참조 문서를 참조하십시오.</p>
-</div>
-<div class="language-java">
-<p>자세한 내용은 SDK 참조 문서의및 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> SDK 참조 문서를 참조하십시오.</p>
-</div>
+<ul>
+<li><strong>Python</strong>: 자세한 내용은 다음을 참조하십시오. <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> 및 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a> SDK 참조 문서를 참조하십시오.</li>
+<li><strong>Java</strong>: 자세한 내용은 <a href="https://milvus.io/api-reference/java/v2.4.x/v2/CollectionSchema/CollectionSchema.md"><code translate="no">CollectionSchema</code></a> 를 참조하십시오.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -204,7 +202,7 @@ schema.verify()
             .fieldName(<span class="hljs-string">&quot;sparse_vector&quot;</span>)
             .dataType(io.milvus.v2.common.DataType.SparseFloatVector)
             .build());
-    
+
     <span class="hljs-keyword">return</span> schema;
 }
 <button class="copy-code-btn"></button></code></pre>
@@ -229,21 +227,21 @@ schema.verify()
 <tr><th>형식</th><th>StructArray 필드 형상</th></tr>
 </thead>
 <tbody>
-<tr><td>JSON, JSONL</td><td>필드 값은 Struct 요소마다 하나씩, 하위 필드 이름을 키로 하는 객체 목록입니다: <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>.</td></tr>
+<tr><td>JSON, JSONL</td><td>필드 값은 Struct 요소마다 하나씩, 하위 필드 이름( <code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code>)을 키로 하는 객체 목록입니다.</td></tr>
 <tr><td>CSV</td><td>셀에는 JSON 형식과 동일한 JSON 텍스트가 포함됩니다. 가져오기 작업에 대해 구성된 <code translate="no">nullkey</code> 또는 JSON <code translate="no">null</code> 는 null StructArray 값을 표시합니다.</td></tr>
-<tr><td>Parquet</td><td>StructArray 필드당 하나의 열이 있으며, 유형은 <code translate="no">list&lt;struct&lt;...&gt;&gt;</code> 이고, 하위 필드당 하나의 struct 자식 노드가 있습니다. 스칼라 하위 필드는 스칼라 자식 노드이고, 벡터 하위 필드는 <code translate="no">list&lt;float32&gt;</code> 와 같은 해당 요소 유형의 목록이며, 배열 하위 필드(Milvus 3.0.6 이상)는 <code translate="no">list&lt;T&gt;</code> 자식 노드입니다.</td></tr>
+<tr><td>Parquet</td><td>StructArray 필드당 하나의 열이 있으며, 유형은 <code translate="no">list&lt;struct&lt;...&gt;&gt;</code> 이고, 하위 필드당 하나의 struct 자식 노드가 있습니다. 스칼라 하위 필드는 스칼라 자식 노드이고, 벡터 하위 필드는 <code translate="no">list&lt;float32&gt;</code> 와 같은 해당 요소 유형의 리스트이며, 배열 하위 필드(Milvus 3.0.6 이상)는 <code translate="no">list&lt;T&gt;</code> 자식 노드입니다.</td></tr>
 <tr><td>NumPy</td><td>지원되지 않습니다. NumPy 파일은 최상위 필드당 하나의 파일을 저장하며, StructArray 필드를 표현할 수 없습니다. StructArray 필드가 포함된 컬렉션의 경우 JSON, CSV 또는 Parquet 파일을 사용하십시오.</td></tr>
 </tbody>
 </table>
-<p>지원되는 모든 형식의 StructArray 값에는 다음 규칙이 적용됩니다:</p>
+<p>지원되는 모든 형식의 StructArray 값에는 다음 규칙이 적용됩니다.</p>
 <ul>
 <li><p>각 Struct 요소 내부에서는 <code translate="no">chunks[text]</code> 와 같은 경로가 아닌 서브필드 이름을 사용해야 합니다. <code translate="no">chunks[text]</code> 와 같은 평면 열이나 키는 허용되지 않습니다.</p></li>
 <li><p><code translate="no">[null, {...}]</code> 과 같이 Struct 요소 자체가 null일 수는 없습니다. StructArray 필드가 null 허용형인 경우에만 전체 StructArray 값이 null일 수 있습니다. Milvus 3.0.6 이전 버전에서는 모든 Struct 요소가 모든 하위 필드를 제공해야 했습니다.</p></li>
-<li><p>생략된 하위 필드를 포함하여 컬렉션의 하위 필드가 아닌 키나 Parquet 자식 요소는 무시됩니다.</p></li>
-<li><p>Milvus 3.0.6부터, 요소가 null일 수 있는 하위 필드에 대한 키나 <code translate="no">null</code> 값이 누락된 경우, 해당 Struct 요소의 null 값으로 가져오기되므로, 하위 필드가 추가되기 전에 작성된 파일은 해당 필드 없이 가져오기됩니다. 다른 위치에서 ` <code translate="no">null</code> `가 있으면 가져오기가 실패합니다. 배열 하위 필드의 경우, ` <code translate="no">null</code> `는 null 내부 배열이며, 하위 필드가 허용하는 경우 내부 배열 내의 ` <code translate="no">null</code> `는 null 내부 값입니다.</p></li>
-<li><p>Milvus 3.0.6부터, 백업 복원 등의 바이너리 로그(binlog) 가져오기 및 스냅샷 소스 가져오기는 요소 null 허용 하위 필드나 스칼라 배열 하위 필드가 있는 컬렉션의 경우 거부됩니다.</p></li>
+<li><p>삭제된 하위 필드를 포함하여 컬렉션의 하위 필드가 아닌 키나 Parquet 자식 요소는 무시됩니다.</p></li>
+<li><p>Milvus 3.0.6부터, 요소가 null일 수 있는 하위 필드에 대한 키나 <code translate="no">null</code> 값이 누락된 경우, 해당 Struct 요소에 대해 null 값으로 가져오기되므로, 하위 필드가 추가되기 전에 작성된 파일은 해당 필드 없이 가져오기됩니다. 다른 위치에서 ` <code translate="no">null</code> `가 있으면 가져오기가 실패합니다. 배열 하위 필드의 경우, ` <code translate="no">null</code> `는 null 내부 배열이며, 하위 필드가 허용하는 경우 내부 배열 내의 ` <code translate="no">null</code> `는 null 내부 값입니다.</p></li>
+<li><p>Milvus 3.0.6부터, 백업 복원 등의 바이너리 로그(binlog) 가져오기 및 스냅샷 소스 가져오기는 요소 null 허용 하위 필드나 스칼라 배열 하위 필드가 있는 컬렉션에 대해서는 거부됩니다.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter는</a> 요소 null 허용 하위 필드 및 null 허용 StructArray 값을 포함하여, 지원되는 모든 형식에서 위의 StructArray 형식을 지원합니다. 라이터의 ` <code translate="no">add_row()</code> ` 호출에서 동일한 행 형식을 사용하십시오.</p>
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter는</a> 요소 null 허용 하위 필드 및 null 허용 StructArray 값을 포함하여, 지원되는 모든 형식에서 위의 StructArray 형상을 지원합니다. 라이터의 ` <code translate="no">add_row()</code> ` 호출에서 동일한 행 형상을 사용하십시오.</p>
 <p>스키마 측면의 제한 사항에 대해서는 <a href="/docs/ko/structarray-limits.md#Import-and-storage-limits">StructArray 제한 사항을</a> 참조하십시오.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">BulkWriter 설정<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -260,10 +258,10 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriter는</strong> 원시 데이터셋을 RESTful Import API를 통해 가져오기에 적합한 형식으로 변환하도록 설계된 도구입니다. 다음 두 가지 유형의 라이터를 제공합니다.</p>
+    </button></h2><p><strong>BulkWriter는</strong> 원시 데이터셋을 RESTful Import API를 통해 가져오기에 적합한 형식으로 변환하도록 설계된 도구입니다. 이 도구는 두 가지 유형의 라이터를 제공합니다:</p>
 <ul>
 <li><strong>LocalBulkWriter</strong>: 지정된 데이터셋을 읽어와 사용하기 쉬운 형식으로 변환합니다.</li>
-<li><strong>RemoteBulkWriter</strong>: LocalBulkWriter와 동일한 작업을 수행하지만, 변환된 데이터 파일을 지정된 원격 오브젝트 스토리지 버킷으로 추가로 전송합니다.</li>
+<li><strong>RemoteBulkWriter</strong>: LocalBulkWriter와 동일한 작업을 수행하지만, 변환된 데이터 파일을 지정된 원격 객체 스토리지 버킷으로 추가로 전송합니다.</li>
 </ul>
 <p><strong>RemoteBulkWriter는</strong> 변환된 데이터 파일을 대상 오브젝트 스토리지 버킷으로 전송한다는 점에서 <strong>LocalBulkWriter와</strong> 다릅니다.</p>
 <h3 id="Set-up-LocalBulkWriter" class="common-anchor-header">LocalBulkWriter 설정<button data-href="#Set-up-LocalBulkWriter" class="anchor-icon" translate="no">
@@ -287,8 +285,8 @@ schema.verify()
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> LocalBulkWriter, BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import LocalBulkWriter, BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = LocalBulkWriter(
     schema=schema,
@@ -310,26 +308,11 @@ writer = LocalBulkWriter(
 
 <span class="hljs-type">LocalBulkWriter</span> <span class="hljs-variable">localBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">LocalBulkWriter</span>(localBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
-<div class="language-python">
-<p><strong>LocalBulkWriter</strong>를 생성할 때는 다음을 수행해야 합니다.</p>
+<p><strong>LocalBulkWriter를</strong> 생성할 때 다음 매개변수를 구성하십시오.</p>
 <ul>
-<li><code translate="no">schema</code> 에서 생성된 스키마를 참조해야 합니다.</li>
-<li><code translate="no">local_path</code> 를 출력 디렉터리로 설정해야 합니다.</li>
-<li><code translate="no">file_type</code> 를 출력 파일 유형으로 설정해야 합니다.</li>
-<li>데이터셋에 레코드 수가 많은 경우, <code translate="no">segment_size</code> 를 적절한 값으로 설정하여 데이터를 분할하는 것이 좋습니다.</li>
+<li><strong>Python</strong>: <code translate="no">schema</code> 에서 생성된 스키마를 참조하고, <code translate="no">local_path</code> 를 출력 디렉터리로 설정하며, <code translate="no">file_type</code> 를 출력 파일 유형으로 설정하고, 선택적으로 <code translate="no">segment_size</code> 를 설정하여 대용량 데이터셋을 세그먼트로 분할할 수 있습니다. 자세한 내용은 SDK 참조 문서의 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> 항목을 참조하십시오.</li>
+<li><strong>Java</strong>: <code translate="no">CollectionSchema()</code> 에서 생성된 스키마를 참조하고, <code translate="no">withLocalPath()</code> 에서 출력 디렉터리를 설정하며, <code translate="no">withFileType()</code> 에서 출력 파일 형식을 설정하고, 선택적으로 <code translate="no">withChunkSize()</code> 를 설정하여 대용량 데이터셋을 세그먼트로 분할할 수 있습니다.</li>
 </ul>
-<p>매개 변수 설정에 대한 자세한 내용은 SDK 참조 문서의 <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter를</a> 참조하십시오.</p>
-</div>
-<div class="language-java">
-<p><strong>LocalBulkWriter</strong>를 생성할 때는 다음을 수행해야 합니다.</p>
-<ul>
-<li><code translate="no">CollectionSchema()</code> 에서 생성된 스키마를 참조해야 합니다.</li>
-<li><code translate="no">withLocalPath()</code> 에서 출력 디렉터리를 설정하십시오.</li>
-<li><code translate="no">withFileType()</code> 에서 출력 파일 유형을 설정해야 합니다.</li>
-<li>데이터셋에 레코드 수가 많은 경우, ` <code translate="no">withChunkSize()</code> `를 적절한 값으로 설정하여 데이터를 분할하는 것이 좋습니다.</li>
-</ul>
-<p>매개 변수 설정에 대한 자세한 내용은 SDK 참조의 LocalBulkWriter를 참조하십시오.</p>
-</div>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">RemoteBulkWriter 설정<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -351,8 +334,8 @@ writer = LocalBulkWriter(
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> RemoteBulkWriter
-<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import RemoteBulkWriter`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 <span class="hljs-comment"># Third-party constants</span>
 ACCESS_KEY=<span class="hljs-string">&quot;minioadmin&quot;</span>
@@ -369,8 +352,8 @@ conn = RemoteBulkWriter.S3ConnectParam(
 )
 
 <span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -403,8 +386,8 @@ writer = RemoteBulkWriter(
  <a href="#java"> Java</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.bulk_writer <span class="hljs-keyword">import</span> BulkFileType
-<span class="hljs-comment"># Use `from pymilvus import BulkFileType` </span>
-<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2 </span>
+<span class="hljs-comment"># Use `from pymilvus import BulkFileType`</span>
+<span class="hljs-comment"># when you use pymilvus earlier than 2.4.2</span>
 
 writer = RemoteBulkWriter(
     schema=schema,
@@ -447,12 +430,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p><strong>BulkWriter에는</strong> 두 가지 메서드가 있습니다. ` <code translate="no">append_row()</code> `는 소스 데이터셋에서 행을 추가하고, ` <code translate="no">commit()</code> `는 추가된 행을 로컬 파일이나 원격 버킷에 커밋합니다.</p>
-</div>
-<div class="language-java">
-<p><strong>BulkWriter에는</strong> 두 가지 메서드가 있습니다. <code translate="no">appendRow()</code> 는 소스 데이터 세트에서 행을 추가하고, <code translate="no">commit()</code> 는 추가된 행을 로컬 파일이나 원격 버킷에 커밋합니다.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: <strong>BulkWriter는</strong> 소스 데이터셋에서 행을 추가하는 <code translate="no">append_row()</code> 와 추가된 행을 로컬 파일이나 원격 버킷에 커밋하는 <code translate="no">commit()</code> 를 제공합니다.</li>
+<li><strong>Java</strong>: <strong>BulkWriter는</strong> 소스 데이터 세트에서 행을 추가하는 <code translate="no">appendRow()</code> 와 추가된 행을 로컬 파일이나 원격 버킷에 커밋하는 <code translate="no">commit()</code> 를 제공합니다.</li>
+</ul>
 <p>시연을 위해 다음 코드는 무작위로 생성된 데이터를 끝에 추가합니다.</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
@@ -465,7 +446,7 @@ writer = RemoteBulkWriter(
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_str</span>(<span class="hljs-params">length=<span class="hljs-number">5</span></span>):
     letters = string.ascii_uppercase
     digits = string.digits
-    
+
     <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>.join(random.choices(letters + digits, k=length))
 
 <span class="hljs-comment"># optional input for binary vector:</span>
@@ -654,7 +635,7 @@ writer = RemoteBulkWriter(
     List&lt;List&lt;String&gt;&gt; batchFiles = uploadData();
 }
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Verify-the-results" class="common-anchor-header">결과 확인<button data-href="#Verify-the-results" class="anchor-icon" translate="no">
+<h2 id="Verify-the-result" class="common-anchor-header">결과 확인<button data-href="#Verify-the-result" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -669,12 +650,10 @@ writer = RemoteBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><div class="language-python">
-<p>결과를 확인하려면 라이터의 <code translate="no">batch_files</code> 속성을 출력하여 실제 출력 경로를 확인할 수 있습니다.</p>
-</div>
-<div class="language-java">
-<p>결과를 확인하려면 라이터의 <code translate="no">getBatchFiles()</code> 메서드를 출력하여 실제 출력 경로를 확인할 수 있습니다.</p>
-</div>
+    </button></h2><ul>
+<li><strong>Python</strong>: 라이터의 <code translate="no">batch_files</code> 속성을 출력하여 실제 출력 경로를 확인합니다.</li>
+<li><strong>Java</strong>: 라이터의 <code translate="no">getBatchFiles()</code> 메서드를 호출하여 실제 출력 경로를 확인합니다.</li>
+</ul>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>
@@ -687,26 +666,26 @@ writer = RemoteBulkWriter(
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// localBulkWriter.getBatchFiles();</span>
 remoteBulkWriter.getBatchFiles();
 
-<span class="hljs-comment">// </span>
+<span class="hljs-comment">//</span>
 
 <span class="hljs-comment">// Close the BulkWriter</span>
 <span class="hljs-keyword">try</span> {
     localBulkWriter.close();
-    remoteBulkWriter.close();            
+    remoteBulkWriter.close();
 } <span class="hljs-keyword">catch</span> (Exception e) {
     <span class="hljs-comment">// <span class="hljs-doctag">TODO:</span> handle exception</span>
     e.printStackTrace();
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>BulkWriter는</strong> UUID를 생성하고, 제공된 출력 디렉터리에 해당 UUID를 사용하여 하위 폴더를 생성한 뒤, 생성된 모든 파일을 해당 하위 폴더에 저장합니다. 준비된 샘플 데이터를 다운로드하려면 <a href="https://assets.zilliz.com/bulk_writer.zip">여기를 클릭하십시오</a>.</p>
+<p><strong>BulkWriter는</strong> UUID를 생성하고, 제공된 출력 디렉터리 내에 해당 UUID를 사용하여 하위 폴더를 생성한 뒤, 생성된 모든 파일을 해당 하위 폴더에 저장합니다. 준비된 샘플 데이터를 다운로드하려면 <a href="https://assets.zilliz.com/bulk_writer.zip">여기를 클릭하십시오</a>.</p>
 <p>가능한 폴더 구조는 다음과 같습니다:</p>
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.json 
+│       └── 1.json
 
 <span class="hljs-comment"># Parquet</span>
 ├── folder
 │   └── 45ae1139-1d87-4aff-85f5-0039111f9e6b
-│       └── 1.parquet 
+│       └── 1.parquet
 <button class="copy-code-btn"></button></code></pre>

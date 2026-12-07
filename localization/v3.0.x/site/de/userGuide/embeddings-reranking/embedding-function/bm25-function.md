@@ -4,7 +4,7 @@ title: BM25-Funktion
 summary: >-
   Die BM25-Funktion ermöglicht die Volltextsuche, indem sie Rohtext in spärliche
   Vektoren umwandelt und Dokumente anhand ihrer lexikalischen Relevanz bewertet.
-  Sie nutzt termbasierte Übereinstimmungsermittlung und frequenzabhängige
+  Sie nutzt termbasierte Übereinstimmungserkennung und frequenzabhängige
   Gewichtung, um eine effiziente Suche nach Textdokumenten zu unterstützen, die
   eng mit den Suchbegriffen übereinstimmen.
 ---
@@ -40,7 +40,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Der <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25-Algorithmus</a> ist ein termbasierter Relevanzbewertungsalgorithmus, der in der Volltextsuche weit verbreitet ist. In Milvus ist BM25 als Pipeline für die spärliche Suche implementiert, die Text in termgewichtete Darstellungen umwandelt und mithilfe verteilter spärlicher Indizes <em>die Top-K-Dokumente</em> abruft.</p>
+    </button></h2><p>Der <a href="https://en.wikipedia.org/wiki/Okapi_BM25">BM25-Algorithmus</a> ist ein termbasierter Relevanzbewertungsalgorithmus, der in der Volltextsuche weit verbreitet ist. In Milvus ist BM25 als Pipeline für die spärliche Suche implementiert, die Text in termgewichtete Darstellungen umwandelt und mithilfe verteilter spärlicher Indizes die besten <em>K</em> Dokumente abruft.</p>
 <p>Der gesamte Workflow besteht aus zwei symmetrischen Pfaden: <strong>der Dokumentenerfassung</strong> und <strong>der Verarbeitung des Suchtextes</strong>, die dieselbe Textanalyselogik nutzen.</p>
 <h3 id="Document-ingestion-From-text-to-sparse-representation" class="common-anchor-header">Dokumenteneingabe: Vom Text zur spärlichen Darstellung<button data-href="#Document-ingestion-From-text-to-sparse-representation" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -125,7 +125,7 @@ summary: >-
       </svg>
     </button></h3><p>BM25 ordnet Dokumente nach ihrer Relevanz, indem es einen Relevanzwert auf der Grundlage der übereinstimmenden Suchbegriffe berechnet. Die Bewertung erfolgt auf <strong>Begriffsebene</strong> und wird auf <strong>Dokumentebene</strong> aggregiert.</p>
 <p><strong>Bewertung auf Begriffsebene</strong></p>
-<p>Für jeden Suchbegriff, der in einem Dokument vorkommt, berechnet BM25 eine Bewertung auf Begriffsebene:</p>
+<p>Für jeden Suchbegriff, der in einem Dokument vorkommt, berechnet BM25 einen Wert auf Begriffsebene:</p>
 <pre><code translate="no" class="language-plaintext">term_score =
   IDF(term) ×
   TF_boost(term, document, k1) ×
@@ -137,7 +137,7 @@ summary: >-
 <li><p><strong>TF_boost(…, k1)</strong> steigt mit der Termhäufigkeit an, erreicht jedoch bei zunehmender Häufigkeit einen Sättigungswert</p></li>
 <li><p><strong>length_normalization(…, b)</strong> passt die Bewertung anhand der Dokumentlänge an</p></li>
 </ul>
-<p><strong>Bewertung auf Dokumentebene und Top-K-Abfrage</strong></p>
+<p><strong>Bewertung auf Dokumentebene und Top-K-Trefferauswahl</strong></p>
 <p>Die endgültige Dokumentbewertung ist die Summe der Bewertungen auf Begriffsebene für alle übereinstimmenden Suchbegriffe:</p>
 <pre><code translate="no" class="language-plaintext">document_score =
   sum of term_score over all matched query terms
@@ -158,9 +158,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bevor Sie die Funktion BM25 verwenden, planen Sie Ihr Sammlungsschema so, dass es die lexikalische Volltextsuche unterstützt:</p>
+    </button></h2><p>Bevor Sie die BM25-Funktion verwenden, planen Sie Ihr Sammlungsschema so, dass es die lexikalische Volltextsuche unterstützt:</p>
 <ul>
-<li><p><strong>Ein Textfeld für Rohinhalte</strong></p>
+<li><p><strong>Ein Textfeld für Rohdaten</strong></p>
 <p>Ihre Sammlung muss ein Feld vom Typ „ <code translate="no">VARCHAR</code> “ enthalten, um Rohtext zu speichern. Dieses Feld ist die Textquelle, die für die Volltextsuche verarbeitet wird.</p></li>
 <li><p><strong>Ein Analysator für das Textfeld</strong></p>
 <p>Für das Textfeld muss ein Analysator aktiviert sein. Der Analysator legt fest, wie der Text tokenisiert und normalisiert wird, bevor die lexikalische Relevanz durch die BM25-Funktion berechnet wird.</p>
@@ -188,7 +188,7 @@ summary: >-
 <h4 id="Define-schema-fields" class="common-anchor-header">Schemafelder definieren</h4><p>Ihr Sammlungsschema muss mindestens drei Pflichtfelder enthalten:</p>
 <ul>
 <li><p><strong>Primärfeld</strong>: Identifiziert jede Entität in der Sammlung eindeutig.</p></li>
-<li><p><strong>Textfeld</strong> (<code translate="no">VARCHAR</code>): Speichert Rohtextdokumente. Muss auf „ <code translate="no">enable_analyzer=True</code> “ gesetzt sein, damit Milvus den Text für das BM25-Relevanzranking verarbeiten kann. Standardmäßig verwendet Milvus den <a href="/docs/de/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/de/standard-analyzer.md"> Analyzer</a> für die Textanalyse. Informationen zur Konfiguration eines anderen Analyzers finden Sie unter <a href="/docs/de/analyzer-overview.md">„Analyzer-Übersicht</a>“.</p></li>
+<li><p><strong>Textfeld</strong> (<code translate="no">VARCHAR</code>): Speichert Rohtextdokumente. „ <code translate="no">enable_analyzer=True</code> “ muss gesetzt sein, damit Milvus den Text für das BM25-Relevanzranking verarbeiten kann. Standardmäßig verwendet Milvus den <a href="/docs/de/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/de/standard-analyzer.md"> Analyzer</a> für die Textanalyse. Informationen zur Konfiguration eines anderen Analyzers finden Sie unter <a href="/docs/de/analyzer-overview.md">„Analyzer-Übersicht</a>“.</p></li>
 <li><p><strong>Sparse-Vektor-Feld</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): Speichert spärliche Einbettungen, die automatisch von der BM25-Funktion generiert werden.</p></li>
 </ul>
 <div class="multipleCode">
@@ -197,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -355,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -449,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -535,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -626,7 +630,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Sobald die Sammlung mit einer BM25-Funktion erstellt ist, können Sie Text einfügen und lexikalische Suchen auf der Grundlage von Textabfragen durchführen.</p>
+<p>Sobald die Sammlung mit einer BM25-Funktion erstellt ist, können Sie Text einfügen und lexikalische Suchen auf Basis von Textabfragen durchführen.</p>
 <h2 id="Step-2-Insert-text-data-into-the-collection" class="common-anchor-header">Schritt 2: Textdaten in die Sammlung einfügen<button data-href="#Step-2-Insert-text-data-into-the-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -649,6 +653,7 @@ curl --request POST \
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -759,6 +764,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

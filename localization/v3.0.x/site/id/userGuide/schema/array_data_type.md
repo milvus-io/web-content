@@ -50,7 +50,7 @@ summary: >-
 </ul>
 <ul>
 <li><p><strong>Kapasitas Array</strong>: Jumlah elemen dalam bidang ARRAY harus kurang dari atau sama dengan kapasitas maksimum yang ditentukan saat Array dibuat, sebagaimana ditentukan oleh <code translate="no">max_capacity</code>. Nilai tersebut harus lebih besar dari 0 dan tidak boleh melebihi <code translate="no">proxy.maxArrayCapacity</code>, yang secara default bernilai <strong>4096</strong>.</p></li>
-<li><p><strong>Pencocokan Teks</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code>, dan <code translate="no">PHRASE_MATCH</code> hanya mendukung bidang <code translate="no">VARCHAR</code> dan <code translate="no">TEXT</code>; menerapkannya pada bidang ARRAY akan menghasilkan kesalahan. <code translate="no">enable_analyzer</code> dan <code translate="no">enable_match</code> tidak berpengaruh pada bidang ARRAY. Untuk detail mengenai pencocokan teks, lihat <a href="/docs/id/keyword-match.md">Pencocokan Teks</a>.</p></li>
+<li><p><strong>Pencocokan Teks</strong>: <code translate="no">TEXT_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code>, dan <code translate="no">PHRASE_MATCH</code> hanya mendukung bidang <code translate="no">VARCHAR</code> dan <code translate="no">TEXT</code>; menerapkan metode ini pada bidang ARRAY akan menghasilkan kesalahan. <code translate="no">enable_analyzer</code> dan <code translate="no">enable_match</code> tidak berpengaruh pada bidang ARRAY. Untuk detail mengenai pencocokan teks, lihat <a href="/docs/id/keyword-match.md">Pencocokan Teks</a>.</p></li>
 <li><p><strong>Penanganan String</strong>: Nilai string dalam bidang Array disimpan apa adanya, tanpa pelarian semantik atau konversi. Misalnya, <code translate="no">'a&quot;b'</code>, <code translate="no">&quot;a'b&quot;</code>, <code translate="no">'a\'b'</code>, dan <code translate="no">&quot;a\&quot;b&quot;</code> disimpan sesuai yang dimasukkan, sedangkan <code translate="no">'a'b'</code> dan <code translate="no">&quot;a&quot;b&quot;</code> dianggap sebagai nilai yang tidak valid.</p></li>
 </ul>
 <h2 id="Add-ARRAY-field" class="common-anchor-header">Menambahkan bidang ARRAY<button data-href="#Add-ARRAY-field" class="anchor-icon" translate="no">
@@ -70,7 +70,7 @@ summary: >-
       </svg>
     </button></h2><p>Untuk menambahkan bidang ARRAY ke skema koleksi, atur parameter berikut:</p>
 <ol>
-<li><p>Tetapkan tipe data bidang menjadi " <code translate="no">ARRAY</code>".</p></li>
+<li><p>Tetapkan tipe data bidang menjadi <code translate="no">ARRAY</code>.</p></li>
 <li><p>Tetapkan ` <code translate="no">element_type</code> ` ke tipe data bersama dari elemen-elemen tersebut.</p></li>
 <li><p>Atur ` <code translate="no">max_capacity</code> ` menjadi jumlah elemen maksimum.</p></li>
 </ol>
@@ -379,7 +379,7 @@ CollectionSchema schema = <span class="hljs-keyword">new</span>()
     </button></h2><p>Bidang vektor memerlukan indeks; indeks skalar bersifat opsional. Contoh ini meminta ` <code translate="no">AUTOINDEX</code> ` pada ` <code translate="no">embedding</code> ` dan ` <code translate="no">tags</code>`. Untuk pilihan indeks ARRAY eksplisit dan dukungan filter, lihat <a href="#Array-index-support">Dukungan indeks ARRAY</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Indeks skalar, termasuk <code translate="no">AUTOINDEX</code>, tidak mendukung bidang ARRAY rekursif atau array dengan elemen yang dapat bernilai null. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks array</a> untuk filter array biasa dan <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Indeks Bidang StructArray</a> untuk aturan subbidang.</p>
+<p>Indeks skalar, termasuk <code translate="no">AUTOINDEX</code>, tidak mendukung bidang ARRAY rekursif atau array dengan elemen yang dapat bernilai null. Lihat <a href="/docs/id/array_data_type.md#Array-index-support">Dukungan indeks ARRAY</a> untuk filter array biasa dan <a href="/docs/id/index-structarray-fields.md#Create-scalar-indexes">Indeks Bidang StructArray</a> untuk aturan subbidang.</p>
 </blockquote>
 </div>
 <div class="multipleCode">
@@ -496,7 +496,7 @@ IndexParam[] indexes =
 <p>Indeks skalar pada bidang ARRAY biasa mengindeks elemen-elemennya. Pilih dari jenis indeks eksplisit berikut:</p>
 <table>
 <thead>
-<tr><th>Jenis elemen</th><th>Jenis indeks eksplisit</th></tr>
+<tr><th>Tipe elemen</th><th>Jenis indeks eksplisit</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">VARCHAR</code></td><td><code translate="no">INVERTED</code>, <code translate="no">BITMAP</code></td></tr>
@@ -874,7 +874,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Selain menyisipkan array lengkap, bidang <code translate="no">ARRAY</code> juga mendukung operator pembaruan parsial <code translate="no">ARRAY_APPEND</code> dan <code translate="no">ARRAY_REMOVE</code> pada API <code translate="no">upsert</code> di Milvus v2.6.17 dan versi selanjutnya. Operator ini memungkinkan Anda menambahkan elemen ke atau menghapus elemen yang cocok dari array yang sudah ada tanpa harus mengambil nilai saat ini terlebih dahulu, sehingga menghindari pola baca-modifikasi-tulis di sisi klien. Untuk detailnya, lihat <a href="/docs/id/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert bidang ARRAY dalam mode penggabungan</a>.</p>
+<p>Selain menyisipkan array lengkap, bidang <code translate="no">ARRAY</code> juga mendukung operator pembaruan parsial <code translate="no">ARRAY_APPEND</code> dan <code translate="no">ARRAY_REMOVE</code> pada API <code translate="no">upsert</code> di Milvus v2.6.17 dan versi selanjutnya. Operator ini memungkinkan Anda menambahkan elemen ke atau menghapus elemen yang cocok dari array yang sudah ada tanpa harus mengambil nilai saat ini terlebih dahulu, sehingga menghindari pola baca-modifikasi-tulis di sisi klien. Untuk detailnya, lihat <a href="/docs/id/upsert-entities.md#Upsert-in-merge-mode--Milvus-v262">Upsert bidang ARRAY dalam mode penggabungan</a>.</p>
 </div>
 <h2 id="Query-with-filter-expressions" class="common-anchor-header">Kueri dengan ekspresi filter<button data-href="#Query-with-filter-expressions" class="anchor-icon" translate="no">
       <svg translate="no"

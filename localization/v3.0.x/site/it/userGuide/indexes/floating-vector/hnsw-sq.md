@@ -4,10 +4,10 @@ title: HNSW_SQ
 summary: >-
   HNSW_SQ combina i grafi Hierarchical Navigable Small World (HNSW) con la
   quantizzazione scalare (SQ), creando un metodo avanzato di indicizzazione
-  vettoriale che offre un compromesso controllabile tra dimensioni e precisione.
-  Rispetto all’HNSW standard, questo tipo di indice mantiene un’elevata velocità
-  di elaborazione delle query, pur comportando un leggero aumento dei tempi di
-  costruzione dell’indice.
+  vettoriale che offre un compromesso controllabile tra dimensione e
+  accuratezza. Rispetto all’HNSW standard, questo tipo di indice mantiene
+  un’elevata velocità di elaborazione delle query, pur comportando un leggero
+  aumento dei tempi di costruzione dell’indice.
 ---
 <h1 id="HNSWSQ" class="common-anchor-header">HNSW_SQ<button data-href="#HNSWSQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -24,7 +24,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_SQ</strong> combina i grafi Hierarchical Navigable Small World (HNSW) con la quantizzazione scalare (SQ), creando un metodo avanzato di indicizzazione vettoriale che offre un compromesso controllabile tra dimensioni e accuratezza. Rispetto <a href="/docs/it/hnsw.md">all’HNSW</a> standard, questo tipo di indice mantiene un’elevata velocità di elaborazione delle query, pur comportando un leggero aumento dei tempi di costruzione dell’indice.</p>
+    </button></h1><p><strong>HNSW_SQ</strong> combina i grafi Hierarchical Navigable Small World (HNSW) con la quantizzazione scalare (SQ), creando un metodo avanzato di indicizzazione vettoriale che offre un compromesso controllabile tra dimensioni e precisione. Rispetto <a href="/docs/it/hnsw.md">all’HNSW</a> standard, questo tipo di indice mantiene un’elevata velocità di elaborazione delle query, pur comportando un leggero aumento dei tempi di costruzione dell’indice.</p>
 <h2 id="Overview" class="common-anchor-header">Panoramica<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -109,7 +109,7 @@ summary: >-
 <p><strong>Vantaggi in termini di prestazioni:</strong></p>
 <ul>
 <li><p><strong>Rapporto di compressione 8x:</strong> riduce le dimensioni di 8 volte rispetto a <code translate="no">FP32</code> e di 2 volte rispetto a <code translate="no">SQ8</code>, alleggerendo significativamente la pressione sulla larghezza di banda della memoria — spesso il collo di bottiglia nella ricerca vettoriale.</p></li>
-<li><p><strong>Ottimizzazione SIMD:</strong> la struttura compatta consente alle moderne CPU (AVX2/AVX-512) di elaborare più dimensioni per ciclo. Fondamentalmente, l’uso di parametri globali elimina la necessità di caricare valori variabili di scala/offset durante il calcolo della distanza, mantenendo la pipeline di istruzioni completamente saturata.</p></li>
+<li><p><strong>Ottimizzazione SIMD:</strong> la struttura compatta consente alle moderne CPU (AVX2/AVX-512) di elaborare più dimensioni per ciclo. Fondamentalmente, l’uso di parametri globali elimina la necessità di caricare valori variabili di scala/offset durante il calcolo della distanza, mantenendo la pipeline di istruzioni completamente satura.</p></li>
 <li><p><strong>Efficienza della cache:</strong> dimensioni dei vettori più ridotte consentono di inserire una maggiore quantità di dati nella cache della CPU, riducendo la latenza causata dall’accesso alla memoria.</p></li>
 </ul>
 <div class="alert note">
@@ -138,7 +138,7 @@ summary: >-
 <li><p><strong>(Opzionale) Affinamento dei risultati:</strong> i risultati iniziali dei candidati possono essere affinati per una maggiore accuratezza, in base ai seguenti parametri:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Controlla se questa fase di affinamento è attivata. Se impostato su <code translate="no">true</code>, il sistema ricalcola le distanze utilizzando rappresentazioni a maggiore precisione o non compresse.</p></li>
-<li><p><code translate="no">refine_type</code>: Specifica il livello di precisione dei dati utilizzati durante il perfezionamento (ad es. SQ6, SQ8, BF16). Una scelta con maggiore precisione, come <code translate="no">FP32</code>, può fornire risultati più accurati ma richiede più memoria. Questa deve superare la precisione del set di dati compressi originale di <code translate="no">sq_type</code>.</p></li>
+<li><p><code translate="no">refine_type</code>: Specifica il livello di precisione dei dati utilizzati durante il perfezionamento (ad es. SQ6, SQ8, BF16). Una scelta di precisione più elevata, come <code translate="no">FP32</code>, può fornire risultati più accurati ma richiede maggiore memoria. Questa deve superare la precisione del set di dati compressi originale di <code translate="no">sq_type</code>.</p></li>
 <li><p><code translate="no">refine_k</code>: Funge da fattore di ingrandimento. Ad esempio, se il valore di top <em>k</em> è 100 e quello di <code translate="no">refine_k</code> è 2, il sistema riclassifica i primi 200 candidati e restituisce i 100 migliori, migliorando l’accuratezza complessiva.</p></li>
 </ul></li>
 </ol>
@@ -158,7 +158,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per creare un indice di " <code translate="no">HNSW_SQ</code> " su un campo vettoriale in Milvus, utilizzare il metodo " <code translate="no">add_index()</code> ", specificando " <code translate="no">index_type</code>", " <code translate="no">metric_type</code>" e i parametri aggiuntivi per l'indice.</p>
+    </button></h2><p>Per creare un indice " <code translate="no">HNSW_SQ</code> " su un campo vettoriale in Milvus, utilizzare il metodo " <code translate="no">add_index()</code> ", specificando " <code translate="no">index_type</code>", " <code translate="no">metric_type</code>" e i parametri aggiuntivi per l'indice.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -184,7 +184,7 @@ index_params.add_index(
 <li><p><code translate="no">metric_type</code>: Il metodo utilizzato per calcolare la distanza tra i vettori. I valori supportati includono <code translate="no">COSINE</code>, <code translate="no">L2</code> e <code translate="no">IP</code>. Per ulteriori dettagli, consultare <a href="/docs/it/metric.md">Tipi di metrica</a>.</p></li>
 <li><p><code translate="no">params</code>: Opzioni di configurazione aggiuntive per la creazione dell’indice. Per ulteriori dettagli, consultare <a href="/docs/it/hnsw-sq.md#Index-building-params">Parametri di creazione dell’indice</a>.</p></li>
 </ul>
-<p>Una volta configurati i parametri dell’indice, è possibile creare l’indice utilizzando direttamente il metodo ` <code translate="no">create_index()</code> ` oppure passando i parametri dell’indice nel metodo ` <code translate="no">create_collection</code> `. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/create-collection.md">Creazione di una raccolta</a>.</p>
+<p>Una volta configurati i parametri dell’indice, è possibile creare l’indice utilizzando direttamente il metodo ` <code translate="no">create_index()</code> ` oppure passando i parametri dell’indice nel metodo ` <code translate="no">create_collection</code> `. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/create-collection.md">"Creazione di una raccolta"</a>.</p>
 <h2 id="Search-on-index" class="common-anchor-header">Ricerca sull’indice<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -251,7 +251,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La tabella seguente elenca i parametri che è possibile configurare in <code translate="no">params</code> durante <a href="/docs/it/hnsw-sq.md#share-PRYPd4xBJonkoZxPpNWcdnebnNh">la creazione di un indice</a>.</p>
+    </button></h3><p>La tabella seguente elenca i parametri che è possibile configurare in <code translate="no">params</code> durante <a href="/docs/it/hnsw-sq.md#Build-index">la creazione di un indice</a>.</p>
 <table>
    <tr>
      <th></th>
@@ -265,7 +265,7 @@ res = MilvusClient.search(
      <td><p><code translate="no">M</code></p></td>
      <td><p>Numero massimo di connessioni (o archi) che ogni nodo può avere nel grafo, inclusi sia gli archi in uscita che quelli in entrata.</p><p>Questo parametro influisce direttamente sia sulla costruzione dell'indice che sulla ricerca.</p></td>
      <td><p><strong>Tipo</strong>: numero intero</p><p><strong>Intervallo</strong>: [2, 2048]</p><p><strong>Valore predefinito</strong>: <code translate="no">30</code> (fino a 30 spigoli in uscita e 30 in entrata per nodo)</p></td>
-     <td><p>Un valore di <code translate="no">M</code> più elevato comporta generalmente <strong>una maggiore precisione</strong>, ma <strong>aumenta il carico di memoria</strong> e <strong>rallenta sia la creazione dell’indice che la ricerca</strong>.</p><p>Si consiglia di aumentare il valore di <code translate="no">M</code> per i set di dati ad alta dimensionalità o quando è fondamentale ottenere un recall elevato.</p><p>Si consiglia di ridurre l’ <code translate="no">M</code> quando l’utilizzo della memoria e la velocità di ricerca sono le priorità principali.</p><p>Nella maggior parte dei casi, si consiglia di impostare un valore compreso in questo intervallo: [5, 100].</p></td>
+     <td><p>Un valore di <code translate="no">M</code> più elevato comporta generalmente <strong>una maggiore precisione</strong>, ma <strong>aumenta il carico di memoria</strong> e <strong>rallenta sia la creazione dell’indice che la ricerca</strong>.</p><p>Si consiglia di aumentare il valore di <code translate="no">M</code> per i set di dati ad alta dimensionalità o quando è fondamentale ottenere un recall elevato.</p><p>Si consiglia di ridurre l'<code translate="no">M</code> quando l'utilizzo della memoria e la velocità di ricerca sono le priorità principali.</p><p>Nella maggior parte dei casi, si consiglia di impostare un valore compreso in questo intervallo: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
@@ -277,7 +277,7 @@ res = MilvusClient.search(
    <tr>
      <td><p>SQ</p></td>
      <td><p><code translate="no">sq_type</code></p></td>
-     <td><p>Specifica il metodo di quantizzazione scalare per la compressione dei vettori. Ciascuna opzione offre un diverso equilibrio tra compressione e precisione:</p><ul><li><p><code translate="no">SQ4U</code>: Codifica i vettori utilizzando la quantizzazione uniforme a 4 bit. Questa modalità offre la massima velocità e compressione.</p></li><li><p><code translate="no">SQ6</code>: Codifica i vettori utilizzando interi a 6 bit.</p></li><li><p><code translate="no">SQ8</code>: Codifica i vettori utilizzando interi a 8 bit.</p></li><li><p><code translate="no">BF16</code>: Utilizza il formato Bfloat16.</p></li><li><p><code translate="no">FP16</code>: Utilizza il formato standard in virgola mobile a 16 bit.</p></li></ul></td>
+     <td><p>Specifica il metodo di quantizzazione scalare per la compressione dei vettori. Ciascuna opzione offre un diverso equilibrio tra compressione e precisione:</p><ul><li><p><code translate="no">SQ4U</code>: codifica i vettori utilizzando la quantizzazione uniforme a 4 bit. Questa modalità offre la massima velocità e compressione.</p></li><li><p><code translate="no">SQ6</code>: Codifica i vettori utilizzando interi a 6 bit.</p></li><li><p><code translate="no">SQ8</code>: Codifica i vettori utilizzando interi a 8 bit.</p></li><li><p><code translate="no">BF16</code>: Utilizza il formato Bfloat16.</p></li><li><p><code translate="no">FP16</code>: Utilizza il formato standard in virgola mobile a 16 bit.</p></li></ul></td>
      <td><p><strong>Tipo</strong>: Stringa</p><p><strong>Intervallo</strong>: [ <code translate="no">SQ4U</code>, <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code> ]</p><p><strong>Valore predefinito</strong>: <code translate="no">SQ8</code></p></td>
      <td><p>La scelta di <code translate="no">sq_type</code> dipende dalle esigenze specifiche dell'applicazione. <code translate="no">SQ4U</code> viene scelto per ottenere la massima velocità ed efficienza di memoria. <code translate="no">SQ6</code> o <code translate="no">SQ8</code> potrebbero essere adatti per prestazioni equilibrate. D'altra parte, se la precisione è fondamentale, si potrebbero preferire <code translate="no">BF16</code> o <code translate="no">FP16</code>.</p></td>
    </tr>
@@ -291,7 +291,7 @@ res = MilvusClient.search(
    <tr>
      <td></td>
      <td><p><code translate="no">refine_type</code></p></td>
-     <td><p>Determina la precisione dei dati utilizzati per il perfezionamento.</p><p>Questa precisione deve essere superiore a quella dei vettori compressi (come impostata da ` <code translate="no">sq_type</code>`), influenzando sia l'accuratezza dei vettori riclassificati sia il loro ingombro di memoria.</p></td>
+     <td><p>Determina la precisione dei dati utilizzati per il perfezionamento.</p><p>Questa precisione deve essere superiore a quella dei vettori compressi (come impostata da <code translate="no">sq_type</code>), influenzando sia l'accuratezza dei vettori riclassificati sia il loro ingombro di memoria.</p></td>
      <td><p><strong>Tipo</strong>: Stringa</p><p><strong>Intervallo</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p><p><strong>Valore predefinito</strong>: Nessuno</p></td>
      <td><p>Utilizzare <code translate="no">FP32</code> per la massima precisione a un costo di memoria più elevato, oppure <code translate="no">SQ6</code>/<code translate="no">SQ8</code> per una migliore compressione. <code translate="no">BF16</code> e <code translate="no">FP16</code> offrono un'alternativa equilibrata.</p></td>
    </tr>
@@ -332,6 +332,6 @@ res = MilvusClient.search(
      <td><p><code translate="no">refine_k</code></p></td>
      <td><p>Il fattore di ingrandimento che controlla il numero di candidati aggiuntivi esaminati durante la fase di affinamento, rispetto ai primi K risultati richiesti.</p></td>
      <td><p><strong>Tipo</strong>: Float</p><p><strong>Intervallo</strong>: [1, <em>float_max</em>)</p><p><strong>Valore predefinito</strong>: 1</p></td>
-     <td><p>Valori più elevati di ` <code translate="no">refine_k</code> ` possono migliorare il richiamo e l’accuratezza, ma aumentano anche il tempo di ricerca e l’utilizzo delle risorse. Un valore pari a 1 indica che il processo di affinamento considera solo i primi K risultati iniziali.</p></td>
+     <td><p>Valori più elevati di ` <code translate="no">refine_k</code> ` possono migliorare il richiamo e l’accuratezza, ma aumenteranno anche il tempo di ricerca e l’utilizzo delle risorse. Un valore pari a 1 indica che il processo di affinamento considera solo i primi K risultati iniziali.</p></td>
    </tr>
 </table>

@@ -24,7 +24,7 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p><strong>La funzione BM25</strong> consente <a href="/docs/it/full-text-search.md">la ricerca full-text</a> trasformando il testo grezzo in <strong>vettori sparsi</strong> e assegnando un punteggio ai documenti in base alla rilevanza lessicale. Applica la corrispondenza basata sui termini e una ponderazione che tiene conto della frequenza per supportare il recupero efficiente di documenti testuali che corrispondono strettamente ai termini della query.</p>
-<p>Essendo una funzione testuale locale, la funzione BM25 viene eseguita all’interno di Milvus e non richiede inferenza di modelli né integrazioni esterne. Fornisce un meccanismo di recupero deterministico e trasparente per scenari di ricerca basati sul testo.</p>
+<p>Essendo una funzione testuale locale, la funzione BM25 viene eseguita all’interno di Milvus e non richiede inferenza del modello né integrazioni esterne. Fornisce un meccanismo di recupero deterministico e trasparente per scenari di ricerca basati sul testo.</p>
 <h2 id="How-BM25-works" class="common-anchor-header">Come funziona BM25<button data-href="#How-BM25-works" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -158,14 +158,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prima di utilizzare la funzione BM25, pianifica lo schema della tua raccolta per assicurarti che supporti la ricerca testuale lessicale completa:</p>
+    </button></h2><p>Prima di utilizzare la funzione BM25, pianifica lo schema della tua collezione per assicurarti che supporti la ricerca lessicale full-text:</p>
 <ul>
 <li><p><strong>Un campo di testo per il contenuto grezzo</strong></p>
 <p>La collezione deve includere un campo " <code translate="no">VARCHAR</code> " per memorizzare il testo grezzo. Questo campo costituisce la fonte del testo che verrà elaborato per la ricerca full-text.</p></li>
 <li><p><strong>Un analizzatore per il campo di testo</strong></p>
 <p>Il campo di testo deve avere un analizzatore abilitato. L’analizzatore definisce come il testo viene tokenizzato e normalizzato prima che la rilevanza lessicale venga calcolata dalla funzione BM25.</p>
-<p>Per impostazione predefinita, Milvus fornisce un analizzatore integrato che tokenizza il testo in base agli spazi bianchi e alla punteggiatura. Se la tua applicazione richiede un comportamento personalizzato di tokenizzazione o normalizzazione, puoi definire un analizzatore personalizzato. Per ulteriori dettagli, consulta la sezione <a href="/docs/it/choose-the-right-analyzer-for-your-use-case.md">Scegli l’analizzatore giusto per il tuo caso d’uso</a>.</p></li>
-<li><p><strong>Un vettore sparsa per l’output BM25</strong></p>
+<p>Per impostazione predefinita, Milvus fornisce un analizzatore integrato che tokenizza il testo in base agli spazi bianchi e alla punteggiatura. Se la tua applicazione richiede un comportamento di tokenizzazione o normalizzazione personalizzato, puoi definire un analizzatore personalizzato. Per ulteriori dettagli, consulta la sezione <a href="/docs/it/choose-the-right-analyzer-for-your-use-case.md">Scegli l’analizzatore giusto per il tuo caso d’uso</a>.</p></li>
+<li><p><strong>Un vettore sparso per l’output di BM25</strong></p>
 <p>La collezione deve includere un campo di tipo " <code translate="no">SPARSE_FLOAT_VECTOR</code> " per memorizzare le rappresentazioni sparse generate dalla funzione BM25. Questo campo viene utilizzato per l’indicizzazione e il recupero durante la ricerca full-text.</p></li>
 </ul>
 <p>Una volta chiariti questi aspetti relativi allo schema, procedere alla creazione della raccolta e all’utilizzo della funzione BM25.</p>
@@ -184,11 +184,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per utilizzare la funzione BM25, è necessario definirla al momento della creazione della collezione. La funzione diventa parte dello schema della collezione e viene applicata automaticamente durante l’inserimento dei dati e la ricerca.</p>
+    </button></h2><p>Per utilizzare la funzione BM25, è necessario definirla al momento della creazione della raccolta. La funzione diventa parte dello schema della raccolta e viene applicata automaticamente durante l’inserimento dei dati e la ricerca.</p>
 <h4 id="Define-schema-fields" class="common-anchor-header">Definizione dei campi dello schema</h4><p>Lo schema della collezione deve includere almeno tre campi obbligatori:</p>
 <ul>
 <li><p><strong>Campo primario</strong>: identifica in modo univoco ogni entità nella collezione.</p></li>
-<li><p><strong>Campo di testo</strong> (<code translate="no">VARCHAR</code>): memorizza i documenti di testo grezzi. È necessario impostare <code translate="no">enable_analyzer=True</code> in modo che Milvus possa elaborare il testo per il ranking di rilevanza BM25. Per impostazione predefinita, Milvus utilizza l’ <a href="/docs/it/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/it/standard-analyzer.md"> analizzatore</a> per l’analisi del testo. Per configurare un analizzatore diverso, consultare <a href="/docs/it/analyzer-overview.md">la Panoramica degli analizzatori</a>.</p></li>
+<li><p><strong>Campo di testo</strong> (<code translate="no">VARCHAR</code>): memorizza documenti di testo grezzi. È necessario impostare <code translate="no">enable_analyzer=True</code> in modo che Milvus possa elaborare il testo per il ranking di rilevanza BM25. Per impostazione predefinita, Milvus utilizza l’ <a href="/docs/it/standard-analyzer.md"><code translate="no">standard</code></a><a href="/docs/it/standard-analyzer.md"> analizzatore</a> per l’analisi del testo. Per configurare un analizzatore diverso, consultare <a href="/docs/it/analyzer-overview.md">la Panoramica degli analizzatori</a>.</p></li>
 <li><p><strong>Campo vettore sparso</strong> (<code translate="no">SPARSE_FLOAT_VECTOR</code>): memorizza gli embedding sparsi generati automaticamente dalla funzione BM25.</p></li>
 </ul>
 <div class="multipleCode">
@@ -197,6 +197,7 @@ summary: >-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Function, FunctionType
@@ -355,6 +356,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">bm25_function = Function(
@@ -449,6 +451,7 @@ schema-&gt;<span class="hljs-built_in">AddFunction</span>(function);
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">index_params = client.prepare_index_params()
@@ -535,6 +538,7 @@ index_params.<span class="hljs-built_in">AddExtraParam</span>(<span class="hljs-
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.create_collection(
@@ -626,7 +630,7 @@ curl --request POST \
     &quot;collectionName&quot;: &quot;my_collection&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Una volta creata la collezione con la funzione BM25, è possibile inserire testo ed eseguire ricerche lessicali basate su query testuali.</p>
+<p>Una volta creata la collezione con una funzione BM25, è possibile inserire testo ed eseguire ricerche lessicali basate su query testuali.</p>
 <h2 id="Step-2-Insert-text-data-into-the-collection" class="common-anchor-header">Passaggio 2: inserire i dati di testo nella collezione<button data-href="#Step-2-Insert-text-data-into-the-collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -642,13 +646,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dopo aver configurato la collezione e l’indice, si è pronti per inserire i dati di testo. In questa fase, è sufficiente fornire il testo grezzo. La funzione BM25 definita in precedenza genera automaticamente il vettore sparso per ogni voce di testo.</p>
+    </button></h2><p>Dopo aver configurato la collezione e l’indice, si è pronti per inserire i dati testuali. In questa fase, è sufficiente fornire il testo grezzo. La funzione BM25 definita in precedenza genera automaticamente il vettore sparso per ogni voce di testo.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">client.insert(<span class="hljs-string">&#x27;my_collection&#x27;</span>, [
@@ -759,6 +764,7 @@ milvus::InsertResponse response;
  <a href="#go">   Go</a>
  <a href="#rust">   Rust</a>
  <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
  <a href="#bash">   cURL</a>
 </div>
 <pre><code translate="no" class="language-python">search_params = {

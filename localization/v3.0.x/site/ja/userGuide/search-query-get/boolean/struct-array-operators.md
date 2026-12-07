@@ -22,15 +22,15 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p>StructArray演算子は、StructArrayフィールド内のスカラーサブフィールドに対して述語を評価することで、エンティティをフィルタリングします。このページは、<code translate="no">element_filter</code> 、<code translate="no">MATCH_*</code> 演算子ファミリー、およびStructArrayパスに対する行レベルの述語に関する構文リファレンスとしてご利用ください。</p>
-<p>StructArrayのフィルタリングには、2つの演算子ファミリーと、一連の行レベルのパス述語があります：</p>
+<p>StructArrayのフィルタリングには、2つの演算子ファミリーと、一連の行レベルのパス述語があります。</p>
 <table>
 <thead>
 <tr><th>フィルタ形式</th><th>主な目的</th><th>結果の挙動</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">element_filter</code></td><td>スカラー述語を満たすStruct要素に一致します。</td><td>要素レベルの検索では、一致したヒットに要素オフセットが含まれる場合があります。行レベルのクエリまたはフィルタリング検索では、結果の形状はAPIおよび出力フィールドによって異なります。</td></tr>
+<tr><td><code translate="no">element_filter</code></td><td>スカラー述語を満たすStruct要素に一致させます。</td><td>要素レベルの検索では、一致したヒットに要素のオフセットが含まれる場合があります。行レベルのクエリまたはフィルタリング検索では、結果の形状はAPIおよび出力フィールドによって異なります。</td></tr>
 <tr><td><code translate="no">MATCH_*</code></td><td>スカラー述語を満たす Struct 要素の数に基づいてエンティティを選択します。</td><td>行レベルのフィルタリング。これらの演算子は、それ自体では要素オフセットを返しません。</td></tr>
-<tr><td>行レベルのパス述語</td><td><code translate="no">$[...]</code> 述語を使用せずに、1つの要素の位置をテストしたり、Struct要素の数を数えたり、要素間のサブフィールド値をテストしたりします。</td><td>行レベルのフィルタリング。これらの述語は要素オフセットを返しません。</td></tr>
+<tr><td>行レベルのパス述語</td><td><code translate="no">$[...]</code> 述語を使用せずに、1つの要素の位置をテストしたり、Struct要素の数をカウントしたり、要素間のサブフィールド値をテストしたりします。</td><td>行レベルのフィルタリング。これらの述語は要素オフセットを返しません。</td></tr>
 </tbody>
 </table>
 <p>StructArray 演算子では、スカラーサブフィールドおよび Milvus 3.0.6 以降の配列サブフィールドを使用します。ベクトルサブフィールドはベクトル検索パスで使用され、スカラー述語の入力には使用されません。</p>
@@ -55,14 +55,14 @@ summary: >-
 <tr><th>目的</th><th>使用</th></tr>
 </thead>
 <tbody>
-<tr><td>要素レベルのベクトル検索を、スカラー条件に一致する要素に限定する。</td><td><code translate="no">element_filter</code></td></tr>
+<tr><td>要素レベルのベクトル検索を、スカラー条件に一致する要素に限定する場合。</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>同一のStruct要素内で複数のスカラー条件に一致させる。</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>少なくとも1つのStruct要素が述語を満たすエンティティのみを返す。</td><td><code translate="no">MATCH_ANY</code></td></tr>
 <tr><td>すべての Struct 要素が述語を満たすエンティティのみを返す。</td><td><code translate="no">MATCH_ALL</code></td></tr>
 <tr><td><code translate="no">N</code> 個のStruct要素のうち、少なくとも、多くても、またはちょうどその数の要素が述語を満たすエンティティのみを返します。</td><td><code translate="no">MATCH_LEAST</code>、<code translate="no">MATCH_MOST</code> 、または<code translate="no">MATCH_EXACT</code></td></tr>
 <tr><td>最初のチャンクなど、特定の位置にある Struct 要素をチェックします。</td><td>次のような位置指定パス<code translate="no">chunks[0][section]</code></td></tr>
 <tr><td>エンティティ内の Struct 要素の数でフィルタリングします。</td><td><code translate="no">array_length(chunks)</code></td></tr>
-<tr><td>同じ要素に対する条件を組み合わせることなく、Struct 要素がサブフィールドの値を持っているかどうかを確認します。</td><td><code translate="no">array_contains</code>、<code translate="no">array_contains_any</code> 、または<code translate="no">array_contains_all</code> を、次のようなサブフィールドパスで指定します。<code translate="no">chunks[section]</code></td></tr>
+<tr><td>同じ要素に対する条件を組み合わせることなく、Struct 要素のいずれかがサブフィールド値を持っているかどうかを確認します。</td><td><code translate="no">array_contains</code>、<code translate="no">array_contains_any</code> 、または<code translate="no">array_contains_all</code> を、次のようなサブフィールドパスで指定します。<code translate="no">chunks[section]</code></td></tr>
 </tbody>
 </table>
 <h2 id="Example-data" class="common-anchor-header">データ例<button data-href="#Example-data" class="anchor-icon" translate="no">
@@ -143,7 +143,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">element_filter(structArrayField, predicate)</code> を使用して、StructArray フィールド内の Struct 要素と照合します。</p>
+    </button></h2><p><code translate="no">element_filter(structArrayField, predicate)</code> を使用して、StructArray フィールド内の Struct 要素に一致させます。</p>
 <p>述語内では、<code translate="no">$[subfield]</code> を使用して、現在の Struct 要素のスカラーサブフィールドを参照します。</p>
 <pre><code translate="no" class="language-text">element_filter(chunks, $[section] == &quot;index&quot;)
 <button class="copy-code-btn"></button></code></pre>
@@ -225,7 +225,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">MATCH_ALL</code> StructArray内のすべての要素が述語を満たす場合、<code translate="no">true</code> と評価されます。</p>
+    </button></h3><p><code translate="no">MATCH_ALL</code> StructArray 内のすべての要素が述語を満たす場合、<code translate="no">true</code> と評価されます。</p>
 <pre><code translate="no" class="language-text">MATCH_ALL(chunks, $[has_code] == true)
 <button class="copy-code-btn"></button></code></pre>
 <p>表示されているすべての要素の<code translate="no">has_code</code> が<code translate="no">true</code> に設定されているため、エンティティ A とエンティティ B の両方が一致します。</p>
@@ -248,7 +248,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
     </button></h3><p><code translate="no">MATCH_LEAST</code> は、述語を満たす要素の数が<code translate="no">threshold</code> 以上である場合に、<code translate="no">true</code> と評価されます。</p>
 <pre><code translate="no" class="language-text">MATCH_LEAST(chunks, $[quality_score] &gt; 0.9, threshold=2)
 <button class="copy-code-btn"></button></code></pre>
-<p>エンティティ B のみが条件に一致します。エンティティ A には条件を満たす要素が 0 個しかなく、エンティティ B には 3 個あります。</p>
+<p>エンティティ B のみが条件に一致します。エンティティ A には条件を満たす要素が 0 個、エンティティ B には 3 個あります。</p>
 <p><code translate="no">MATCH_LEAST</code> の場合、<code translate="no">threshold</code> は正の整数でなければなりません。</p>
 <h3 id="MATCHMOST" class="common-anchor-header">MATCH_MOST<button data-href="#MATCHMOST" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -321,7 +321,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Access-a-Struct-element-by-position" class="common-anchor-header">位置による Struct 要素へのアクセス</h4><p><code translate="no">structArrayField[index][subfield]</code> を使用して、Struct 要素のスカラーサブフィールドの 1 つを、0 を起点とする位置で参照します。まず位置を指定し、その後にサブフィールド名を記述します。逆順のパス<code translate="no">chunks[quality_score][0] &gt; 0.8</code> は無効です。</p>
+    </button></h3><h4 id="Access-a-Struct-element-by-position" class="common-anchor-header">位置による Struct 要素へのアクセス</h4><p><code translate="no">structArrayField[index][subfield]</code> を使用して、Struct 要素のスカラーサブフィールドの 1 つを、0 を基点とする位置で参照します。まず位置を指定し、その後にサブフィールド名を記述します。逆順のパス<code translate="no">chunks[quality_score][0] &gt; 0.8</code> は無効です。</p>
 <p>たとえば、最初の要素の品質スコアをテストするには：</p>
 <pre><code translate="no" class="language-text">chunks[0][quality_score] &gt; 0.8
 <button class="copy-code-btn"></button></code></pre>
@@ -338,8 +338,8 @@ chunks[0][page] in [1, 2, 3]
 # Chained range on a positional path.
 0.8 &lt; chunks[0][quality_score] &lt; 0.95
 <button class="copy-code-btn"></button></code></pre>
-<p>エンティティ A とエンティティ B について、最初のセクション述語は両方のエンティティに一致し、2 番目のスコア述語はエンティティ B にのみ一致し、厳密なスコア範囲はどちらにも一致しません。<code translate="no">page</code> 述語は一般的な例であり、この例示データでは<code translate="no">page</code> は定義されていません。</p>
-<p>位置パスは、スカラーサブフィールドに対する比較、<code translate="no">in</code> 、<code translate="no">not in</code> 、および連鎖範囲述語をサポートしています。エンティティの StructArray フィールドにその位置に要素がない場合、そのエンティティは一致しません。</p>
+<p>エンティティ A とエンティティ B について、最初のセクション述語は両方のエンティティに一致し、2 番目のスコア述語はエンティティ B にのみ一致し、厳密なスコア範囲はどちらにも一致しません。<code translate="no">page</code> 述語は一般的な例であり、このサンプルデータでは<code translate="no">page</code> は定義されていません。</p>
+<p>位置指定パスでは、スカラーサブフィールドに対する比較、<code translate="no">in</code> 、<code translate="no">not in</code> 、および連鎖範囲述語がサポートされています。エンティティのStructArrayフィールドにその位置に要素がない場合、そのエンティティは一致しません。</p>
 <h3 id="ARRAY-operators" class="common-anchor-header">ARRAY演算子<button data-href="#ARRAY-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -355,7 +355,7 @@ chunks[0][page] in [1, 2, 3]
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">位置による配列サブフィールドへのアクセス<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Milvus 3.0.6 以降、位置指定パスはスカラーの `<code translate="no">ARRAY</code> ` サブフィールドも参照できるようになりました。`<code translate="no">chunks[0][tags]</code> ` は、最初の Struct 要素の内部配列です。配列リテラルを用いた `<code translate="no">==</code> ` および `<code translate="no">!=</code> `、`<code translate="no">array_contains</code>`、`<code translate="no">array_contains_any</code>`、`<code translate="no">array_contains_all</code>`、`<code translate="no">array_length</code>` をサポートしています。これに対する比較演算子 `<code translate="no">in</code>`、`<code translate="no">like</code>`、および算術演算は拒否されます。</p>
+    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">位置による配列サブフィールドへのアクセス<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Milvus 3.0.6 以降、位置指定パスはスカラーの<code translate="no">ARRAY</code> サブフィールドも参照できるようになりました。<code translate="no">chunks[0][tags]</code> は、最初の Struct 要素の内部配列です。これは、配列リテラルを用いた<code translate="no">==</code> および<code translate="no">!=</code> 、<code translate="no">array_contains</code> 、<code translate="no">array_contains_any</code> 、<code translate="no">array_contains_all</code> 、<code translate="no">array_length</code> をサポートしています。これに対する比較演算子（<code translate="no">in</code> 、<code translate="no">like</code> ）および算術演算は拒否されます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># The first chunk is tagged &quot;tuning&quot;.</span>
 array_contains(chunks[<span class="hljs-number">0</span>][tags], <span class="hljs-string">&quot;tuning&quot;</span>)
 
@@ -373,7 +373,7 @@ array_length(chunks) &gt;= 3
 # Articles with exactly one chunk.
 array_length(chunks) == 1
 <button class="copy-code-btn"></button></code></pre>
-<p>親フィールドのカウント述語は、<code translate="no">&gt;= 3</code> では両方のエンティティに一致しますが、<code translate="no">== 1</code> ではどちらにも一致しません。サブフィールドパス上の値をカウントすることもできます：</p>
+<p>親フィールドのカウント述語は、<code translate="no">&gt;= 3</code> の場合、両方のエンティティに一致しますが、<code translate="no">== 1</code> の場合、どちらにも一致しません。サブフィールドパス上の値をカウントすることもできます：</p>
 <pre><code translate="no" class="language-text">ARRAY_LENGTH(chunks[quality_score]) == 3
 <button class="copy-code-btn"></button></code></pre>
 <p>エンティティBのみが一致します。これは、その<code translate="no">quality_score</code> サブフィールドに3つの値があるからです。</p>
@@ -381,7 +381,7 @@ array_length(chunks) == 1
 <pre><code translate="no" class="language-text">ARRAY_CONTAINS(chunks[quality_score], 0.74)
 <button class="copy-code-btn"></button></code></pre>
 <p>エンティティAのみが一致します。</p>
-<p>スカラーサブフィールドパスで `<code translate="no">array_contains</code>`、`<code translate="no">array_contains_any</code>`、または `<code translate="no">array_contains_all</code> ` を使用すると、そのエンティティ内のすべての Struct 要素にわたって、そのサブフィールドの値をテストできます。各サブフィールドパスは個別に評価されるため、異なるサブフィールドに対する条件は、異なる Struct 要素によって満たされる可能性があります。</p>
+<p>スカラーサブフィールドパスで `<code translate="no">array_contains</code>`、`<code translate="no">array_contains_any</code>`、または `<code translate="no">array_contains_all</code> ` を使用すると、そのエンティティ内のすべての Struct 要素にわたって、そのサブフィールドの値をテストできます。各サブフィールドパスは個別に評価されるため、異なるサブフィールドの条件は、異なる Struct 要素によって満たされる可能性があります。</p>
 <pre><code translate="no" class="language-text"># At least one chunk belongs to the &quot;index&quot; section.
 array_contains(chunks[section], &quot;index&quot;)
 
@@ -392,9 +392,9 @@ array_contains_any(chunks[section], [&quot;index&quot;, &quot;search&quot;])
 # not necessarily in the same chunk.
 array_contains_all(chunks[section], [&quot;index&quot;, &quot;search&quot;])
 <button class="copy-code-btn"></button></code></pre>
-<p>サンプルデータの場合、<code translate="no">array_contains</code> および<code translate="no">array_contains_any</code> の式は両方のエンティティに一致します。<code translate="no">array_contains_all</code> の式は、どちらのエンティティにも<code translate="no">&quot;search&quot;</code> セクションがないため、どちらにも一致しません。これらの例では、異なるサブフィールド上の異なる要素によって条件が満たされるケースは示されていません。</p>
+<p>サンプルデータの場合、<code translate="no">array_contains</code> および<code translate="no">array_contains_any</code> の式は両方のエンティティに一致します。<code translate="no">array_contains_all</code> の式は、どちらのエンティティにも<code translate="no">&quot;search&quot;</code> セクションがないため、どちらにも一致しません。これらの例は、異なるサブフィールド上の異なる要素によって条件が満たされるケースを示したものではありません。</p>
 <p><code translate="no">array_contains(chunks[section], &quot;index&quot;)</code> は、<code translate="no">MATCH_ANY(chunks, $[section] == &quot;index&quot;)</code> と同じエンティティを選択します。同じ Struct 要素に対して複数の条件が満たされる必要がある場合は、<code translate="no">MATCH_*</code> または<code translate="no">element_filter</code> を使用してください。これは、<code translate="no">$[...]</code> 述語が要素ごとに評価されるためです。</p>
-<h3 id="Test-whether-a-nullable-StructArray-field-is-null" class="common-anchor-header">Null許容のStructArrayフィールドがNullかどうかをテストする<button data-href="#Test-whether-a-nullable-StructArray-field-is-null" class="anchor-icon" translate="no">
+<h3 id="Test-whether-a-nullable-StructArray-field-is-null" class="common-anchor-header">Null許容のStructArrayフィールドがNULLかどうかをテストする<button data-href="#Test-whether-a-nullable-StructArray-field-is-null" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -416,7 +416,7 @@ chunks is null
 # Entities that have a chunks value.
 chunks is not null
 <button class="copy-code-btn"></button></code></pre>
-<p>適用性については、<a href="/docs/ja/structarray-limits.md#Nullable-and-dynamic-schema-limits">「Null可能および動的スキーマの制限</a>」を参照してください。エンティティ A とエンティティ B は、どちらも NULL ではない StructArray 値を持っています。</p>
+<p>適用条件については、<a href="/docs/ja/structarray-limits.md#Nullable-and-dynamic-schema-limits">「Null可能および動的スキーマの制限</a>」を参照してください。エンティティ A とエンティティ B は、どちらも NULL ではない StructArray 値を持っています。</p>
 <h2 id="Supported-predicates" class="common-anchor-header">サポートされている述語<button data-href="#Supported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -439,12 +439,12 @@ chunks is not null
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">$[has_code] == true</code> や<code translate="no">!($[has_code] == true)</code> などのスカラー述語。<code translate="no">$[has_code]</code> のような、ブール式のみの記述は避けてください。</td></tr>
-<tr><td><code translate="no">INT8</code>、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code></td><td>比較、連鎖範囲、<code translate="no">in</code> 、<code translate="no">not in</code> 、<code translate="no">+</code> 、<code translate="no">-</code> 、<code translate="no">*</code> 、<code translate="no">/</code> 、または<code translate="no">%</code> に比較演算子が続く算術式、および論理演算の組み合わせ。</td></tr>
+<tr><td><code translate="no">INT8</code>、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code></td><td>比較演算子、連鎖範囲、<code translate="no">in</code> 、<code translate="no">not in</code> 、<code translate="no">+</code> 、<code translate="no">-</code> 、<code translate="no">*</code> 、<code translate="no">/</code> 、または<code translate="no">%</code> に比較演算子が続く算術式、および論理演算の組み合わせ。</td></tr>
 <tr><td><code translate="no">FLOAT</code>,<code translate="no">DOUBLE</code></td><td>比較、連鎖範囲、<code translate="no">in</code> 、<code translate="no">not in</code> 、<code translate="no">+</code> 、<code translate="no">-</code> 、<code translate="no">*</code> 、または<code translate="no">/</code> を含む算術式に比較演算子が続くもの、および論理演算の組み合わせ。<code translate="no">%</code> 演算子は、浮動小数点サブフィールドではサポートされていません。</td></tr>
 <tr><td><code translate="no">VARCHAR</code></td><td>文字列比較、連鎖範囲、<code translate="no">in</code> 、<code translate="no">not in</code> 、<code translate="no">like</code> 、<code translate="no">=~</code> 、<code translate="no">!~</code> 、および論理演算の組み合わせ。</td></tr>
 <tr><td>スカラーの<code translate="no">ARRAY</code> サブフィールド（Milvus 3.0.6以降）</td><td><code translate="no">array_contains</code>、<code translate="no">array_contains_any</code> 、<code translate="no">array_contains_all</code> 、および<code translate="no">$[tags]</code> 上の<code translate="no">array_length</code> 、さらに<code translate="no">$[tags] is null</code> および<code translate="no">$[tags] is not null</code> 。<code translate="no">$[tags]</code> 上の比較演算子、<code translate="no">in</code> 、および<code translate="no">like</code> は拒否されます。</td></tr>
 <tr><td>要素がnull可能であるサブフィールド（Milvus 3.0.6以降）</td><td><code translate="no">$[subfield] is null</code> および<code translate="no">$[subfield] is not null</code> は、現在の Struct 要素の値が null であるかどうかを判定します。null 値を保持できないサブフィールドでは、<code translate="no">is null</code> は常に false となります。</td></tr>
-<tr><td>ベクトルサブフィールド</td><td><code translate="no">$[...]</code> のスカラー述語の入力としてはサポートされていません。ただし、Milvus 3.0.6以降の要素がNULL許容であるベクトルサブフィールドに対する<code translate="no">$[emb] is null</code> および<code translate="no">$[emb] is not null</code> は例外です。代わりに、EmbeddingList検索または要素レベルのベクトル検索を通じてベクトルサブフィールドを使用してください。</td></tr>
+<tr><td>ベクトルサブフィールド</td><td><code translate="no">$[...]</code> のスカラー述語の入力としてサポートされていません。ただし、Milvus 3.0.6以降の要素がNULL許容であるベクトルサブフィールドに対する<code translate="no">$[emb] is null</code> および<code translate="no">$[emb] is not null</code> は例外です。代わりに、EmbeddingList検索または要素レベルのベクトル検索を通じてベクトルサブフィールドを使用してください。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">&amp;&amp;</code> 、<code translate="no">||</code> 、<code translate="no">!</code> などの論理演算子は、述語式に適用されます。たとえば、<code translate="no">!$[has_code]</code> の代わりに<code translate="no">!($[has_code] == true)</code> と記述します。</p>
@@ -468,8 +468,8 @@ chunks is not null
 <li><p>Nullなサブフィールド値に対する比較（<code translate="no">in</code> ）、<code translate="no">like</code> 、または算術述語は、falseではなく「不明」となります。<code translate="no">&amp;&amp;</code> 、<code translate="no">\|\|</code> 、および<code translate="no">!</code> は「不明」な結果を伝播するため、<code translate="no">$[lang]</code> がNullの場合、<code translate="no">!($[lang] == &quot;en&quot;)</code> は依然として「不明」となります。</p></li>
 <li><p><code translate="no">element_filter</code> 述語が真である Struct 要素のみを保持します。未知の要素は一致しません。</p></li>
 <li><p><code translate="no">MATCH_*</code> 未知の要素を「ミス」としてカウントします。<code translate="no">MATCH_ALL</code> は、いずれかの要素が未知の場合にfalseとなりますが、空のStructArrayは依然として<code translate="no">MATCH_ALL</code> を満たします。</p></li>
-<li><p><code translate="no">$[subfield] is null</code> および<code translate="no">$[subfield] is not null</code> は常に真または偽です。これらは現在の要素の有効性を読み取るため、<code translate="no">$[lang] is null</code> は<code translate="no">lang</code> の値が null である要素と厳密に一致します。</p></li>
-<li><p>配列のサブフィールドにおいて、<code translate="no">$[tags]</code> に対する<code translate="no">array_contains*</code> は null の内部値をスキップし、null の内部配列には決して一致せず、<code translate="no">array_length($[tags])</code> は null の内部値をカウントし、<code translate="no">$[tags] is null</code> は null の内部配列の場合にのみ真となります。</p></li>
+<li><p><code translate="no">$[subfield] is null</code> および<code translate="no">$[subfield] is not null</code> は常に真または偽となります。これらは現在の要素の有効性を読み取るため、<code translate="no">$[lang] is null</code> は<code translate="no">lang</code> の値が null である要素と厳密に一致します。</p></li>
+<li><p>配列のサブフィールドにおいて、`<code translate="no">array_contains*</code> ` および `<code translate="no">$[tags]</code> ` は内部の null 値をスキップし、内部の null 配列には決して一致しません。一方、`<code translate="no">array_length($[tags])</code> ` は内部の null 値をカウントし、`<code translate="no">$[tags] is null</code> ` は内部の null 配列の場合にのみ真となります。</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Chunks whose language is unknown.</span>
 element_filter(chunks, $[lang] <span class="hljs-keyword">is</span> null)
@@ -496,8 +496,8 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>各製品が、<code translate="no">chunks</code> という名前のStructArrayフィールドに説明の断片を格納していると仮定します。各チャンクには<code translate="no">embedding</code> という名前のベクトルサブフィールドがあり、ベクトルが存在しない場合はNULLが許可されます。製品Aには2つのチャンクがあり、そのうち1つにはベクトルがありません。製品Bの2つのチャンクの両方ともベクトルを持っています。</p>
-<p>スキーマの設定については、「<a href="/docs/ja/create-structarray-field.md#Allow-null-values-in-Struct-elements">Struct要素でのNULL値の許可</a>」を参照してください。</p>
+    </button></h3><p>各製品が、<code translate="no">chunks</code> という名前の StructArray フィールドに説明の断片を格納していると仮定します。各チャンクには<code translate="no">embedding</code> という名前のベクトルサブフィールドがあり、ベクトルが存在しない場合は NULL を許容します。製品 A には 2 つのチャンクがあり、そのうち 1 つにはベクトルがありません。製品 B の 2 つのチャンクの両方ともベクトルを持っています。</p>
+<p>スキーマの設定については、「<a href="/docs/ja/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">Struct要素でのNULL値の許可</a>」を参照してください。</p>
 <p>少なくとも1つのチャンクでベクトルが欠落している製品を検索するには、このフィルターを<code translate="no">query()</code> に渡します。</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
@@ -521,11 +521,11 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <ul>
 <li><p><code translate="no">text_match(field, &quot;...&quot;)</code> や<code translate="no">phrase_match(field, &quot;...&quot;)</code> などのテキスト一致関数。</p></li>
 <li><p>JSONパス構文、JSONパスに対する<code translate="no">exists</code> 、または<code translate="no">json_contains</code> 、<code translate="no">json_contains_all</code> 、<code translate="no">json_contains_any</code> などのJSON関数。</p></li>
-<li><p><code translate="no">array_contains</code> <code translate="no">array_contains_all</code> <code translate="no">array_contains_any</code> 、または といった配列コンテナ関数を、スカラーサブフィールドの に対して使用すること。代わりに、行レベルの述語内で のようなサブフィールドパスに対してこれらの関数を使用してください。Milvus 3.0.6 以降では、スカラー サブフィールドの に対してもこれらの関数がサポートされています。<code translate="no">array_length</code> <code translate="no">$[subfield]</code> <code translate="no">chunks[section]</code> <code translate="no">ARRAY</code> <code translate="no">$[tags]</code> </p></li>
+<li><p><code translate="no">array_contains</code> 、<code translate="no">array_contains_all</code> 、<code translate="no">array_contains_any</code> 、または<code translate="no">array_length</code> などの配列コンテナ関数を、スカラーサブフィールドの<code translate="no">$[subfield]</code> に対して使用すること。代わりに、行レベルの述語内で<code translate="no">chunks[section]</code> のようなサブフィールドパスに対してこれらの関数を使用してください。Milvus 3.0.6 以降では、スカラー<code translate="no">ARRAY</code> サブフィールドの<code translate="no">$[tags]</code> に対してもサポートされています。</p></li>
 <li><p><code translate="no">$[subfield] is null</code> Milvus 3.0.6 以前では、<code translate="no">$[subfield] is not null</code> を使用してください。</p></li>
 </ul>
 <ul>
-<li><p>配列サブフィールドへの添字指定（例：<code translate="no">$[tags][0]</code> ）や、<code translate="no">$[tags]</code> での<code translate="no">like</code> など。</p></li>
+<li><p>配列サブフィールドへの添え字（例：<code translate="no">$[tags][0]</code> ）や、<code translate="no">$[tags]</code> での<code translate="no">like</code> など。</p></li>
 <li><p>ジオメトリ/GIS 関数。</p></li>
 <li><p>timestamptz 式。</p></li>
 <li><p><code translate="no">random_sample(...)</code>。</p></li>
@@ -554,7 +554,7 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <li><p><code translate="no">$[subfield]</code> をJSONパス、配列コンテナ、またはベクトルフィールドの参照として使用しないでください。</p></li>
 <li><p><code translate="no">element_filter</code> や<code translate="no">MATCH_*</code> を、別の StructArray 演算子の内部にネストしないでください。</p></li>
 <li><p><code translate="no">MATCH_LEAST</code> 、<code translate="no">MATCH_MOST</code> 、および<code translate="no">MATCH_EXACT</code> には、名前付き<code translate="no">threshold=N</code> を使用してください。</p></li>
-<li><p>位置指定パスでは、サブフィールド名の前に要素の位置を記述してください。つまり、`<code translate="no">chunks[0][section]</code>` と記述し、`<code translate="no">chunks[section][0]</code>` とは記述しないでください。</p></li>
+<li><p>位置指定パスでは、サブフィールド名の前に要素の位置を記述してください。つまり、`<code translate="no">chunks[section][0]</code>` ではなく `<code translate="no">chunks[0][section]</code>` と記述します。</p></li>
 </ul>
 <ul>
 <li><code translate="no">IS NULL</code> および<code translate="no">IS NOT NULL</code> は、<code translate="no">chunks is null</code> のような StructArray フィールド全体に対してのみ使用してください。また、Milvus 3.0.6 以降では、<code translate="no">element_filter</code> または<code translate="no">MATCH_*</code> 内の<code translate="no">$[subfield]</code> に対しても使用できます。<code translate="no">chunks[section]</code> のようなサブフィールドパスでは使用しないでください。</li>

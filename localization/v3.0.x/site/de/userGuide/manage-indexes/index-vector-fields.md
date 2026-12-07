@@ -41,7 +41,7 @@ title: Indexierung von Vektorfeldern
         ></path>
       </svg>
     </button></h2><p>Mithilfe der in einer Indexdatei gespeicherten Metadaten organisiert Milvus Ihre Daten in einer speziellen Struktur und ermöglicht so den schnellen Abruf der angeforderten Informationen bei Suchvorgängen oder Abfragen.</p>
-<p>Milvus bietet verschiedene Indextypen und Metriken zum Sortieren von Feldwerten für effiziente Ähnlichkeitssuchen. Die folgende Tabelle listet die unterstützten Indextypen und Metriken für verschiedene Vektorfeldtypen auf. Derzeit unterstützt Milvus verschiedene Arten von Vektordaten, darunter Gleitkomma-Einbettungen (oft auch als Gleitkomma-Vektoren oder dichte Vektoren bezeichnet), binäre Einbettungen (auch als binäre Vektoren bekannt) und spärliche Einbettungen (auch als spärliche Vektoren bekannt). Weitere Informationen finden Sie unter <a href="/docs/de/index.md">„In-Memory-Index“</a> und <a href="/docs/de/metric.md">„Ähnlichkeitsmetriken</a>“.</p>
+<p>Milvus bietet verschiedene Indextypen und Metriken zum Sortieren von Feldwerten für effiziente Ähnlichkeitssuchen. Die folgende Tabelle listet die unterstützten Indextypen und Metriken für verschiedene Vektorfeldtypen auf. Derzeit unterstützt Milvus verschiedene Arten von Vektordaten, darunter Gleitkomma-Einbettungen (oft auch als Gleitkomma-Vektoren oder dichte Vektoren bezeichnet), binäre Einbettungen (auch als binäre Vektoren bezeichnet) und spärliche Einbettungen (auch als spärliche Vektoren bezeichnet). Weitere Informationen finden Sie unter <a href="/docs/de/index.md">„In-Memory-Index“</a> und <a href="/docs/de/metric.md">„Ähnlichkeitsmetriken</a>“.</p>
 <div class="filter">
  <a href="#floating">Gleitkomma-Einbettungen</a>
  <a href="#binary"> Binäre Einbettungen</a>
@@ -101,7 +101,7 @@ title: Indexierung von Vektorfeldern
 </tbody>
 </table>
 <div class="alert note">
-<p>Ab Milvus 2.5.4 wird „ <code translate="no">SPARSE_WAND</code> “ als veraltet markiert. Stattdessen wird empfohlen, „ <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> “ zu verwenden, um die Äquivalenz zu gewährleisten und gleichzeitig die Kompatibilität zu wahren. Weitere Informationen finden Sie unter <a href="/docs/de/sparse_vector.md#Set-index-params-for-vector-field">„Sparse Vector</a>“.</p>
+<p>Ab Milvus 2.5.4 wird „ <code translate="no">SPARSE_WAND</code> “ als veraltet eingestuft. Stattdessen wird empfohlen, „ <code translate="no">&quot;inverted_index_algo&quot;: &quot;DAAT_WAND&quot;</code> “ zu verwenden, um die Äquivalenz zu gewährleisten und gleichzeitig die Kompatibilität zu wahren. Weitere Informationen finden Sie unter <a href="/docs/de/sparse_vector.md#Set-Index-Parameters">„Sparse Vector</a>“.</p>
 </div>
 </div>
 <p>Es wird empfohlen, Indizes sowohl für Vektorfelder als auch für Skalarfelder zu erstellen, auf die häufig zugegriffen wird.</p>
@@ -123,9 +123,9 @@ title: Indexierung von Vektorfeldern
     </button></h2><p>Wie unter <a href="/docs/de/manage-collections.md">„Sammlungen verwalten“</a> erläutert, generiert Milvus beim Anlegen einer Sammlung automatisch einen Index und lädt diesen in den Arbeitsspeicher, sofern eine der folgenden Bedingungen in der Anforderung zum Anlegen der Sammlung angegeben ist:</p>
 <ul>
 <li><p>die Dimensionalität des Vektorfeldes und der Metriktyp oder</p></li>
-<li><p>das Schema und die Indexparameter.</p></li>
+<li><p>Das Schema und die Indexparameter.</p></li>
 </ul>
-<p>Der folgende Codeausschnitt nutzt den vorhandenen Code, um eine Verbindung zu einer Milvus-Instanz herzustellen und eine Sammlung anzulegen, ohne deren Indexparameter anzugeben. In diesem Fall verfügt die Sammlung über keinen Index und bleibt ungeladen.</p>
+<p>Der folgende Codeausschnitt nutzt den vorhandenen Code, um eine Verbindung zu einer Milvus-Instanz herzustellen und eine Sammlung zu erstellen, ohne deren Indexparameter anzugeben. In diesem Fall verfügt die Sammlung über keinen Index und bleibt ungeladen.</p>
 <div class="language-python">
 <p>Zur Vorbereitung der Indizierung verwenden Sie <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Client/MilvusClient.md"><code translate="no">MilvusClient</code></a> , um eine Verbindung zum Milvus-Server herzustellen, und richten Sie eine Sammlung mit <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a>, <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/CollectionSchema/add_field.md"><code translate="no">add_field()</code></a>, und <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a>.</p>
 </div>
@@ -331,7 +331,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">metric_type</code></td>
-      <td>Der Algorithmus, der zur Messung der Ähnlichkeit zwischen Vektoren verwendet wird. Mögliche Werte sind <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Diese Option ist nur verfügbar, wenn es sich bei dem angegebenen Feld um ein Vektorfeld handelt. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">„Von Milvus unterstützte Indizes</a>“.</td>
+      <td>Der Algorithmus, der zur Messung der Ähnlichkeit zwischen Vektoren verwendet wird. Mögliche Werte sind <strong>IP</strong>, <strong>L2</strong>, <strong>COSINE</strong>, <strong>JACCARD</strong>, <strong>HAMMING</strong>. Diese Option ist nur verfügbar, wenn es sich bei dem angegebenen Feld um ein Vektorfeld handelt. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/index.md#Indexes-supported-in-Milvus">„In Milvus unterstützte Indizes</a>“.</td>
     </tr>
     <tr>
       <td><code translate="no">index_type</code></td>
@@ -355,7 +355,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">sync</code></td>
-      <td>Steuert, wie der Index in Abhängigkeit von der Anfrage des Clients erstellt wird. Gültige Werte:<br><ul><li><code translate="no">True</code> (Standard): Der Client wartet, bis der Index vollständig erstellt ist, bevor er eine Antwort zurückgibt. Das bedeutet, dass Sie erst dann eine Antwort erhalten, wenn der Vorgang abgeschlossen ist.</li><li><code translate="no">False</code>: Der Client antwortet sofort nach Eingang der Anfrage, und der Index wird im Hintergrund erstellt. Um festzustellen, ob die Indexerstellung abgeschlossen ist, verwenden Sie die Methode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">`describe_index()`</a>.</li></ul></td>
+      <td>Steuert, wie der Index in Abhängigkeit von der Anfrage des Clients erstellt wird. Gültige Werte:<br><ul><li><code translate="no">True</code> (Standard): Der Client wartet, bis der Index vollständig erstellt ist, bevor er eine Antwort zurückgibt. Das bedeutet, dass Sie erst dann eine Antwort erhalten, wenn der Vorgang abgeschlossen ist.</li><li><code translate="no">False</code>: Der Client antwortet unmittelbar nach Eingang der Anfrage, während der Index im Hintergrund erstellt wird. Um festzustellen, ob die Indexerstellung abgeschlossen ist, verwenden Sie die Methode <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Management/describe_index.md">`describe_index()`</a>.</li></ul></td>
     </tr>
   </tbody>
 </table>
@@ -377,7 +377,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">indexType</code></td>
-      <td>Der Name des Algorithmus, der zum Anordnen der Daten in dem jeweiligen Feld verwendet wird. Informationen zu den verfügbaren Algorithmen finden Sie unter <a href="https://milvus.io/docs/index.md">„In-Memory-Index</a> “ und <a href="https://milvus.io/docs/disk_index.md">„On-Disk-Index</a>“.</td>
+      <td>Der Name des Algorithmus, der zur Anordnung der Daten in dem jeweiligen Feld verwendet wird. Informationen zu den verfügbaren Algorithmen finden Sie unter <a href="https://milvus.io/docs/index.md">„In-Memory-Index</a> “ und <a href="https://milvus.io/docs/disk_index.md">„On-Disk-Index</a>“.</td>
     </tr>
     <tr>
       <td><code translate="no">metricType</code></td>
@@ -385,7 +385,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
     </tr>
     <tr>
       <td><code translate="no">extraParams</code></td>
-      <td>Zusätzliche Indexparameter. Einzelheiten finden Sie unter <a href="https://milvus.io/docs/index.md">„In-Memory-Index</a> “ und <a href="https://milvus.io/docs/disk_index.md">„On-Disk-Index</a>“.</td>
+      <td>Zusätzliche Indexparameter. Weitere Informationen finden Sie unter <a href="https://milvus.io/docs/index.md">„In-Memory-Index</a> “ und <a href="https://milvus.io/docs/disk_index.md">„On-Disk-Index</a>“.</td>
     </tr>
   </tbody>
 </table>
@@ -427,7 +427,7 @@ res = <span class="hljs-keyword">await</span> client.<span class="hljs-title fun
 <p><strong>Hinweise</strong></p>
 <p>Derzeit können Sie für jedes Feld in einer Sammlung nur eine Indexdatei erstellen.</p>
 </div>
-<h2 id="Check-Index-Details" class="common-anchor-header">Indexdetails überprüfen<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
+<h2 id="Check-Index-Details" class="common-anchor-header">Indexdetails prüfen<button data-href="#Check-Index-Details" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

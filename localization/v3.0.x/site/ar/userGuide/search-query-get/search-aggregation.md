@@ -120,17 +120,20 @@ beta: Milvus 3.0.x
 <p><details></p>
 <p><summary>Set up the example collection</summary></p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient, SearchAggregation, TopHits
 
 client = MilvusClient(
-    uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
-    token=<span class="hljs-string">&quot;root:Milvus&quot;</span>,
+    uri=<span class="hljs-string">&quot;YOUR_CLUSTER_OR_PROJECT_ENDPOINT&quot;</span>,
+    token=<span class="hljs-string">&quot;YOUR_AUTHORIZED_TOKEN&quot;</span>,
 )
 
 collection_name = <span class="hljs-string">&quot;product_search_aggregation&quot;</span>
@@ -274,7 +277,22 @@ search_params = {
 <span class="hljs-keyword">import</span> io.milvus.v2.common.IndexParam;
 <span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.AddFieldReq;
 <span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.CreateCollectionReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.DropCollectionReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.HasCollectionReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.collection.request.LoadCollectionReq;
 <span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.InsertReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.SearchReq;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.AggDirection;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.MetricOps;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.MetricSpec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.OrderSpec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.SearchAggregation;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.SortSpec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.TopHitsSpec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.data.FloatVec;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.SearchResp;
+<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.response.aggregation.AggregationBucket;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
 <span class="hljs-keyword">import</span> java.util.Arrays;
 <span class="hljs-keyword">import</span> java.util.Collections;
 <span class="hljs-keyword">import</span> java.util.List;
@@ -282,6 +300,10 @@ search_params = {
 <span class="hljs-type">MilvusClientV2</span> <span class="hljs-variable">client</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClientV2</span>(ConnectConfig.builder()
         .uri(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>).token(<span class="hljs-string">&quot;root:Milvus&quot;</span>).build());
 <span class="hljs-type">String</span> <span class="hljs-variable">collectionName</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;product_search_aggregation&quot;</span>;
+
+<span class="hljs-keyword">if</span> (client.hasCollection(HasCollectionReq.builder().collectionName(collectionName).build())) {
+    client.dropCollection(DropCollectionReq.builder().collectionName(collectionName).build());
+}
 
 CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class="hljs-variable">schema</span> <span class="hljs-operator">=</span> CreateCollectionReq.CollectionSchema.builder().build();
 schema.addField(AddFieldReq.builder().fieldName(<span class="hljs-string">&quot;id&quot;</span>).dataType(DataType.Int64).isPrimaryKey(<span class="hljs-literal">true</span>).autoID(<span class="hljs-literal">false</span>).build());
@@ -299,41 +321,286 @@ client.createCollection(CreateCollectionReq.builder().collectionName(collectionN
                 .indexType(IndexParam.IndexType.AUTOINDEX).metricType(IndexParam.MetricType.COSINE).build()))
         .build());
 
-List&lt;JsonObject&gt; data = Arrays.asList(
-        product(<span class="hljs-number">1</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.12f</span>, <span class="hljs-number">0.42f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.66f</span>, <span class="hljs-number">0.31f</span>}, <span class="hljs-string">&quot;Runner A1&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-number">129.99</span>, <span class="hljs-number">4.7</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">2</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.10f</span>, <span class="hljs-number">0.39f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.61f</span>, <span class="hljs-number">0.29f</span>}, <span class="hljs-string">&quot;Trail A2&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-number">139.99</span>, <span class="hljs-number">4.6</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">3</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.14f</span>, <span class="hljs-number">0.44f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.68f</span>, <span class="hljs-number">0.33f</span>}, <span class="hljs-string">&quot;Runner B1&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;white&quot;</span>, <span class="hljs-number">159.99</span>, <span class="hljs-number">4.8</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">4</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.16f</span>, <span class="hljs-number">0.41f</span>, <span class="hljs-number">0.22f</span>, <span class="hljs-number">0.62f</span>, <span class="hljs-number">0.30f</span>}, <span class="hljs-string">&quot;Runner C1&quot;</span>, <span class="hljs-string">&quot;Brand C&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;red&quot;</span>, <span class="hljs-number">119.99</span>, <span class="hljs-number">4.4</span>, <span class="hljs-literal">false</span>),
-        product(<span class="hljs-number">5</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.48f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.59f</span>, <span class="hljs-number">0.15f</span>, <span class="hljs-number">0.71f</span>}, <span class="hljs-string">&quot;Jacket A1&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-number">99.99</span>, <span class="hljs-number">4.5</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">6</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.45f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.55f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.69f</span>}, <span class="hljs-string">&quot;Jacket B1&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-number">89.99</span>, <span class="hljs-number">4.3</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">7</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.09f</span>, <span class="hljs-number">0.38f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.60f</span>, <span class="hljs-number">0.27f</span>}, <span class="hljs-string">&quot;Runner A3&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-number">159.99</span>, <span class="hljs-number">4.8</span>, <span class="hljs-literal">true</span>),
-        product(<span class="hljs-number">8</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.13f</span>, <span class="hljs-number">0.43f</span>, <span class="hljs-number">0.21f</span>, <span class="hljs-number">0.65f</span>, <span class="hljs-number">0.32f</span>}, <span class="hljs-string">&quot;Runner A4&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-number">149.99</span>, <span class="hljs-number">4.9</span>, <span class="hljs-literal">true</span>));
+<span class="hljs-type">Gson</span> <span class="hljs-variable">gson</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Gson</span>();
+List&lt;JsonObject&gt; data = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row1</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row1.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">1L</span>);
+row1.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.12f</span>, <span class="hljs-number">0.42f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.66f</span>, <span class="hljs-number">0.31f</span>}));
+row1.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A1&quot;</span>);
+row1.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>);
+row1.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row1.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>);
+row1.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">129.99</span>);
+row1.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.7</span>);
+row1.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row1);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row2</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row2.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">2L</span>);
+row2.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.10f</span>, <span class="hljs-number">0.39f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.61f</span>, <span class="hljs-number">0.29f</span>}));
+row2.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Trail A2&quot;</span>);
+row2.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>);
+row2.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row2.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>);
+row2.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">139.99</span>);
+row2.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.6</span>);
+row2.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row2);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row3</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row3.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">3L</span>);
+row3.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.14f</span>, <span class="hljs-number">0.44f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.68f</span>, <span class="hljs-number">0.33f</span>}));
+row3.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner B1&quot;</span>);
+row3.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>);
+row3.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row3.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;white&quot;</span>);
+row3.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">159.99</span>);
+row3.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.8</span>);
+row3.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row3);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row4</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row4.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">4L</span>);
+row4.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.16f</span>, <span class="hljs-number">0.41f</span>, <span class="hljs-number">0.22f</span>, <span class="hljs-number">0.62f</span>, <span class="hljs-number">0.30f</span>}));
+row4.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner C1&quot;</span>);
+row4.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand C&quot;</span>);
+row4.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row4.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;red&quot;</span>);
+row4.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">119.99</span>);
+row4.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.4</span>);
+row4.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">false</span>);
+data.add(row4);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row5</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row5.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">5L</span>);
+row5.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.48f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.59f</span>, <span class="hljs-number">0.15f</span>, <span class="hljs-number">0.71f</span>}));
+row5.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Jacket A1&quot;</span>);
+row5.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>);
+row5.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>);
+row5.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>);
+row5.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">99.99</span>);
+row5.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.5</span>);
+row5.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row5);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row6</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row6.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">6L</span>);
+row6.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.45f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.55f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.69f</span>}));
+row6.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Jacket B1&quot;</span>);
+row6.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>);
+row6.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>);
+row6.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>);
+row6.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">89.99</span>);
+row6.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.3</span>);
+row6.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row6);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row7</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row7.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">7L</span>);
+row7.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.09f</span>, <span class="hljs-number">0.38f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.60f</span>, <span class="hljs-number">0.27f</span>}));
+row7.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A3&quot;</span>);
+row7.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>);
+row7.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row7.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>);
+row7.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">159.99</span>);
+row7.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.8</span>);
+row7.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row7);
+
+<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row8</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row8.addProperty(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">8L</span>);
+row8.add(<span class="hljs-string">&quot;embedding&quot;</span>, gson.toJsonTree(<span class="hljs-keyword">new</span> <span class="hljs-title class_">float</span>[]{<span class="hljs-number">0.13f</span>, <span class="hljs-number">0.43f</span>, <span class="hljs-number">0.21f</span>, <span class="hljs-number">0.65f</span>, <span class="hljs-number">0.32f</span>}));
+row8.addProperty(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A4&quot;</span>);
+row8.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>);
+row8.addProperty(<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>);
+row8.addProperty(<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>);
+row8.addProperty(<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">149.99</span>);
+row8.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.9</span>);
+row8.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>);
+data.add(row8);
 client.insert(InsertReq.builder().collectionName(collectionName).data(data).build());
+client.loadCollection(LoadCollectionReq.builder().collectionName(collectionName).build());
 
 List&lt;Float&gt; queryVector = Arrays.asList(<span class="hljs-number">0.11f</span>, <span class="hljs-number">0.40f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.64f</span>, <span class="hljs-number">0.30f</span>);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+    <span class="hljs-string">&quot;log&quot;</span>
 
-<span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> JsonObject <span class="hljs-title function_">product</span><span class="hljs-params">(<span class="hljs-type">long</span> id, <span class="hljs-type">float</span>[] embedding, String name, String brand,
-                                  String category, String color, <span class="hljs-type">double</span> price, <span class="hljs-type">double</span> rating,
-                                  <span class="hljs-type">boolean</span> inStock)</span> {
-    <span class="hljs-type">JsonObject</span> <span class="hljs-variable">row</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
-    row.addProperty(<span class="hljs-string">&quot;id&quot;</span>, id);
-    row.add(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Gson</span>().toJsonTree(embedding));
-    row.addProperty(<span class="hljs-string">&quot;name&quot;</span>, name);
-    row.addProperty(<span class="hljs-string">&quot;brand&quot;</span>, brand);
-    row.addProperty(<span class="hljs-string">&quot;category&quot;</span>, category);
-    row.addProperty(<span class="hljs-string">&quot;color&quot;</span>, color);
-    row.addProperty(<span class="hljs-string">&quot;price&quot;</span>, price);
-    row.addProperty(<span class="hljs-string">&quot;rating&quot;</span>, rating);
-    row.addProperty(<span class="hljs-string">&quot;in_stock&quot;</span>, inStock);
-    <span class="hljs-keyword">return</span> row;
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
+)
+
+client, err := milvusclient.New(context.Background(), &amp;milvusclient.ClientConfig{
+    Address: <span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    APIKey:  <span class="hljs-string">&quot;root:Milvus&quot;</span>,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+<span class="hljs-keyword">defer</span> client.Close(context.Background())
+
+collectionName := <span class="hljs-string">&quot;product_search_aggregation&quot;</span>
+client.DropCollection(context.Background(), milvusclient.NewDropCollectionOption(collectionName))
+
+schema := entity.NewSchema()
+schema.WithField(entity.NewField().WithName(<span class="hljs-string">&quot;id&quot;</span>).WithDataType(entity.FieldTypeInt64).WithIsPrimaryKey(<span class="hljs-literal">true</span>).
+    WithIsAutoID(<span class="hljs-literal">false</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;embedding&quot;</span>).WithDataType(entity.FieldTypeFloatVector).WithDim(<span class="hljs-number">5</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;name&quot;</span>).WithDataType(entity.FieldTypeVarChar).WithMaxLength(<span class="hljs-number">200</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;brand&quot;</span>).WithDataType(entity.FieldTypeVarChar).WithMaxLength(<span class="hljs-number">100</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;category&quot;</span>).WithDataType(entity.FieldTypeVarChar).WithMaxLength(<span class="hljs-number">100</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;color&quot;</span>).WithDataType(entity.FieldTypeVarChar).WithMaxLength(<span class="hljs-number">50</span>),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;price&quot;</span>).WithDataType(entity.FieldTypeDouble),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;rating&quot;</span>).WithDataType(entity.FieldTypeDouble),
+).WithField(entity.NewField().WithName(<span class="hljs-string">&quot;in_stock&quot;</span>).WithDataType(entity.FieldTypeBool),
+)
+
+indexOpt := milvusclient.NewCreateIndexOption(collectionName, <span class="hljs-string">&quot;embedding&quot;</span>, index.NewAutoIndex(entity.COSINE))
+
+err = client.CreateCollection(context.Background(), milvusclient.NewCreateCollectionOption(collectionName, schema).
+    WithIndexOptions(indexOpt))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+
+rows := []any{
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">1</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.12</span>, <span class="hljs-number">0.42</span>, <span class="hljs-number">0.18</span>, <span class="hljs-number">0.66</span>, <span class="hljs-number">0.31</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">129.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.7</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">2</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.10</span>, <span class="hljs-number">0.39</span>, <span class="hljs-number">0.20</span>, <span class="hljs-number">0.61</span>, <span class="hljs-number">0.29</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Trail A2&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">139.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.6</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">3</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.14</span>, <span class="hljs-number">0.44</span>, <span class="hljs-number">0.19</span>, <span class="hljs-number">0.68</span>, <span class="hljs-number">0.33</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner B1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;white&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">159.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.8</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">4</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.16</span>, <span class="hljs-number">0.41</span>, <span class="hljs-number">0.22</span>, <span class="hljs-number">0.62</span>, <span class="hljs-number">0.30</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner C1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand C&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;red&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">119.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.4</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">false</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">5</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.48</span>, <span class="hljs-number">0.20</span>, <span class="hljs-number">0.59</span>, <span class="hljs-number">0.15</span>, <span class="hljs-number">0.71</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Jacket A1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">99.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.5</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">6</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.45</span>, <span class="hljs-number">0.18</span>, <span class="hljs-number">0.55</span>, <span class="hljs-number">0.17</span>, <span class="hljs-number">0.69</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Jacket B1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">89.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.3</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">7</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.09</span>, <span class="hljs-number">0.38</span>, <span class="hljs-number">0.17</span>, <span class="hljs-number">0.60</span>, <span class="hljs-number">0.27</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A3&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">159.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.8</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+    <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-type">int64</span>(<span class="hljs-number">8</span>), <span class="hljs-string">&quot;embedding&quot;</span>: []<span class="hljs-type">float32</span>{<span class="hljs-number">0.13</span>, <span class="hljs-number">0.43</span>, <span class="hljs-number">0.21</span>, <span class="hljs-number">0.65</span>, <span class="hljs-number">0.32</span>}, <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A4&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">149.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.9</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>},
+}
+_, err = client.Insert(context.Background(), milvusclient.NewRowBasedInsertOption(collectionName, rows...))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+
+_, err = client.LoadCollection(context.Background(), milvusclient.NewLoadCollectionOption(collectionName))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+
+queryVector := []<span class="hljs-type">float32</span>{<span class="hljs-number">0.11</span>, <span class="hljs-number">0.40</span>, <span class="hljs-number">0.19</span>, <span class="hljs-number">0.64</span>, <span class="hljs-number">0.30</span>}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::error::<span class="hljs-type">Result</span>;
+<span class="hljs-keyword">use</span> milvus::v2::prelude::*;
+<span class="hljs-keyword">use</span> serde_json::json;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">config</span> = ConnectConfig::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">uri</span>(<span class="hljs-string">&quot;http://localhost:19530&quot;</span>).<span class="hljs-title function_ invoke__">token</span>(<span class="hljs-string">&quot;root:Milvus&quot;</span>);
+<span class="hljs-keyword">let</span> <span class="hljs-variable">client</span> = ClientV2::<span class="hljs-title function_ invoke__">new</span>(&amp;config).<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">collection_name</span> = <span class="hljs-string">&quot;product_search_aggregation&quot;</span>;
+client.<span class="hljs-title function_ invoke__">drop_collection</span>(
+    DropCollectionRequest::<span class="hljs-title function_ invoke__">builder</span>().<span class="hljs-title function_ invoke__">collection_name</span>(collection_name).<span class="hljs-title function_ invoke__">build</span>()?,
+).<span class="hljs-keyword">await</span>.<span class="hljs-title function_ invoke__">ok</span>();
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">schema</span> = CollectionSchema::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;id&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Int64).<span class="hljs-title function_ invoke__">primary_key</span>(<span class="hljs-literal">true</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;embedding&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::FloatVector).<span class="hljs-title function_ invoke__">dimension</span>(<span class="hljs-number">5</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;name&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar).<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">200</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;brand&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar).<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">100</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;category&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar).<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">100</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;color&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::VarChar).<span class="hljs-title function_ invoke__">max_length</span>(<span class="hljs-number">50</span>))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;price&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Double))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;rating&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Double))
+    .<span class="hljs-title function_ invoke__">add_field</span>(FieldSchema::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;in_stock&quot;</span>).<span class="hljs-title function_ invoke__">data_type</span>(DataType::Bool));
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">index_param</span> = IndexParam::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;embedding&quot;</span>)
+    .<span class="hljs-title function_ invoke__">index_type</span>(IndexType::AutoIndex)
+    .<span class="hljs-title function_ invoke__">metric_type</span>(MetricType::Cosine);
+
+client.<span class="hljs-title function_ invoke__">create_collection</span>(
+    CreateCollectionRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+        .<span class="hljs-title function_ invoke__">schema</span>(schema)
+        .<span class="hljs-title function_ invoke__">index_param</span>(index_param)
+        .<span class="hljs-title function_ invoke__">build</span>()?,
+).<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">rows</span> = <span class="hljs-built_in">vec!</span>[
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.12</span>, <span class="hljs-number">0.42</span>, <span class="hljs-number">0.18</span>, <span class="hljs-number">0.66</span>, <span class="hljs-number">0.31</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">129.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.7</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.10</span>, <span class="hljs-number">0.39</span>, <span class="hljs-number">0.20</span>, <span class="hljs-number">0.61</span>, <span class="hljs-number">0.29</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Trail A2&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">139.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.6</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">3</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.14</span>, <span class="hljs-number">0.44</span>, <span class="hljs-number">0.19</span>, <span class="hljs-number">0.68</span>, <span class="hljs-number">0.33</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner B1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;white&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">159.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.8</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">4</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.16</span>, <span class="hljs-number">0.41</span>, <span class="hljs-number">0.22</span>, <span class="hljs-number">0.62</span>, <span class="hljs-number">0.30</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner C1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand C&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;red&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">119.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.4</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">false</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">5</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.48</span>, <span class="hljs-number">0.20</span>, <span class="hljs-number">0.59</span>, <span class="hljs-number">0.15</span>, <span class="hljs-number">0.71</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Jacket A1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">99.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.5</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">6</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.45</span>, <span class="hljs-number">0.18</span>, <span class="hljs-number">0.55</span>, <span class="hljs-number">0.17</span>, <span class="hljs-number">0.69</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Jacket B1&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand B&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;jackets&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;blue&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">89.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.3</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">7</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.09</span>, <span class="hljs-number">0.38</span>, <span class="hljs-number">0.17</span>, <span class="hljs-number">0.60</span>, <span class="hljs-number">0.27</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A3&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">159.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.8</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+    json!({<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">8</span>, <span class="hljs-string">&quot;embedding&quot;</span>: [<span class="hljs-number">0.13</span>, <span class="hljs-number">0.43</span>, <span class="hljs-number">0.21</span>, <span class="hljs-number">0.65</span>, <span class="hljs-number">0.32</span>], <span class="hljs-string">&quot;name&quot;</span>: <span class="hljs-string">&quot;Runner A4&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>: <span class="hljs-string">&quot;Brand A&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>: <span class="hljs-string">&quot;running_shoes&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>: <span class="hljs-string">&quot;black&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>: <span class="hljs-number">149.99</span>, <span class="hljs-string">&quot;rating&quot;</span>: <span class="hljs-number">4.9</span>, <span class="hljs-string">&quot;in_stock&quot;</span>: <span class="hljs-literal">true</span>}),
+];
+client.<span class="hljs-title function_ invoke__">insert</span>(
+    InsertRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">collection_name</span>(collection_name)
+        .<span class="hljs-title function_ invoke__">rows</span>(rows)
+        .<span class="hljs-title function_ invoke__">build</span>()?,
+).<span class="hljs-keyword">await</span>?;
+
+client.<span class="hljs-title function_ invoke__">load_collection</span>(
+    LoadCollectionRequest::<span class="hljs-title function_ invoke__">builder</span>().<span class="hljs-title function_ invoke__">collection_name</span>(collection_name).<span class="hljs-title function_ invoke__">build</span>()?,
+).<span class="hljs-keyword">await</span>?;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;memory&gt;</span></span>
+
+<span class="hljs-keyword">auto</span> client = milvus::MilvusClientV2::<span class="hljs-built_in">Create</span>();
+milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, <span class="hljs-string">&quot;root:Milvus&quot;</span>};
+<span class="hljs-keyword">auto</span> status = client-&gt;<span class="hljs-built_in">Connect</span>(connect_param);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+milvus::CollectionSchemaPtr schema = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::CollectionSchema&gt;();
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;id&quot;</span>, milvus::DataType::INT64).<span class="hljs-built_in">WithPrimaryKey</span>(<span class="hljs-literal">true</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;embedding&quot;</span>, milvus::DataType::FLOAT_VECTOR).<span class="hljs-built_in">WithDimension</span>(<span class="hljs-number">5</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;name&quot;</span>, milvus::DataType::VARCHAR).<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">200</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;brand&quot;</span>, milvus::DataType::VARCHAR).<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">100</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;category&quot;</span>, milvus::DataType::VARCHAR).<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">100</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;color&quot;</span>, milvus::DataType::VARCHAR).<span class="hljs-built_in">WithMaxLength</span>(<span class="hljs-number">50</span>));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;price&quot;</span>, milvus::DataType::DOUBLE));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;rating&quot;</span>, milvus::DataType::DOUBLE));
+schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-built_in">FieldSchema</span>(<span class="hljs-string">&quot;in_stock&quot;</span>, milvus::DataType::BOOL));
+<span class="hljs-function">milvus::IndexDesc <span class="hljs-title">index</span><span class="hljs-params">(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-string">&quot;&quot;</span>, milvus::IndexType::AUTOINDEX, milvus::MetricType::COSINE)</span></span>;
+
+status = client-&gt;<span class="hljs-built_in">CreateCollection</span>(milvus::<span class="hljs-built_in">CreateCollectionRequest</span>()
+                                      .<span class="hljs-built_in">WithCollectionName</span>(<span class="hljs-string">&quot;product_search_aggregation&quot;</span>)
+                                      .<span class="hljs-built_in">WithCollectionSchema</span>(schema)
+                                      .<span class="hljs-built_in">WithIndexes</span>({std::<span class="hljs-built_in">move</span>(index)}));
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+milvus::EntityRows rows;
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">1</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.12f</span>, <span class="hljs-number">0.42f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.66f</span>, <span class="hljs-number">0.31f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A1&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">129.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.7</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">2</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.10f</span>, <span class="hljs-number">0.39f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.61f</span>, <span class="hljs-number">0.29f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Trail A2&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">139.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.6</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">3</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.14f</span>, <span class="hljs-number">0.44f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.68f</span>, <span class="hljs-number">0.33f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner B1&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;white&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">159.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.8</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">4</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.16f</span>, <span class="hljs-number">0.41f</span>, <span class="hljs-number">0.22f</span>, <span class="hljs-number">0.62f</span>, <span class="hljs-number">0.30f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner C1&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand C&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;red&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">119.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.4</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">false</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">5</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.48f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.59f</span>, <span class="hljs-number">0.15f</span>, <span class="hljs-number">0.71f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Jacket A1&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">99.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.5</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">6</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.45f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.55f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.69f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Jacket B1&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand B&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;jackets&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;blue&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">89.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.3</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">7</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.09f</span>, <span class="hljs-number">0.38f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.60f</span>, <span class="hljs-number">0.27f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A3&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">159.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.8</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+rows.<span class="hljs-built_in">emplace_back</span>(milvus::EntityRow{{<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">8</span>}, {<span class="hljs-string">&quot;embedding&quot;</span>, std::vector&lt;<span class="hljs-type">float</span>&gt;{<span class="hljs-number">0.13f</span>, <span class="hljs-number">0.43f</span>, <span class="hljs-number">0.21f</span>, <span class="hljs-number">0.65f</span>, <span class="hljs-number">0.32f</span>}}, {<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;Runner A4&quot;</span>}, {<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;Brand A&quot;</span>}, {<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;running_shoes&quot;</span>}, {<span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;black&quot;</span>}, {<span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-number">149.99</span>}, {<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-number">4.9</span>}, {<span class="hljs-string">&quot;in_stock&quot;</span>, <span class="hljs-literal">true</span>}});
+milvus::InsertResponse insert_resp;
+status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span class="hljs-built_in">InsertRequest</span>().<span class="hljs-built_in">WithCollectionName</span>(<span class="hljs-string">&quot;product_search_aggregation&quot;</span>).<span class="hljs-built_in">WithRowsData</span>(std::<span class="hljs-built_in">move</span>(rows)), insert_resp);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+
+status = client-&gt;<span class="hljs-built_in">LoadCollection</span>(milvus::<span class="hljs-built_in">LoadCollectionRequest</span>().<span class="hljs-built_in">WithCollectionName</span>(<span class="hljs-string">&quot;product_search_aggregation&quot;</span>));
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> { <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">MilvusClient</span> } = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;@zilliz/milvus2-sdk-node&#x27;</span>);
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">DataType</span>, <span class="hljs-title class_">MilvusClient</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@zilliz/milvus2-sdk-node&#x27;</span>;
 
 <span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">MilvusClient</span>({
-  <span class="hljs-attr">address</span>: <span class="hljs-string">&#x27;http://localhost:19530&#x27;</span>, <span class="hljs-attr">username</span>: <span class="hljs-string">&#x27;root&#x27;</span>, <span class="hljs-attr">password</span>: <span class="hljs-string">&#x27;Milvus&#x27;</span>,
+  <span class="hljs-attr">address</span>: <span class="hljs-string">&#x27;http://localhost:19530&#x27;</span>, <span class="hljs-attr">token</span>: <span class="hljs-string">&#x27;root:Milvus&#x27;</span>,
 });
 <span class="hljs-keyword">const</span> collectionName = <span class="hljs-string">&#x27;product_search_aggregation&#x27;</span>;
 
@@ -373,6 +640,65 @@ List&lt;Float&gt; queryVector = Arrays.asList(<span class="hljs-number">0.11f</s
 <span class="hljs-keyword">const</span> queryVector = [<span class="hljs-number">0.11</span>, <span class="hljs-number">0.40</span>, <span class="hljs-number">0.19</span>, <span class="hljs-number">0.64</span>, <span class="hljs-number">0.30</span>];
 <span class="hljs-keyword">const</span> searchParams = { <span class="hljs-attr">metric_type</span>: <span class="hljs-string">&#x27;COSINE&#x27;</span>, <span class="hljs-attr">params</span>: {} };
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Collection;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Dml;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Dql;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Index;
+<span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
+<span class="hljs-keyword">using</span> System.Collections.Generic;
+<span class="hljs-keyword">using</span> System.Linq;
+
+<span class="hljs-keyword">var</span> client = <span class="hljs-keyword">new</span> MilvusClientV2(<span class="hljs-keyword">new</span> ConnectConfig
+{
+    Uri = <span class="hljs-string">&quot;YOUR_CLUSTER_OR_PROJECT_ENDPOINT&quot;</span>,
+    Username = <span class="hljs-string">&quot;YOUR_AUTHORIZED_TOKEN&quot;</span>
+});
+
+<span class="hljs-built_in">string</span> collectionName = <span class="hljs-string">&quot;product_search_aggregation&quot;</span>;
+
+<span class="hljs-keyword">if</span> ((<span class="hljs-keyword">await</span> client.HasCollectionAsync(<span class="hljs-keyword">new</span> HasCollectionReq { CollectionName = collectionName })).Has)
+{
+    <span class="hljs-keyword">await</span> client.DropCollectionAsync(<span class="hljs-keyword">new</span> DropCollectionReq { CollectionName = collectionName });
+}
+
+<span class="hljs-keyword">var</span> schema = <span class="hljs-keyword">new</span> CollectionSchema { Name = collectionName };
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;id&quot;</span>, DataType.Int64, isPrimaryKey: <span class="hljs-literal">true</span>));
+schema.Fields.Add(FieldSchema.CreateFloatVector(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-number">5</span>));
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;name&quot;</span>, DataType.VarChar) { MaxLength = <span class="hljs-number">200</span> });
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;brand&quot;</span>, DataType.VarChar) { MaxLength = <span class="hljs-number">100</span> });
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;category&quot;</span>, DataType.VarChar) { MaxLength = <span class="hljs-number">100</span> });
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;color&quot;</span>, DataType.VarChar) { MaxLength = <span class="hljs-number">50</span> });
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;price&quot;</span>, DataType.Double));
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;rating&quot;</span>, DataType.Double));
+schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class="hljs-string">&quot;in_stock&quot;</span>, DataType.Bool));
+
+<span class="hljs-keyword">await</span> client.CreateCollectionAsync(<span class="hljs-keyword">new</span> CreateCollectionReq
+{
+    CollectionName = collectionName,
+    Schema = schema,
+    Indexes = [ <span class="hljs-keyword">new</span> IndexParam(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-literal">null</span>, IndexType.AutoIndex, MetricType.Cosine) ],
+    <span class="hljs-comment">// Make preceding writes visible to searches from this client.</span>
+    ConsistencyLevel = ConsistencyLevel.Session
+});
+
+<span class="hljs-keyword">var</span> rows = <span class="hljs-keyword">new</span> List&lt;IDictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt;&gt;
+{
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">1L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.12f</span>, <span class="hljs-number">0.42f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.66f</span>, <span class="hljs-number">0.31f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Runner A1&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand A&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;black&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">129.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.7</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">2L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.10f</span>, <span class="hljs-number">0.39f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.61f</span>, <span class="hljs-number">0.29f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Trail A2&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand A&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;blue&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">139.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.6</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">3L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.14f</span>, <span class="hljs-number">0.44f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.68f</span>, <span class="hljs-number">0.33f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Runner B1&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand B&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;white&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">159.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.8</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">4L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.16f</span>, <span class="hljs-number">0.41f</span>, <span class="hljs-number">0.22f</span>, <span class="hljs-number">0.62f</span>, <span class="hljs-number">0.30f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Runner C1&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand C&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;red&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">119.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.4</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">false</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">5L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.48f</span>, <span class="hljs-number">0.20f</span>, <span class="hljs-number">0.59f</span>, <span class="hljs-number">0.15f</span>, <span class="hljs-number">0.71f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Jacket A1&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand A&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;jackets&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;black&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">99.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.5</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">6L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.45f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.55f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.69f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Jacket B1&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand B&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;jackets&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;blue&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">89.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.3</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">7L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.09f</span>, <span class="hljs-number">0.38f</span>, <span class="hljs-number">0.17f</span>, <span class="hljs-number">0.60f</span>, <span class="hljs-number">0.27f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Runner A3&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand A&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;black&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">159.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.8</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+    <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt; { [<span class="hljs-string">&quot;id&quot;</span>] = <span class="hljs-number">8L</span>, [<span class="hljs-string">&quot;embedding&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.13f</span>, <span class="hljs-number">0.43f</span>, <span class="hljs-number">0.21f</span>, <span class="hljs-number">0.65f</span>, <span class="hljs-number">0.32f</span> }, [<span class="hljs-string">&quot;name&quot;</span>] = <span class="hljs-string">&quot;Runner A4&quot;</span>, [<span class="hljs-string">&quot;brand&quot;</span>] = <span class="hljs-string">&quot;Brand A&quot;</span>, [<span class="hljs-string">&quot;category&quot;</span>] = <span class="hljs-string">&quot;running_shoes&quot;</span>, [<span class="hljs-string">&quot;color&quot;</span>] = <span class="hljs-string">&quot;black&quot;</span>, [<span class="hljs-string">&quot;price&quot;</span>] = <span class="hljs-number">149.99</span>, [<span class="hljs-string">&quot;rating&quot;</span>] = <span class="hljs-number">4.9</span>, [<span class="hljs-string">&quot;in_stock&quot;</span>] = <span class="hljs-literal">true</span> },
+};
+
+<span class="hljs-keyword">await</span> client.InsertAsync(<span class="hljs-keyword">new</span> InsertReq { CollectionName = collectionName, RowsData = rows });
+<span class="hljs-keyword">await</span> client.LoadCollectionAsync(<span class="hljs-keyword">new</span> LoadCollectionReq { CollectionName = collectionName });
+
+<span class="hljs-built_in">float</span>[] queryVector = <span class="hljs-keyword">new</span>[] { <span class="hljs-number">0.11f</span>, <span class="hljs-number">0.40f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.64f</span>, <span class="hljs-number">0.30f</span> };
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 <span class="hljs-built_in">export</span> COLLECTION_NAME=<span class="hljs-string">&quot;product_search_aggregation&quot;</span>
@@ -411,11 +737,14 @@ curl --request POST --url <span class="hljs-string">&quot;<span class="hljs-vari
 <p>If your goal is only to improve result diversity by returning one or more entities per field value, use <a href="/docs/ar/grouping-search.md">Grouping Search</a> instead.</p>
 <p>The following configuration creates up to three brand buckets, calculates metrics for each bucket, and sorts the buckets by average price:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">aggregation = SearchAggregation(
 <span class="highlighted-comment-line">    <span class="hljs-comment"># Form one bucket for each distinct brand value.</span></span>
@@ -436,16 +765,7 @@ curl --request POST --url <span class="hljs-string">&quot;<span class="hljs-vari
 <span class="highlighted-comment-line">    ],</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.AggDirection;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.MetricOps;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.MetricSpec;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.OrderSpec;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.SearchAggregation;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.SortSpec;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.aggregation.TopHitsSpec;
-<span class="hljs-keyword">import</span> java.util.Collections;
-
-<span class="hljs-type">SearchAggregation</span> <span class="hljs-variable">aggregation</span> <span class="hljs-operator">=</span> SearchAggregation.builder()
+<pre><code translate="no" class="language-java"><span class="hljs-type">SearchAggregation</span> <span class="hljs-variable">aggregation</span> <span class="hljs-operator">=</span> SearchAggregation.builder()
         .fields(Collections.singletonList(<span class="hljs-string">&quot;brand&quot;</span>))
         .size(<span class="hljs-number">3</span>)
         .addMetric(<span class="hljs-string">&quot;product_count&quot;</span>, MetricSpec.builder().op(MetricOps.COUNT).fieldName(<span class="hljs-string">&quot;*&quot;</span>).build())
@@ -455,7 +775,34 @@ curl --request POST --url <span class="hljs-string">&quot;<span class="hljs-vari
         .addOrder(OrderSpec.builder().key(<span class="hljs-string">&quot;_key&quot;</span>).direction(AggDirection.ASC).build())
         .build();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">aggregation := milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;brand&quot;</span>}, <span class="hljs-number">3</span>).
+    WithMetric(<span class="hljs-string">&quot;product_count&quot;</span>, <span class="hljs-string">&quot;count&quot;</span>, <span class="hljs-string">&quot;*&quot;</span>).
+    WithMetric(<span class="hljs-string">&quot;avg_price&quot;</span>, <span class="hljs-string">&quot;avg&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>).
+    WithMetric(<span class="hljs-string">&quot;min_price&quot;</span>, <span class="hljs-string">&quot;min&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>).
+    WithOrder(<span class="hljs-string">&quot;avg_price&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>).
+    WithOrder(<span class="hljs-string">&quot;_key&quot;</span>, <span class="hljs-string">&quot;asc&quot;</span>)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">aggregation</span> = SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;brand&quot;</span>])
+    .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">3</span>)
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;product_count&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Count).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;*&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;avg_price&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Avg).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;price&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;min_price&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Min).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;price&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_order</span>(OrderSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">key</span>(<span class="hljs-string">&quot;avg_price&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc))
+    .<span class="hljs-title function_ invoke__">add_order</span>(OrderSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">key</span>(<span class="hljs-string">&quot;_key&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Asc));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::SearchAggregationPtr aggregation = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+aggregation-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;brand&quot;</span>}).
+    <span class="hljs-built_in">WithSize</span>(<span class="hljs-number">3</span>).
+    <span class="hljs-built_in">WithMetrics</span>({
+        {<span class="hljs-string">&quot;product_count&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::COUNT, <span class="hljs-string">&quot;*&quot;</span>)},
+        {<span class="hljs-string">&quot;avg_price&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::AVG, <span class="hljs-string">&quot;price&quot;</span>)},
+        {<span class="hljs-string">&quot;min_price&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::MIN, <span class="hljs-string">&quot;price&quot;</span>)},
+    }).
+    <span class="hljs-built_in">WithOrders</span>({
+        milvus::<span class="hljs-built_in">AggregationOrder</span>(<span class="hljs-string">&quot;avg_price&quot;</span>, milvus::AggregationDirection::DESC),
+        milvus::<span class="hljs-built_in">AggregationOrder</span>(<span class="hljs-string">&quot;_key&quot;</span>, milvus::AggregationDirection::ASC),
+    });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> aggregation = {
   <span class="hljs-attr">fields</span>: [<span class="hljs-string">&#x27;brand&#x27;</span>],
@@ -469,6 +816,26 @@ curl --request POST --url <span class="hljs-string">&quot;<span class="hljs-vari
     { <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;avg_price&#x27;</span>, <span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;desc&#x27;</span> },
     { <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;_key&#x27;</span>, <span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;asc&#x27;</span> },
   ],
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Form one bucket for each distinct brand value.</span>
+<span class="hljs-keyword">var</span> aggregation = <span class="hljs-keyword">new</span> SearchAggregation
+{
+    Fields = { <span class="hljs-string">&quot;brand&quot;</span> },   <span class="hljs-comment">// Group by brand</span>
+    Size = <span class="hljs-number">3</span>,               <span class="hljs-comment">// Return up to three buckets at this aggregation level</span>
+    Metrics =
+    {
+        [<span class="hljs-string">&quot;product_count&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Count, FieldName = <span class="hljs-string">&quot;*&quot;</span> },
+        [<span class="hljs-string">&quot;avg_price&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Avg, FieldName = <span class="hljs-string">&quot;price&quot;</span> },
+        [<span class="hljs-string">&quot;min_price&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Min, FieldName = <span class="hljs-string">&quot;price&quot;</span> }
+    },
+    Order =
+    {
+        <span class="hljs-comment">// Sort buckets by average price, highest first</span>
+        <span class="hljs-keyword">new</span> AggregationOrder { Key = <span class="hljs-string">&quot;avg_price&quot;</span>, Direction = AggregationDirection.Desc },
+        <span class="hljs-comment">// If average prices are equal, sort by bucket key in ascending order</span>
+        <span class="hljs-keyword">new</span> AggregationOrder { Key = <span class="hljs-string">&quot;_key&quot;</span>, Direction = AggregationDirection.Asc }
+    }
 };
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">payload=<span class="hljs-string">&#x27;{
@@ -486,11 +853,14 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
 <button class="copy-code-btn"></button></code></pre>
 <p>Pass the object to the <code translate="no">search_aggregation</code> parameter of <code translate="no">MilvusClient.search()</code>:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">result = client.search(
     collection_name=collection_name,
@@ -508,6 +878,12 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
     ],
 <span class="highlighted-wrapper-line">    search_aggregation=aggregation,</span>
 )
+<span class="hljs-keyword">for</span> bucket <span class="hljs-keyword">in</span> result.agg_buckets[<span class="hljs-number">0</span>]:
+    <span class="hljs-built_in">print</span>(bucket)
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># AggregationBucket(key=[{&#x27;field_name&#x27;: &#x27;brand&#x27;, &#x27;field_id&#x27;: 103, &#x27;value&#x27;: &#x27;Brand B&#x27;}], count=1, metrics={&#x27;min_price&#x27;: 159.99, &#x27;product_count&#x27;: 1, &#x27;avg_price&#x27;: 159.99}, hits=0, sub_groups=0)</span>
+<span class="hljs-comment"># AggregationBucket(key=[{&#x27;field_name&#x27;: &#x27;brand&#x27;, &#x27;field_id&#x27;: 103, &#x27;value&#x27;: &#x27;Brand A&#x27;}], count=1, metrics={&#x27;min_price&#x27;: 129.99, &#x27;product_count&#x27;: 1, &#x27;avg_price&#x27;: 129.99}, hits=0, sub_groups=0)</span>
+<span class="hljs-comment"># AggregationBucket(key=[{&#x27;field_name&#x27;: &#x27;brand&#x27;, &#x27;field_id&#x27;: 103, &#x27;value&#x27;: &#x27;Brand C&#x27;}], count=1, metrics={&#x27;min_price&#x27;: 119.99, &#x27;product_count&#x27;: 1, &#x27;avg_price&#x27;: 119.99}, hits=0, sub_groups=0)</span>
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-type">SearchResp</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> client.search(SearchReq.builder()
         .collectionName(collectionName)
@@ -520,8 +896,71 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
         .build());
 
 List&lt;AggregationBucket&gt; buckets = result.getAggregationBuckets().get(<span class="hljs-number">0</span>);
+<span class="hljs-keyword">for</span> (AggregationBucket bucket : buckets) {
+    System.out.println(bucket);
+}
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// AggregationBucket{key=[KeyEntry{fieldId=103, fieldName=&#x27;brand&#x27;, value=Brand B}], count=1, metrics={min_price=159.99, product_count=1, avg_price=159.99}, hits=[], subGroups=[]}</span>
+<span class="hljs-comment">// AggregationBucket{key=[KeyEntry{fieldId=103, fieldName=&#x27;brand&#x27;, value=Brand A}], count=1, metrics={min_price=129.99, product_count=1, avg_price=129.99}, hits=[], subGroups=[]}</span>
+<span class="hljs-comment">// AggregationBucket{key=[KeyEntry{fieldId=103, fieldName=&#x27;brand&#x27;, value=Brand C}], count=1, metrics={min_price=119.99, product_count=1, avg_price=119.99}, hits=[], subGroups=[]}</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">resultSets, err := client.Search(context.Background(), milvusclient.NewSearchOption(
+    collectionName,
+    <span class="hljs-number">10</span>,
+    []entity.Vector{entity.FloatVector(queryVector)},
+).WithANNSField(<span class="hljs-string">&quot;embedding&quot;</span>).
+    WithSearchParam(<span class="hljs-string">&quot;metric_type&quot;</span>, <span class="hljs-string">&quot;COSINE&quot;</span>).
+    WithOutputFields(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;in_stock&quot;</span>).
+    WithSearchAggregation(aggregation))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    log.Fatal(err)
+}
+
+buckets := resultSets[<span class="hljs-number">0</span>].AggregationBuckets
+<span class="hljs-keyword">for</span> _, bucket := <span class="hljs-keyword">range</span> buckets {
+    fmt.Println(bucket)
+}
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// {[{brand 103 Brand B}] 1 map[avg_price:159.99 min_price:159.99 product_count:1] [] []}</span>
+<span class="hljs-comment">// {[{brand 103 Brand A}] 1 map[avg_price:129.99 min_price:129.99 product_count:1] [] []}</span>
+<span class="hljs-comment">// {[{brand 103 Brand C}] 1 map[avg_price:119.99 min_price:119.99 product_count:1] [] []}</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">result</span> = client.<span class="hljs-title function_ invoke__">search</span>(
+    SearchRequest::<span class="hljs-title function_ invoke__">builder</span>()
+        .<span class="hljs-title function_ invoke__">collection_name</span>(<span class="hljs-string">&quot;product_search_aggregation&quot;</span>)
+        .<span class="hljs-title function_ invoke__">vector_field</span>(<span class="hljs-string">&quot;embedding&quot;</span>)
+        .<span class="hljs-title function_ invoke__">vectors</span>(SearchVectors::<span class="hljs-title function_ invoke__">Float</span>(<span class="hljs-built_in">vec!</span>[<span class="hljs-built_in">vec!</span>[<span class="hljs-number">0.11f32</span>, <span class="hljs-number">0.40</span>, <span class="hljs-number">0.19</span>, <span class="hljs-number">0.64</span>, <span class="hljs-number">0.30</span>]]))
+        .<span class="hljs-title function_ invoke__">limit</span>(<span class="hljs-number">10</span>)
+        .<span class="hljs-title function_ invoke__">output_fields</span>([<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;in_stock&quot;</span>])
+        .<span class="hljs-title function_ invoke__">search_aggregation</span>(aggregation)
+        .<span class="hljs-title function_ invoke__">build</span>()?,
+).<span class="hljs-keyword">await</span>?;
+<span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{:?}&quot;</span>, result.<span class="hljs-title function_ invoke__">results</span>().<span class="hljs-title function_ invoke__">get_agg_buckets</span>());
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// [[AggregationBucket { key: [BucketKeyEntry { field_id: 103, field_name: &quot;brand&quot;, value: String(&quot;Brand B&quot;) }], count: 1, metrics: {&quot;avg_price&quot;: Double(159.99), &quot;product_count&quot;: Int(1), &quot;min_price&quot;: Double(159.99)}, hits: [], sub_groups: [] }, AggregationBucket { key: [BucketKeyEntry { field_id: 103, field_name: &quot;brand&quot;, value: String(&quot;Brand A&quot;) }], count: 1, metrics: {&quot;product_count&quot;: Int(1), &quot;min_price&quot;: Double(129.99), &quot;avg_price&quot;: Double(129.99)}, hits: [], sub_groups: [] }, AggregationBucket { key: [BucketKeyEntry { field_id: 103, field_name: &quot;brand&quot;, value: String(&quot;Brand C&quot;) }], count: 1, metrics: {&quot;product_count&quot;: Int(1), &quot;avg_price&quot;: Double(119.99), &quot;min_price&quot;: Double(119.99)}, hits: [], sub_groups: [] }]]</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::SearchResponse search_resp;
+status = client-&gt;<span class="hljs-built_in">Search</span>(milvus::<span class="hljs-built_in">SearchRequest</span>()
+                            .<span class="hljs-built_in">WithCollectionName</span>(<span class="hljs-string">&quot;product_search_aggregation&quot;</span>)
+                            .<span class="hljs-built_in">WithAnnsField</span>(<span class="hljs-string">&quot;embedding&quot;</span>)
+                            .<span class="hljs-built_in">WithLimit</span>(<span class="hljs-number">10</span>)
+                            .<span class="hljs-built_in">WithOutputFields</span>({<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;in_stock&quot;</span>})
+                            .<span class="hljs-built_in">AddFloatVector</span>({<span class="hljs-number">0.11f</span>, <span class="hljs-number">0.40f</span>, <span class="hljs-number">0.19f</span>, <span class="hljs-number">0.64f</span>, <span class="hljs-number">0.30f</span>})
+                            .<span class="hljs-built_in">WithSearchAggregation</span>(aggregation),
+                        search_resp);
+<span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
+    std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
+}
+<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; buckets = search_resp.<span class="hljs-built_in">AggregationBuckets</span>()[<span class="hljs-number">0</span>];
+<span class="hljs-keyword">for</span> (<span class="hljs-type">const</span> <span class="hljs-keyword">auto</span>&amp; bucket : buckets) {
+    std::cout &lt;&lt; bucket.key[<span class="hljs-number">0</span>].value.<span class="hljs-built_in">dump</span>() &lt;&lt; <span class="hljs-string">&quot;: count=&quot;</span> &lt;&lt; bucket.count
+              &lt;&lt; <span class="hljs-string">&quot;, avg_price=&quot;</span> &lt;&lt; bucket.metrics.<span class="hljs-built_in">at</span>(<span class="hljs-string">&quot;avg_price&quot;</span>).<span class="hljs-built_in">dump</span>()
+              &lt;&lt; <span class="hljs-string">&quot;, min_price=&quot;</span> &lt;&lt; bucket.metrics.<span class="hljs-built_in">at</span>(<span class="hljs-string">&quot;min_price&quot;</span>).<span class="hljs-built_in">dump</span>() &lt;&lt; std::endl;
+}
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// &quot;Brand B&quot;: count=1, avg_price=159.99, min_price=159.99</span>
+<span class="hljs-comment">// &quot;Brand A&quot;: count=1, avg_price=129.99, min_price=129.99</span>
+<span class="hljs-comment">// &quot;Brand C&quot;: count=1, avg_price=119.99, min_price=119.99</span>
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">search</span>({
   <span class="hljs-attr">collection_name</span>: collectionName,
@@ -534,6 +973,37 @@ List&lt;AggregationBucket&gt; buckets = result.getAggregationBuckets().get(<span
 });
 
 <span class="hljs-keyword">const</span> buckets = result.<span class="hljs-property">agg_buckets</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> bucket <span class="hljs-keyword">of</span> buckets) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(bucket.<span class="hljs-property">key</span>[<span class="hljs-number">0</span>].<span class="hljs-property">value</span>, bucket.<span class="hljs-property">count</span>, bucket.<span class="hljs-property">metrics</span>);
+}
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// Brand B 1 { min_price: 159.99, product_count: &#x27;1&#x27;, avg_price: 159.99 }</span>
+<span class="hljs-comment">// Brand A 1 { avg_price: 129.99, min_price: 129.99, product_count: &#x27;1&#x27; }</span>
+<span class="hljs-comment">// Brand C 1 { product_count: &#x27;1&#x27;, avg_price: 119.99, min_price: 119.99 }</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">var</span> result = <span class="hljs-keyword">await</span> client.SearchAsync(<span class="hljs-keyword">new</span> SearchReq
+{
+    CollectionName = collectionName,
+    VectorFieldName = <span class="hljs-string">&quot;embedding&quot;</span>,
+    Vectors = <span class="hljs-keyword">new</span>[] { <span class="hljs-keyword">new</span> ReadOnlyMemory&lt;<span class="hljs-built_in">float</span>&gt;(queryVector) },
+    Limit = <span class="hljs-number">10</span>,
+    MetricType = MetricType.Cosine,
+    Parameters = <span class="hljs-keyword">new</span> SearchParameters
+    {
+        OutputFields = { <span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>, <span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;in_stock&quot;</span> }
+    },
+    SearchAggregation = aggregation
+});
+
+<span class="hljs-keyword">var</span> buckets = result.AggregationBuckets?.FirstOrDefault();
+<span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> bucket <span class="hljs-keyword">in</span> buckets)
+{
+    Console.WriteLine(<span class="hljs-string">$&quot;<span class="hljs-subst">{bucket.Key[<span class="hljs-number">0</span>].Value}</span>: count=<span class="hljs-subst">{bucket.Count}</span>, avg_price=<span class="hljs-subst">{bucket.Metrics[<span class="hljs-string">&quot;avg_price&quot;</span>]}</span>, min_price=<span class="hljs-subst">{bucket.Metrics[<span class="hljs-string">&quot;min_price&quot;</span>]}</span>&quot;</span>);
+}
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// Brand B: count=1, avg_price=159.99, min_price=159.99</span>
+<span class="hljs-comment">// Brand A: count=1, avg_price=129.99, min_price=129.99</span>
+<span class="hljs-comment">// Brand C: count=1, avg_price=119.99, min_price=119.99</span>
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">curl --request POST \
   --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
@@ -552,6 +1022,8 @@ List&lt;AggregationBucket&gt; buckets = result.getAggregationBuckets().get(<span
       &quot;order&quot;: [{&quot;key&quot;: &quot;avg_price&quot;, &quot;direction&quot;: &quot;desc&quot;}, {&quot;key&quot;: &quot;_key&quot;, &quot;direction&quot;: &quot;asc&quot;}]
     }
   }&#x27;</span>
+<span class="hljs-comment"># Output:</span>
+<span class="hljs-comment"># {&quot;aggTopks&quot;:[3],&quot;code&quot;:0,&quot;cost&quot;:0,&quot;data&quot;:[{&quot;buckets&quot;:[{&quot;count&quot;:1,&quot;hits&quot;:[],&quot;key&quot;:[{&quot;fieldId&quot;:103,&quot;fieldName&quot;:&quot;brand&quot;,&quot;value&quot;:&quot;Brand B&quot;}],&quot;metrics&quot;:{&quot;avg_price&quot;:159.99,&quot;min_price&quot;:159.99,&quot;product_count&quot;:1},&quot;subGroups&quot;:[]},{&quot;count&quot;:1,&quot;hits&quot;:[],&quot;key&quot;:[{&quot;fieldId&quot;:103,&quot;fieldName&quot;:&quot;brand&quot;,&quot;value&quot;:&quot;Brand A&quot;}],&quot;metrics&quot;:{&quot;avg_price&quot;:129.99,&quot;min_price&quot;:129.99,&quot;product_count&quot;:1},&quot;subGroups&quot;:[]},{&quot;count&quot;:1,&quot;hits&quot;:[],&quot;key&quot;:[{&quot;fieldId&quot;:103,&quot;fieldName&quot;:&quot;brand&quot;,&quot;value&quot;:&quot;Brand C&quot;}],&quot;metrics&quot;:{&quot;avg_price&quot;:119.99,&quot;min_price&quot;:119.99,&quot;product_count&quot;:1},&quot;subGroups&quot;:[]}]}]}</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>When <code translate="no">search_aggregation</code> is set, PyMilvus returns no ordinary entity hits in <code translate="no">result[0]</code>. Read the bucket response from <code translate="no">result.agg_buckets[0]</code> instead. The <code translate="no">output_fields</code> parameter controls which scalar fields appear in each returned <code translate="no">AggregationHit.fields</code> mapping; Milvus can still use metric-source and sort fields that are not listed in <code translate="no">output_fields</code>.</p>
 <p><details></p>
@@ -667,11 +1139,14 @@ List&lt;AggregationBucket&gt; buckets = result.getAggregationBuckets().get(<span
 <p>Each <code translate="no">order</code> entry maps a key to <code translate="no">&quot;asc&quot;</code> or <code translate="no">&quot;desc&quot;</code>. Milvus evaluates multiple entries from first to last. If you omit <code translate="no">order</code>, Milvus keeps the bucket discovery order from the retained candidate set.</p>
 <p>To sort buckets by vector match quality, first calculate a bucket-level metric from <code translate="no">_score</code>, and then use the metric alias in <code translate="no">order</code>. You cannot use <code translate="no">_score</code> directly as a bucket-order key because each bucket can contain multiple entity scores. For example, with <code translate="no">COSINE</code> or <code translate="no">IP</code>:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">aggregation = SearchAggregation(
     fields=[<span class="hljs-string">&quot;brand&quot;</span>],
@@ -687,13 +1162,38 @@ List&lt;AggregationBucket&gt; buckets = result.getAggregationBuckets().get(<span
         .addOrder(OrderSpec.builder().key(<span class="hljs-string">&quot;max_score&quot;</span>).direction(AggDirection.DESC).build())
         .build();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">aggregation := milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;brand&quot;</span>}, <span class="hljs-number">3</span>).
+    WithMetric(<span class="hljs-string">&quot;max_score&quot;</span>, <span class="hljs-string">&quot;max&quot;</span>, <span class="hljs-string">&quot;_score&quot;</span>).
+    WithOrder(<span class="hljs-string">&quot;max_score&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">aggregation</span> = SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;brand&quot;</span>])
+    .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">3</span>)
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;max_score&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Max).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;_score&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_order</span>(OrderSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">key</span>(<span class="hljs-string">&quot;max_score&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::SearchAggregationPtr aggregation = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+aggregation-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;brand&quot;</span>}).
+    <span class="hljs-built_in">WithSize</span>(<span class="hljs-number">3</span>).
+    <span class="hljs-built_in">WithMetrics</span>({{<span class="hljs-string">&quot;max_score&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::MAX, <span class="hljs-string">&quot;_score&quot;</span>)}}).
+    <span class="hljs-built_in">WithOrders</span>({milvus::<span class="hljs-built_in">AggregationOrder</span>(<span class="hljs-string">&quot;max_score&quot;</span>, milvus::AggregationDirection::DESC)});
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> aggregation = {
   <span class="hljs-attr">fields</span>: [<span class="hljs-string">&#x27;brand&#x27;</span>],
   <span class="hljs-attr">size</span>: <span class="hljs-number">3</span>,
   <span class="hljs-attr">metrics</span>: { <span class="hljs-attr">max_score</span>: { <span class="hljs-attr">op</span>: <span class="hljs-string">&#x27;max&#x27;</span>, <span class="hljs-attr">field_name</span>: <span class="hljs-string">&#x27;_score&#x27;</span> } },
   <span class="hljs-attr">order</span>: [{ <span class="hljs-attr">key</span>: <span class="hljs-string">&#x27;max_score&#x27;</span>, <span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;desc&#x27;</span> }],
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">var</span> aggregation = <span class="hljs-keyword">new</span> SearchAggregation
+{
+    Fields = { <span class="hljs-string">&quot;brand&quot;</span> },
+    Size = <span class="hljs-number">3</span>,
+    Metrics =
+    {
+        [<span class="hljs-string">&quot;max_score&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Max, FieldName = <span class="hljs-string">&quot;_score&quot;</span> }
+    },
+    Order = { <span class="hljs-keyword">new</span> AggregationOrder { Key = <span class="hljs-string">&quot;max_score&quot;</span>, Direction = AggregationDirection.Desc } }
 };
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">payload=<span class="hljs-string">&#x27;{
@@ -710,11 +1210,14 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
 <p><summary>Create composite bucket keys</summary></p>
 <p>To create a composite bucket key, pass multiple field names in the same list:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">aggregation = SearchAggregation(
 <span class="highlighted-comment-line">    <span class="hljs-comment"># Combine brand and color to form a composite bucket key.</span></span>
@@ -727,11 +1230,25 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
         .size(<span class="hljs-number">6</span>)
         .build();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">aggregation := milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>}, <span class="hljs-number">6</span>)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">aggregation</span> = SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>])
+    .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">6</span>);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::SearchAggregationPtr aggregation = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+aggregation-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;color&quot;</span>}).<span class="hljs-built_in">WithSize</span>(<span class="hljs-number">6</span>);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> aggregation = {
   <span class="hljs-attr">fields</span>: [<span class="hljs-string">&#x27;brand&#x27;</span>, <span class="hljs-string">&#x27;color&#x27;</span>],
   <span class="hljs-attr">size</span>: <span class="hljs-number">6</span>,
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Combine brand and color to form a composite bucket key</span>
+<span class="hljs-keyword">var</span> aggregation = <span class="hljs-keyword">new</span> SearchAggregation
+{
+    Fields = { <span class="hljs-string">&quot;brand&quot;</span>, <span class="hljs-string">&quot;color&quot;</span> },
+    Size = <span class="hljs-number">6</span>
 };
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">payload=<span class="hljs-string">&#x27;{
@@ -765,11 +1282,14 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
     </button></h3><p>Include representative entities when the application needs to show actual products from each bucket. In this example, Milvus returns up to two products from each brand bucket, ordered by rating and then by vector score.</p>
 <p>Configure <code translate="no">TopHits</code> as follows:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">aggregation = SearchAggregation(
     fields=[<span class="hljs-string">&quot;brand&quot;</span>],
@@ -792,7 +1312,28 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
                 .addSort(SortSpec.builder().fieldName(<span class="hljs-string">&quot;_score&quot;</span>).direction(AggDirection.DESC).build()).build())
         .build();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">aggregation := milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;brand&quot;</span>}, <span class="hljs-number">3</span>).
+    WithTopHits(milvusclient.NewTopHits(<span class="hljs-number">2</span>).
+        WithSort(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>).
+        WithSort(<span class="hljs-string">&quot;_score&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">aggregation</span> = SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;brand&quot;</span>])
+    .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">3</span>)
+    .<span class="hljs-title function_ invoke__">top_hits</span>(TopHitsSpec::<span class="hljs-title function_ invoke__">new</span>()
+        .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">2</span>)
+        .<span class="hljs-title function_ invoke__">add_sort</span>(SortSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;rating&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc))
+        .<span class="hljs-title function_ invoke__">add_sort</span>(SortSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;_score&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc)));
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::AggregationTopHitsPtr top_hits = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::AggregationTopHits&gt;();
+top_hits-&gt;<span class="hljs-built_in">WithSize</span>(<span class="hljs-number">2</span>).
+    <span class="hljs-built_in">WithSorts</span>({
+        milvus::<span class="hljs-built_in">AggregationSort</span>(<span class="hljs-string">&quot;rating&quot;</span>, milvus::AggregationDirection::DESC),
+        milvus::<span class="hljs-built_in">AggregationSort</span>(<span class="hljs-string">&quot;_score&quot;</span>, milvus::AggregationDirection::DESC),
+    });
+
+milvus::SearchAggregationPtr aggregation = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+aggregation-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;brand&quot;</span>}).<span class="hljs-built_in">WithSize</span>(<span class="hljs-number">3</span>).<span class="hljs-built_in">WithTopHits</span>(top_hits);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> aggregation = {
   <span class="hljs-attr">fields</span>: [<span class="hljs-string">&#x27;brand&#x27;</span>],
@@ -806,10 +1347,27 @@ search <span class="hljs-string">&quot;<span class="hljs-variable">$payload</spa
   },
 };
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// Return and sort representative entities for each selected bucket</span>
+<span class="hljs-keyword">var</span> aggregation = <span class="hljs-keyword">new</span> SearchAggregation
+{
+    Fields = { <span class="hljs-string">&quot;brand&quot;</span> },
+    Size = <span class="hljs-number">3</span>,
+    TopHits = <span class="hljs-keyword">new</span> AggregationTopHits
+    {
+        <span class="hljs-comment">// Return up to two entities per bucket</span>
+        Size = <span class="hljs-number">2</span>,
+        <span class="hljs-comment">// Apply sort criteria in list order</span>
+        Sort =
+        {
+            <span class="hljs-keyword">new</span> AggregationSort { FieldName = <span class="hljs-string">&quot;rating&quot;</span>, Direction = AggregationDirection.Desc },
+            <span class="hljs-keyword">new</span> AggregationSort { FieldName = <span class="hljs-string">&quot;_score&quot;</span>, Direction = AggregationDirection.Desc }
+        }
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">payload=<span class="hljs-string">&#x27;{
   &quot;collectionName&quot;: &quot;product_search_aggregation&quot;,
   &quot;data&quot;: [[0.11, 0.40, 0.19, 0.64, 0.30]], &quot;annsField&quot;: &quot;embedding&quot;, &quot;limit&quot;: 10,
-  &quot;outputFields&quot;: [&quot;name&quot;, &quot;brand&quot;, &quot;category&quot;, &quot;color&quot;, &quot;price&quot;, &quot;rating&quot;, &quot;in_stock&quot;],
   &quot;searchParams&quot;: {&quot;metric_type&quot;: &quot;COSINE&quot;, &quot;params&quot;: {}},
   &quot;searchAggregation&quot;: {&quot;fields&quot;: [&quot;brand&quot;], &quot;size&quot;: 3, &quot;topHits&quot;: {&quot;size&quot;: 2, &quot;sort&quot;: [{&quot;fieldName&quot;: &quot;rating&quot;, &quot;direction&quot;: &quot;desc&quot;}, {&quot;fieldName&quot;: &quot;_score&quot;, &quot;direction&quot;: &quot;desc&quot;}]}}
 }&#x27;</span>
@@ -899,11 +1457,14 @@ Child bucket keys:
 <p>Each level can independently use multiple fields. For example, using <code translate="no">fields=[&quot;brand&quot;, &quot;color&quot;]</code> in the child aggregation would create composite child keys such as <code translate="no">(Brand A, black)</code>.</p>
 <p>The following configuration implements this hierarchy:</p>
 <div class="multipleCode">
-  <a href="#python">Python</a>
-  <a href="#java">Java</a>
-  <a href="#go">Go</a>
-  <a href="#javascript">NodeJS</a>
-  <a href="#bash">cURL</a>
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 <pre><code translate="no" class="language-python">aggregation = SearchAggregation(
     fields=[<span class="hljs-string">&quot;category&quot;</span>],
@@ -940,7 +1501,56 @@ Child bucket keys:
                 .topHits(TopHitsSpec.builder().size(<span class="hljs-number">2</span>).addSort(SortSpec.builder().fieldName(<span class="hljs-string">&quot;rating&quot;</span>).direction(AggDirection.DESC).build()).build()).build())
         .build();
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-comment">// TBD: Search Aggregation is not yet available in the released Go SDK.</span>
+<pre><code translate="no" class="language-go">aggregation := milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;category&quot;</span>}, <span class="hljs-number">2</span>).
+    WithMetric(<span class="hljs-string">&quot;product_count&quot;</span>, <span class="hljs-string">&quot;count&quot;</span>, <span class="hljs-string">&quot;*&quot;</span>).
+    WithMetric(<span class="hljs-string">&quot;avg_price&quot;</span>, <span class="hljs-string">&quot;avg&quot;</span>, <span class="hljs-string">&quot;price&quot;</span>).
+    WithOrder(<span class="hljs-string">&quot;product_count&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>).
+    WithSubAggregation(milvusclient.NewSearchAggregation([]<span class="hljs-type">string</span>{<span class="hljs-string">&quot;brand&quot;</span>}, <span class="hljs-number">3</span>).
+        WithMetric(<span class="hljs-string">&quot;brand_count&quot;</span>, <span class="hljs-string">&quot;count&quot;</span>, <span class="hljs-string">&quot;*&quot;</span>).
+        WithMetric(<span class="hljs-string">&quot;avg_rating&quot;</span>, <span class="hljs-string">&quot;avg&quot;</span>, <span class="hljs-string">&quot;rating&quot;</span>).
+        WithOrder(<span class="hljs-string">&quot;avg_rating&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>).
+        WithTopHits(milvusclient.NewTopHits(<span class="hljs-number">2</span>).WithSort(<span class="hljs-string">&quot;rating&quot;</span>, <span class="hljs-string">&quot;desc&quot;</span>)))
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">aggregation</span> = SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+    .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;category&quot;</span>])
+    .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">2</span>)
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;product_count&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Count).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;*&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;avg_price&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Avg).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;price&quot;</span>))
+    .<span class="hljs-title function_ invoke__">add_order</span>(OrderSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">key</span>(<span class="hljs-string">&quot;product_count&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc))
+    .<span class="hljs-title function_ invoke__">sub_aggregation</span>(
+        SearchAggregation::<span class="hljs-title function_ invoke__">new</span>()
+            .<span class="hljs-title function_ invoke__">fields</span>([<span class="hljs-string">&quot;brand&quot;</span>])
+            .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">3</span>)
+            .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;brand_count&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Count).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;*&quot;</span>))
+            .<span class="hljs-title function_ invoke__">add_metric</span>(<span class="hljs-string">&quot;avg_rating&quot;</span>, MetricSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">op</span>(MetricOp::Avg).<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;rating&quot;</span>))
+            .<span class="hljs-title function_ invoke__">add_order</span>(OrderSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">key</span>(<span class="hljs-string">&quot;avg_rating&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc))
+            .<span class="hljs-title function_ invoke__">top_hits</span>(TopHitsSpec::<span class="hljs-title function_ invoke__">new</span>()
+                .<span class="hljs-title function_ invoke__">size</span>(<span class="hljs-number">2</span>)
+                .<span class="hljs-title function_ invoke__">add_sort</span>(SortSpec::<span class="hljs-title function_ invoke__">new</span>().<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;rating&quot;</span>).<span class="hljs-title function_ invoke__">direction</span>(AggDirection::Desc))),
+    );
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">milvus::SearchAggregationPtr sub = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+sub-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;brand&quot;</span>}).
+    <span class="hljs-built_in">WithSize</span>(<span class="hljs-number">3</span>).
+    <span class="hljs-built_in">WithMetrics</span>({
+        {<span class="hljs-string">&quot;brand_count&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::COUNT, <span class="hljs-string">&quot;*&quot;</span>)},
+        {<span class="hljs-string">&quot;avg_rating&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::AVG, <span class="hljs-string">&quot;rating&quot;</span>)},
+    }).
+    <span class="hljs-built_in">WithOrders</span>({milvus::<span class="hljs-built_in">AggregationOrder</span>(<span class="hljs-string">&quot;avg_rating&quot;</span>, milvus::AggregationDirection::DESC)});
+
+milvus::AggregationTopHitsPtr top_hits = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::AggregationTopHits&gt;();
+top_hits-&gt;<span class="hljs-built_in">WithSize</span>(<span class="hljs-number">2</span>).<span class="hljs-built_in">WithSorts</span>({milvus::<span class="hljs-built_in">AggregationSort</span>(<span class="hljs-string">&quot;rating&quot;</span>, milvus::AggregationDirection::DESC)});
+sub-&gt;<span class="hljs-built_in">WithTopHits</span>(top_hits);
+
+milvus::SearchAggregationPtr aggregation = std::<span class="hljs-built_in">make_shared</span>&lt;milvus::SearchAggregation&gt;();
+aggregation-&gt;<span class="hljs-built_in">WithFields</span>({<span class="hljs-string">&quot;category&quot;</span>}).
+    <span class="hljs-built_in">WithSize</span>(<span class="hljs-number">2</span>).
+    <span class="hljs-built_in">WithMetrics</span>({
+        {<span class="hljs-string">&quot;product_count&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::COUNT, <span class="hljs-string">&quot;*&quot;</span>)},
+        {<span class="hljs-string">&quot;avg_price&quot;</span>, milvus::<span class="hljs-built_in">AggregationMetric</span>(milvus::AggregationMetricOp::AVG, <span class="hljs-string">&quot;price&quot;</span>)},
+    }).
+    <span class="hljs-built_in">WithOrders</span>({milvus::<span class="hljs-built_in">AggregationOrder</span>(<span class="hljs-string">&quot;product_count&quot;</span>, milvus::AggregationDirection::DESC)}).
+    <span class="hljs-built_in">WithSubAggregation</span>(sub);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> aggregation = {
   <span class="hljs-attr">fields</span>: [<span class="hljs-string">&#x27;category&#x27;</span>],
@@ -965,10 +1575,34 @@ Child bucket keys:
   },
 };
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// For each category bucket, group only its entities by brand</span>
+<span class="hljs-keyword">var</span> aggregation = <span class="hljs-keyword">new</span> SearchAggregation
+{
+    Fields = { <span class="hljs-string">&quot;category&quot;</span> },
+    Size = <span class="hljs-number">2</span>,
+    Metrics =
+    {
+        [<span class="hljs-string">&quot;product_count&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Count, FieldName = <span class="hljs-string">&quot;*&quot;</span> },
+        [<span class="hljs-string">&quot;avg_price&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Avg, FieldName = <span class="hljs-string">&quot;price&quot;</span> }
+    },
+    Order = { <span class="hljs-keyword">new</span> AggregationOrder { Key = <span class="hljs-string">&quot;product_count&quot;</span>, Direction = AggregationDirection.Desc } },
+    SubAggregation = <span class="hljs-keyword">new</span> SearchAggregation
+    {
+        Fields = { <span class="hljs-string">&quot;brand&quot;</span> },
+        Size = <span class="hljs-number">3</span>,
+        Metrics =
+        {
+            [<span class="hljs-string">&quot;brand_count&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Count, FieldName = <span class="hljs-string">&quot;*&quot;</span> },
+            [<span class="hljs-string">&quot;avg_rating&quot;</span>] = <span class="hljs-keyword">new</span> AggregationMetricSpec { Op = AggregationMetricOp.Avg, FieldName = <span class="hljs-string">&quot;rating&quot;</span> }
+        },
+        Order = { <span class="hljs-keyword">new</span> AggregationOrder { Key = <span class="hljs-string">&quot;avg_rating&quot;</span>, Direction = AggregationDirection.Desc } },
+        TopHits = <span class="hljs-keyword">new</span> AggregationTopHits { Size = <span class="hljs-number">2</span>, Sort = { <span class="hljs-keyword">new</span> AggregationSort { FieldName = <span class="hljs-string">&quot;rating&quot;</span>, Direction = AggregationDirection.Desc } } }
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash">payload=<span class="hljs-string">&#x27;{
   &quot;collectionName&quot;: &quot;product_search_aggregation&quot;,
   &quot;data&quot;: [[0.11, 0.40, 0.19, 0.64, 0.30]], &quot;annsField&quot;: &quot;embedding&quot;, &quot;limit&quot;: 10,
-  &quot;outputFields&quot;: [&quot;name&quot;, &quot;brand&quot;, &quot;category&quot;, &quot;color&quot;, &quot;price&quot;, &quot;rating&quot;, &quot;in_stock&quot;],
   &quot;searchParams&quot;: {&quot;metric_type&quot;: &quot;COSINE&quot;, &quot;params&quot;: {}},
   &quot;searchAggregation&quot;: {
     &quot;fields&quot;: [&quot;category&quot;], &quot;size&quot;: 2,
