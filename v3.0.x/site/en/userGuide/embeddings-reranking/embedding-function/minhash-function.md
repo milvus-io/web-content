@@ -88,8 +88,11 @@ Your collection schema must include at least three fields:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -111,14 +114,25 @@ import io.milvus.v2.client.MilvusClientV2;
 import io.milvus.v2.common.DataType;
 import io.milvus.v2.service.collection.request.AddFieldReq;
 import io.milvus.v2.service.collection.request.CreateCollectionReq;
+import io.milvus.common.clientenum.FunctionType;
+import java.util.Collections;
+import io.milvus.v2.common.IndexParam;
+import java.util.HashMap;
+import com.google.gson.JsonObject;
+import io.milvus.v2.service.vector.request.InsertReq;
+import java.util.ArrayList;
+import java.util.List;
+import io.milvus.v2.service.vector.request.SearchReq;
+import io.milvus.v2.service.vector.request.data.EmbeddedText;
+import io.milvus.v2.service.vector.response.SearchResp;
+import java.util.Arrays;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("http://localhost:19530")
         .token("root:Milvus")
         .build());
 
-CreateCollectionReq.CollectionSchema schema = MilvusClientV2.CreateSchema();
-
+CreateCollectionReq.CollectionSchema schema = CreateCollectionReq.CollectionSchema.builder().build();
 schema.addField(AddFieldReq.builder()
         .fieldName("id")
         .dataType(DataType.Int64)
@@ -138,93 +152,105 @@ schema.addField(AddFieldReq.builder()
         .build());
 ```
 
-```javascript
-import { MilvusClient, DataType } from "@zilliz/milvus2-sdk-node";
-
-const client = new MilvusClient({
-    address: "http://localhost:19530",
-    token: "root:Milvus",
-});
-
-const schema = [
-    {
-        name: "id",
-        data_type: DataType.Int64,
-        is_primary_key: true,
-        autoID: true,
-    },
-    {
-        name: "document_content",
-        data_type: DataType.VarChar,
-        max_length: 9000,
-        enable_analyzer: true,
-    },
-    {
-        name: "binary_vector",
-        data_type: DataType.BinaryVector,
-        dim: 8192,
-    },
-];
-```
-
 ```go
 import (
     "context"
+    "log"
     "fmt"
 
     "github.com/milvus-io/milvus/client/v3/entity"
     "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/index"
 )
 
-ctx, cancel := context.WithCancel(context.Background())
-defer cancel()
-
-cli, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "localhost:19530",
+ctx := context.Background()
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "http://localhost:19530",
+    APIKey:  "root:Milvus",
 })
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
-defer cli.Close(ctx)
 
 schema := entity.NewSchema().
-    WithName("dedup_collection").
     WithField(entity.NewField().WithName("id").WithDataType(entity.FieldTypeInt64).WithIsPrimaryKey(true).WithIsAutoID(true)).
     WithField(entity.NewField().WithName("document_content").WithDataType(entity.FieldTypeVarChar).WithMaxLength(9000).WithEnableAnalyzer(true)).
     WithField(entity.NewField().WithName("binary_vector").WithDataType(entity.FieldTypeBinaryVector).WithDim(8192))
 ```
 
-```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
+```rust
+use milvus::v2::prelude::*;
+use std::collections::HashMap;
+use serde_json::json;
 
-export schema='{
-    "autoID": true,
-    "enableDynamicField": false,
-    "fields": [
-        {
-            "fieldName": "id",
-            "dataType": "Int64",
-            "isPrimary": true,
-            "autoID": true
-        },
-        {
-            "fieldName": "document_content",
-            "dataType": "VarChar",
-            "elementTypeParams": {
-                "max_length": 9000,
-                "enable_analyzer": true
-            }
-        },
-        {
-            "fieldName": "binary_vector",
-            "dataType": "BinaryVector",
-            "elementTypeParams": {
-                "dim": 8192
-            }
-        }
-    ]
-}'
+let config = ConnectConfig::new().uri("http://localhost:19530").token("root:Milvus");
+let client = ClientV2::new(&config).await?;
+
+let schema = CollectionSchema::new()
+    .add_field(FieldSchema::new().name("id").data_type(DataType::Int64).primary_key(true).auto_id(true))
+    .add_field(FieldSchema::new().name("document_content").data_type(DataType::VarChar).max_length(9000).enable_analyzer(true))
+    .add_field(FieldSchema::new().name("binary_vector").data_type(DataType::BinaryVector).dimension(8192));
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+
+auto client = milvus::MilvusClientV2::Create();
+milvus::ConnectParam connect_param{"http://localhost:19530", "root:Milvus"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+auto schema = std::make_shared<milvus::CollectionSchema>();
+schema->AddField(milvus::FieldSchema("id", milvus::DataType::INT64).WithPrimaryKey(true).WithAutoID(true));
+schema->AddField(milvus::FieldSchema("document_content", milvus::DataType::VARCHAR).WithMaxLength(9000).EnableAnalyzer(true));
+schema->AddField(milvus::FieldSchema("binary_vector", milvus::DataType::BINARY_VECTOR).WithDimension(8192));
+```
+
+```javascript
+import { MilvusClient, DataType, FunctionType, IndexType, MetricType } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({ address: "http://localhost:19530", token: "root:Milvus" });
+
+const fields = [
+  { name: "id", data_type: DataType.Int64, is_primary_key: true, autoID: true },
+  { name: "document_content", data_type: DataType.VarChar, max_length: 9000, enable_analyzer: true },
+  { name: "binary_vector", data_type: DataType.BinaryVector, dim: 8192 },
+];
+```
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Types;
+using Milvus.Client.V2.Requests.Collection;
+using Milvus.Client.V2.Requests.Dml;
+
+MilvusClientV2 client = new(new ConnectConfig
+{
+    Uri = "http://localhost:19530",
+    Username = "root",
+    Password = "Milvus"
+});
+
+CollectionSchema schema = new()
+{
+    Fields =
+    {
+        new FieldSchema("id", DataType.Int64, isPrimaryKey: true, autoId: true),
+        FieldSchema.CreateVarchar("document_content", 9000, enableAnalyzer: true),
+        new FieldSchema("binary_vector", DataType.BinaryVector) { Dimension = 8192 }
+    }
+};
+```
+
+```bash
+fields='[
+  {"fieldName": "id", "dataType": "Int64", "isPrimary": true},
+  {"fieldName": "document_content", "dataType": "VarChar", "elementTypeParams": {"max_length": 9000, "enable_analyzer": true}},
+  {"fieldName": "binary_vector", "dataType": "BinaryVector", "elementTypeParams": {"dim": 8192}}
+]'
 ```
 
 ### Define the MinHash function
@@ -236,8 +262,11 @@ Define the function and add it to your schema:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -257,71 +286,85 @@ schema.add_function(minhash_function)
 ```
 
 ```java
-import java.util.Collections;
-
-import io.milvus.common.clientenum.FunctionType;
-import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
-
-Function minhashFunction = Function.builder()
+schema.addFunction(CreateCollectionReq.Function.builder()
         .name("minhash_function")
-        .inputFieldNames(Collections.singletonList("document_content")) // Name of the VARCHAR field containing raw text
-        .outputFieldNames(Collections.singletonList("binary_vector")) // Name of the BINARY_VECTOR field for generated signatures
         .functionType(FunctionType.MINHASH)
-        .param("num_hashes", "256") // Number of hash functions; produces dim = 32 * 256 = 8192
-        .param("shingle_size", "3") // N-gram size for shingling
-        .build();
-
-schema.addFunction(minhashFunction);
-```
-
-```javascript
-import { FunctionType } from "@zilliz/milvus2-sdk-node";
-
-const functions = [
-    {
-        name: "minhash_function",
-        input_field_names: ["document_content"], // Name of the VARCHAR field containing raw text
-        output_field_names: ["binary_vector"], // Name of the BINARY_VECTOR field for generated signatures
-        type: FunctionType.MINHASH,
-        params: {
-            num_hashes: 256, // Number of hash functions; produces dim = 32 * 256 = 8192
-            shingle_size: 3, // N-gram size for shingling
-        },
-    },
-];
+        .inputFieldNames(Collections.singletonList("document_content"))
+        .outputFieldNames(Collections.singletonList("binary_vector"))
+        .param("num_hashes", "256")
+        .param("shingle_size", "3")
+        .build());
 ```
 
 ```go
-import "github.com/milvus-io/milvus/client/v3/entity"
-
-minhashFunction := entity.NewFunction().
+function := entity.NewFunction().
     WithName("minhash_function").
     WithType(entity.FunctionTypeMinHash).
     WithInputFields("document_content").
     WithOutputFields("binary_vector").
-    WithParam("num_hashes", 256).
-    WithParam("shingle_size", 3)
+    WithParam("num_hashes", "256").
+    WithParam("shingle_size", "3")
 
-schema.WithFunction(minhashFunction)
+schema = schema.WithFunction(function)
+```
+
+```rust
+let schema = schema.add_function(
+    Function::new()
+        .name("minhash_function")
+        .function_type(FunctionType::MinHash)
+        .input_fields(vec!["document_content"])
+        .output_fields(vec!["binary_vector"])
+        .param("num_hashes", "256")
+        .param("shingle_size", "3"),
+);
+```
+
+```cpp
+auto function = std::make_shared<milvus::Function>("minhash_function", milvus::FunctionType::MINHASH);
+function->AddInputFieldName("document_content");
+function->AddOutputFieldName("binary_vector");
+function->AddParam("num_hashes", "256");
+function->AddParam("shingle_size", "3");
+schema->AddFunction(function);
+```
+
+```javascript
+const functions = [
+  {
+    name: "minhash_function",
+    type: FunctionType.MINHASH,
+    input_field_names: ["document_content"],
+    output_field_names: ["binary_vector"],
+    params: { num_hashes: 256, shingle_size: 3 },
+  },
+];
+```
+
+```csharp
+var minhashFunction = new Function(
+    "minhash_function",
+    FunctionType.MinHash,
+    inputFieldNames: new[] { "document_content" }, // Name of the VARCHAR field containing raw text
+    outputFieldNames: new[] { "binary_vector" })   // Name of the BINARY_VECTOR field for generated signatures
+{
+    Params = new Dictionary<string, string>
+    {
+        ["num_hashes"] = "256", // Number of hash functions; produces dim = 32 * 256 = 8192
+        ["shingle_size"] = "3"  // N-gram size for shingling
+    }
+};
+
+schema.Functions.Add(minhashFunction);
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-export minhashFunction='{
-    "name": "minhash_function",
-    "type": "MinHash",
-    "inputFieldNames": [
-        "document_content"
-    ],
-    "outputFieldNames": [
-        "binary_vector"
-    ],
-    "params": {
-        "num_hashes": 256,
-        "shingle_size": 3
-    }
+function='{
+  "name": "minhash_function",
+  "type": "MinHash",
+  "inputFieldNames": ["document_content"],
+  "outputFieldNames": ["binary_vector"],
+  "params": {"num_hashes": 256, "shingle_size": 3}
 }'
 ```
 
@@ -375,8 +418,11 @@ The recommended index type for MinHash binary vectors is `MINHASH_LSH`, with met
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -396,69 +442,69 @@ index_params.add_index(
 ```
 
 ```java
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.milvus.v2.common.IndexParam;
-
-Map<String, Object> extraParams = new HashMap<>();
-extraParams.put("mh_lsh_band", 128);
-extraParams.put("mh_element_bit_width", 32);
-extraParams.put("with_raw_data", true);
-
-List<IndexParam> indexParams = new ArrayList<>();
-indexParams.add(IndexParam.builder()
+IndexParam indexParam = IndexParam.builder()
         .fieldName("binary_vector")
         .indexType(IndexParam.IndexType.MINHASH_LSH)
         .metricType(IndexParam.MetricType.MHJACCARD)
-        .extraParams(extraParams)
-        .build());
-```
-
-```javascript
-import { IndexType, MetricType } from "@zilliz/milvus2-sdk-node";
-
-const index_params = [
-    {
-        field_name: "binary_vector",
-        index_type: IndexType.MINHASH_LSH,
-        metric_type: MetricType.MHJACCARD,
-        params: {
-            mh_lsh_band: 128,
-            mh_element_bit_width: 32,
-            with_raw_data: true,
-        },
-    },
-];
+        .extraParams(new HashMap<String, Object>() {{
+            put("mh_lsh_band", 128);
+            put("mh_element_bit_width", 32);
+            put("with_raw_data", true);
+        }})
+        .build();
 ```
 
 ```go
-import "github.com/milvus-io/milvus/client/v3/index"
+indexOption := milvusclient.NewCreateIndexOption("dedup_collection", "binary_vector", index.NewMinHashLSHIndex(entity.MHJACCARD, 128).
+    WithElementBitWidth(32).
+    WithRawData(true)).
+    WithIndexName("minhash_index")
+```
 
-indexOption := milvusclient.NewCreateIndexOption("dedup_collection", "binary_vector",
-    index.NewMinHashLSHIndex(entity.MHJACCARD, 128).
-        WithElementBitWidth(32).
-        WithRawData(true))
+```rust
+let index_param = IndexParam::new()
+    .field_name("binary_vector")
+    .index_name("minhash_index")
+    .index_type(IndexType::MinhashLsh)
+    .metric_type(MetricType::MhJaccard)
+    .extra_params(HashMap::from([
+        ("mh_lsh_band".to_string(), "128".to_string()),
+        ("mh_element_bit_width".to_string(), "32".to_string()),
+        ("with_raw_data".to_string(), "true".to_string()),
+    ]));
+```
+
+```cpp
+milvus::IndexDesc index("binary_vector", "minhash_index", milvus::IndexType::MINHASH_LSH, milvus::MetricType::MHJACCARD);
+index.AddExtraParam("mh_lsh_band", "128");
+index.AddExtraParam("mh_element_bit_width", "32");
+index.AddExtraParam("with_raw_data", "true");
+```
+
+```javascript
+const indexParam = {
+  field_name: "binary_vector",
+  index_type: IndexType.MINHASH_LSH,
+  metric_type: MetricType.MHJACCARD,
+  params: { mh_lsh_band: 128, mh_element_bit_width: 32, with_raw_data: true },
+};
+```
+
+```csharp
+IndexParam indexParam = new("binary_vector", "minhash_index", IndexType.MinHashLsh, MetricType.MhJaccard)
+{
+    ExtraParams =
+    {
+        ["mh_lsh_band"] = 128,
+        ["mh_element_bit_width"] = 32,
+        ["with_raw_data"] = true
+    }
+};
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-export indexParams='[
-    {
-        "fieldName": "binary_vector",
-        "indexName": "binary_vector",
-        "metricType": "MHJACCARD",
-        "indexType": "MINHASH_LSH",
-        "params": {
-            "mh_lsh_band": 128,
-            "mh_element_bit_width": 32,
-            "with_raw_data": true
-        }
-    }
+indexParams='[
+  {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
 ]'
 ```
 
@@ -471,8 +517,11 @@ Create the collection using the schema and index parameters defined above:
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -485,65 +534,86 @@ client.create_collection(
 ```
 
 ```java
-import io.milvus.v2.service.collection.request.CreateCollectionReq;
-
 client.createCollection(CreateCollectionReq.builder()
         .collectionName("dedup_collection")
         .collectionSchema(schema)
-        .indexParams(indexParams)
+        .indexParams(Collections.singletonList(indexParam))
         .build());
+```
+
+```go
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("dedup_collection", schema).
+    WithIndexOptions(indexOption))
+if err != nil {
+    log.Fatal(err)
+}
+```
+
+```rust
+client.create_collection(CreateCollectionRequest::builder()
+    .collection_name("dedup_collection")
+    .schema(schema)
+    .index_params(vec![index_param])
+    .build()?)
+.await?;
+```
+
+```cpp
+status = client->CreateCollection(milvus::CreateCollectionRequest()
+                                 .WithCollectionName("dedup_collection")
+                                 .WithCollectionSchema(schema)
+                                 .WithIndexes({std::move(index)}));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 await client.createCollection({
-    collection_name: "dedup_collection",
-    schema: schema,
-    index_params: index_params,
-    functions: functions,
+  collection_name: "dedup_collection",
+  fields: fields,
+  functions: functions,
+});
+
+await client.createIndex({
+  collection_name: "dedup_collection",
+  ...indexParam,
 });
 ```
 
-```go
-err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("dedup_collection", schema).
-    WithIndexOptions(indexOption))
-if err != nil {
-    fmt.Println(err.Error())
-    return
-}
-
-loadTask, err := cli.LoadCollection(ctx, milvusclient.NewLoadCollectionOption("dedup_collection"))
-if err != nil {
-    panic(err)
-}
-if err = loadTask.Await(ctx); err != nil {
-    panic(err)
-}
+```csharp
+await client.CreateCollectionAsync(new CreateCollectionReq
+{
+    CollectionName = "dedup_collection",
+    Schema = schema,
+    Indexes = [indexParam]
+});
 ```
 
 ```bash
 export CLUSTER_ENDPOINT="http://localhost:19530"
 export TOKEN="root:Milvus"
 
-request=$(jq -n --argjson schema "$schema" --argjson fn "$minhashFunction" --argjson indexParams "$indexParams" '{
-    collectionName: "dedup_collection",
-    schema: ($schema + {functions: [$fn]}),
-    indexParams: $indexParams
-}')
-
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d "$request"
-
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/load" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
-    "collectionName": "dedup_collection"
+    "collectionName": "dedup_collection",
+    "schema": {
+        "fields": [
+            {"fieldName": "id", "dataType": "Int64", "isPrimary": true},
+            {"fieldName": "document_content", "dataType": "VarChar", "elementTypeParams": {"max_length": 9000, "enable_analyzer": true}},
+            {"fieldName": "binary_vector", "dataType": "BinaryVector", "elementTypeParams": {"dim": 8192}}
+        ],
+        "functions": [
+            {"name": "minhash_function", "type": "MinHash", "inputFieldNames": ["document_content"], "outputFieldNames": ["binary_vector"], "params": {"num_hashes": 256, "shingle_size": 3}}
+        ],
+        "autoID": true
+    },
+    "indexParams": [
+        {"fieldName": "binary_vector", "indexType": "MINHASH_LSH", "metricType": "MHJACCARD", "params": {"mh_lsh_band": 128, "mh_element_bit_width": 32, "with_raw_data": true}}
+    ]
 }'
 ```
 
@@ -554,8 +624,11 @@ After setting up your collection, insert text data. You only need to provide the
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -571,60 +644,89 @@ client.insert(
 ```
 
 ```java
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+List<JsonObject> data = new ArrayList<>();
 
-import com.google.gson.JsonObject;
-import io.milvus.v2.service.vector.request.InsertReq;
+JsonObject row1 = new JsonObject();
+row1.addProperty("document_content", "information retrieval is a field of study that helps users find relevant information in large datasets");
+data.add(row1);
 
-List<String> documents = Arrays.asList(
-        "information retrieval is a field of study that helps users find relevant information in large datasets",
-        "information retrieval is a research field focused on helping users find relevant data in large collections",
-        "information retrieval is a field of research helping users search for relevant information in large datasets"
-);
+JsonObject row2 = new JsonObject();
+row2.addProperty("document_content", "information retrieval is a research field focused on helping users find relevant data in large collections");
+data.add(row2);
 
-List<JsonObject> rows = new ArrayList<>();
-for (String document : documents) {
-    JsonObject row = new JsonObject();
-    row.addProperty("document_content", document);
-    rows.add(row);
-}
+JsonObject row3 = new JsonObject();
+row3.addProperty("document_content", "information retrieval is a field of research helping users search for relevant information in large datasets");
+data.add(row3);
 
 client.insert(InsertReq.builder()
         .collectionName("dedup_collection")
-        .data(rows)
+        .data(data)
         .build());
+```
+
+```go
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("dedup_collection").
+    WithVarcharColumn("document_content", []string{
+        "information retrieval is a field of study that helps users find relevant information in large datasets",
+        "information retrieval is a research field focused on helping users find relevant data in large collections",
+        "information retrieval is a field of research helping users search for relevant information in large datasets",
+    }))
+if err != nil {
+    log.Fatal(err)
+}
+```
+
+```rust
+let insert_req = InsertRequest::builder()
+    .collection_name("dedup_collection")
+    .rows(vec![
+        json!({"document_content": "information retrieval is a field of study that helps users find relevant information in large datasets"}),
+        json!({"document_content": "information retrieval is a research field focused on helping users find relevant data in large collections"}),
+        json!({"document_content": "information retrieval is a field of research helping users search for relevant information in large datasets"}),
+    ])
+    .build()?;
+
+client.insert(insert_req).await?;
+```
+
+```cpp
+milvus::EntityRows rows;
+rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a field of study that helps users find relevant information in large datasets"}});
+rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a research field focused on helping users find relevant data in large collections"}});
+rows.emplace_back(milvus::EntityRow{{"document_content", "information retrieval is a field of research helping users search for relevant information in large datasets"}});
+
+milvus::InsertResponse insert_response;
+status = client->Insert(milvus::InsertRequest()
+                            .WithCollectionName("dedup_collection")
+                            .WithRowsData(std::move(rows)),
+                        insert_response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 await client.insert({
-    collection_name: "dedup_collection",
-    data: [
-        { document_content: "information retrieval is a field of study that helps users find relevant information in large datasets" },
-        { document_content: "information retrieval is a research field focused on helping users find relevant data in large collections" },
-        { document_content: "information retrieval is a field of research helping users search for relevant information in large datasets" },
-    ],
+  collection_name: "dedup_collection",
+  data: [
+    { document_content: "information retrieval is a field of study that helps users find relevant information in large datasets" },
+    { document_content: "information retrieval is a research field focused on helping users find relevant data in large collections" },
+    { document_content: "information retrieval is a field of research helping users search for relevant information in large datasets" },
+  ],
 });
 ```
 
-```go
-import (
-    "fmt"
-
-    "github.com/milvus-io/milvus/client/v3/column"
-)
-
-_, err = cli.Insert(ctx, milvusclient.NewColumnBasedInsertOption("dedup_collection").
-    WithColumns(column.NewColumnVarChar("document_content", []string{
-        "information retrieval is a field of study that helps users find relevant information in large datasets",
-        "information retrieval is a research field focused on helping users find relevant data in large collections",
-        "information retrieval is a field of research helping users search for relevant information in large datasets",
-    })))
-if err != nil {
-    fmt.Println(err.Error())
-    return
-}
+```csharp
+await client.InsertAsync(new InsertReq
+{
+    CollectionName = "dedup_collection",
+    RowsData =
+    [
+        new Dictionary<string, object?> { ["document_content"] = "information retrieval is a field of study that helps users find relevant information in large datasets" },
+        new Dictionary<string, object?> { ["document_content"] = "information retrieval is a research field focused on helping users find relevant data in large collections" },
+        new Dictionary<string, object?> { ["document_content"] = "information retrieval is a field of research helping users search for relevant information in large datasets" }
+    ]
+});
 ```
 
 ```bash
@@ -635,7 +737,6 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "collectionName": "dedup_collection",
     "data": [
@@ -653,8 +754,11 @@ Once you have inserted data, search for near-duplicate documents by providing ra
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -683,80 +787,97 @@ for hits in results:
 ```
 
 ```java
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.request.data.EmbeddedText;
-import io.milvus.v2.service.vector.response.SearchResp;
-
-Map<String, Object> searchParams = new HashMap<>();
-searchParams.put("metric_type", "MHJACCARD");
-searchParams.put("mh_search_with_jaccard", true);
-searchParams.put("refine_k", 3);
-
-SearchResp results = client.search(SearchReq.builder()
+SearchResp resp = client.search(SearchReq.builder()
         .collectionName("dedup_collection")
-        .data(Collections.singletonList(new EmbeddedText("information retrieval is a research field focused on helping users find relevant data in large collections")))
         .annsField("binary_vector")
+        .data(Collections.singletonList(new EmbeddedText("information retrieval is a research field focused on helping users find relevant data in large collections")))
+        .metricType(IndexParam.MetricType.MHJACCARD)
+        .searchParams(new HashMap<String, Object>() {{
+            put("mh_search_with_jaccard", true);
+            put("refine_k", 3);
+        }})
         .limit(3)
         .outputFields(Collections.singletonList("document_content"))
-        .searchParams(searchParams)
         .build());
 
-for (List<SearchResp.SearchResult> hits : results.getSearchResults()) {
-    for (SearchResp.SearchResult hit : hits) {
-        System.out.println("ID: " + hit.getId() + ", Distance: " + hit.getScore());
-        System.out.println("Document: " + hit.getEntity().get("document_content"));
-    }
+for (SearchResp.SearchResult hit : resp.getSearchResults().get(0)) {
+    System.out.println("ID: " + hit.getEntity().get("id") + ", Distance: " + hit.getScore());
+    System.out.println("Document: " + hit.getEntity().get("document_content"));
+}
+```
+
+```go
+results, err := client.Search(ctx, milvusclient.NewSearchOption(
+    "dedup_collection", 3,
+    []entity.Vector{entity.Text("information retrieval is a research field focused on helping users find relevant data in large collections")}).
+    WithANNSField("binary_vector").
+    WithOutputFields("document_content").
+    WithSearchParam("metric_type", "MHJACCARD").
+    WithSearchParam("mh_search_with_jaccard", "true").
+    WithSearchParam("refine_k", "3"))
+if err != nil {
+    log.Fatal(err)
+}
+
+for _, rs := range results {
+    fmt.Printf("ID: %v, Distance: %v\n", rs.IDs, rs.Scores)
+}
+```
+
+```rust
+let search_req = SearchRequest::builder()
+    .collection_name("dedup_collection")
+    .vector_field("binary_vector")
+    .vectors(SearchVectors::EmbeddedText(vec!["information retrieval is a research field focused on helping users find relevant data in large collections".to_string()]))
+    .metric_type(MetricType::MhJaccard)
+    .extra_params(HashMap::from([
+        ("mh_search_with_jaccard".to_string(), "true".to_string()),
+        ("refine_k".to_string(), "3".to_string()),
+    ]))
+    .output_fields(vec!["document_content"])
+    .limit(3)
+    .build()?;
+
+let res = client.search(search_req).await?;
+println!("{:?}", res.results());
+```
+
+```cpp
+milvus::SearchResponse response;
+status = client->Search(milvus::SearchRequest()
+                            .WithCollectionName("dedup_collection")
+                            .WithAnnsField("binary_vector")
+                            .AddEmbeddedText("information retrieval is a research field focused on helping users find relevant data in large collections")
+                            .WithMetricType(milvus::MetricType::MHJACCARD)
+                            .AddExtraParam("mh_search_with_jaccard", "true")
+                            .AddExtraParam("refine_k", "3")
+                            .WithLimit(3)
+                            .AddOutputField("document_content"),
+                        response);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
 }
 ```
 
 ```javascript
 const results = await client.search({
-    collection_name: "dedup_collection",
-    data: "information retrieval is a research field focused on helping users find relevant data in large collections",
-    anns_field: "binary_vector",
-    limit: 3,
-    output_fields: ["document_content"],
+  collection_name: "dedup_collection",
+  anns_field: "binary_vector",
+  data: ["information retrieval is a research field focused on helping users find relevant data in large collections"],
+  output_fields: ["document_content"],
+  search_params: {
     metric_type: "MHJACCARD",
-    params: {
-        mh_search_with_jaccard: true,
-        refine_k: 3,
-    },
+    topk: 3,
+    params: JSON.stringify({ mh_search_with_jaccard: true, refine_k: 3 }),
+  },
 });
-
-for (const hit of results.results) {
-    console.log(`ID: ${hit.id}, Distance: ${hit.score}`);
-    console.log(`Document: ${hit.document_content}`);
-}
+console.log(results);
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/index"
-
-annParam := index.NewMinHashLSHAnnParam().
-    WithSearchWithJACCARD(true).
-    WithRefineK(3)
-
-resultSets, err := cli.Search(ctx, milvusclient.NewSearchOption(
-    "dedup_collection",
-    3,
-    []entity.Vector{entity.Text("information retrieval is a research field focused on helping users find relevant data in large collections")},
-).WithANNSField("binary_vector").
-    WithAnnParam(annParam).
-    WithOutputFields("document_content"))
-if err != nil {
-    fmt.Println(err.Error())
-    return
-}
-
-for _, rs := range resultSets {
-    fmt.Println("IDs: ", rs.IDs)
-    fmt.Println("Scores: ", rs.Scores)
-}
+```csharp
+// Note: Refined MinHash search (`mh_search_with_jaccard` / `refine_k`) is not
+// supported in milvus-sdk-csharp as of v3.0.0 — search params are string-typed,
+// and the server rejects the string form for MINHASH refinement.
 ```
 
 ```bash
@@ -767,20 +888,13 @@ curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "collectionName": "dedup_collection",
-    "data": ["information retrieval is a research field focused on helping users find relevant data in large collections"],
     "annsField": "binary_vector",
+    "data": ["information retrieval is a research field focused on helping users find relevant data in large collections"],
     "limit": 3,
     "outputFields": ["document_content"],
-    "searchParams": {
-        "metric_type": "MHJACCARD",
-        "params": {
-            "mh_search_with_jaccard": true,
-            "refine_k": 3
-        }
-    }
+    "searchParams": {"metric_type": "MHJACCARD", "params": {"mh_search_with_jaccard": true, "refine_k": 3}}
 }'
 ```
 

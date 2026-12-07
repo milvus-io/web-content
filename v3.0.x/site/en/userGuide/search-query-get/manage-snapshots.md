@@ -15,9 +15,11 @@ In this guide, you will learn how to create and manage snapshots, including
 - [Pin/unpin snapshot data](#Pinunpin-snapshot-data),
 - [Restore a snapshot](#Restore-snapshot),
 - [Drop a snapshot](#Drop-snapshot),
+
 - [Export a snapshot](#Export-a-snapshot),
 - [Monitor export jobs](#Monitor-export-jobs),
 - [Restore an external snapshot](#Restore-an-external-snapshot),
+
 - [List restoration jobs](#List-restoration-jobs), and
 - [Get restoration state](#Get-restoration-state).
 
@@ -41,7 +43,10 @@ The code examples below assume that you already have a collection named `my_coll
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -60,23 +65,30 @@ client.flush(collection_name="my_collection")
 client.create_snapshot(
     collection_name="my_collection",
     snapshot_name="backup_20240101",
-    description="Daily backup for January 1st, 2024",
-    compaction_protection_seconds=600
+    description="Daily backup for January 1st, 2024"
 )
 ```
 
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.service.snapshot.request.CreateSnapshotReq;
 import io.milvus.v2.service.utility.request.FlushReq;
-
 import java.util.Collections;
+import io.milvus.v2.service.snapshot.request.CreateSnapshotReq;
+import io.milvus.v2.service.snapshot.request.ListSnapshotsReq;
+import io.milvus.v2.service.snapshot.request.DescribeSnapshotReq;
+import io.milvus.v2.service.snapshot.request.PinSnapshotDataReq;
+import io.milvus.v2.service.snapshot.request.UnpinSnapshotDataReq;
+import io.milvus.v2.service.snapshot.request.RestoreSnapshotReq;
+import io.milvus.v2.service.snapshot.request.DropSnapshotReq;
+import io.milvus.v2.service.snapshot.request.ListRestoreSnapshotJobsReq;
+import io.milvus.v2.service.snapshot.request.GetRestoreSnapshotStateReq;
 
-MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
+ConnectConfig config = ConnectConfig.builder()
         .uri("http://localhost:19530")
         .token("root:Milvus")
-        .build());
+        .build();
+MilvusClientV2 client = new MilvusClientV2(config);
 
 // Recommended: Flush data before creating snapshot to ensure all data is included
 client.flush(FlushReq.builder()
@@ -94,27 +106,24 @@ client.createSnapshot(CreateSnapshotReq.builder()
 ```go
 import (
     "context"
-
+    "log"
     "github.com/milvus-io/milvus/client/v3/milvusclient"
+    "fmt"
 )
 
 client, err := milvusclient.New(context.Background(), &milvusclient.ClientConfig{
-    Address:  "localhost:19530",
-    Username: "root",
-    Password: "Milvus",
+    Address: "http://localhost:19530",
+    APIKey:  "root:Milvus",
 })
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 defer client.Close(context.Background())
 
 // Recommended: Flush data before creating snapshot to ensure all data is included
-flushTask, err := client.Flush(context.Background(), milvusclient.NewFlushOption("my_collection"))
+_, err = client.Flush(context.Background(), milvusclient.NewFlushOption("my_collection"))
 if err != nil {
-    panic(err)
-}
-if err = flushTask.Await(context.Background()); err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 
 // Create snapshot
@@ -123,46 +132,129 @@ createOpt := milvusclient.NewCreateSnapshotOption("backup_20240101", "my_collect
 
 err = client.CreateSnapshot(context.Background(), createOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
+}
+```
+
+```rust
+use milvus::v2::error::Result;
+use milvus::v2::prelude::*;
+
+let config = ConnectConfig::new().uri("http://localhost:19530").token("root:Milvus");
+let client = ClientV2::new(&config).await?;
+
+// Recommended: Flush data before creating snapshot to ensure all data is included
+client.flush(
+    FlushRequest::builder()
+        .collection_names(["my_collection"])
+        .build()?,
+).await?;
+
+// Create snapshot for entire collection
+client.create_snapshot(
+    CreateSnapshotRequest::builder()
+        .collection_name("my_collection")
+        .snapshot_name("backup_20240101")
+        .description("Daily backup for January 1st, 2024")
+        .build()?,
+).await?;
+```
+
+```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+#include <memory>
+
+auto client = milvus::MilvusClientV2::Create();
+milvus::ConnectParam connect_param{"http://localhost:19530", "root:Milvus"};
+auto status = client->Connect(connect_param);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Recommended: Flush data before creating snapshot to ensure all data is included
+status = client->Flush(milvus::FlushRequest().WithCollectionNames({"my_collection"}));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Create snapshot for entire collection
+status = client->CreateSnapshot(milvus::CreateSnapshotRequest()
+                                    .WithCollectionName("my_collection")
+                                    .WithSnapshotName("backup_20240101")
+                                    .WithDescription("Daily backup for January 1st, 2024"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
 }
 ```
 
 ```javascript
-import { MilvusClient } from "@zilliz/milvus2-sdk-node";
+import { MilvusClient } from '@zilliz/milvus2-sdk-node';
+
+// node.js
 
 const client = new MilvusClient({
-    address: "http://localhost:19530",
-    token: "root:Milvus",
+  address: 'http://localhost:19530',
+  token: 'root:Milvus'
 });
 
 // Recommended: Flush data before creating snapshot to ensure all data is included
-await client.flushSync({
-    collection_names: ["my_collection"],
-});
+await client.flush({ collection_names: ['my_collection'] });
 
 // Create snapshot for entire collection
 await client.createSnapshot({
-    collection_name: "my_collection",
-    snapshot_name: "backup_20240101",
-    description: "Daily backup for January 1st, 2024",
+  collection_name: 'my_collection',
+  snapshot_name: 'backup_20240101',
+  description: 'Daily backup for January 1st, 2024'
+});
+```
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Snapshot;
+using Milvus.Client.V2.Requests.Utility;
+using Milvus.Client.V2.Types;
+
+var config = new ConnectConfig
+{
+    Uri = "http://localhost:19530",
+    Username = "root",
+    Password = "Milvus"
+};
+using var client = new MilvusClientV2(config);
+await client.ConnectAsync();
+
+// Recommended: Flush data before creating snapshot to ensure all data is included
+await client.FlushAsync(new FlushReq { CollectionNames = ["my_collection"] });
+
+// Create snapshot for entire collection
+await client.CreateSnapshotAsync(new CreateSnapshotReq
+{
+    CollectionName = "my_collection",
+    SnapshotName = "backup_20240101",
+    Description = "Daily backup for January 1st, 2024"
 });
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
+# restful
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/flush" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "collectionName": "my_collection"
+  }'
 
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/create" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/create" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection",
     "snapshotName": "backup_20240101",
-    "description": "Daily backup for January 1st, 2024",
-    "compactionProtectionSeconds": 600
-}'
+    "description": "Daily backup for January 1st, 2024"
+  }'
 ```
 
 ## List snapshots
@@ -175,63 +267,88 @@ Snapshot names are unique within their collections, and multiple collections may
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-# List snapshots of a collection
+# List all snapshots for a collection
 snapshots = client.list_snapshots(
     collection_name="my_collection"
 )
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.ListSnapshotsReq;
-import io.milvus.v2.service.snapshot.response.ListSnapshotsResp;
-
-import java.util.List;
-
 // List all snapshots for a collection
-ListSnapshotsResp listResp = client.listSnapshots(ListSnapshotsReq.builder()
+client.listSnapshots(ListSnapshotsReq.builder()
         .collectionName("my_collection")
         .build());
-List<String> snapshots = listResp.getSnapshots();
 ```
 
 ```go
-// Add this import to the same Go file for the following examples.
-import "fmt"
-
 // List snapshots for collection
 listOpt := milvusclient.NewListSnapshotsOption("my_collection")
 
 snapshots, err := client.ListSnapshots(context.Background(), listOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
-fmt.Println(snapshots)
+```
+
+```rust
+// List all snapshots for a collection
+let snapshots = client.list_snapshots(
+    ListSnapshotsRequest::builder()
+        .collection_name("my_collection")
+        .build()?,
+).await?;
+println!("{:?}", snapshots);
+```
+
+```cpp
+// List snapshots for collection
+milvus::ListSnapshotsResponse snapshots;
+status = client->ListSnapshots(milvus::ListSnapshotsRequest()
+                                    .WithCollectionName("my_collection"),
+                               snapshots);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
+// node.js
 // List all snapshots for a collection
-const { snapshots } = await client.listSnapshots({
-    collection_name: "my_collection",
+const snapshots = await client.listSnapshots({
+  collection_name: 'my_collection'
 });
+console.log(snapshots);
+```
+
+```csharp
+// List all snapshots for a collection
+ListSnapshotsResp snapshots = await client.ListSnapshotsAsync(new ListSnapshotsReq
+{
+    CollectionName = "my_collection"
+});
+foreach (string name in snapshots.Snapshots)
+{
+    Console.WriteLine(name);
+}
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/list" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/list" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection"
-}'
+  }'
 ```
 
 In RESTful API responses, the list endpoint also returns a `snapshotSummaries` array alongside the snapshot names. Each summary carries the snapshot `name`, `description`, `createTs` (a hybrid timestamp), and `createUtcTs` (Unix milliseconds), ordered most recent first, so you can inspect snapshot metadata without describing each snapshot individually.
@@ -244,74 +361,101 @@ You can get the detailed information about a specific snapshot.
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
 snapshot_info = client.describe_snapshot(
     snapshot_name="backup_20240101",
-    collection_name="my_collection"
+    collection_name="my_collection",
 )
 
-print(f"Snapshot: {snapshot_info.name}")
+print(f"Snapshot name: {snapshot_info.name}")
 print(f"Collection: {snapshot_info.collection_name}")
 print(f"Created: {snapshot_info.create_ts}")
 print(f"Description: {snapshot_info.description}")
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.DescribeSnapshotReq;
-import io.milvus.v2.service.snapshot.response.DescribeSnapshotResp;
-
-DescribeSnapshotResp snapshotInfo = client.describeSnapshot(DescribeSnapshotReq.builder()
+// Describe a snapshot
+client.describeSnapshot(DescribeSnapshotReq.builder()
         .collectionName("my_collection")
         .snapshotName("backup_20240101")
         .build());
-
-System.out.println("Snapshot: " + snapshotInfo.getName());
-System.out.println("Collection: " + snapshotInfo.getCollectionName());
-System.out.println("Created: " + snapshotInfo.getCreateTs());
-System.out.println("Description: " + snapshotInfo.getDescription());
 ```
 
 ```go
 describeOpt := milvusclient.NewDescribeSnapshotOption("backup_20240101", "my_collection")
+
 resp, err := client.DescribeSnapshot(context.Background(), describeOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 
-fmt.Printf("Snapshot: %s\n", resp.GetName())
+fmt.Printf("Snapshot ID: %s\n", resp.GetName())
 fmt.Printf("Collection: %s\n", resp.GetCollectionName())
-fmt.Printf("Created at: %d\n", resp.GetCreateTs())
+```
+
+```rust
+// Describe a snapshot
+let snapshot_info = client.describe_snapshot(
+    DescribeSnapshotRequest::builder()
+        .collection_name("my_collection")
+        .snapshot_name("backup_20240101")
+        .build()?,
+).await?;
+println!("{:?}", snapshot_info);
+```
+
+```cpp
+// Describe a snapshot
+milvus::DescribeSnapshotResponse snapshot_info;
+status = client->DescribeSnapshot(milvus::DescribeSnapshotRequest()
+                                      .WithCollectionName("my_collection")
+                                      .WithSnapshotName("backup_20240101"),
+                                  snapshot_info);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
-const snapshotInfo = await client.describeSnapshot({
-    collection_name: "my_collection",
-    snapshot_name: "backup_20240101",
+// node.js
+// Describe a snapshot
+const snapshot_info = await client.describeSnapshot({
+  collection_name: 'my_collection',
+  snapshot_name: 'backup_20240101'
 });
+console.log(snapshot_info);
+```
 
-console.log(`Snapshot: ${snapshotInfo.name}`);
-console.log(`Collection: ${snapshotInfo.collection_name}`);
-console.log(`Created: ${snapshotInfo.create_ts}`);
-console.log(`Description: ${snapshotInfo.description}`);
+```csharp
+// Describe a snapshot
+DescribeSnapshotResp snapshotInfo = await client.DescribeSnapshotAsync(new DescribeSnapshotReq
+{
+    CollectionName = "my_collection",
+    SnapshotName = "backup_20240101"
+});
+Console.WriteLine($"Snapshot name: {snapshotInfo.Name}");
+Console.WriteLine($"Collection: {snapshotInfo.CollectionName}");
+Console.WriteLine($"Created: {snapshotInfo.CreateTs}");
+Console.WriteLine($"Description: {snapshotInfo.Description}");
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/describe" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/describe" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection",
     "snapshotName": "backup_20240101"
-}'
+  }'
 ```
 
 The snapshot details include the partitions covered by the snapshot and, once the snapshot has been exported, the object-storage location of the snapshot metadata (returned as `s3Location` in the RESTful API response).
@@ -326,7 +470,10 @@ You can also set a time-to-live (TTL) duration for the pin operation so that the
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -343,18 +490,14 @@ client.unpin_snapshot_data(
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.PinSnapshotDataReq;
-import io.milvus.v2.service.snapshot.request.UnpinSnapshotDataReq;
-import io.milvus.v2.service.snapshot.response.PinSnapshotDataResp;
-
-PinSnapshotDataResp pinResp = client.pinSnapshotData(PinSnapshotDataReq.builder()
-        .snapshotName("backup_20240101")
+Long pinId = client.pinSnapshotData(PinSnapshotDataReq.builder()
         .collectionName("my_collection")
+        .snapshotName("backup_20240101")
         .ttlSeconds(3600L)
-        .build());
+        .build()).getPinId();
 
 client.unpinSnapshotData(UnpinSnapshotDataReq.builder()
-        .pinId(pinResp.getPinId())
+        .pinId(pinId)
         .build());
 ```
 
@@ -364,55 +507,103 @@ pinID, err := client.PinSnapshotData(
     milvusclient.NewPinSnapshotDataOption("backup_20240101", "my_collection").WithTTL(3600),
 )
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 
 defer func() {
-    _ = client.UnpinSnapshotData(
-        context.Background(),
-        milvusclient.NewUnpinSnapshotDataOption(pinID),
-    )
+    _ = client.UnpinSnapshotData(context.Background(), milvusclient.NewUnpinSnapshotDataOption(pinID))
 }()
 
-// Do work with pinned snapshot data.
+// do work with pinned snapshot data
+```
+
+```rust
+// Pin snapshot data
+let pin_id = client.pin_snapshot_data(
+    PinSnapshotDataRequest::builder()
+        .collection_name("my_collection")
+        .snapshot_name("backup_20240101")
+        .ttl_seconds(3600)
+        .build()?,
+).await?.pin_id();
+
+// Unpin snapshot data
+client.unpin_snapshot_data(
+    UnpinSnapshotDataRequest::builder()
+        .pin_id(pin_id)
+        .build()?,
+).await?;
+```
+
+```cpp
+// Pin snapshot data
+milvus::PinSnapshotDataResponse pin_resp;
+status = client->PinSnapshotData(milvus::PinSnapshotDataRequest()
+                                     .WithCollectionName("my_collection")
+                                     .WithSnapshotName("backup_20240101")
+                                     .WithTtlSeconds(3600),
+                                 pin_resp);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+// Unpin snapshot data
+status = client->UnpinSnapshotData(milvus::UnpinSnapshotDataRequest()
+                                        .WithPinID(pin_resp.PinID()));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
-const { pin_id } = await client.pinSnapshotData({
-    snapshot_name: "backup_20240101",
-    collection_name: "my_collection",
-    ttl_seconds: 3600,
+// node.js
+// Pin snapshot data
+const pin_resp = await client.pinSnapshotData({
+  collection_name: 'my_collection',
+  snapshot_name: 'backup_20240101',
+  ttl_seconds: 3600
 });
 
+// Unpin snapshot data
 await client.unpinSnapshotData({
-    pin_id: pin_id,
+  pin_id: pin_resp.pin_id
+});
+```
+
+```csharp
+// Pin snapshot data
+long pinId = (await client.PinSnapshotDataAsync(new PinSnapshotDataReq
+{
+    CollectionName = "my_collection",
+    SnapshotName = "backup_20240101",
+    TtlSeconds = 3600
+})).PinId;
+
+// Unpin snapshot data
+await client.UnpinSnapshotDataAsync(new UnpinSnapshotDataReq
+{
+    PinId = pinId
 });
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-# The pin response carries the pinId that the unpin request needs
-PIN_ID=$(curl --silent --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/pin" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+curl --request POST \
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/pin" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection",
     "snapshotName": "backup_20240101",
     "ttlSeconds": 3600
-}' | jq -r '.data.pinId')
+  }'
 
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/unpin" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d "{
-    \"pinId\": \"${PIN_ID}\"
-}"
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/unpin" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
+    "pinId": "446393534224220348"
+  }'
 ```
 
 ## Restore snapshot
@@ -432,7 +623,10 @@ To restore a snapshot, do as follows:
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -440,61 +634,90 @@ To restore a snapshot, do as follows:
 # Restore snapshot to new collection
 job_id = client.restore_snapshot(
     snapshot_name="backup_20240101",
-    collection_name="restored_collection",
+    source_collection_name="my_collection",
+    target_collection_name="restored_collection",
 )
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.RestoreSnapshotReq;
-import io.milvus.v2.service.snapshot.response.RestoreSnapshotResp;
-
 // Restore snapshot to new collection
-RestoreSnapshotResp restoreResp = client.restoreSnapshot(RestoreSnapshotReq.builder()
-        .snapshotName("backup_20240101")
+client.restoreSnapshot(RestoreSnapshotReq.builder()
         .sourceCollectionName("my_collection")
         .targetCollectionName("restored_collection")
+        .snapshotName("backup_20240101")
         .build());
-Long jobId = restoreResp.getJobId();
 ```
 
 ```go
 restoreOpt := milvusclient.NewRestoreSnapshotOption(
-    "backup_20240101",     // snapshot name
-    "my_collection",       // source collection holding the snapshot
-    "restored_collection", // target collection
+    "backup_20240101",
+    "my_collection",
+    "restored_collection",
 )
 
 jobID, err := client.RestoreSnapshot(context.Background(), restoreOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
+```
 
-fmt.Println(jobID)
+```rust
+// Restore snapshot to new collection
+let job_id = client.restore_snapshot(
+    RestoreSnapshotRequest::builder()
+        .snapshot_name("backup_20240101")
+        .source_collection_name("my_collection")
+        .target_collection_name("restored_collection")
+        .build()?,
+).await?.job_id();
+println!("job id: {}", job_id);
+```
+
+```cpp
+// Restore snapshot to new collection
+milvus::RestoreSnapshotResponse restore_resp;
+status = client->RestoreSnapshot(milvus::RestoreSnapshotRequest()
+                                      .WithSourceCollectionName("my_collection")
+                                      .WithSnapshotName("backup_20240101")
+                                      .WithTargetCollectionName("restored_collection"),
+                                  restore_resp);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
+// node.js
 // Restore snapshot to new collection
-const { job_id } = await client.restoreSnapshot({
-    snapshot_name: "backup_20240101",
-    source_collection_name: "my_collection",
-    target_collection_name: "restored_collection",
+const restore_resp = await client.restoreSnapshot({
+  source_collection_name: 'my_collection',
+  target_collection_name: 'restored_collection',
+  snapshot_name: 'backup_20240101'
 });
+console.log(restore_resp);
+```
+
+```csharp
+// Restore snapshot to new collection
+long jobId = (await client.RestoreSnapshotAsync(new RestoreSnapshotReq
+{
+    SnapshotName = "backup_20240101",
+    SourceCollectionName = "my_collection",
+    TargetCollectionName = "restored_collection"
+})).JobId;
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/restore" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/restore" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "sourceCollectionName": "my_collection",
     "targetCollectionName": "restored_collection",
     "snapshotName": "backup_20240101"
-}'
+  }'
 ```
 
 For details on monitoring the progress of a restoration job, refer to [Get restoration state](#Get-restoration-state).
@@ -507,7 +730,10 @@ You can drop a snapshot if it is no longer needed. You are advised to remove old
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -519,8 +745,6 @@ client.drop_snapshot(
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.DropSnapshotReq;
-
 client.dropSnapshot(DropSnapshotReq.builder()
         .collectionName("my_collection")
         .snapshotName("backup_20240101")
@@ -529,33 +753,59 @@ client.dropSnapshot(DropSnapshotReq.builder()
 
 ```go
 dropOpt := milvusclient.NewDropSnapshotOption("backup_20240101", "my_collection")
-err = client.DropSnapshot(context.Background(), dropOpt)
+
+err := client.DropSnapshot(context.Background(), dropOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
+}
+```
+
+```rust
+client.drop_snapshot(
+    DropSnapshotRequest::builder()
+        .collection_name("my_collection")
+        .snapshot_name("backup_20240101")
+        .build()?,
+).await?;
+```
+
+```cpp
+status = client->DropSnapshot(milvus::DropSnapshotRequest()
+                                     .WithCollectionName("my_collection")
+                                     .WithSnapshotName("backup_20240101"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
 }
 ```
 
 ```javascript
+// node.js
 await client.dropSnapshot({
-    collection_name: "my_collection",
-    snapshot_name: "backup_20240101",
+  collection_name: 'my_collection',
+  snapshot_name: 'backup_20240101'
+});
+```
+
+```csharp
+await client.DropSnapshotAsync(new DropSnapshotReq
+{
+    CollectionName = "my_collection",
+    SnapshotName = "backup_20240101"
 });
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/drop" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/snapshots/drop" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection",
     "snapshotName": "backup_20240101"
-}'
+  }'
 ```
+
 
 ## Export a snapshot
 
@@ -750,6 +1000,7 @@ curl --request POST \
 
 For details on monitoring the progress of the restoration job, refer to [Get restoration state](#Get-restoration-state).
 
+
 ## List restoration jobs
 
 You can use this API to get a list of snapshot restoration jobs, including both ordinary and external snapshot restores. When you pass a collection name, only jobs whose target is that collection are returned; otherwise all restoration jobs are listed.
@@ -758,7 +1009,10 @@ You can use this API to get a list of snapshot restoration jobs, including both 
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -767,7 +1021,7 @@ You can use this API to get a list of snapshot restoration jobs, including both 
 jobs = client.list_restore_snapshot_jobs()
 
 for job in jobs:
-    print(f"Job {job.job_id}: {job.snapshot_name} -> Collection {job.collection_id}")
+    print(f"Job {job.job_id}: {job.snapshot_name} -> Collection {job.collection_name}")
     print(f"  State: {job.state}, Progress: {job.progress}%")
 
 # List restore jobs for a specific collection
@@ -775,90 +1029,81 @@ jobs = client.list_restore_snapshot_jobs(collection_name="my_collection")
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.ListRestoreSnapshotJobsReq;
-import io.milvus.v2.service.snapshot.response.ListRestoreSnapshotJobsResp;
-import io.milvus.v2.service.snapshot.response.RestoreSnapshotJobInfo;
-
 // List all restore jobs
-ListRestoreSnapshotJobsResp jobsResp = client.listRestoreSnapshotJobs(ListRestoreSnapshotJobsReq.builder()
-        .build());
-
-for (RestoreSnapshotJobInfo job : jobsResp.getJobs()) {
-    System.out.printf("Job %d: %s -> Collection %s%n",
-            job.getJobId(), job.getSnapshotName(), job.getCollectionName());
-    System.out.printf("  State: %s, Progress: %d%%%n", job.getState(), job.getProgress());
-}
-
-// List restore jobs for a specific collection
-jobsResp = client.listRestoreSnapshotJobs(ListRestoreSnapshotJobsReq.builder()
+client.listRestoreSnapshotJobs(ListRestoreSnapshotJobsReq.builder()
         .collectionName("my_collection")
         .build());
 ```
 
 ```go
-// List all restore jobs
-jobsOpt := milvusclient.NewListRestoreSnapshotJobsOption()
-jobs, err := client.ListRestoreSnapshotJobs(context.Background(), jobsOpt)
+jobs, err := client.ListRestoreSnapshotJobs(context.Background(), milvusclient.NewListRestoreSnapshotJobsOption().WithCollectionName("my_collection"))
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 
 for _, job := range jobs {
     fmt.Printf("Job %d: %s -> Collection %s\n",
         job.GetJobId(), job.GetSnapshotName(), job.GetCollectionName())
     fmt.Printf("  State: %s, Progress: %d%%\n",
-        job.GetState(), job.GetProgress())
+        job.GetState().String(), job.GetProgress())
 }
+```
 
-// List restore jobs for a specific collection
-jobsOpt = milvusclient.NewListRestoreSnapshotJobsOption().
-    WithCollectionName("my_collection")
-jobs, err = client.ListRestoreSnapshotJobs(context.Background(), jobsOpt)
-if err != nil {
-    panic(err)
+```rust
+// List all restore jobs
+let jobs = client.list_restore_snapshot_jobs(
+    ListRestoreSnapshotJobsRequest::builder()
+        .collection_name("my_collection")
+        .build()?,
+).await?;
+for job in jobs.jobs() {
+    println!("Job {}: {} -> Collection {}", job.get_job_id(), job.get_snapshot_name(), job.get_collection_name());
+    println!("  State: {:?}, Progress: {}%", job.get_state(), job.get_progress());
 }
-for _, job := range jobs {
-    fmt.Printf("Job %d: %s -> Collection %s\n",
-        job.GetJobId(), job.GetSnapshotName(), job.GetCollectionName())
+```
+
+```cpp
+// List all restore jobs
+milvus::ListRestoreSnapshotJobsResponse jobs;
+status = client->ListRestoreSnapshotJobs(milvus::ListRestoreSnapshotJobsRequest()
+                                             .WithCollectionName("my_collection"),
+                                         jobs);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
 }
 ```
 
 ```javascript
+// node.js
 // List all restore jobs
-let jobsResp = await client.listRestoreSnapshotJobs();
-
-for (const job of jobsResp.jobs) {
-    console.log(`Job ${job.job_id}: ${job.snapshot_name} -> Collection ${job.collection_name}`);
-    console.log(`  State: ${job.state}, Progress: ${job.progress}%`);
-}
-
-// List restore jobs for a specific collection
-jobsResp = await client.listRestoreSnapshotJobs({
-    collection_name: "my_collection",
+const jobs = await client.listRestoreSnapshotJobs({
+  collection_name: 'my_collection'
 });
+console.log(jobs);
+```
+
+```csharp
+// List all restore jobs
+ListRestoreSnapshotJobsResp jobs = await client.ListRestoreSnapshotJobsAsync(new ListRestoreSnapshotJobsReq
+{
+    CollectionName = "my_collection"
+});
+foreach (RestoreSnapshotJobInfo job in jobs.Jobs)
+{
+    Console.WriteLine($"Job {job.JobId}: {job.SnapshotName} -> Collection {job.CollectionName}");
+    Console.WriteLine($"  State: {job.State}, Progress: {job.Progress}%");
+}
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
-# List all restore jobs
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/list" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{}'
-
-# List restore jobs for a specific collection
-curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/list" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/list" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "collectionName": "my_collection"
-}'
+  }'
 ```
 
 ## Get restoration state
@@ -869,7 +1114,10 @@ Once you have a restoration job ID, you can use it to retrieve restoration progr
     <a href="#python">Python</a>
     <a href="#java">Java</a>
     <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
@@ -878,7 +1126,7 @@ state = client.get_restore_snapshot_state(job_id=12345)
 
 print(f"Job ID: {state.job_id}")
 print(f"Snapshot Name: {state.snapshot_name}")
-print(f"Collection ID: {state.collection_id}")
+print(f"Collection: {state.collection_name}")
 print(f"State: {state.state}")
 print(f"Progress: {state.progress}%")
 if state.state == "RestoreSnapshotFailed":
@@ -887,71 +1135,83 @@ print(f"Time Cost: {state.time_cost}ms")
 ```
 
 ```java
-import io.milvus.v2.service.snapshot.request.GetRestoreSnapshotStateReq;
-import io.milvus.v2.service.snapshot.response.GetRestoreSnapshotStateResp;
-import io.milvus.v2.service.snapshot.response.RestoreSnapshotJobInfo;
-
-GetRestoreSnapshotStateResp stateResp = client.getRestoreSnapshotState(GetRestoreSnapshotStateReq.builder()
+// Get restoration state
+client.getRestoreSnapshotState(GetRestoreSnapshotStateReq.builder()
         .jobId(12345L)
         .build());
-RestoreSnapshotJobInfo state = stateResp.getJobInfo();
-
-System.out.println("Job ID: " + state.getJobId());
-System.out.println("Snapshot Name: " + state.getSnapshotName());
-System.out.println("Collection: " + state.getCollectionName());
-System.out.println("State: " + state.getState());
-System.out.println("Progress: " + state.getProgress() + "%");
-if ("RestoreSnapshotFailed".equals(state.getState())) {
-    System.out.println("Failure Reason: " + state.getReason());
-}
-System.out.println("Time Cost: " + state.getTimeCost() + "ms");
 ```
 
 ```go
 stateOpt := milvusclient.NewGetRestoreSnapshotStateOption(12345)
+
 state, err := client.GetRestoreSnapshotState(context.Background(), stateOpt)
 if err != nil {
-    panic(err)
+    log.Fatal(err)
 }
 
 fmt.Printf("Job ID: %d\n", state.GetJobId())
 fmt.Printf("Snapshot Name: %s\n", state.GetSnapshotName())
 fmt.Printf("Collection: %s\n", state.GetCollectionName())
-fmt.Printf("State: %s\n", state.GetState())
+fmt.Printf("State: %s\n", state.GetState().String())
 fmt.Printf("Progress: %d%%\n", state.GetProgress())
-if state.GetState().String() == "RestoreSnapshotFailed" {
-    fmt.Printf("Failure Reason: %s\n", state.GetReason())
-}
 fmt.Printf("Time Cost: %dms\n", state.GetTimeCost())
 ```
 
-```javascript
-const stateResp = await client.getRestoreSnapshotState({
-    job_id: 12345,
-});
-const state = stateResp.info;
+```rust
+// Get restoration state
+let state = client.get_restore_snapshot_state(
+    GetRestoreSnapshotStateRequest::builder()
+        .job_id(12345)
+        .build()?,
+).await?;
+println!("Job ID: {}", state.job_info().get_job_id());
+println!("Snapshot Name: {}", state.job_info().get_snapshot_name());
+println!("State: {:?}", state.job_info().get_state());
+println!("Progress: {}%", state.job_info().get_progress());
+```
 
-console.log(`Job ID: ${state.job_id}`);
-console.log(`Snapshot Name: ${state.snapshot_name}`);
-console.log(`Collection: ${state.collection_name}`);
-console.log(`State: ${state.state}`);
-console.log(`Progress: ${state.progress}%`);
-if (state.state === "RestoreSnapshotFailed") {
-    console.log(`Failure Reason: ${state.reason}`);
+```cpp
+// Get restoration state
+milvus::GetRestoreSnapshotStateResponse state;
+status = client->GetRestoreSnapshotState(milvus::GetRestoreSnapshotStateRequest()
+                                              .WithJobID(12345),
+                                          state);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
 }
-console.log(`Time Cost: ${state.time_cost}ms`);
+```
+
+```javascript
+// node.js
+// Get restoration state
+const state = await client.getRestoreSnapshotState({
+  job_id: 12345
+});
+console.log(state);
+```
+
+```csharp
+// Get restoration state
+GetRestoreSnapshotStateResp state = await client.GetRestoreSnapshotStateAsync(new GetRestoreSnapshotStateReq
+{
+    JobId = 12345
+});
+RestoreSnapshotJobInfo jobInfo = state.JobInfo;
+Console.WriteLine($"Job ID: {jobInfo.JobId}");
+Console.WriteLine($"Snapshot Name: {jobInfo.SnapshotName}");
+Console.WriteLine($"Collection: {jobInfo.CollectionName}");
+Console.WriteLine($"State: {jobInfo.State}");
+Console.WriteLine($"Progress: {jobInfo.Progress}%");
+Console.WriteLine($"Time Cost: {jobInfo.TimeCost}ms");
 ```
 
 ```bash
-export CLUSTER_ENDPOINT="http://localhost:19530"
-export TOKEN="root:Milvus"
-
+# restful
 curl --request POST \
---url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/describe" \
---header "Authorization: Bearer ${TOKEN}" \
---header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
--d '{
+  --url "${CLUSTER_ENDPOINT}/v2/vectordb/jobs/snapshot/describe" \
+  --header "Authorization: Bearer ${TOKEN}" \
+  --header "Content-Type: application/json" \
+  -d '{
     "jobId": "12345"
-}'
+  }'
 ```

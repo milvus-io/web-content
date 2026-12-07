@@ -22,6 +22,7 @@ As shown in the figure above, suppose you need to grant three different privileg
 
 By using a privilege group, you can grant multiple privileges in bulk to a role.
 
+
 ## Built-in privilege groups
 
 For ease-of-use, Milvus provides a total of 9 built-in privilege groups on the collection, database, and instance level: CollectionReadOnly, CollectionReadWrite, CollectionAdmin, DatabaseReadOnly, DatabaseReadWrite, DatabaseAdmin, ClusterReadOnly, ClusterReadWrite and ClusterAdmin.
@@ -547,9 +548,12 @@ The table below lists the specific privileges included in the three built-in pri
    </tr>
 </table>
 
+
+
 ## Procedures
 
-You can create a privilege group and then add privileges to the privilege group. 
+
+You can create a privilege group and then add privileges to the privilege group.
 
 ### Create a privilege group
 
@@ -557,19 +561,69 @@ The following example demonstrates how to create a privilege group named `privil
 
 <div class="multipleCode">
     <a href="#python">Python</a>
-    <a href="#go">Go</a>
     <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
 from pymilvus import MilvusClient
+
+client = MilvusClient(
+    uri="http://localhost:19530",
+    token="root:Milvus",
+)
+
 client.create_privilege_group(group_name='privilege_group_1')
 ```
 
+```java
+import io.milvus.v2.service.rbac.request.CreatePrivilegeGroupReq;
+import io.milvus.v2.service.rbac.request.AddPrivilegesToGroupReq;
+import java.util.Arrays;
+import io.milvus.v2.service.rbac.request.RemovePrivilegesFromGroupReq;
+import java.util.Collections;
+import io.milvus.v2.service.rbac.PrivilegeGroup;
+import io.milvus.v2.service.rbac.request.ListPrivilegeGroupsReq;
+import io.milvus.v2.service.rbac.response.ListPrivilegeGroupsResp;
+import java.util.List;
+import io.milvus.v2.service.rbac.request.DropPrivilegeGroupReq;
+import io.milvus.v2.client.ConnectConfig;
+import io.milvus.v2.client.MilvusClientV2;
+
+ConnectConfig connectConfig = ConnectConfig.builder()
+        .uri("http://localhost:19530")
+        .token("root:Milvus")
+        .build();
+MilvusClientV2 client = new MilvusClientV2(connectConfig);
+
+client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
+        .groupName("privilege_group_1")
+        .build());
+```
+
 ```go
-import "github.com/milvus-io/milvus/client/v3/milvusclient"
+import (
+    "context"
+    "fmt"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx := context.Background()
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: "http://localhost:19530",
+    APIKey:  "root:Milvus",
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
 
 err = client.CreatePrivilegeGroup(ctx, milvusclient.NewCreatePrivilegeGroupOption("privilege_group_1"))
 if err != nil {
@@ -578,26 +632,81 @@ if err != nil {
 }
 ```
 
-```java
-import io.milvus.v2.service.rbac.request.CreatePrivilegeGroupReq;
+```rust
+use milvus::v2::prelude::*;
+let client = ClientV2::new(
+    &ConnectConfig::new()
+        .uri("http://localhost:19530")
+        .token("root:Milvus"),
+)
+.await?;
 
-client.createPrivilegeGroup(CreatePrivilegeGroupReq.builder()
-        .groupName("privilege_group_1")
-        .build());
+client
+    .create_privilege_group(
+        CreatePrivilegeGroupRequest::builder()
+            .group_name("privilege_group_1")
+            .build()?,
+    )
+
+    .await?;
+```
+
+```cpp
+#include <iostream>
+#include "milvus/MilvusClientV2.h"
+
+auto client = milvus::MilvusClientV2::Create();
+auto status = client->Connect(milvus::ConnectParam("http://localhost:19530").WithToken("root:Milvus"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
+
+status = client->CreatePrivilegeGroup(milvus::CreatePrivilegeGroupRequest().WithGroupName("privilege_group_1"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
+import { MilvusClient } from '@zilliz/milvus2-sdk-node';
+
+const client = new MilvusClient({
+  address: 'http://localhost:19530',
+  token: 'root:Milvus',
+});
+
 await client.createPrivilegeGroup({
   group_name: 'privilege_group_1',
 });
 ```
 
+```csharp
+using Milvus.Client.V2.Requests.Rbac;
+using Milvus.Client.V2.Responses.Rbac;
+using Milvus.Client.V2;
+
+var config = new ConnectConfig
+{
+    Uri = "http://localhost:19530"
+};
+using var client = new MilvusClientV2(config);
+
+await client.ConnectAsync();
+
+await client.CreatePrivilegeGroupAsync(new CreatePrivilegeGroupReq
+{
+    GroupName = "privilege_group_1"
+});
+```
+
 ```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/privilege_groups/create" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "privilegeGroupName":"privilege_group_1"
 }'
@@ -609,20 +718,27 @@ The following example demonstrates how to add privileges `Query` and `Search` to
 
 <div class="multipleCode">
     <a href="#python">Python</a>
-    <a href="#go">Go</a>
     <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient
 client.add_privileges_to_group(group_name='privilege_group_1', privileges=['Query', 'Search'])
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/milvusclient"
+```java
+client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
+        .groupName("privilege_group_1")
+        .privileges(Arrays.asList("Query", "Search"))
+        .build());
+```
 
+```go
 privileges := []string{"Query", "Search"}
 err = client.AddPrivilegesToGroup(ctx, milvusclient.NewAddPrivilegesToGroupOption("privilege_group_1", privileges...))
 if err != nil {
@@ -631,29 +747,49 @@ if err != nil {
 }
 ```
 
-```java
-import io.milvus.v2.service.rbac.request.AddPrivilegesToGroupReq;
+```rust
+client
+    .add_privileges_to_group(
+        AddPrivilegesToGroupRequest::builder()
+            .group_name("privilege_group_1")
+            .privileges(["Query", "Search"])
+            .build()?,
+    )
+    .await?;
+```
 
-client.addPrivilegesToGroup(AddPrivilegesToGroupReq.builder()
-        .groupName("privilege_group_1")
-        .privileges(Arrays.asList("Query", "Search"))
-        .build());
+```cpp
+auto status = client->AddPrivilegesToGroup(milvus::AddPrivilegesToGroupRequest()
+                                              .WithGroupName("privilege_group_1")
+                                              .WithPrivileges({"Query", "Search"}));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 await client.addPrivilegesToGroup({
-  group_name: 'privilege_group_1',
-  privileges: ['Query', 'Search'],
+  group_name: "privilege_group_1",
+  privileges: ["Query", "Search"],
 });
+```
 
+```csharp
+await client.AddPrivilegesToGroupAsync(new AddPrivilegesToGroupReq
+{
+    GroupName = "privilege_group_1",
+    Privileges = ["Query", "Search"]
+});
 ```
 
 ```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/privilege_groups/add_privileges_to_group" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "privilegeGroupName":"privilege_group_1",
     "privileges":["Query", "Search"]
@@ -666,20 +802,27 @@ The following example demonstrates how to remove the privilege `Search` from the
 
 <div class="multipleCode">
     <a href="#python">Python</a>
-    <a href="#go">Go</a>
     <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient
 client.remove_privileges_from_group(group_name='privilege_group_1', privileges=['Search'])
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/milvusclient"
+```java
+client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
+        .groupName("privilege_group_1")
+        .privileges(Collections.singletonList("Search"))
+        .build());
+```
 
+```go
 err = client.RemovePrivilegesFromGroup(ctx, milvusclient.NewRemovePrivilegesFromGroupOption("privilege_group_1", []string{"Search"}...))
 if err != nil {
     fmt.Println(err.Error())
@@ -687,13 +830,24 @@ if err != nil {
 }
 ```
 
-```java
-import io.milvus.v2.service.rbac.request.RemovePrivilegesFromGroupReq;
+```rust
+client
+    .remove_privileges_from_group(
+        RemovePrivilegesFromGroupRequest::builder()
+            .group_name("privilege_group_1")
+            .privileges(["Search"])
+            .build()?,
+    )
+    .await?;
+```
 
-client.removePrivilegesFromGroup(RemovePrivilegesFromGroupReq.builder()
-        .groupName("privilege_group_1")
-        .privileges(Collections.singletonList("Search"))
-        .build());
+```cpp
+auto status = client->RemovePrivilegesFromGroup(milvus::RemovePrivilegesFromGroupRequest()
+                                                    .WithGroupName("privilege_group_1")
+                                                    .WithPrivileges({"Search"}));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
@@ -703,12 +857,22 @@ await client.removePrivilegesFromGroup({
 });
 ```
 
+```csharp
+await client.RemovePrivilegesFromGroupAsync(new RemovePrivilegesFromGroupReq
+{
+    GroupName = "privilege_group_1",
+    Privileges = ["Search"]
+});
+```
+
 ```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/privilege_groups/remove_privileges_from_group" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "privilegeGroupName":"privilege_group_1",
     "privileges":["Search"]
@@ -721,47 +885,73 @@ The following example demonstrates how to list all existing privilege groups.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
-    <a href="#go">Go</a>
     <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient
 client.list_privilege_groups()
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/milvusclient"
+```java
+ListPrivilegeGroupsResp resp = client.listPrivilegeGroups(ListPrivilegeGroupsReq.builder()
+        .build());
+List<PrivilegeGroup> groups = resp.getPrivilegeGroups();
+```
 
+```go
 groups, err := client.ListPrivilegeGroups(ctx, milvusclient.NewListPrivilegeGroupsOption())
 if err != nil {
     fmt.Println(err.Error())
     // handle error
 }
+for _, group := range groups {
+    fmt.Println(group.GroupName, group.Privileges)
+}
 ```
 
-```java
-import io.milvus.v2.service.rbac.PrivilegeGroup;
-import io.milvus.v2.service.rbac.request.ListPrivilegeGroupsReq;
-import io.milvus.v2.service.rbac.response.ListPrivilegeGroupsResp;
+```rust
+let resp = client
+    .list_privilege_groups(ListPrivilegeGroupsRequest::builder().build()?)
+    .await?;
+for group in resp.groups() {
+    println!("{}: {:?}", group.get_group_name(), group.get_privileges());
+}
+```
 
-ListPrivilegeGroupsResp resp = client.listPrivilegeGroups(ListPrivilegeGroupsReq.builder()
-        .build());
-List<PrivilegeGroup> groups = resp.getPrivilegeGroups();
+```cpp
+milvus::ListPrivilegeGroupsResponse resp;
+auto status = client->ListPrivilegeGroups(milvus::ListPrivilegeGroupsRequest(), resp);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 await client.listPrivilegeGroups();
 ```
 
+```csharp
+ListPrivilegeGroupsResp resp = await client.ListPrivilegeGroupsAsync(new ListPrivilegeGroupsReq());
+foreach (PrivilegeGroupInfo group in resp.Groups)
+{
+    Console.WriteLine(group.GroupName);
+}
+```
+
 ```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/privilege_groups/list" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{}'
 ```
 
@@ -771,26 +961,33 @@ Below is an example output.
 PrivilegeGroupItem: <privilege_group:privilege_group_1>, <privileges:('Search', 'Query')>
 ```
 
+
 ### Drop a privilege group
 
 The following example demonstrates how to drop the privilege group `privilege_group_1`.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
-    <a href="#go">Go</a>
     <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
     <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
     <a href="#bash">cURL</a>
 </div>
 
 ```python
-from pymilvus import MilvusClient
 client.drop_privilege_group(group_name='privilege_group_1')
 ```
 
-```go
-import "github.com/milvus-io/milvus/client/v3/milvusclient"
+```java
+client.dropPrivilegeGroup(DropPrivilegeGroupReq.builder()
+        .groupName("privilege_group_1")
+        .build());
+```
 
+```go
 err = client.DropPrivilegeGroup(ctx, milvusclient.NewDropPrivilegeGroupOption("privilege_group_1"))
 if err != nil {
     fmt.Println(err.Error())
@@ -798,24 +995,42 @@ if err != nil {
 }
 ```
 
-```java
-import io.milvus.v2.service.rbac.request.DropPrivilegeGroupReq;
+```rust
+client
+    .drop_privilege_group(
+        DropPrivilegeGroupRequest::builder()
+            .group_name("privilege_group_1")
+            .build()?,
+    )
+    .await?;
+```
 
-client.dropPrivilegeGroup(DropPrivilegeGroupReq.builder()
-        .groupName("privilege_group_1")
-        .build());
+```cpp
+auto status = client->DropPrivilegeGroup(milvus::DropPrivilegeGroupRequest().WithGroupName("privilege_group_1"));
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```
 
 ```javascript
 await client.dropPrivilegeGroup({group_name: 'privilege_group_1'});
 ```
 
+```csharp
+await client.DropPrivilegeGroupAsync(new DropPrivilegeGroupReq
+{
+    GroupName = "privilege_group_1"
+});
+```
+
 ```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
 curl --request POST \
 --url "${CLUSTER_ENDPOINT}/v2/vectordb/privilege_groups/drop" \
 --header "Authorization: Bearer ${TOKEN}" \
 --header "Content-Type: application/json" \
---header "Request-Timeout: 10" \
 -d '{
     "privilegeGroupName":"privilege_group_1"
 }'
