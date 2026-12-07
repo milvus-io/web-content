@@ -17,7 +17,7 @@ The recommendations are sorted by their similarity to the keyword or the current
 
 To simplify the interaction logic between your applications and Milvus, reduce the number of round-trips, and avoid transmitting large amounts of high-dimensional floating-point values across the network, consider using primary key searches.
 
-In a primary key search, you do not need to provide any query vectors. Instead, you are asked to provide the primary keys (`ids`) of the entities that contain the query vectors. 
+In a primary key search, you do not need to provide any query vectors. Instead, you are asked to provide the primary keys (`ids`) of the entities that contain the query vectors.
 
 ## Limits & restrictions
 
@@ -47,13 +47,16 @@ The primary keys are not used for filtering; they are used only for vector retri
 
 To conduct a basic primary-key search, simply replace the query vectors with primary keys.
 
+
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
-    <a href="#bash">cURL</a>
+    <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
@@ -65,13 +68,12 @@ client = MilvusClient(
 )
 
 res = client.search(
-    collection_name="quick_setup",
+    collection_name="my_collection",
     anns_field="vector",
     # highlight-start
     ids=[551, 296, 43], # a list of primary keys
     # highlight-end
-    limit=3,
-    search_params={"metric_type": "IP"}
+    limit=3
 )
 
 for hits in res:
@@ -82,9 +84,9 @@ for hits in res:
 ```java
 import io.milvus.v2.client.ConnectConfig;
 import io.milvus.v2.client.MilvusClientV2;
-import io.milvus.v2.service.vector.request.SearchReq;
-import io.milvus.v2.service.vector.response.SearchResp;
-import io.milvus.v2.common.IndexParam;
+import io.milvus.v2.service.vector.request.SearchReq
+import io.milvus.v2.service.vector.response.SearchResp
+import java.util.*;
 
 MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
         .uri("http://localhost:19530")
@@ -93,11 +95,10 @@ MilvusClientV2 client = new MilvusClientV2(ConnectConfig.builder()
 
 List<Object> ids = Arrays.asList(551L, 296L, 43L);
 SearchResp searchResp = client.search(SearchReq.builder()
-        .collectionName("quick_setup")
+        .collectionName("my_collection")
         .annsField("vector")
         .ids(ids)
         .limit(3)
-        .metricType(IndexParam.MetricType.IP)
         .build());
 List<List<SearchResp.SearchResult>> searchResults = searchResp.getSearchResults();
 for (List<SearchResp.SearchResult> results : searchResults) {
@@ -108,40 +109,20 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 }
 ```
 
-```javascript
-import { MilvusClient } from "@zilliz/milvus2-sdk-node";
-
-const client = new MilvusClient({
-    address: "http://localhost:19530",
-    token: "root:Milvus",
-});
-
-const res = await client.search({
-    collection_name: "quick_setup",
-    anns_field: "vector",
-    // highlight-start
-    ids: [551, 296, 43], // a list of primary keys
-    // highlight-end
-    limit: 3,
-    metric_type: "IP",
-});
-
-console.log(res.results);
-```
-
 ```go
 import (
     "context"
     "fmt"
 
     "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/index"
     "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx := context.Background()
 
 client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-    Address: "localhost:19530",
+    Address: "http://localhost:19530",
     APIKey:  "root:Milvus",
 })
 if err != nil {
@@ -154,11 +135,10 @@ defer client.Close(ctx)
 ids := column.NewColumnInt64("id", []int64{551, 296, 43}) // a list of primary keys
 // highlight-end
 resultSets, err := client.Search(ctx, milvusclient.NewSearchByIDsOption(
-    "quick_setup", // collectionName
+    "my_collection", // collectionName
     3,             // limit
     ids,
-).WithANNSField("vector").
-    WithSearchParam("metric_type", "IP"))
+).WithANNSField("vector"))
 if err != nil {
     fmt.Println(err.Error())
     // handle error
@@ -170,29 +150,42 @@ for _, resultSet := range resultSets {
 }
 ```
 
-```bash
-# restful
-curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer root:Milvus" \
-  -H "Request-Timeout: 10" \
-  -d '{
-    "collectionName": "quick_setup",
-    "annsField": "vector",
-    "ids": [551, 296, 43],
-    "limit": 3
-  }' 
+```rust
+use milvus::v2::prelude::*;
+
+let config = ConnectConfig::new().uri("http://localhost:19530").token("root:Milvus");
+let client = ClientV2::new(&config).await?;
+
+let res = client.search(
+    SearchRequest::builder()
+        .collection_name("my_collection")
+        .vector_field("vector")
+        // highlight-start
+        .ids(Ids::Int64(vec![551, 296, 43])) // a list of primary keys
+        // highlight-end
+        .limit(3)
+        .build()?,
+).await?;
+
+for result in res.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
 ```
 
 ```cpp
+#include "milvus/MilvusClientV2.h"
+#include <iostream>
+#include <vector>
+
 auto searchRequest = milvus::SearchRequest()
-                         .WithCollectionName("quick_setup")
+                         .WithCollectionName("my_collection")
                          .WithAnnsField("vector")
                          // highlight-start
                          .WithIDs({551, 296, 43})
                          // highlight-end
-                         .WithLimit(3)
-                         .WithMetricType(milvus::MetricType::IP);
+                         .WithLimit(3);
 
 milvus::SearchResponse searchResponse;
 auto status = client->Search(searchRequest, searchResponse);
@@ -209,17 +202,86 @@ for (const auto& result : searchResponse.Results().Results()) {
 }
 ```
 
+```javascript
+import { MilvusClient } from "@zilliz/milvus2-sdk-node";
+
+const client = new MilvusClient({
+    address: "http://localhost:19530",
+    token: "root:Milvus",
+});
+
+const res = await client.search({
+    collection_name: "my_collection",
+    anns_field: "vector",
+    // highlight-start
+    ids: [551, 296, 43], // a list of primary keys
+    // highlight-end
+    limit: 3,
+});
+
+console.log(res.results);
+```
+
+```csharp
+using Milvus.Client.V2;
+using Milvus.Client.V2.Requests.Dql;
+using Milvus.Client.V2.Types;
+using System.Collections.Generic;
+
+using var client = new MilvusClientV2(new ConnectConfig
+{
+    Uri = "http://localhost:19530",
+    ApiKey = "root:Milvus"
+});
+await client.ConnectAsync();
+
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "my_collection",
+    VectorFieldName = "vector",
+    Ids = new object[] { 551L, 296L, 43L }, // a list of primary keys
+    Limit = 3
+});
+
+var single = res.SingleResults?.FirstOrDefault();
+if (single is not null)
+{
+    for (int i = 0; i < single.Scores.Count; i++)
+    {
+        Console.WriteLine($"id={single.Ids.LongIds?[i]}, score={single.Scores[i]}");
+    }
+}
+```
+
+```bash
+# restful
+curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer root:Milvus" \
+  -H "Request-Timeout: 10" \
+  -d '{
+    "collectionName": "my_collection",
+    "annsField": "vector",
+    "ids": [551, 296, 43],
+    "limit": 3
+  }'
+```
+
+
 ### Example 2: Filtered search using primary keys
 
-The following example assumes that color and likes are two schema-defined fields in the target collection. 
+The following example assumes that color and likes are two schema-defined fields in the target collection.
+
 
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
-    <a href="#bash">cURL</a>
+    <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
@@ -252,20 +314,6 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 }
 ```
 
-```javascript
-const res = await client.search({
-    collection_name: "my_collection",
-    // highlight-start
-    ids: [551, 296, 43],
-    filter: 'color like "red%" and likes > 50',
-    output_fields: ["id", "color", "likes"],
-    // highlight-end
-    limit: 3,
-});
-
-console.log(res.results);
-```
-
 ```go
 // highlight-start
 ids := column.NewColumnInt64("id", []int64{551, 296, 43})
@@ -289,20 +337,24 @@ for _, resultSet := range resultSets {
 }
 ```
 
-```bash
-# restful
-curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer root:Milvus" \
-  -H "Request-Timeout: 10" \
-  -d '{
-    "collectionName": "my_collection",
-    "annsField": "vector",
-    "ids": [551, 296, 43],
-    "filter": "color like \\"red%\\" and likes > 50",
-    "outputFields": ["color", "likes"],
-    "limit": 3
-  }' 
+```rust
+let res = client.search(
+    SearchRequest::builder()
+        .collection_name("my_collection")
+        // highlight-start
+        .ids(Ids::Int64(vec![551, 296, 43]))
+        .filter(r#"color like "red%" and likes > 50"#)
+        .output_fields(["color", "likes"])
+        // highlight-end
+        .limit(3)
+        .build()?,
+).await?;
+
+for result in res.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
 ```
 
 ```cpp
@@ -335,15 +387,64 @@ for (const auto& result : searchResponse.Results().Results()) {
 }
 ```
 
+```javascript
+const res = await client.search({
+    collection_name: "my_collection",
+    // highlight-start
+    ids: [551, 296, 43],
+    filter: 'color like "red%" and likes > 50',
+    output_fields: ["color", "likes"],
+    // highlight-end
+    limit: 3,
+});
+
+console.log(res.results);
+```
+
+```csharp
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "my_collection",
+    VectorFieldName = "vector",
+    Ids = new object[] { 551L, 296L, 43L },
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        Expression = "color like \"red%\" and likes > 50",
+        OutputFields = { "color", "likes" }
+    }
+});
+```
+
+```bash
+# restful
+curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer root:Milvus" \
+  -H "Request-Timeout: 10" \
+  -d '{
+    "collectionName": "my_collection",
+    "annsField": "vector",
+    "ids": [551, 296, 43],
+    "filter": "color like \"red%\" and likes > 50",
+    "outputFields": ["color", "likes"],
+    "limit": 3
+  }'
+```
+
+
 ### Example 3: Range search using primary keys
+
 
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
-    <a href="#bash">cURL</a>
+    <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
@@ -365,7 +466,7 @@ res = client.search(
 ```
 
 ```java
-Map<String, Object> params = new HashMap<>();
+ap<String, Object> params = new HashMap<>();
 params.put("radius", "0.4");
 params.put("range_filter", "0.6");
 
@@ -383,24 +484,6 @@ for (List<SearchResp.SearchResult> results : searchResults) {
         System.out.println(result);
     }
 }
-```
-
-```javascript
-const res = await client.search({
-    collection_name: "my_collection",
-    // highlight-start
-    ids: [551, 296, 43],
-    // highlight-end
-    limit: 3,
-    params: {
-        // highlight-start
-        radius: 0.4,
-        range_filter: 0.6,
-        // highlight-end
-    },
-});
-
-console.log(res.results);
 ```
 
 ```go
@@ -430,24 +513,26 @@ for _, resultSet := range resultSets {
 }
 ```
 
-```bash
-# restful
-curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer root:Milvus" \
-  -H "Request-Timeout: 10" \
-  -d '{
-    "collectionName": "my_collection",
-    "annsField": "vector",
-    "ids": [551, 296, 43],
-    "limit": 3,
-    "searchParams": {
-      "params": {
-        "radius": 0.4,
-        "range_filter": 0.6
-      }
+```rust
+let res = client.search(
+    SearchRequest::builder()
+        .collection_name("my_collection")
+        // highlight-start
+        .ids(Ids::Int64(vec![551, 296, 43]))
+        // highlight-end
+        // highlight-start
+        .radius(0.4)
+        .range_filter(0.6)
+        // highlight-end
+        .limit(3)
+        .build()?,
+).await?;
+
+for result in res.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
     }
-  }' 
+}
 ```
 
 ```cpp
@@ -476,17 +561,74 @@ for (const auto& result : searchResponse.Results().Results()) {
 }
 ```
 
+```javascript
+const res = await client.search({
+    collection_name: "my_collection",
+    // highlight-start
+    ids: [551, 296, 43],
+    // highlight-end
+    limit: 3,
+    params: {
+        // highlight-start
+        radius: 0.4,
+        range_filter: 0.6,
+        // highlight-end
+    },
+});
+
+console.log(res.results);
+```
+
+```csharp
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "my_collection",
+    VectorFieldName = "vector",
+    Ids = new object[] { 551L, 296L, 43L },
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        Radius = "0.4",
+        RangeFilter = "0.6"
+    }
+});
+```
+
+```bash
+# restful
+curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer root:Milvus" \
+  -H "Request-Timeout: 10" \
+  -d '{
+    "collectionName": "my_collection",
+    "annsField": "vector",
+    "ids": [551, 296, 43],
+    "limit": 3,
+    "searchParams": {
+      "params": {
+        "radius": 0.4,
+        "range_filter": 0.6
+      }
+    }
+  }'
+```
+
+
 ### Example 4: Grouping search using primary keys
 
 The following example assumes `docId` is a schema-defined fields in the target collection.
 
+
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#java">Java</a>
-    <a href="#javascript">NodeJS</a>
     <a href="#go">Go</a>
-    <a href="#bash">cURL</a>
+    <a href="#rust">Rust</a>
     <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
 </div>
 
 ```python
@@ -519,20 +661,6 @@ for (List<SearchResp.SearchResult> results : searchResults) {
 }
 ```
 
-```javascript
-const res = await client.search({
-    collection_name: "my_collection",
-    // highlight-start
-    ids: [551, 296, 43],
-    // highlight-end
-    limit: 3,
-    group_by_field: "docId",
-    output_fields: ["id", "docId"],
-});
-
-console.log(res.results);
-```
-
 ```go
 // highlight-start
 ids := column.NewColumnInt64("id", []int64{551, 296, 43})
@@ -555,20 +683,24 @@ for _, resultSet := range resultSets {
 }
 ```
 
-```bash
-# restful
-curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer root:Milvus" \
-  -H "Request-Timeout: 10" \
-  -d '{
-    "collectionName": "my_collection",
-    "annsField": "vector",
-    "ids": [551, 296, 43],
-    "limit": 3,
-    "groupingField": "docId",
-    "outputFields": ["docId"]
-  }' 
+```rust
+let res = client.search(
+    SearchRequest::builder()
+        .collection_name("my_collection")
+        // highlight-start
+        .ids(Ids::Int64(vec![551, 296, 43]))
+        // highlight-end
+        .group_by_field("docId")
+        .output_fields(["docId"])
+        .limit(3)
+        .build()?,
+).await?;
+
+for result in res.results() {
+    for row in result.rows()? {
+        println!("{:?}", row.to_entity_row()?);
+    }
+}
 ```
 
 ```cpp
@@ -599,4 +731,50 @@ for (const auto& result : searchResponse.Results().Results()) {
     }
 }
 ```
+
+```javascript
+const res = await client.search({
+    collection_name: "my_collection",
+    // highlight-start
+    ids: [551, 296, 43],
+    // highlight-end
+    limit: 3,
+    group_by_field: "docId",
+    output_fields: ["docId"],
+});
+
+console.log(res.results);
+```
+
+```csharp
+var res = await client.SearchAsync(new SearchReq
+{
+    CollectionName = "my_collection",
+    VectorFieldName = "vector",
+    Ids = new object[] { 551L, 296L, 43L },
+    Limit = 3,
+    Parameters = new SearchParameters
+    {
+        GroupByField = "docId",
+        OutputFields = { "docId" }
+    }
+});
+```
+
+```bash
+# restful
+curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer root:Milvus" \
+  -H "Request-Timeout: 10" \
+  -d '{
+    "collectionName": "my_collection",
+    "annsField": "vector",
+    "ids": [551, 296, 43],
+    "limit": 3,
+    "groupingField": "docId",
+    "outputFields": ["docId"]
+  }'
+```
+
 
