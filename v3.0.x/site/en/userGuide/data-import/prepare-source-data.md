@@ -591,7 +591,7 @@ public static void main(String[] args) throws Exception {
 }
 ```
 
-## Verify the results
+## Verify the result
 
 - **Python**: Get the actual output path by printing the `batch_files` property of the writer.
 - **Java**: Get the actual output path by calling the `getBatchFiles()` method of the writer.
