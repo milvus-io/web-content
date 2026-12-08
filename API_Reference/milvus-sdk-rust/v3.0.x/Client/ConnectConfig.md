@@ -21,6 +21,8 @@ gRPC message-size limits are fixed at 2 GB (`i32::MAX`) per message and are not 
 
 **PARAMETERS:**
 
+<!-- doc:block:start id="rust-connectconfig-parameters" -->
+
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `uri` | `String` | `"http://localhost:19530"` | URI of the Milvus server, for example `http://localhost:19530`. |
@@ -41,6 +43,8 @@ gRPC message-size limits are fixed at 2 GB (`i32::MAX`) per message and are not 
 | `database` | `String` | `""` | Database selected on connection; the `default` database is used when empty. |
 | `retry` | `RetryConfig` | `RetryConfig::new()` | Retry policy applied to V2 RPC calls. See [RetryConfig](RetryConfig.md). |
 | `telemetry` | `TelemetryConfig` | `TelemetryConfig::new()` | Client-side telemetry settings. See [TelemetryConfig](TelemetryConfig.md). |
+
+<!-- doc:block:end id="rust-connectconfig-parameters" -->
 
 **METHODS:**
 
