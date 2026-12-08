@@ -74,6 +74,89 @@ title: Manage Resource Groups
 <li>When the number of QueryNodes in the Milvus cluster is excessive, i.e., <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, the redundant QueryNodes will always be placed in the <strong>__default_resource_group</strong> first.</li>
 </ul>
 <p>Of course, if the number of QueryNodes in the cluster changes, the Milvus will continuously attempt to adjust to meet the final conditions. Therefore, you can first apply the resource group configuration changes and then perform QueryNode scaling.</p>
+<h2 id="Use-environment-variable-based-static-resource-groups" class="common-anchor-header">Use environment-variable-based static resource groups<button data-href="#Use-environment-variable-based-static-resource-groups" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><div class="alert note">
+<p>Setting <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> through Helm <a href="/docs/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">deployment groups</a> requires Milvus Helm Chart <code translate="no">5.0.36</code> or later. Earlier chart releases silently ignore the <code translate="no">groups</code> field. On other Kubernetes setups, set the environment variable directly in the pod spec.</p>
+</div>
+<p>In Kubernetes deployments, the recommended way to keep QueryNode and StreamingNode placement stable is to assign a static resource group label through an environment variable. Set <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> on the pod, and Milvus registers the node session with the <code translate="no">RESOURCE_GROUP</code> server label.</p>
+<p>For QueryNodes, Milvus uses this server label as the node’s resource group. If the named resource group does not exist when the labeled QueryNode joins the cluster, Milvus creates it automatically with <code translate="no">requests.nodeNum</code> set to <code translate="no">0</code> and a high <code translate="no">limits.nodeNum</code> value. You can still use the declarative resource group API to adjust the resource group config later.</p>
+<p>For StreamingNodes, the same label identifies the StreamingNode resource group. This is used by streaming-related resource group isolation, including <code translate="no">streaming.primaryResourceGroup</code> and <code translate="no">streaming.strictResourceGroupIsolation.enabled</code>.</p>
+<p>This model is preferred for cloud-native and multi-AZ deployments because resource group membership follows the pod identity and scheduling rules. For example, if all pods in an AZ-specific Deployment carry the same resource group environment variable, replacement pods rejoin the same Milvus resource group without requiring a manual node-transfer operation.</p>
+<p>The following Helm values split QueryNode and StreamingNode into two static resource groups. The Kubernetes labels and <code translate="no">nodeSelector</code> values control placement, while <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> controls the Milvus resource group membership.</p>
+<pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-a-az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-a</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-b-az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-b</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-b</span>
+
+<span class="hljs-attr">streamingNode:</span>
+  <span class="hljs-attr">groups:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-a-az1</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az1</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-a</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1a</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-a</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-b-az2</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">topology.milvus.io/az:</span> <span class="hljs-string">az2</span>
+        <span class="hljs-attr">milvus.io/resource-group:</span> <span class="hljs-string">rg-b</span>
+      <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">topology.kubernetes.io/zone:</span> <span class="hljs-string">us-east-1b</span>
+      <span class="hljs-attr">extraEnv:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
+          <span class="hljs-attr">value:</span> <span class="hljs-string">rg-b</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>After the pods are running, configure the load plan through dynamic configuration in etcd. Do not use <code translate="no">user.yaml</code> for blue-green or runtime load-plan switches, because <code translate="no">user.yaml</code> is rendered by Helm and takes effect only after Milvus restarts. The following commands assume that the Milvus root path is <code translate="no">by-dev</code>, which is the default for Helm installations. If your release uses a different root path, replace <code translate="no">by-dev</code> with your configured root path.</p>
+<pre><code translate="no" class="language-bash">ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadResourceGroups rg-a,rg-b
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/queryCoord.clusterLevelLoadForceOverrideUserReplicaMode <span class="hljs-literal">true</span>
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.primaryResourceGroup rg-a
+ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
+  by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>In this example, Milvus loads two query replicas and places them on <code translate="no">rg-a</code> and <code translate="no">rg-b</code>. StreamingNode assignment is also isolated by resource group. If <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> is set to <code translate="no">true</code>, replicas whose resource group has no matching StreamingNode resource group will not receive a StreamingNode assignment until matching StreamingNodes become available.</p>
+<p>For more Helm examples, including multiple Deployments and blue-green resource group switching, see <a href="/docs/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">Configure multiple Deployments and strict resource group isolation</a>.</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Use declarative api to manage resource group<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
