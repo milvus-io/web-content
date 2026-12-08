@@ -177,6 +177,7 @@ schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR).WithMaxL
 schema->AddField(milvus::FieldSchema("embeddings", milvus::DataType::FLOAT_VECTOR).WithDimension(5));
 ```
 
+
 ### Optional: Configure an analyzer
 
 The performance and accuracy of keyword matching depend on the selected analyzer. Different analyzers are tailored to various languages and text structures, so choosing the right one can significantly impact search results for your specific use case.
@@ -297,6 +298,7 @@ nlohmann::json analyzer_params = {{"type", "english"}};
 schema->AddField(milvus::FieldSchema("text", milvus::DataType::VARCHAR).WithMaxLength(200).EnableAnalyzer(true).WithAnalyzerParams(analyzer_params).EnableMatch(true));
 ```
 
+
 Milvus also provides various other analyzers suited to different languages and scenarios. For more details, refer to [Analyzer Overview](analyzer-overview.md).
 
 ## Use text match
@@ -307,16 +309,37 @@ Once you have enabled text match for a `VARCHAR` or `TEXT` field in your collect
 
 The `TEXT_MATCH` expression is used to specify the field and the terms to search for. Its syntax is as follows:
 
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+    <a href="#cpp">C++</a>
+</div>
+
 ```python
 TEXT_MATCH(field_name, text)
 ```
 
-```cpp
-std::string filter = "TEXT_MATCH(field_name, text)";
+```java
+String filter = "TEXT_MATCH(field_name, text)";
+```
+
+```go
+filter := "TEXT_MATCH(field_name, text)"
+```
+
+```javascript
+const filter = "TEXT_MATCH(field_name, text)";
 ```
 
 ```bash
 export filter="\"TEXT_MATCH(field_name, text)\""
+```
+
+```cpp
+std::string filter = "TEXT_MATCH(field_name, text)";
 ```
 
 - `field_name`: The name of the match-enabled `VARCHAR` or `TEXT` field to search for.
@@ -358,6 +381,7 @@ export filter="\"TEXT_MATCH(text, 'machine deep')\""
 std::string filter = "TEXT_MATCH(text, 'machine deep')";
 ```
 
+
 You can also combine multiple `TEXT_MATCH` expressions using logical operators to perform **AND** matching. 
 
 - To search for documents containing both `machine` and `deep` in the `text` field, use the following expression:
@@ -395,6 +419,7 @@ export filter="\"TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'deep')\""
 std::string filter = "TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'deep')";
 ```
 
+
 - To search for documents containing both `machine` and `learning` but without `deep` in the `text` field, use the following expressions:
 
 <div class="multipleCode">
@@ -430,22 +455,44 @@ export filter="\"not TEXT_MATCH(text, 'deep') and TEXT_MATCH(text, 'machine') an
 std::string filter = "not TEXT_MATCH(text, 'deep') and TEXT_MATCH(text, 'machine') and TEXT_MATCH(text, 'learning')";
 ```
 
+
 ### TEXT_MATCH_FUZZY expression syntax | Milvus 3.0.0+
 
 Use `TEXT_MATCH_FUZZY` to tolerate spelling differences between query tokens and indexed tokens. Milvus analyzes the query text with the field's analyzer and applies fuzzy matching to each resulting token. If the query produces multiple tokens, the expression matches an entity when any token satisfies the configured edit distance.
 
 The syntax is as follows:
 
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+    <a href="#cpp">C++</a>
+</div>
+
 ```python
 TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)
 ```
 
-```cpp
-std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```java
+String filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
+```
+
+```go
+filter := "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)"
+```
+
+```javascript
+const filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
 ```
 
 ```bash
 export filter="\"TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\""
+```
+
+```cpp
+std::string filter = "TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)";
 ```
 
 - `field_name`: The name of the match-enabled `VARCHAR` or `TEXT` field to search for.
@@ -488,6 +535,7 @@ export filter="\"TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)\""
 ```cpp
 std::string filter = "TEXT_MATCH_FUZZY(text, 'machne', max_edit_distance = 1)";
 ```
+
 
 `TEXT_MATCH_FUZZY` is part of the filter-expression syntax, so client SDKs do not require a dedicated fuzzy-match method. Pass the expression through the same `filter` parameter used for `TEXT_MATCH` in search or query operations.
 
@@ -630,6 +678,7 @@ if (!status.IsOk()) {
 }
 ```
 
+
 ### Query with text match
 
 Text match can also be used for scalar filtering in query operations. By specifying a `TEXT_MATCH` expression in the `expr` parameter of the `query()` method, you can retrieve documents that match the given terms.
@@ -732,6 +781,7 @@ if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
 ```
+
 
 ## Considerations
 
