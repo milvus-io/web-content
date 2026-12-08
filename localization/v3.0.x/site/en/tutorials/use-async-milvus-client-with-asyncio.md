@@ -87,12 +87,12 @@ title: Question Answering System
         ></path>
       </svg>
     </button></h2><p>Applications using asyncio typically use the event loop as the orchestrator for managing asynchronous tasks and I/O operations. In this tutorial, we will get an event loop from asyncio and use it as the orchestrator.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> asyncio​
-<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np​
-<span class="hljs-keyword">from</span> scipy.sparse <span class="hljs-keyword">import</span> csr_matrix​
-<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, AsyncMilvusClient, DataType, RRFRanker, AnnSearchRequest​
-​
-loop = asyncio.get_event_loop()​
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> asyncio
+<span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">from</span> scipy.sparse <span class="hljs-keyword">import</span> csr_matrix
+<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, AsyncMilvusClient, DataType, RRFRanker, AnnSearchRequest
+
+loop = asyncio.get_event_loop()
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Connect-with-AsyncMilvusClient​" class="common-anchor-header">Connect with AsyncMilvusClient​<button data-href="#Connect-with-AsyncMilvusClient​" class="anchor-icon" translate="no">
@@ -111,11 +111,11 @@ loop = asyncio.get_event_loop()​
         ></path>
       </svg>
     </button></h2><p>The following example demonstrates how to connect Milvus in an asynchronous manner.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-comment"># Connect to Milvus server using AsyncMilvusClient​</span>
-async_client = AsyncMilvusClient(​
-    uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,​
-    token=<span class="hljs-string">&quot;root:Milvus&quot;</span>​
-)​
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Connect to Milvus server using AsyncMilvusClient</span>
+async_client = AsyncMilvusClient(
+    uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
+    token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+)
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Create-schema​" class="common-anchor-header">Create schema​<button data-href="#Create-schema​" class="anchor-icon" translate="no">
@@ -134,15 +134,15 @@ async_client = AsyncMilvusClient(​
         ></path>
       </svg>
     </button></h2><p>Currently, <code translate="no">create_schema()</code> is not available in AsyncMilvusClient. Instead, we will use MilvusClient to create the schema for the collection.​</p>
-<pre><code translate="no" class="language-python">schema = async_client.create_schema(​
-    auto_id=<span class="hljs-literal">False</span>,​
-    description=<span class="hljs-string">&quot;This is a sample schema&quot;</span>,​
-)​
-​
-schema.add_field(<span class="hljs-string">&quot;id&quot;</span>, DataType.INT64, is_primary=<span class="hljs-literal">True</span>)​
-schema.add_field(<span class="hljs-string">&quot;dense_vector&quot;</span>, DataType.FLOAT_VECTOR, dim=<span class="hljs-number">5</span>)​
-schema.add_field(<span class="hljs-string">&quot;sparse_vector&quot;</span>, DataType.SPARSE_FLOAT_VECTOR)​
-schema.add_field(<span class="hljs-string">&quot;text&quot;</span>, DataType.VARCHAR, max_length=<span class="hljs-number">512</span>)​
+<pre><code translate="no" class="language-python">schema = async_client.create_schema(
+    auto_id=<span class="hljs-literal">False</span>,
+    description=<span class="hljs-string">&quot;This is a sample schema&quot;</span>,
+)
+
+schema.add_field(<span class="hljs-string">&quot;id&quot;</span>, DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
+schema.add_field(<span class="hljs-string">&quot;dense_vector&quot;</span>, DataType.FLOAT_VECTOR, dim=<span class="hljs-number">5</span>)
+schema.add_field(<span class="hljs-string">&quot;sparse_vector&quot;</span>, DataType.SPARSE_FLOAT_VECTOR)
+schema.add_field(<span class="hljs-string">&quot;text&quot;</span>, DataType.VARCHAR, max_length=<span class="hljs-number">512</span>)
 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
@@ -164,26 +164,26 @@ schema.add_field(<span class="hljs-string">&quot;text&quot;</span>, DataType.VAR
         ></path>
       </svg>
     </button></h2><p>Now we will use the schema to create a collection. Note that you need to prefix the <code translate="no">await</code> keyword to any call to the <code translate="no">AsyncMilvusClient</code> methods and place the call inside an <code translate="no">async</code> function as follows:​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">create_my_collection</span>(<span class="hljs-params">collection_name, schema</span>):​
-    <span class="hljs-keyword">if</span> (client.has_collection(collection_name)):​
-        <span class="hljs-keyword">await</span> async_client.drop_collection(collection_name)​
-​
-    <span class="hljs-keyword">await</span> async_client.create_collection(​
-        collection_name=collection_name,​
-        schema=schema​
-    )​
-​
-    <span class="hljs-keyword">if</span> (client.has_collection(collection_name)):​
-        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Collection created successfully&quot;</span>)​
-    <span class="hljs-keyword">else</span>:​
-        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create collection&quot;</span>)​
-        ​
-<span class="hljs-comment"># Call the above function asynchronously ​</span>
-loop.run_until_complete(create_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>, schema))​
-​
-<span class="hljs-comment"># Output​</span>
-<span class="hljs-comment">#​</span>
-<span class="hljs-comment"># Collection created successfully​</span>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">create_my_collection</span>(<span class="hljs-params">collection_name, schema</span>):
+    <span class="hljs-keyword">if</span> (client.has_collection(collection_name)):
+        <span class="hljs-keyword">await</span> async_client.drop_collection(collection_name)
+
+    <span class="hljs-keyword">await</span> async_client.create_collection(
+        collection_name=collection_name,
+        schema=schema
+    )
+
+    <span class="hljs-keyword">if</span> (client.has_collection(collection_name)):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Collection created successfully&quot;</span>)
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create collection&quot;</span>)
+        
+<span class="hljs-comment"># Call the above function asynchronously </span>
+loop.run_until_complete(create_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>, schema))
+
+<span class="hljs-comment"># Output</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># Collection created successfully</span>
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Create-index​" class="common-anchor-header">Create index​<button data-href="#Create-index​" class="anchor-icon" translate="no">
@@ -202,17 +202,17 @@ loop.run_until_complete(create_my_collection(<span class="hljs-string">&quot;my_
         ></path>
       </svg>
     </button></h2><p>You also need to create indexes for all vector fields and optional scalar fields. According to the schema defined above, there are two vector fields in the collection, and you will create indexes for them as follows:​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">create_indexes</span>(<span class="hljs-params">collection_name</span>):​
-    index_params = client.prepare_index_params()​
-​
-    index_params.add_index(field_name=<span class="hljs-string">&quot;dense_vector&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>, metric_type=<span class="hljs-string">&quot;IP&quot;</span>)​
-    index_params.add_index(field_name=<span class="hljs-string">&quot;sparse_vector&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>, metric_type=<span class="hljs-string">&quot;IP&quot;</span>)​
-    index_params.add_index(field_name=<span class="hljs-string">&quot;text&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>)​
-​
-    <span class="hljs-keyword">await</span> async_client.create_index(collection_name, index_params)​
-​
-<span class="hljs-comment"># Call the above function asynchronously ​</span>
-loop.run_until_complete(create_indexes(<span class="hljs-string">&quot;my_collection&quot;</span>))​
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">create_indexes</span>(<span class="hljs-params">collection_name</span>):
+    index_params = client.prepare_index_params()
+
+    index_params.add_index(field_name=<span class="hljs-string">&quot;dense_vector&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>, metric_type=<span class="hljs-string">&quot;IP&quot;</span>)
+    index_params.add_index(field_name=<span class="hljs-string">&quot;sparse_vector&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>, metric_type=<span class="hljs-string">&quot;IP&quot;</span>)
+    index_params.add_index(field_name=<span class="hljs-string">&quot;text&quot;</span>, index_type=<span class="hljs-string">&quot;AUTOINDEX&quot;</span>)
+
+    <span class="hljs-keyword">await</span> async_client.create_index(collection_name, index_params)
+
+<span class="hljs-comment"># Call the above function asynchronously </span>
+loop.run_until_complete(create_indexes(<span class="hljs-string">&quot;my_collection&quot;</span>))
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Load-collection​" class="common-anchor-header">Load collection​<button data-href="#Load-collection​" class="anchor-icon" translate="no">
@@ -231,16 +231,16 @@ loop.run_until_complete(create_indexes(<span class="hljs-string">&quot;my_collec
         ></path>
       </svg>
     </button></h2><p>A collection can be loaded after the necessary fields are indexed. The following code demonstrates how to load the collection asynchronously.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">load_my_collection</span>(<span class="hljs-params">collection_name</span>):​
-    <span class="hljs-keyword">await</span> async_client.load_collection(collection_name)​
-    <span class="hljs-built_in">print</span>(client.get_load_state(collection_name))​
-    ​
-<span class="hljs-comment"># Call the above function asynchronously ​</span>
-loop.run_until_complete(load_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>))​
-​
-<span class="hljs-comment"># Output​</span>
-<span class="hljs-comment">#​</span>
-<span class="hljs-comment"># {&#x27;state&#x27;: &lt;LoadState: Loaded&gt;}​</span>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">load_my_collection</span>(<span class="hljs-params">collection_name</span>):
+    <span class="hljs-keyword">await</span> async_client.load_collection(collection_name)
+    <span class="hljs-built_in">print</span>(client.get_load_state(collection_name))
+    
+<span class="hljs-comment"># Call the above function asynchronously </span>
+loop.run_until_complete(load_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>))
+
+<span class="hljs-comment"># Output</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># {&#x27;state&#x27;: &lt;LoadState: Loaded&gt;}</span>
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Insert-data​" class="common-anchor-header">Insert data​<button data-href="#Insert-data​" class="anchor-icon" translate="no">
@@ -259,32 +259,32 @@ loop.run_until_complete(load_my_collection(<span class="hljs-string">&quot;my_co
         ></path>
       </svg>
     </button></h2><p>You can use the embedding models available in pymilvus to generate vector embeddings for your  texts. For details, refer to <a href="https://milvus.io/docs/embeddings.md">Embedding Overview</a>. In this section, we will insert randomly generated data into the collection.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert_sample_data</span>(<span class="hljs-params">collection_name</span>):​
-    <span class="hljs-comment"># Randomly generated data will be used here​</span>
-    rng = np.random.default_rng(<span class="hljs-number">42</span>)​
-​
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_text</span>(<span class="hljs-params">length</span>):​
-        seed = <span class="hljs-string">&quot;this is a seed paragraph to generate random text, which is used for testing purposes. Specifically, a random text is generated by randomly selecting words from this sentence.&quot;</span>​
-        words = seed.split()​
-        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot; &quot;</span>.join(rng.choice(words, length))​
-    ​
-    data = [{​
-        <span class="hljs-string">&#x27;id&#x27;</span>: i, ​
-        <span class="hljs-string">&#x27;dense_vector&#x27;</span>: rng.random(<span class="hljs-number">5</span>).tolist(), ​
-        <span class="hljs-string">&#x27;sparse_vector&#x27;</span>: csr_matrix(rng.random(<span class="hljs-number">5</span>)), ​
-        <span class="hljs-string">&#x27;text&#x27;</span>: generate_random_text(<span class="hljs-number">10</span>)​
-    } <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10000</span>)]​
-​
-    res = <span class="hljs-keyword">await</span> async_client.insert(collection_name, data)​
-​
-    <span class="hljs-built_in">print</span>(res)​
-​
-<span class="hljs-comment"># Call the above function asynchronously ​</span>
-loop.run_until_complete(insert_sample_data(<span class="hljs-string">&quot;my_collection&quot;</span>))​
-​
-<span class="hljs-comment"># Output​</span>
-<span class="hljs-comment">#​</span>
-<span class="hljs-comment"># {&#x27;insert_count&#x27;: 10000, &#x27;ids&#x27;: [0, 1, 2, 3, ..., 9999]}​</span>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert_sample_data</span>(<span class="hljs-params">collection_name</span>):
+    <span class="hljs-comment"># Randomly generated data will be used here</span>
+    rng = np.random.default_rng(<span class="hljs-number">42</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">generate_random_text</span>(<span class="hljs-params">length</span>):
+        seed = <span class="hljs-string">&quot;this is a seed paragraph to generate random text, which is used for testing purposes. Specifically, a random text is generated by randomly selecting words from this sentence.&quot;</span>
+        words = seed.split()
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot; &quot;</span>.join(rng.choice(words, length))
+    
+    data = [{
+        <span class="hljs-string">&#x27;id&#x27;</span>: i, 
+        <span class="hljs-string">&#x27;dense_vector&#x27;</span>: rng.random(<span class="hljs-number">5</span>).tolist(), 
+        <span class="hljs-string">&#x27;sparse_vector&#x27;</span>: csr_matrix(rng.random(<span class="hljs-number">5</span>)), 
+        <span class="hljs-string">&#x27;text&#x27;</span>: generate_random_text(<span class="hljs-number">10</span>)
+    } <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">10000</span>)]
+
+    res = <span class="hljs-keyword">await</span> async_client.insert(collection_name, data)
+
+    <span class="hljs-built_in">print</span>(res)
+
+<span class="hljs-comment"># Call the above function asynchronously </span>
+loop.run_until_complete(insert_sample_data(<span class="hljs-string">&quot;my_collection&quot;</span>))
+
+<span class="hljs-comment"># Output</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># {&#x27;insert_count&#x27;: 10000, &#x27;ids&#x27;: [0, 1, 2, 3, ..., 9999]}</span>
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Query​" class="common-anchor-header">Query​<button data-href="#Query​" class="anchor-icon" translate="no">
@@ -303,23 +303,23 @@ loop.run_until_complete(insert_sample_data(<span class="hljs-string">&quot;my_co
         ></path>
       </svg>
     </button></h2><p>After the collection is loaded and filled with data, you can conduct searches and queries in it. In this section, you are going to find the number of entities in the <code translate="no">text</code> field starting with the word <code translate="no">random</code> in the collection named <code translate="no">my_collection</code>.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">query_my_collection</span>(<span class="hljs-params">collection_name</span>):​
-    <span class="hljs-comment"># Find the number of entities with the `text` fields starting with the word &quot;random&quot; in the `my_collection` collection.​</span>
-​
-    res = <span class="hljs-keyword">await</span> async_client.query(​
-        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,​
-        <span class="hljs-built_in">filter</span>=<span class="hljs-string">&#x27;text like &quot;%random%&quot;&#x27;</span>,​
-        output_fields=[<span class="hljs-string">&quot;count(*)&quot;</span>]​
-    )​
-​
-    <span class="hljs-built_in">print</span>(res) ​
-    ​
-<span class="hljs-comment"># Call the above function asynchronously   ​</span>
-loop.run_until_complete(query_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>))​
-​
-<span class="hljs-comment"># Output​</span>
-<span class="hljs-comment">#​</span>
-<span class="hljs-comment"># data: [&quot;{&#x27;count(*)&#x27;: 6802}&quot;] ​</span>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">query_my_collection</span>(<span class="hljs-params">collection_name</span>):
+    <span class="hljs-comment"># Find the number of entities with the `text` fields starting with the word &quot;random&quot; in the `my_collection` collection.</span>
+
+    res = <span class="hljs-keyword">await</span> async_client.query(
+        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
+        <span class="hljs-built_in">filter</span>=<span class="hljs-string">&#x27;text like &quot;%random%&quot;&#x27;</span>,
+        output_fields=[<span class="hljs-string">&quot;count(*)&quot;</span>]
+    )
+
+    <span class="hljs-built_in">print</span>(res) 
+    
+<span class="hljs-comment"># Call the above function asynchronously   </span>
+loop.run_until_complete(query_my_collection(<span class="hljs-string">&quot;my_collection&quot;</span>))
+
+<span class="hljs-comment"># Output</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># data: [&quot;{&#x27;count(*)&#x27;: 6802}&quot;] </span>
 
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Search​" class="common-anchor-header">Search​<button data-href="#Search​" class="anchor-icon" translate="no">
@@ -338,31 +338,31 @@ loop.run_until_complete(query_my_collection(<span class="hljs-string">&quot;my_c
         ></path>
       </svg>
     </button></h2><p>In this section, you will conduct vector searches on the target collection’s dense and sparse vector fields.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">conduct_vector_search</span>(<span class="hljs-params">collection_name, <span class="hljs-built_in">type</span>, field</span>):​
-    <span class="hljs-comment"># Generate a set of three random query vectors​</span>
-    query_vectors = []​
-    <span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;dense&quot;</span>:​
-        query_vectors = [ rng.random(<span class="hljs-number">5</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ]​
-    ​
-    <span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;sparse&quot;</span>:​
-        query_vectors = [ csr_matrix(rng.random(<span class="hljs-number">5</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ]​
-​
-    <span class="hljs-built_in">print</span>(query_vectors)​
-​
-    res = <span class="hljs-keyword">await</span> async_client.search(​
-        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,​
-        data=query_vectors,​
-        anns_field=field,​
-        output_fields=[<span class="hljs-string">&quot;text&quot;</span>, field]​
-    )​
-​
-    <span class="hljs-built_in">print</span>(res)​
-    ​
-<span class="hljs-comment"># To search against the dense vector field asynchronously ​</span>
-loop.run_until_complete(conduct_vector_search(<span class="hljs-string">&quot;my_collection&quot;</span>, <span class="hljs-string">&quot;dense&quot;</span>, <span class="hljs-string">&quot;dense_vector&quot;</span>))​
-​
-<span class="hljs-comment"># To search against the sparse vector field asynchronously ​</span>
-loop.run_until_complete(conduct_vector_search(<span class="hljs-string">&quot;my_collection&quot;</span>, <span class="hljs-string">&quot;sparse&quot;</span>, <span class="hljs-string">&quot;sparse_vector&quot;</span>))​
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">conduct_vector_search</span>(<span class="hljs-params">collection_name, <span class="hljs-built_in">type</span>, field</span>):
+    <span class="hljs-comment"># Generate a set of three random query vectors</span>
+    query_vectors = []
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;dense&quot;</span>:
+        query_vectors = [ rng.random(<span class="hljs-number">5</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ]
+    
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;sparse&quot;</span>:
+        query_vectors = [ csr_matrix(rng.random(<span class="hljs-number">5</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ]
+
+    <span class="hljs-built_in">print</span>(query_vectors)
+
+    res = <span class="hljs-keyword">await</span> async_client.search(
+        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
+        data=query_vectors,
+        anns_field=field,
+        output_fields=[<span class="hljs-string">&quot;text&quot;</span>, field]
+    )
+
+    <span class="hljs-built_in">print</span>(res)
+    
+<span class="hljs-comment"># To search against the dense vector field asynchronously </span>
+loop.run_until_complete(conduct_vector_search(<span class="hljs-string">&quot;my_collection&quot;</span>, <span class="hljs-string">&quot;dense&quot;</span>, <span class="hljs-string">&quot;dense_vector&quot;</span>))
+
+<span class="hljs-comment"># To search against the sparse vector field asynchronously </span>
+loop.run_until_complete(conduct_vector_search(<span class="hljs-string">&quot;my_collection&quot;</span>, <span class="hljs-string">&quot;sparse&quot;</span>, <span class="hljs-string">&quot;sparse_vector&quot;</span>))
 
 <button class="copy-code-btn"></button></code></pre>
 <p>The search output should list three sets of results corresponding to the specified query vectors.​</p>
@@ -382,36 +382,36 @@ loop.run_until_complete(conduct_vector_search(<span class="hljs-string">&quot;my
         ></path>
       </svg>
     </button></h2><p>A hybrid search combines the results of multiple searches and reranks them to get a better recall. In this section, you are going to conduct a hybrid search using the dense and sparse vector fields.​</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">conduct_hybrid_search</span>(<span class="hljs-params">collection_name</span>):​
-    req_dense = AnnSearchRequest(​
-        data=[ rng.random(<span class="hljs-number">5</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ],​
-        anns_field=<span class="hljs-string">&quot;dense_vector&quot;</span>,​
-        param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;IP&quot;</span>},​
-        limit=<span class="hljs-number">10</span>​
-    )​
-​
-    req_sparse = AnnSearchRequest(​
-        data=[ csr_matrix(rng.random(<span class="hljs-number">5</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ],​
-        anns_field=<span class="hljs-string">&quot;sparse_vector&quot;</span>,​
-        param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;IP&quot;</span>},​
-        limit=<span class="hljs-number">10</span>​
-    )​
-​
-    reqs = [req_dense, req_sparse]​
-​
-    ranker = RRFRanker()​
-​
-    res = <span class="hljs-keyword">await</span> async_client.hybrid_search(​
-        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,​
-        reqs=reqs,​
-        ranker=ranker,​
-        output_fields=[<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-string">&quot;dense_vector&quot;</span>, <span class="hljs-string">&quot;sparse_vector&quot;</span>]​
-    )​
-​
-    <span class="hljs-built_in">print</span>(res)​
-    ​
-<span class="hljs-comment"># Call the above function asynchronously  ​</span>
-loop.run_until_complete(conduct_hybrid_search(<span class="hljs-string">&quot;my_collection&quot;</span>))​
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">conduct_hybrid_search</span>(<span class="hljs-params">collection_name</span>):
+    req_dense = AnnSearchRequest(
+        data=[ rng.random(<span class="hljs-number">5</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ],
+        anns_field=<span class="hljs-string">&quot;dense_vector&quot;</span>,
+        param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;IP&quot;</span>},
+        limit=<span class="hljs-number">10</span>
+    )
+
+    req_sparse = AnnSearchRequest(
+        data=[ csr_matrix(rng.random(<span class="hljs-number">5</span>)) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>) ],
+        anns_field=<span class="hljs-string">&quot;sparse_vector&quot;</span>,
+        param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;IP&quot;</span>},
+        limit=<span class="hljs-number">10</span>
+    )
+
+    reqs = [req_dense, req_sparse]
+
+    ranker = RRFRanker()
+
+    res = <span class="hljs-keyword">await</span> async_client.hybrid_search(
+        collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
+        reqs=reqs,
+        ranker=ranker,
+        output_fields=[<span class="hljs-string">&quot;text&quot;</span>, <span class="hljs-string">&quot;dense_vector&quot;</span>, <span class="hljs-string">&quot;sparse_vector&quot;</span>]
+    )
+
+    <span class="hljs-built_in">print</span>(res)
+    
+<span class="hljs-comment"># Call the above function asynchronously  </span>
+loop.run_until_complete(conduct_hybrid_search(<span class="hljs-string">&quot;my_collection&quot;</span>))
 
 <button class="copy-code-btn"></button></code></pre>
 <p>​</p>
