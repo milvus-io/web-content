@@ -38,6 +38,10 @@ Status(StatusCode code, std::string msg, int32_t rpc_err_code, int32_t server_er
 
     Returns a success status.
 
+- `static Status Wrap(const Status& status, const std::string& prefix)`
+
+    Wraps a status with extra context while preserving all error details. The message becomes `prefix + original message`; the code and the RPC/server/legacy server error codes are copied unchanged. An OK status is returned unchanged.
+
 - `bool IsOk() const`
 
     Returns `true` if the operation succeeded.
