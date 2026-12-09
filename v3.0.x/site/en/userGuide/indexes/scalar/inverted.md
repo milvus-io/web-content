@@ -1,12 +1,14 @@
 ---
 id: inverted.md
 title: "INVERTED"
-summary: "Use INVERTED indexes for value filtering on scalar fields, arrays, and typed JSON paths."
+summary: "Use INVERTED for scalar filtering on scalar fields, arrays, and typed JSON paths. Check supported filters, memory use, and index creation."
 ---
 
 # INVERTED
 
-`INVERTED` maps field values to the entities containing them to accelerate scalar filtering.
+`INVERTED` is a general-purpose scalar index that maps each distinct field value to the entities containing it. Instead of scanning every entity during scalar filtering, it looks up matching entity IDs directly from these value-to-entity mappings.
+
+Use `INVERTED` to accelerate filtering across common scalar fields, high-cardinality fields with many distinct values, `ARRAY` elements, and typed `JSON` paths. This page covers supported targets and filters, memory considerations, and index creation.
 
 ## Overview
 
