@@ -33,6 +33,7 @@ AddFunctionFieldReq.builder()
     .typeParams(typeParams)
     .multiAnalyzerParams(multiAnalyzerParams)
     .structFields(structFields)
+    .addStructField(addFieldReq)
     .externalField(externalField)
     .function(function)
     .indexParam(indexParam)
@@ -132,6 +133,10 @@ AddFunctionFieldReq.builder()
 - `structFields(List<CreateCollectionReq.FieldSchema> structFields)`
 
     Nested field schemas for a struct field. See [FieldSchema](FieldSchema.md).
+
+- `addStructField(AddFieldReq addFieldReq)`
+
+    Converts the given field request into a [FieldSchema](FieldSchema.md) and appends it to the struct sub-fields list.
 
 - `externalField(String externalField)`
 

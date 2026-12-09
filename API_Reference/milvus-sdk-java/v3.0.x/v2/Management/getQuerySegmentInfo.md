@@ -6,7 +6,7 @@ This operation gets information about persistent segments of a collection from t
 public GetQuerySegmentInfoResp getQuerySegmentInfo(GetQuerySegmentInfoReq request)
 ```
 
-## Request Parameters
+## Request Syntax
 
 ```java
 getQuerySegmentInfo(GetQuerySegmentInfoReq.builder()

@@ -1,6 +1,6 @@
 # WeightedRanker
 
-The **WeightedRanker** class extends from the **Function** class and provides extra parameters.
+The **WeightedRanker** class extends from the **[Function](Function.md)** class and provides extra parameters.
 
 ```java
 public class WeightedRanker extends CreateCollectionReq.Function
@@ -46,7 +46,7 @@ WeightedRanker.builder()
 
 A weighted ranker instance.
 
-## Examples:
+## Example
 
 ```java
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;

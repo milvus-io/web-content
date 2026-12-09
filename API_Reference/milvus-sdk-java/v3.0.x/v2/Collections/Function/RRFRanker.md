@@ -1,6 +1,6 @@
 # RRFRanker
 
-The **RRFRanker** class extends from the **Function** class and provides extra parameters.
+The **RRFRanker** class extends from the **[Function](Function.md)** class and provides extra parameters.
 
 ```java
 public class RRFRanker extends CreateCollectionReq.Function
@@ -45,7 +45,7 @@ RRFRanker.builder()
 
 A RRF ranker instance.
 
-## Examples:
+## Example
 
 ```java
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;

@@ -1,6 +1,6 @@
 # BoostRanker
 
-The BoostRanker extends from the **Function** class and provides extra parameters.
+The BoostRanker extends from the **[Function](Function.md)** class and provides extra parameters.
 
 ```java
 public class BoostRanker extends CreateCollectionReq.Function
@@ -79,7 +79,7 @@ BoostRanker.builder()
 
 A boost ranker instance.
 
-## Examples:
+## Example
 
 ```java
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;
