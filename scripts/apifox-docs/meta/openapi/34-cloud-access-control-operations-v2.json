@@ -49,7 +49,7 @@
             "name": "roleType",
             "in": "query",
             "required": true,
-            "description": "The role scope to filter by.",
+            "description": "The role scope to filter by: `org` or `project`.",
             "schema": {
               "type": "string",
               "enum": [
@@ -60,10 +60,10 @@
             "example": "org",
             "x-i18n": {
               "zh-CN": {
-                "description": "要筛选的角色作用域。"
+                "description": "用于筛选的角色范围：`org` 或 `project`。"
               },
               "ja-JP": {
-                "description": "フィルタリングするロールのスコープ。"
+                "description": "フィルタリングするロールスコープ：`org` または `project`。"
               }
             }
           },
@@ -71,24 +71,24 @@
             "name": "projectId",
             "in": "query",
             "required": false,
-            "description": "The project ID used to filter roles.",
+            "description": "The project ID used to filter roles. Required when `roleType` is `project`.",
             "schema": {
               "type": "string"
             },
             "example": "proj-xxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "用于筛选角色的项目 ID。"
+                "description": "用于筛选角色的项目 ID。当 `roleType` 为 `project` 时必填。"
               },
               "ja-JP": {
-                "description": "ロールのフィルタリングに使用するプロジェクト ID。"
+                "description": "ロールのフィルタリングに使用するプロジェクト ID。`roleType` が `project` の場合は必須です。"
               }
             }
           },
           {
             "name": "currentPage",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The page number to return. The first page is 1.",
             "schema": {
               "type": "integer",
@@ -108,7 +108,7 @@
           {
             "name": "pageSize",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The number of items to return per page.",
             "schema": {
               "type": "integer",
@@ -149,7 +149,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -158,7 +158,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/PagedCloudRoles"
@@ -285,7 +286,7 @@
       },
       "post": {
         "summary": "Create Cloud Role",
-        "description": "Creates a custom organization- or project-scoped Cloud ACL role.\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>Policy reference — allowed <code>resourceType</code> values and their combinations</summary>\n\n| resourceType | Privileges | Requires resources | Note |\n|---|---|---|---|\n| `project_member` | view, create, modify, delete | No |  |\n| `project_role` | view, create, modify, delete, grant | No |  |\n| `project` | view, modify, delete | No |  |\n| `security` | view, manage | No |  |\n| `backup` | view, manage | No |  |\n| `observability` | view, manage | No |  |\n| `serving_cluster` | create, view, modify, delete | Yes (except `create`) | `resources` = cluster id, e.g. `in01-xxx`. Use `*` to cover all clusters including future ones. |\n| `on_demand_cluster` | create, view, modify, delete | Yes (except `create`) | `resources` = cluster id |\n| `volume` | create, view, modify, delete, usage | Yes (except `create`) | `resources` = volume id |\n| `storage_integration` | create, view, modify, delete, usage | Yes (except `create`) | `resources` = integration id |\n| `model_provider_integration` | create, view, modify, delete, usage | Yes (except `create`) | `resources` = integration id |\n| `kms_integration` | create, view, modify, delete, usage | Yes (except `create`) | `resources` = integration id (CMEK) |\n| `datadog_integration` | create, view, modify, delete, usage | Yes (except `create`) | `resources` = integration id |\n| `serving_cluster_data` | read, write, all | Yes | `resources` = cluster id |\n| `on_demand_compute_data` | read, write, all | No |  |\n| `volume_data` | read, write, all | Yes | `resources` = volume id |\n</details>",
+        "description": "Creates a custom organization- or project-scoped Cloud ACL role.\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>Policy reference — allowed <code>resourceType</code> values and their combinations</summary>\n\n| resourceType | Privileges | resources |\n|---|---|---|\n| `project_member` | view, create, modify, delete | — |\n| `project_role` | view, create, modify, delete, grant | — |\n| `project` | view, modify, delete | — |\n| `security` / `backup` / `observability` | view, manage | — |\n| `on_demand_compute_data` | read, write, all | — |\n| `serving_cluster` | view, create, modify, delete | Cluster id. Use `*` to cover all clusters including future ones. |\n| `on_demand_cluster` | view, create, modify, delete | Cluster id |\n| `volume` | view, create, modify, delete, usage | Volume id |\n| `storage_integration` | view, create, modify, delete, usage | Integration id |\n| `model_provider_integration` | view, create, modify, delete, usage | Integration id |\n| `kms_integration` | view, create, modify, delete, usage | Integration id (CMEK) |\n| `datadog_integration` | view, create, modify, delete, usage | Integration id |\n| `serving_cluster_data` | read, write, all | Cluster id |\n| `volume_data` | read, write, all | Volume id |\n\n> `resources` is required on the nine instance-scoped types above unless the statement's only privilege is `create`. Everywhere else, omit it — it is rejected on write and never returned.\n</details>",
         "tags": [
           "Cloud Access Control Operations (V2)"
         ],
@@ -384,7 +385,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -393,7 +394,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/CloudRole"
@@ -509,11 +511,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "创建 Cloud 角色",
-            "description": "创建自定义组织级或项目级 Cloud ACL 角色。\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>策略参考 — <code>resourceType</code> 允许取值及其组合</summary>\n\n| resourceType | Privileges | 是否必填 resources | 说明 |\n|---|---|---|---|\n| `project_member` | view, create, modify, delete | 否 |  |\n| `project_role` | view, create, modify, delete, grant | 否 |  |\n| `project` | view, modify, delete | 否 |  |\n| `security` | view, manage | 否 |  |\n| `backup` | view, manage | 否 |  |\n| `observability` | view, manage | 否 |  |\n| `serving_cluster` | create, view, modify, delete | 是（`create` 除外） | `resources` 填 cluster id，如 `in01-xxx`。用 `*` 表示所有（含未来创建的）cluster |\n| `on_demand_cluster` | create, view, modify, delete | 是（`create` 除外） | `resources` 填 cluster id |\n| `volume` | create, view, modify, delete, usage | 是（`create` 除外） | `resources` 填 volume id |\n| `storage_integration` | create, view, modify, delete, usage | 是（`create` 除外） | `resources` 填 integration id |\n| `model_provider_integration` | create, view, modify, delete, usage | 是（`create` 除外） | `resources` 填 integration id |\n| `kms_integration` | create, view, modify, delete, usage | 是（`create` 除外） | `resources` 填 integration id（CMEK） |\n| `datadog_integration` | create, view, modify, delete, usage | 是（`create` 除外） | `resources` 填 integration id |\n| `serving_cluster_data` | read, write, all | 是 | `resources` 填 cluster id |\n| `on_demand_compute_data` | read, write, all | 否 |  |\n| `volume_data` | read, write, all | 是 | `resources` 填 volume id |\n</details>"
+            "description": "创建自定义组织级或项目级 Cloud ACL 角色。\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>策略参考 — <code>resourceType</code> 允许取值及其组合</summary>\n\n| resourceType | 特权 | resources 填法 |\n|---|---|---|\n| `project_member` | view, create, modify, delete | — |\n| `project_role` | view, create, modify, delete, grant | — |\n| `project` | view, modify, delete | — |\n| `security` / `backup` / `observability` | view, manage | — |\n| `on_demand_compute_data` | read, write, all | — |\n| `serving_cluster` | view, create, modify, delete | cluster id;`*` 表示所有(含未来创建的) |\n| `on_demand_cluster` | view, create, modify, delete | cluster id |\n| `volume` | view, create, modify, delete, usage | volume id |\n| `storage_integration` | view, create, modify, delete, usage | integration id |\n| `model_provider_integration` | view, create, modify, delete, usage | integration id |\n| `kms_integration` | view, create, modify, delete, usage | integration id(CMEK) |\n| `datadog_integration` | view, create, modify, delete, usage | integration id |\n| `serving_cluster_data` | read, write, all | cluster id |\n| `volume_data` | read, write, all | volume id |\n\n> 后 9 个实例级类型必须填 `resources`(该语句唯一特权为 `create` 时可省略);其余类型请省略——写入时会被拒绝且永不返回。\n</details>"
           },
           "ja-JP": {
             "summary": "Cloud ロールの作成",
-            "description": "組織またはプロジェクトスコープのカスタム Cloud ACL ロールを作成します。\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>ポリシーリファレンス — 許可される <code>resourceType</code> の値とその組み合わせ</summary>\n\n| resourceType | 特権 | リソースが必要 | 備考 |\n|---|---|---|---|\n| `project_member` | view, create, modify, delete | いいえ |  |\n| `project_role` | view, create, modify, delete, grant | いいえ |  |\n| `project` | view, modify, delete | いいえ |  |\n| `security` | view, manage | いいえ |  |\n| `backup` | view, manage | いいえ |  |\n| `observability` | view, manage | いいえ |  |\n| `serving_cluster` | create, view, modify, delete | はい(`create` を除く) | `resources` = クラスター ID(例: `in01-xxx`)。`*` を使用すると、将来のクラスターを含むすべてのクラスターを対象にできます。 |\n| `on_demand_cluster` | create, view, modify, delete | はい(`create` を除く) | `resources` = クラスター ID |\n| `volume` | create, view, modify, delete, usage | はい(`create` を除く) | `resources` = ボリューム ID |\n| `storage_integration` | create, view, modify, delete, usage | はい(`create` を除く) | `resources` = インテグレーション ID |\n| `model_provider_integration` | create, view, modify, delete, usage | はい(`create` を除く) | `resources` = インテグレーション ID |\n| `kms_integration` | create, view, modify, delete, usage | はい(`create` を除く) | `resources` = インテグレーション ID(CMEK) |\n| `datadog_integration` | create, view, modify, delete, usage | はい(`create` を除く) | `resources` = インテグレーション ID |\n| `serving_cluster_data` | read, write, all | はい | `resources` = クラスター ID |\n| `on_demand_compute_data` | read, write, all | いいえ |  |\n| `volume_data` | read, write, all | はい | `resources` = ボリューム ID |\n</details>"
+            "description": "組織またはプロジェクトスコープのカスタム Cloud ACL ロールを作成します。\n\n<!-- zdoc:after-endpoint -->\n\n<details>\n<summary>ポリシーリファレンス — 許可される <code>resourceType</code> の値とその組み合わせ</summary>\n\n| resourceType | 特権 | resources の指定 |\n|---|---|---|\n| `project_member` | view, create, modify, delete | — |\n| `project_role` | view, create, modify, delete, grant | — |\n| `project` | view, modify, delete | — |\n| `security` / `backup` / `observability` | view, manage | — |\n| `on_demand_compute_data` | read, write, all | — |\n| `serving_cluster` | view, create, modify, delete | クラスター ID。`*` で将来のクラスターを含むすべてを対象 |\n| `on_demand_cluster` | view, create, modify, delete | クラスター ID |\n| `volume` | view, create, modify, delete, usage | ボリューム ID |\n| `storage_integration` | view, create, modify, delete, usage | インテグレーション ID |\n| `model_provider_integration` | view, create, modify, delete, usage | インテグレーション ID |\n| `kms_integration` | view, create, modify, delete, usage | インテグレーション ID(CMEK) |\n| `datadog_integration` | view, create, modify, delete, usage | インテグレーション ID |\n| `serving_cluster_data` | read, write, all | クラスター ID |\n| `volume_data` | read, write, all | ボリューム ID |\n\n> 上記のうち後半 9 行のインスタンススコープ型では、ステートメントの唯一の特権が `create` でない限り `resources` が必須です。それ以外の型では省略してください — 書き込み時に拒否され、返されることはありません。\n</details>"
           }
         }
       }
@@ -585,7 +587,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -594,7 +596,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/CloudRole"
@@ -810,7 +813,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -819,7 +822,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/CloudRole"
@@ -1006,7 +1010,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1015,7 +1019,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "type": "boolean",
@@ -1131,7 +1136,7 @@
     "/v2/roles/{roleId}/principals": {
       "get": {
         "summary": "List Cloud Role Principals",
-        "description": "Lists users, groups, and API keys directly bound to a Cloud ACL role.",
+        "description": "Lists users, groups, and service accounts directly bound to a Cloud ACL role.",
         "tags": [
           "Cloud Access Control Operations (V2)"
         ],
@@ -1193,7 +1198,7 @@
           {
             "name": "currentPage",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The page number to return. The first page is 1.",
             "schema": {
               "type": "integer",
@@ -1213,7 +1218,7 @@
           {
             "name": "pageSize",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The number of items to return per page.",
             "schema": {
               "type": "integer",
@@ -1254,7 +1259,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1263,7 +1268,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/PagedRolePrincipals"
@@ -1385,11 +1391,11 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "列出 Cloud 角色主体",
-            "description": "列出直接绑定到 Cloud ACL 角色的用户、群组和 API Key。"
+            "description": "列出直接绑定到 Cloud ACL 角色的用户、用户组和 Service Account。"
           },
           "ja-JP": {
             "summary": "Cloud ロールのプリンシパルの一覧表示",
-            "description": "Cloud ACL ロールに直接バインドされたユーザー、グループ、API key を一覧表示します。"
+            "description": "Cloud ACL ロールに直接バインドされているユーザー、グループ、Service Account を一覧表示します。"
           }
         }
       }
@@ -1445,7 +1451,7 @@
           {
             "name": "currentPage",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The page number to return. The first page is 1.",
             "schema": {
               "type": "integer",
@@ -1465,7 +1471,7 @@
           {
             "name": "pageSize",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The number of items to return per page.",
             "schema": {
               "type": "integer",
@@ -1506,7 +1512,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1515,7 +1521,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/PagedGroups"
@@ -1706,7 +1713,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1715,7 +1722,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/RolesByScope"
@@ -1892,7 +1900,7 @@
           {
             "name": "currentPage",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The page number to return. The first page is 1.",
             "schema": {
               "type": "integer",
@@ -1912,7 +1920,7 @@
           {
             "name": "pageSize",
             "in": "query",
-            "required": false,
+            "required": true,
             "description": "The number of items to return per page.",
             "schema": {
               "type": "integer",
@@ -1953,7 +1961,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1962,7 +1970,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "$ref": "#/components/schemas/PagedGroupMembers"
@@ -2187,7 +2196,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2196,7 +2205,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "type": "boolean",
@@ -2414,7 +2424,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2423,7 +2433,8 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "type": "boolean",
@@ -2532,656 +2543,6 @@
           "ja-JP": {
             "summary": "グループからのロールの取り消し",
             "description": "SCIM グループから直接割り当てられた 1 つのロールを取り消します。"
-          }
-        }
-      }
-    },
-    "/v2/members/{userId}/roles": {
-      "get": {
-        "summary": "List Member Roles",
-        "description": "Lists roles directly assigned to a member. Group-inherited roles are not included.",
-        "tags": [
-          "Cloud Access Control Operations (V2)"
-        ],
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "The authentication token should be an API key with appropriate privileges.",
-            "required": true,
-            "example": "Bearer {{TOKEN}}",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
-              },
-              "ja-JP": {
-                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
-              }
-            }
-          },
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "description": "The member user ID.",
-            "example": "usr-xxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "成员用户 ID。"
-              },
-              "ja-JP": {
-                "description": "メンバーのユーザー ID。"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Returns a successful result or an error message.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "x-tab-label": "success",
-                      "type": "object",
-                      "description": "A successful response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "成功响应。"
-                        },
-                        "ja-JP": {
-                          "description": "成功レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "example": 0,
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "data": {
-                          "$ref": "#/components/schemas/RolesByScope"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
-                    },
-                    {
-                      "x-tab-label": "failure",
-                      "type": "object",
-                      "description": "A failure response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "失败响应。"
-                        },
-                        "ja-JP": {
-                          "description": "失敗レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "message": {
-                          "type": "string",
-                          "description": "The error message.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "错误消息。"
-                            },
-                            "ja-JP": {
-                              "description": "エラーメッセージ。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ]
-                    }
-                  ],
-                  "description": "The response body listing the roles that are assigned to the member identified by `userId`.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "列出分配给 `userId` 所标识成员的角色。"
-                    },
-                    "ja-JP": {
-                      "description": "`userId` で識別されるメンバーに割り当てられたロールを一覧するレスポンスボディです。"
-                    }
-                  }
-                },
-                "examples": {
-                  "1": {
-                    "summary": "success",
-                    "x-target-response": "OPTION 1",
-                    "value": {
-                      "code": 0,
-                      "data": {
-                        "orgRoles": [
-                          {
-                            "roleId": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                            "roleName": "Public",
-                            "roleKind": "pre-defined",
-                            "assignedBy": "Bob Li"
-                          }
-                        ],
-                        "projectRoles": [
-                          {
-                            "projectId": "proj-xxxxxxxx",
-                            "roles": [
-                              {
-                                "roleId": "r-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-                                "roleName": "Data Reader",
-                                "roleKind": "custom",
-                                "assignedBy": "Bob Li"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 1800,
-                      "message": "User hasn't authenticated"
-                    }
-                  }
-                }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
-              }
-            }
-          }
-        },
-        "x-i18n": {
-          "zh-CN": {
-            "summary": "列出成员角色",
-            "description": "列出直接授予成员的角色，不包括通过群组继承的角色。"
-          },
-          "ja-JP": {
-            "summary": "メンバーのロールの一覧表示",
-            "description": "メンバーに直接割り当てられたロールを一覧表示します。グループから継承されたロールは含まれません。"
-          }
-        }
-      }
-    },
-    "/v2/members/{userId}/roles/{roleId}": {
-      "put": {
-        "summary": "Grant Role To Member",
-        "description": "Grants one role directly to a member.",
-        "tags": [
-          "Cloud Access Control Operations (V2)"
-        ],
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "The authentication token should be an API key with appropriate privileges.",
-            "required": true,
-            "example": "Bearer {{TOKEN}}",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
-              },
-              "ja-JP": {
-                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
-              }
-            }
-          },
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "description": "The member user ID.",
-            "example": "usr-xxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "成员用户 ID。"
-              },
-              "ja-JP": {
-                "description": "メンバーのユーザー ID。"
-              }
-            }
-          },
-          {
-            "name": "roleId",
-            "in": "path",
-            "required": true,
-            "description": "The role ID.",
-            "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "角色 ID。"
-              },
-              "ja-JP": {
-                "description": "ロール ID。"
-              }
-            }
-          },
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": false,
-            "description": "Required when granting a predefined project role.",
-            "schema": {
-              "type": "string"
-            },
-            "example": "proj-xxxxxxxx",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "授予预定义项目角色时必填。"
-              },
-              "ja-JP": {
-                "description": "定義済みプロジェクトロールを付与する場合に必要です。"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Returns a successful result or an error message.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "x-tab-label": "success",
-                      "type": "object",
-                      "description": "A successful response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "成功响应。"
-                        },
-                        "ja-JP": {
-                          "description": "成功レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "example": 0,
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "data": {
-                          "type": "boolean",
-                          "description": "Whether the operation succeeded.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "操作是否成功。"
-                            },
-                            "ja-JP": {
-                              "description": "操作が成功したかどうか。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
-                    },
-                    {
-                      "x-tab-label": "failure",
-                      "type": "object",
-                      "description": "A failure response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "失败响应。"
-                        },
-                        "ja-JP": {
-                          "description": "失敗レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "message": {
-                          "type": "string",
-                          "description": "The error message.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "错误消息。"
-                            },
-                            "ja-JP": {
-                              "description": "エラーメッセージ。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ]
-                    }
-                  ],
-                  "description": "The response body returned after the role identified by `roleId` is assigned to the member identified by `userId`.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "将 `roleId` 所标识的角色分配给 `userId` 所标识的成员后返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "`roleId` で識別されるロールを `userId` で識別されるメンバーに割り当てた後に返されるレスポンスボディです。"
-                    }
-                  }
-                },
-                "examples": {
-                  "1": {
-                    "summary": "success",
-                    "x-target-response": "OPTION 1",
-                    "value": {
-                      "code": 0,
-                      "data": true
-                    }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 1800,
-                      "message": "User hasn't authenticated"
-                    }
-                  }
-                }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
-              }
-            }
-          }
-        },
-        "x-i18n": {
-          "zh-CN": {
-            "summary": "为成员授予角色",
-            "description": "直接向成员授予一个角色。"
-          },
-          "ja-JP": {
-            "summary": "メンバーへのロールの付与",
-            "description": "メンバーに 1 つのロールを直接付与します。"
-          }
-        }
-      },
-      "delete": {
-        "summary": "Revoke Role From Member",
-        "description": "Revokes one directly assigned role from a member.",
-        "tags": [
-          "Cloud Access Control Operations (V2)"
-        ],
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "The authentication token should be an API key with appropriate privileges.",
-            "required": true,
-            "example": "Bearer {{TOKEN}}",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
-              },
-              "ja-JP": {
-                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
-              }
-            }
-          },
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "description": "The member user ID.",
-            "example": "usr-xxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "成员用户 ID。"
-              },
-              "ja-JP": {
-                "description": "メンバーのユーザー ID。"
-              }
-            }
-          },
-          {
-            "name": "roleId",
-            "in": "path",
-            "required": true,
-            "description": "The role ID.",
-            "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "角色 ID。"
-              },
-              "ja-JP": {
-                "description": "ロール ID。"
-              }
-            }
-          },
-          {
-            "name": "projectId",
-            "in": "query",
-            "required": false,
-            "description": "Required when revoking a predefined project role.",
-            "schema": {
-              "type": "string"
-            },
-            "example": "proj-xxxxxxxx",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "撤销预定义项目角色时必填。"
-              },
-              "ja-JP": {
-                "description": "定義済みプロジェクトロールを取り消す場合に必要です。"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Returns a successful result or an error message.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "x-tab-label": "success",
-                      "type": "object",
-                      "description": "A successful response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "成功响应。"
-                        },
-                        "ja-JP": {
-                          "description": "成功レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "example": 0,
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "data": {
-                          "type": "boolean",
-                          "description": "Whether the operation succeeded.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "操作是否成功。"
-                            },
-                            "ja-JP": {
-                              "description": "操作が成功したかどうか。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
-                    },
-                    {
-                      "x-tab-label": "failure",
-                      "type": "object",
-                      "description": "A failure response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "失败响应。"
-                        },
-                        "ja-JP": {
-                          "description": "失敗レスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "message": {
-                          "type": "string",
-                          "description": "The error message.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "错误消息。"
-                            },
-                            "ja-JP": {
-                              "description": "エラーメッセージ。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ]
-                    }
-                  ],
-                  "description": "The response body returned after the role identified by `roleId` is removed from the member identified by `userId`.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "从 `userId` 所标识的成员中移除 `roleId` 所标识的角色后返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "`userId` で識別されるメンバーから `roleId` で識別されるロールを削除した後に返されるレスポンスボディです。"
-                    }
-                  }
-                },
-                "examples": {
-                  "1": {
-                    "summary": "success",
-                    "x-target-response": "OPTION 1",
-                    "value": {
-                      "code": 0,
-                      "data": true
-                    }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 1800,
-                      "message": "User hasn't authenticated"
-                    }
-                  }
-                }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
-              }
-            }
-          }
-        },
-        "x-i18n": {
-          "zh-CN": {
-            "summary": "撤销成员角色",
-            "description": "撤销直接授予成员的一个角色。"
-          },
-          "ja-JP": {
-            "summary": "メンバーからのロールの取り消し",
-            "description": "メンバーから直接割り当てられた 1 つのロールを取り消します。"
           }
         }
       }
@@ -3384,6 +2745,823 @@
           "ja-JP": {
             "summary": "メンバーの解決",
             "description": "メンバーを email またはユーザー ID で解決します。email または userId のいずれか一方のみを指定する必要があります。"
+          }
+        }
+      }
+    },
+    "/v2/members/{user_id}/roles": {
+      "get": {
+        "summary": "List Member Roles",
+        "description": "List ACL roles directly assigned to an organization member.",
+        "tags": [
+          "Cloud Access Control Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "Organization member user ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "user-xxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "组织成员用户 ID。"
+              },
+              "ja-JP": {
+                "description": "組織メンバーのユーザー ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the member's directly assigned roles.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成员直接绑定的角色列表。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "orgRoles": {
+                              "type": "array",
+                              "description": "Org-level roles assigned to the member.",
+                              "items": {
+                                "type": "object",
+                                "description": "A role directly assigned to a member or group.",
+                                "properties": {
+                                  "roleId": {
+                                    "type": "string",
+                                    "description": "The role ID.",
+                                    "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロール ID。"
+                                      }
+                                    }
+                                  },
+                                  "roleName": {
+                                    "type": "string",
+                                    "description": "The role display name.",
+                                    "example": "Data Operator",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールの表示名。"
+                                      }
+                                    }
+                                  },
+                                  "roleKind": {
+                                    "type": "string",
+                                    "description": "Whether the role is predefined or custom.",
+                                    "example": "pre-defined",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "角色是预定义角色还是自定义角色。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールが定義済みかカスタムか。"
+                                      }
+                                    }
+                                  },
+                                  "assignedBy": {
+                                    "type": "string",
+                                    "description": "The display name of the user who assigned the role, or the raw non-user assigner value.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "授予角色的用户显示名称；非用户授予者则返回原始值。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ロールを割り当てたユーザーの表示名。ユーザー以外の割り当て元の場合は生の値。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "直接授予成员或群组的角色。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "メンバーまたはグループに直接割り当てられたロール。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "分配给成员的组织级角色。"
+                                },
+                                "ja-JP": {
+                                  "description": "メンバーに割り当てられた組織レベルのロール。"
+                                }
+                              }
+                            },
+                            "projectRoles": {
+                              "type": "array",
+                              "description": "Project-scoped roles assigned to the member, grouped by project.",
+                              "items": {
+                                "type": "object",
+                                "description": "Roles assigned to a member within one project.",
+                                "properties": {
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "Project ID.",
+                                    "example": "proj-xxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクト ID。"
+                                      }
+                                    }
+                                  },
+                                  "roles": {
+                                    "type": "array",
+                                    "description": "Roles assigned to the member in this project.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A role directly assigned to a member or group.",
+                                      "properties": {
+                                        "roleId": {
+                                          "type": "string",
+                                          "description": "The role ID.",
+                                          "example": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロール ID。"
+                                            }
+                                          }
+                                        },
+                                        "roleName": {
+                                          "type": "string",
+                                          "description": "The role display name.",
+                                          "example": "Data Operator",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールの表示名。"
+                                            }
+                                          }
+                                        },
+                                        "roleKind": {
+                                          "type": "string",
+                                          "description": "Whether the role is predefined or custom.",
+                                          "example": "pre-defined",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "角色是预定义角色还是自定义角色。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールが定義済みかカスタムか。"
+                                            }
+                                          }
+                                        },
+                                        "assignedBy": {
+                                          "type": "string",
+                                          "description": "The display name of the user who assigned the role, or the raw non-user assigner value.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "授予角色的用户显示名称；非用户授予者则返回原始值。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "ロールを割り当てたユーザーの表示名。ユーザー以外の割り当て元の場合は生の値。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "直接授予成员或群组的角色。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "メンバーまたはグループに直接割り当てられたロール。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "成员在此项目中被分配的角色。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このプロジェクトでメンバーに割り当てられたロール。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "成员在单个项目内被分配的角色。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "1 つのプロジェクト内でメンバーに割り当てられたロール。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "分配给成员的项目级角色，按项目分组。"
+                                },
+                                "ja-JP": {
+                                  "description": "プロジェクトごとにグループ化された、メンバーに割り当てられたプロジェクトスコープのロール。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "The roles directly assigned to a member (group-inherited roles are not included).",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "直接分配给成员的角色（不包括通过用户组继承的角色）。"
+                            },
+                            "ja-JP": {
+                              "description": "メンバーに直接割り当てられたロール（グループ継承のロールは含まれません）。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "orgRoles": [],
+                        "projectRoles": []
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查看成员角色",
+            "description": "列出直接分配给指定组织成员的 ACL 角色。"
+          },
+          "ja-JP": {
+            "summary": "メンバーロールの一覧表示",
+            "description": "組織メンバーに直接割り当てられた ACL ロールを一覧表示します。"
+          }
+        }
+      }
+    },
+    "/v2/members/{user_id}/roles/{roleId}": {
+      "put": {
+        "summary": "Grant Role to Member",
+        "description": "Assign an ACL role to an organization member.",
+        "tags": [
+          "Cloud Access Control Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "Organization member user ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "user-xxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "组织成员用户 ID。"
+              },
+              "ja-JP": {
+                "description": "組織メンバーのユーザー ID。"
+              }
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "ACL role ID to assign.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "role-xxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "要授予的 ACL 角色 ID。"
+              },
+              "ja-JP": {
+                "description": "割り当てる ACL ロールの ID。"
+              }
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Target project ID (required for pre-defined project roles).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标项目 ID（预定义项目角色必填）。"
+              },
+              "ja-JP": {
+                "description": "対象プロジェクト ID（定義済みプロジェクトロールでは必須）。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns true when the role assignment succeeds.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "授权成功时返回 true。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "boolean",
+                          "description": "Whether the operation succeeded.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "操作是否成功。"
+                            },
+                            "ja-JP": {
+                              "description": "操作が成功したかどうか。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": true
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "向成员授予角色",
+            "description": "向指定组织成员分配单个 ACL 角色。"
+          },
+          "ja-JP": {
+            "summary": "メンバーへのロール付与",
+            "description": "組織メンバーに ACL ロールを割り当てます。"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Revoke Role from Member",
+        "description": "Remove an ACL role assignment from an organization member.",
+        "tags": [
+          "Cloud Access Control Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "Organization member user ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "user-xxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "组织成员用户 ID。"
+              },
+              "ja-JP": {
+                "description": "組織メンバーのユーザー ID。"
+              }
+            }
+          },
+          {
+            "name": "roleId",
+            "in": "path",
+            "description": "ACL role ID to revoke.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "role-xxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "要移除的 ACL 角色 ID。"
+              },
+              "ja-JP": {
+                "description": "剥奪する ACL ロールの ID。"
+              }
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Target project ID (required for pre-defined project roles).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标项目 ID（预定义项目角色必填）。"
+              },
+              "ja-JP": {
+                "description": "対象プロジェクト ID（定義済みプロジェクトロールでは必須）。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns true when the role removal succeeds.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "撤权成功时返回 true。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "boolean",
+                          "description": "Whether the operation succeeded.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "操作是否成功。"
+                            },
+                            "ja-JP": {
+                              "description": "操作が成功したかどうか。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": true
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "移除成员角色",
+            "description": "从指定组织成员移除单个 ACL 角色。"
+          },
+          "ja-JP": {
+            "summary": "メンバーからのロール剥奪",
+            "description": "組織メンバーから ACL ロールの割り当てを削除します。"
           }
         }
       }
@@ -3749,8 +3927,8 @@
           },
           "description": {
             "type": "string",
-            "maxLength": 255,
             "description": "The optional role description.",
+            "example": "Can read collections and indexes",
             "x-i18n": {
               "zh-CN": {
                 "description": "可选的角色描述。"
@@ -3779,7 +3957,8 @@
         },
         "required": [
           "roleName",
-          "policies"
+          "policies",
+          "projectId"
         ]
       },
       "UpdateCloudRoleRequest": {
@@ -3821,8 +4000,8 @@
           },
           "description": {
             "type": "string",
-            "maxLength": 255,
             "description": "The replacement description. Send an empty string to clear it.",
+            "example": "Can read collections and indexes",
             "x-i18n": {
               "zh-CN": {
                 "description": "替换后的描述。传入空字符串可清除描述。"
@@ -4015,99 +4194,13 @@
           }
         }
       },
-      "RolePrincipal": {
-        "type": "object",
-        "properties": {
-          "principalType": {
-            "type": "string",
-            "enum": [
-              "user",
-              "group",
-              "apikey"
-            ],
-            "description": "The principal type.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体类型。"
-              },
-              "ja-JP": {
-                "description": "プリンシパルのタイプ。"
-              }
-            }
-          },
-          "principalId": {
-            "type": "string",
-            "description": "The principal identifier. For `user` type, this is the user ID (e.g., `usr-xxxxxxxxxxxxxxxxxxxxxx`). For `apikey` type, this is the API key ID (64-character hex string). For `group` type, this is the group ID.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体标识符。`user` 类型为用户 ID（如 `usr-xxxxxxxxxxxxxxxxxxxxxx`）；`apikey` 类型为 API Key ID（64 位十六进制字符串）；`group` 类型为群组 ID。"
-              },
-              "ja-JP": {
-                "description": "プリンシパル識別子。`user` タイプの場合はユーザー ID(`usr-xxxxxxxxxxxxxxxxxxxxxx` など)、`apikey` タイプの場合は API key ID(64 文字の 16 進文字列)、`group` タイプの場合はグループ ID です。"
-              }
-            }
-          },
-          "principalName": {
-            "type": "string",
-            "description": "The display name of the principal.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "主体显示名称。"
-              },
-              "ja-JP": {
-                "description": "プリンシパルの表示名。"
-              }
-            }
-          },
-          "assignedBy": {
-            "type": "string",
-            "description": "The display name of the assigning user, or a raw non-user value such as `system`.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "授予者的用户显示名称；非用户授予者返回类似 `system` 的原始值。"
-              },
-              "ja-JP": {
-                "description": "割り当てたユーザーの表示名、または `system` などの非ユーザーの生の値。"
-              }
-            }
-          },
-          "assignedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The assignment time in UTC ISO 8601 format.",
-            "x-i18n": {
-              "zh-CN": {
-                "description": "授予时间，采用 UTC ISO 8601 格式。"
-              },
-              "ja-JP": {
-                "description": "UTC ISO 8601 形式の割り当て時刻。"
-              }
-            }
-          }
-        },
-        "required": [
-          "principalType",
-          "principalId",
-          "principalName",
-          "assignedBy",
-          "assignedAt"
-        ],
-        "description": "A principal assigned to a role, including its `principalType`, `principalId`, `principalName`, and assignment metadata `assignedBy` and `assignedAt`.",
-        "x-i18n": {
-          "zh-CN": {
-            "description": "分配给角色的主体，包含 `principalType`、`principalId`、`principalName`，以及分配元数据 `assignedBy` 和 `assignedAt`。"
-          },
-          "ja-JP": {
-            "description": "ロールに割り当てられたプリンシパルで、`principalType`、`principalId`、`principalName`、および割り当てメタデータ `assignedBy` と `assignedAt` を含みます。"
-          }
-        }
-      },
       "PagedRolePrincipals": {
         "type": "object",
+        "description": "A paginated list of role principals with the total `count`, the `currentPage`, the `pageSize`, and the `principals` on this page.",
         "properties": {
           "count": {
             "type": "integer",
-            "minimum": 0,
+            "format": "int64",
             "description": "The total number of matching items.",
             "x-i18n": {
               "zh-CN": {
@@ -4116,11 +4209,12 @@
               "ja-JP": {
                 "description": "一致する項目の総数。"
               }
-            }
+            },
+            "minimum": 0
           },
           "currentPage": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The current page number.",
             "x-i18n": {
               "zh-CN": {
@@ -4129,11 +4223,12 @@
               "ja-JP": {
                 "description": "現在のページ番号。"
               }
-            }
+            },
+            "minimum": 1
           },
           "pageSize": {
             "type": "integer",
-            "minimum": 1,
+            "format": "int32",
             "description": "The requested page size.",
             "x-i18n": {
               "zh-CN": {
@@ -4142,14 +4237,102 @@
               "ja-JP": {
                 "description": "要求されたページサイズ。"
               }
-            }
+            },
+            "minimum": 1
           },
           "principals": {
             "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RolePrincipal"
-            },
             "description": "The principals returned on this page.",
+            "items": {
+              "type": "object",
+              "description": "A principal assigned to a role, including its `principalType`, `principalId`, `principalName`, and assignment metadata `assignedBy` and `assignedAt`.",
+              "properties": {
+                "principalType": {
+                  "type": "string",
+                  "description": "The principal type: `user`, `group`, or `service_account` after the Service Account migration; `apikey` replaces `service_account` before migration.",
+                  "example": "user",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体类型：Service Account 迁移后为 `user`、`group` 或 `service_account`；迁移前以 `apikey` 代替 `service_account`。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパルのタイプ。Service Account 移行後は `user`、`group`、`service_account` のいずれかで、移行前は `service_account` の代わりに `apikey` が返されます。"
+                    }
+                  },
+                  "enum": [
+                    "user",
+                    "group",
+                    "service_account"
+                  ]
+                },
+                "principalId": {
+                  "type": "string",
+                  "description": "The principal identifier: the user ID for `user`, the group ID for `group`, and the Service Account ID (`sa-...`) for `service_account`. Legacy `apikey` principals return the short key ID (`key-...`).",
+                  "example": "usr-xxxxxxxxxxxxxx",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体标识符：`user` 为用户 ID，`group` 为用户组 ID，`service_account` 为 Service Account ID（`sa-...`）。迁移前的 `apikey` 主体返回短 Key ID（`key-...`）。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパル識別子：`user` はユーザー ID、`group` はグループ ID、`service_account` は Service Account ID（`sa-...`）です。移行前の `apikey` プリンシパルは短い Key ID（`key-...`）を返します。"
+                    }
+                  }
+                },
+                "principalName": {
+                  "type": "string",
+                  "description": "The display name of the principal.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "主体显示名称。"
+                    },
+                    "ja-JP": {
+                      "description": "プリンシパルの表示名。"
+                    }
+                  }
+                },
+                "assignedBy": {
+                  "type": "string",
+                  "description": "The display name of the assigning user, or a raw non-user value such as `system`.",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "授予者的用户显示名称；非用户授予者返回类似 `system` 的原始值。"
+                    },
+                    "ja-JP": {
+                      "description": "割り当てたユーザーの表示名、または `system` などの非ユーザーの生の値。"
+                    }
+                  }
+                },
+                "assignedAt": {
+                  "type": "string",
+                  "description": "The assignment time in UTC ISO 8601 format.",
+                  "example": "2026-06-21T00:00:00Z",
+                  "x-i18n": {
+                    "zh-CN": {
+                      "description": "授予时间，采用 UTC ISO 8601 格式。"
+                    },
+                    "ja-JP": {
+                      "description": "UTC ISO 8601 形式の割り当て時刻。"
+                    }
+                  },
+                  "format": "date-time"
+                }
+              },
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "分配给角色的主体，包含 `principalType`、`principalId`、`principalName`，以及分配元数据 `assignedBy` 和 `assignedAt`。"
+                },
+                "ja-JP": {
+                  "description": "ロールに割り当てられたプリンシパルで、`principalType`、`principalId`、`principalName`、および割り当てメタデータ `assignedBy` と `assignedAt` を含みます。"
+                }
+              },
+              "required": [
+                "principalType",
+                "principalId",
+                "principalName",
+                "assignedBy",
+                "assignedAt"
+              ]
+            },
             "x-i18n": {
               "zh-CN": {
                 "description": "当前页面返回的主体。"
@@ -4160,13 +4343,6 @@
             }
           }
         },
-        "required": [
-          "count",
-          "currentPage",
-          "pageSize",
-          "principals"
-        ],
-        "description": "A paginated list of role principals with the total `count`, the `currentPage`, the `pageSize`, and the `principals` on this page.",
         "x-i18n": {
           "zh-CN": {
             "description": "分页的角色主体列表，包含总数 `count`、`currentPage`、`pageSize` 以及当前页的 `principals`。"
@@ -4174,7 +4350,13 @@
           "ja-JP": {
             "description": "ページ分割されたロールプリンシパル一覧で、総数 `count`、`currentPage`、`pageSize`、およびこのページの `principals` を含みます。"
           }
-        }
+        },
+        "required": [
+          "count",
+          "currentPage",
+          "pageSize",
+          "principals"
+        ]
       },
       "GroupSummary": {
         "type": "object",

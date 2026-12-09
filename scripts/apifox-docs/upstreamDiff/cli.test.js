@@ -599,7 +599,7 @@ test('lifecycle-track diffs, T4 accounting, and the migration gate wire through 
         // The committed migration bookkeeping is consistent with the fragments.
         const migration = runCli(['rest-upstream-migration'])
         assert.equal(migration.status, 0, migration.stderr)
-        assert.match(migration.stdout, /migration 38 fragment\(s\)/)
+        assert.match(migration.stdout, /migration 40 fragment\(s\)/)
         // canonical readiness needs a candidate collection and a diff input
         const unready = runCli(['rest-upstream-migration', '--canonical-ready'])
         assert.equal(unready.status, 1)

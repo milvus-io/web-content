@@ -80,89 +80,25 @@
                 "schema": {
                   "anyOf": [
                     {
-                      "x-tab-label": "success",
                       "type": "object",
                       "properties": {
-                        "jobId": {
-                          "type": "string",
-                          "description": "The ID of the job that has been submitted.",
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "Response code.",
                           "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
                             "ja-JP": {
-                              "description": "送信済みのジョブの ID。"
+                              "description": "レスポンスコード。"
                             }
-                          }
-                        },
-                        "type": {
-                          "type": "string",
-                          "description": "The type of the job",
-                          "enum": [
-                            "IMPORT",
-                            "MIGRATION",
-                            "BACKUP",
-                            "RESTORE",
-                            "CLONE_COLLECTION"
-                          ],
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブのタイプ"
-                            }
-                          }
-                        },
-                        "status": {
-                          "type": "string",
-                          "description": "The status of the job",
-                          "enum": [
-                            "PENDING",
-                            "IN_PROGRESS",
-                            "SUCCESSFUL",
-                            "FAILED",
-                            "CANCELING"
-                          ],
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブのステータス"
-                            }
-                          }
-                        },
-                        "progress": {
-                          "type": "string",
-                          "description": "The progress of the job",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブの進行状況"
-                            }
-                          }
-                        },
-                        "startTime": {
-                          "type": "string",
-                          "description": "The time at which the job starts.",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブの開始時刻。"
-                            }
-                          }
-                        },
-                        "endTime": {
-                          "type": "string",
-                          "description": "The time at which the job end.",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブの終了時刻。"
-                            }
-                          }
-                        },
-                        "reason": {
-                          "type": "string",
-                          "description": "The message of why the job failed.",
-                          "x-i18n": {
-                            "ja-JP": {
-                              "description": "ジョブが失敗した理由を示すメッセージ。"
-                            }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "description": "Details of an asynchronous job.",
                           "properties": {
                             "jobId": {
                               "type": "string",
@@ -208,7 +144,10 @@
                                 "FAILOVER_GLOBAL_CLUSTER",
                                 "DELETE_SECONDARY_CLUSTER",
                                 "CREATE_NEW_SECONDARIES",
-                                "CREATE_SPARK_BATCH_JOB"
+                                "CREATE_SPARK_BATCH_JOB",
+                                "CREATE_RAY_CLUSTER",
+                                "DELETE_RAY_CLUSTER",
+                                "MODIFY_AGENTBASE_COMPONENTS"
                               ],
                               "x-i18n": {
                                 "zh-CN": {
@@ -291,43 +230,31 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "异步任务的详情。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。種類はエンドポイントによって異なります。"
+                              "description": "非同期ジョブの詳細。"
                             }
                           }
                         }
                       },
-                      "description": "One possible shape of the job response payload.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "作业响应负载的一种可能形态。"
-                        },
-                        "ja-JP": {
-                          "description": "ジョブのレスポンスペイロードが取り得る形式の 1 つです。"
-                        }
-                      }
+                      "x-tab-label": "success"
                     },
                     {
                       "x-tab-label": "failure",
-                      "description": "Returns an error message.",
+                      "type": "object",
+                      "description": "A failure response.",
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "返回错误消息。"
+                          "description": "失败响应。"
                         },
                         "ja-JP": {
-                          "description": "エラーメッセージを返します。"
+                          "description": "失敗レスポンス。"
                         }
                       },
-                      "x-i18n-langs": [
-                        "zh-CN"
-                      ],
-                      "type": "object",
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "format": "int32",
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -378,14 +305,6 @@
                         "endTime": "2024-07-30T17:30:50Z",
                         "reason": ""
                       }
-                    }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 21119,
-                      "message": "The apikey is illegal."
                     }
                   }
                 }

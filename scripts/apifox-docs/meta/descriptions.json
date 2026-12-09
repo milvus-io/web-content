@@ -376,25 +376,25 @@
   },
   {
     "name": "on-demand-compute-v2",
-    "description": "This set of APIs provides a way to manage on-demand compute for projects.",
+    "description": "This set of APIs provides a way to manage Vector Lakebase for projects.",
     "x-i18n": {
       "zh-CN": {
-        "description": "本系列 API 提供了管理按需计算的相关接口。"
+        "description": "本系列 API 提供了管理 Vector Lakebase 的相关接口。"
       },
       "ja-JP": {
-        "description": "この API セットは、プロジェクトの on-demand compute を管理する方法を提供します。"
+        "description": "この API セットは、プロジェクトの Vector Lakebase を管理する方法を提供します。"
       }
     }
   },
   {
     "name": "on-demand-cluster-operations-v2",
-    "description": "This set of APIs provides a way to manage on-demand clusters in Zilliz Cloud.",
+    "description": "This set of APIs provides a way to manage Vector Lakebases in Zilliz Cloud.",
     "x-i18n": {
       "zh-CN": {
-        "description": "本系列 API 提供了管理 Zilliz Cloud 按需集群的相关接口。"
+        "description": "本系列 API 提供了管理 Zilliz Cloud Vector Lakebase 的相关接口。"
       },
       "ja-JP": {
-        "description": "この API セットは、Zilliz Cloud のオンデマンドクラスターを管理する方法を提供します。"
+        "description": "この API セットは、Zilliz Cloud のVector Lakebaseクラスターを管理する方法を提供します。"
       }
     }
   },
@@ -516,6 +516,30 @@
     },
     "milvus": {
       "name": "Snapshot (v2)"
+    }
+  },
+  {
+    "name": "service-accounts-v2",
+    "description": "Endpoints for managing service accounts, their project assignments, and their API keys.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "管理 Service Account、其项目分配及其 API Key 的接口。"
+      },
+      "ja-JP": {
+        "description": "サービスアカウント、そのプロジェクト割り当て、API Key を管理するエンドポイント。"
+      }
+    }
+  },
+  {
+    "name": "model-integrations-v2",
+    "description": "Endpoints for managing model provider integrations and validating their credentials.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "管理模型服务商集成并校验其凭据的接口。"
+      },
+      "ja-JP": {
+        "description": "モデルプロバイダー統合を管理し、認証情報を検証するエンドポイント。"
+      }
     }
   }
 ]

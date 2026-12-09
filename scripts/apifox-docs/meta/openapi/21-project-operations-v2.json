@@ -255,6 +255,30 @@
                                   }
                                 }
                               },
+                              "regionEndpoints": {
+                                "type": "object",
+                                "description": "Project base URLs keyed by bound region ID. Omitted when no addresses are available. Probe the target service to check readiness.",
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "description": "A region-specific endpoint value for the project, keyed by region.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "项目的区域特定端点值，以 region 为键。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "プロジェクトのリージョン固有のエンドポイント値。リージョンをキーとします。"
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "按已绑定地域 ID 返回项目访问地址。没有可用地址时省略此字段。就绪状态需直接探测目标服务。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "バインドされた Region ID をキーとするプロジェクトのベース URL。利用可能なアドレスがない場合は省略されます。ターゲットサービスをプローブして準備状態を確認します。"
+                                  }
+                                }
+                              },
                               "orgType": {
                                 "type": "string",
                                 "description": "The type of the organization. Possible values are `SAAS` or `BYOC`.",
@@ -459,32 +483,32 @@
                 "properties": {
                   "projectName": {
                     "type": "string",
-                    "description": "The name of the project to create.",
+                    "description": "The name of the project to create. At most 50 characters.",
                     "example": "My Project",
                     "maxLength": 50,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建项目的名称。"
+                        "description": "待创建项目的名称。最多 50 个字符。"
                       },
                       "ja-JP": {
-                        "description": "作成するプロジェクトの名前。"
+                        "description": "作成するプロジェクトの名前。最大 50 文字です。"
                       }
                     }
                   },
                   "description": {
                     "type": "string",
-                    "description": "The description of the project.",
+                    "description": "The description of the project. At most 255 characters.",
                     "example": "Production search workloads",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "项目描述。",
+                        "description": "项目描述。最多 255 个字符。",
                         "example": "Production search workloads"
                       },
                       "ja-JP": {
-                        "description": "プロジェクトの説明。"
+                        "description": "プロジェクトの説明。最大 255 文字です。"
                       }
                     }
                   },
@@ -774,32 +798,32 @@
                 "properties": {
                   "projectName": {
                     "type": "string",
-                    "description": "The new name of the project. The value cannot be an empty string",
+                    "description": "The new name of the project. The value cannot be empty or whitespace-only, and can contain at most 50 characters.",
                     "example": "My Project",
                     "maxLength": 50,
                     "minLength": 0,
                     "pattern": ".*\\S.*",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "项目的新名称。值不能为空字符串。"
+                        "description": "项目的新名称。值不能为空或仅包含空白字符，最多 50 个字符。"
                       },
                       "ja-JP": {
-                        "description": "プロジェクトの新しい名前。値を空文字列にすることはできません"
+                        "description": "プロジェクトの新しい名前。空または空白文字のみの値は指定できません。最大 50 文字です。"
                       }
                     }
                   },
                   "description": {
                     "type": "string",
-                    "description": "The new description of the project. The value can be an empty string.",
+                    "description": "The new description of the project. The value can be an empty string. At most 255 characters.",
                     "example": "Production search workloads",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "项目的新描述。值可以为空字符串。"
+                        "description": "项目的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "プロジェクトの新しい説明。値は空文字列にできます。"
+                        "description": "プロジェクトの新しい説明。値は空文字列にできます。最大 255 文字です。"
                       }
                     }
                   }
@@ -1204,6 +1228,30 @@
                                 },
                                 "ja-JP": {
                                   "description": "ProjectのRegion ID。"
+                                }
+                              }
+                            },
+                            "regionEndpoints": {
+                              "type": "object",
+                              "description": "Project base URLs keyed by bound region ID. Omitted when no addresses are available. Probe the target service to check readiness.",
+                              "additionalProperties": {
+                                "type": "string",
+                                "description": "A mapping of region identifiers to the endpoint string associated with each region for the project. Each entry associates one region key with its corresponding endpoint value.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "项目各 region 标识符到对应 endpoint 字符串的映射。每个条目将一个 region 键与其对应的 endpoint 值关联。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プロジェクトの各 region の識別子からエンドポイント文字列へのマッピング。各エントリは 1 つの region キーを対応するエンドポイント値に関連付けます。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "按已绑定地域 ID 返回项目访问地址。没有可用地址时省略此字段。就绪状态需直接探测目标服务。"
+                                },
+                                "ja-JP": {
+                                  "description": "バインドされた region ID をキーとするプロジェクトのベース URL。利用可能なアドレスがない場合は省略されます。対象サービスをプローブして準備状態を確認します。"
                                 }
                               }
                             },
@@ -1803,13 +1851,13 @@
                 "properties": {
                   "regionIds": {
                     "type": "array",
-                    "description": "A region ID list.",
+                    "description": "A region ID list. Must not be empty.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "地域 ID 列表。"
+                        "description": "地域 ID 列表，不能为空。"
                       },
                       "ja-JP": {
-                        "description": "リージョン ID のリスト。"
+                        "description": "リージョン ID のリスト。空にすることはできません。"
                       }
                     },
                     "items": {

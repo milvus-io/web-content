@@ -1,0 +1,2308 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Model Integrations (V2)",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Model Integrations (V2)",
+      "x-include-target": [
+        "zilliz"
+      ],
+      "x-i18n": {
+        "zh-CN": {
+          "name": "模型集成 (V2)"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/v2/model-integrations/{integrationId}": {
+      "get": {
+        "summary": "Describe Model Integration",
+        "description": "Get details of a model provider integration with masked credentials.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "description": "ID of the model integration.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "integ-xxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "模型集成 ID。"
+              },
+              "ja-JP": {
+                "description": "モデル統合の ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns details of the model integration.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回模型集成详情。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "Unique model integration ID.",
+                              "example": "integ-xxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的唯一 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の一意の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Display name of the model integration.",
+                              "example": "openai-prod",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Optional description of the model integration.",
+                              "example": "Production OpenAI credentials",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的可选描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の任意の説明。"
+                                }
+                              }
+                            },
+                            "projectId": {
+                              "type": "string",
+                              "description": "Project ID owning this model integration.",
+                              "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "拥有此模型集成的项目 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "このモデル統合を所有するプロジェクトの ID。"
+                                }
+                              }
+                            },
+                            "provider": {
+                              "type": "string",
+                              "description": "Model provider identifier.",
+                              "enum": [
+                                "openai",
+                                "cohere",
+                                "voyageai",
+                                "siliconflow",
+                                "azure_openai",
+                                "bedrock",
+                                "vertexai",
+                                "TEI",
+                                "dashscope",
+                                "zilliz",
+                                "huggingface",
+                                "unknown"
+                              ],
+                              "example": "openai",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商标识。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデルプロバイダー識別子。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Current status of the model integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "example": "ACTIVE",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的当前状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の現在のステータス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Creation timestamp in ISO-8601 UTC format.",
+                              "example": {},
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间戳（ISO-8601 UTC 格式）。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成タイムスタンプ（ISO-8601 UTC 形式）。"
+                                }
+                              }
+                            },
+                            "config": {
+                              "type": "object",
+                              "description": "Provider-specific credentials and settings for a model integration.",
+                              "properties": {
+                                "apiKey": {
+                                  "type": "string",
+                                  "description": "Provider API key or access token. Always masked in responses.",
+                                  "example": "sk-xxxxxxxx",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                                    }
+                                  }
+                                },
+                                "hfProvider": {
+                                  "type": "string",
+                                  "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                                  "example": "hf-inference",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商集成的服务商特定凭据与设置。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "A model provider integration with masked credentials.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "凭据已脱敏的模型服务商集成。"
+                            },
+                            "ja-JP": {
+                              "description": "認証情報がマスキングされたモデルプロバイダー統合。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查看模型集成详情",
+            "description": "查看指定模型服务商集成的详细信息（凭据已脱敏）。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の取得",
+            "description": "認証情報をマスキングしたモデルプロバイダー統合の詳細を取得します。"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update Model Integration",
+        "description": "Update the name, description, or credentials of an existing model provider integration.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "description": "ID of the model integration to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "integ-xxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "待更新的模型集成 ID。"
+              },
+              "ja-JP": {
+                "description": "更新対象のモデル統合の ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the updated model integration with masked credentials.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回更新后的模型集成详情。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "Unique model integration ID.",
+                              "example": "integ-xxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的唯一 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の一意の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Display name of the model integration.",
+                              "example": "openai-prod",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Optional description of the model integration.",
+                              "example": "Production OpenAI credentials",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的可选描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の任意の説明。"
+                                }
+                              }
+                            },
+                            "projectId": {
+                              "type": "string",
+                              "description": "Project ID owning this model integration.",
+                              "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "拥有此模型集成的项目 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "このモデル統合を所有するプロジェクトの ID。"
+                                }
+                              }
+                            },
+                            "provider": {
+                              "type": "string",
+                              "description": "Model provider identifier.",
+                              "enum": [
+                                "openai",
+                                "cohere",
+                                "voyageai",
+                                "siliconflow",
+                                "azure_openai",
+                                "bedrock",
+                                "vertexai",
+                                "TEI",
+                                "dashscope",
+                                "zilliz",
+                                "huggingface",
+                                "unknown"
+                              ],
+                              "example": "openai",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商标识。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデルプロバイダー識別子。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Current status of the model integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "example": "ACTIVE",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的当前状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の現在のステータス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Creation timestamp in ISO-8601 UTC format.",
+                              "example": {},
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间戳（ISO-8601 UTC 格式）。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成タイムスタンプ（ISO-8601 UTC 形式）。"
+                                }
+                              }
+                            },
+                            "config": {
+                              "type": "object",
+                              "description": "Provider-specific credentials and settings for a model integration.",
+                              "properties": {
+                                "apiKey": {
+                                  "type": "string",
+                                  "description": "Provider API key or access token. Always masked in responses.",
+                                  "example": "sk-xxxxxxxx",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                                    }
+                                  }
+                                },
+                                "hfProvider": {
+                                  "type": "string",
+                                  "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                                  "example": "hf-inference",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商集成的服务商特定凭据与设置。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "A model provider integration with masked credentials.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "凭据已脱敏的模型服务商集成。"
+                            },
+                            "ja-JP": {
+                              "description": "認証情報がマスキングされたモデルプロバイダー統合。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod-v2",
+                        "description": "Rotated OpenAI key",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "更新模型集成",
+            "description": "更新已有模型服务商集成的名称、描述或凭据。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の更新",
+            "description": "既存のモデルプロバイダー統合の名前、説明、または認証情報を更新します。"
+          }
+        },
+        "requestBody": {
+          "description": "Fields to update on the model integration.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request to update an existing model provider integration.",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Updated display name of the model integration.",
+                    "example": "openai-prod-v2",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "更新后的模型集成显示名称。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合の更新後の表示名。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Updated description of the model integration.",
+                    "example": "Rotated OpenAI key",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "更新后的模型集成描述。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合の更新後の説明。"
+                      }
+                    }
+                  },
+                  "config": {
+                    "type": "object",
+                    "description": "Provider-specific credentials and settings for a model integration.",
+                    "properties": {
+                      "apiKey": {
+                        "type": "string",
+                        "description": "Provider API key or access token. Always masked in responses.",
+                        "example": "sk-xxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                          },
+                          "ja-JP": {
+                            "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                          }
+                        }
+                      },
+                      "hfProvider": {
+                        "type": "string",
+                        "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                        "example": "hf-inference",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                          },
+                          "ja-JP": {
+                            "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型服务商集成的服务商特定凭据与设置。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "更新已有模型服务商集成的请求。"
+                  },
+                  "ja-JP": {
+                    "description": "既存のモデルプロバイダー統合を更新するためのリクエスト。"
+                  }
+                }
+              },
+              "examples": {
+                "update": {
+                  "summary": "Update Name and Key",
+                  "value": {
+                    "name": "openai-prod-v2",
+                    "description": "Rotated OpenAI key",
+                    "config": {
+                      "apiKey": "sk-new-example"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "要更新的模型集成字段。"
+            },
+            "ja-JP": {
+              "description": "モデル統合で更新するフィールド。"
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Model Integration",
+        "description": "Delete a model provider integration by ID.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "integrationId",
+            "in": "path",
+            "description": "ID of the model integration to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "integ-xxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "待删除的模型集成 ID。"
+              },
+              "ja-JP": {
+                "description": "削除対象のモデル統合の ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the deleted model integration identifier.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回已删除的模型集成信息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "ID of the deleted model integration.",
+                              "example": "integ-xxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已删除模型集成的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "削除されたモデル統合の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Name of the deleted model integration.",
+                              "example": "openai-prod",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已删除模型集成的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "削除されたモデル統合の名前。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Result of deleting a model provider integration.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "删除模型服务商集成的结果。"
+                            },
+                            "ja-JP": {
+                              "description": "モデルプロバイダー統合を削除した結果。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod"
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "删除模型集成",
+            "description": "按 ID 删除指定的模型服务商集成。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の削除",
+            "description": "ID でモデルプロバイダー統合を削除します。"
+          }
+        }
+      }
+    },
+    "/v2/model-integrations": {
+      "get": {
+        "summary": "List Model Integrations",
+        "description": "List visible model provider integrations in a project with masked credentials.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Target project ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标项目 ID。"
+              },
+              "ja-JP": {
+                "description": "対象プロジェクトの ID。"
+              }
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "description": "Optional provider filter (openai, cohere, voyageai, siliconflow, or huggingface).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "openai",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的模型服务商过滤条件。"
+              },
+              "ja-JP": {
+                "description": "オプションのプロバイダーフィルター（openai、cohere、voyageai、siliconflow、huggingface のいずれか）。"
+              }
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "description": "1-based page number.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "从 1 开始的页码。"
+              },
+              "ja-JP": {
+                "description": "1 から始まるページ番号。"
+              }
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Maximum number of items per page (1 to 100).",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "每页最大返回条数（1-100）。"
+              },
+              "ja-JP": {
+                "description": "1 ページあたりの最大項目数（1〜100）。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a page of model integrations.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回模型集成分页列表。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "modelIntegrations": {
+                              "type": "array",
+                              "description": "Model provider integrations in the current page.",
+                              "items": {
+                                "type": "object",
+                                "description": "A model provider integration with masked credentials.",
+                                "properties": {
+                                  "integrationId": {
+                                    "type": "string",
+                                    "description": "Unique model integration ID.",
+                                    "example": "integ-xxxxxxxxxxxxxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型集成的唯一 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデル統合の一意の ID。"
+                                      }
+                                    }
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "Display name of the model integration.",
+                                    "example": "openai-prod",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型集成的显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデル統合の表示名。"
+                                      }
+                                    }
+                                  },
+                                  "description": {
+                                    "type": "string",
+                                    "description": "Optional description of the model integration.",
+                                    "example": "Production OpenAI credentials",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型集成的可选描述。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデル統合の任意の説明。"
+                                      }
+                                    }
+                                  },
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "Project ID owning this model integration.",
+                                    "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "拥有此模型集成的项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このモデル統合を所有するプロジェクトの ID。"
+                                      }
+                                    }
+                                  },
+                                  "provider": {
+                                    "type": "string",
+                                    "description": "Model provider identifier.",
+                                    "enum": [
+                                      "openai",
+                                      "cohere",
+                                      "voyageai",
+                                      "siliconflow",
+                                      "azure_openai",
+                                      "bedrock",
+                                      "vertexai",
+                                      "TEI",
+                                      "dashscope",
+                                      "zilliz",
+                                      "huggingface",
+                                      "unknown"
+                                    ],
+                                    "example": "openai",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型服务商标识。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデルプロバイダー識別子。"
+                                      }
+                                    }
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "description": "Current status of the model integration.",
+                                    "enum": [
+                                      "ACTIVE",
+                                      "ERROR"
+                                    ],
+                                    "example": "ACTIVE",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型集成的当前状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデル統合の現在のステータス。"
+                                      }
+                                    }
+                                  },
+                                  "createTime": {
+                                    "type": "string",
+                                    "description": "Creation timestamp in ISO-8601 UTC format.",
+                                    "example": {},
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "创建时间戳（ISO-8601 UTC 格式）。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "作成タイムスタンプ（ISO-8601 UTC 形式）。"
+                                      }
+                                    }
+                                  },
+                                  "config": {
+                                    "type": "object",
+                                    "description": "Provider-specific credentials and settings for a model integration.",
+                                    "properties": {
+                                      "apiKey": {
+                                        "type": "string",
+                                        "description": "Provider API key or access token. Always masked in responses.",
+                                        "example": "sk-xxxxxxxx",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                                          }
+                                        }
+                                      },
+                                      "hfProvider": {
+                                        "type": "string",
+                                        "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                                        "example": "hf-inference",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "模型服务商集成的服务商特定凭据与设置。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "凭据已脱敏的模型服务商集成。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "認証情報がマスキングされたモデルプロバイダー統合。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页的模型服务商集成。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページのモデルプロバイダー統合。"
+                                }
+                              }
+                            },
+                            "count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Total number of visible model integrations matching the filter.",
+                              "example": 1,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "匹配筛选条件的可见模型集成总数。"
+                                },
+                                "ja-JP": {
+                                  "description": "フィルターに一致する表示可能なモデル統合の総数。"
+                                }
+                              }
+                            },
+                            "currentPage": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Current 1-based page number.",
+                              "example": 1,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页码（从 1 开始）。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページ番号（1 から開始）。"
+                                }
+                              }
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "Maximum number of items per page.",
+                              "example": 10,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "每页最大条目数。"
+                                },
+                                "ja-JP": {
+                                  "description": "1 ページあたりの最大項目数。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Paginated list of model provider integrations.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "模型服务商集成的分页列表。"
+                            },
+                            "ja-JP": {
+                              "description": "モデルプロバイダー統合のページングされたリスト。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "modelIntegrations": [
+                          {
+                            "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                            "name": "openai-prod",
+                            "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                            "provider": "openai",
+                            "status": "ACTIVE",
+                            "createTime": {},
+                            "config": {
+                              "apiKey": "*****"
+                            }
+                          }
+                        ],
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "列出模型集成",
+            "description": "分页列出指定项目下当前身份可见的模型服务商集成（凭据已脱敏）。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の一覧表示",
+            "description": "プロジェクト内の表示可能なモデルプロバイダー統合を（認証情報をマスキングして）一覧表示します。"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Model Integration",
+        "description": "Create a project-scoped model provider integration for OpenAI, Cohere, Voyage AI, SiliconFlow, or Hugging Face.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the created model integration with masked credentials.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回已创建的模型集成（凭据已脱敏）。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "Unique model integration ID.",
+                              "example": "integ-xxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的唯一 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の一意の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Display name of the model integration.",
+                              "example": "openai-prod",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "Optional description of the model integration.",
+                              "example": "Production OpenAI credentials",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的可选描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の任意の説明。"
+                                }
+                              }
+                            },
+                            "projectId": {
+                              "type": "string",
+                              "description": "Project ID owning this model integration.",
+                              "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "拥有此模型集成的项目 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "このモデル統合を所有するプロジェクトの ID。"
+                                }
+                              }
+                            },
+                            "provider": {
+                              "type": "string",
+                              "description": "Model provider identifier.",
+                              "enum": [
+                                "openai",
+                                "cohere",
+                                "voyageai",
+                                "siliconflow",
+                                "azure_openai",
+                                "bedrock",
+                                "vertexai",
+                                "TEI",
+                                "dashscope",
+                                "zilliz",
+                                "huggingface",
+                                "unknown"
+                              ],
+                              "example": "openai",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商标识。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデルプロバイダー識別子。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "Current status of the model integration.",
+                              "enum": [
+                                "ACTIVE",
+                                "ERROR"
+                              ],
+                              "example": "ACTIVE",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型集成的当前状态。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合の現在のステータス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "Creation timestamp in ISO-8601 UTC format.",
+                              "example": {},
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间戳（ISO-8601 UTC 格式）。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成タイムスタンプ（ISO-8601 UTC 形式）。"
+                                }
+                              }
+                            },
+                            "config": {
+                              "type": "object",
+                              "description": "Provider-specific credentials and settings for a model integration.",
+                              "properties": {
+                                "apiKey": {
+                                  "type": "string",
+                                  "description": "Provider API key or access token. Always masked in responses.",
+                                  "example": "sk-xxxxxxxx",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                                    }
+                                  }
+                                },
+                                "hfProvider": {
+                                  "type": "string",
+                                  "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                                  "example": "hf-inference",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "模型服务商集成的服务商特定凭据与设置。"
+                                },
+                                "ja-JP": {
+                                  "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "A model provider integration with masked credentials.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "凭据已脱敏的模型服务商集成。"
+                            },
+                            "ja-JP": {
+                              "description": "認証情報がマスキングされたモデルプロバイダー統合。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx",
+                        "name": "openai-prod",
+                        "description": "OpenAI embedding key",
+                        "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                        "provider": "openai",
+                        "status": "ACTIVE",
+                        "createTime": {},
+                        "config": {
+                          "apiKey": "*****"
+                        }
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "创建模型集成",
+            "description": "在指定项目下创建模型服务商集成（支持 OpenAI、Cohere、Voyage AI、SiliconFlow 与 Hugging Face）。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の作成",
+            "description": "OpenAI、Cohere、Voyage AI、SiliconFlow、Hugging Face 用のプロジェクトスコープのモデルプロバイダー統合を作成します。"
+          }
+        },
+        "requestBody": {
+          "description": "Model integration details and credentials.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request to create a model provider integration.",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "description": "Target project ID.",
+                    "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "目标项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "対象プロジェクトの ID。"
+                      }
+                    }
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Display name of the model integration.",
+                    "example": "openai-prod",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型集成的显示名称。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合の表示名。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Optional description of the model integration.",
+                    "example": "Production OpenAI credentials",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型集成的可选描述。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合の任意の説明。"
+                      }
+                    }
+                  },
+                  "provider": {
+                    "type": "string",
+                    "description": "Model provider identifier (openai, cohere, voyageai, siliconflow, or huggingface).",
+                    "enum": [
+                      "openai",
+                      "cohere",
+                      "voyageai",
+                      "siliconflow",
+                      "azure_openai",
+                      "bedrock",
+                      "vertexai",
+                      "TEI",
+                      "dashscope",
+                      "zilliz",
+                      "huggingface",
+                      "unknown"
+                    ],
+                    "example": "openai",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型服务商标识（openai、cohere、voyageai、siliconflow 或 huggingface）。"
+                      },
+                      "ja-JP": {
+                        "description": "モデルプロバイダー識別子（openai、cohere、voyageai、siliconflow、huggingface のいずれか）。"
+                      }
+                    }
+                  },
+                  "config": {
+                    "type": "object",
+                    "description": "Provider-specific credentials and settings for a model integration.",
+                    "properties": {
+                      "apiKey": {
+                        "type": "string",
+                        "description": "Provider API key or access token. Always masked in responses.",
+                        "example": "sk-xxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                          },
+                          "ja-JP": {
+                            "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                          }
+                        }
+                      },
+                      "hfProvider": {
+                        "type": "string",
+                        "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                        "example": "hf-inference",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                          },
+                          "ja-JP": {
+                            "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型服务商集成的服务商特定凭据与设置。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "config",
+                  "name",
+                  "projectId",
+                  "provider"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "创建模型服务商集成的请求。"
+                  },
+                  "ja-JP": {
+                    "description": "モデルプロバイダー統合を作成するためのリクエスト。"
+                  }
+                }
+              },
+              "examples": {
+                "openai": {
+                  "summary": "OpenAI Integration",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "name": "openai-prod",
+                    "description": "OpenAI embedding key",
+                    "provider": "openai",
+                    "config": {
+                      "apiKey": "sk-example"
+                    }
+                  }
+                },
+                "huggingface": {
+                  "summary": "Hugging Face Integration",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "name": "hf-prod",
+                    "provider": "huggingface",
+                    "config": {
+                      "apiKey": "hf_example",
+                      "hfProvider": "hf-inference"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "模型集成配置与凭据。"
+            },
+            "ja-JP": {
+              "description": "モデル統合の詳細と認証情報。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/model-integrations/validate": {
+      "post": {
+        "summary": "Validate Model Integration",
+        "description": "Validate model provider credentials without creating or modifying a saved integration.",
+        "tags": [
+          "Model Integrations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns whether the credentials are valid.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回凭据校验是否通过。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "validated": {
+                              "type": "boolean",
+                              "description": "True when the supplied provider credentials passed validation.",
+                              "example": true,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "提供的服务商凭据通过校验时为 true。"
+                                },
+                                "ja-JP": {
+                                  "description": "指定されたプロバイダー認証情報が検証を通過した場合に true。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Result of validating a model provider integration configuration.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "模型服务商集成配置的校验结果。"
+                            },
+                            "ja-JP": {
+                              "description": "モデルプロバイダー統合構成の検証結果。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "validated": true
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "校验模型集成配置",
+            "description": "在不保存集成记录的情况下校验模型服务商凭据是否有效。"
+          },
+          "ja-JP": {
+            "summary": "モデル統合の構成検証",
+            "description": "保存された統合を作成または変更せずに、モデルプロバイダーの認証情報を検証します。"
+          }
+        },
+        "requestBody": {
+          "description": "Provider and credentials to validate.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request to validate model provider integration credentials without saving them.",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "description": "Target project ID.",
+                    "example": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "目标项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "対象プロジェクトの ID。"
+                      }
+                    }
+                  },
+                  "provider": {
+                    "type": "string",
+                    "description": "Model provider identifier (openai, cohere, voyageai, siliconflow, or huggingface).",
+                    "enum": [
+                      "openai",
+                      "cohere",
+                      "voyageai",
+                      "siliconflow",
+                      "azure_openai",
+                      "bedrock",
+                      "vertexai",
+                      "TEI",
+                      "dashscope",
+                      "zilliz",
+                      "huggingface",
+                      "unknown"
+                    ],
+                    "example": "openai",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型服务商标识（openai、cohere、voyageai、siliconflow 或 huggingface）。"
+                      },
+                      "ja-JP": {
+                        "description": "モデルプロバイダー識別子（openai、cohere、voyageai、siliconflow、huggingface のいずれか）。"
+                      }
+                    }
+                  },
+                  "config": {
+                    "type": "object",
+                    "description": "Provider-specific credentials and settings for a model integration.",
+                    "properties": {
+                      "apiKey": {
+                        "type": "string",
+                        "description": "Provider API key or access token. Always masked in responses.",
+                        "example": "sk-xxxxxxxx",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "服务商 API Key 或访问令牌，响应中始终脱敏。"
+                          },
+                          "ja-JP": {
+                            "description": "プロバイダーの API Key またはアクセストークン。レスポンスでは常にマスキングされます。"
+                          }
+                        }
+                      },
+                      "hfProvider": {
+                        "type": "string",
+                        "description": "Hugging Face inference provider name (applicable only when provider is huggingface).",
+                        "example": "hf-inference",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Hugging Face 推理服务商名称（仅 provider 为 huggingface 时适用）。"
+                          },
+                          "ja-JP": {
+                            "description": "Hugging Face 推論プロバイダー名（provider が huggingface の場合のみ適用）。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "模型服务商集成的服务商特定凭据与设置。"
+                      },
+                      "ja-JP": {
+                        "description": "モデル統合のプロバイダー固有の認証情報と設定。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "config",
+                  "projectId",
+                  "provider"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "在不保存的情况下校验模型服务商集成凭据的请求。"
+                  },
+                  "ja-JP": {
+                    "description": "保存せずにモデルプロバイダー統合の認証情報を検証するためのリクエスト。"
+                  }
+                }
+              },
+              "examples": {
+                "openai": {
+                  "summary": "Validate OpenAI Key",
+                  "value": {
+                    "projectId": "proj-xxxxxxxxxxxxxxxxxxxxxx",
+                    "provider": "openai",
+                    "config": {
+                      "apiKey": "sk-example"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "要校验的模型服务商与凭据。"
+            },
+            "ja-JP": {
+              "description": "検証するプロバイダーと認証情報。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

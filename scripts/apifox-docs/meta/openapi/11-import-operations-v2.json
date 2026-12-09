@@ -104,7 +104,7 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -187,9 +187,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -198,10 +195,13 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
-                    "x-tab-label": "Volume (On-demand)",
+                    "x-tab-label": "Volume (Lake-Search)",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -223,15 +223,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -254,15 +254,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -270,7 +270,7 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -353,9 +353,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "description": "One supported form of the import job creation request. Every form must specify the target `collectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -364,7 +361,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "External storage (Serving)",
@@ -402,7 +402,7 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -554,9 +554,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -568,10 +565,13 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
-                    "x-tab-label": "External storage (On-demand)",
+                    "x-tab-label": "External storage (Lake-Search)",
                     "type": "object",
                     "properties": {
                       "projectId": {
@@ -590,15 +590,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -621,15 +621,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -637,7 +637,7 @@
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -789,9 +789,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "collectionName"
-                    ],
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -803,7 +800,10 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName"
+                    ]
                   },
                   {
                     "x-tab-label": "Object storage files",
@@ -814,7 +814,7 @@
                     "properties": {
                       "dbName": {
                         "type": "string",
-                        "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                        "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                         "x-i18n": {
                           "zh-CN": {
                             "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -930,10 +930,6 @@
                         "x-deprecated-since": null
                       }
                     },
-                    "required": [
-                      "collectionName",
-                      "files"
-                    ],
                     "x-added-at": "2.6.x",
                     "x-last-modified": "2.6.x",
                     "x-deprecated-since": null,
@@ -945,7 +941,11 @@
                       "ja-JP": {
                         "description": "import job 作成リクエストでサポートされる形式の 1 つです。どの形式でも対象の `collectionName` を指定する必要があります。"
                       }
-                    }
+                    },
+                    "required": [
+                      "collectionName",
+                      "files"
+                    ]
                   }
                 ],
                 "x-added-at": "2.6.x",
@@ -1439,13 +1439,13 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "ID of a specific cluster on Zilliz Cloud.",
+                        "description": "ID of a specific cluster on Zilliz Cloud. Specify either `clusterId` or both `projectId` and `regionId`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "Zilliz Cloud 上的特定集群的 ID。"
+                            "description": "Zilliz Cloud 上的特定集群的 ID。`clusterId` 与 `projectId` + `regionId` 二选一。"
                           },
                           "ja-JP": {
-                            "description": "Zilliz Cloud 上の特定のクラスターの ID。"
+                            "description": "Zilliz Cloud 上の特定のクラスターの ID。`clusterId` を指定するか、`projectId` と `regionId` の両方を指定してください。"
                           }
                         }
                       },
@@ -1465,15 +1465,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1496,15 +1496,15 @@
                           {
                             "type": "info",
                             "title": "Note",
-                            "content": "This applies only to on-demand compute clusters and databases on Zilliz Cloud.",
+                            "content": "This applies only to Lake-Search clusters and databases on Zilliz Cloud.",
                             "x-i18n": {
                               "zh-CN": {
                                 "title": "说明",
-                                "content": "仅适用于 Zilliz Cloud 上的按需计算集群和数据库。"
+                                "content": "仅适用于 Zilliz Cloud 上的湖检索型集群和数据库。"
                               },
                               "ja-JP": {
                                 "title": "注",
-                                "content": "これは Zilliz Cloud 上の on-demand compute cluster およびデータベースにのみ適用されます。"
+                                "content": "これは Zilliz Cloud 上の Lake-Search クラスタおよびデータベースにのみ適用されます。"
                               }
                             }
                           }
@@ -1546,9 +1546,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId"
-                    ],
                     "description": "The request body for listing import jobs; `clusterId` is required when the request targets a cluster.",
                     "x-i18n": {
                       "zh-CN": {
@@ -1594,7 +1591,6 @@
                         }
                       }
                     },
-                    "required": [],
                     "x-added-at": "2.6.x",
                     "x-last-modified": "2.6.x",
                     "x-deprecated-since": null,
@@ -2631,8 +2627,7 @@
                       }
                     },
                     "required": [
-                      "jobId",
-                      "clusterId"
+                      "jobId"
                     ],
                     "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
                     "x-i18n": {
@@ -2645,7 +2640,7 @@
                     }
                   },
                   {
-                    "x-tab-label": "On-Demand Compute",
+                    "x-tab-label": "Lake-Search",
                     "x-include-target": [
                       "zilliz"
                     ],
@@ -2689,9 +2684,7 @@
                       }
                     },
                     "required": [
-                      "jobId",
-                      "projectId",
-                      "regionId"
+                      "jobId"
                     ],
                     "description": "The request requires `jobId`; it may be combined with `clusterId`, combined with both `projectId` and `regionId`, or supplied alone.",
                     "x-i18n": {
@@ -2764,7 +2757,7 @@
                   }
                 },
                 "2": {
-                  "summary": "serving cluster",
+                  "summary": "vector database",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2774,7 +2767,7 @@
                   }
                 },
                 "3": {
-                  "summary": "on-demand compute",
+                  "summary": "Lake-Search",
                   "x-include-target": [
                     "zilliz"
                   ],
@@ -2785,7 +2778,7 @@
                   }
                 },
                 "4": {
-                  "summary": "on-demand compute",
+                  "summary": "Lake-Search",
                   "x-include-target": [
                     "zilliz"
                   ],

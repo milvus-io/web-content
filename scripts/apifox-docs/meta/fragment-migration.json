@@ -145,7 +145,7 @@
       "file": "20-volume-operations-v2.json",
       "apiSurface": "control-plane",
       "service": "volumes-v2",
-      "operationCount": 5,
+      "operationCount": 9,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -159,7 +159,7 @@
       "file": "22-cluster-operations-v2.json",
       "apiSurface": "control-plane",
       "service": "clusters-v2",
-      "operationCount": 11,
+      "operationCount": 16,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -180,7 +180,7 @@
       "file": "25-metrics-and-alerts-v2.json",
       "apiSurface": "control-plane",
       "service": "metrics-alerts-v2",
-      "operationCount": 5,
+      "operationCount": 6,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -194,7 +194,7 @@
       "file": "27-invoices-v2.json",
       "apiSurface": "control-plane",
       "service": "invoices-v2",
-      "operationCount": 2,
+      "operationCount": 3,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -229,7 +229,7 @@
       "file": "32-spark-job-v2.json",
       "apiSurface": "control-plane",
       "service": "spark-jobs-v2",
-      "operationCount": 10,
+      "operationCount": 13,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -250,7 +250,7 @@
       "file": "35-cloud-api-key-operations-v2.json",
       "apiSurface": "control-plane",
       "service": "cloud-api-keys-v2",
-      "operationCount": 5,
+      "operationCount": 4,
       "migrationState": "legacy-shadow-required"
     },
     {
@@ -273,6 +273,20 @@
       "service": "snapshots-v2",
       "operationCount": 4,
       "migrationState": "canonical"
+    },
+    {
+      "file": "39-service-account-operations-v2.json",
+      "apiSurface": "control-plane",
+      "service": "service-accounts-v2",
+      "operationCount": 15,
+      "migrationState": "legacy-shadow-required"
+    },
+    {
+      "file": "40-model-integration-operations-v2.json",
+      "apiSurface": "control-plane",
+      "service": "model-integrations-v2",
+      "operationCount": 6,
+      "migrationState": "legacy-shadow-required"
     }
   ]
 }

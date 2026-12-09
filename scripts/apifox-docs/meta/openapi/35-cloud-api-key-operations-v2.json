@@ -19,246 +19,10 @@
     }
   ],
   "paths": {
-    "/v2/api-keys": {
-      "get": {
-        "summary": "List API Keys",
-        "description": "Lists customized ACL API keys in the calling organization.",
-        "tags": [
-          "Cloud API Key Operations (V2)"
-        ],
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "The authentication token should be an API key with appropriate privileges.",
-            "required": true,
-            "example": "Bearer {{TOKEN}}",
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
-              },
-              "ja-JP": {
-                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
-              }
-            }
-          },
-          {
-            "name": "currentPage",
-            "in": "query",
-            "required": false,
-            "description": "The page number to return. The first page is 1.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "default": 1
-            },
-            "example": 1,
-            "x-i18n": {
-              "zh-CN": {
-                "description": "返回的页码，第一页为 1。"
-              },
-              "ja-JP": {
-                "description": "返すページ番号。最初のページは 1 です。"
-              }
-            }
-          },
-          {
-            "name": "pageSize",
-            "in": "query",
-            "required": false,
-            "description": "The number of items to return per page.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100,
-              "default": 10
-            },
-            "example": 10,
-            "x-i18n": {
-              "zh-CN": {
-                "description": "每页返回的条目数。"
-              },
-              "ja-JP": {
-                "description": "ページごとに返す項目数。"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Returns a successful result or an error message.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "x-tab-label": "success",
-                      "type": "object",
-                      "description": "A successful response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "成功响应。"
-                        },
-                        "ja-JP": {
-                          "description": "成功したレスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "example": 0,
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "data": {
-                          "$ref": "#/components/schemas/PagedApiKeys"
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
-                    },
-                    {
-                      "x-tab-label": "failure",
-                      "type": "object",
-                      "description": "A failure response.",
-                      "x-i18n": {
-                        "zh-CN": {
-                          "description": "失败响应。"
-                        },
-                        "ja-JP": {
-                          "description": "失敗したレスポンス。"
-                        }
-                      },
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "The response code.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "响应码。"
-                            },
-                            "ja-JP": {
-                              "description": "レスポンスコード。"
-                            }
-                          }
-                        },
-                        "message": {
-                          "type": "string",
-                          "description": "The error message.",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "错误消息。"
-                            },
-                            "ja-JP": {
-                              "description": "エラーメッセージ。"
-                            }
-                          }
-                        }
-                      },
-                      "required": [
-                        "code",
-                        "message"
-                      ]
-                    }
-                  ],
-                  "description": "Response body returned when listing API keys.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "列出 API key 时返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "API key の一覧を取得したときに返されるレスポンスボディ。"
-                    }
-                  }
-                },
-                "examples": {
-                  "1": {
-                    "summary": "success",
-                    "x-target-response": "OPTION 1",
-                    "value": {
-                      "code": 0,
-                      "data": {
-                        "count": 2,
-                        "currentPage": 1,
-                        "pageSize": 10,
-                        "apiKeys": [
-                          {
-                            "apiKeyId": "key-xxxxxxxxxxxxxx",
-                            "name": "Data Pipeline",
-                            "description": "API key used by the ingestion pipeline",
-                            "creatorName": "Alice",
-                            "createdBy": "alice@example.com",
-                            "orgRoles": [
-                              {
-                                "bindingId": "rb-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                                "roleId": "r-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-                                "roleName": "Org Viewer",
-                                "roleType": "org"
-                              }
-                            ],
-                            "projectRoles": [
-                              {
-                                "projectId": "proj-xxxxxxxx",
-                                "roles": [
-                                  {
-                                    "bindingId": "rb-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-                                    "roleId": "r-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-                                    "roleName": "Data Reader",
-                                    "roleType": "project"
-                                  }
-                                ]
-                              }
-                            ],
-                            "createTime": "2026-07-22T02:30:00Z"
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "2": {
-                    "summary": "failure",
-                    "x-target-response": "OPTION 2",
-                    "value": {
-                      "code": 1800,
-                      "message": "User hasn't authenticated"
-                    }
-                  }
-                }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
-              }
-            }
-          }
-        },
-        "x-i18n": {
-          "zh-CN": {
-            "summary": "列出 API Key",
-            "description": "列出调用方组织中的自定义 ACL API Key。"
-          },
-          "ja-JP": {
-            "summary": "API Key を一覧表示",
-            "description": "呼び出し元の組織内のカスタマイズされた ACL API key を一覧表示します。"
-          }
-        }
-      },
+    "/v2/apiKeys": {
       "post": {
         "summary": "Create API Key",
-        "description": "Creates a customized ACL API key and assigns its complete initial role set. The secret is returned only once.",
+        "description": "Create a new organization or project-scoped API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -268,51 +32,34 @@
             "in": "header",
             "description": "The authentication token should be an API key with appropriate privileges.",
             "required": true,
-            "example": "Bearer {{TOKEN}}",
             "schema": {
               "type": "string"
             },
+            "example": "Bearer {{TOKEN}}",
             "x-i18n": {
               "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
               },
               "ja-JP": {
-                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
               }
-            }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateApiKeyRequest"
-              },
-              "examples": {
-                "1": {
-                  "summary": "Create an API key",
-                  "value": {
-                    "name": "Data Pipeline",
-                    "description": "API key used by the ingestion pipeline",
-                    "orgRole": "Member",
-                    "projects": [
-                      {
-                        "projectId": "proj-xxxxxxxx",
-                        "role": "Data Reader",
-                        "allCluster": true,
-                        "allVolume": true
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
-            "description": "Returns a successful result or an error message.",
+            "description": "Returns the created API key metadata and secret.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回已创建的 API Key 元数据及密钥。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -332,7 +79,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -341,16 +88,48 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/CreateApiKeyData"
+                          "type": "object",
+                          "properties": {
+                            "apiKeyId": {
+                              "type": "string",
+                              "description": "The public API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "公开 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "公開 API Key の ID。"
+                                }
+                              }
+                            },
+                            "apiKey": {
+                              "type": "string",
+                              "description": "The secret credential. This value is returned only once.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "密钥凭据，仅返回一次。"
+                                },
+                                "ja-JP": {
+                                  "description": "Secret 認証情報。この値は 1 回のみ返されます。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "The newly created API key ID and its one-time secret.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "新创建的 API Key ID 及其仅返回一次的密钥。"
+                            },
+                            "ja-JP": {
+                              "description": "新しく作成された API Key の ID と 1 回限りの Secret。"
+                            }
+                          }
                         }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
+                      }
                     },
                     {
                       "x-tab-label": "failure",
@@ -395,43 +174,30 @@
                         "message"
                       ]
                     }
-                  ],
-                  "description": "Response body returned after creating an API key.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "创建 API key 后返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "API key を作成した後に返されるレスポンスボディ。"
-                    }
-                  }
+                  ]
                 },
                 "examples": {
                   "1": {
                     "summary": "success",
-                    "x-target-response": "OPTION 1",
                     "value": {
                       "code": 0,
                       "data": {
-                        "apiKeyId": "key-xxxxxxxxxxxxxx",
-                        "apiKey": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "apiKey": "secret-value",
+                        "name": "ci-key"
                       }
-                    }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
                   "2": {
                     "summary": "failure",
-                    "x-target-response": "OPTION 2",
                     "value": {
                       "code": 1800,
                       "message": "User hasn't authenticated"
-                    }
+                    },
+                    "x-target-response": "OPTION 2"
                   }
                 }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
               }
             }
           }
@@ -439,19 +205,200 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "创建 API Key",
-            "description": "创建自定义 ACL API Key 并分配完整的初始角色集。密钥仅返回一次。"
+            "description": "创建组织或项目级 API Key。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
-            "summary": "API Key を作成します",
-            "description": "カスタマイズされた ACL API key を作成し、完全な初期ロールセットを割り当てます。シークレットは一度だけ返されます。"
+            "summary": "API Key の作成",
+            "description": "新しい組織またはプロジェクトスコープの API Key を作成します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
-        }
+        },
+        "requestBody": {
+          "description": "API key creation parameters.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The API key to create, including the organization role and optional project-level access.",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The API key display name. It must not be blank.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "API Key 显示名称，不得为空。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key の表示名。空欄は許可されません。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "The API key description.",
+                    "maxLength": 255,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "API Key 描述。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key の説明。"
+                      }
+                    }
+                  },
+                  "orgRole": {
+                    "type": "string",
+                    "description": "The organization role assigned to the API key: Owner, Member, or Billing-Admin.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "授予 API Key 的组织角色：Owner、Member 或 Billing-Admin。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key に割り当てる（または割り当てられた）組織ロール: Owner、Member、Billing-Admin のいずれか。"
+                      }
+                    }
+                  },
+                  "projects": {
+                    "type": "array",
+                    "description": "The project-level access list. Required when orgRole is Member.",
+                    "items": {
+                      "type": "object",
+                      "description": "Project access granted to an API key.",
+                      "properties": {
+                        "projectId": {
+                          "type": "string",
+                          "description": "The project ID.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "项目 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "プロジェクト ID。"
+                            }
+                          }
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "The project role: Admin, Read-Write, or Read-Only.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "项目内角色：Admin、Read-Write 或 Read-Only。"
+                            },
+                            "ja-JP": {
+                              "description": "プロジェクトロール: Admin、Read-Write、Read-Only のいずれか。"
+                            }
+                          }
+                        },
+                        "allCluster": {
+                          "type": "boolean",
+                          "description": "Whether access covers all clusters in the project.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "访问权限是否覆盖项目内的所有集群。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセスがプロジェクト内のすべてのクラスターを対象とするかどうか。"
+                            }
+                          }
+                        },
+                        "clusterIds": {
+                          "type": "array",
+                          "description": "The clusters the API key can access when allCluster is false.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "当 allCluster 为 false 时，API Key 可访问的集群列表。"
+                            },
+                            "ja-JP": {
+                              "description": "allCluster が false の場合に API Key がアクセスできるクラスター。"
+                            }
+                          }
+                        },
+                        "allVolume": {
+                          "type": "boolean",
+                          "description": "Whether access covers all volumes in the project.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "访问权限是否覆盖项目内的所有存储卷。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセスがプロジェクト内のすべての Volume を対象とするかどうか。"
+                            }
+                          }
+                        },
+                        "volumeIds": {
+                          "type": "array",
+                          "description": "The volumes the API key can access when allVolume is false.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "当 allVolume 为 false 时，API Key 可访问的存储卷列表。"
+                            },
+                            "ja-JP": {
+                              "description": "allVolume が false の場合に API Key がアクセスできる Volume。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "projectId",
+                        "role"
+                      ],
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "授予 API 密钥的项目访问权限。"
+                        },
+                        "ja-JP": {
+                          "description": "API Key に付与される（または付与された）プロジェクトアクセス。"
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "项目级访问列表。当 orgRole 为 Member 时必填。"
+                      },
+                      "ja-JP": {
+                        "description": "プロジェクトレベルのアクセスリスト。orgRole が Member の場合は必須。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "orgRole"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "要创建的 API Key，包括组织角色和可选的项目级访问权限。"
+                  },
+                  "ja-JP": {
+                    "description": "作成する API Key。組織ロールとオプションのプロジェクトレベルアクセスを含みます。"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "创建 API Key 的请求参数。"
+            },
+            "ja-JP": {
+              "description": "API Key の作成パラメータ。"
+            }
+          }
+        },
+        "deprecated": true
       }
     },
-    "/v2/api-keys/{apiKeyId}": {
+    "/v2/apiKeys/{apiKeyId}": {
       "get": {
         "summary": "Describe API Key",
-        "description": "Returns one customized ACL API key and its directly assigned roles. The secret is never returned.",
+        "description": "Get metadata and role bindings of a specific API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -461,41 +408,52 @@
             "in": "header",
             "description": "The authentication token should be an API key with appropriate privileges.",
             "required": true,
-            "example": "Bearer {{TOKEN}}",
             "schema": {
               "type": "string"
             },
+            "example": "Bearer {{TOKEN}}",
             "x-i18n": {
               "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
               },
               "ja-JP": {
-                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
               }
-            }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
           },
           {
             "name": "apiKeyId",
             "in": "path",
+            "description": "ID of the API key.",
             "required": true,
-            "description": "The public API key ID.",
-            "example": "key-xxxxxxxxxxxxxx",
             "schema": {
               "type": "string"
             },
+            "example": "key-xxxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "公开 API Key ID。"
+                "description": "API Key ID。"
               },
               "ja-JP": {
-                "description": "公開 API key の ID。"
+                "description": "API Key の ID。"
               }
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Returns a successful result or an error message.",
+            "description": "Returns details of the API key.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回 API Key 详情。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -515,7 +473,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -524,16 +482,294 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/ApiKeyDetail"
+                          "type": "object",
+                          "properties": {
+                            "apiKeyId": {
+                              "type": "string",
+                              "description": "The public API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "公开 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "公開 API Key の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The API key display name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "The API key description.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の説明。"
+                                }
+                              }
+                            },
+                            "creatorName": {
+                              "type": "string",
+                              "description": "The resolved display name of the creator.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "解析出的创建者显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者の解決済み表示名。"
+                                }
+                              }
+                            },
+                            "createdBy": {
+                              "type": "string",
+                              "description": "The creator email address or creator API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建者邮箱地址或创建者 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者のメールアドレスまたは作成者 API Key の ID。"
+                                }
+                              }
+                            },
+                            "orgRole": {
+                              "type": "string",
+                              "description": "The organization role assigned to the API key: Owner, Member, or Billing-Admin.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的组织角色：Owner、Member 或 Billing-Admin。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に割り当てる（または割り当てられた）組織ロール: Owner、Member、Billing-Admin のいずれか。"
+                                }
+                              }
+                            },
+                            "projects": {
+                              "type": "array",
+                              "description": "The project-level access granted to the API key.",
+                              "items": {
+                                "type": "object",
+                                "description": "Project access granted to an API key.",
+                                "properties": {
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "The project ID.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクト ID。"
+                                      }
+                                    }
+                                  },
+                                  "projectName": {
+                                    "type": "string",
+                                    "description": "The project display name.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトの表示名。"
+                                      }
+                                    }
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "description": "The project role: Admin, Read-Write, or Read-Only.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目内角色：Admin、Read-Write 或 Read-Only。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトロール: Admin、Read-Write、Read-Only のいずれか。"
+                                      }
+                                    }
+                                  },
+                                  "allCluster": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all clusters in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有集群。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべてのクラスターを対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "clusters": {
+                                    "type": "array",
+                                    "description": "The clusters the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A cluster accessible to an API key.",
+                                      "properties": {
+                                        "clusterId": {
+                                          "type": "string",
+                                          "description": "The cluster ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスター ID。"
+                                            }
+                                          }
+                                        },
+                                        "clusterName": {
+                                          "type": "string",
+                                          "description": "The cluster display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスターの表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的集群。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできるクラスター。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的集群列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできるクラスター。"
+                                      }
+                                    }
+                                  },
+                                  "allVolume": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all volumes in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有存储卷。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべての Volume を対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "volumes": {
+                                    "type": "array",
+                                    "description": "The volumes the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A volume accessible to an API key.",
+                                      "properties": {
+                                        "volumeId": {
+                                          "type": "string",
+                                          "description": "The volume ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の ID。"
+                                            }
+                                          }
+                                        },
+                                        "volumeName": {
+                                          "type": "string",
+                                          "description": "The volume display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的 Volume。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできる Volume。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的存储卷列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできる Volume。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "授予 API 密钥的项目访问权限。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "API Key に付与される（または付与された）プロジェクトアクセス。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的项目级访问权限。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に付与されたプロジェクトレベルのアクセス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "The creation time in UTC ISO 8601 format.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间，采用 UTC ISO 8601 格式。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成時刻（UTC ISO 8601 形式）。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "An API key with its access scope.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "API 密钥及其访问范围。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセススコープ付きの API Key。"
+                            }
+                          }
                         }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
+                      }
                     },
                     {
                       "x-tab-label": "failure",
@@ -578,77 +814,49 @@
                         "message"
                       ]
                     }
-                  ],
-                  "description": "Response body returned when retrieving a single API key.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "获取单个 API key 时返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "単一の API key を取得したときに返されるレスポンスボディ。"
-                    }
-                  }
+                  ]
                 },
                 "examples": {
                   "1": {
                     "summary": "success",
-                    "x-target-response": "OPTION 1",
                     "value": {
                       "code": 0,
                       "data": {
-                        "apiKeyId": "key-xxxxxxxxxxxxxx",
-                        "name": "Data Pipeline",
-                        "description": "API key used by the ingestion pipeline",
-                        "creatorName": "Alice",
-                        "createdBy": "alice@example.com",
-                        "createTime": "2026-07-22T02:30:00Z",
-                        "orgRole": "Org Viewer",
-                        "projects": [
-                          {
-                            "projectId": "proj-xxxxxxxx",
-                            "projectName": "Project xxxx",
-                            "role": "Data Reader",
-                            "allCluster": true,
-                            "clusters": [],
-                            "allVolume": true,
-                            "volumes": []
-                          }
-                        ]
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key",
+                        "orgRole": "Member"
                       }
-                    }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
                   "2": {
                     "summary": "failure",
-                    "x-target-response": "OPTION 2",
                     "value": {
                       "code": 1800,
                       "message": "User hasn't authenticated"
-                    }
+                    },
+                    "x-target-response": "OPTION 2"
                   }
                 }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
               }
             }
           }
         },
         "x-i18n": {
           "zh-CN": {
-            "summary": "查看 API Key",
-            "description": "返回一个自定义 ACL API Key 及其直接分配的角色，不返回密钥。"
+            "summary": "查看 API Key 详情",
+            "description": "获取指定 API Key 的元数据与角色绑定信息。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
-            "summary": "API Key の詳細を取得",
-            "description": "カスタマイズされた ACL API key と、直接割り当てられたロールを返します。シークレットが返されることはありません。"
+            "summary": "API Key の詳細取得",
+            "description": "指定した API Key のメタデータとロールバインディングを取得します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
-        }
+        },
+        "deprecated": true
       },
       "put": {
         "summary": "Update API Key",
-        "description": "Updates a customized ACL API key. Role assignments use full replacement semantics.",
+        "description": "Update the name or role bindings of an existing API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -658,69 +866,52 @@
             "in": "header",
             "description": "The authentication token should be an API key with appropriate privileges.",
             "required": true,
-            "example": "Bearer {{TOKEN}}",
             "schema": {
               "type": "string"
             },
+            "example": "Bearer {{TOKEN}}",
             "x-i18n": {
               "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
               },
               "ja-JP": {
-                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
               }
-            }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
           },
           {
             "name": "apiKeyId",
             "in": "path",
+            "description": "ID of the API key to update.",
             "required": true,
-            "description": "The public API key ID.",
-            "example": "key-xxxxxxxxxxxxxx",
             "schema": {
               "type": "string"
             },
+            "example": "key-xxxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "公开 API Key ID。"
+                "description": "待更新的 API Key ID。"
               },
               "ja-JP": {
-                "description": "公開 API key の ID。"
+                "description": "更新対象の API Key の ID。"
               }
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateApiKeyRequest"
-              },
-              "examples": {
-                "1": {
-                  "summary": "Replace the complete role set",
-                  "value": {
-                    "name": "Data Pipeline Production",
-                    "description": "Production ingestion pipeline",
-                    "orgRole": "Member",
-                    "projects": [
-                      {
-                        "projectId": "proj-xxxxxxxx",
-                        "role": "Data Reader",
-                        "allCluster": true,
-                        "allVolume": true
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
-            "description": "Returns a successful result or an error message.",
+            "description": "Returns the updated API key metadata.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回更新后的 API Key 元数据。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -740,7 +931,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -749,16 +940,294 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/ApiKeyDetail"
+                          "type": "object",
+                          "properties": {
+                            "apiKeyId": {
+                              "type": "string",
+                              "description": "The public API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "公开 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "公開 API Key の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The API key display name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "The API key description.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の説明。"
+                                }
+                              }
+                            },
+                            "creatorName": {
+                              "type": "string",
+                              "description": "The resolved display name of the creator.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "解析出的创建者显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者の解決済み表示名。"
+                                }
+                              }
+                            },
+                            "createdBy": {
+                              "type": "string",
+                              "description": "The creator email address or creator API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建者邮箱地址或创建者 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者のメールアドレスまたは作成者 API Key の ID。"
+                                }
+                              }
+                            },
+                            "orgRole": {
+                              "type": "string",
+                              "description": "The organization role assigned to the API key: Owner, Member, or Billing-Admin.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的组织角色：Owner、Member 或 Billing-Admin。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に割り当てる（または割り当てられた）組織ロール: Owner、Member、Billing-Admin のいずれか。"
+                                }
+                              }
+                            },
+                            "projects": {
+                              "type": "array",
+                              "description": "The project-level access granted to the API key.",
+                              "items": {
+                                "type": "object",
+                                "description": "Project access granted to an API key.",
+                                "properties": {
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "The project ID.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクト ID。"
+                                      }
+                                    }
+                                  },
+                                  "projectName": {
+                                    "type": "string",
+                                    "description": "The project display name.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトの表示名。"
+                                      }
+                                    }
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "description": "The project role: Admin, Read-Write, or Read-Only.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目内角色：Admin、Read-Write 或 Read-Only。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトロール: Admin、Read-Write、Read-Only のいずれか。"
+                                      }
+                                    }
+                                  },
+                                  "allCluster": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all clusters in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有集群。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべてのクラスターを対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "clusters": {
+                                    "type": "array",
+                                    "description": "The clusters the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A cluster accessible to an API key.",
+                                      "properties": {
+                                        "clusterId": {
+                                          "type": "string",
+                                          "description": "The cluster ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスター ID。"
+                                            }
+                                          }
+                                        },
+                                        "clusterName": {
+                                          "type": "string",
+                                          "description": "The cluster display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスターの表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的集群。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできるクラスター。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的集群列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできるクラスター。"
+                                      }
+                                    }
+                                  },
+                                  "allVolume": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all volumes in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有存储卷。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべての Volume を対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "volumes": {
+                                    "type": "array",
+                                    "description": "The volumes the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A volume accessible to an API key.",
+                                      "properties": {
+                                        "volumeId": {
+                                          "type": "string",
+                                          "description": "The volume ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の ID。"
+                                            }
+                                          }
+                                        },
+                                        "volumeName": {
+                                          "type": "string",
+                                          "description": "The volume display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的 Volume。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできる Volume。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的存储卷列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできる Volume。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "授予 API 密钥的项目访问权限。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "API Key に付与される（または付与された）プロジェクトアクセス。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的项目级访问权限。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に付与されたプロジェクトレベルのアクセス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "The creation time in UTC ISO 8601 format.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间，采用 UTC ISO 8601 格式。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成時刻（UTC ISO 8601 形式）。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "An API key with its access scope.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "API 密钥及其访问范围。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセススコープ付きの API Key。"
+                            }
+                          }
                         }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
+                      }
                     },
                     {
                       "x-tab-label": "failure",
@@ -803,59 +1272,30 @@
                         "message"
                       ]
                     }
-                  ],
-                  "description": "Response body returned after updating the API key identified by `apiKeyId`.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "更新由 `apiKeyId` 标识的 API key 后返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "`apiKeyId` で識別される API key を更新した後に返されるレスポンス本体。"
-                    }
-                  }
+                  ]
                 },
                 "examples": {
                   "1": {
                     "summary": "success",
-                    "x-target-response": "OPTION 1",
                     "value": {
                       "code": 0,
                       "data": {
-                        "apiKeyId": "key-xxxxxxxxxxxxxx",
-                        "name": "Data Pipeline Production",
-                        "description": "Production ingestion pipeline",
-                        "creatorName": "Alice",
-                        "createdBy": "alice@example.com",
-                        "createTime": "2026-07-22T02:30:00Z",
-                        "orgRole": "Member",
-                        "projects": [
-                          {
-                            "projectId": "proj-xxxxxxxx",
-                            "projectName": "Project xxxx",
-                            "role": "Data Reader",
-                            "allCluster": true,
-                            "clusters": [],
-                            "allVolume": true,
-                            "volumes": []
-                          }
-                        ]
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key-v2",
+                        "orgRole": "Member"
                       }
-                    }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
                   "2": {
                     "summary": "failure",
-                    "x-target-response": "OPTION 2",
                     "value": {
                       "code": 1800,
                       "message": "User hasn't authenticated"
-                    }
+                    },
+                    "x-target-response": "OPTION 2"
                   }
                 }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
               }
             }
           }
@@ -863,17 +1303,198 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "更新 API Key",
-            "description": "更新自定义 ACL API Key。角色分配采用完整替换语义。"
+            "description": "更新已有 API Key 的名称或角色绑定。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
-            "summary": "API Key を更新",
-            "description": "カスタマイズされた ACL API key を更新します。ロールの割り当てには完全置換セマンティクスが使用されます。"
+            "summary": "API Key の更新",
+            "description": "既存の API Key の名前またはロールバインディングを更新します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
-        }
+        },
+        "requestBody": {
+          "description": "Updated API key properties and role assignments.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The replacement API key metadata and complete desired access set.",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The API key display name. It must not be blank.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "API Key 显示名称，不得为空。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key の表示名。空欄は許可されません。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "The API key description.",
+                    "maxLength": 255,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "API Key 描述。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key の説明。"
+                      }
+                    }
+                  },
+                  "orgRole": {
+                    "type": "string",
+                    "description": "The organization role assigned to the API key: Owner, Member, or Billing-Admin.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "授予 API Key 的组织角色：Owner、Member 或 Billing-Admin。"
+                      },
+                      "ja-JP": {
+                        "description": "API Key に割り当てる（または割り当てられた）組織ロール: Owner、Member、Billing-Admin のいずれか。"
+                      }
+                    }
+                  },
+                  "projects": {
+                    "type": "array",
+                    "description": "The project-level access list. Required when orgRole is Member.",
+                    "items": {
+                      "type": "object",
+                      "description": "Project access granted to an API key.",
+                      "properties": {
+                        "projectId": {
+                          "type": "string",
+                          "description": "The project ID.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "项目 ID。"
+                            },
+                            "ja-JP": {
+                              "description": "プロジェクト ID。"
+                            }
+                          }
+                        },
+                        "role": {
+                          "type": "string",
+                          "description": "The project role: Admin, Read-Write, or Read-Only.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "项目内角色：Admin、Read-Write 或 Read-Only。"
+                            },
+                            "ja-JP": {
+                              "description": "プロジェクトロール: Admin、Read-Write、Read-Only のいずれか。"
+                            }
+                          }
+                        },
+                        "allCluster": {
+                          "type": "boolean",
+                          "description": "Whether access covers all clusters in the project.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "访问权限是否覆盖项目内的所有集群。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセスがプロジェクト内のすべてのクラスターを対象とするかどうか。"
+                            }
+                          }
+                        },
+                        "clusterIds": {
+                          "type": "array",
+                          "description": "The clusters the API key can access when allCluster is false.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "当 allCluster 为 false 时，API Key 可访问的集群列表。"
+                            },
+                            "ja-JP": {
+                              "description": "allCluster が false の場合に API Key がアクセスできるクラスター。"
+                            }
+                          }
+                        },
+                        "allVolume": {
+                          "type": "boolean",
+                          "description": "Whether access covers all volumes in the project.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "访问权限是否覆盖项目内的所有存储卷。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセスがプロジェクト内のすべての Volume を対象とするかどうか。"
+                            }
+                          }
+                        },
+                        "volumeIds": {
+                          "type": "array",
+                          "description": "The volumes the API key can access when allVolume is false.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "当 allVolume 为 false 时，API Key 可访问的存储卷列表。"
+                            },
+                            "ja-JP": {
+                              "description": "allVolume が false の場合に API Key がアクセスできる Volume。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "projectId",
+                        "role"
+                      ],
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "授予 API 密钥的项目访问权限。"
+                        },
+                        "ja-JP": {
+                          "description": "API Key に付与される（または付与された）プロジェクトアクセス。"
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "项目级访问列表。当 orgRole 为 Member 时必填。"
+                      },
+                      "ja-JP": {
+                        "description": "プロジェクトレベルのアクセスリスト。orgRole が Member の場合は必須。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "orgRole"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "替换后的 API Key 元数据和完整的目标访问集。"
+                  },
+                  "ja-JP": {
+                    "description": "API Key の置き換え後のメタデータと希望するアクセスセットの完全なリスト。"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "要更新的 API Key 属性与角色绑定。"
+            },
+            "ja-JP": {
+              "description": "API Key の更新プロパティとロール割り当て。"
+            }
+          }
+        },
+        "deprecated": true
       },
       "delete": {
         "summary": "Delete API Key",
-        "description": "Permanently deletes a customized ACL API key and revokes its role bindings.",
+        "description": "Permanently revoke and delete a specific API key. Deprecated. Remains accessible for compatibility with older Terraform versions and will be removed in a future release. Use the Service Account APIs instead.",
         "tags": [
           "Cloud API Key Operations (V2)"
         ],
@@ -883,41 +1504,52 @@
             "in": "header",
             "description": "The authentication token should be an API key with appropriate privileges.",
             "required": true,
-            "example": "Bearer {{TOKEN}}",
             "schema": {
               "type": "string"
             },
+            "example": "Bearer {{TOKEN}}",
             "x-i18n": {
               "zh-CN": {
-                "description": "认证令牌，应为具备适当权限的 API Key。"
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
               },
               "ja-JP": {
-                "description": "認証トークンは、適切な権限を持つ API key である必要があります。"
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
               }
-            }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
           },
           {
             "name": "apiKeyId",
             "in": "path",
+            "description": "ID of the API key to delete.",
             "required": true,
-            "description": "The public API key ID.",
-            "example": "key-xxxxxxxxxxxxxx",
             "schema": {
               "type": "string"
             },
+            "example": "key-xxxxxxxxxxxxxxxxxx",
             "x-i18n": {
               "zh-CN": {
-                "description": "公开 API Key ID。"
+                "description": "待删除的 API Key ID。"
               },
               "ja-JP": {
-                "description": "公開 API key の ID。"
+                "description": "削除対象の API Key の ID。"
               }
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "Returns a successful result or an error message.",
+            "description": "Returns the deleted API key metadata.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回已删除的 API Key 元数据。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -937,7 +1569,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
-                          "example": 0,
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -946,16 +1578,294 @@
                             "ja-JP": {
                               "description": "レスポンスコード。"
                             }
-                          }
+                          },
+                          "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/ApiKeyDetail"
+                          "type": "object",
+                          "properties": {
+                            "apiKeyId": {
+                              "type": "string",
+                              "description": "The public API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "公开 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "公開 API Key の ID。"
+                                }
+                              }
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "The API key display name.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の表示名。"
+                                }
+                              }
+                            },
+                            "description": {
+                              "type": "string",
+                              "description": "The API key description.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "API Key 描述。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key の説明。"
+                                }
+                              }
+                            },
+                            "creatorName": {
+                              "type": "string",
+                              "description": "The resolved display name of the creator.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "解析出的创建者显示名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者の解決済み表示名。"
+                                }
+                              }
+                            },
+                            "createdBy": {
+                              "type": "string",
+                              "description": "The creator email address or creator API key ID.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建者邮箱地址或创建者 API Key ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成者のメールアドレスまたは作成者 API Key の ID。"
+                                }
+                              }
+                            },
+                            "orgRole": {
+                              "type": "string",
+                              "description": "The organization role assigned to the API key: Owner, Member, or Billing-Admin.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的组织角色：Owner、Member 或 Billing-Admin。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に割り当てる（または割り当てられた）組織ロール: Owner、Member、Billing-Admin のいずれか。"
+                                }
+                              }
+                            },
+                            "projects": {
+                              "type": "array",
+                              "description": "The project-level access granted to the API key.",
+                              "items": {
+                                "type": "object",
+                                "description": "Project access granted to an API key.",
+                                "properties": {
+                                  "projectId": {
+                                    "type": "string",
+                                    "description": "The project ID.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクト ID。"
+                                      }
+                                    }
+                                  },
+                                  "projectName": {
+                                    "type": "string",
+                                    "description": "The project display name.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目显示名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトの表示名。"
+                                      }
+                                    }
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "description": "The project role: Admin, Read-Write, or Read-Only.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "项目内角色：Admin、Read-Write 或 Read-Only。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "プロジェクトロール: Admin、Read-Write、Read-Only のいずれか。"
+                                      }
+                                    }
+                                  },
+                                  "allCluster": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all clusters in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有集群。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべてのクラスターを対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "clusters": {
+                                    "type": "array",
+                                    "description": "The clusters the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A cluster accessible to an API key.",
+                                      "properties": {
+                                        "clusterId": {
+                                          "type": "string",
+                                          "description": "The cluster ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスター ID。"
+                                            }
+                                          }
+                                        },
+                                        "clusterName": {
+                                          "type": "string",
+                                          "description": "The cluster display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "集群显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "クラスターの表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的集群。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできるクラスター。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的集群列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできるクラスター。"
+                                      }
+                                    }
+                                  },
+                                  "allVolume": {
+                                    "type": "boolean",
+                                    "description": "Whether access covers all volumes in the project.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "访问权限是否覆盖项目内的所有存储卷。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "アクセスがプロジェクト内のすべての Volume を対象とするかどうか。"
+                                      }
+                                    }
+                                  },
+                                  "volumes": {
+                                    "type": "array",
+                                    "description": "The volumes the API key can access.",
+                                    "items": {
+                                      "type": "object",
+                                      "description": "A volume accessible to an API key.",
+                                      "properties": {
+                                        "volumeId": {
+                                          "type": "string",
+                                          "description": "The volume ID.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷 ID。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の ID。"
+                                            }
+                                          }
+                                        },
+                                        "volumeName": {
+                                          "type": "string",
+                                          "description": "The volume display name.",
+                                          "x-i18n": {
+                                            "zh-CN": {
+                                              "description": "存储卷显示名称。"
+                                            },
+                                            "ja-JP": {
+                                              "description": "Volume の表示名。"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "API 密钥可访问的 Volume。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "API Key がアクセスできる Volume。"
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "API Key 可访问的存储卷列表。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "API Key がアクセスできる Volume。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "授予 API 密钥的项目访问权限。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "API Key に付与される（または付与された）プロジェクトアクセス。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "授予 API Key 的项目级访问权限。"
+                                },
+                                "ja-JP": {
+                                  "description": "API Key に付与されたプロジェクトレベルのアクセス。"
+                                }
+                              }
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "description": "The creation time in UTC ISO 8601 format.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "创建时间，采用 UTC ISO 8601 格式。"
+                                },
+                                "ja-JP": {
+                                  "description": "作成時刻（UTC ISO 8601 形式）。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "An API key with its access scope.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "API 密钥及其访问范围。"
+                            },
+                            "ja-JP": {
+                              "description": "アクセススコープ付きの API Key。"
+                            }
+                          }
                         }
-                      },
-                      "required": [
-                        "code",
-                        "data"
-                      ]
+                      }
                     },
                     {
                       "x-tab-label": "failure",
@@ -1000,59 +1910,29 @@
                         "message"
                       ]
                     }
-                  ],
-                  "description": "Response body returned after deleting the API key identified by `apiKeyId`.",
-                  "x-i18n": {
-                    "zh-CN": {
-                      "description": "删除由 `apiKeyId` 标识的 API key 后返回的响应体。"
-                    },
-                    "ja-JP": {
-                      "description": "`apiKeyId` で識別される API key を削除した後に返されるレスポンス本体。"
-                    }
-                  }
+                  ]
                 },
                 "examples": {
                   "1": {
                     "summary": "success",
-                    "x-target-response": "OPTION 1",
                     "value": {
                       "code": 0,
                       "data": {
-                        "apiKeyId": "key-xxxxxxxxxxxxxx",
-                        "name": "Data Pipeline Production",
-                        "description": "Production ingestion pipeline",
-                        "creatorName": "Alice",
-                        "createdBy": "alice@example.com",
-                        "createTime": "2026-07-22T02:30:00Z",
-                        "orgRole": "Member",
-                        "projects": [
-                          {
-                            "projectId": "proj-xxxxxxxx",
-                            "projectName": "Project xxxx",
-                            "role": "Data Reader",
-                            "allCluster": true,
-                            "clusters": [],
-                            "allVolume": true,
-                            "volumes": []
-                          }
-                        ]
+                        "apiKeyId": "key-xxxxxxxxxxxxxxxxxx",
+                        "name": "ci-key"
                       }
-                    }
+                    },
+                    "x-target-response": "OPTION 1"
                   },
                   "2": {
                     "summary": "failure",
-                    "x-target-response": "OPTION 2",
                     "value": {
                       "code": 1800,
                       "message": "User hasn't authenticated"
-                    }
+                    },
+                    "x-target-response": "OPTION 2"
                   }
                 }
-              }
-            },
-            "x-i18n": {
-              "ja-JP": {
-                "description": "成功した結果またはエラーメッセージを返します。"
               }
             }
           }
@@ -1060,13 +1940,14 @@
         "x-i18n": {
           "zh-CN": {
             "summary": "删除 API Key",
-            "description": "永久删除自定义 ACL API Key 并撤销其角色绑定。"
+            "description": "永久吊销并删除指定的 API Key。已废弃。为兼容旧版 Terraform 仍保留访问，并将在未来版本中移除。请改用 Service Account 相关接口。"
           },
           "ja-JP": {
-            "summary": "API Key を削除",
-            "description": "カスタマイズされた ACL API key を完全に削除し、そのロールバインディングを取り消します。"
+            "summary": "API Key の削除",
+            "description": "指定した API Key を永久に取り消して削除します。非推奨です。旧バージョンの Terraform との互換性のため引き続きアクセスできますが、今後のリリースで削除される予定です。代わりに Service Account 系 API を使用してください。"
           }
-        }
+        },
+        "deprecated": true
       }
     }
   },

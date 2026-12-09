@@ -164,6 +164,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -176,7 +177,131 @@
                           "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/ListPrivateEndpointServicesResponse"
+                          "type": "object",
+                          "description": "The page of matching private endpoint services.",
+                          "properties": {
+                            "endpointServices": {
+                              "type": "array",
+                              "description": "The private endpoint services.",
+                              "items": {
+                                "type": "object",
+                                "description": "Response describing a private link endpoint service.",
+                                "properties": {
+                                  "regionId": {
+                                    "type": "string",
+                                    "description": "ID of the region where the endpoint service resides.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点服务所在地域的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントサービスが存在するリージョンの ID。"
+                                      }
+                                    }
+                                  },
+                                  "cloudId": {
+                                    "type": "string",
+                                    "description": "ID of the cloud provider of the endpoint service.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点服务所属云厂商的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントサービスのクラウドプロバイダーの ID。"
+                                      }
+                                    }
+                                  },
+                                  "endpointService": {
+                                    "type": "string",
+                                    "description": "Name of the endpoint service.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点服务的名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントサービスの名前。"
+                                      }
+                                    }
+                                  },
+                                  "whitelistRequired": {
+                                    "type": "boolean",
+                                    "description": "Whether a whitelist is required to use the endpoint service.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "使用该端点服务是否需要白名单。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントサービスの使用にホワイトリストが必要かどうか。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "描述私网连接端点服务信息的响应。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "PrivateLink エンドポイントサービスを説明するレスポンス。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Private Endpoint 服务列表。"
+                                },
+                                "ja-JP": {
+                                  "description": "プライベートエンドポイントサービス。"
+                                }
+                              }
+                            },
+                            "currentPage": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The current page number.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页码。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページ番号。"
+                                }
+                              }
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The number of items per page.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "每页条目数。"
+                                },
+                                "ja-JP": {
+                                  "description": "1 ページあたりの項目数。"
+                                }
+                              }
+                            },
+                            "count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The total number of matching services.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "匹配的服务总数。"
+                                },
+                                "ja-JP": {
+                                  "description": "一致するサービスの総数。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "匹配的 Private Endpoint 服务分页结果。"
+                            },
+                            "ja-JP": {
+                              "description": "一致した Private Endpoint サービスのページング結果。"
+                            }
+                          }
                         }
                       },
                       "required": [
@@ -422,6 +547,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -434,7 +560,167 @@
                           "example": 0
                         },
                         "data": {
-                          "$ref": "#/components/schemas/ListPrivateEndpointsResponse"
+                          "type": "object",
+                          "description": "The page of matching private endpoints.",
+                          "properties": {
+                            "endpoints": {
+                              "type": "array",
+                              "description": "The private endpoints.",
+                              "items": {
+                                "type": "object",
+                                "description": "Response describing a private link endpoint.",
+                                "properties": {
+                                  "regionId": {
+                                    "type": "string",
+                                    "description": "ID of the region where the endpoint resides.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点所在地域的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントが存在するリージョンのID。"
+                                      }
+                                    }
+                                  },
+                                  "cloudId": {
+                                    "type": "string",
+                                    "description": "ID of the cloud provider of the endpoint.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点所属云厂商的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントのクラウドプロバイダーのID。"
+                                      }
+                                    }
+                                  },
+                                  "endpointService": {
+                                    "type": "string",
+                                    "description": "Name of the endpoint service the endpoint connects to.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点连接的端点服务名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントが接続するエンドポイントサービスの名前。"
+                                      }
+                                    }
+                                  },
+                                  "endpointServiceStatus": {
+                                    "type": "string",
+                                    "description": "Status of the endpoint service.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点服务的状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントサービスのステータス。"
+                                      }
+                                    }
+                                  },
+                                  "endpointId": {
+                                    "type": "string",
+                                    "description": "ID of the endpoint.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントのID。"
+                                      }
+                                    }
+                                  },
+                                  "endpointStatus": {
+                                    "type": "string",
+                                    "description": "Status of the endpoint.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点的状态。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントのステータス。"
+                                      }
+                                    }
+                                  },
+                                  "gcpProjectId": {
+                                    "type": "string",
+                                    "description": "ID of the Google Cloud project of the endpoint.",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "端点所属 Google Cloud 项目的 ID。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "エンドポイントのGoogle CloudプロジェクトのID。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "描述私网连接端点信息的响应。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "プライベートリンクエンドポイントを説明するレスポンス。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Private Endpoint 列表。"
+                                },
+                                "ja-JP": {
+                                  "description": "プライベートエンドポイント。"
+                                }
+                              }
+                            },
+                            "currentPage": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The current page number.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当前页码。"
+                                },
+                                "ja-JP": {
+                                  "description": "現在のページ番号。"
+                                }
+                              }
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The number of items per page.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "每页条目数。"
+                                },
+                                "ja-JP": {
+                                  "description": "1ページあたりの項目数。"
+                                }
+                              }
+                            },
+                            "count": {
+                              "type": "integer",
+                              "format": "int32",
+                              "description": "The total number of matching endpoints.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "匹配的 Private Endpoint 总数。"
+                                },
+                                "ja-JP": {
+                                  "description": "一致するエンドポイントの総数。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "匹配的 Private Endpoint 分页结果。"
+                            },
+                            "ja-JP": {
+                              "description": "一致した Private Endpoint のページング結果。"
+                            }
+                          }
                         }
                       },
                       "required": [
@@ -669,6 +955,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -943,6 +1230,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -1168,6 +1456,7 @@
                       "properties": {
                         "code": {
                           "type": "integer",
+                          "format": "int32",
                           "description": "The response code.",
                           "x-i18n": {
                             "zh-CN": {

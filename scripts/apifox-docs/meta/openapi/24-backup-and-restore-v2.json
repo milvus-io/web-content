@@ -314,6 +314,11 @@
                                   "backupType": {
                                     "type": "string",
                                     "description": "The type of resources contained in the backup.",
+                                    "enum": [
+                                      "CLUSTER",
+                                      "COLLECTION",
+                                      ""
+                                    ],
                                     "x-i18n": {
                                       "zh-CN": {
                                         "description": "备份中包含的资源类型。"
@@ -321,15 +326,16 @@
                                       "ja-JP": {
                                         "description": "バックアップに含まれるリソースの種類。"
                                       }
-                                    },
-                                    "enum": [
-                                      "CLUSTER",
-                                      "COLLECTION"
-                                    ]
+                                    }
                                   },
                                   "creationMethod": {
                                     "type": "string",
                                     "description": "Whether the backup is created manually or automatically.",
+                                    "enum": [
+                                      "MANUAL",
+                                      "AUTO",
+                                      ""
+                                    ],
                                     "x-i18n": {
                                       "zh-CN": {
                                         "description": "备份的创建方式，是手动创建还是自动创建。"
@@ -337,11 +343,7 @@
                                       "ja-JP": {
                                         "description": "バックアップが手動で作成されたものか、自動で作成されたものかを示します。"
                                       }
-                                    },
-                                    "enum": [
-                                      "AUTO",
-                                      "MANUAL"
-                                    ]
+                                    }
                                   },
                                   "status": {
                                     "type": "string",
@@ -783,6 +785,11 @@
                             "backupType": {
                               "type": "string",
                               "description": "The type of resources backed up.",
+                              "enum": [
+                                "CLUSTER",
+                                "COLLECTION",
+                                ""
+                              ],
                               "x-i18n": {
                                 "zh-CN": {
                                   "description": "备份的资源类型。"
@@ -790,15 +797,16 @@
                                 "ja-JP": {
                                   "description": "バックアップされたリソースの種類。"
                                 }
-                              },
-                              "enum": [
-                                "CLUSTER",
-                                "COLLECTION"
-                              ]
+                              }
                             },
                             "creationMethod": {
                               "type": "string",
                               "description": "Whether the backup was created manually or automatically.",
+                              "enum": [
+                                "MANUAL",
+                                "AUTO",
+                                ""
+                              ],
                               "x-i18n": {
                                 "zh-CN": {
                                   "description": "备份的创建方式，是手动创建还是自动创建。"
@@ -806,11 +814,7 @@
                                 "ja-JP": {
                                   "description": "バックアップが手動で作成されたか、自動で作成されたかを示します。"
                                 }
-                              },
-                              "enum": [
-                                "MANUAL",
-                                "AUTO"
-                              ]
+                              }
                             },
                             "status": {
                               "type": "string",
@@ -1810,13 +1814,13 @@
                   },
                   "dbCollections": {
                     "type": "array",
-                    "description": "The collections that need to be backed up. This is mandatory when the `backupType` is set to `COLLECTION`. Note that all collections listed in this field must belong to the same database.",
+                    "description": "The collections that need to be backed up. This is mandatory when the `backupType` is set to `COLLECTION`. Note that all collections listed in this field must belong to the same database; supply exactly one database entry with a non-empty `collectionNames` array.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "需要备份的 Collection 列表。当 `backupType` 设置为 `COLLECTION` 时，该字段为必填项。注意，该字段中列出的所有 Collection 必须属于同一个数据库。"
+                        "description": "需要备份的 Collection 列表。当 `backupType` 设置为 `COLLECTION` 时，该字段为必填项。注意，该字段中列出的所有 Collection 必须属于同一个数据库；请提供恰好一个数据库条目，且其 `collectionNames` 不能为空。"
                       },
                       "ja-JP": {
-                        "description": "バックアップ対象のコレクション。`backupType` が `COLLECTION` に設定されている場合は必須です。このフィールドに記載するすべてのコレクションは、同じデータベースに属している必要がある点に注意してください。"
+                        "description": "バックアップ対象のコレクション。`backupType` が `COLLECTION` に設定されている場合は必須です。このフィールドに記載するすべてのコレクションは、同じデータベースに属している必要がある点に注意してください。`collectionNames` が空でないデータベースエントリを 1 つだけ指定してください。"
                       }
                     },
                     "items": {
@@ -3079,33 +3083,33 @@
                   },
                   "collectionStatus": {
                     "type": "string",
-                    "description": "The status of the collections in the restored cluster.",
+                    "description": "The status of the collections in the restored cluster. Defaults to `RELEASE`.",
                     "enum": [
                       "KEEP",
                       "RELEASE"
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "恢复后的集群中 Collection 的状态。"
+                        "description": "恢复后的集群中 Collection 的状态。默认为 `RELEASE`。"
                       },
                       "ja-JP": {
-                        "description": "復元後のクラスター内のコレクションのステータス。"
+                        "description": "復元後のクラスター内のコレクションのステータス。デフォルトは `RELEASE` です。"
                       }
                     }
                   },
                   "restoreVersionPolicy": {
                     "type": "string",
-                    "description": "The policy to select the Milvus version for the restored cluster. Possible values are: <ul><li><b>LATEST</b>: Restores the cluster to the latest compatible GA Milvus version available.</li><li><b>ORIGINAL</b>: Restores the cluster to its original compatible Milvus version.</li></ul>",
+                    "description": "The policy to select the Milvus version for the restored cluster. Possible values are: <ul><li><b>LATEST</b>: Restores the cluster to the latest compatible GA Milvus version available.</li><li><b>ORIGINAL</b>: Restores the cluster to its original compatible Milvus version.</li></ul> Mutually exclusive with `version`.",
                     "enum": [
                       "LATEST",
                       "ORIGINAL"
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "恢复后的集群的 Milvus 版本选择策略。可能的值包括：<ul><li><b>LATEST</b>：将集群恢复到最新的兼容 GA Milvus 版本。</li><li><b>ORIGINAL</b>：将集群恢复到原始的兼容 Milvus 版本。</li></ul>"
+                        "description": "恢复后的集群的 Milvus 版本选择策略。可能的值包括：<ul><li><b>LATEST</b>：将集群恢复到最新的兼容 GA Milvus 版本。</li><li><b>ORIGINAL</b>：将集群恢复到原始的兼容 Milvus 版本。</li></ul> 该字段与 `version` 互斥。"
                       },
                       "ja-JP": {
-                        "description": "復元後のクラスターに使用する Milvus バージョンを選択するポリシー。指定可能な値は次のとおりです: <ul><li><b>LATEST</b>: クラスターを利用可能な最新の互換性のある GA Milvus バージョンに復元します。</li><li><b>ORIGINAL</b>: クラスターを元の互換性のある Milvus バージョンに復元します。</li></ul>"
+                        "description": "復元後のクラスターに使用する Milvus バージョンを選択するポリシー。指定可能な値は次のとおりです: <ul><li><b>LATEST</b>: クラスターを利用可能な最新の互換性のある GA Milvus バージョンに復元します。</li><li><b>ORIGINAL</b>: クラスターを元の互換性のある Milvus バージョンに復元します。</li></ul> このフィールドは `version` と同時に指定できません。"
                       }
                     }
                   },
@@ -3122,21 +3126,73 @@
                         "description": "復元された Cluster の説明。最大 255 文字。"
                       }
                     }
+                  },
+                  "version": {
+                    "type": "object",
+                    "description": "Explicit version from the options for this backup and the source cluster's region. Mutually exclusive with restoreVersionPolicy. Omit to use the existing version policy behavior.",
+                    "properties": {
+                      "milvusVersion": {
+                        "type": "string",
+                        "description": "Milvus version family with x as the patch placeholder.",
+                        "example": "2.6.x",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.x$",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Milvus 版本系列，使用 x 作为补丁版本占位符。"
+                          },
+                          "ja-JP": {
+                            "description": "x をパッチのプレースホルダーとする Milvus バージョンファミリー。"
+                          }
+                        }
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "GA and PUBLIC_PREVIEW select the latest eligible patch in the major version and channel. ORIGIN restores the exact version recorded in the backup; its major version must match the backup. ORIGIN is available only for restore, subject to backup compatibility and the original-version restore window.",
+                        "enum": [
+                          "GA",
+                          "PUBLIC_PREVIEW",
+                          "ORIGIN"
+                        ],
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "GA 和 PUBLIC_PREVIEW 选择大版本和通道内最新可用版本；ORIGIN 精确恢复备份记录的原版本，大版本须与备份一致，且受备份兼容性和原版本恢复窗口限制。"
+                          },
+                          "ja-JP": {
+                            "description": "GA および PUBLIC_PREVIEW は、メジャーバージョンとチャネル内で最新の適合するパッチを選択します。ORIGIN はバックアップに記録された正確なバージョンをリストアします。そのメジャーバージョンはバックアップと一致する必要があります。ORIGIN はリストア専用であり、バックアップの互換性と元バージョンのリストア期間に従います。"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "channel",
+                      "milvusVersion"
+                    ],
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "从该备份在源集群地域的候选中选择目标版本。与 restoreVersionPolicy 互斥，省略时沿用版本策略。"
+                      },
+                      "ja-JP": {
+                        "description": "このバックアップのオプションで指定された明示的なバージョンと、ソースクラスターのリージョン。restoreVersionPolicy とは排他的です。省略すると既存のバージョンポリシーの動作を使用します。"
+                      }
+                    },
+                    "x-next-channel": "include",
+                    "x-include-target": [
+                      "zilliz"
+                    ]
                   }
                 },
                 "required": [
                   "projectId",
                   "clusterName",
-                  "cuSize",
-                  "collectionStatus"
+                  "cuSize"
                 ],
-                "description": "Request body for restoring a cluster from a backup. `projectId`, `clusterName`, `cuSize`, and `collectionStatus` are required.",
+                "description": "Request body for restoring a cluster from a backup. `projectId`, `clusterName`, and `cuSize` are required; `collectionStatus` defaults to `RELEASE` when omitted.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "用于从备份恢复集群的请求体。`projectId`、`clusterName`、`cuSize` 和 `collectionStatus` 为必填项。"
+                    "description": "用于从备份恢复集群的请求体。`projectId`、`clusterName` 和 `cuSize` 为必填项；省略 `collectionStatus` 时默认为 `RELEASE`。"
                   },
                   "ja-JP": {
-                    "description": "バックアップからクラスターを復元するためのリクエストボディ。`projectId`、`clusterName`、`cuSize`、`collectionStatus` は必須です。"
+                    "description": "バックアップからクラスターを復元するためのリクエストボディです。`projectId`、`clusterName`、`cuSize` は必須で、`collectionStatus` を省略すると `RELEASE` が既定値になります。"
                   }
                 }
               },
@@ -3429,36 +3485,36 @@
                   },
                   "dbCollections": {
                     "type": "array",
-                    "description": "A list of collection groups.",
+                    "description": "Databases and collections to restore.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Collection 组列表。"
+                        "description": "要恢复的数据库和 Collection 列表。"
                       },
                       "ja-JP": {
-                        "description": "collection group のリスト。"
+                        "description": "復元するデータベースとコレクションのリスト。"
                       }
                     },
                     "items": {
                       "type": "object",
-                      "description": "A collection group.",
+                      "description": "A database and the collections to restore from it.",
                       "x-i18n": {
                         "zh-CN": {
-                          "description": "Collection 组。"
+                          "description": "一个数据库及其要恢复的 Collection。"
                         },
                         "ja-JP": {
-                          "description": "1 つの collection group。"
+                          "description": "データベースと、そこから復元するコレクション。"
                         }
                       },
                       "properties": {
                         "dbName": {
                           "type": "string",
-                          "description": "The name of the source database containing the collections listed in the `collectionNames` field.",
+                          "description": "The name of the source database.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "包含 `collectionNames` 字段中列出的 Collection 的源数据库名称。"
+                              "description": "源数据库名称。"
                             },
                             "ja-JP": {
-                              "description": "`collectionNames` フィールドに記載された collections を含むソースデータベースの名前。"
+                              "description": "ソースデータベース名。"
                             }
                           }
                         },
