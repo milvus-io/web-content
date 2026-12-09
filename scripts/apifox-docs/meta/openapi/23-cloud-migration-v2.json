@@ -464,13 +464,13 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "任务信息。"
+                              "description": "响应负载，包含迁移任务的 ID。"
                             },
                             "ja-JP": {
-                              "description": "Job の情報。"
+                              "description": "移行ジョブの ID を含むレスポンスペイロード。"
                             }
                           },
-                          "description": "Response payload carrying details of the resulting import task, such as the import job ID or the progress of the import task."
+                          "description": "Response payload containing the ID of the migration job."
                         }
                       },
                       "description": "A successful response body for the migration to an existing cluster, provided in one of several possible shapes.",
@@ -684,6 +684,34 @@
                                     "description": "Collection の名前。"
                                   }
                                 }
+                              },
+                              "destCollectionName": {
+                                "type": "string",
+                                "description": "Name of the destination collection.",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "目标集合名称。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "転送先Collectionの名前。"
+                                  }
+                                }
+                              },
+                              "destCollectionStatus": {
+                                "type": "string",
+                                "description": "Status of the destination collection.",
+                                "enum": [
+                                  "LOADED",
+                                  "UNLOADED"
+                                ],
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "目标集合的状态。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "転送先Collectionのステータス。"
+                                  }
+                                }
                               }
                             },
                             "x-i18n": {
@@ -876,13 +904,13 @@
                           },
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "目标集群和迁移任务信息。"
+                              "description": "响应负载，包含目标集群的 ID、其管理员凭据以及迁移任务的 ID。"
                             },
                             "ja-JP": {
-                              "description": "移行先 cluster と移行 job の情報。"
+                              "description": "宛先クラスターの ID、管理者認証情報、および移行ジョブの ID を含むレスポンスペイロード。"
                             }
                           },
-                          "description": "Response payload, an object containing the import job ID or the progress of the import task."
+                          "description": "Response payload containing the ID of the destination cluster, its admin credentials, and the ID of the migration job."
                         }
                       },
                       "description": "One of the possible response bodies this operation can return.",
@@ -1019,62 +1047,64 @@
                   },
                   "destination": {
                     "type": "object",
+                    "description": "Specification of the new dedicated cluster to create.",
                     "properties": {
                       "clusterName": {
                         "type": "string",
-                        "description": "The name of the destination cluster to create.",
+                        "description": "Name of the new cluster.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "要创建的目标集群名称。"
+                            "description": "新集群的名称。"
                           },
                           "ja-JP": {
-                            "description": "作成する移行先 cluster の名前。"
+                            "description": "新しいクラスターの名前。"
                           }
                         }
                       },
                       "projectId": {
                         "type": "string",
-                        "description": "The ID of the project to create the destination cluster in.",
+                        "description": "ID of the project the new cluster belongs to.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "用于创建目标集群的项目 ID。"
+                            "description": "新集群所属项目的 ID。"
                           },
                           "ja-JP": {
-                            "description": "移行先 cluster を作成する project の ID。"
+                            "description": "新しいクラスターが属するプロジェクトの ID。"
                           }
                         }
                       },
                       "regionId": {
                         "type": "string",
-                        "description": "The ID of the cloud region to create the destination cluster in. The region should be bound to the specified project.",
+                        "description": "ID of the region the new cluster is created in.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "用于创建目标集群的云地域 ID。该地域应已绑定到指定项目。"
+                            "description": "新集群创建所在地域的 ID。"
                           },
                           "ja-JP": {
-                            "description": "移行先 cluster を作成する cloud region の ID。この region は、指定した project に関連付けられている必要があります。"
+                            "description": "新しいクラスターが作成されるリージョンの ID。"
                           }
                         }
                       },
                       "plan": {
                         "type": "string",
-                        "description": "The subscription plan to use for the destination cluster.",
+                        "description": "Plan of the new cluster. Defaults to the destination project plan when omitted.",
                         "enum": [
                           "Standard",
-                          "Enterprise"
+                          "Enterprise",
+                          "BusinessCritical"
                         ],
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "目标集群使用的订阅方案。"
+                            "description": "新集群的套餐。省略时使用目标项目的套餐。"
                           },
                           "ja-JP": {
-                            "description": "移行先 cluster で使用する subscription plan。"
+                            "description": "新しいクラスターのプラン。省略時は移行先プロジェクトのプランが使用されます。"
                           }
                         }
                       },
                       "cuType": {
                         "type": "string",
-                        "description": "The CU type to use for the destination cluster.",
+                        "description": "CU type of the new cluster.",
                         "enum": [
                           "Performance-optimized",
                           "Capacity-optimized",
@@ -1082,45 +1112,42 @@
                         ],
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "目标集群使用的 CU 类型。"
+                            "description": "新集群的 CU 类型。"
                           },
                           "ja-JP": {
-                            "description": "移行先 cluster で使用する CU type。"
+                            "description": "新しいクラスターの CU タイプ。"
                           }
                         }
                       },
                       "cuSize": {
-                        "minimum": 1,
-                        "maximum": 1024,
                         "type": "integer",
-                        "description": "The CU size to use for the destination cluster.",
+                        "format": "int64",
+                        "description": "CU size of the new cluster.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "分配给目标集群的 CU 数量。"
+                            "description": "新集群的 CU 大小。"
                           },
                           "ja-JP": {
-                            "description": "移行先 cluster に割り当てる CU 数。"
+                            "description": "新しいクラスターの CU サイズ。"
                           }
                         }
                       }
                     },
                     "required": [
                       "clusterName",
-                      "projectId",
-                      "regionId",
-                      "plan",
+                      "cuSize",
                       "cuType",
-                      "cuSize"
+                      "projectId",
+                      "regionId"
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "要创建的目标集群信息。"
+                        "description": "待新建 Dedicated 集群的规格。"
                       },
                       "ja-JP": {
-                        "description": "作成する移行先 cluster の情報。"
+                        "description": "作成する新しい専用クラスターの仕様。"
                       }
-                    },
-                    "description": "Destination cluster configuration. `clusterName`, `projectId`, `regionId`, `plan`, `cuType`, and `cuSize` are required."
+                    }
                   },
                   "dbCollections": {
                     "type": "array",

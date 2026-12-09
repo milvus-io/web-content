@@ -1740,20 +1740,20 @@
                       }
                     }
                   },
-                  "description": {
-                    "type": "string",
-                    "x-added-at": "2.6.x",
-                    "x-last-modified": "2.6.x",
-                    "x-deprecated-since": null,
-                    "description": "An optional description of the role.",
+                  "force": {
+                    "type": "boolean",
+                    "description": "Controls whether the role is dropped forcefully.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "角色的可选描述。"
+                        "description": "控制是否强制删除角色。"
                       },
                       "ja-JP": {
-                        "description": "ロールの任意の説明。"
+                        "description": "ロールを強制的に削除するかどうかを制御します。"
                       }
-                    }
+                    },
+                    "x-added-at": "2.6.x",
+                    "x-last-modified": "2.6.x",
+                    "x-deprecated-since": null
                   }
                 },
                 "required": [

@@ -71,50 +71,50 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "Name of the cluster that holds the target collection of this operation.",
+                        "description": "ID of the cluster that runs the merge.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在集群的名称。"
+                            "description": "执行合并的集群 ID。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する cluster の名前。"
+                            "description": "マージを実行するクラスターの ID。"
                           }
                         },
                         "example": "in00-xxxxxxxxxxxxxxxxxx"
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the target collection of this operation.",
+                        "description": "Name of the source database. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在数据库的名称。"
+                            "description": "源数据库名称，默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する database の名前。"
+                            "description": "ソースデータベース名。デフォルトは `default` です。"
                           }
                         }
                       },
                       "collectionName": {
                         "type": "string",
-                        "description": "Name of the target collection of this operation.",
+                        "description": "Name of the source collection.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 的名称。"
+                            "description": "源 Collection 名称。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection の名前。"
+                            "description": "ソース collection の名前。"
                           }
                         }
                       },
                       "destDbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the collection to create.",
+                        "description": "Name of the database that holds the collection to create. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "待创建 Collection 所在数据库的名称。"
+                            "description": "待创建 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "作成する collection を保持する database の名前。"
+                            "description": "作成する collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
@@ -393,13 +393,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId",
-                      "dbName",
-                      "collectionName",
-                      "destDbName",
-                      "destCollectionName"
-                    ],
                     "description": "One of the accepted payload shapes for the merge request; each variant requires `clusterId`, `dbName`, `collectionName`, `destDbName` and `destCollectionName`.",
                     "x-i18n": {
                       "zh-CN": {
@@ -416,50 +409,50 @@
                     "properties": {
                       "clusterId": {
                         "type": "string",
-                        "description": "Name of the cluster that holds the target collection of this operation.",
+                        "description": "ID of the cluster that runs the merge.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在集群的名称。"
+                            "description": "执行合并的集群 ID。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する cluster の名前。"
+                            "description": "マージを実行するクラスターの ID。"
                           }
                         },
                         "example": "in00-xxxxxxxxxxxxxxxxxx"
                       },
                       "dbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the target collection of this operation.",
+                        "description": "Name of the source database. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 所在数据库的名称。"
+                            "description": "源数据库名称，默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection を保持する database の名前。"
+                            "description": "ソースデータベース名。デフォルトは `default` です。"
                           }
                         }
                       },
                       "collectionName": {
                         "type": "string",
-                        "description": "Name of the target collection of this operation.",
+                        "description": "Name of the source collection.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "本操作目标 Collection 的名称。"
+                            "description": "源 Collection 名称。"
                           },
                           "ja-JP": {
-                            "description": "この操作の対象 collection の名前。"
+                            "description": "ソース collection の名前。"
                           }
                         }
                       },
                       "destDbName": {
                         "type": "string",
-                        "description": "Name of the database that holds the collection to create.",
+                        "description": "Name of the database that holds the collection to create. Defaults to `default`.",
                         "x-i18n": {
                           "zh-CN": {
-                            "description": "待创建 Collection 所在数据库的名称。"
+                            "description": "待创建 Collection 所在数据库的名称。默认为 `default`。"
                           },
                           "ja-JP": {
-                            "description": "作成する collection を保持する database の名前。"
+                            "description": "作成する collection を保持する database の名前。デフォルトは `default` です。"
                           }
                         }
                       },
@@ -736,13 +729,6 @@
                         }
                       }
                     },
-                    "required": [
-                      "clusterId",
-                      "dbName",
-                      "collectionName",
-                      "destDbName",
-                      "destCollectionName"
-                    ],
                     "description": "One of the accepted payload shapes for the merge request; each variant requires `clusterId`, `dbName`, `collectionName`, `destDbName` and `destCollectionName`.",
                     "x-i18n": {
                       "zh-CN": {

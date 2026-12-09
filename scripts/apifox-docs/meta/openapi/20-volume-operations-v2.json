@@ -68,7 +68,7 @@
                 "description": "この操作の対象プロジェクト。"
               }
             },
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
@@ -488,16 +488,16 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "Description of the volume.",
+                    "description": "Description of the volume. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Volume 描述。",
+                        "description": "Volume 描述。最多 255 个字符。",
                         "example": "Raw import data for recommendation workloads"
                       },
                       "ja-JP": {
-                        "description": "volume の説明。"
+                        "description": "volume の説明。最大 255 文字です。"
                       }
                     },
                     "example": "Raw import data for recommendation workloads"
@@ -1400,15 +1400,15 @@
                 "properties": {
                   "description": {
                     "type": "string",
-                    "description": "The new description of the volume. The value can be an empty string.",
+                    "description": "The new description of the volume. The value can be an empty string. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "Volume 的新描述。值可以为空字符串。"
+                        "description": "Volume 的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "ボリュームの新しい説明。値には空文字列を指定できます。"
+                        "description": "ボリュームの新しい説明。値には空文字列を指定できます。最大 255 文字です。"
                       }
                     }
                   }
@@ -1733,6 +1733,1487 @@
           }
         },
         "security": []
+      }
+    },
+    "/v2/volumes/{VOLUME_NAME}/files": {
+      "get": {
+        "summary": "List Volume Files",
+        "description": "List files and directory prefixes inside a running volume under an optional prefix.",
+        "tags": [
+          "Volume Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "VOLUME_NAME",
+            "in": "path",
+            "description": "The name of the volume.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "my_volume",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "Volume 名称。"
+              },
+              "ja-JP": {
+                "description": "Volume の名前。"
+              }
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "description": "Optional relative prefix to list under.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "samples/",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的相对路径前缀。"
+              },
+              "ja-JP": {
+                "description": "一覧取得対象のオプション相対プレフィックス。"
+              }
+            }
+          },
+          {
+            "name": "continuationToken",
+            "in": "query",
+            "description": "Continuation token returned by a previous truncated response.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "上一页返回的分页游标。"
+              },
+              "ja-JP": {
+                "description": "以前の切り詰められたレスポンスが返した継続トークン。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a page of files and directories in the volume.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回 Volume 中的文件和目录分页列表。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "items": {
+                              "type": "array",
+                              "description": "Files and directory prefixes in this page.",
+                              "items": {
+                                "type": "object",
+                                "description": "A file or directory entry inside a volume.",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "description": "Base name of the file or directory.",
+                                    "example": "example.parquet",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "文件或目录的基本名称。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ファイルまたはディレクトリのベース名。"
+                                      }
+                                    }
+                                  },
+                                  "path": {
+                                    "type": "string",
+                                    "description": "Relative path inside the volume.",
+                                    "example": "samples/example.parquet",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "Volume 内的相对路径。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "Volume 内の相対パス。"
+                                      }
+                                    }
+                                  },
+                                  "size": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Object size in bytes for files.",
+                                    "example": 1024,
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "文件的字节大小。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "ファイルのオブジェクトサイズ（バイト）。"
+                                      }
+                                    }
+                                  },
+                                  "etag": {
+                                    "type": "string",
+                                    "description": "Object entity tag.",
+                                    "example": "d41d8cd98f00b204e9800998ecf8427e",
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "对象实体标签。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "オブジェクトのエンティティタグ。"
+                                      }
+                                    }
+                                  },
+                                  "dir": {
+                                    "type": "boolean",
+                                    "description": "True when this entry represents a directory prefix.",
+                                    "example": false,
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "此条目表示目录前缀时为 true。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "このエントリがディレクトリプレフィックスを表す場合に true。"
+                                      }
+                                    }
+                                  },
+                                  "lastUpdateMilli": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Last modification time in UTC epoch milliseconds.",
+                                    "example": 1800000000000,
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "最后修改时间（UTC 纪元毫秒）。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "最終更新時刻（UTC エポックミリ秒）。"
+                                      }
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "Volume 内的文件或目录条目。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "Volume 内のファイルまたはディレクトリエントリ。"
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "このページ内のファイルとディレクトリプレフィックス。"
+                                },
+                                "zh-CN": {
+                                  "description": "本页内的文件和目录前缀。"
+                                }
+                              }
+                            },
+                            "prefix": {
+                              "type": "string",
+                              "description": "Requested prefix.",
+                              "example": "samples/",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "要求されたプレフィックス。"
+                                },
+                                "zh-CN": {
+                                  "description": "请求的前缀。"
+                                }
+                              }
+                            },
+                            "continuationToken": {
+                              "type": "string",
+                              "description": "Cursor token for fetching the next page when truncated is true.",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "truncated が true の場合に次のページを取得するためのカーソルトークン。"
+                                },
+                                "zh-CN": {
+                                  "description": "截断为 true 时用于获取下一页的游标令牌。"
+                                }
+                              }
+                            },
+                            "truncated": {
+                              "type": "boolean",
+                              "description": "True when additional entries remain after this page.",
+                              "example": false,
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "このページの後に追加のエントリが残っている場合に true。"
+                                },
+                                "zh-CN": {
+                                  "description": "此页之后仍有更多条目时为 true。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "A page of files and directories inside a volume.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "Volume 内文件和目录的分页。"
+                            },
+                            "ja-JP": {
+                              "description": "Volume 内のファイルとディレクトリの 1 ページ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "items": [
+                          {
+                            "name": "example.parquet",
+                            "path": "samples/example.parquet",
+                            "size": 1024,
+                            "etag": "d41d8cd98f00b204e9800998ecf8427e",
+                            "dir": false,
+                            "lastUpdateMilli": 1800000000000
+                          }
+                        ],
+                        "prefix": "samples/",
+                        "truncated": false
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 63240,
+                      "message": "The specified volume not exists, please check your request."
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "列出 Volume 文件",
+            "description": "列出运行中 Volume 指定前缀下的文件和目录。"
+          },
+          "ja-JP": {
+            "summary": "Volume ファイルの一覧表示",
+            "description": "実行中の Volume 内の、オプションのプレフィックス配下にあるファイルとディレクトリプレフィックスを一覧表示します。"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Volume Files",
+        "description": "Delete a file or directory prefix inside a managed volume. External volumes are read-only and do not support deletion.",
+        "tags": [
+          "Volume Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "VOLUME_NAME",
+            "in": "path",
+            "description": "The name of the managed volume.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "my_volume",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "托管 Volume 名称。"
+              },
+              "ja-JP": {
+                "description": "マネージド Volume の名前。"
+              }
+            }
+          },
+          {
+            "name": "prefix",
+            "in": "query",
+            "description": "Relative file path or directory prefix to delete.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "samples/example.parquet",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "待删除的文件相对路径或目录前缀。"
+              },
+              "ja-JP": {
+                "description": "削除する相対ファイルパスまたはディレクトリプレフィックス。"
+              }
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "description": "Set true to delete a directory prefix recursively; false deletes a single file.",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "example": false,
+            "x-i18n": {
+              "zh-CN": {
+                "description": "设为 true 删除目录前缀，false 删除单个文件。"
+              },
+              "ja-JP": {
+                "description": "true に設定するとディレクトリプレフィックスを再帰的に削除し、false は単一ファイルを削除します。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Confirms the deleted volume path.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回已删除的 Volume 路径确认信息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "Result of deleting a file or directory prefix inside a managed volume.",
+                          "properties": {
+                            "volumeName": {
+                              "type": "string",
+                              "description": "Volume name.",
+                              "example": "my_volume",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "Volume の名前。"
+                                },
+                                "zh-CN": {
+                                  "description": "Volume 名称。"
+                                }
+                              }
+                            },
+                            "prefix": {
+                              "type": "string",
+                              "description": "Deleted relative file path or directory prefix.",
+                              "example": "samples/example.parquet",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "削除された相対ファイルパスまたはディレクトリプレフィックス。"
+                                },
+                                "zh-CN": {
+                                  "description": "已删除的相对文件路径或目录前缀。"
+                                }
+                              }
+                            },
+                            "dir": {
+                              "type": "boolean",
+                              "description": "True when a directory prefix deletion was requested.",
+                              "example": false,
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "ディレクトリプレフィックスの削除が要求された場合に true。"
+                                },
+                                "zh-CN": {
+                                  "description": "请求删除目录前缀时为 true。"
+                                }
+                              }
+                            },
+                            "deletedCount": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Number of objects deleted in this synchronous request.",
+                              "example": 1,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "本次同步请求中删除的对象数量。"
+                                },
+                                "ja-JP": {
+                                  "description": "この同期リクエストで削除されたオブジェクトの数。"
+                                }
+                              }
+                            },
+                            "truncated": {
+                              "type": "boolean",
+                              "description": "True when additional objects remain under the directory prefix after the per-request time budget; repeat the delete call until false.",
+                              "example": false,
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "当每个请求的时间预算用尽后，目录前缀下仍有剩余对象时为 true；请重复调用删除操作，直到返回 false。"
+                                },
+                                "ja-JP": {
+                                  "description": "リクエストごとのタイムバジェット終了後にディレクトリプレフィックス配下にオブジェクトが残っている場合に true になります。false になるまで削除呼び出しを繰り返してください。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "删除托管 Volume 内文件或目录前缀的结果。"
+                            },
+                            "ja-JP": {
+                              "description": "マネージド Volume 内のファイルまたはディレクトリプレフィックスを削除した結果。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "volumeName": "my_volume",
+                        "prefix": "samples/example.parquet",
+                        "dir": false
+                      }
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 63267,
+                      "message": "Delete files is not supported for external volumes."
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "删除 Volume 文件",
+            "description": "删除托管 Volume 内的指定文件或目录前缀。外部 Volume 为只读，不支持删除。"
+          },
+          "ja-JP": {
+            "summary": "Volume ファイルの削除",
+            "description": "マネージド Volume 内のファイルまたはディレクトリプレフィックスを削除します。外部 Volume は読み取り専用で、削除には対応していません。"
+          }
+        }
+      }
+    },
+    "/v2/volumes/apply": {
+      "post": {
+        "summary": "Apply for Volume Upload Credentials",
+        "description": "Request temporary credentials to upload directly to a managed volume. Requires volume data write permission. External volumes do not support uploads.",
+        "tags": [
+          "Volume Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Use the bucket, remotePath and credentials for direct upload until credentials.expireTime (UTC).",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "使用返回的桶、remotePath 和临时凭证直传。凭证有效期截止到 expireTime（UTC）。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "endpoint": {
+                              "type": "string",
+                              "description": "Endpoint of the volume storage.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 存储的端点。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume ストレージのエンドポイント。"
+                                }
+                              }
+                            },
+                            "cloud": {
+                              "type": "string",
+                              "description": "Cloud provider hosting the volume.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "托管 Volume 的云服务商。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume をホストするクラウドプロバイダー。"
+                                }
+                              }
+                            },
+                            "region": {
+                              "type": "string",
+                              "description": "Region where the volume storage resides.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 存储所在的地域。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume ストレージが存在するリージョン。"
+                                }
+                              }
+                            },
+                            "bucketName": {
+                              "type": "string",
+                              "description": "Name of the bucket backing the volume.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 对应的存储桶名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume のバックエンドとなるバケットの名前。"
+                                }
+                              }
+                            },
+                            "uploadPath": {
+                              "type": "string",
+                              "deprecated": true,
+                              "description": "Deprecated upload path of the volume; use remotePath instead.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已废弃的 Volume 上传路径，请使用 remotePath。"
+                                },
+                                "ja-JP": {
+                                  "description": "非推奨の Volume アップロードパス。remotePath を使用してください。"
+                                }
+                              }
+                            },
+                            "remotePath": {
+                              "type": "string",
+                              "description": "Remote path of the volume in the bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 在存储桶中的远程路径。"
+                                },
+                                "ja-JP": {
+                                  "description": "バケット内の Volume のリモートパス。"
+                                }
+                              }
+                            },
+                            "credentials": {
+                              "type": "object",
+                              "description": "Temporary credentials for accessing volume storage.",
+                              "properties": {
+                                "tmpAK": {
+                                  "type": "string",
+                                  "description": "Temporary access key.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "临时访问密钥。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "一時アクセスキー。"
+                                    }
+                                  }
+                                },
+                                "tmpSK": {
+                                  "type": "string",
+                                  "description": "Temporary secret key.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "临时密钥。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "一時シークレットキー。"
+                                    }
+                                  }
+                                },
+                                "sessionToken": {
+                                  "type": "string",
+                                  "description": "Session token of the temporary credentials.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "临时凭证的会话令牌。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "一時認証情報のセッショントークン。"
+                                    }
+                                  }
+                                },
+                                "expireTime": {
+                                  "type": "string",
+                                  "description": "Expiration time of the temporary credentials.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "临时凭证的过期时间。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "一時認証情報の有効期限。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "访问 Volume 存储的临时凭证。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume ストレージにアクセスするための一時認証情報。"
+                                }
+                              }
+                            },
+                            "condition": {
+                              "type": "object",
+                              "description": "Constraints applied when applying a stage or volume.",
+                              "properties": {
+                                "maxContentLength": {
+                                  "type": "integer",
+                                  "format": "int64",
+                                  "description": "Maximum content length allowed per file.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "单个文件允许的最大内容长度。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "ファイルごとに許可される最大コンテンツ長。"
+                                    }
+                                  }
+                                },
+                                "maxFileNumber": {
+                                  "type": "integer",
+                                  "format": "int64",
+                                  "description": "Maximum number of files allowed.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "允许的最大文件数量。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "許可される最大ファイル数。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "应用 Stage 或 Volume 时应用的约束条件。"
+                                },
+                                "ja-JP": {
+                                  "description": "stage または volume の申請時に適用される制約。"
+                                }
+                              }
+                            },
+                            "volumeName": {
+                              "type": "string",
+                              "description": "Name of the volume.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 的名称。"
+                                },
+                                "ja-JP": {
+                                  "description": "Volume の名前。"
+                                }
+                              }
+                            },
+                            "volumePrefix": {
+                              "type": "string",
+                              "description": "Prefix of the volume in the bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "Volume 在存储桶中的前缀。"
+                                },
+                                "ja-JP": {
+                                  "description": "バケット内の Volume のプレフィックス。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "Result of applying a volume, including the credentials to access it.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "应用 Volume 的结果，包含访问凭证。"
+                            },
+                            "ja-JP": {
+                              "description": "Volume 申請の結果（アクセス用認証情報を含む）。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "Upload credentials",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "endpoint": "https://storage.example.invalid",
+                        "cloud": "aws",
+                        "region": "us-west-2",
+                        "bucketName": "example-bucket",
+                        "volumeName": "incoming",
+                        "volumePrefix": "volumes/incoming/",
+                        "remotePath": "volumes/incoming/samples",
+                        "uploadPath": "volumes/incoming/samples",
+                        "credentials": {
+                          "tmpAK": "example-access",
+                          "tmpSK": "example-secret",
+                          "sessionToken": "example-session",
+                          "expireTime": {}
+                        },
+                        "condition": {
+                          "maxContentLength": 1048576,
+                          "maxFileNumber": 10
+                        }
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "External volume",
+                    "value": {
+                      "code": 63273,
+                      "message": "Upload is not supported for external volumes. External volumes are read-only."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "申请 Volume 上传凭证",
+            "description": "申请临时凭证以直接上传到托管 Volume。调用者需要 Volume 数据写权限。外部 Volume 不支持上传。"
+          },
+          "ja-JP": {
+            "summary": "Volume アップロード認証情報の申請",
+            "description": "マネージド Volume への直接アップロード用の一時認証情報を要求します。Volume データ書き込み権限が必要です。外部 Volume はアップロードに対応していません。"
+          }
+        },
+        "requestBody": {
+          "description": "Specify an existing volume by name or use projectId and regionId for a temporary volume.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request payload for applying for a Volume.",
+                "properties": {
+                  "volumeName": {
+                    "type": "string",
+                    "description": "Name of the Volume.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Volume 名称。"
+                      },
+                      "ja-JP": {
+                        "description": "Volume の名前。"
+                      }
+                    }
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "ID of the project the Volume belongs to.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Volume 所属的项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "Volume が属するプロジェクトの ID。"
+                      }
+                    }
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "description": "ID of the region the Volume belongs to.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Volume 所属的地域 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "Volume が属するリージョンの ID。"
+                      }
+                    }
+                  },
+                  "clusterId": {
+                    "type": "string",
+                    "description": "ID of the cluster that uses the Volume directly; kept for milvus-backup, prefer projectId and regionId.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "直接使用 Volume 的集群 ID；为 milvus-backup 保留，建议使用 projectId 和 regionId。"
+                      },
+                      "ja-JP": {
+                        "description": "Volume を直接使用するクラスターの ID。milvus-backup 向けに維持されており、projectId と regionId を推奨。"
+                      }
+                    }
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "Path inside the Volume.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "Volume 内的路径。"
+                      },
+                      "ja-JP": {
+                        "description": "Volume 内のパス。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "申请 Volume 的请求负载。"
+                  },
+                  "ja-JP": {
+                    "description": "Volume を申請するためのリクエストペイロード。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "Named volume",
+                  "value": {
+                    "volumeName": "incoming",
+                    "path": "samples"
+                  }
+                },
+                "2": {
+                  "summary": "Temporary volume",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "aws-us-west-2"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "指定已有 Volume 名称，或提供项目和区域 ID 申请临时 Volume。"
+            },
+            "ja-JP": {
+              "description": "既存の Volume を名前で指定するか、一時 Volume の場合は projectId と regionId を使用します。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/volumes/presignRead": {
+      "post": {
+        "summary": "Presign a Volume File for Download",
+        "description": "Get a signed URL for an existing file in a running volume. Requires volume data read permission. Download directly from object storage with HTTP GET.",
+        "tags": [
+          "Volume Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the URL, expiration in Unix seconds and object metadata. For external volumes with a non-empty prefix, the storage integration's credential lifetime can shorten the URL lifetime.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回签名 URL、Unix 秒表示的过期时间和文件元数据。外部 Volume 需配置非空子目录，实际有效期受存储集成的临时凭证限制。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string",
+                              "description": "Presigned URL for an HTTP GET against object storage.",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "オブジェクトストレージへの HTTP GET 用の署名付き URL。"
+                                },
+                                "zh-CN": {
+                                  "description": "对象存储 HTTP GET 的预签名 URL。"
+                                }
+                              }
+                            },
+                            "expiresAt": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "URL expiration time in Unix seconds (UTC).",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "URL の有効期限（Unix 秒、UTC）。"
+                                },
+                                "zh-CN": {
+                                  "description": "URL 过期时间（Unix 秒，UTC）。"
+                                }
+                              }
+                            },
+                            "contentLength": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Object size in bytes.",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "オブジェクトのサイズ（バイト）。"
+                                },
+                                "zh-CN": {
+                                  "description": "对象大小（字节）。"
+                                }
+                              }
+                            },
+                            "etag": {
+                              "type": "string",
+                              "description": "Entity tag reported by object storage, when available.",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "オブジェクトストレージが報告するエンティティタグ（利用可能な場合）。"
+                                },
+                                "zh-CN": {
+                                  "description": "对象存储报告的实体标签（如可用）。"
+                                }
+                              }
+                            },
+                            "lastUpdateMilli": {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Last modification time in Unix milliseconds (UTC), when available.",
+                              "x-i18n": {
+                                "ja-JP": {
+                                  "description": "最終更新時刻（Unix ミリ秒、UTC、利用可能な場合）。"
+                                },
+                                "zh-CN": {
+                                  "description": "最后修改时间（Unix 毫秒，UTC，如可用）。"
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "contentLength",
+                            "expiresAt",
+                            "url"
+                          ],
+                          "description": "A presigned GET URL and metadata for one existing volume file.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "单个 Volume 文件的预签名 GET URL 及元数据。"
+                            },
+                            "ja-JP": {
+                              "description": "既存の 1 つの Volume ファイルに対する署名付き GET URL とメタデータ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "Download URL",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "url": "https://storage.example.invalid/object?signed=example",
+                        "expiresAt": 1800000600,
+                        "contentLength": 1024,
+                        "etag": "example-etag",
+                        "lastUpdateMilli": 1800000000000
+                      }
+                    }
+                  },
+                  "2": {
+                    "summary": "Object missing",
+                    "value": {
+                      "code": 404,
+                      "message": "Request object not found"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "获取 Volume 文件下载签名 URL",
+            "description": "获取运行中 Volume 内已有文件的签名 URL，需要 Volume 数据读权限。使用 HTTP GET 从对象存储直接下载。"
+          },
+          "ja-JP": {
+            "summary": "Volume ファイルダウンロード署名 URL の取得",
+            "description": "実行中の Volume 内の既存ファイルの署名付き URL を取得します。Volume データ読み取り権限が必要です。HTTP GET でオブジェクトストレージから直接ダウンロードします。"
+          }
+        },
+        "requestBody": {
+          "description": "Specify a volume name and a relative file path. The optional lifetime is 1 to 43200 seconds (default 3600).",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request a download URL for one volume file.",
+                "properties": {
+                  "volumeName": {
+                    "type": "string",
+                    "description": "Name of the volume in the calling organization.",
+                    "example": "incoming",
+                    "x-i18n": {
+                      "ja-JP": {
+                        "description": "呼び出し元組織内の Volume の名前。"
+                      },
+                      "zh-CN": {
+                        "description": "调用组织内 Volume 的名称。"
+                      }
+                    }
+                  },
+                  "relativePath": {
+                    "type": "string",
+                    "description": "Object path relative to the volume root.",
+                    "example": "samples/example.parquet",
+                    "maxLength": 1024,
+                    "x-i18n": {
+                      "ja-JP": {
+                        "description": "Volume ルートからの相対オブジェクトパス。"
+                      },
+                      "zh-CN": {
+                        "description": "相对 Volume 根目录的对象路径。"
+                      }
+                    }
+                  },
+                  "expireSeconds": {
+                    "type": "integer",
+                    "format": "int32",
+                    "default": 3600,
+                    "description": "Requested URL lifetime in seconds.",
+                    "maximum": 43200,
+                    "minimum": 1,
+                    "x-i18n": {
+                      "ja-JP": {
+                        "description": "要求する URL の有効期間（秒）。"
+                      },
+                      "zh-CN": {
+                        "description": "请求的 URL 有效期（秒）。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "relativePath",
+                  "volumeName"
+                ],
+                "x-i18n": {
+                  "ja-JP": {
+                    "description": "1 つの Volume ファイルのダウンロード URL を要求します。"
+                  },
+                  "zh-CN": {
+                    "description": "请求一个 Volume 文件的下载 URL。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "Download a file",
+                  "value": {
+                    "volumeName": "incoming",
+                    "relativePath": "samples/example.parquet",
+                    "expireSeconds": 600
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "指定 Volume 名称与文件相对路径。有效期可设为 1 至 43200 秒，默认 3600 秒。"
+            },
+            "ja-JP": {
+              "description": "Volume 名と相対ファイルパスを指定します。オプションの有効期間は 1〜43200 秒（デフォルト 3600）です。"
+            }
+          }
+        }
       }
     }
   },

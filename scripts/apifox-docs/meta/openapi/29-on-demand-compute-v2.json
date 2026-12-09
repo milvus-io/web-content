@@ -1,19 +1,19 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "On-Demand Compute Operations (V2)",
+    "title": "Lake-Search Operations (V2)",
     "description": "",
     "version": "1.0.0"
   },
   "tags": [
     {
-      "name": "On-Demand Compute (V2)",
+      "name": "Lake-Search (V2)",
       "x-include-target": [
         "zilliz"
       ],
       "x-i18n": {
         "zh-CN": {
-          "name": "按需计算 (V2)"
+          "name": "Lake-Search (V2)"
         }
       }
     }
@@ -21,38 +21,38 @@
   "paths": {
     "/v2/on-demand-compute/enable": {
       "post": {
-        "summary": "Enable On-Demand Compute",
+        "summary": "Enable Lake-Search",
         "deprecated": false,
-        "description": "Enable On-Demand Compute for a project region.",
+        "description": "Enable Lake-Search for a project region.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "启用按需计算",
-            "description": "为指定项目的地域启用按需计算。"
+            "summary": "启用湖检索型",
+            "description": "为指定项目的地域启用湖检索型。"
           },
           "ja-JP": {
-            "summary": "On-Demand Compute を有効化します",
-            "description": "プロジェクトリージョンに対して On-Demand Compute を有効化します。"
+            "summary": "Lake-Search を有効化します",
+            "description": "プロジェクトリージョンに対して Lake-Search を有効化します。"
           }
         },
         "x-admonition": [
           {
             "type": "info",
             "title": "Note",
-            "content": "Enabling On-Demand Compute provisions a VectorLake instance internally. This resource is managed automatically and does not appear in the cluster list.",
+            "content": "Enabling Lake-Search provisions a VectorLake instance internally. This resource is managed automatically and does not appear in the cluster list.",
             "x-i18n": {
               "zh-CN": {
                 "title": "注意",
-                "content": "启用按需计算会在内部自动创建一个 VectorLake 实例。该资源由系统自动管理，不会显示在集群列表中。"
+                "content": "启用湖检索型会在内部自动创建一个 VectorLake 实例。该资源由系统自动管理，不会显示在集群列表中。"
               },
               "ja-JP": {
                 "title": "注記",
-                "content": "On-Demand Compute を有効にすると、内部的に VectorLake インスタンスがプロビジョニングされます。このリソースは自動的に管理されるため、クラスター一覧には表示されません。"
+                "content": "Lake-Search を有効にすると、内部的に VectorLake インスタンスがプロビジョニングされます。このリソースは自動的に管理されるため、クラスター一覧には表示されません。"
               }
             }
           }
         ],
         "tags": [
-          "On-Demand Compute (V2)"
+          "Lake-Search (V2)"
         ],
         "parameters": [
           {
@@ -109,13 +109,13 @@
                   "projectId",
                   "regionId"
                 ],
-                "description": "Request body for enabling on-demand compute; `projectId` and `regionId` are required.",
+                "description": "Request body for enabling Lake-Search; `projectId` and `regionId` are required.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "启用 on-demand compute 的请求体；`projectId` 和 `regionId` 为必填项。"
+                    "description": "启用湖检索型的请求体；`projectId` 和 `regionId` 为必填项。"
                   },
                   "ja-JP": {
-                    "description": "on-demand compute を有効化するためのリクエスト本文。`projectId` と `regionId` が必須です。"
+                    "description": "Lake-Search を有効化するためのリクエスト本文。`projectId` と `regionId` が必須です。"
                   }
                 }
               },
@@ -142,13 +142,13 @@
         },
         "responses": {
           "200": {
-            "description": "Return the On-Demand Compute status.",
+            "description": "Return the Lake-Search status.",
             "x-i18n": {
               "zh-CN": {
-                "description": "返回按需计算状态。"
+                "description": "返回湖检索型状态。"
               },
               "ja-JP": {
-                "description": "On-Demand Compute のステータスを返します。"
+                "description": "Lake-Search のステータスを返します。"
               }
             },
             "content": {
@@ -214,7 +214,7 @@
                             },
                             "status": {
                               "type": "string",
-                              "description": "The On-Demand Compute status.",
+                              "description": "The Lake-Search status.",
                               "enum": [
                                 "disabled",
                                 "enabling",
@@ -223,21 +223,21 @@
                               ],
                               "x-i18n": {
                                 "zh-CN": {
-                                  "description": "按需计算状态。可选值为 `disabled`（已禁用）、`enabling`（启用中）、`enabled`（已启用）或 `abnormal`（异常）。"
+                                  "description": "湖检索型状态。可选值为 `disabled`（已禁用）、`enabling`（启用中）、`enabled`（已启用）或 `abnormal`（异常）。"
                                 },
                                 "ja-JP": {
-                                  "description": "On-Demand Compute のステータス。"
+                                  "description": "Lake-Search のステータス。"
                                 }
                               }
                             }
                           },
-                          "description": "Response payload which contains the On-Demand Compute status.",
+                          "description": "Response payload which contains the Lake-Search status.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应载荷，包含按需计算状态。"
+                              "description": "响应载荷，包含湖检索型状态。"
                             },
                             "ja-JP": {
-                              "description": "On-Demand Compute のステータスを含むレスポンスペイロード。"
+                              "description": "Lake-Search のステータスを含むレスポンスペイロード。"
                             }
                           }
                         }
@@ -286,13 +286,13 @@
                       }
                     }
                   ],
-                  "description": "Response payload returned after enabling on-demand compute.",
+                  "description": "Response payload returned after enabling Lake-Search.",
                   "x-i18n": {
                     "zh-CN": {
-                      "description": "启用 on-demand compute 后返回的响应负载。"
+                      "description": "启用湖检索型后返回的响应负载。"
                     },
                     "ja-JP": {
-                      "description": "on-demand compute を有効化した後に返されるレスポンスペイロード。"
+                      "description": "Lake-Search を有効化した後に返されるレスポンスペイロード。"
                     }
                   }
                 },
@@ -340,21 +340,21 @@
     },
     "/v2/on-demand-compute": {
       "get": {
-        "summary": "Describe On-Demand Compute",
+        "summary": "Describe Lake-Search Status",
         "deprecated": false,
-        "description": "Describe the On-Demand Compute status for a project region.",
+        "description": "Describe the Lake-Search status for a project region.",
         "x-i18n": {
           "zh-CN": {
-            "summary": "查看按需计算状态",
-            "description": "查看指定项目地域的按需计算状态。"
+            "summary": "查看湖检索型状态",
+            "description": "查看指定项目地域的湖检索型状态。"
           },
           "ja-JP": {
-            "summary": "On-Demand Compute について説明します",
-            "description": "プロジェクトのリージョンにおける On-Demand Compute のステータスを説明します。"
+            "summary": "Lake-Search について説明します",
+            "description": "プロジェクトのリージョンにおける Lake-Search のステータスを説明します。"
           }
         },
         "tags": [
-          "On-Demand Compute (V2)"
+          "Lake-Search (V2)"
         ],
         "parameters": [
           {
@@ -414,13 +414,13 @@
         ],
         "responses": {
           "200": {
-            "description": "Return the On-Demand Compute status.",
+            "description": "Return the Lake-Search status.",
             "x-i18n": {
               "zh-CN": {
-                "description": "返回按需计算状态。"
+                "description": "返回湖检索型状态。"
               },
               "ja-JP": {
-                "description": "On-Demand Compute のステータスを返します。"
+                "description": "Lake-Search のステータスを返します。"
               }
             },
             "content": {
@@ -486,7 +486,7 @@
                             },
                             "status": {
                               "type": "string",
-                              "description": "The On-Demand Compute status.",
+                              "description": "The Lake-Search status.",
                               "enum": [
                                 "disabled",
                                 "enabling",
@@ -495,21 +495,21 @@
                               ],
                               "x-i18n": {
                                 "zh-CN": {
-                                  "description": "按需计算状态。可选值为 `disabled`（已禁用）、`enabling`（启用中）、`enabled`（已启用）或 `abnormal`（异常）。"
+                                  "description": "湖检索型状态。可选值为 `disabled`（已禁用）、`enabling`（启用中）、`enabled`（已启用）或 `abnormal`（异常）。"
                                 },
                                 "ja-JP": {
-                                  "description": "On-Demand Compute のステータス。"
+                                  "description": "Lake-Search のステータス。"
                                 }
                               }
                             }
                           },
-                          "description": "Response payload which contains the On-Demand Compute status.",
+                          "description": "Response payload which contains the Lake-Search status.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应载荷，包含按需计算状态。"
+                              "description": "响应载荷，包含湖检索型状态。"
                             },
                             "ja-JP": {
-                              "description": "On-Demand Compute のステータスを含むレスポンスペイロード。"
+                              "description": "Lake-Search のステータスを含むレスポンスペイロード。"
                             }
                           }
                         }
@@ -558,13 +558,13 @@
                       }
                     }
                   ],
-                  "description": "Response payload returned when retrieving on-demand compute information.",
+                  "description": "Response payload returned when retrieving Lake-Search information.",
                   "x-i18n": {
                     "zh-CN": {
-                      "description": "获取 on-demand compute 信息时返回的响应负载。"
+                      "description": "获取湖检索型信息时返回的响应负载。"
                     },
                     "ja-JP": {
-                      "description": "on-demand compute の情報を取得したときに返されるレスポンスペイロード。"
+                      "description": "Lake-Search の情報を取得したときに返されるレスポンスペイロード。"
                     }
                   }
                 },

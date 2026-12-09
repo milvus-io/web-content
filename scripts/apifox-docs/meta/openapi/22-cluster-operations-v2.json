@@ -98,23 +98,6 @@
             }
           },
           {
-            "name": "region",
-            "in": "query",
-            "description": "The ID of the cloud region. If specified, only clusters in that region are returned.",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "x-i18n": {
-              "zh-CN": {
-                "description": "云区域 ID。若指定，则仅返回该区域内的集群。"
-              },
-              "ja-JP": {
-                "description": "クラウドリージョンの ID。指定した場合、そのリージョン内のクラスターのみが返されます。"
-              }
-            }
-          },
-          {
             "name": "Accept",
             "in": "header",
             "description": "Use `application/json`.",
@@ -300,6 +283,15 @@
                                   "cuType": {
                                     "type": "string",
                                     "description": "CU type of the cluster.",
+                                    "enum": [
+                                      "Performance-optimized",
+                                      "Capacity-optimized",
+                                      "Cost-optimized",
+                                      "Tiered-storage",
+                                      "Free",
+                                      "Serverless",
+                                      ""
+                                    ],
                                     "x-i18n": {
                                       "zh-CN": {
                                         "description": "集群的 CU 类型。"
@@ -307,11 +299,7 @@
                                       "ja-JP": {
                                         "description": "クラスタの CU タイプ。"
                                       }
-                                    },
-                                    "enum": [
-                                      "Performance-optimized",
-                                      "Capacity-optimized"
-                                    ]
+                                    }
                                   },
                                   "plan": {
                                     "type": "string",
@@ -349,6 +337,42 @@
                                   },
                                   "status": {
                                     "type": "string",
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "enum": [
+                                          "CREATING",
+                                          "RUNNING",
+                                          "DELETING",
+                                          "DELETED",
+                                          "STOPPING",
+                                          "RESUMING",
+                                          "MODIFYING",
+                                          "ABNORMAL",
+                                          "FREEZING",
+                                          "FROZEN",
+                                          "UNFREEZING",
+                                          "RESTORE_BACKUP",
+                                          "MIGRATING",
+                                          "RESIZING",
+                                          "UPGRADING",
+                                          "WAITING_OPERATION",
+                                          "SET_PRIVATE_LINK"
+                                        ],
+                                        "description": "Current lifecycle status of the cluster. Possible values are `CREATING`, `RUNNING`, `DELETING`, `DELETED`, `STOPPING`, `RESUMING`, `MODIFYING`, `ABNORMAL`, `FREEZING`, `FROZEN`, `UNFREEZING`, `RESTORE_BACKUP`, `MIGRATING`, `RESIZING`, `UPGRADING`, `WAITING_OPERATION`, and `SET_PRIVATE_LINK`.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "集群的当前生命周期状态。可能的值包括 `CREATING`、`RUNNING`、`DELETING`、`DELETED`、`STOPPING`、`RESUMING`、`MODIFYING`、`ABNORMAL`、`FREEZING`、`FROZEN`、`UNFREEZING`、`RESTORE_BACKUP`、`MIGRATING`、`RESIZING`、`UPGRADING`、`WAITING_OPERATION` 和 `SET_PRIVATE_LINK`。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "クラスターの現在のライフサイクルステータス。可能な値は `CREATING`、`RUNNING`、`DELETING`、`DELETED`、`STOPPING`、`RESUMING`、`MODIFYING`、`ABNORMAL`、`FREEZING`、`FROZEN`、`UNFREEZING`、`RESTORE_BACKUP`、`MIGRATING`、`RESIZING`、`UPGRADING`、`WAITING_OPERATION`、`SET_PRIVATE_LINK` です。"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "type": "string"
+                                      }
+                                    ],
                                     "description": "Status of the cluster.",
                                     "x-i18n": {
                                       "zh-CN": {
@@ -357,26 +381,7 @@
                                       "ja-JP": {
                                         "description": "クラスタのステータス。"
                                       }
-                                    },
-                                    "enum": [
-                                      "CREATING",
-                                      "RUNNING",
-                                      "DELETING",
-                                      "DELETED",
-                                      "STOPPING",
-                                      "RESUMING",
-                                      "MODIFYING",
-                                      "ABNORMAL",
-                                      "FREEZING",
-                                      "FROZEN",
-                                      "UNFREEZED",
-                                      "RESTORE_BACKUP",
-                                      "MIGRATING",
-                                      "RESIZING",
-                                      "UPGRADING",
-                                      "WRITING_OPERATION",
-                                      "SET_PRIVATE_LINK"
-                                    ]
+                                    }
                                   },
                                   "connectAddress": {
                                     "type": "string",
@@ -729,15 +734,15 @@
       "post": {
         "summary": "Create Dedicated Cluster",
         "deprecated": false,
-        "description": "Create a dedicated cluster.",
+        "description": "Create a dedicated cluster. To pin a Milvus version, supply `version`; use GET /v2/clusters/versions to find eligible versions for the target region.",
         "x-i18n": {
           "zh-CN": {
             "summary": "创建 Dedicated 集群",
-            "description": "本接口用于创建一个 Dedicated 集群。"
+            "description": "创建 Dedicated 集群。如需指定 Milvus 版本，请提供 `version`；可使用 GET /v2/clusters/versions 查询目标地域的可选版本。"
           },
           "ja-JP": {
             "summary": "Dedicated Cluster を作成します",
-            "description": "Dedicated Cluster を作成します。"
+            "description": "Dedicated クラスターを作成します。Milvus バージョンを指定する場合は `version` を指定してください。対象リージョンで選択可能なバージョンは GET /v2/clusters/versions で確認できます。"
           }
         },
         "tags": [
@@ -829,7 +834,7 @@
                   },
                   "plan": {
                     "type": "string",
-                    "description": "Subscription plan of the project to which the cluster belongs. Possible values are `Standard` and `Enterprise`.",
+                    "description": "Plan of the dedicated cluster. Possible values are `Standard`, `Enterprise`, and `BusinessCritical`. Defaults to the project plan when omitted.",
                     "enum": [
                       "Standard",
                       "Enterprise",
@@ -837,10 +842,10 @@
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群所在项目的订阅计划。当前仅支持 `Enterprise`。"
+                        "description": "Dedicated 集群的套餐。可选值为 `Standard`、`Enterprise` 和 `BusinessCritical`。省略时使用项目套餐。"
                       },
                       "ja-JP": {
-                        "description": "クラスターが属するプロジェクトのサブスクリプションプラン。指定可能な値は `Standard` および `Enterprise` です。"
+                        "description": "Dedicated クラスターのプラン。指定可能な値は `Standard`、`Enterprise`、`BusinessCritical` です。省略時はプロジェクトのプランが使用されます。"
                       }
                     }
                   },
@@ -851,39 +856,38 @@
                       "Capacity-optimized",
                       "Tiered-storage"
                     ],
-                    "description": "CU type of the cluster.<br/> This applies to dedicated clusters only. For free and serverless clusters, the value is empty.<br/>For possible values, you can refer to the drop-down below or find them when you create cluster on Zilliz Cloud console.",
+                    "description": "CU type of the cluster.<br/>For possible values, you can refer to the drop-down below or find them when you create cluster on Zilliz Cloud console.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群使用的 CU 类型。<br/>仅适用于 Dedicated 集群。对于 Free 和 Serverless 集群，该值为空。<br/>可能的值可以参考下拉选项，或在 Zilliz Cloud 控制台创建集群时查看。"
+                        "description": "集群的 CU 类型。<br/>可选值可参考下拉选项，或在 Zilliz Cloud 控制台创建集群时查看。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの CU タイプ。<br/> これは Dedicated Cluster にのみ適用されます。free および serverless クラスターでは、この値は空です。<br/>指定可能な値については、以下のドロップダウンを参照するか、Zilliz Cloud console でクラスターを作成する際に確認できます。"
+                        "description": "クラスターの CU タイプ。<br/>指定可能な値は、以下のドロップダウンを参照するか、Zilliz Cloud コンソールでクラスターを作成する際に確認できます。"
                       }
                     }
                   },
                   "cuSize": {
                     "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1024,
-                    "description": "CU size of the cluster.<br/>For free and serverless clusters, the value is always `0`.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment).",
+                    "description": "CU size of the cluster.<br/>For dedicated clusters in Standard plan, the value can be `1` to `32`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32.<br/>For dedicated clusters in Enterprise plan, the value can be `1` to `1,024`, and possible values can be 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024.<br/>For details on the increment rules for the CU size, refer to the `Deployment` section in [Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment). Specify either `cuSize` or `autoscaling.cu`, but not both.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "待创建集群使用的 CU 大小。<br/>对于 Free 和 Serverless 集群，该值始终为 `0`。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。"
+                        "description": "待创建集群使用的 CU 大小。<br/>对于 Standard 计划的 Dedicated 集群，该值取值范围为 `1` 到 `32`，可能的值为1、2、4、8、12、16、20、24、28、32。<br/>对于 Enterprise 计划的 Dedicated 集群，该值取值范围为 `1` 到 `1024`，可能的值为1、2、4、8、12、16、20、24、28、32、...、64、72、80、88、...、256、272、288、...、1024。<br/>关于 CU 大小的增量规则，请参阅 [详细计划对比](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) 中的 `Deployment` 部分。`cuSize` 与 `autoscaling.cu` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの CU サイズ。<br/>free および serverless クラスターでは、この値は常に `0` です。<br/>Standard プランの Dedicated Cluster では、この値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated Cluster では、この値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。"
+                        "description": "作成するクラスターの CU サイズ。<br/>Standard プランの Dedicated クラスターでは、値は `1` から `32` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32 です。<br/>Enterprise プランの Dedicated クラスターでは、値は `1` から `1,024` までで、指定可能な値は 1, 2, 4, 8, 12, 16, 20, 24, 28, 32,...,64, 72, 80, 88,...,256, 272, 288, ...,1024 です。<br/>CU サイズの増分ルールの詳細については、[Detailed Plan Comparison](https://docs.zilliz.com/docs/select-zilliz-cloud-service-plans#deployment) の `Deployment` セクションを参照してください。`cuSize` と `autoscaling.cu` のいずれか一方のみを指定してください。"
                       }
-                    }
+                    },
+                    "format": "int64"
                   },
                   "labels": {
                     "type": "object",
-                    "description": "Key-value labels for BYOC cluster identification.",
+                    "description": "Kubernetes labels applied to the cluster, used in BYOC scenarios.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "BYOC 集群标识键值对标签。"
+                        "description": "应用到集群的 Kubernetes 标签，用于 BYOC 场景。"
                       },
                       "ja-JP": {
-                        "description": "BYOC クラスターを識別するためのキーと値のラベル。"
+                        "description": "クラスターに適用される Kubernetes ラベル（BYOC シナリオで使用）。"
                       }
                     },
                     "additionalProperties": {
@@ -901,45 +905,56 @@
                   },
                   "bucketInfo": {
                     "type": "object",
-                    "description": "Custom bucket configuration for BYOC clusters.",
-                    "x-i18n": {
-                      "zh-CN": {
-                        "description": "BYOC 集群的自定义存储桶配置。"
-                      },
-                      "ja-JP": {
-                        "description": "BYOC クラスター用のカスタムバケット設定。"
-                      }
-                    },
+                    "description": "Custom bucket configuration.",
                     "properties": {
                       "bucketName": {
                         "type": "string",
-                        "description": "The name of the custom storage bucket.",
+                        "description": "Name of the bucket. Required. For Azure, use containerName/storageAccountName without angle brackets.",
+                        "example": "xasdwx",
                         "x-i18n": {
+                          "zh-CN": {
+                            "description": "存储桶名称，必填。Azure 使用 containerName/storageAccountName，不带尖括号。"
+                          },
                           "ja-JP": {
-                            "description": "カスタムストレージバケットの名前。"
+                            "description": "バケットの名前。必須。Azure の場合、containerName/storageAccountName を山括弧なしで使用してください。"
                           }
                         }
                       },
                       "prefix": {
                         "type": "string",
-                        "description": "The prefix path within the bucket.",
+                        "description": "Custom prefix inside the bucket. At most 256 characters.",
+                        "example": "xxxxx",
                         "x-i18n": {
+                          "zh-CN": {
+                            "description": "存储桶内的自定义前缀，最长 256 个字符。"
+                          },
                           "ja-JP": {
-                            "description": "バケット内のプレフィックスパス。"
+                            "description": "バケット内のカスタムプレフィックス。最大 256 文字。"
                           }
                         }
+                      }
+                    },
+                    "required": [
+                      "bucketName"
+                    ],
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "自定义存储桶配置。"
+                      },
+                      "ja-JP": {
+                        "description": "カスタムバケット設定。"
                       }
                     }
                   },
                   "keyIdentifier": {
                     "type": "string",
-                    "description": "The key identifier for encryption in BYOC clusters.",
+                    "description": "Identifier of the customer-managed encryption key (CMEK) used by the cluster.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "BYOC 集群加密的密钥标识符。"
+                        "description": "集群使用的客户托管加密密钥（CMEK）标识符。"
                       },
                       "ja-JP": {
-                        "description": "BYOC クラスターでの暗号化に使用するキー識別子。"
+                        "description": "クラスターで使用されるカスタマー管理暗号化キー（CMEK）の識別子。"
                       }
                     }
                   },
@@ -1187,21 +1202,71 @@
                         "description": "クラスタのレプリカ数。デフォルトは 1 です。"
                       }
                     }
+                  },
+                  "version": {
+                    "type": "object",
+                    "description": "Version selection for a new empty dedicated cluster. ORIGIN is not supported. When supplied, `regionId` is required. Omit it to use the existing default selection.",
+                    "properties": {
+                      "milvusVersion": {
+                        "type": "string",
+                        "description": "Milvus version family with x as the patch placeholder.",
+                        "example": "2.6.x",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.x$",
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Milvus 版本系列，使用 x 作为补丁版本占位符。"
+                          },
+                          "ja-JP": {
+                            "description": "x をパッチのプレースホルダーとする Milvus バージョンファミリー。"
+                          }
+                        }
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Release stage. Selects the latest eligible patch in this major version and channel; PUBLIC_PREVIEW must be selected explicitly and never falls back to GA.",
+                        "enum": [
+                          "GA",
+                          "PUBLIC_PREVIEW"
+                        ],
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "发布阶段，选择大版本和通道内最新可用版本；PUBLIC_PREVIEW 必须显式选择，不会回退至 GA。"
+                          },
+                          "ja-JP": {
+                            "description": "リリースステージ。このメジャーバージョンとチャネル内で最新の適合するパッチを選択します。PUBLIC_PREVIEW は明示的に選択する必要があり、GA にフォールバックすることはありません。"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "channel",
+                      "milvusVersion"
+                    ],
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "新建空 Dedicated 集群的版本选择，不支持 ORIGIN。指定该字段时必须同时提供 `regionId`；省略时使用现有的默认版本选择。"
+                      },
+                      "ja-JP": {
+                        "description": "新規の空の専用クラスター向けのバージョン選択。ORIGIN はサポートされません。指定する場合は `regionId` が必須です。省略した場合は既存のデフォルト選択が使用されます。"
+                      }
+                    },
+                    "x-include-target": [
+                      "zilliz"
+                    ]
                   }
                 },
                 "required": [
                   "clusterName",
                   "projectId",
-                  "cuSize",
                   "cuType"
                 ],
-                "description": "Request body for creating a Dedicated Cluster. Requires `clusterName`, `projectId`, `regionId`, `cuSize`, and `cuType`.",
+                "description": "Request body for creating a Dedicated Cluster. `clusterName`, `projectId`, and `cuType` are required. Supply either `cuSize` or `autoscaling.cu`; `regionId` is required for non-BYOC creation.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "用于创建 Dedicated Cluster 的请求体。需要 `clusterName`、`projectId`、`regionId`、`cuSize` 和 `cuType`。"
+                    "description": "用于创建 Dedicated Cluster 的请求体。`clusterName`、`projectId` 和 `cuType` 为必填项；`cuSize` 与 `autoscaling.cu` 二选一；非 BYOC 创建需要 `regionId`。"
                   },
                   "ja-JP": {
-                    "description": "Dedicated Cluster を作成するためのリクエストボディです。`clusterName`、`projectId`、`regionId`、`cuSize`、`cuType` が必要です。"
+                    "description": "Dedicated Cluster を作成するためのリクエストボディです。`clusterName`、`projectId`、`cuType` は必須です。`cuSize` または `autoscaling.cu` のいずれかを指定し、BYOC 以外の作成では `regionId` が必要です。"
                   }
                 }
               },
@@ -2285,6 +2350,15 @@
                             "cuType": {
                               "type": "string",
                               "description": "Type of the cluster. <br/>This applies to dedicated clusters only. For free and serverless clusters, the value is empty.",
+                              "enum": [
+                                "Performance-optimized",
+                                "Capacity-optimized",
+                                "Cost-optimized",
+                                "Tiered-storage",
+                                "Free",
+                                "Serverless",
+                                ""
+                              ],
                               "x-i18n": {
                                 "zh-CN": {
                                   "description": "当前集群的类型。<br/>仅适用于 Dedicated 集群。对于 Free 和 Serverless 集群，该值为空。"
@@ -2292,11 +2366,7 @@
                                 "ja-JP": {
                                   "description": "クラスターのタイプ。<br/>これは専用クラスターにのみ適用されます。Free および serverless クラスターでは、この値は空です。"
                                 }
-                              },
-                              "enum": [
-                                "Performance-optimized",
-                                "Capacity-optimized"
-                              ]
+                              }
                             },
                             "plan": {
                               "type": "string",
@@ -2319,6 +2389,51 @@
                             },
                             "status": {
                               "type": "string",
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "CREATING",
+                                    "RUNNING",
+                                    "DELETING",
+                                    "DELETED",
+                                    "STOPPING",
+                                    "RESUMING",
+                                    "MODIFYING",
+                                    "ABNORMAL",
+                                    "FREEZING",
+                                    "FROZEN",
+                                    "UNFREEZING",
+                                    "RESTORE_BACKUP",
+                                    "MIGRATING",
+                                    "RESIZING",
+                                    "UPGRADING",
+                                    "WAITING_OPERATION",
+                                    "SET_PRIVATE_LINK"
+                                  ],
+                                  "description": "Current lifecycle status of the cluster. Possible values are `CREATING`, `RUNNING`, `DELETING`, `DELETED`, `STOPPING`, `RESUMING`, `MODIFYING`, `ABNORMAL`, `FREEZING`, `FROZEN`, `UNFREEZING`, `RESTORE_BACKUP`, `MIGRATING`, `RESIZING`, `UPGRADING`, `WAITING_OPERATION`, and `SET_PRIVATE_LINK`.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "集群的当前生命周期状态。可能的值包括 `CREATING`、`RUNNING`、`DELETING`、`DELETED`、`STOPPING`、`RESUMING`、`MODIFYING`、`ABNORMAL`、`FREEZING`、`FROZEN`、`UNFREEZING`、`RESTORE_BACKUP`、`MIGRATING`、`RESIZING`、`UPGRADING`、`WAITING_OPERATION` 和 `SET_PRIVATE_LINK`。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラスタの現在のライフサイクルステータス。指定可能な値は `CREATING`、`RUNNING`、`DELETING`、`DELETED`、`STOPPING`、`RESUMING`、`MODIFYING`、`ABNORMAL`、`FREEZING`、`FROZEN`、`UNFREEZING`、`RESTORE_BACKUP`、`MIGRATING`、`RESIZING`、`UPGRADING`、`WAITING_OPERATION`、`SET_PRIVATE_LINK` です。"
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "string",
+                                  "description": "A string value representing the status of the cluster.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "表示集群状态的字符串值。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラスタのステータスを表す文字列値。"
+                                    }
+                                  }
+                                }
+                              ],
                               "description": "Current status of the cluster.",
                               "x-i18n": {
                                 "zh-CN": {
@@ -2327,26 +2442,21 @@
                                 "ja-JP": {
                                   "description": "クラスターの現在のステータス。"
                                 }
-                              },
-                              "enum": [
-                                "CREATING",
-                                "RUNNING",
-                                "DELETING",
-                                "DELETED",
-                                "STOPPING",
-                                "RESUMING",
-                                "MODIFYING",
-                                "ABNORMAL",
-                                "FREEZING",
-                                "FROZEN",
-                                "UNFREEZED",
-                                "RESTORE_BACKUP",
-                                "MIGRATING",
-                                "RESIZING",
-                                "UPGRADING",
-                                "WRITING_OPERATION",
-                                "SET_PRIVATE_LINK"
-                              ]
+                              }
+                            },
+                            "milvusVersion": {
+                              "type": "string",
+                              "description": "Milvus version family of the running cluster. Omitted when the version is unavailable.",
+                              "example": "2.6.x",
+                              "pattern": "^[0-9]+\\.[0-9]+\\.x$",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集群当前运行的 Milvus 版本系列。版本不可用时不返回。"
+                                },
+                                "ja-JP": {
+                                  "description": "実行中のクラスタの Milvus バージョンファミリー。バージョンが利用できない場合は省略されます。"
+                                }
+                              }
                             },
                             "connectAddress": {
                               "type": "string",
@@ -2834,6 +2944,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Enterprise",
                         "status": "RUNNING",
+                        "milvusVersion": "3.0.x",
                         "connectAddress": "https://in01-108240180a4faf8.aws-us-west-2.vectordb.zillizcloud.com:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -2952,6 +3063,7 @@
                         "cuType": "Performance-optimized",
                         "plan": "Standard",
                         "status": "RUNNING",
+                        "milvusVersion": "3.0.x",
                         "connectAddress": "https://in01-108240180a4faf8.ali-cn-hangzhou.vectordb.zilliz.com.cn:19539",
                         "privateLinkAddress": "",
                         "createTime": "2024-06-30T16:34:09Z",
@@ -3147,15 +3259,15 @@
                   },
                   "description": {
                     "type": "string",
-                    "description": "The new description of the cluster. The value can be an empty string.",
+                    "description": "The new description of the cluster. The value can be an empty string. At most 255 characters.",
                     "maxLength": 255,
                     "minLength": 0,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群的新描述。值可以为空字符串。"
+                        "description": "集群的新描述。值可以为空字符串，最多 255 个字符。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの新しい説明。値は空文字列でもかまいません。"
+                        "description": "クラスターの新しい説明。値は空文字列でもかまいません。最大 255 文字です。"
                       }
                     }
                   },
@@ -3704,7 +3816,7 @@
                   },
                   "autoscaling": {
                     "type": "object",
-                    "description": "Auto-scaling configuration for the cluster. This parameter and `cuSize` or `replica` are mutually exclusive; you can specify only one of them.",
+                    "description": "Auto-scaling configuration for the cluster. This parameter and `cuSize` or `replica` are mutually exclusive; you can specify only one of them. Only the supplied dimensions are updated and omitted dimensions are preserved; an empty `cu` or `replica` object clears that dimension.",
                     "properties": {
                       "cu": {
                         "type": "object",
@@ -3929,10 +4041,10 @@
                     },
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "集群的自动扩缩容配置。此参数与 `cuSize` 或 `replica` 互斥；您只能指定其中一个。"
+                        "description": "集群的自动扩缩容配置。该参数与 `cuSize` 或 `replica` 互斥，只能指定其中一个。仅更新传入的维度，省略的维度保持不变；传入空的 `cu` 或 `replica` 对象会清除该维度。"
                       },
                       "ja-JP": {
-                        "description": "クラスターの Auto-scaling 設定。このパラメーターと `cuSize` または `replica` は相互排他的であり、指定できるのはどちらか一方のみです。"
+                        "description": "クラスターのオートスケーリング設定。このパラメータは `cuSize` または `replica` と同時に指定できません。指定したディメンションのみが更新され、省略したディメンションは維持されます。空の `cu` または `replica` オブジェクトを指定すると、そのディメンションがクリアされます。"
                       }
                     }
                   }
@@ -4224,15 +4336,15 @@
                   "replica": {
                     "type": "integer",
                     "format": "int64",
-                    "description": "Number of replicas for this cluster after the modification.",
+                    "description": "Number of replicas for this cluster after the modification. Specify either `replica` or `autoscaling.replica`.",
                     "maximum": 8,
                     "minimum": 1,
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "修改后的集群副本数量。"
+                        "description": "修改后的集群副本数量。`replica` 与 `autoscaling.replica` 只能指定其中一个。"
                       },
                       "ja-JP": {
-                        "description": "変更後のこのクラスタのレプリカ数。"
+                        "description": "変更後のこのクラスタのレプリカ数。`replica` と `autoscaling.replica` のいずれか一方のみを指定してください。"
                       }
                     }
                   },
@@ -4360,9 +4472,6 @@
                     }
                   }
                 },
-                "required": [
-                  "replica"
-                ],
                 "description": "The request body for modifying the replica of the specified Cluster. The `replica` property is required.",
                 "x-i18n": {
                   "zh-CN": {
@@ -5030,6 +5139,1351 @@
           }
         },
         "security": []
+      }
+    },
+    "/v2/clusters/{CLUSTER_ID}/labels": {
+      "get": {
+        "summary": "Get Cluster Labels",
+        "description": "Get all key-value labels attached to a dedicated cluster.",
+        "tags": [
+          "Cluster Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "ID of the target dedicated cluster.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "ターゲットの専用クラスターの ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a successful result or an error message.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "The labels of the cluster.",
+                          "properties": {
+                            "labels": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "description": "Labels attached to the cluster as key-value pairs.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "集群的标签键值对。"
+                                },
+                                "ja-JP": {
+                                  "description": "キーと値のペアとしてクラスターに付与されたラベル。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "集群的标签。"
+                            },
+                            "ja-JP": {
+                              "description": "クラスターのラベル。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "获取集群标签",
+            "description": "查询指定 Dedicated 集群的键值对标签。"
+          },
+          "ja-JP": {
+            "summary": "クラスターラベルの取得",
+            "description": "専用クラスターに付与されたすべてのキーと値のラベルを取得します。"
+          }
+        }
+      },
+      "put": {
+        "summary": "Replace Cluster Labels",
+        "description": "Replace all key-value labels attached to a dedicated cluster.",
+        "tags": [
+          "Cluster Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "ID of the target dedicated cluster.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "ターゲットの専用クラスターの ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a successful result or an error message.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "The ID of the affected cluster and the prompt message.",
+                          "properties": {
+                            "clusterId": {
+                              "type": "string",
+                              "description": "ID of the cluster the action applies to.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作目标集群的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作の対象となるクラスターの ID。"
+                                }
+                              }
+                            },
+                            "prompt": {
+                              "type": "string",
+                              "description": "Prompt message returned for the action.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作返回的提示信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作に対して返されるプロンプトメッセージ。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "替换集群标签",
+            "description": "全量替换指定 Dedicated 集群的键值对标签。"
+          },
+          "ja-JP": {
+            "summary": "クラスターラベルの置き換え",
+            "description": "専用クラスターに付与されたすべてのキーと値のラベルを置き換えます。"
+          }
+        },
+        "requestBody": {
+          "description": "Complete replacement set of cluster labels.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request payload for replacing the labels of a cluster.",
+                "properties": {
+                  "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Complete replacement set of cluster labels.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "集群标签的完整替换集合。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターのラベルの完全な置き換えセット。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "替换集群标签的请求负载。"
+                  },
+                  "ja-JP": {
+                    "description": "クラスターのラベルを置き換えるためのリクエストペイロード。"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "集群标签的完整替换集合。"
+            },
+            "ja-JP": {
+              "description": "クラスターのラベルの完全な置き換えセット。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/clusters/{CLUSTER_ID}/modifyProperties": {
+      "post": {
+        "summary": "Modify Cluster Properties",
+        "description": "Update the name or description of a dedicated cluster in the current project.",
+        "tags": [
+          "Cluster Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "The ID of the dedicated cluster to modify.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "変更対象の専用クラスターの ID。"
+              }
+            }
+          },
+          {
+            "name": "Accept",
+            "in": "header",
+            "description": "Use `application/json`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "使用 `application/json`。"
+              },
+              "ja-JP": {
+                "description": "`application/json` を使用します。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a successful result or an error message.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "The ID of the affected cluster and the prompt message.",
+                          "properties": {
+                            "clusterId": {
+                              "type": "string",
+                              "description": "ID of the cluster the action applies to.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作目标集群的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作の対象となるクラスターの ID。"
+                                }
+                              }
+                            },
+                            "prompt": {
+                              "type": "string",
+                              "description": "Prompt message returned for the action.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作返回的提示信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作に対して返されるプロンプトメッセージ。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "修改集群属性",
+            "description": "修改当前项目中 Dedicated 集群的名称或描述。"
+          },
+          "ja-JP": {
+            "summary": "クラスタープロパティの変更",
+            "description": "現在のプロジェクト内の専用クラスターの名前または説明を更新します。"
+          }
+        },
+        "requestBody": {
+          "description": "Updated cluster name or description.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request payload for updating a cluster.",
+                "properties": {
+                  "clusterName": {
+                    "type": "string",
+                    "description": "New name of the cluster.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "集群的新名称。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの新しい名前。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "New description of the cluster. At most 255 characters.",
+                    "maxLength": 255,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "集群的新描述，最长 255 个字符。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの新しい説明。最大 255 文字。"
+                      }
+                    }
+                  },
+                  "publicAddressEnabled": {
+                    "type": "boolean",
+                    "description": "Whether the cluster's public address is enabled; null leaves it unchanged and the flag only applies to dedicated (non-BYOC) clusters.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "是否启用集群的公网地址；为 null 时表示保持不变，仅适用于 Dedicated（非 BYOC）集群。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの公開アドレスが有効かどうか。null は変更なしを意味し、このフラグは専用（BYOC 以外）クラスターにのみ適用されます。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "更新集群的请求负载。"
+                  },
+                  "ja-JP": {
+                    "description": "クラスターを更新するためのリクエストペイロード。"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "要更新的集群名称或描述。"
+            },
+            "ja-JP": {
+              "description": "更新するクラスター名または説明。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/clusters/onDemandClusters/{CLUSTER_ID}/modifyProperties": {
+      "post": {
+        "summary": "Update On-Demand Cluster Info",
+        "description": "Update the name or description of an on-demand cluster in the current project.",
+        "tags": [
+          "Cluster Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "The ID of the on-demand cluster to update.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "当前操作的目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "更新対象のオンデマンドクラスターの ID。"
+              }
+            }
+          },
+          {
+            "name": "OrgId",
+            "in": "header",
+            "description": "The organization ID of the cluster.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "org-xxxxxxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "集群所属的组织 ID。"
+              },
+              "ja-JP": {
+                "description": "クラスターの組織 ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns a successful result or an error message.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "The ID of the affected cluster and the prompt message.",
+                          "properties": {
+                            "clusterId": {
+                              "type": "string",
+                              "description": "ID of the cluster the action applies to.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作目标集群的 ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作の対象となるクラスターの ID。"
+                                }
+                              }
+                            },
+                            "prompt": {
+                              "type": "string",
+                              "description": "Prompt message returned for the action.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "操作返回的提示信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "この操作に対して返されるプロンプトメッセージ。"
+                                }
+                              }
+                            }
+                          },
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "受影响集群的 ID 和提示消息。"
+                            },
+                            "ja-JP": {
+                              "description": "対象クラスターの ID とプロンプトメッセージ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "更新按需集群信息",
+            "description": "更新当前项目中一个按需集群的名称或描述。"
+          },
+          "ja-JP": {
+            "summary": "オンデマンドクラスター情報の更新",
+            "description": "現在のプロジェクト内のオンデマンドクラスターの名前または説明を更新します。"
+          }
+        },
+        "requestBody": {
+          "description": "The details of the on-demand cluster to update, such as the cluster name or description.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request payload for updating a cluster.",
+                "properties": {
+                  "clusterName": {
+                    "type": "string",
+                    "description": "New name of the cluster.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "集群的新名称。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの新しい名前。"
+                      }
+                    }
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "New description of the cluster. At most 255 characters.",
+                    "maxLength": 255,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "集群的新描述，最长 255 个字符。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの新しい説明。最大 255 文字。"
+                      }
+                    }
+                  },
+                  "publicAddressEnabled": {
+                    "type": "boolean",
+                    "description": "Whether the cluster's public address is enabled; null leaves it unchanged and the flag only applies to dedicated (non-BYOC) clusters.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "是否启用集群的公网地址；为 null 时表示保持不变，仅适用于 Dedicated（非 BYOC）集群。"
+                      },
+                      "ja-JP": {
+                        "description": "クラスターの公開アドレスが有効かどうか。null は変更なしを意味し、このフラグは専用（BYOC 以外）クラスターにのみ適用されます。"
+                      }
+                    }
+                  }
+                },
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "更新集群的请求负载。"
+                  },
+                  "ja-JP": {
+                    "description": "クラスターを更新するためのリクエストペイロード。"
+                  }
+                }
+              },
+              "examples": {
+                "1": {
+                  "summary": "Name and description",
+                  "value": {
+                    "clusterName": "New Cluster Name",
+                    "description": "This is the new description of the cluster."
+                  }
+                },
+                "2": {
+                  "summary": "Name only",
+                  "value": {
+                    "clusterName": "New Cluster Name"
+                  }
+                },
+                "3": {
+                  "summary": "Description only",
+                  "value": {
+                    "description": ""
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "要更新的按需集群的详细信息，例如集群名称或描述。"
+            },
+            "ja-JP": {
+              "description": "更新するオンデマンドクラスターの詳細（クラスター名や説明など）。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/clusters/versions": {
+      "get": {
+        "summary": "List Cluster Version Options",
+        "description": "Lists eligible Milvus major versions and channels for the authenticated organization.\n\n**Query modes.** For new dedicated clusters, supply `regionId` and omit `backupId`. For restore, supply `backupId` to resolve the source cluster and region. An optional `regionId` filters the result and returns an empty list if it differs from the source region.\n\n**Result shape.** Each request queries a single region and returns at most one region group, with at most one option per channel. For regular backups, each version series has at most one compatible option, in priority order: GA, Public Preview, then Origin. For cold backups, only Origin can be returned.\n\n**Notes.** No `projectId` is required. An unavailable or inaccessible backup returns an error, never creation options. Options are revalidated on submission; this query does not reserve a patch version. A successful empty list means there are no eligible versions, and list order implies no default.",
+        "tags": [
+          "Cluster Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "regionId",
+            "in": "query",
+            "description": "Required when backupId is omitted. Optional source region filter for restore. Blank values are invalid.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "gcp-us-west1",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "不传 backupId 时必填。恢复时可用于筛选源地域。不允许传入空白值。"
+              },
+              "ja-JP": {
+                "description": "backupId 省略時は必須。リストア時のソースリージョンフィルター（オプション）。空白値は無効です。"
+              }
+            }
+          },
+          {
+            "name": "backupId",
+            "in": "query",
+            "description": "Backup ID used to resolve the source region for restore. Omit for creation. Blank values are invalid.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "backup-example",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "恢复时用于定位源地域的备份 ID。新建时省略，不允许传入空白值。"
+              },
+              "ja-JP": {
+                "description": "リストア時にソースリージョンを解決するためのバックアップ ID。新規作成時は省略。空白値は無効です。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eligible version options grouped by target region, with at most one group. Patch versions and supported_features are not exposed.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "リージョングループごとの選択可能なバージョンオプションを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "enum": [
+                            0
+                          ],
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "description": "A major version and selection channel. Exact patch versions are resolved internally.",
+                            "properties": {
+                              "regionId": {
+                                "type": "string",
+                                "description": "The ID of the region whose version options are listed.",
+                                "example": "gcp-us-west1",
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "列出版本选项的地域 ID。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "バージョンオプションを一覧表示したリージョンの ID。"
+                                  }
+                                }
+                              },
+                              "versions": {
+                                "type": "array",
+                                "description": "The eligible Milvus version options in the region.",
+                                "items": {
+                                  "type": "object",
+                                  "description": "An eligible version option scoped to the target region and authenticated organization. Does not expose patch versions or Console-only feature flags.",
+                                  "properties": {
+                                    "milvusVersion": {
+                                      "type": "string",
+                                      "description": "Milvus version family with x as the patch placeholder.",
+                                      "example": "2.6.x",
+                                      "pattern": "^[0-9]+\\.[0-9]+\\.x$",
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "Milvus 版本系列，使用 x 作为补丁版本占位符。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "x をパッチのプレースホルダーとする Milvus バージョンファミリー。"
+                                        }
+                                      }
+                                    },
+                                    "channel": {
+                                      "type": "string",
+                                      "description": "GA and PUBLIC_PREVIEW select the latest eligible patch in the major version and channel. ORIGIN restores the exact version recorded in the backup; its major version must match the backup. ORIGIN is available only for restore, subject to backup compatibility and the original-version restore window.",
+                                      "enum": [
+                                        "GA",
+                                        "PUBLIC_PREVIEW",
+                                        "ORIGIN"
+                                      ],
+                                      "x-i18n": {
+                                        "zh-CN": {
+                                          "description": "GA 和 PUBLIC_PREVIEW 选择大版本和通道内最新可用版本；ORIGIN 精确恢复备份记录的原版本，大版本须与备份一致，且受备份兼容性和原版本恢复窗口限制。"
+                                        },
+                                        "ja-JP": {
+                                          "description": "GA と PUBLIC_PREVIEW は、メジャーバージョンとチャネル内で利用可能な最新の適合パッチを選択します。ORIGIN はバックアップに記録された正確なバージョンを復元します。そのメジャーバージョンはバックアップと一致している必要があり、ORIGIN は復元でのみ利用可能で、バックアップの互換性と元バージョン復元ウィンドウの制約を受けます。"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "channel",
+                                    "milvusVersion"
+                                  ],
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "目标地域和当前认证组织可用的版本选项，不暴露补丁版本或 Console 专用特性字段。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "対象リージョンと認証済み組織にスコープされた適格なバージョンオプション。パッチバージョンや Console 専用の機能フラグは公開しません。"
+                                    }
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "该地域下可用的 Milvus 版本选项。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "このリージョンで利用可能な Milvus バージョンオプション。"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "regionId",
+                              "versions"
+                            ],
+                            "x-i18n": {
+                              "zh-CN": {
+                                "description": "大版本和选择通道，完整补丁版本由服务端解析。"
+                              },
+                              "ja-JP": {
+                                "description": "メジャーバージョンと選択チャネル。正確なパッチバージョンはサーバー側で解決されます。"
+                              }
+                            }
+                          },
+                          "description": "The eligible Milvus version options, grouped by region.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "符合条件的 Milvus 版本选项，按地域分组。"
+                            },
+                            "ja-JP": {
+                              "description": "対象の Milvus バージョンオプション（リージョン別）。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ]
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "New cluster (regionId)",
+                    "value": {
+                      "code": 0,
+                      "data": [
+                        {
+                          "regionId": "gcp-us-west1",
+                          "versions": [
+                            {
+                              "milvusVersion": "2.6.x",
+                              "channel": "GA"
+                            },
+                            {
+                              "milvusVersion": "3.0.x",
+                              "channel": "PUBLIC_PREVIEW"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "2": {
+                    "summary": "Restore (backupId)",
+                    "value": {
+                      "code": 0,
+                      "data": [
+                        {
+                          "regionId": "gcp-us-west1",
+                          "versions": [
+                            {
+                              "milvusVersion": "2.6.x",
+                              "channel": "GA"
+                            },
+                            {
+                              "milvusVersion": "2.5.x",
+                              "channel": "ORIGIN"
+                            },
+                            {
+                              "milvusVersion": "3.0.x",
+                              "channel": "PUBLIC_PREVIEW"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "3": {
+                    "summary": "Restore region mismatch (empty)",
+                    "value": {
+                      "code": 0,
+                      "data": []
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查询可选集群版本",
+            "description": "按当前认证组织查询可选的 Milvus 大版本与通道。\n\n**查询方式。** 新建集群时必传 `regionId` 并省略 `backupId`；恢复时传入 `backupId`，由服务端定位源集群与源地域。可用 `regionId` 筛选，与源地域不同时返回空列表。\n\n**结果形态。** 每次请求仅查询一个地域，结果最多返回一组，每个通道最多一个候选。普通备份每个版本系列最多返回一项，优先选择 GA、Public Preview，再选择 Origin；冷备只提供 Origin。\n\n**备注。** 不要求 `projectId`。备份不存在或无权限时返回错误，不回退为新建候选。提交时重新校验可用性；空列表表示无可用版本，排序不代表默认选择。"
+          },
+          "ja-JP": {
+            "summary": "選択可能なクラスターバージョンの取得",
+            "description": "認証された組織に対して選択可能な Milvus メジャーバージョンとチャネルを一覧表示します。\n\n**クエリ方法。** 新規専用クラスターの場合は `regionId` を指定し `backupId` は省略します。リストアの場合は `backupId` を指定してソースクラスターとリージョンを解決します。オプションの `regionId` で結果をフィルタリングでき、ソースリージョンと異なる場合は空のリストを返します。\n\n**結果の形式。** リクエストごとに 1 つのリージョンのみを照会し、最大 1 つのリージョングループ、チャネルごとに最大 1 つのオプションを返します。通常のバックアップでは各バージョンシリーズに最大 1 つの互換オプションがあり、優先順位は GA、Public Preview、Origin の順です。コールドバックアップでは Origin のみ返されます。\n\n**備考。** `projectId` は不要です。利用不可能またはアクセス不可のバックアップはエラーを返し、作成用オプションは返しません。オプションは送信時に再検証されます。空のリストは選択可能なバージョンがないことを意味し、並び順はデフォルトを示しません。"
+          }
+        },
+        "x-request-examples": [
+          {
+            "summary": "New cluster (regionId)",
+            "query": "regionId=${REGION_ID}",
+            "exports": {
+              "REGION_ID": "gcp-us-west1"
+            }
+          },
+          {
+            "summary": "Restore (backupId)",
+            "query": "backupId=${BACKUP_ID}",
+            "exports": {
+              "BACKUP_ID": "backup0_xxxxxxxxxxxxxxx"
+            }
+          }
+        ]
       }
     }
   },

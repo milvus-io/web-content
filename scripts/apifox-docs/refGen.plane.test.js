@@ -39,11 +39,11 @@ assert.equal(explicit.getPlane('collection-operations-v2', 'zilliz'), 'control-p
 const listCloudRoleParameters = cloudAccessControlSpec.paths['/v2/roles'].get.parameters
 assert.equal(
   listCloudRoleParameters.find(parameter => parameter.name === 'roleType')?.description,
-  'The role scope to filter by.',
+  'The role scope to filter by: `org` or `project`.'
 )
 assert.equal(
   listCloudRoleParameters.find(parameter => parameter.name === 'projectId').description,
-  'The project ID used to filter roles.',
+  'The project ID used to filter roles. Required when `roleType` is `project`.',
 )
 
 console.log('REST reference plane tests passed')

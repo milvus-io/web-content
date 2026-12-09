@@ -380,7 +380,7 @@
                 "properties": {
                   "dbName": {
                     "type": "string",
-                    "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                    "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                     "x-i18n": {
                       "zh-CN": {
                         "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -667,7 +667,7 @@
                 "properties": {
                   "dbName": {
                     "type": "string",
-                    "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                    "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                     "x-i18n": {
                       "zh-CN": {
                         "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -969,7 +969,7 @@
                 "properties": {
                   "dbName": {
                     "type": "string",
-                    "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                    "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                     "x-i18n": {
                       "zh-CN": {
                         "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"
@@ -1879,7 +1879,7 @@
                 "properties": {
                   "dbName": {
                     "type": "string",
-                    "description": "The name of the database that to which the collection belongs .\nSetting this to a non-existing database results in an error.",
+                    "description": "The name of the database to which the collection belongs.\nSetting this to a non-existing database results in an error.",
                     "x-i18n": {
                       "zh-CN": {
                         "description": "Collection 所属的数据库名称。设置为不存在的数据库将导致错误。"

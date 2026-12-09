@@ -288,14 +288,14 @@ function testChineseSidebarInventoryExceptionsAreExplicit() {
   const titles = readJson(path.join(__dirname, 'meta', 'titles.json'))
   assert.deepEqual(
     {
-      '创建按需集群': titles['创建按需集群'],
-      '查看按需集群列表': titles['查看按需集群列表'],
-      '删除按需集群': titles['删除按需集群'],
+      '创建湖检索型集群': titles['创建湖检索型集群'],
+      '查看湖检索型集群列表': titles['查看湖检索型集群列表'],
+      '删除湖检索型集群': titles['删除湖检索型集群'],
     },
     {
-      '创建按需集群': 'create-on-demand-cluster',
-      '查看按需集群列表': 'list-on-demand-clusters',
-      '删除按需集群': 'delete-on-demand-cluster',
+      '创建湖检索型集群': 'create-lake-search-cluster',
+      '查看湖检索型集群列表': 'list-lake-search-clusters',
+      '删除湖检索型集群': 'delete-lake-search-cluster',
     },
   )
 
@@ -413,7 +413,7 @@ function testMalformedI18nIsRejectedWithJsonPath() {
 
 function testAllRestSegmentsUseCanonicalI18nShape() {
   const segmentFiles = fs.readdirSync(OPENAPI_DIR).filter(name => name.endsWith('.json')).sort()
-  assert.equal(segmentFiles.length, 38)
+  assert.equal(segmentFiles.length, 40)
   for (const fileName of segmentFiles) {
     const spec = readJson(path.join(OPENAPI_DIR, fileName))
     assert.doesNotThrow(() => new RefGen({

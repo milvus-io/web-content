@@ -63,7 +63,7 @@
             "name": "projectId",
             "in": "query",
             "description": "The ID of the project to which the alert rules belong.",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
@@ -774,13 +774,13 @@
                   },
                   "ruleName": {
                     "type": "string",
-                    "description": "The name of the alert rule.",
+                    "description": "The name of the alert rule. Defaults to the metric display name when omitted.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "告警规则名称。"
+                        "description": "告警规则名称。省略时默认使用指标显示名称。"
                       },
                       "ja-JP": {
-                        "description": "アラートルールの名前。"
+                        "description": "アラートルールの名前。省略した場合はメトリクスの表示名が使用されます。"
                       }
                     }
                   },
@@ -984,20 +984,19 @@
                   "repeatIntervalSeconds": {
                     "type": "integer",
                     "format": "int32",
-                    "description": "The interval in seconds between repeated alert notifications.",
+                    "description": "The minimum interval in seconds between repeated alert notifications.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "重复告警通知的间隔时间（秒）。"
+                        "description": "重复告警通知之间的最小间隔时间（秒）。"
                       },
                       "ja-JP": {
-                        "description": "アラート通知を繰り返し送信する間隔（秒）。"
+                        "description": "繰り返し送信されるアラート通知の最小間隔（秒）。"
                       }
                     }
                   }
                 },
                 "required": [
                   "projectId",
-                  "ruleName",
                   "level",
                   "metricName",
                   "enabled",
@@ -1097,13 +1096,13 @@
                     }
                   ]
                 },
-                "description": "Request body for creating an alert rule, containing `projectId`, `ruleName`, `level`, `metricName`, `enabled`, `sendResolved`, and `actions` as required fields.",
+                "description": "Request body for creating an alert rule. `projectId`, `level`, `metricName`, `enabled`, `sendResolved`, `comparisonMethod`, and `actions` are required; `ruleName` defaults to the metric display name when omitted.",
                 "x-i18n": {
                   "zh-CN": {
-                    "description": "创建告警规则的请求体，`projectId`、`ruleName`、`level`、`metricName`、`enabled`、`sendResolved` 和 `actions` 为必需字段。"
+                    "description": "创建告警规则的请求体。`projectId`、`level`、`metricName`、`enabled`、`sendResolved`、`comparisonMethod` 和 `actions` 为必填项；省略 `ruleName` 时默认使用指标显示名称。"
                   },
                   "ja-JP": {
-                    "description": "アラートルールを作成するためのリクエストボディで、`projectId`、`ruleName`、`level`、`metricName`、`enabled`、`sendResolved`、`actions` が必須フィールドです。"
+                    "description": "アラートルールを作成するためのリクエストボディです。`projectId`、`level`、`metricName`、`enabled`、`sendResolved`、`comparisonMethod`、`actions` は必須で、`ruleName` を省略するとメトリックの表示名が既定値になります。"
                   }
                 }
               },
@@ -1789,13 +1788,13 @@
                 "properties": {
                   "ruleName": {
                     "type": "string",
-                    "description": "The name of the alert rule.",
+                    "description": "The name of the alert rule. Defaults to the metric display name when omitted.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "告警规则名称。"
+                        "description": "告警规则名称。省略时默认使用指标显示名称。"
                       },
                       "ja-JP": {
-                        "description": "アラートルールの名前。"
+                        "description": "アラートルールの名前。省略した場合はメトリクスの表示名が使用されます。"
                       }
                     }
                   },
@@ -1984,28 +1983,16 @@
                       }
                     }
                   },
-                  "metricUnit": {
-                    "type": "string",
-                    "description": "The unit of the metric (e.g., \"bytes\", \"percent\").",
-                    "x-i18n": {
-                      "zh-CN": {
-                        "description": "指标单位（如 \"bytes\"、\"percent\"）。"
-                      },
-                      "ja-JP": {
-                        "description": "メトリクスの単位（例: \"bytes\"、\"percent\"）。"
-                      }
-                    }
-                  },
                   "repeatIntervalSeconds": {
                     "type": "integer",
                     "format": "int32",
-                    "description": "The interval in seconds between repeated alert notifications.",
+                    "description": "The minimum interval in seconds between repeated alert notifications.",
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "重复告警通知的间隔时间（秒）。"
+                        "description": "重复告警通知之间的最小间隔时间（秒）。"
                       },
                       "ja-JP": {
-                        "description": "繰り返し送信されるアラート通知の間隔（秒）。"
+                        "description": "アラート通知を繰り返し送信する最小間隔（秒）。"
                       }
                     }
                   }
@@ -2811,6 +2798,9 @@
                         "code": {
                           "type": "integer",
                           "format": "int32",
+                          "enum": [
+                            0
+                          ],
                           "description": "Response code.",
                           "x-i18n": {
                             "zh-CN": {
@@ -2823,17 +2813,25 @@
                         },
                         "data": {
                           "type": "object",
-                          "description": "Response payload; the type varies by endpoint.",
+                          "nullable": true,
+                          "enum": [
+                            null
+                          ],
+                          "description": "Response payload for deleting an alert rule.",
                           "x-i18n": {
                             "zh-CN": {
-                              "description": "响应负载，类型随端点而变化。"
+                              "description": "删除告警规则的响应负载。"
                             },
                             "ja-JP": {
-                              "description": "レスポンスペイロード。タイプはエンドポイントによって異なります。"
+                              "description": "アラートルール削除のレスポンスペイロード。"
                             }
                           }
                         }
-                      }
+                      },
+                      "required": [
+                        "code",
+                        "data"
+                      ]
                     },
                     {
                       "x-tab-label": "error",
@@ -3056,26 +3054,22 @@
                         "name": {
                           "type": "string",
                           "description": "Name of a metric. <br/>For possible values, refer to the enumerations. <br/>For details on these metrics, refer to [Metrics & Alerts Reference](/docs/metrics-alerts-reference).",
-                          "x-i18n": {
-                            "zh-CN": {
-                              "description": "指标名称。<br/>可选值请参考枚举。<br/>关于这些指标的详细信息，请参考[指标与告警参考](/docs/metrics-alerts-reference)章节。"
-                            },
-                            "ja-JP": {
-                              "description": "メトリクスの名前。<br/>指定可能な値については、列挙値を参照してください。<br/>これらのメトリクスの詳細については、[Metrics & Alerts Reference](/docs/metrics-alerts-reference) を参照してください。"
-                            }
-                          },
                           "enum": [
-                            "CU_COMPUTATION",
-                            "CU_CAPACITY",
-                            "STORAGE_USE",
                             "READ_VCU",
                             "WRITE_VCU",
+                            "CU_COMPUTATION",
+                            "CU_CAPACITY",
+                            "REPLICATION_LAG",
+                            "STORAGE_USE",
+                            "STORAGE_SERVERLESS",
+                            "CLUSTER_WRITE_CAPACITY",
                             "REQ_INSERT_COUNT",
                             "REQ_BULK_INSERT_COUNT",
                             "REQ_UPSERT_COUNT",
                             "REQ_DELETE_COUNT",
                             "REQ_SEARCH_COUNT",
                             "REQ_QUERY_COUNT",
+                            "REQ_HYBRID_SEARCH_COUNT",
                             "VECTOR_REQ_INSERT_COUNT",
                             "VECTOR_REQ_BULK_INSERT_COUNT",
                             "VECTOR_REQ_UPSERT_COUNT",
@@ -3083,6 +3077,8 @@
                             "VECTOR_REQ_SEARCH_COUNT",
                             "REQ_INSERT_LATENCY_AVG",
                             "REQ_INSERT_LATENCY_P99",
+                            "REQ_BULK_INSERT_LATENCY_AVG",
+                            "REQ_BULK_INSERT_LATENCY_P99",
                             "REQ_UPSERT_LATENCY_AVG",
                             "REQ_UPSERT_LATENCY_P99",
                             "REQ_DELETE_LATENCY_AVG",
@@ -3091,21 +3087,82 @@
                             "REQ_SEARCH_LATENCY_P99",
                             "REQ_QUERY_LATENCY_AVG",
                             "REQ_QUERY_LATENCY_P99",
-                            "SLOW_QUERY_COUNT",
+                            "REQ_HYBRID_SEARCH_LATENCY_AVG",
+                            "REQ_HYBRID_SEARCH_LATENCY_P99",
                             "REQ_FAIL_RATE_INSERT",
                             "REQ_FAIL_RATE_BULK_INSERT",
                             "REQ_FAIL_RATE_UPSERT",
                             "REQ_FAIL_RATE_DELETE",
                             "REQ_FAIL_RATE_SEARCH",
                             "REQ_FAIL_RATE_QUERY",
+                            "REQ_FAIL_RATE_HYBRID_SEARCH",
+                            "SLOW_QUERY_COUNT",
+                            "FLUSH_COUNT",
+                            "ENTITIES_COUNT",
                             "ENTITIES_LOADED",
                             "ENTITIES_INDEXED",
-                            "ENTITIES_COUNT",
                             "COLLECTIONS_COUNT",
-                            "CLUSTER_WRITE_CAPACITY",
                             "UNLOADED_COLLECTIONS_COUNT",
-                            "FLUSH_COUNT"
-                          ]
+                            "INSTANCE_STATUS",
+                            "DENY_STATUS",
+                            "CU_SIZE",
+                            "COLD_START_DURATION",
+                            "REPLICA_COUNT",
+                            "PROXY_NODE_COUNT",
+                            "STREAMING_NODE_COUNT",
+                            "CACHE_HIT_RATIO",
+                            "ON_DEMAND_REQUEST_COUNT",
+                            "ON_DEMAND_REQUEST_SUCCESS_COUNT",
+                            "ON_DEMAND_REQUEST_ERROR_COUNT",
+                            "ON_DEMAND_REQUEST_TIMEOUT_COUNT",
+                            "ON_DEMAND_REQUEST_CANCELED_COUNT",
+                            "ON_DEMAND_REQUEST_DURATION_P50",
+                            "ON_DEMAND_REQUEST_DURATION_P95",
+                            "ON_DEMAND_PREPARED_REQUEST_DURATION_P50",
+                            "ON_DEMAND_PREPARED_REQUEST_DURATION_P95",
+                            "ON_DEMAND_READY_REQUEST_DURATION_P50",
+                            "ON_DEMAND_READY_REQUEST_DURATION_P95",
+                            "ON_DEMAND_COMPUTE_START_COUNT",
+                            "ON_DEMAND_COMPUTE_START_DURATION_P50",
+                            "ON_DEMAND_COMPUTE_START_DURATION_P95",
+                            "ON_DEMAND_QUERY_READY_COUNT",
+                            "ON_DEMAND_QUERY_READY_DURATION_P50",
+                            "ON_DEMAND_QUERY_READY_DURATION_P95",
+                            "ON_DEMAND_ENSURE_QN_START_DURATION_P50",
+                            "ON_DEMAND_ENSURE_QN_START_DURATION_P95",
+                            "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P50",
+                            "ON_DEMAND_ENSURE_LOAD_COLLECTION_DURATION_P95",
+                            "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P50",
+                            "ON_DEMAND_ENSURE_CHANNELS_READY_DURATION_P95",
+                            "ON_DEMAND_CONFIGURED_CU_SIZE",
+                            "ON_DEMAND_REQUEST_QPS",
+                            "ON_DEMAND_REQUEST_QPM",
+                            "ON_DEMAND_REQUEST_ERROR_RATE",
+                            "ON_DEMAND_REQUEST_EXECUTION_COUNT",
+                            "ON_DEMAND_REQUEST_EXECUTION_DURATION_P50",
+                            "ON_DEMAND_REQUEST_EXECUTION_DURATION_P95",
+                            "ON_DEMAND_COMPUTE_START_ACCEPTED_COUNT",
+                            "ON_DEMAND_COMPUTE_START_TIMEOUT_COUNT",
+                            "ON_DEMAND_COMPUTE_START_CANCELED_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_COMMAND_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_DURATION_P50",
+                            "ON_DEMAND_COMPUTE_STOP_DURATION_P95",
+                            "ON_DEMAND_COMPUTE_START_COMMAND_ERROR_COUNT",
+                            "ON_DEMAND_COMPUTE_START_COMMAND_TIMEOUT_COUNT",
+                            "ON_DEMAND_COMPUTE_START_COMMAND_CANCELED_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_COMMAND_ERROR_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_COMMAND_TIMEOUT_COUNT",
+                            "ON_DEMAND_COMPUTE_STOP_COMMAND_CANCELED_COUNT"
+                          ],
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "指标名称。<br/>可选值请参考枚举。<br/>关于这些指标的详细信息，请参考[指标与告警参考](/docs/metrics-alerts-reference)章节。"
+                            },
+                            "ja-JP": {
+                              "description": "メトリクスの名前。<br/>指定可能な値については、列挙値を参照してください。<br/>これらのメトリクスの詳細については、[Metrics & Alerts Reference](/docs/metrics-alerts-reference) を参照してください。"
+                            }
+                          }
                         },
                         "stat": {
                           "type": "string",
@@ -3473,6 +3530,79 @@
           }
         },
         "security": []
+      }
+    },
+    "/v2/clusters/{CLUSTER_ID}/metrics/export": {
+      "get": {
+        "summary": "Export Cluster Metrics",
+        "description": "Export raw Prometheus-formatted metrics for a specific cluster.",
+        "tags": [
+          "Metrics & Alerts (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "CLUSTER_ID",
+            "in": "path",
+            "description": "ID of the target cluster.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inxx-xxxxxxxxxxxxxxx",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "目标集群 ID。"
+              },
+              "ja-JP": {
+                "description": "ターゲットクラスターの ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "成功。"
+              },
+              "ja-JP": {
+                "description": "成功しました。"
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "导出集群指标",
+            "description": "以 Prometheus 文本格式导出指定集群的监控指标。"
+          },
+          "ja-JP": {
+            "summary": "クラスターメトリクスのエクスポート",
+            "description": "指定したクラスターの Prometheus 形式の生メトリクスをエクスポートします。"
+          }
+        }
       }
     }
   },

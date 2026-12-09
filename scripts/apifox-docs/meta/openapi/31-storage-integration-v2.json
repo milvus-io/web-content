@@ -60,7 +60,7 @@
             "name": "projectId",
             "in": "query",
             "description": "The ID of the project.",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
@@ -2243,9 +2243,7 @@
       "CreateStorageIntegrationRequestAWS": {
         "type": "object",
         "required": [
-          "projectId",
           "name",
-          "regionId",
           "bucketName"
         ],
         "properties": {
@@ -2421,9 +2419,7 @@
       "CreateStorageIntegrationRequestGCP": {
         "type": "object",
         "required": [
-          "projectId",
           "name",
-          "regionId",
           "bucketName"
         ],
         "properties": {
@@ -2599,9 +2595,7 @@
       "CreateStorageIntegrationRequestAzure": {
         "type": "object",
         "required": [
-          "projectId",
           "name",
-          "regionId",
           "bucketName"
         ],
         "properties": {

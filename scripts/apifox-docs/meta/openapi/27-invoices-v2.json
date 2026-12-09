@@ -975,6 +975,189 @@
           }
         }
       }
+    },
+    "/v2/invoices/{INVOICE_ID}/downloadPdf": {
+      "get": {
+        "summary": "Download Invoice PDF",
+        "description": "Downloads the PDF file of a specified invoice as a Base64-encoded string wrapped in the JSON `data` field.",
+        "tags": [
+          "Invoices (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "認証トークンには、適切な権限を持つ API key を使用する必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          },
+          {
+            "name": "INVOICE_ID",
+            "in": "path",
+            "description": "The ID of the invoice whose PDF is to be downloaded.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "inv-12312io23810o291",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "要下载 PDF 的发票 ID。"
+              },
+              "ja-JP": {
+                "description": "PDF をダウンロードする請求書の ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the Base64-encoded PDF bytes as a string in `data`.",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回包装在 JSON `data` 字段中的 Base64 编码 PDF 字符串。"
+              },
+              "ja-JP": {
+                "description": "Base64 エンコードされた PDF バイトを `data` 内の文字列として返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "string",
+                          "description": "The Base64-encoded content of the invoice PDF.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "发票 PDF 的 Base64 编码内容。"
+                            },
+                            "ja-JP": {
+                              "description": "請求書 PDF の Base64 エンコードコンテンツ。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "1": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": "JVBERi0xLjQK"
+                    },
+                    "x-target-response": "OPTION 1"
+                  },
+                  "2": {
+                    "summary": "failure",
+                    "value": {
+                      "code": 1800,
+                      "message": "User hasn't authenticated"
+                    },
+                    "x-target-response": "OPTION 2"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "下载发票 PDF",
+            "description": "下载指定发票的 PDF 文件，响应体 `data` 字段返回 Base64 编码的 PDF 内容。"
+          },
+          "ja-JP": {
+            "summary": "請求書 PDF のダウンロード",
+            "description": "指定した請求書の PDF ファイルを、JSON の `data` フィールドに格納された Base64 エンコード文字列としてダウンロードします。"
+          }
+        }
+      }
     }
   },
   "components": {
