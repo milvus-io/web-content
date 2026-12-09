@@ -48,7 +48,7 @@ addFunction(Function.builder()
 
 **RETURNS:**
 
-A `Function` object
+A `Function` object that describes the function attached to the collection schema. See [Function](../Function/Function.md).
 
 **EXCEPTIONS:**
 

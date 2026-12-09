@@ -31,6 +31,7 @@ CollectionSchema.addField(AddFieldReq.builder()
     .typeParams(Map<String, String> typeParams)
     .multiAnalyzerParams(Map<String, Object> multiAnalyzerParams)
     .structFields(List<CreateCollectionReq.FieldSchema> structFields)
+    .addStructField(AddFieldReq addFieldReq)
     .externalField(String externalField)
     .build()
 )
@@ -143,6 +144,10 @@ CollectionSchema.addField(AddFieldReq.builder()
     A list of fields in the Array of Structs field.
 
     This is required if **[dataType](../DataType.md)** of this field is set to **DataType.Array** and **elementType** of this field is set to **DataType.Struct**. See [FieldSchema](../FieldSchema.md).
+
+- `addStructField(AddFieldReq addFieldReq)`
+
+    Converts the given field request into a [FieldSchema](../FieldSchema.md) and appends it to the struct sub-fields list.
 
 - `externalField(String externalField)`
 

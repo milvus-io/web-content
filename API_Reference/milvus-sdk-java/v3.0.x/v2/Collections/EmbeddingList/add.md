@@ -10,7 +10,7 @@ public void add(BaseVector vector)
 
 - **vector** (*[BaseVector](../BaseVector/BaseVector.md)*)
 
-    A vector embedding to be added to the current EmbeddingList. The parameter accepts any **BaseVector** implementation, such as `FloatVec`, `Int8Vec`, or `BinaryVec`. See [BaseVector](../BaseVector/BaseVector.md).
+    A vector embedding to be added to the current [EmbeddingList](EmbeddingList.md). The parameter accepts any **BaseVector** implementation, such as `FloatVec`, `Int8Vec`, or `BinaryVec`. See [BaseVector](../BaseVector/BaseVector.md).
 
 **RETURN TYPE:**
 
@@ -26,7 +26,7 @@ An **EmbeddingList** instance that can be used again to chain up other `add()` m
 
     This exception arises if different types of vector embeddings are provided.
 
-## Examples:
+## Example
 
 ```java
 import io.milvus.v2.client.ConnectConfig;

@@ -33,6 +33,7 @@ client.addCollectionField(AddCollectionFieldReq.builder()
     .typeParams(Map<String, String> typeParams)
     .multiAnalyzerParams(Map<String, Object> multiAnalyzerParams)
     .structFields(List<CreateCollectionReq.FieldSchema> structFields)
+    .addStructField(AddFieldReq addFieldReq)
     .externalField(String externalField)
     .build()
 );
@@ -131,6 +132,10 @@ client.addCollectionField(AddCollectionFieldReq.builder()
 - `structFields(List<CreateCollectionReq.FieldSchema> structFields)`
 
     Nested field schemas for a struct field. See [FieldSchema](FieldSchema.md).
+
+- `addStructField(AddFieldReq addFieldReq)`
+
+    Converts the given field request into a [FieldSchema](FieldSchema.md) and appends it to the struct sub-fields list.
 
 - `externalField(String externalField)`
 

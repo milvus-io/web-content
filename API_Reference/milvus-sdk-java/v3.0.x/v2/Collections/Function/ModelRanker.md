@@ -1,6 +1,6 @@
 # ModelRanker
 
-The **ModelRanker** class extends from the **Function** class and provides extra parameters.
+The **ModelRanker** class extends from the **[Function](Function.md)** class and provides extra parameters.
 
 ```java
 public class ModelRanker extends CreateCollectionReq.Function
@@ -62,7 +62,7 @@ ModelRanker.builder()
 
 A model ranker instance.
 
-## Examples:
+## Example
 
 ```java
 import io.milvus.v2.service.collection.request.CreateCollectionReq.Function;

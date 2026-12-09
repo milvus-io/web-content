@@ -52,7 +52,19 @@ A **VolumeBulkWriter** object intends to rewrite your raw data to a Zilliz Cloud
 
 - `withConnectType(ConnectType connectType)`
 
-    The connection strategy used to access the volume. The value defaults to `ConnectType.AUTO`.
+    The connection strategy used to access the volume. The value defaults to `ConnectType.AUTO`. Possible values:
+
+    - **AUTO**
+
+        Automatically selects between internal and public connections.
+
+    - **INTERNAL**
+
+        Uses the internal connection, typically within the same private network as the service.
+
+    - **PUBLIC**
+
+        Uses the public connection over the internet.
 
 ## Example
 
