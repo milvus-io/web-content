@@ -22,7 +22,41 @@ Information of a snapshot restore job, as returned by `list_restore_snapshot_job
 
 - `get_state()` (*RestoreSnapshotStateCode*)
 
-    The current state of the restore job. See [RestoreSnapshotStateCode](RestoreSnapshotStateCode.md).
+    The current state of the restore job.
+
+    This enum represents the state of a snapshot restore job.
+
+    ```rust
+    pub enum RestoreSnapshotStateCode {
+        Unknown,
+        Pending,
+        Executing,
+        Completed,
+        Failed,
+    }
+    ```
+
+    **Constants:**
+
+    - **Unknown**
+
+        The restore state is unknown. This is the default.
+
+    - **Pending**
+
+        The restore task has been created but has not started running.
+
+    - **Executing**
+
+        The restore task is running.
+
+    - **Completed**
+
+        The restore task completed successfully.
+
+    - **Failed**
+
+        The restore task failed.
 
 - `get_progress()` (*i32*)
 
