@@ -14,7 +14,41 @@ Information of an external collection refresh job, as returned by `list_refresh_
 
 - `get_state()` (*RefreshExternalCollectionStateCode*)
 
-    The current state of the refresh job. See [RefreshExternalCollectionStateCode](RefreshExternalCollectionStateCode.md).
+    The current state of the refresh job.
+
+    This enum represents the state of an external collection refresh job. A refresh job transitions from `InProgress` to `Completed` or `Failed`.
+
+    ```rust
+    pub enum RefreshExternalCollectionStateCode {
+        Unknown,
+        Pending,
+        InProgress,
+        Completed,
+        Failed,
+    }
+    ```
+
+    **Constants:**
+
+    - **Unknown**
+
+        The refresh state is unknown. This is the default.
+
+    - **Pending**
+
+        The refresh task has been created but has not started running.
+
+    - **InProgress**
+
+        The refresh task is running.
+
+    - **Completed**
+
+        The refresh task completed successfully.
+
+    - **Failed**
+
+        The refresh task failed.
 
 - `get_progress()` (*i32*)
 
