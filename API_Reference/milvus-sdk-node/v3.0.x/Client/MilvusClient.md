@@ -222,10 +222,6 @@ new MilvusClient(config: ClientConfig)
 
     Returns `{ version, recommendMilvus }`, the SDK version and the recommended Milvus version generated at build time.
 
-- `session(clusterId: string): MilvusClientSession`
-
-    Creates a lightweight DQL session pinned to a target cluster ID. The session reuses this client's connection and injects `cluster_id` into `search`, `hybridSearch`, `searchIterator`, `query`, `queryIterator`, and `get` requests. See [session()](session.md).
-
 - `createCollection(data): Promise<ResStatus>`
 
     The high-level collection creation method that builds a default schema from `collection_name` and `dimension` and optionally creates the index and loads the collection.
