@@ -35,7 +35,7 @@ minikube is required when running Kubernetes cluster locally. minikube requires 
 | -------- | ----------------------------- | ---- |
 | etcd     | 3.5.0                         |  See [additional disk requirements](#Additional-disk-requirements). |
 | MinIO    |  RELEASE.2024-12-18T13-15-44Z | |
-| Woodpecker | Bundled with Milvus (service mode: `v0.1.49`+) | Default message queue. For distributed deployments, Woodpecker can run as a dedicated **service**; pin its version with `--set woodpecker.image.tag`. For service mode, we recommend Milvus 3.0.3 or later with Woodpecker `v0.1.49` or later. |
+| Woodpecker | Bundled with Milvus in embedded mode. Use server image `v0.1.50` with Milvus v3.0.7 in service mode. | Default message queue. For a dedicated Woodpecker service, set `woodpecker.image.tag` to the [recommended image for your Milvus release](woodpecker.md#Milvus-and-Woodpecker-versions). |
 | Pulsar   | 2.8.2                         | Optional — only if you switch the message queue to Pulsar; not installed by default. |
 
 ### Additional disk requirements

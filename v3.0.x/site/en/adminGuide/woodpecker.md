@@ -239,7 +239,7 @@ docker restart milvus-standalone
 
 <div class="alert note">
 
-For Woodpecker service mode, we recommend using Milvus 3.0.3 or later with Woodpecker v0.1.46 or later.
+Set `woodpecker.image.tag` to the [recommended Woodpecker server image for your Milvus release](#Milvus-and-Woodpecker-versions).
 
 </div>
 
@@ -250,7 +250,7 @@ helm install my-release zilliztech/milvus \
   --set image.all.tag=v3.0.7 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
-  --set woodpecker.image.tag=v0.1.49 \
+  --set woodpecker.image.tag=v0.1.50 \
   --set streaming.enabled=true \
   --set streaming.woodpecker.embedded=false
 ```
@@ -379,7 +379,8 @@ In Milvus 2.6.x, Woodpecker runs embedded in Milvus and is included in the **Mil
 | v2.6.13–v2.6.15 | `v0.1.14-0.20260317120738-e47dc37481fd` | [First release](https://github.com/milvus-io/milvus/blob/v2.6.13/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v2.6.15/pkg/go.mod) |
 | v2.6.16–v2.6.17 | `v0.1.14-0.20260427080535-9dc9b3189baa` | [First release](https://github.com/milvus-io/milvus/blob/v2.6.16/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v2.6.17/pkg/go.mod) |
 | v2.6.18–v2.6.23 | `v0.1.14-0.20260519022627-fdf34b23e0d7` | [First release](https://github.com/milvus-io/milvus/blob/v2.6.18/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v2.6.23/pkg/go.mod) |
-| v2.6.24–v2.6.25 | `v0.1.44` | [First release](https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v2.6.25/pkg/go.mod) |
+| v2.6.24–v2.6.27 | `v0.1.44` | [First release](https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v2.6.27/pkg/go.mod) |
+| v2.6.28 | `v0.1.49` | [go.mod](https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod) |
 
 Versions such as `v0.1.14-0.20260519022627-fdf34b23e0d7` are Go pseudo-versions that identify a specific Woodpecker commit. They are preserved in full in the embedded-mode table to distinguish the dependency updates between Milvus patch releases.
 
@@ -387,28 +388,24 @@ Versions such as `v0.1.14-0.20260519022627-fdf34b23e0d7` are Go pseudo-versions 
 
 Woodpecker service mode is supported starting with Milvus 3.0. The **Woodpecker client library** is bundled in the Milvus image, while the **Woodpecker server image** is released and deployed separately. Configure the server image version with `woodpecker.image.tag`.
 
-The client is backward compatible with older server versions. When upgrading Milvus, we recommend also upgrading the Woodpecker service image to the corresponding version below so that both the client and server receive the fixes for that version. The server column lists the recommended pairing; it does not specify a minimum compatible server version.
+The client is backward compatible with older server versions. The server column gives the recommended image tag for each Milvus release. The server tag can differ from the bundled client version.
 
 | Milvus release | Bundled Woodpecker client | Recommended Woodpecker server image tag | Client dependency source |
 | --- | --- | --- | --- |
 | v3.0.0 | `v0.1.33` | `v0.1.33` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.0/pkg/go.mod) |
 | v3.0.1 | `v0.1.38` | `v0.1.38` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.1/pkg/go.mod) |
 | v3.0.2 | `v0.1.42` | `v0.1.42` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod) |
-| v3.0.3 | `v0.1.46` | `v0.1.46` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod) |
+| v3.0.3–v3.0.6 | `v0.1.46` | `v0.1.46` | [First release](https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod) |
+| v3.0.7 | `v0.1.49` | `v0.1.50` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod) |
+| v3.0.8+ (projected for 3.0.x) | `v0.1.50` | `v0.1.50` | [3.0 branch dependency update](https://github.com/milvus-io/milvus/pull/56144) |
 
 Milvus 3.x also supports embedded mode. In that mode, the bundled Woodpecker library uses the version listed in the client column, and no separate server image is required.
 
 ### Latest releases and upgrade recommendations
 
-As of **October 12, 2026**, the latest stable releases in the 2.6.x and 3.x series are:
+- **Milvus 2.6.x, embedded mode.** We recommend v2.6.28 or later. The bundled Woodpecker `v0.1.49` in v2.6.28 reduces waits during WAL segment rollover in object storage and fixes a replay issue that could cause reads to stop early during compaction. [Embedded WAL fixes](https://github.com/milvus-io/milvus/pull/55723)
+- **Milvus 3.0.x, service mode.** We recommend v3.0.7 or later with Woodpecker server image `v0.1.50`. Upgrade the separately deployed Woodpecker storage nodes to this image so that cleanup deletes WAL objects from the bucket after truncation. [Woodpecker v0.1.50 release notes](https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50)
 
-| Milvus series | Latest stable Milvus release | Bundled Woodpecker library/client | Recommended service image tag |
-| --- | --- | --- | --- |
-| 2.6.x | [v2.6.25](https://github.com/milvus-io/milvus/releases/tag/v2.6.25) | `v0.1.44` (embedded) | Not applicable |
-| 3.x | [v3.0.3](https://github.com/milvus-io/milvus/releases/tag/v3.0.3) | `v0.1.46` | `v0.1.46` |
-
-We recommend upgrading to the **latest stable patch release in your chosen Milvus release series** to receive the latest fixes, including updates to the bundled Woodpecker library. For newer releases, check the [Milvus releases](https://github.com/milvus-io/milvus/releases) and the target release's `pkg/go.mod`; the tables above describe the releases available on the stated date.
-
-For **Woodpecker service mode**, we recommend **Milvus 3.0.3 or later with Woodpecker v0.1.46 or later**. When upgrading Milvus in service mode, also update the separately deployed Woodpecker server image to the corresponding recommended version.
+Choose the latest stable patch in your Milvus series. To confirm its bundled Woodpecker version, check `pkg/go.mod` at the corresponding [Milvus release tag](https://github.com/milvus-io/milvus/releases).
 
 For upgrade procedures, see [Upgrade Milvus Cluster with Helm](upgrade_milvus_cluster-helm.md), [Upgrade Milvus Cluster with Milvus Operator](upgrade_milvus_cluster-operator.md), or [Upgrade Milvus Standalone with Docker Compose](upgrade_milvus_standalone-docker.md).
