@@ -80,7 +80,7 @@ title: Requirements for running Milvus on Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>See <a href="#Additional-disk-requirements">additional disk requirements</a>.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Bundled with Milvus (service mode: <code translate="no">v0.1.49</code>+)</td><td>Default message queue. For distributed deployments, Woodpecker can run as a dedicated <strong>service</strong>; pin its version with <code translate="no">--set woodpecker.image.tag</code>. For service mode, we recommend Milvus 3.0.3 or later with Woodpecker <code translate="no">v0.1.49</code> or later.</td></tr>
+<tr><td>Woodpecker</td><td>Bundled with Milvus in embedded mode. Use server image <code translate="no">v0.1.50</code> with Milvus v3.0.7 in service mode.</td><td>Default message queue. For a dedicated Woodpecker service, set <code translate="no">woodpecker.image.tag</code> to the <a href="/docs/woodpecker.md#Milvus-and-Woodpecker-versions">recommended image for your Milvus release</a>.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Optional — only if you switch the message queue to Pulsar; not installed by default.</td></tr>
 </tbody>
 </table>
