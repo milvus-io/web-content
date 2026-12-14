@@ -12,6 +12,14 @@ Loading a collection is the prerequisite to conducting similarity searches and q
 
 When you load a collection, Milvus loads the index files and the raw data of all fields into memory for rapid response to searches and queries. Entities inserted after a collection load are automatically indexed and loaded.
 
+<div class="alert note">
+
+> After a restart, Milvus Standalone and Milvus Cluster automatically reload previously loaded collections if the metadata and underlying data remain intact. You can skip calling `load_collection()` again for those collections. Collections released before the restart remain unloaded until you explicitly load them.
+>
+> Searches and queries may be temporarily unavailable while a collection reloads. Use `get_load_state()` to confirm that the collection is `Loaded` before resuming searches and queries.
+
+</div>
+
 The following code snippets demonstrate how to load a collection.
 
 <div class="multipleCode">
