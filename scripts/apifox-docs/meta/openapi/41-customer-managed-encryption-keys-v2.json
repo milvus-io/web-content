@@ -1,0 +1,2316 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Customer Managed Encryption Keys (V2)",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "Customer Managed Encryption Key Operations (V2)",
+      "x-include-target": [
+        "zilliz"
+      ],
+      "x-i18n": {
+        "zh-CN": {
+          "name": "Customer Managed Encryption Key Operations (V2)"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/v2/customerManagedEncryptionKeys": {
+      "get": {
+        "summary": "List Customer Managed Encryption Keys",
+        "description": "Lists accessible key configurations in a project, including unavailable keys. Filtering and counts respect API key permissions.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "query",
+            "description": "Project ID.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Project ID.",
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "项目 ID。"
+                },
+                "ja-JP": {
+                  "description": "プロジェクト ID。"
+                }
+              }
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "项目 ID。"
+              },
+              "ja-JP": {
+                "description": "プロジェクト ID。"
+              }
+            }
+          },
+          {
+            "name": "regionId",
+            "in": "query",
+            "description": "Optional region filter.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional region filter.",
+              "maxLength": 128,
+              "minLength": 0,
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "可选的地域过滤条件。"
+                },
+                "ja-JP": {
+                  "description": "任意のリージョン フィルター。"
+                }
+              }
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选的地域过滤条件。"
+              },
+              "ja-JP": {
+                "description": "任意のリージョン フィルター。"
+              }
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "description": "Page number, starting at 1.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "description": "Page number, starting at 1.",
+              "minimum": 1,
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "页码，从 1 开始。"
+                },
+                "ja-JP": {
+                  "description": "ページ番号（1 から開始）。"
+                }
+              }
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "页码，从 1 开始。"
+              },
+              "ja-JP": {
+                "description": "ページ番号（1 から開始）。"
+              }
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Maximum records per page.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10,
+              "description": "Maximum records per page.",
+              "maximum": 100,
+              "minimum": 1,
+              "x-i18n": {
+                "zh-CN": {
+                  "description": "每页最大记录数。"
+                },
+                "ja-JP": {
+                  "description": "1 ページあたりの最大レコード数。"
+                }
+              }
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "每页最大记录数。"
+              },
+              "ja-JP": {
+                "description": "1 ページあたりの最大レコード数。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "customerManagedEncryptionKeys": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "description": "A customer-managed encryption key in the requested project.",
+                                "properties": {
+                                  "integrationId": {
+                                    "type": "string"
+                                  },
+                                  "regionId": {
+                                    "type": "string"
+                                  },
+                                  "keyIdentifier": {
+                                    "type": "string"
+                                  },
+                                  "externalCred": {
+                                    "type": "object",
+                                    "description": "External cloud credential information of the key configuration.",
+                                    "properties": {
+                                      "roleArn": {
+                                        "type": "string",
+                                        "description": "ARN of the IAM role to assume.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "待代入的 IAM 角色的 ARN。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "引き受ける IAM ロールの ARN。"
+                                          }
+                                        }
+                                      },
+                                      "externalId": {
+                                        "type": "string",
+                                        "description": "External ID used when assuming the role.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "代入角色时使用的外部 ID（External ID）。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "ロールを引き受けるときに使用する外部 ID。"
+                                          }
+                                        }
+                                      },
+                                      "accountName": {
+                                        "type": "string",
+                                        "description": "Name of the cloud account.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "云账号的名称。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "クラウドアカウントの名前。"
+                                          }
+                                        }
+                                      },
+                                      "clientId": {
+                                        "type": "string",
+                                        "description": "Client ID of the Azure application.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "Azure 应用的客户端 ID。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "Azure アプリケーションのクライアント ID。"
+                                          }
+                                        }
+                                      },
+                                      "tenantId": {
+                                        "type": "string",
+                                        "description": "Tenant ID of the Azure directory.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "Azure 目录的租户 ID。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "Azure ディレクトリのテナント ID。"
+                                          }
+                                        }
+                                      },
+                                      "gcpProjectId": {
+                                        "type": "string",
+                                        "description": "ID of the Google Cloud project.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "Google Cloud 项目的 ID。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "Google Cloud プロジェクトの ID。"
+                                          }
+                                        }
+                                      },
+                                      "serviceAccountEmail": {
+                                        "type": "string",
+                                        "description": "Email of the Google Cloud service account.",
+                                        "x-i18n": {
+                                          "zh-CN": {
+                                            "description": "Google Cloud 服务账号的邮箱。"
+                                          },
+                                          "ja-JP": {
+                                            "description": "Google Cloud サービスアカウントのメールアドレス。"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "x-i18n": {
+                                      "zh-CN": {
+                                        "description": "密钥配置的外部云凭据信息。"
+                                      },
+                                      "ja-JP": {
+                                        "description": "キー構成の外部クラウド認証情報。"
+                                      }
+                                    }
+                                  },
+                                  "status": {
+                                    "type": "string",
+                                    "enum": [
+                                      "AVAILABLE",
+                                      "UNAVAILABLE",
+                                      "UNKNOWN"
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  },
+                                  "createTime": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                },
+                                "x-i18n": {
+                                  "zh-CN": {
+                                    "description": "所请求项目中的客户托管加密密钥。"
+                                  },
+                                  "ja-JP": {
+                                    "description": "要求されたプロジェクト内のカスタマー管理暗号化キー。"
+                                  }
+                                }
+                              }
+                            },
+                            "count": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "currentPage": {
+                              "type": "integer",
+                              "format": "int32"
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "format": "int32"
+                            }
+                          },
+                          "description": "The accessible customer-managed encryption key configurations in the project.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "项目中可访问的客户托管加密密钥配置。"
+                            },
+                            "ja-JP": {
+                              "description": "プロジェクト内でアクセス可能なカスタマー管理暗号化キーの構成。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "AWS": {
+                    "x-tab-label": "AWS KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "customerManagedEncryptionKeys": [
+                          {
+                            "integrationId": "integ-aws-xxxxxxxxxxxxxxxxxxx",
+                            "regionId": "aws-us-west-2",
+                            "keyIdentifier": "arn:aws:kms:us-west-2:123456789012:key/12345678-1234-1234-1234-123456789012",
+                            "externalCred": {
+                              "roleArn": "arn:aws:iam::123456789012:role/zilliz-cmek",
+                              "externalId": "zilliz-external-AbCdEf12345678"
+                            },
+                            "status": "AVAILABLE",
+                            "message": "",
+                            "createTime": "2026-12-07T02:00:00Z"
+                          }
+                        ],
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10
+                      }
+                    }
+                  },
+                  "GCP": {
+                    "x-tab-label": "GCP Cloud KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "customerManagedEncryptionKeys": [
+                          {
+                            "integrationId": "integ-gcp-xxxxxxxxxxxxxxxxxxx",
+                            "regionId": "gcp-us-west1",
+                            "keyIdentifier": "projects/customer-project/locations/us-west1/keyRings/prod/cryptoKeys/cmek",
+                            "externalCred": {
+                              "gcpProjectId": "zilliz-project",
+                              "serviceAccountEmail": "cmek-example@zilliz-project.iam.gserviceaccount.com"
+                            },
+                            "status": "AVAILABLE",
+                            "message": "",
+                            "createTime": "2026-12-07T02:00:00Z"
+                          }
+                        ],
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10
+                      }
+                    }
+                  },
+                  "AZURE": {
+                    "x-tab-label": "Azure Key Vault",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "customerManagedEncryptionKeys": [
+                          {
+                            "integrationId": "integ-azure-xxxxxxxxxxxxxxxxxxx",
+                            "regionId": "az-westus3",
+                            "keyIdentifier": "https://customer-vault.vault.azure.net/keys/cmek",
+                            "externalCred": {
+                              "clientId": "11111111-1111-1111-1111-111111111111",
+                              "tenantId": "22222222-2222-2222-2222-222222222222"
+                            },
+                            "status": "AVAILABLE",
+                            "message": "",
+                            "createTime": "2026-12-07T02:00:00Z"
+                          }
+                        ],
+                        "count": 1,
+                        "currentPage": 1,
+                        "pageSize": 10
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "列出 Customer Managed Encryption Key",
+            "description": "列出项目中可访问的密钥配置（包括不可用的密钥）。过滤与计数遵循 API Key 的权限。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key の一覧取得",
+            "description": "プロジェクト内でアクセス可能なキー構成（利用不可のキーを含む）を一覧表示します。フィルタリングと件数は API キーの権限に従います。"
+          }
+        },
+        "x-next-channel": "include"
+      },
+      "post": {
+        "summary": "Create Customer Managed Encryption Key Configuration",
+        "description": "Revalidates and registers an external key configuration. This operation does not create a cloud KMS key.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "適切な権限を持つ API キーである必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "description": "The registered key configuration.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "已注册的密钥配置。"
+                            },
+                            "ja-JP": {
+                              "description": "登録されたキー構成。"
+                            }
+                          },
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "The integration ID of the registered key configuration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已注册密钥配置的 integration ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "登録されたキー構成の integration ID。"
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "integrationId"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "created": {
+                    "summary": "created",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "创建 Customer Managed Encryption Key 配置",
+            "description": "重新校验并注册外部密钥配置。本操作不会创建云 KMS 密钥。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key 設定の作成",
+            "description": "外部キー構成を再検証して登録します。この操作はクラウド KMS キーを作成しません。"
+          }
+        },
+        "x-next-channel": "include",
+        "requestBody": {
+          "description": "Cloud-specific customer-managed encryption key configuration.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Customer-managed encryption key configuration. The cloud provider is derived from regionId.",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "description": "Project ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "プロジェクト ID。"
+                      }
+                    }
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "description": "Region ID, for example aws-us-west-2, gcp-us-west1, or az-westus3.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "地域 ID，例如 aws-us-west-2、gcp-us-west1 或 az-westus3。"
+                      },
+                      "ja-JP": {
+                        "description": "リージョン ID。例：aws-us-west-2、gcp-us-west1、az-westus3。"
+                      }
+                    }
+                  },
+                  "keyIdentifier": {
+                    "type": "string",
+                    "description": "AWS KMS Key ARN, GCP CryptoKey resource name, or versionless Azure Key Vault Key URL.",
+                    "maxLength": 1024,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS KMS 密钥 ARN、GCP CryptoKey 资源名，或不含版本号的 Azure Key Vault 密钥 URL。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS KMS キー ARN、GCP CryptoKey リソース名、またはバージョンなしの Azure Key Vault キー URL。"
+                      }
+                    }
+                  },
+                  "externalCred": {
+                    "type": "object",
+                    "description": "Cloud-specific credentials. Supply only the fields belonging to the selected region's cloud.",
+                    "properties": {
+                      "roleArn": {
+                        "type": "string",
+                        "description": "AWS IAM role ARN.",
+                        "maxLength": 2048,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "AWS IAM 角色 ARN。"
+                          },
+                          "ja-JP": {
+                            "description": "AWS IAM ロール ARN。"
+                          }
+                        }
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "AWS External ID assigned to this project, or an existing project CMEK role's External ID.",
+                        "maxLength": 1224,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "分配给本项目的 AWS External ID，或本项目已有 CMEK 角色的 External ID。"
+                          },
+                          "ja-JP": {
+                            "description": "このプロジェクトに割り当てられた AWS External ID、または既存のプロジェクト CMEK ロールの External ID。"
+                          }
+                        }
+                      },
+                      "gcpProjectId": {
+                        "type": "string",
+                        "description": "GCP project ID of the CMEK service account returned by authorizationMaterials.",
+                        "maxLength": 128,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 返回的 CMEK 服务账号所在的 GCP 项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が返す CMEK サービスアカウントの GCP プロジェクト ID。"
+                          }
+                        }
+                      },
+                      "serviceAccountEmail": {
+                        "type": "string",
+                        "description": "CMEK service account email returned as googleCloudServiceAccount by authorizationMaterials.",
+                        "maxLength": 254,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 以 googleCloudServiceAccount 返回的 CMEK 服务账号邮箱。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が googleCloudServiceAccount として返す CMEK サービスアカウントのメールアドレス。"
+                          }
+                        }
+                      },
+                      "clientId": {
+                        "type": "string",
+                        "description": "Azure application or managed identity client ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 应用或托管标识的客户端 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure アプリケーションまたはマネージド ID のクライアント ID。"
+                          }
+                        }
+                      },
+                      "tenantId": {
+                        "type": "string",
+                        "description": "Azure tenant ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 租户 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure テナント ID。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "云厂商特定的凭据。仅填写所选地域对应云厂商的字段。"
+                      },
+                      "ja-JP": {
+                        "description": "クラウド固有の認証情報。選択したリージョンのクラウドに該当するフィールドのみを指定してください。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "externalCred",
+                  "keyIdentifier",
+                  "projectId",
+                  "regionId"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "客户托管加密密钥配置。云厂商由 regionId 推断。"
+                  },
+                  "ja-JP": {
+                    "description": "カスタマー管理暗号化キーの構成。クラウド プロバイダーは regionId から導かれます。"
+                  }
+                }
+              },
+              "examples": {
+                "AWS": {
+                  "summary": "AWS KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "aws-us-west-2",
+                    "keyIdentifier": "arn:aws:kms:us-west-2:123456789012:key/12345678-1234-1234-1234-123456789012",
+                    "externalCred": {
+                      "roleArn": "arn:aws:iam::123456789012:role/zilliz-cmek"
+                    }
+                  }
+                },
+                "GCP": {
+                  "summary": "GCP Cloud KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "gcp-us-west1",
+                    "keyIdentifier": "projects/customer-project/locations/us-west1/keyRings/prod/cryptoKeys/cmek",
+                    "externalCred": {
+                      "gcpProjectId": "zilliz-project",
+                      "serviceAccountEmail": "cmek-example@zilliz-project.iam.gserviceaccount.com"
+                    }
+                  }
+                },
+                "Azure": {
+                  "summary": "Azure Key Vault",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "az-westus3",
+                    "keyIdentifier": "https://customer-vault.vault.azure.net/keys/cmek",
+                    "externalCred": {
+                      "clientId": "11111111-1111-1111-1111-111111111111",
+                      "tenantId": "22222222-2222-2222-2222-222222222222"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "云厂商特定的客户托管加密密钥配置。"
+            },
+            "ja-JP": {
+              "description": "クラウド固有のカスタマー管理暗号化キーの構成。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/customerManagedEncryptionKeys/{integrationId}": {
+      "get": {
+        "summary": "Describe Customer Managed Encryption Key",
+        "description": "Gets a registered key configuration and its latest observed status. This read does not prepare identities or perform a new KMS probe.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "description": "Key configuration integration ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "密钥配置的 integration ID。"
+              },
+              "ja-JP": {
+                "description": "キー構成の integration ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string"
+                            },
+                            "projectId": {
+                              "type": "string"
+                            },
+                            "regionId": {
+                              "type": "string"
+                            },
+                            "keyIdentifier": {
+                              "type": "string"
+                            },
+                            "externalCred": {
+                              "type": "object",
+                              "description": "External cloud credential information of the key configuration.",
+                              "properties": {
+                                "roleArn": {
+                                  "type": "string",
+                                  "description": "ARN of the IAM role to assume.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "待代入的 IAM 角色的 ARN。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "引き受ける IAM ロールの ARN。"
+                                    }
+                                  }
+                                },
+                                "externalId": {
+                                  "type": "string",
+                                  "description": "External ID used when assuming the role.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "代入角色时使用的外部 ID（External ID）。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "ロールを引き受けるときに使用する外部 ID。"
+                                    }
+                                  }
+                                },
+                                "accountName": {
+                                  "type": "string",
+                                  "description": "Name of the cloud account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "云账号的名称。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラウドアカウントの名前。"
+                                    }
+                                  }
+                                },
+                                "clientId": {
+                                  "type": "string",
+                                  "description": "Client ID of the Azure application.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Azure 应用的客户端 ID。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Azure アプリケーションのクライアント ID。"
+                                    }
+                                  }
+                                },
+                                "tenantId": {
+                                  "type": "string",
+                                  "description": "Tenant ID of the Azure directory.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Azure 目录的租户 ID。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Azure ディレクトリのテナント ID。"
+                                    }
+                                  }
+                                },
+                                "gcpProjectId": {
+                                  "type": "string",
+                                  "description": "ID of the Google Cloud project.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Google Cloud 项目的 ID。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Google Cloud プロジェクトの ID。"
+                                    }
+                                  }
+                                },
+                                "serviceAccountEmail": {
+                                  "type": "string",
+                                  "description": "Email of the Google Cloud service account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Google Cloud 服务账号的邮箱。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Google Cloud サービスアカウントのメールアドレス。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "密钥配置的外部云凭据信息。"
+                                },
+                                "ja-JP": {
+                                  "description": "キー構成の外部クラウド認証情報。"
+                                }
+                              }
+                            },
+                            "status": {
+                              "type": "string",
+                              "enum": [
+                                "AVAILABLE",
+                                "UNAVAILABLE",
+                                "UNKNOWN"
+                              ]
+                            },
+                            "message": {
+                              "type": "string"
+                            },
+                            "createTime": {
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "relatedClusters": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "clusterId": {
+                                    "type": "string"
+                                  },
+                                  "clusterName": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "description": "The registered customer-managed encryption key configuration.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "已注册的客户托管加密密钥配置。"
+                            },
+                            "ja-JP": {
+                              "description": "登録済みのカスタマー管理暗号化キーの構成。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "AWS": {
+                    "x-tab-label": "AWS KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-aws-xxxxxxxxxxxxxxxxxxx",
+                        "regionId": "aws-us-west-2",
+                        "keyIdentifier": "arn:aws:kms:us-west-2:123456789012:key/12345678-1234-1234-1234-123456789012",
+                        "externalCred": {
+                          "roleArn": "arn:aws:iam::123456789012:role/zilliz-cmek",
+                          "externalId": "zilliz-external-AbCdEf12345678"
+                        },
+                        "status": "AVAILABLE",
+                        "message": "",
+                        "createTime": "2026-12-07T02:00:00Z",
+                        "projectId": "proj-example",
+                        "relatedClusters": []
+                      }
+                    }
+                  },
+                  "GCP": {
+                    "x-tab-label": "GCP Cloud KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-gcp-xxxxxxxxxxxxxxxxxxx",
+                        "regionId": "gcp-us-west1",
+                        "keyIdentifier": "projects/customer-project/locations/us-west1/keyRings/prod/cryptoKeys/cmek",
+                        "externalCred": {
+                          "gcpProjectId": "zilliz-project",
+                          "serviceAccountEmail": "cmek-example@zilliz-project.iam.gserviceaccount.com"
+                        },
+                        "status": "AVAILABLE",
+                        "message": "",
+                        "createTime": "2026-12-07T02:00:00Z",
+                        "projectId": "proj-example",
+                        "relatedClusters": []
+                      }
+                    }
+                  },
+                  "AZURE": {
+                    "x-tab-label": "Azure Key Vault",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-azure-xxxxxxxxxxxxxxxxxxx",
+                        "regionId": "az-westus3",
+                        "keyIdentifier": "https://customer-vault.vault.azure.net/keys/cmek",
+                        "externalCred": {
+                          "clientId": "11111111-1111-1111-1111-111111111111",
+                          "tenantId": "22222222-2222-2222-2222-222222222222"
+                        },
+                        "status": "AVAILABLE",
+                        "message": "",
+                        "createTime": "2026-12-07T02:00:00Z",
+                        "projectId": "proj-example",
+                        "relatedClusters": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "查看 Customer Managed Encryption Key",
+            "description": "获取已注册的密钥配置及其最新观测状态。该读取不会准备身份，也不会发起新的 KMS 探测。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key の取得",
+            "description": "登録済みのキー構成とその最新の観測状態を取得します。この読み取りは ID の準備や新しい KMS プローブを行いません。"
+          }
+        },
+        "x-next-channel": "include"
+      },
+      "delete": {
+        "summary": "Delete Customer Managed Encryption Key Configuration",
+        "description": "Removes only the Zilliz configuration registration. Does not delete the cloud key, revoke IAM permissions, or delete a shared GCP identity. Repeated deletion of a known deleted configuration succeeds.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "description": "Key configuration integration ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-i18n": {
+              "zh-CN": {
+                "description": "密钥配置的 integration ID。"
+              },
+              "ja-JP": {
+                "description": "キー構成の integration ID。"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "The integration ID of the deleted key configuration.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "已删除密钥配置的 integration ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "削除されたキー構成の integration ID。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "The deleted key configuration.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "已删除的密钥配置。"
+                            },
+                            "ja-JP": {
+                              "description": "削除されたキー構成。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "deleted": {
+                    "summary": "deleted",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "integrationId": "integ-xxxxxxxxxxxxxxxxxxx"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "删除 Customer Managed Encryption Key 配置",
+            "description": "仅移除 Zilliz 侧的配置注册。不会删除云密钥、不会撤销 IAM 权限，也不会删除共享的 GCP 身份。重复删除已删除的配置将成功返回。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key 設定の削除",
+            "description": "Zilliz 側の構成登録のみを削除します。クラウドキーの削除、IAM 権限の取り消し、共有 GCP ID の削除は行いません。削除済み構成の再削除は成功として返されます。"
+          }
+        },
+        "x-next-channel": "include"
+      }
+    },
+    "/v2/customerManagedEncryptionKeys/authorizationMaterials": {
+      "post": {
+        "summary": "Prepare Customer Managed Encryption Key Authorization Materials",
+        "description": "Returns cloud-specific authorization materials. AWS initializes or reuses the project's stable External ID. GCP prepares or reuses a dedicated CMEK service account within the organization, project and region; retries reuse an existing preparation. Optionally supply externalCred.gcpProjectId and externalCred.serviceAccountEmail to reuse a prepared identity. Azure returns federation metadata resolved from the project and region. Cloud IAM authorization remains customer-managed.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "適切な権限を持つ API キーである必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "iamPolicy": {
+                              "type": "string",
+                              "description": "JSON-encoded IAM permissions policy for the AWS KMS key.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "AWS KMS 密钥的 IAM 权限策略（JSON 编码）。"
+                                },
+                                "ja-JP": {
+                                  "description": "AWS KMS キーの IAM 権限ポリシー（JSON エンコード）。"
+                                }
+                              }
+                            },
+                            "trustPolicy": {
+                              "type": "string",
+                              "description": "JSON-encoded trust policy for the AWS role.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "AWS 角色的信任策略（JSON 编码）。"
+                                },
+                                "ja-JP": {
+                                  "description": "AWS ロールの信頼ポリシー（JSON エンコード）。"
+                                }
+                              }
+                            },
+                            "zillizAccount": {
+                              "type": "string",
+                              "description": "Zilliz Cloud AWS account or principal to authorize.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "待授权的 Zilliz Cloud AWS 账号或主体。"
+                                },
+                                "ja-JP": {
+                                  "description": "認可する Zilliz Cloud の AWS アカウントまたはプリンシパル。"
+                                }
+                              }
+                            },
+                            "externalId": {
+                              "type": "string",
+                              "description": "Project External ID used when assuming the AWS role.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "代入 AWS 角色时使用的项目 External ID。"
+                                },
+                                "ja-JP": {
+                                  "description": "AWS ロールを引き受ける際に使用するプロジェクトの External ID。"
+                                }
+                              }
+                            },
+                            "permission": {
+                              "type": "array",
+                              "description": "GCP KMS IAM permissions required on the key.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "该密钥所需的 GCP KMS IAM 权限。"
+                                },
+                                "ja-JP": {
+                                  "description": "キーに必要な GCP KMS IAM 権限。"
+                                }
+                              }
+                            },
+                            "googleCloudServiceAccount": {
+                              "type": "string",
+                              "description": "Google Cloud service account to grant key access to.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "被授予密钥访问权限的 Google Cloud 服务账号。"
+                                },
+                                "ja-JP": {
+                                  "description": "キーへのアクセスを許可する Google Cloud サービス アカウント。"
+                                }
+                              }
+                            },
+                            "gcpProjectId": {
+                              "type": "string",
+                              "description": "GCP project owning the CMEK service account; use it in externalCred.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "拥有该 CMEK 服务账号的 GCP 项目；请在 externalCred 中使用。"
+                                },
+                                "ja-JP": {
+                                  "description": "CMEK サービス アカウントを所有する GCP プロジェクト。externalCred で使用してください。"
+                                }
+                              }
+                            },
+                            "credential": {
+                              "type": "object",
+                              "description": "Azure authorization credential of the key configuration.",
+                              "properties": {
+                                "clusterIssuerUrl": {
+                                  "type": "string",
+                                  "description": "OIDC issuer URL of the cluster.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "集群的 OIDC 签发者 URL。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "クラスターの OIDC 発行者 URL。"
+                                    }
+                                  }
+                                },
+                                "namespace": {
+                                  "type": "string",
+                                  "description": "Kubernetes namespace of the service account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "服务账号所在的 Kubernetes 命名空间。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "サービスアカウントの Kubernetes 名前空間。"
+                                    }
+                                  }
+                                },
+                                "serviceAccountName": {
+                                  "type": "string",
+                                  "description": "Name of the Kubernetes service account.",
+                                  "x-i18n": {
+                                    "zh-CN": {
+                                      "description": "Kubernetes 服务账号的名称。"
+                                    },
+                                    "ja-JP": {
+                                      "description": "Kubernetes サービスアカウントの名前。"
+                                    }
+                                  }
+                                }
+                              },
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "密钥配置的 Azure 授权凭据。"
+                                },
+                                "ja-JP": {
+                                  "description": "キー構成の Azure 認証情報。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "The cloud-specific authorization materials.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "云厂商特定的授权材料。"
+                            },
+                            "ja-JP": {
+                              "description": "クラウド固有の認証材料。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "AWS": {
+                    "x-tab-label": "AWS KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "iamPolicy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"kms:Encrypt\",\"kms:Decrypt\",\"kms:GenerateDataKey\"],\"Resource\":\"*\"}]}",
+                        "trustPolicy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Condition\":{\"StringEquals\":{\"sts:ExternalId\":\"zilliz-external-AbCdEf12345678\"}}}]}",
+                        "zillizAccount": "arn:aws:iam::123456789012:root",
+                        "externalId": "zilliz-external-AbCdEf12345678"
+                      }
+                    }
+                  },
+                  "GCP": {
+                    "x-tab-label": "GCP Cloud KMS",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "permission": [
+                          "cloudkms.cryptoKeyEncrypterDecrypter"
+                        ],
+                        "googleCloudServiceAccount": "cmek-example@zilliz-project.iam.gserviceaccount.com",
+                        "gcpProjectId": "zilliz-project"
+                      }
+                    }
+                  },
+                  "AZURE": {
+                    "x-tab-label": "Azure Key Vault",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "credential": {
+                          "clusterIssuerUrl": "https://oidc.prod-identity.azure.net/00000000-0000-0000-0000-000000000000",
+                          "namespace": "zilliz-cmek",
+                          "serviceAccountName": "zilliz-cmek-sa"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "生成 Customer Managed Encryption Key 授权材料",
+            "description": "返回云厂商特定的授权材料。AWS 会初始化或复用项目稳定的 External ID；GCP 会在组织、项目和地域内准备或复用专用的 CMEK 服务账号，重试将复用已准备的凭据；可传入 externalCred.gcpProjectId 与 externalCred.serviceAccountEmail 以复用已准备的身份。Azure 返回由项目与地域解析出的联合身份验证材料。云 IAM 授权始终由客户管理。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key 認証材料の準備",
+            "description": "クラウド固有の認証材料を返します。AWS はプロジェクトの安定した External ID を初期化または再利用し、GCP は組織・プロジェクト・リージョン内に専用の CMEK サービスアカウントを準備または再利用します（再試行は既存の準備を再利用）。externalCred.gcpProjectId と externalCred.serviceAccountEmail を指定すると準備済みの ID を再利用できます。Azure はプロジェクトとリージョンから解決されたフェデレーション資料を返します。クラウド IAM 認可は引き続きお客様が管理します。"
+          }
+        },
+        "x-next-channel": "include",
+        "requestBody": {
+          "description": "Prepare cloud authorization materials.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Prepare cloud authorization materials. GCP may provision a reusable, dedicated CMEK service account.",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "description": "Project ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "プロジェクト ID。"
+                      }
+                    }
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "description": "Target region ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "目标地域 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "ターゲット リージョン ID。"
+                      }
+                    }
+                  },
+                  "keyIdentifier": {
+                    "type": "string",
+                    "description": "Optional key identifier for a key-scoped permissions policy.",
+                    "maxLength": 1024,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "可选的密钥标识符，用于生成限定到该密钥的权限策略。"
+                      },
+                      "ja-JP": {
+                        "description": "キー スコープの権限ポリシーのための任意のキー識別子。"
+                      }
+                    }
+                  },
+                  "externalCred": {
+                    "type": "object",
+                    "description": "Cloud-specific credentials. Supply only the fields belonging to the selected region's cloud.",
+                    "properties": {
+                      "roleArn": {
+                        "type": "string",
+                        "description": "AWS IAM role ARN.",
+                        "maxLength": 2048,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "AWS IAM 角色 ARN。"
+                          },
+                          "ja-JP": {
+                            "description": "AWS IAM ロール ARN。"
+                          }
+                        }
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "AWS External ID assigned to this project, or an existing project CMEK role's External ID.",
+                        "maxLength": 1224,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "分配给本项目的 AWS External ID，或本项目已有 CMEK 角色的 External ID。"
+                          },
+                          "ja-JP": {
+                            "description": "このプロジェクトに割り当てられた AWS External ID、または既存のプロジェクト CMEK ロールの External ID。"
+                          }
+                        }
+                      },
+                      "gcpProjectId": {
+                        "type": "string",
+                        "description": "GCP project ID of the CMEK service account returned by authorizationMaterials.",
+                        "maxLength": 128,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 返回的 CMEK 服务账号所在的 GCP 项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が返す CMEK サービスアカウントの GCP プロジェクト ID。"
+                          }
+                        }
+                      },
+                      "serviceAccountEmail": {
+                        "type": "string",
+                        "description": "CMEK service account email returned as googleCloudServiceAccount by authorizationMaterials.",
+                        "maxLength": 254,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 以 googleCloudServiceAccount 返回的 CMEK 服务账号邮箱。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が googleCloudServiceAccount として返す CMEK サービスアカウントのメールアドレス。"
+                          }
+                        }
+                      },
+                      "clientId": {
+                        "type": "string",
+                        "description": "Azure application or managed identity client ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 应用或托管标识的客户端 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure アプリケーションまたはマネージド ID のクライアント ID。"
+                          }
+                        }
+                      },
+                      "tenantId": {
+                        "type": "string",
+                        "description": "Azure tenant ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 租户 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure テナント ID。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "云厂商特定的凭据。仅填写所选地域对应云厂商的字段。"
+                      },
+                      "ja-JP": {
+                        "description": "クラウド固有の認証情報。選択したリージョンのクラウドに該当するフィールドのみを指定してください。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "projectId",
+                  "regionId"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "准备云授权材料。GCP 可能会预配可复用的专用 CMEK 服务账号。"
+                  },
+                  "ja-JP": {
+                    "description": "クラウド認証材料を準備します。GCP では再利用可能な専用 CMEK サービスアカウントがプロビジョニングされる場合があります。"
+                  }
+                }
+              },
+              "examples": {
+                "AWS": {
+                  "summary": "AWS KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "aws-us-west-2",
+                    "keyIdentifier": "arn:aws:kms:us-west-2:123456789012:key/12345678-1234-1234-1234-123456789012"
+                  }
+                },
+                "GCP": {
+                  "summary": "GCP Cloud KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "gcp-us-west1"
+                  }
+                },
+                "Azure": {
+                  "summary": "Azure Key Vault",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "az-westus3"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "准备云授权材料。"
+            },
+            "ja-JP": {
+              "description": "クラウド認証材料を準備します。"
+            }
+          }
+        }
+      }
+    },
+    "/v2/customerManagedEncryptionKeys/validate": {
+      "post": {
+        "summary": "Validate Customer Managed Encryption Key Configuration",
+        "description": "Verifies a candidate configuration without registering it and returns success and message, matching Storage Integration validation. A completed negative verification returns HTTP 200 with success=false. AWS checks role assumption, key metadata and enabled state without an encrypt/decrypt probe. GCP and Azure also probe encryption and decryption.",
+        "tags": [
+          "Customer Managed Encryption Key Operations (V2)"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "The authentication token should be an API key with appropriate privileges.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{TOKEN}}",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "认证令牌，应为具备适当权限的 API 密钥。"
+              },
+              "ja-JP": {
+                "description": "適切な権限を持つ API キーである必要があります。"
+              }
+            },
+            "x-i18n-langs": [
+              "zh-CN"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "返回成功结果或错误消息。"
+              },
+              "ja-JP": {
+                "description": "成功した結果またはエラーメッセージを返します。"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "x-tab-label": "success",
+                      "type": "object",
+                      "description": "A successful response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "成功响应。"
+                        },
+                        "ja-JP": {
+                          "description": "成功したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int32",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          },
+                          "example": 0
+                        },
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "success": {
+                              "type": "boolean",
+                              "description": "Whether the configuration passed validation.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "配置是否通过校验。"
+                                },
+                                "ja-JP": {
+                                  "description": "構成が検証に合格したかどうか。"
+                                }
+                              }
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "Validation result message; empty on success.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "校验结果消息；成功时为空。"
+                                },
+                                "ja-JP": {
+                                  "description": "検証結果のメッセージ。成功時は空。"
+                                }
+                              }
+                            }
+                          },
+                          "description": "The validation result.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "校验结果。"
+                            },
+                            "ja-JP": {
+                              "description": "検証結果。"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "x-tab-label": "failure",
+                      "type": "object",
+                      "description": "A failure response.",
+                      "x-i18n": {
+                        "zh-CN": {
+                          "description": "失败响应。"
+                        },
+                        "ja-JP": {
+                          "description": "失敗したレスポンス。"
+                        }
+                      },
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "The response code.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "响应码。"
+                            },
+                            "ja-JP": {
+                              "description": "レスポンスコード。"
+                            }
+                          }
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "The error message.",
+                          "x-i18n": {
+                            "zh-CN": {
+                              "description": "错误消息。"
+                            },
+                            "ja-JP": {
+                              "description": "エラーメッセージ。"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "success": {
+                    "summary": "success",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "success": true,
+                        "message": ""
+                      }
+                    }
+                  },
+                  "failure": {
+                    "summary": "validation failed",
+                    "value": {
+                      "code": 0,
+                      "data": {
+                        "success": false,
+                        "message": "The KMS key is disabled."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-i18n": {
+          "zh-CN": {
+            "summary": "校验 Customer Managed Encryption Key 配置",
+            "description": "在不注册的情况下校验候选配置并返回 success 与 message，与 Storage Integration 的校验一致。已完成的不通过校验会以 HTTP 200 返回 success=false。AWS 检查角色代入、密钥元数据与启用状态（不做加解密探测）；GCP 与 Azure 还会探测加密与解密。"
+          },
+          "ja-JP": {
+            "summary": "Customer Managed Encryption Key 設定の検証",
+            "description": "登録せずに候補構成を検証し、success と message を返します（Storage Integration の検証と同様）。完了した不成立の検証は HTTP 200 で success=false を返します。AWS はロールの引き受け・キーのメタデータ・有効状態を確認し、GCP と Azure も暗号化と復号をプローブします。"
+          }
+        },
+        "x-next-channel": "include",
+        "requestBody": {
+          "description": "Cloud-specific customer-managed encryption key configuration.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Customer-managed encryption key configuration. The cloud provider is derived from regionId.",
+                "properties": {
+                  "projectId": {
+                    "type": "string",
+                    "description": "Project ID.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "项目 ID。"
+                      },
+                      "ja-JP": {
+                        "description": "プロジェクト ID。"
+                      }
+                    }
+                  },
+                  "regionId": {
+                    "type": "string",
+                    "description": "Region ID, for example aws-us-west-2, gcp-us-west1, or az-westus3.",
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "地域 ID，例如 aws-us-west-2、gcp-us-west1 或 az-westus3。"
+                      },
+                      "ja-JP": {
+                        "description": "リージョン ID。例：aws-us-west-2、gcp-us-west1、az-westus3。"
+                      }
+                    }
+                  },
+                  "keyIdentifier": {
+                    "type": "string",
+                    "description": "AWS KMS Key ARN, GCP CryptoKey resource name, or versionless Azure Key Vault Key URL.",
+                    "maxLength": 1024,
+                    "minLength": 0,
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "AWS KMS 密钥 ARN、GCP CryptoKey 资源名，或不含版本号的 Azure Key Vault 密钥 URL。"
+                      },
+                      "ja-JP": {
+                        "description": "AWS KMS キー ARN、GCP CryptoKey リソース名、またはバージョンなしの Azure Key Vault キー URL。"
+                      }
+                    }
+                  },
+                  "externalCred": {
+                    "type": "object",
+                    "description": "Cloud-specific credentials. Supply only the fields belonging to the selected region's cloud.",
+                    "properties": {
+                      "roleArn": {
+                        "type": "string",
+                        "description": "AWS IAM role ARN.",
+                        "maxLength": 2048,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "AWS IAM 角色 ARN。"
+                          },
+                          "ja-JP": {
+                            "description": "AWS IAM ロール ARN。"
+                          }
+                        }
+                      },
+                      "externalId": {
+                        "type": "string",
+                        "description": "AWS External ID assigned to this project, or an existing project CMEK role's External ID.",
+                        "maxLength": 1224,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "分配给本项目的 AWS External ID，或本项目已有 CMEK 角色的 External ID。"
+                          },
+                          "ja-JP": {
+                            "description": "このプロジェクトに割り当てられた AWS External ID、または既存のプロジェクト CMEK ロールの External ID。"
+                          }
+                        }
+                      },
+                      "gcpProjectId": {
+                        "type": "string",
+                        "description": "GCP project ID of the CMEK service account returned by authorizationMaterials.",
+                        "maxLength": 128,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 返回的 CMEK 服务账号所在的 GCP 项目 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が返す CMEK サービスアカウントの GCP プロジェクト ID。"
+                          }
+                        }
+                      },
+                      "serviceAccountEmail": {
+                        "type": "string",
+                        "description": "CMEK service account email returned as googleCloudServiceAccount by authorizationMaterials.",
+                        "maxLength": 254,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "authorizationMaterials 以 googleCloudServiceAccount 返回的 CMEK 服务账号邮箱。"
+                          },
+                          "ja-JP": {
+                            "description": "authorizationMaterials が googleCloudServiceAccount として返す CMEK サービスアカウントのメールアドレス。"
+                          }
+                        }
+                      },
+                      "clientId": {
+                        "type": "string",
+                        "description": "Azure application or managed identity client ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 应用或托管标识的客户端 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure アプリケーションまたはマネージド ID のクライアント ID。"
+                          }
+                        }
+                      },
+                      "tenantId": {
+                        "type": "string",
+                        "description": "Azure tenant ID.",
+                        "maxLength": 36,
+                        "minLength": 0,
+                        "x-i18n": {
+                          "zh-CN": {
+                            "description": "Azure 租户 ID。"
+                          },
+                          "ja-JP": {
+                            "description": "Azure テナント ID。"
+                          }
+                        }
+                      }
+                    },
+                    "x-i18n": {
+                      "zh-CN": {
+                        "description": "云厂商特定的凭据。仅填写所选地域对应云厂商的字段。"
+                      },
+                      "ja-JP": {
+                        "description": "クラウド固有の認証情報。選択したリージョンのクラウドに該当するフィールドのみを指定してください。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "externalCred",
+                  "keyIdentifier",
+                  "projectId",
+                  "regionId"
+                ],
+                "x-i18n": {
+                  "zh-CN": {
+                    "description": "客户托管加密密钥配置。云厂商由 regionId 推断。"
+                  },
+                  "ja-JP": {
+                    "description": "カスタマー管理暗号化キーの構成。クラウド プロバイダーは regionId から導かれます。"
+                  }
+                }
+              },
+              "examples": {
+                "AWS": {
+                  "summary": "AWS KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "aws-us-west-2",
+                    "keyIdentifier": "arn:aws:kms:us-west-2:123456789012:key/12345678-1234-1234-1234-123456789012",
+                    "externalCred": {
+                      "roleArn": "arn:aws:iam::123456789012:role/zilliz-cmek"
+                    }
+                  }
+                },
+                "GCP": {
+                  "summary": "GCP Cloud KMS",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "gcp-us-west1",
+                    "keyIdentifier": "projects/customer-project/locations/us-west1/keyRings/prod/cryptoKeys/cmek",
+                    "externalCred": {
+                      "gcpProjectId": "zilliz-project",
+                      "serviceAccountEmail": "cmek-example@zilliz-project.iam.gserviceaccount.com"
+                    }
+                  }
+                },
+                "Azure": {
+                  "summary": "Azure Key Vault",
+                  "value": {
+                    "projectId": "proj-example",
+                    "regionId": "az-westus3",
+                    "keyIdentifier": "https://customer-vault.vault.azure.net/keys/cmek",
+                    "externalCred": {
+                      "clientId": "11111111-1111-1111-1111-111111111111",
+                      "tenantId": "22222222-2222-2222-2222-222222222222"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "x-i18n": {
+            "zh-CN": {
+              "description": "云厂商特定的客户托管加密密钥配置。"
+            },
+            "ja-JP": {
+              "description": "クラウド固有のカスタマー管理暗号化キーの構成。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

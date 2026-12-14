@@ -541,5 +541,17 @@
         "description": "モデルプロバイダー統合を管理し、認証情報を検証するエンドポイント。"
       }
     }
+  },
+  {
+    "name": "customer-managed-encryption-key-operations-v2",
+    "description": "Endpoints for registering and verifying customer-managed encryption key (CMEK) configurations across AWS KMS, GCP Cloud KMS and Azure Key Vault.",
+    "x-i18n": {
+      "zh-CN": {
+        "description": "注册并校验跨 AWS KMS、GCP Cloud KMS 与 Azure Key Vault 的客户托管加密密钥（CMEK）配置的接口。"
+      },
+      "ja-JP": {
+        "description": "AWS KMS、GCP Cloud KMS、Azure Key Vault にわたるカスタマー管理暗号化キー（CMEK）構成を登録・検証するエンドポイント。"
+      }
+    }
   }
 ]

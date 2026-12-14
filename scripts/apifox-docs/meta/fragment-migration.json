@@ -287,6 +287,13 @@
       "service": "model-integrations-v2",
       "operationCount": 6,
       "migrationState": "legacy-shadow-required"
+    },
+    {
+      "file": "41-customer-managed-encryption-keys-v2.json",
+      "apiSurface": "control-plane",
+      "service": "customer-managed-encryption-keys-v2",
+      "operationCount": 6,
+      "migrationState": "legacy-shadow-required"
     }
   ]
 }

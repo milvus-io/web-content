@@ -1751,6 +1751,22 @@
                                 }
                               }
                             },
+                            "camPolicy": {
+                              "type": "string",
+                              "description": "CAM policy document for accessing the storage bucket.",
+                              "x-i18n": {
+                                "zh-CN": {
+                                  "description": "用于访问存储桶的 CAM 策略文档。"
+                                },
+                                "ja-JP": {
+                                  "description": "ストレージバケットにアクセスするための CAM ポリシードキュメント。"
+                                }
+                              },
+                              "x-next-channel": "include",
+                              "x-include-target": [
+                                "zilliz"
+                              ]
+                            },
                             "trustPolicy": {
                               "type": "string",
                               "description": "Trust policy document for the role to be assumed.",
