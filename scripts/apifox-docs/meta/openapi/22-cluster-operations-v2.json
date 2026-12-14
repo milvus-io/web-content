@@ -1205,7 +1205,7 @@
                   },
                   "version": {
                     "type": "object",
-                    "description": "Version selection for a new empty dedicated cluster. ORIGIN is not supported. When supplied, `regionId` is required. Omit it to use the existing default selection.",
+                    "description": "Version selection for a new empty dedicated cluster. When supplied, `regionId` is required. Omit it to use the existing default selection. For the eligible version options in each region, see [List Cluster Version Options](https://docs.zilliz.com/reference/restful/list-cluster-version-options-v2).",
                     "properties": {
                       "milvusVersion": {
                         "type": "string",
@@ -1244,10 +1244,10 @@
                     ],
                     "x-i18n": {
                       "zh-CN": {
-                        "description": "新建空 Dedicated 集群的版本选择，不支持 ORIGIN。指定该字段时必须同时提供 `regionId`；省略时使用现有的默认版本选择。"
+                        "description": "新建空 Dedicated 集群的版本选择。指定该字段时必须同时提供 `regionId`；省略时使用现有的默认版本选择。各地域的可用版本选项请参见 [查询可选集群版本](https://docs.zilliz.com.cn/reference/restful/list-cluster-version-options-v2)。"
                       },
                       "ja-JP": {
-                        "description": "新規の空の専用クラスター向けのバージョン選択。ORIGIN はサポートされません。指定する場合は `regionId` が必須です。省略した場合は既存のデフォルト選択が使用されます。"
+                        "description": "新規の空の専用クラスター向けのバージョン選択。指定する場合は `regionId` が必須です。省略した場合は既存のデフォルト選択が使用されます。各地域で選択可能なバージョンオプションは、[List Cluster Version Options](https://docs.zilliz.com/reference/restful/list-cluster-version-options-v2) を参照してください。"
                       }
                     },
                     "x-include-target": [

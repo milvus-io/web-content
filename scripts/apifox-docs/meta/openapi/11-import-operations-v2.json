@@ -58,6 +58,30 @@
             "x-added-at": "2.6.x",
             "x-last-modified": "2.6.x",
             "x-deprecated-since": null
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional idempotency key to avoid duplicate import job submissions.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "x-added-at": "2.6.x",
+              "x-last-modified": "2.6.x",
+              "x-deprecated-since": null
+            },
+            "example": "import-batch-001",
+            "x-i18n": {
+              "zh-CN": {
+                "description": "可选幂等键，防止重复提交导入任务。"
+              },
+              "ja-JP": {
+                "description": "インポートジョブの重複送信を避けるための省略可能な冪等性キー。"
+              }
+            },
+            "x-added-at": "2.6.x",
+            "x-last-modified": "2.6.x",
+            "x-deprecated-since": null
           }
         ],
         "requestBody": {
