@@ -227,8 +227,6 @@ All code samples on this page are in PyMilvus 3.0.4. Upgrade your PyMilvus insta
     Once there are query nodes in a resource group, you can load collections to this resource group. The following snippet assumes that a collection named `demo` already exists.
 
     ```python
-    from pymilvus import Collection
-
     collection_name = "demo"
 
     # Milvus loads the collection to the default resource group.
@@ -237,7 +235,7 @@ All code samples on this page are in PyMilvus 3.0.4. Upgrade your PyMilvus insta
     # Or, you can ask Milvus load the collection to the desired resource group.
     # make sure that query nodes num should be greater or equal to replica_number
     resource_groups = ['rg']
-    milvus_client.load_collection(replica_number=2, _resource_groups=resource_groups) 
+    milvus_client.load_collection(collection_name, replica_number=2, _resource_groups=resource_groups)
     ```
 
     Also, you can just load a partition into a resource group and have its replicas distributed among several resource groups. The following assumes that a collection named `Books` already exists and it has a partition named `Novels`.

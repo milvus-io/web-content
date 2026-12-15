@@ -149,8 +149,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/milvus-io/milvus/client/v2/entity"
-    "github.com/milvus-io/milvus/client/v2/milvusclient"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -346,6 +346,7 @@ curl --request POST \
 #     ]
 # }
 ```
+
 
 Milvus ranks the search results by their similarity scores to the query vector in descending order. The similarity score is also termed the distance to the query vector, and its value ranges vary with the metric types in use.
 
@@ -688,6 +689,7 @@ curl --request POST \
 # }
 ```
 
+
 ## Primary-Key Search
 
 Instead of setting query vectors, you can use primary keys if the query vectors already exist in the target collection.
@@ -855,6 +857,7 @@ curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
     }
   }'
 ```
+
 
 ## ANN Search in Partition
 
@@ -1086,6 +1089,7 @@ curl --request POST \
 #     "topks":[3]
 # }
 ```
+
 
 ## Use Output Fields
 
@@ -1327,6 +1331,7 @@ curl --request POST \
 # }
 ```
 
+
 ## Sort Search Results by Scalar Fields
 
 By default, Milvus orders search results by their similarity score to the query vector. If you want the returned entities to follow a scalar field order, add `order_by_fields` to the search request.
@@ -1524,6 +1529,7 @@ curl --request POST \
     "orderByFields": ["price:asc"]
 }'
 ```
+
 
 You can also sort by multiple scalar fields. Milvus applies the fields in the order that you specify. In the following example, Milvus sorts results by `price` in ascending order. For entities with the same `price`, Milvus then sorts by `rating` in descending order.
 
@@ -1730,6 +1736,7 @@ curl --request POST \
     "orderByFields": ["price:asc", "rating:desc"]
 }'
 ```
+
 
 For entities with the same values in all specified order-by fields, Milvus keeps the original similarity-score order.
 
@@ -1947,6 +1954,7 @@ curl --request POST \
 }'
 ```
 
+
 ## Temporarily set a timezone for a search
 
 If your collection has a `TIMESTAMPTZ` field, you can temporarily override the database or collection default timezone for a single operation by setting the `timezone` parameter in the search call. This controls how `TIMESTAMPTZ` values are displayed and compared during the operation.
@@ -2125,6 +2133,7 @@ curl -X POST "http://localhost:19530/v2/vectordb/entities/search" \
   }
 }'
 ```
+
 
 ## Enhancing ANN Search
 

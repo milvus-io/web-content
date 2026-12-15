@@ -36,9 +36,9 @@ The following code snippet demonstrates how to create a SearchIterator.
 </div>
 
 ```python
-from pymilvus import connections, Collection
+from pymilvus import MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri="http://localhost:19530",
     token="root:Milvus"
 )
@@ -47,12 +47,11 @@ connections.connect(
 query_vectors = [
     [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592]]
 
-collection = Collection("iterator_collection")
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name="iterator_collection",
     data=query_vectors,
     anns_field="vector",
-    param={"metric_type": "L2", "params": {"nprobe": 16}},
+    search_params={"metric_type": "L2", "params": {"nprobe": 16}},
     # highlight-next-line
     batch_size=50,
     output_fields=["color"],
@@ -268,6 +267,7 @@ if (!status.IsOk()) {
 }
 ```
 
+
 In the above examples, you have set the number of entities to return per search (**batch_size**/**batchSize**) to 50, and the total number of entities to return (**topK**) to 20,000.
 
 ## Use SearchIterator
@@ -432,5 +432,6 @@ while (true) {
     }
 }
 ```
+
 
 In the above code examples, you have created an infinite loop and called the **next()** method in the loop to store the search results in a variable and closed the iterator when the **next()** returns nothing.

@@ -126,11 +126,11 @@ Notes:
 After installing the [Milvus Operator](install_cluster-milvusoperator.md), start a Milvus cluster with Woodpecker enabled using the official sample:
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 ```
 
-This sample configures Woodpecker as the message queue and enables the Streaming Node. To deploy a specific Milvus release (for example, `v3.0.7`), download `milvus_cluster_woodpecker.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.7` before running `kubectl apply`. The first startup may take time to pull images; wait until all pods are ready:
+This sample configures Woodpecker as the message queue and enables the Streaming Node. Using `kubectl create -f` avoids unintentionally triggering a rolling upgrade on an existing `my-release` cluster (`AlreadyExists` is returned instead). To deploy a specific Milvus release (for example, `v3.0.7`), download `milvus_cluster_woodpecker_3_0.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.7` before running `kubectl create -f`. The first startup may take time to pull images; wait until all pods are ready:
 
 ```bash
 kubectl get pods

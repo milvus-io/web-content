@@ -89,24 +89,20 @@ Once an address is displayed in the **ADDRESS** field, the Layer-7 load balancer
 
 ## Verify the connection through the Layer-7 load balancer
 
-This guide uses PyMilvus to verify the connection to the Milvus service behind the Layer-7 load balancer we have just created. For detailed steps, [read this](https://milvus.io/docs/v2.3.x/example_code.md).
+This guide uses PyMilvus to verify the connection to the Milvus service behind the Layer-7 load balancer we have just created. For detailed steps, refer to [Quickstart](quickstart.md).
 
 ```python
-from pymilvus import (
-    connections,
-    utility,
-    FieldSchema,
-    CollectionSchema,
-    DataType,
-    Collection,
-)
+from pymilvus import MilvusClient
 
-connections.connect("default", host="k8s-milvus-milvusde-2f72215c02-778371620.us-east-2.elb.amazonaws.com", port="443", secure=True, server_name="milvus-demo.milvus.io")
+client = MilvusClient(
+    uri="https://k8s-milvus-milvusde-2f72215c02-778371620.us-east-2.elb.amazonaws.com:443",
+    server_name="milvus-demo.milvus.io",
+)
 ```
 
 <div class="alert note">
 
-- The **host** and **server_name** should replace with your own.
-- If you have set up a DNS record to map domain name to the alb, replace the **host** with the domain name and omit **server_name**.
+- Replace the hostname in **uri** and **server_name** with your own.
+- If you have set up a DNS record to map your domain name to the ALB, use the domain name in **uri** and omit **server_name**.
 
 </div>
