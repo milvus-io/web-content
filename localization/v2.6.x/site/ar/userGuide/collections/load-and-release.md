@@ -1,11 +1,11 @@
 ---
 id: load-and-release.md
-title: التحميل والتحرير
+title: التحميل والإفراج
 summary: >-
-  تحميل مجموعة هو الشرط الأساسي لإجراء عمليات البحث عن التشابه والاستعلامات في
-  المجموعات. تركز هذه الصفحة على إجراءات تحميل مجموعة وتحريرها.
+  يُعد تحميل المجموعة شرطًا أساسيًا لإجراء عمليات البحث عن التشابه والاستعلامات
+  داخل المجموعات. تركز هذه الصفحة على إجراءات تحميل المجموعة وإلغاء تحميلها.
 ---
-<h1 id="Load--Release" class="common-anchor-header">التحميل والتحرير<button data-href="#Load--Release" class="anchor-icon" translate="no">
+<h1 id="Load--Release" class="common-anchor-header">التحميل والإفراج<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,8 +20,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>تحميل مجموعة هو الشرط الأساسي لإجراء عمليات البحث عن التشابه والاستعلامات في المجموعات. تركز هذه الصفحة على إجراءات تحميل مجموعة وتحريرها.</p>
-<h2 id="Load-Collection" class="common-anchor-header">تحميل مجموعة<button data-href="#Load-Collection" class="anchor-icon" translate="no">
+    </button></h1><p>يعد تحميل المجموعة شرطًا أساسيًا لإجراء عمليات البحث عن التشابه والاستعلامات في المجموعات. تركز هذه الصفحة على إجراءات تحميل المجموعة وإلغاء تحميلها.</p>
+<h2 id="Load-Collection" class="common-anchor-header">تحميل المجموعة<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,10 +36,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>عند تحميل مجموعة، يقوم برنامج Milvus بتحميل ملفات الفهرس والبيانات الأولية لجميع الحقول في الذاكرة للاستجابة السريعة لعمليات البحث والاستعلامات. تتم فهرسة الكيانات التي يتم إدراجها بعد تحميل المجموعة وتحميلها تلقائيًا.</p>
-<p>توضح مقتطفات التعليمات البرمجية التالية كيفية تحميل مجموعة.</p>
+    </button></h2><p>عند تحميل مجموعة، يقوم Milvus بتحميل ملفات الفهرس والبيانات الأولية لجميع الحقول إلى الذاكرة من أجل الاستجابة السريعة لعمليات البحث والاستعلامات. يتم فهرسة وتحميل الكيانات التي يتم إدراجها بعد تحميل المجموعة تلقائيًا.</p>
+<div class="alert note">
+<blockquote>
+<p>بعد إعادة التشغيل، يقوم كل من Milvus Standalone وMilvus Cluster بإعادة تحميل المجموعات التي تم تحميلها مسبقًا تلقائيًا إذا ظلت البيانات الوصفية والبيانات الأساسية سليمة. يمكنك تخطي استدعاء <code translate="no">load_collection()</code> مرة أخرى لتلك المجموعات. تظل المجموعات التي تم تحريرها قبل إعادة التشغيل غير محملة حتى تقوم بتحميلها صراحةً.</p>
+<p>قد تكون عمليات البحث والاستعلامات غير متاحة مؤقتًا أثناء إعادة تحميل المجموعة. استخدم <code translate="no">get_load_state()</code> للتأكد من أن المجموعة جاهزة ( <code translate="no">Loaded</code> ) قبل استئناف عمليات البحث والاستعلامات.</p>
+</blockquote>
+</div>
+<p>توضح مقتطفات الكود التالية كيفية تحميل مجموعة.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -216,13 +227,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكن لـ Milvus تحميل الحقول المتضمنة في عمليات البحث والاستعلامات فقط، مما يقلل من استخدام الذاكرة ويحسن أداء البحث.</p>
+    </button></h2><p>يمكن لـ Milvus تحميل الحقول المرتبطة بعمليات البحث والاستعلامات فقط، مما يقلل من استخدام الذاكرة ويحسن أداء البحث.</p>
 <div class="alert note">
-<p>التحميل الجزئي للمجموعة هو حاليًا في مرحلة تجريبية ولا يوصى باستخدامه في الإنتاج.</p>
+<p>يُعد التحميل الجزئي للمجموعات حاليًا في مرحلة تجريبية ولا يُنصح باستخدامه في بيئة الإنتاج.</p>
 </div>
-<p>يفترض مقتطف الشيفرة التالي أنك أنشأت مجموعة باسم <strong>my_collection،</strong> وهناك حقلين باسم <strong>my_id</strong> و <strong>my_vector</strong> في المجموعة.</p>
+<p>يفترض مقتطف الشفرة التالي أنك قمت بإنشاء مجموعة باسم <strong>my_collection،</strong> وأن المجموعة تحتوي على حقلين باسم <strong>my_id</strong> و <strong>my_vector</strong>.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -293,9 +309,9 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>إذا اخترت تحميل حقول محددة، تجدر الإشارة إلى أن الحقول المضمنة في <code translate="no">load_fields</code> فقط يمكن استخدامها كمرشحات وحقول إخراج في عمليات البحث والاستعلامات. يجب عليك دائمًا تضمين أسماء الحقول الأساسية وحقل متجه واحد على الأقل في <code translate="no">load_fields</code>.</p>
-<p>يمكنك أيضًا استخدام <code translate="no">skip_load_dynamic_field</code> لتحديد ما إذا كان سيتم تحميل الحقل الديناميكي أم لا. الحقل الديناميكي عبارة عن حقل JSON محجوز يسمى <strong>$meta</strong> ويحفظ جميع الحقول غير المعرفة من قبل النظام الأساسي وقيمها في أزواج قيمة المفتاح. عند تحميل الحقل الديناميكي، يتم تحميل جميع المفاتيح في الحقول وإتاحتها للتصفية والإخراج. إذا كانت جميع المفاتيح في الحقل الديناميكي غير متضمنة في تصفية البيانات الوصفية والإخراج، قم بتعيين <code translate="no">skip_load_dynamic_field</code> إلى <code translate="no">True</code>.</p>
-<p>لتحميل المزيد من الحقول بعد تحميل المجموعة، تحتاج إلى تحرير المجموعة أولاً لتجنب الأخطاء المحتملة التي قد تحدث بسبب تغييرات الفهرس.</p>
+<p>إذا اخترت تحميل حقول محددة، تجدر الإشارة إلى أن الحقول المدرجة في <code translate="no">load_fields</code> هي فقط التي يمكن استخدامها كمرشحات وحقول إخراج في عمليات البحث والاستعلامات. يجب عليك دائمًا تضمين أسماء الحقل الأساسي وحقل متجه واحد على الأقل في <code translate="no">load_fields</code>.</p>
+<p>يمكنك أيضًا استخدام <code translate="no">skip_load_dynamic_field</code> لتحديد ما إذا كان سيتم تحميل الحقل الديناميكي أم لا. الحقل الديناميكي هو حقل JSON محجوز يُسمى <strong>$meta</strong> ويحفظ جميع الحقول غير المحددة في المخطط وقيمها في أزواج من المفاتيح والقيم. عند تحميل الحقل الديناميكي، يتم تحميل جميع المفاتيح الموجودة في الحقول وتصبح متاحة للتصفية والإخراج. إذا لم تكن جميع المفاتيح الموجودة في الحقل الديناميكي مشمولة في تصفية البيانات الوصفية والإخراج، فقم بتعيين <code translate="no">skip_load_dynamic_field</code> إلى <code translate="no">True</code>.</p>
+<p>لتحميل المزيد من الحقول بعد تحميل المجموعة، تحتاج إلى تحرير المجموعة أولاً لتجنب الأخطاء المحتملة التي قد تظهر بسبب تغييرات الفهرس.</p>
 <h2 id="Release-Collection" class="common-anchor-header">تحرير المجموعة<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -311,10 +327,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>عمليات البحث والاستعلامات هي عمليات تستهلك الكثير من الذاكرة. لتوفير التكلفة، يُنصح بتحرير المجموعات غير المستخدمة حاليًا.</p>
-<p>يوضح مقتطف الشيفرة التالي كيفية تحرير مجموعة.</p>
+    </button></h2><p>تعد عمليات البحث والاستعلامات عمليات تستهلك قدرًا كبيرًا من الذاكرة. لتقليل التكلفة، يُنصح بتحرير المجموعات التي لا تُستخدم حاليًا.</p>
+<p>يوضح مقتطف الشفرة التالي كيفية تحرير مجموعة.</p>
 <div class="multipleCode">
-   <a href="#python">بايثون</a> <a href="#java">جافا جافا</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

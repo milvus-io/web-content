@@ -1,11 +1,12 @@
 ---
 id: inverted.md
-title: مقلوب
+title: INVERTED
 summary: >-
-  استخدم الفهارس «INVERTED» لتصفية القيم في الحقول القياسية والمصفوفات ومسارات
-  JSON المحددة النوع.
+  استخدم الكلمة المفتاحية INVERTED لتصفية القيم العددية في الحقول العددية
+  والمصفوفات ومسارات JSON المُحدَّدة النوع. تحقق من المرشحات المدعومة، واستخدام
+  الذاكرة، وإنشاء الفهارس.
 ---
-<h1 id="INVERTED" class="common-anchor-header">مقلوب<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> يقوم بتعيين قيم الحقول إلى الكيانات التي تحتوي عليها لتسريع عملية التصفية القياسية.</p>
+    </button></h1><p><code translate="no">INVERTED</code> هو فهرس سكالي عام الغرض يقوم بتعيين كل قيمة حقل مميزة إلى الكيانات التي تحتوي عليها. بدلاً من مسح كل كيان أثناء التصفية السكالية، فإنه يبحث عن معرّفات الكيانات المطابقة مباشرةً من خلال عمليات التعيين هذه بين القيم والكيانات.</p>
+<p>استخدم « <code translate="no">INVERTED</code> » لتسريع عملية التصفية عبر الحقول العددية الشائعة، والحقول ذات الكاردينالية العالية التي تحتوي على العديد من القيم المتميزة، وعناصر « <code translate="no">ARRAY</code> »، ومسارات « <code translate="no">JSON</code> » المحددة النوع. تتناول هذه الصفحة الأهداف والمرشحات المدعومة، والاعتبارات المتعلقة بالذاكرة، وإنشاء الفهرس.</p>
 <h2 id="Overview" class="common-anchor-header">نظرة عامة<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,7 +39,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>استخدم « <code translate="no">INVERTED</code> » لتطبيق عوامل التصفية الخاصة بالمساواة والعضوية والنطاق على الحقول المتوافقة أو مسارات JSON، مثل <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>استخدم <code translate="no">INVERTED</code> لتطبيق عوامل التصفية الخاصة بالمساواة والعضوية والنطاق على الحقول المتوافقة أو مسارات JSON، مثل <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
@@ -57,10 +59,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>يربط الجدول التالي أهداف الفهرس المدعومة في « <code translate="no">INVERTED</code> » بالمرشحات التي يمكن للفهرس المساعدة في تقييمها:</p>
+    </button></h3><p>يربط الجدول التالي أهداف الفهرس المدعومة في <code translate="no">INVERTED</code> بالمرشحات التي يمكن للفهرس المساعدة في تقييمها:</p>
 <table>
 <thead>
-<tr><th>هدف الفهرس</th><th>المعايير التي يمكنها استخدام الفهرس</th></tr>
+<tr><th>هدف الفهرس</th><th>المرشحات التي يمكنها استخدام الفهرس</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code> الحقل</td><td>المساواة (<code translate="no">==</code> ، <code translate="no">!=</code>) والانتماء (<code translate="no">in</code> ، <code translate="no">not in</code>).</td></tr>
@@ -75,11 +77,11 @@ summary: >-
 <p>لا تدعم الفهارس القياسية، بما في ذلك <code translate="no">AUTOINDEX</code> ، حقول ARRAY التكرارية أو المصفوفات ذات العناصر القابلة للقيمة null. راجع <a href="/docs/ar/array_data_type.md#Array-index-support">دعم فهرس المصفوفة</a> لمعاملات تصفية المصفوفات العادية <a href="/docs/ar/index-structarray-fields.md#Create-scalar-indexes">وفهرسة حقول StructArray</a> لقواعد الحقول الفرعية.</p>
 </blockquote>
 </div>
-<p>تستخدم عوامل التصفية البسيطة لللاحقة (<code translate="no">LIKE &quot;%abc&quot;</code>) والسلسلة الفرعية (<code translate="no">LIKE &quot;%abc%&quot;</code>) مسار مسح، على الرغم من أن أنماط LIKE الأكثر تعقيدًا يمكنها استخدام هذا الفهرس. لا تستخدم عوامل التصفية Regex البحث المباشر عن الأنماط INVERTED. تنطبق هذه القواعد بعد <a href="/docs/ar/pattern-matching.md#Accelerate-pattern-matching-with-indexes">تبسيطات تخطيط الاستعلام</a>.</p>
+<p>تستخدم عوامل التصفية البسيطة لللاحقة (<code translate="no">LIKE &quot;%abc&quot;</code>) والسلسلة الفرعية (<code translate="no">LIKE &quot;%abc%&quot;</code>) مسار مسح، على الرغم من أن أنماط LIKE الأكثر تعقيدًا يمكنها استخدام هذا الفهرس. لا تستخدم عوامل التصفية Regex البحث المباشر عن أنماط INVERTED. تنطبق هذه القواعد بعد <a href="/docs/ar/pattern-matching.md#Accelerate-pattern-matching-with-indexes">تبسيطات تخطيط الاستعلام</a>.</p>
 <p>لا يتيح الفهرس القيمي <code translate="no">INVERTED</code> استخدام <code translate="no">TEXT_MATCH</code> أو <code translate="no">PHRASE_MATCH</code> القائم على الرموز؛ انظر <a href="/docs/ar/keyword-match.md">«مطابقة النص</a>».</p>
 <div class="alert note">
 <blockquote>
-<p>هذه هي إمكانيات الفهرس، وليست قيودًا على تعبيرات التصفية الصالحة. انظر <a href="/docs/ar/scalar_index.md#Filter-execution">«الفهرس القياسي» (Scalar Index)</a> لمعرفة قيود البحث المشتركة. بالنسبة لاختبارات « <code translate="no">AND</code> » و« <code translate="no">OR</code> » و« <code translate="no">NOT</code> » و«NULL» (<code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code>)، انظر <a href="/docs/ar/basic-operators.md">«المشغلات الأساسية» (Basic Operators</a>).</p>
+<p>هذه هي إمكانيات الفهرس، وليست قيودًا على تعبيرات التصفية الصالحة. راجع <a href="/docs/ar/scalar_index.md#Filter-execution">«الفهرس القياسي» (Scalar Index)</a> لمعرفة قيود البحث المشترك. بالنسبة لاختبارات « <code translate="no">AND</code> » و« <code translate="no">OR</code> » و« <code translate="no">NOT</code> » و«NULL» (<code translate="no">IS NULL</code> و <code translate="no">IS NOT NULL</code>)، راجع <a href="/docs/ar/basic-operators.md">«المشغلات الأساسية» (Basic Operators)</a>.</p>
 </blockquote>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">اعتبارات الذاكرة<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
@@ -101,7 +103,7 @@ summary: >-
 <p>تغطي هذه التقديرات التقريبية ذاكرة الفهرس المحملة مع تعطيل تعيين الذاكرة. احسبها لكل مقطع، ثم اجمعها عبر المقاطع المحملة والنسخ المتماثلة.</p>
 <div class="alert note">
 <blockquote>
-<p>خصص ذاكرة إضافية لبيانات الحقول المحملة، وفهارس المتجهات، وتكاليف المجموعات والفهارس الإضافية، والتخصيصات المؤقتة. تحقق من صحة النتائج باستخدام بيانات واستعلامات تمثيلية؛ حيث تتطلب المصفوفات وملفات JSON وتنسيقات الفهارس القديمة وتعيين الذاكرة قياسات منفصلة.</p>
+<p>خصص ذاكرة إضافية لبيانات الحقول المحملة، وفهارس المتجهات، والتكاليف الإضافية للمجموعات والفهارس، والتخصيصات المؤقتة. تحقق من صحة النتائج باستخدام بيانات واستعلامات تمثيلية؛ حيث تتطلب المصفوفات وملفات JSON وتنسيقات الفهارس القديمة وتعيين الذاكرة قياسات منفصلة.</p>
 </blockquote>
 </div>
 <p><a id="How-INVERTED-indexes-work"></a></p>
@@ -121,15 +123,15 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><details>
-<summary><strong>عرض مثال على البحث عن القيمة</strong></summary></p>
+<summary><strong>عرض مثال على البحث عن قيمة</strong></summary></p>
 <p>يعكس الفهرس المقلوب التعيين من معرّفات الكيانات إلى قيم الحقول. في الرسم التخطيطي، يتم تعيين <strong>«electronics»</strong> إلى المعرّفين <strong>1</strong> <strong>و3</strong>، بينما يتم تعيين <strong>«books»</strong> إلى المعرّفين <strong>2</strong> <strong>و5</strong>.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/how-inverted-index-works.png" alt="How Inverted Index Works" class="doc-image" id="how-inverted-index-works" /> 
-   <span>كيفية عمل الفهرس المقلوب</span>
+   <span>كيف يعمل الفهرس المعكوس</span>
   
  </span></p>
-<p>بالنسبة لـ <code translate="no">category == &quot;electronics&quot;</code> ، يسترد Milvus المعرفين <strong>1</strong> <strong>و3</strong> من الفهرس بدلاً من التحقق من فئة كل كيان.</p>
+<p>بالنسبة لـ <code translate="no">category == &quot;electronics&quot;</code> ، يسترد Milvus معرّفي <strong>1</strong> <strong>و3</strong> من الفهرس بدلاً من التحقق من فئة كل كيان.</p>
 <p></details></p>
 <h2 id="Create-indexes-on-non-JSON-fields" class="common-anchor-header">إنشاء فهارس على الحقول غير التابعة لـ JSON<button data-href="#Create-indexes-on-non-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -508,7 +510,7 @@ curl --request POST \
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للحصول على معلومات تفصيلية حول فهرسة حقول JSON، بما في ذلك المسارات المدعومة وأنواع البيانات والقيود، راجع " <a href="/docs/ar/json-indexing.md">فهرسة JSON</a>".</p>
+<p>للحصول على معلومات تفصيلية حول فهرسة حقول JSON، بما في ذلك المسارات المدعومة وأنواع البيانات والقيود، راجع <a href="/docs/ar/json-indexing.md">فهرسة JSON</a>.</p>
 <h2 id="Drop-an-index" class="common-anchor-header">إزالة فهرس<button data-href="#Drop-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -642,6 +644,6 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>قارن بين الفهارس القياسية وخطط الموارد في <a href="/docs/ar/scalar_index.md#Whats-next">«الفهرس القياسي</a>».</p></li>
+<li><p>قارن بين الفهارس القياسية وخطط الموارد في " <a href="/docs/ar/scalar_index.md#Whats-next">الفهرس القياسي</a>".</p></li>
 <li><p>انظر " <a href="/docs/ar/json-indexing.md">فهرسة JSON</a> " للاطلاع على سيناريوهات متقدمة لفهرسة JSON</p></li>
 </ul>

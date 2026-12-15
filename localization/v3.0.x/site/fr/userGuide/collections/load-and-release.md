@@ -41,7 +41,7 @@ summary: >-
 <ul>
 <li>Vous avez au moins indexé tous les champs vectoriels et, éventuellement, certains champs scalaires.</li>
 </ul>
-<h2 id="Load-Collection" class="common-anchor-header">Chargement d’une collection<button data-href="#Load-Collection" class="anchor-icon" translate="no">
+<h2 id="Load-Collection" class="common-anchor-header">Charger une collection<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -56,7 +56,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Lorsque vous chargez une collection, Milvus charge les fichiers d’index et les données brutes de tous les champs en mémoire afin de garantir une réponse rapide aux recherches et aux requêtes. Les entités insérées après le chargement d’une collection sont automatiquement indexées et chargées.</p>
+    </button></h2><p>Lorsque vous chargez une collection, Milvus charge les fichiers d’index et les données brutes de tous les champs en mémoire afin d’assurer une réponse rapide aux recherches et aux requêtes. Les entités insérées après le chargement d’une collection sont automatiquement indexées et chargées.</p>
+<div class="alert note">
+<blockquote>
+<p>Après un redémarrage, Milvus Standalone et Milvus Cluster rechargent automatiquement les collections précédemment chargées si les métadonnées et les données sous-jacentes restent intactes. Vous pouvez éviter de relancer la commande ` <code translate="no">load_collection()</code> ` pour ces collections. Les collections déchargées avant le redémarrage restent déchargées jusqu’à ce que vous les chargiez explicitement.</p>
+<p>Les recherches et les requêtes peuvent être temporairement indisponibles pendant le rechargement d’une collection. Utilisez la commande ` <code translate="no">get_load_state()</code> ` pour vérifier que la collection est <code translate="no">Loaded</code> avant de reprendre les recherches et les requêtes.</p>
+</blockquote>
+</div>
 <p>Les extraits de code suivants montrent comment charger une collection.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -330,9 +336,9 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus peut charger uniquement les champs concernés par les recherches et les requêtes, ce qui réduit l'utilisation de la mémoire et améliore les performances de recherche.</p>
+    </button></h2><p>Milvus peut charger uniquement les champs concernés par les recherches et les requêtes, ce qui réduit l’utilisation de la mémoire et améliore les performances de recherche.</p>
 <div class="alert note">
-<p>Le chargement partiel d’une collection est actuellement en version bêta et n’est pas recommandé pour une utilisation en production.</p>
+<p>Le chargement partiel des collections est actuellement en version bêta et n’est pas recommandé pour une utilisation en production.</p>
 </div>
 <p>L'extrait de code suivant part du principe que vous avez créé une collection nommée <strong>my_collection</strong> et que celle-ci contient deux champs nommés <strong>my_id</strong> et <strong>my_vector</strong>.</p>
 <div class="multipleCode">

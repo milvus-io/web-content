@@ -65,14 +65,14 @@ title: Требования к запуску Milvus в Kubernetes
         ></path>
       </svg>
     </button></h2><p>Рекомендуется запускать кластер Kubernetes на платформах Linux.</p>
-<p>kubectl — это инструмент командной строки для Kubernetes. Используйте версию kubectl, отличающуюся от версии вашего кластера не более чем на одну второстепенную версию. Использование последней версии kubectl помогает избежать непредвиденных проблем.</p>
-<p>minikube требуется при локальном запуске кластера Kubernetes. minikube зависит от Docker. Убедитесь, что вы установили Docker перед установкой Milvus с помощью Helm. Дополнительную информацию см. в разделе <a href="https://docs.docker.com/get-docker">«Установка Docker</a> ».</p>
+<p>kubectl — это инструмент командной строки для Kubernetes. Используйте версию kubectl, разница между которой и версией вашего кластера не превышает одну второстепенную версию. Использование последней версии kubectl помогает избежать непредвиденных проблем.</p>
+<p>Для локального запуска кластера Kubernetes требуется minikube. minikube зависит от Docker. Убедитесь, что вы установили Docker перед установкой Milvus с помощью Helm. Дополнительную информацию см. в разделе <a href="https://docs.docker.com/get-docker">«Установка Docker</a> ».</p>
 <table>
 <thead>
 <tr><th>Операционная система</th><th>Программное обеспечение</th><th>Примечание</th></tr>
 </thead>
 <tbody>
-<tr><td>Платформы Linux</td><td><ul><li>Kubernetes 1.16 или более поздней версии</li><li>kubectl</li><li>Helm 3.0.0 или более поздней версии</li><li>minikube (для автономной версии Milvus)</li><li>Docker 19.03 или более поздней версии (для автономной версии Milvus)</li></ul></td><td>Дополнительную информацию см. в <a href="https://helm.sh/docs/">документации по Helm</a>.</td></tr>
+<tr><td>Платформы Linux</td><td><ul><li>Kubernetes 1.16 или более поздней версии</li><li>kubectl</li><li>Helm версии 3.0.0 или более поздней</li><li>minikube (для автономной версии Milvus)</li><li>Docker 19.03 или более поздней версии (для автономной версии Milvus)</li></ul></td><td>Дополнительную информацию см. в <a href="https://helm.sh/docs/">документации Helm</a>.</td></tr>
 </tbody>
 </table>
 <table>
@@ -82,7 +82,7 @@ title: Требования к запуску Milvus в Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>См. <a href="#Additional-disk-requirements">дополнительные требования к дисковому пространству</a>.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Входит в состав Milvus (режим службы: <code translate="no">v0.1.49</code>+)</td><td>Очередь сообщений по умолчанию. В распределенных развертываниях Woodpecker может работать как отдельный <strong>сервис</strong>; зафиксируйте его версию с помощью <code translate="no">--set woodpecker.image.tag</code>. Для режима службы мы рекомендуем Milvus 3.0.3 или более позднюю версию с Woodpecker <code translate="no">v0.1.49</code> или более поздней версией.</td></tr>
+<tr><td>Woodpecker</td><td>Поставляется в комплекте с Milvus в встроенном режиме. Используйте образ сервера <code translate="no">v0.1.50</code> с Milvus v3.0.7 в режиме службы.</td><td>Очередь сообщений по умолчанию. Для выделенного сервиса Woodpecker установите <code translate="no">woodpecker.image.tag</code> в качестве <a href="/docs/ru/woodpecker.md#Milvus-and-Woodpecker-versions">рекомендуемого образа для вашего выпуска Milvus</a>.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Необязательно — только если вы переключаете очередь сообщений на Pulsar; по умолчанию не устанавливается.</td></tr>
 </tbody>
 </table>

@@ -3,8 +3,8 @@ id: load-and-release.md
 title: Laden und Freigeben
 summary: >-
   Das Laden einer Sammlung ist die Voraussetzung für die Durchführung von
-  Ähnlichkeitssuchen und Abfragen in Sammlungen. Diese Seite befasst sich mit
-  den Verfahren zum Laden und Freigeben einer Sammlung.
+  Ähnlichkeitssuchen und Abfragen in Sammlungen. Auf dieser Seite werden die
+  Vorgehensweisen zum Laden und Freigeben einer Sammlung erläutert.
 ---
 <h1 id="Load--Release" class="common-anchor-header">Laden und Freigeben<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Das Laden einer Sammlung ist die Voraussetzung für die Durchführung von Ähnlichkeitssuchen und Abfragen in Sammlungen. Diese Seite konzentriert sich auf die Verfahren zum Laden und Freigeben einer Sammlung.</p>
+    </button></h1><p>Das Laden einer Sammlung ist die Voraussetzung für die Durchführung von Ähnlichkeitssuchen und Abfragen in Sammlungen. Diese Seite befasst sich mit den Vorgehensweisen zum Laden und Freigeben einer Sammlung.</p>
 <h2 id="Load-Collection" class="common-anchor-header">Sammlung laden<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,10 +37,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wenn Sie eine Sammlung laden, lädt Milvus die Indexdateien und die Rohdaten aller Felder in den Speicher, um schnell auf Suchen und Abfragen reagieren zu können. Entitäten, die nach dem Laden einer Sammlung eingefügt werden, werden automatisch indiziert und geladen.</p>
-<p>Die folgenden Codeschnipsel zeigen, wie eine Sammlung geladen wird.</p>
+    </button></h2><p>Wenn Sie eine Sammlung laden, lädt Milvus die Indexdateien und die Rohdaten aller Felder in den Arbeitsspeicher, um eine schnelle Reaktion auf Suchanfragen und Abfragen zu gewährleisten. Entitäten, die nach dem Laden einer Sammlung eingefügt werden, werden automatisch indiziert und geladen.</p>
+<div class="alert note">
+<blockquote>
+<p>Nach einem Neustart laden Milvus Standalone und Milvus Cluster zuvor geladene Sammlungen automatisch neu, sofern die Metadaten und die zugrunde liegenden Daten intakt sind. Für diese Sammlungen können Sie den erneuten Aufruf von „ <code translate="no">load_collection()</code> “ überspringen. Vor dem Neustart freigegebene Sammlungen bleiben entladen, bis Sie sie explizit laden.</p>
+<p>Suchvorgänge und Abfragen sind möglicherweise vorübergehend nicht verfügbar, während eine Sammlung neu geladen wird. Verwenden Sie „ <code translate="no">get_load_state()</code> “, um zu überprüfen, ob die Sammlung unter <code translate="no">Loaded</code> verfügbar ist, bevor Sie Suchvorgänge und Abfragen fortsetzen.</p>
+</blockquote>
+</div>
+<p>Die folgenden Codeausschnitte veranschaulichen, wie eine Sammlung geladen wird.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -202,7 +213,7 @@ curl --request POST \
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Load-Specific-Fields" class="common-anchor-header">Spezifische Felder laden<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
+<h2 id="Load-Specific-Fields" class="common-anchor-header">Bestimmte Felder laden<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -217,13 +228,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus kann nur die Felder laden, die in Suchen und Abfragen involviert sind, was die Speichernutzung reduziert und die Suchleistung verbessert.</p>
+    </button></h2><p>Milvus kann nur die Felder laden, die für Suchvorgänge und Abfragen relevant sind, wodurch der Speicherbedarf reduziert und die Suchleistung verbessert wird.</p>
 <div class="alert note">
-<p>Das partielle Laden von Sammlungen befindet sich derzeit in der Beta-Phase und wird für den produktiven Einsatz nicht empfohlen.</p>
+<p>Das teilweise Laden von Sammlungen befindet sich derzeit in der Beta-Phase und wird für den produktiven Einsatz nicht empfohlen.</p>
 </div>
-<p>Das folgende Codeschnipsel geht davon aus, dass Sie eine Sammlung mit dem Namen <strong>my_collection</strong> erstellt haben und dass sich in der Sammlung zwei Felder mit den Namen <strong>my_id</strong> und <strong>my_vector</strong> befinden.</p>
+<p>Das folgende Code-Schnipsel setzt voraus, dass Sie eine Sammlung namens <strong>„my_collection“</strong> erstellt haben und dass diese Sammlung zwei Felder namens <strong>„my_id“</strong> und <strong>„my_vector“</strong> enthält.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -294,9 +310,9 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>Wenn Sie sich dafür entscheiden, bestimmte Felder zu laden, sollten Sie beachten, dass nur die in <code translate="no">load_fields</code> enthaltenen Felder als Filter und Ausgabefelder in Suchen und Abfragen verwendet werden können. Sie sollten immer die Namen des Primärfeldes und mindestens ein Vektorfeld in <code translate="no">load_fields</code> aufnehmen.</p>
-<p>Sie können auch <code translate="no">skip_load_dynamic_field</code> verwenden, um zu bestimmen, ob das dynamische Feld geladen werden soll. Das dynamische Feld ist ein reserviertes JSON-Feld namens <strong>$meta</strong> und speichert alle nicht schema-definierten Felder und ihre Werte in Schlüssel-Wert-Paaren. Beim Laden des dynamischen Feldes werden alle Schlüssel in den Feldern geladen und stehen für Filterung und Ausgabe zur Verfügung. Wenn nicht alle Schlüssel des dynamischen Feldes an der Filterung und Ausgabe von Metadaten beteiligt sind, setzen Sie <code translate="no">skip_load_dynamic_field</code> auf <code translate="no">True</code>.</p>
-<p>Um nach dem Laden der Sammlung weitere Felder zu laden, müssen Sie die Sammlung zuerst freigeben, um mögliche Fehler zu vermeiden, die aufgrund von Indexänderungen ausgelöst werden.</p>
+<p>Wenn Sie sich dafür entscheiden, bestimmte Felder zu laden, sollten Sie beachten, dass nur die in „ <code translate="no">load_fields</code> “ enthaltenen Felder als Filter und Ausgabefelder bei Suchvorgängen und Abfragen verwendet werden können. Sie sollten immer die Namen des Primärfelds und mindestens eines Vektorfelds in „ <code translate="no">load_fields</code> “ angeben.</p>
+<p>Sie können „ <code translate="no">skip_load_dynamic_field</code> “ auch verwenden, um festzulegen, ob das dynamische Feld geladen werden soll. Das dynamische Feld ist ein reserviertes JSON-Feld mit dem Namen <strong>$meta</strong>, in dem alle nicht im Schema definierten Felder und deren Werte als Schlüssel-Wert-Paare gespeichert werden. Beim Laden des dynamischen Feldes werden alle Schlüssel in den Feldern geladen und stehen für die Filterung und Ausgabe zur Verfügung. Wenn nicht alle Schlüssel im dynamischen Feld für die Metadatenfilterung und -ausgabe relevant sind, setzen Sie <code translate="no">skip_load_dynamic_field</code> auf <code translate="no">True</code>.</p>
+<p>Um nach dem Laden der Sammlung weitere Felder zu laden, müssen Sie die Sammlung zunächst freigeben, um mögliche Fehler aufgrund von Indexänderungen zu vermeiden.</p>
 <h2 id="Release-Collection" class="common-anchor-header">Sammlung freigeben<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -312,10 +328,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Suchvorgänge und Abfragen sind speicherintensive Operationen. Um Kosten zu sparen, empfiehlt es sich, Sammlungen freizugeben, die gerade nicht verwendet werden.</p>
-<p>Der folgende Codeschnipsel zeigt, wie man eine Sammlung freigibt.</p>
+    </button></h2><p>Suchen und Abfragen sind speicherintensive Vorgänge. Um Ressourcen zu sparen, wird empfohlen, die derzeit nicht verwendeten Sammlungen freizugeben.</p>
+<p>Der folgende Codeausschnitt zeigt, wie eine Sammlung freigegeben wird.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

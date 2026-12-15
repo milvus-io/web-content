@@ -3,7 +3,7 @@ id: keyword-match.md
 title: 文本匹配
 summary: >-
   Milvus
-  中的文本匹配功能可基于特定术语实现精确的文档检索。该功能主要用于满足特定条件的过滤搜索，并可结合标量过滤来优化查询结果，从而在满足标量条件的向量中进行相似度搜索。
+  中的文本匹配功能可基于特定术语实现精确的文档检索。该功能主要用于满足特定条件的过滤搜索，并可结合标量过滤来优化查询结果，从而在满足标量条件的向量范围内进行相似度搜索。
 ---
 <h1 id="Text-Match" class="common-anchor-header">文本匹配<button data-href="#Text-Match" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -22,7 +22,7 @@ summary: >-
       </svg>
     </button></h1><p>Milvus 中的文本匹配功能可基于特定术语实现精确的文档检索。该功能主要用于满足特定条件的过滤搜索，并可结合标量过滤来优化查询结果，从而在满足标量条件的向量范围内进行相似度搜索。</p>
 <div class="alert note">
-<p><code translate="no">TEXT_MATCH</code> 可查找完全匹配的已分析术语，而“<code translate="no">TEXT_MATCH_FUZZY</code> ”则可容忍查询令牌与索引令牌之间存在较小的编辑距离。这两者均为布尔过滤操作，不会对匹配文档的相关性进行评分。如果您希望根据查询术语的语义含义和重要性检索最相关的文档，建议您使用<a href="/docs/zh/full-text-search.md">全文搜索</a>。</p>
+<p><code translate="no">TEXT_MATCH</code> 可查找完全匹配的已分析术语，而“<code translate="no">TEXT_MATCH_FUZZY</code> ”则可容忍查询令牌与索引令牌之间存在微小的编辑距离。这两者均为布尔过滤操作，不会对匹配文档的相关性进行评分。如果您希望根据查询术语的语义含义和重要性检索最相关的文档，建议您使用<a href="/docs/zh/full-text-search.md">全文搜索</a>。</p>
 </div>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,10 +41,10 @@ summary: >-
       </svg>
     </button></h2><p>Milvus 集成了<a href="https://github.com/quickwit-oss/tantivy">Tantivy，</a>以此驱动其底层的倒排索引和基于术语的文本搜索。对于每条文本条目，Milvus 会按照以下流程进行索引：</p>
 <ol>
-<li><p><a href="/docs/zh/analyzer-overview.md">分析器</a>：分析器通过将输入文本切分为单个单词（即词元）来处理文本，然后根据需要应用过滤器。这使 Milvus 能够基于这些词元构建索引。</p></li>
+<li><p><a href="/docs/zh/analyzer-overview.md">分析器</a>：分析器通过将输入文本切分为单个词（即词素）来处理文本，然后根据需要应用过滤器。这使 Milvus 能够基于这些词素构建索引。</p></li>
 <li><p><a href="/docs/zh/index-explained.md">索引</a>：文本分析完成后，Milvus 会创建一个倒排索引，将每个唯一的词素映射到包含该词素的文档。</p></li>
 </ol>
-<p>当用户执行文本匹配时，系统会利用倒排索引快速检索所有包含该术语的文档。这比逐一扫描每个文档要快得多。</p>
+<p>当用户执行文本匹配时，系统会利用倒排索引快速检索所有包含该术语的文档。这比逐个扫描每个文档要快得多。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/keyword-match.png" alt="Keyword Match" class="doc-image" id="keyword-match" /> 
@@ -66,7 +66,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>文本匹配适用于已启用匹配功能的字符串字段。本页示例使用 <a href="/docs/zh/string.md"><code translate="no">VARCHAR</code></a>，该字段在所有客户端 SDK 中均受支持。在 Milvus 3.0.x 中， <a href="/docs/zh/text.md"><code translate="no">TEXT</code></a> 字段在启用 Storage V3 时也支持文本匹配。对于这两种字段类型，请将 `<code translate="no">enable_analyzer</code> ` 和 `<code translate="no">enable_match</code> ` 均设置为 `<code translate="no">True</code>`，然后在定义 Schema 时可选地配置<a href="/docs/zh/analyzer-overview.md">分析器</a>。</p>
+    </button></h2><p>文本匹配适用于已启用匹配功能的字符串字段。本页示例使用 <a href="/docs/zh/string.md"><code translate="no">VARCHAR</code></a>，该字段在所有客户端 SDK 中均受支持。在 Milvus 3.0.x 中， <a href="/docs/zh/text.md"><code translate="no">TEXT</code></a> 字段在启用 Storage V3 时也支持文本匹配。对于这两种字段类型，请将 `<code translate="no">enable_analyzer</code> ` 和 `<code translate="no">enable_match</code> ` 均设置为 `<code translate="no">True</code>`，然后在定义 Collection Schema 时可选地配置<a href="/docs/zh/analyzer-overview.md">分析器</a>。</p>
 <h3 id="Set-enableanalyzer-and-enablematch" class="common-anchor-header">将 `<code translate="no">enable_analyzer</code> ` 和<code translate="no">enable_match</code><button data-href="#Set-enableanalyzer-and-enablematch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,7 +82,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>若要为特定的<code translate="no">VARCHAR</code> 字段启用文本匹配，请在定义字段模式时将<code translate="no">enable_analyzer</code> 和<code translate="no">enable_match</code> 两个参数均设置为<code translate="no">True</code> 。这将指示 Milvus 对文本进行分词，并为指定字段创建倒排索引，从而实现快速高效的文本匹配。</p>
+    </button></h3><p>若要为特定的<code translate="no">VARCHAR</code> 字段启用文本匹配，请在定义字段模式时将<code translate="no">enable_analyzer</code> 和<code translate="no">enable_match</code> 两个参数均设置为<code translate="no">True</code> 。这将指示 Milvus 对文本进行分词并为指定字段创建倒排索引，从而实现快速高效的文本匹配。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -228,7 +228,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>关键词匹配的性能和准确性取决于所选的分析器。不同的分析器针对不同的语言和文本结构进行了优化，因此选择合适的分析器将对您特定用例的搜索结果产生显著影响。</p>
+    </button></h3><p>关键词匹配的性能和准确性取决于所选的分析器。不同的分析器针对不同的语言和文本结构进行了优化，因此选择合适的分析器会对您特定用例的搜索结果产生显著影响。</p>
 <p>默认情况下，Milvus 使用<code translate="no">standard</code> 分析器，该分析器基于空格和标点符号对文本进行分词，移除长度超过 40 个字符的词元，并将文本转换为小写。应用此默认设置无需额外参数。有关更多信息，请参阅<a href="/docs/zh/standard-analyzer.md">“标准”</a>。</p>
 <p>如果需要使用其他分析器，您可以通过<code translate="no">analyzer_params</code> 参数进行配置。例如，要应用<code translate="no">english</code> 分析器来处理英文文本：</p>
 <div class="multipleCode">
@@ -346,7 +346,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在Collection Schema中为<code translate="no">VARCHAR</code> 或<code translate="no">TEXT</code> 字段启用文本匹配功能后，即可使用<code translate="no">TEXT_MATCH</code> 表达式执行文本匹配。</p>
+    </button></h2><p>在Collection模式中为<code translate="no">VARCHAR</code> 或<code translate="no">TEXT</code> 字段启用文本匹配功能后，即可使用<code translate="no">TEXT_MATCH</code> 表达式执行文本匹配。</p>
 <h3 id="TEXTMATCH-expression-syntax" class="common-anchor-header">TEXT_MATCH 表达式语法<button data-href="#TEXTMATCH-expression-syntax" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -362,16 +362,30 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TEXT_MATCH</code> 表达式用于指定要搜索的字段和术语。其语法如下：</p>
+    </button></h3><p><code translate="no">TEXT_MATCH</code> 表达式用于指定字段和要搜索的术语。其语法如下：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH(field_name, text)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH(field_name, text)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
 <li><p><code translate="no">field_name</code>: 要搜索的、支持匹配功能的<code translate="no">VARCHAR</code> 或<code translate="no">TEXT</code> 字段的名称。</p></li>
-<li><p><code translate="no">text</code>: 要搜索的术语。多个术语可用空格或根据语言及配置的分析器所确定的其他适当分隔符分隔。</p></li>
+<li><p><code translate="no">text</code>: 要搜索的术语。多个术语可用空格分隔，或根据语言和配置的分析器使用其他适当的分隔符。</p></li>
 </ul>
 <p>默认情况下，<code translate="no">TEXT_MATCH</code> 使用<strong>“或”（OR）</strong>匹配逻辑，这意味着它将返回包含所指定任一术语的文档。例如，若要在<code translate="no">text</code> 字段中搜索包含术语<code translate="no">machine</code> 或<code translate="no">deep</code> 的文档，请使用以下表达式：</p>
 <div class="multipleCode">
@@ -394,7 +408,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(text, &#x27;machine deep&#x27;)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
-<p>您还可以使用逻辑操作符组合多个<code translate="no">TEXT_MATCH</code> 表达式，以执行<strong>“与”</strong>匹配。</p>
+<p>您还可以使用逻辑操作符组合多个<code translate="no">TEXT_MATCH</code> 表达式，以执行<strong>“AND”</strong>匹配。</p>
 <ul>
 <li>若要搜索在“<code translate="no">text</code> ”字段中同时包含“<code translate="no">machine</code> ”和“<code translate="no">deep</code> ”的文档，请使用以下表达式：</li>
 </ul>
@@ -456,17 +470,31 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>使用<code translate="no">TEXT_MATCH_FUZZY</code> 可容忍查询词元与索引词元之间的拼写差异。Milvus会使用字段的分析器对查询文本进行分析，并对每个生成的词元应用模糊匹配。如果查询产生多个词元，当其中任何一个词元满足配置的编辑距离时，该表达式即匹配一个实体。</p>
+    </button></h3><p>使用<code translate="no">TEXT_MATCH_FUZZY</code> 可容忍查询词元与索引词元之间的拼写差异。Milvus会使用字段的分析器对查询文本进行分析，并对每个生成的词元应用模糊匹配。如果查询产生多个词元，当任何一个词元满足配置的编辑距离时，该表达式即匹配一个实体。</p>
 <p>语法如下：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = <span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><p><code translate="no">field_name</code>: 要搜索的、已启用匹配功能的<code translate="no">VARCHAR</code> 或<code translate="no">TEXT</code> 字段名称。</p></li>
-<li><p><code translate="no">text</code>: 待分析并与索引词进行匹配的查询文本。</p></li>
+<li><p><code translate="no">field_name</code>: 要搜索的、已启用匹配功能的<code translate="no">VARCHAR</code> 或<code translate="no">TEXT</code> 字段的名称。</p></li>
+<li><p><code translate="no">text</code>: 用于分析并与索引中的令牌进行匹配的查询文本。</p></li>
 <li><p><code translate="no">max_edit_distance</code>: 每个查询令牌允许的最大编辑距离。该选项名称必须精确为<code translate="no">max_edit_distance</code> ，其值必须为<code translate="no">0</code> 、<code translate="no">1</code> 或<code translate="no">2</code> 。值为<code translate="no">0</code> 时执行精确令牌匹配，等同于<code translate="no">TEXT_MATCH</code> 。</p></li>
 </ul>
 <p>例如，以下表达式匹配与<code translate="no">machne</code> 仅差一个编辑操作的令牌，包括<code translate="no">machine</code> ：</p>
@@ -506,8 +534,8 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>文本匹配可与向量相似度搜索结合使用，以缩小搜索范围并提升搜索性能。通过在向量相似度搜索之前使用文本匹配对Collection进行过滤，您可以减少需要搜索的文档数量，从而加快查询速度。</p>
-<p>在此示例中，<code translate="no">filter</code> 表达式将搜索结果过滤为仅包含与指定术语<code translate="no">keyword1</code> 或<code translate="no">keyword2</code> 匹配的文档。随后，系统将针对这一经过过滤的文档子集执行向量相似度搜索。</p>
+    </button></h3><p>文本匹配可与向量相似度搜索结合使用，以缩小搜索范围并提升搜索性能。通过在进行向量相似度搜索之前使用文本匹配对Collection进行过滤，您可以减少需要搜索的文档数量，从而加快查询速度。</p>
+<p>在此示例中，<code translate="no">filter</code> 表达式将搜索结果过滤为仅包含与指定术语<code translate="no">keyword1</code> 或<code translate="no">keyword2</code> 匹配的文档。随后，将在该过滤后的文档子集上执行向量相似度搜索。</p>
 <div class="alert note">
 <p>您可以通过配置文本高亮器，在搜索结果中突出显示匹配的术语。详情请参阅<a href="/docs/zh/text-highlighter.md">“文本高亮器”</a>。</p>
 </div>
@@ -739,7 +767,7 @@ milvus::QueryResponse response;
 <li><p><code translate="no">filter</code> 表达式中的转义规则：</p>
 <ul>
 <li><p>表达式中用双引号或单引号括起的字符将被解释为字符串常量。如果字符串常量包含转义字符，则必须使用转义序列来表示这些转义字符。例如，使用<code translate="no">\\</code> 表示<code translate="no">\</code> ，使用<code translate="no">\\t</code> 表示制表符<code translate="no">\t</code> ，使用<code translate="no">\\n</code> 表示换行符。</p></li>
-<li><p>如果字符串常量由单引号包围，则常量内的单引号应表示为<code translate="no">\\'</code> ，而双引号可以表示为<code translate="no">&quot;</code> 或<code translate="no">\\&quot;</code> 。示例：<code translate="no">'It\\'s milvus'</code> 。</p></li>
-<li><p>如果字符串常量由双引号包围，则常量内的双引号应表示为<code translate="no">\\&quot;</code> ，而单引号可以表示为<code translate="no">'</code> 或<code translate="no">\\'</code> 。示例：<code translate="no">&quot;He said \\&quot;Hi\\&quot;&quot;</code> 。</p></li>
+<li><p>如果字符串常量用单引号括起，则常量内的单引号应表示为<code translate="no">\\'</code> ，而双引号可以表示为<code translate="no">&quot;</code> 或<code translate="no">\\&quot;</code> 。示例：<code translate="no">'It\\'s milvus'</code> 。</p></li>
+<li><p>如果字符串常量用双引号括起，则常量中的双引号应表示为<code translate="no">\\&quot;</code> ，而单引号可以表示为<code translate="no">'</code> 或<code translate="no">\\'</code> 。示例：<code translate="no">&quot;He said \\&quot;Hi\\&quot;&quot;</code> 。</p></li>
 </ul></li>
 </ul>

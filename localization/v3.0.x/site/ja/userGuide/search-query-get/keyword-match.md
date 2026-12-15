@@ -21,7 +21,7 @@ summary: >-
       </svg>
     </button></h1><p>Milvusのテキストマッチ機能は、特定の用語に基づいて文書を正確に検索することを可能にします。この機能は主に、特定の条件を満たすためのフィルタリング検索に使用され、スカラーフィルタリングを組み合わせてクエリ結果を絞り込むことができます。これにより、スカラー基準を満たすベクトル内での類似度検索が可能になります。</p>
 <div class="alert note">
-<p><code translate="no">TEXT_MATCH</code> は分析済みの用語と完全に一致するものを検索しますが、<code translate="no">TEXT_MATCH_FUZZY</code> はクエリトークンとインデックス化されたトークンの間にわずかな編集距離がある場合でも許容します。どちらもブール演算によるフィルタリング操作であり、一致した文書の関連性を評価するものではありません。クエリ用語の意味的意味や重要度に基づいて最も関連性の高い文書を検索したい場合は、<a href="/docs/ja/full-text-search.md">全文検索</a>の使用をお勧めします。</p>
+<p><code translate="no">TEXT_MATCH</code> は分析済みの用語を完全に一致させるのに対し、<code translate="no">TEXT_MATCH_FUZZY</code> はクエリトークンとインデックス化されたトークンの間にわずかな編集距離を許容します。どちらもブール演算によるフィルタリング操作であり、一致した文書の関連性を評価するものではありません。クエリ用語の語義や重要度に基づいて最も関連性の高い文書を取得したい場合は、<a href="/docs/ja/full-text-search.md">フルテキスト検索</a>の使用をお勧めします。</p>
 </div>
 <h2 id="Overview" class="common-anchor-header">概要<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -41,7 +41,7 @@ summary: >-
     </button></h2><p>Milvusは、基盤となる逆引きインデックスおよび用語ベースのテキスト検索を実現するために、<a href="https://github.com/quickwit-oss/tantivy">Tantivyを</a>統合しています。各テキスト入力に対して、Milvusは以下の手順に従ってインデックスを作成します。</p>
 <ol>
 <li><p><a href="/docs/ja/analyzer-overview.md">アナライザー</a>：アナライザーは、入力テキストを個々の単語（トークン）に分割し、必要に応じてフィルタを適用して処理します。これにより、Milvusはこれらのトークンに基づいてインデックスを構築できます。</p></li>
-<li><p><a href="/docs/ja/index-explained.md">インデックス作成</a>：テキスト分析の後、Milvusは各一意のトークンを、それを含むドキュメントにマッピングする逆インデックスを作成します。</p></li>
+<li><p><a href="/docs/ja/index-explained.md">インデックス作成</a>：テキスト分析の後、Milvusは各一意のトークンを、それを含むドキュメントにマッピングする逆引きインデックスを作成します。</p></li>
 </ol>
 <p>ユーザーがテキスト検索を行うと、逆引きインデックスが使用され、その用語を含むすべてのドキュメントが迅速に検索されます。これは、ドキュメントを1つずつスキャンするよりもはるかに高速です。</p>
 <p><span class="img-wrapper">
@@ -65,7 +65,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>テキスト一致は、一致機能が有効になっている文字列フィールドで動作します。このページの例では <a href="/docs/ja/string.md"><code translate="no">VARCHAR</code></a>を使用しており、これはすべてのクライアント SDK でサポートされています。Milvus 3.0.x では、 <a href="/docs/ja/text.md"><code translate="no">TEXT</code></a> フィールドも、Storage V3が有効になっている場合にテキスト一致をサポートします。どちらのフィールドタイプの場合も、<code translate="no">enable_analyzer</code> と<code translate="no">enable_match</code> の両方を<code translate="no">True</code> に設定し、必要に応じてコレクションスキーマを定義する際に<a href="/docs/ja/analyzer-overview.md">アナライザー</a>を設定してください。</p>
+    </button></h2><p>テキスト一致は、一致機能が有効になっている文字列フィールドで動作します。このページの例では <a href="/docs/ja/string.md"><code translate="no">VARCHAR</code></a>を使用しており、これはすべてのクライアント SDK でサポートされています。Milvus 3.0.x では、 <a href="/docs/ja/text.md"><code translate="no">TEXT</code></a> フィールドも、Storage V3が有効になっている場合にテキスト一致をサポートします。いずれのフィールドタイプの場合も、<code translate="no">enable_analyzer</code> と<code translate="no">enable_match</code> の両方を<code translate="no">True</code> に設定し、必要に応じてコレクションスキーマを定義する際に<a href="/docs/ja/analyzer-overview.md">アナライザー</a>を設定してください。</p>
 <h3 id="Set-enableanalyzer-and-enablematch" class="common-anchor-header"><code translate="no">enable_analyzer</code> と<code translate="no">enable_match</code><button data-href="#Set-enableanalyzer-and-enablematch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -361,18 +361,32 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TEXT_MATCH</code> 式は、検索対象のフィールドと検索語を指定するために使用されます。その構文は次のとおりです。</p>
+    </button></h3><p><code translate="no">TEXT_MATCH</code> 式は、フィールドと検索対象の用語を指定するために使用されます。その構文は次のとおりです。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH(field_name, text)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH(field_name, text)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><p><code translate="no">field_name</code>: 検索対象となる、一致処理が有効な `<code translate="no">VARCHAR</code> ` または `<code translate="no">TEXT</code> ` フィールドの名前。</p></li>
-<li><p><code translate="no">text</code>: 検索対象の用語。複数の用語は、スペース、または言語や設定されたアナライザーに基づいて適切な区切り文字で区切ることができます。</p></li>
+<li><p><code translate="no">field_name</code>: 検索対象となる、一致検索が有効な `<code translate="no">VARCHAR</code> ` または `<code translate="no">TEXT</code> ` フィールドの名前。</p></li>
+<li><p><code translate="no">text</code>: 検索対象の用語。複数の用語は、スペース、または言語や設定されたアナライザーに応じた適切な区切り文字で区切ることができます。</p></li>
 </ul>
-<p>デフォルトでは、<code translate="no">TEXT_MATCH</code> は<strong>「OR」</strong>のマッチングロジックを使用します。つまり、指定された用語のいずれかを含むドキュメントが返されます。たとえば、<code translate="no">text</code> フィールド内で「<code translate="no">machine</code> 」または「<code translate="no">deep</code> 」という用語を含むドキュメントを検索するには、次の式を使用します:</p>
+<p>デフォルトでは、<code translate="no">TEXT_MATCH</code> <strong>はORマッチング</strong>ロジックを使用します。つまり、指定された用語のいずれかを含むドキュメントが返されます。たとえば、<code translate="no">text</code> フィールド内で「<code translate="no">machine</code> 」または「<code translate="no">deep</code> 」という用語を含むドキュメントを検索するには、次の式を使用します：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -455,20 +469,34 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">TEXT_MATCH_FUZZY</code> を使用すると、クエリトークンとインデックス化されたトークン間のスペルの違いを許容できます。Milvus はフィールドのアナライザーを使用してクエリテキストを解析し、結果として得られた各トークンにファジーマッチングを適用します。クエリによって複数のトークンが生成された場合、いずれかのトークンが設定された編集距離を満たせば、その式はエンティティと一致します。</p>
-<p>構文は次のとおりです:</p>
+    </button></h3><p><code translate="no">TEXT_MATCH_FUZZY</code> を使用すると、クエリトークンとインデックス化されたトークン間のスペル違いを許容できます。Milvus はフィールドのアナライザを使用してクエリテキストを解析し、結果として得られた各トークンにファジーマッチングを適用します。クエリによって複数のトークンが生成された場合、いずれかのトークンが設定された編集距離を満たせば、その式はエンティティと一致します。</p>
+<p>構文は以下の通りです：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = <span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\&quot;&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <ul>
 <li><p><code translate="no">field_name</code>: 検索対象となる、マッチングが有効な<code translate="no">VARCHAR</code> または<code translate="no">TEXT</code> フィールドの名前。</p></li>
 <li><p><code translate="no">text</code>: 解析を行い、インデックス化されたトークンとの照合を行うクエリテキスト。</p></li>
-<li><p><code translate="no">max_edit_distance</code>: 各クエリトークンに対して許容される最大編集距離。オプション名は必ず「<code translate="no">max_edit_distance</code> 」とし、その値は「<code translate="no">0</code> 」、「<code translate="no">1</code> 」、または「<code translate="no">2</code> 」でなければなりません。「<code translate="no">0</code> 」を指定すると、トークンの完全一致が行われ、「<code translate="no">TEXT_MATCH</code> 」と同等になります。</p></li>
+<li><p><code translate="no">max_edit_distance</code>: 各クエリトークンに対して許容される最大編集距離。オプション名は必ず「<code translate="no">max_edit_distance</code> 」とし、その値は「<code translate="no">0</code> 」、「<code translate="no">1</code> 」、または「<code translate="no">2</code> 」でなければなりません。「<code translate="no">0</code> 」を指定すると、トークンの完全一致検索が行われ、「<code translate="no">TEXT_MATCH</code> 」と同等になります。</p></li>
 </ul>
-<p>たとえば、次の式は、<code translate="no">machne</code> から 1 文字以内の編集範囲にあるトークン（<code translate="no">machine</code> を含む）に一致します。</p>
+<p>たとえば、次の式は、<code translate="no">machne</code> から1文字以内の編集範囲にあるトークン（<code translate="no">machine</code> を含む）に一致します：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -738,7 +766,7 @@ milvus::QueryResponse response;
 <li><p><code translate="no">filter</code> 式におけるエスケープ規則：</p>
 <ul>
 <li><p>式内で二重引用符または単一引用符で囲まれた文字は、文字列定数として解釈されます。文字列定数にエスケープ文字が含まれる場合、そのエスケープ文字はエスケープシーケンスで表現する必要があります。たとえば、<code translate="no">\</code> を表現するには `<code translate="no">\\</code> `、タブを表現するには `<code translate="no">\\t</code> `、改行を表現するには `<code translate="no">\t</code>`、<code translate="no">\\n</code> を使用します。</p></li>
-<li><p>文字列定数が一重引用符で囲まれている場合、定数内の「'」は「<code translate="no">\\'</code> 」として表現し、「"」は「<code translate="no">&quot;</code> 」または「<code translate="no">\\&quot;</code> 」のいずれかで表現できます。例：<code translate="no">'It\\'s milvus'</code> 。</p></li>
+<li><p>文字列定数が一重引用符で囲まれている場合、定数内の「'」は<code translate="no">\\'</code> で表し、「"」は<code translate="no">&quot;</code> または<code translate="no">\\&quot;</code> のいずれかで表すことができます。例：<code translate="no">'It\\'s milvus'</code> 。</p></li>
 <li><p>文字列定数が二重引用符で囲まれている場合、定数内の二重引用符は `<code translate="no">\\&quot;</code> ` と記述し、単一引用符は `<code translate="no">'</code> ` または `<code translate="no">\\'</code>` のいずれかで記述します。例：<code translate="no">&quot;He said \\&quot;Hi\\&quot;&quot;</code> 。</p></li>
 </ul></li>
 </ul>

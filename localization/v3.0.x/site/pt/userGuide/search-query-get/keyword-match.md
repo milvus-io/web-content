@@ -70,7 +70,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>A correspondência de texto funciona em campos de cadeia de caracteres com a correspondência ativada. Os exemplos nesta página utilizam <a href="/docs/pt/string.md"><code translate="no">VARCHAR</code></a>, que é suportado em todos os SDKs de cliente. No Milvus 3.0.x, <a href="/docs/pt/text.md"><code translate="no">TEXT</code></a> os campos também suportam a correspondência de texto quando o Storage V3 está ativado. Para qualquer um dos tipos de campo, defina tanto <code translate="no">enable_analyzer</code> como <code translate="no">enable_match</code> para <code translate="no">True</code> e, em seguida, configure opcionalmente um <a href="/docs/pt/analyzer-overview.md">analisador</a> ao definir o esquema da sua coleção.</p>
+    </button></h2><p>A correspondência de texto funciona em campos de cadeia de caracteres com a correspondência ativada. Os exemplos nesta página utilizam <a href="/docs/pt/string.md"><code translate="no">VARCHAR</code></a>, que é suportado em todos os SDKs de cliente. No Milvus 3.0.x, <a href="/docs/pt/text.md"><code translate="no">TEXT</code></a> os campos também suportam a correspondência de texto quando o Storage V3 está ativado. Para qualquer um dos tipos de campo, defina tanto « <code translate="no">enable_analyzer</code> » como « <code translate="no">enable_match</code> » como « <code translate="no">True</code> » e, em seguida, configure opcionalmente um <a href="/docs/pt/analyzer-overview.md">analisador</a> ao definir o esquema da sua coleção.</p>
 <h3 id="Set-enableanalyzer-and-enablematch" class="common-anchor-header">Defina <code translate="no">enable_analyzer</code> e <code translate="no">enable_match</code><button data-href="#Set-enableanalyzer-and-enablematch" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -367,15 +367,29 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
         ></path>
       </svg>
     </button></h3><p>A expressão <code translate="no">TEXT_MATCH</code> é utilizada para especificar o campo e os termos a pesquisar. A sua sintaxe é a seguinte:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH(field_name, text)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH(field_name, text)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
 <li><p><code translate="no">field_name</code>: O nome do campo « <code translate="no">VARCHAR</code> » ou « <code translate="no">TEXT</code> » com a funcionalidade de correspondência ativada, a ser pesquisado.</p></li>
-<li><p><code translate="no">text</code>: Os termos a pesquisar. É possível utilizar vários termos, separados por espaços ou outros delimitadores adequados, consoante a língua e o analisador configurado.</p></li>
+<li><p><code translate="no">text</code>: Os termos a pesquisar. É possível utilizar vários termos, separados por espaços ou outros delimitadores adequados, consoante a linguagem e o analisador configurado.</p></li>
 </ul>
 <p>Por predefinição, o <code translate="no">TEXT_MATCH</code> utiliza a lógica de correspondência <strong>«OU»</strong>, o que significa que irá devolver documentos que contenham qualquer um dos termos especificados. Por exemplo, para pesquisar documentos que contenham o termo <code translate="no">machine</code> ou <code translate="no">deep</code> no campo <code translate="no">text</code>, utilize a seguinte expressão:</p>
 <div class="multipleCode">
@@ -398,7 +412,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(text, &#x27;machine deep&#x27;)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
-<p>Também é possível combinar várias expressões « <code translate="no">TEXT_MATCH</code> » utilizando operadores lógicos para efetuar uma correspondência <strong>«AND</strong> ».</p>
+<p>Também pode combinar várias expressões « <code translate="no">TEXT_MATCH</code> » utilizando operadores lógicos para efetuar uma correspondência <strong>«AND</strong> ».</p>
 <ul>
 <li>Para pesquisar documentos que contenham tanto « <code translate="no">machine</code> » como « <code translate="no">deep</code> » no campo « <code translate="no">text</code> », utilize a seguinte expressão:</li>
 </ul>
@@ -462,11 +476,25 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
       </svg>
     </button></h3><p>Utilize « <code translate="no">TEXT_MATCH_FUZZY</code> » para tolerar diferenças ortográficas entre os tokens da consulta e os tokens indexados. O Milvus analisa o texto da consulta com o analisador do campo e aplica a correspondência aproximada a cada token resultante. Se a consulta produzir vários tokens, a expressão corresponde a uma entidade quando qualquer token satisfizer a distância de edição configurada.</p>
 <p>A sintaxe é a seguinte:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = <span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\&quot;&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <ul>
 <li><p><code translate="no">field_name</code>: O nome do campo « <code translate="no">VARCHAR</code> » ou « <code translate="no">TEXT</code> » com correspondência ativada a ser pesquisado.</p></li>
@@ -494,7 +522,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(text, &#x27;machne&#x27;, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">TEXT_MATCH_FUZZY</code> faz parte da sintaxe da expressão de filtro, pelo que os SDKs do cliente não necessitam de um método dedicado de correspondência aproximada. Passe a expressão através do mesmo parâmetro <code translate="no">filter</code> utilizado para <code translate="no">TEXT_MATCH</code> em operações de pesquisa ou consulta.</p>
+<p><code translate="no">TEXT_MATCH_FUZZY</code> faz parte da sintaxe da expressão de filtro, pelo que os SDKs do cliente não necessitam de um método específico para correspondência aproximada. Passe a expressão através do mesmo parâmetro <code translate="no">filter</code> utilizado para <code translate="no">TEXT_MATCH</code> em operações de pesquisa ou consulta.</p>
 <h3 id="Search-with-text-match" class="common-anchor-header">Pesquisa com correspondência de texto<button data-href="#Search-with-text-match" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -640,7 +668,7 @@ milvus::SearchResponse response;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A correspondência de texto também pode ser utilizada para filtragem escalar em operações de consulta. Ao especificar uma expressão <code translate="no">TEXT_MATCH</code> no parâmetro <code translate="no">expr</code> do método <code translate="no">query()</code>, pode recuperar documentos que correspondam aos termos indicados.</p>
+    </button></h3><p>A correspondência de texto também pode ser utilizada para filtragem escalar em operações de consulta. Ao especificar uma expressão « <code translate="no">TEXT_MATCH</code> » no parâmetro « <code translate="no">expr</code> » do método « <code translate="no">query()</code> », pode recuperar documentos que correspondam aos termos indicados.</p>
 <p>O exemplo abaixo recupera documentos em que o campo « <code translate="no">text</code> » contém ambos os termos « <code translate="no">keyword1</code> » e « <code translate="no">keyword2</code> ».</p>
 <div class="multipleCode">
    <a href="#python">Python</a>

@@ -2,8 +2,9 @@
 id: inverted.md
 title: INVERTIDO
 summary: >-
-  Utiliza índices INVERTIDOS para filtrar valores en campos escalares, matrices
-  y rutas JSON tipificadas.
+  Utiliza INVERTED para el filtrado escalar en campos escalares, matrices y
+  rutas JSON tipificadas. Consulta los filtros compatibles, el consumo de
+  memoria y la creación de índices.
 ---
 <h1 id="INVERTED" class="common-anchor-header">INVERTIDO<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> asigna los valores de los campos a las entidades que los contienen para acelerar el filtrado escalar.</p>
+    </button></h1><p><code translate="no">INVERTED</code> es un índice escalar de uso general que asigna cada valor distinto de un campo a las entidades que lo contienen. En lugar de examinar todas las entidades durante el filtrado escalar, busca los ID de las entidades coincidentes directamente a partir de estas asignaciones de valores a entidades.</p>
+<p>Utiliza « <code translate="no">INVERTED</code> » para acelerar el filtrado en campos escalares comunes, campos de alta cardinalidad con muchos valores distintos, elementos « <code translate="no">ARRAY</code> » y rutas « <code translate="no">JSON</code> » tipadas. Esta página trata sobre los destinos y filtros compatibles, las consideraciones relativas a la memoria y la creación de índices.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Utiliza « <code translate="no">INVERTED</code> » para aplicar filtros de igualdad, pertenencia y rango en campos compatibles o rutas JSON, como <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>Utilice <code translate="no">INVERTED</code> para aplicar filtros de igualdad, pertenencia y rango en campos compatibles o rutas JSON, como <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Objetivos de índice y filtros<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Objetivos y filtros de índice<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,7 +59,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La siguiente tabla relaciona los objetivos de índice compatibles con « <code translate="no">INVERTED</code> » con los filtros que el índice puede ayudar a evaluar:</p>
+    </button></h3><p>La siguiente tabla muestra los destinos de índice compatibles con « <code translate="no">INVERTED</code> » junto con los filtros que el índice puede ayudar a evaluar:</p>
 <table>
 <thead>
 <tr><th>Objetivo del índice</th><th>Filtros que pueden utilizar el índice</th></tr>
@@ -65,14 +67,14 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">BOOL</code> campo</td><td>Igualdad (<code translate="no">==</code>, <code translate="no">!=</code>) y pertenencia (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
 <tr><td>Campo numérico (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>)</td><td>Igualdad, pertenencia e intervalos (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
-<tr><td><code translate="no">VARCHAR</code> campo</td><td>Igualdad, pertenencia, rangos, coincidencia de prefijos como <code translate="no">name LIKE &quot;abc%&quot;</code> y LIKE general como <code translate="no">name LIKE &quot;a%b_c&quot;</code>.</td></tr>
+<tr><td><code translate="no">VARCHAR</code> campo</td><td>Igualdad, pertenencia, rangos, coincidencia de prefijos como <code translate="no">name LIKE &quot;abc%&quot;</code> y comparaciones generales del tipo LIKE como <code translate="no">name LIKE &quot;a%b_c&quot;</code>.</td></tr>
 <tr><td>Campo « <code translate="no">ARRAY</code> » ordinario con elementos como <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> o <code translate="no">VARCHAR</code> </td><td>Contención de elementos y comparaciones válidas de matrices completas. Véase <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad con índices de matriz</a>».</td></tr>
 <tr><td>Ruta JSON tipada</td><td>Filtros adecuados para la conversión indexada. Especifique los parámetros de ruta y conversión; consulte <a href="/docs/es/json-indexing.md#Understand-cast-types">«Indexación JSON»</a> para conocer la compatibilidad de conversiones y <a href="/docs/es/json-indexing.md#Supported-filters">los detalles de los filtros JSON</a> para el comportamiento de las consultas.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
 <blockquote>
-<p>Los índices escalares, incluido <code translate="no">AUTOINDEX</code>, no admiten campos ARRAY recursivos ni matrices con elementos nulos. Véase <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad con índices de matriz»</a> para filtros de matrices ordinarias y <a href="/docs/es/index-structarray-fields.md#Create-scalar-indexes">«Índices de campos StructArray»</a> para las reglas de subcampos.</p>
+<p>Los índices escalares, incluido <code translate="no">AUTOINDEX</code>, no admiten campos ARRAY recursivos ni matrices con elementos nulos. Véase <a href="/docs/es/array_data_type.md#Array-index-support">«Compatibilidad con índices de matriz»</a> para filtros de matrices ordinarias e <a href="/docs/es/index-structarray-fields.md#Create-scalar-indexes">«Índices de campos StructArray»</a> para las reglas de subcampos.</p>
 </blockquote>
 </div>
 <p>Los filtros simples de sufijo (<code translate="no">LIKE &quot;%abc&quot;</code>) y de subcadena (<code translate="no">LIKE &quot;%abc%&quot;</code>) utilizan una ruta de exploración, aunque los patrones LIKE más complejos pueden utilizar este índice. Los filtros de expresiones regulares no utilizan la búsqueda directa de patrones INVERTED. Estas reglas se aplican tras <a href="/docs/es/pattern-matching.md#Accelerate-pattern-matching-with-indexes">las simplificaciones de la planificación de la consulta</a>.</p>
@@ -98,7 +100,7 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Para obtener una estimación aproximada de la memoria cargada, utilice <code translate="no">S</code> bytes, donde <code translate="no">S</code> es el tamaño del índice creado antes de la compresión de almacenamiento. Cree un índice con datos representativos para obtener <code translate="no">S</code>; el tamaño de los datos de campo sin procesar no es un sustituto válido.</p>
-<p>Estas estimaciones aproximadas abarcan la memoria del índice cargado con el mapeo de memoria desactivado. Cálcalas por segmento y, a continuación, súmalas entre los segmentos cargados y las réplicas.</p>
+<p>Estas estimaciones aproximadas abarcan la memoria del índice cargado con el mapeo de memoria desactivado. Cálcalas por segmento y, a continuación, suma los resultados de todos los segmentos cargados y las réplicas.</p>
 <div class="alert note">
 <blockquote>
 <p>Prevé memoria adicional para los datos de campo cargados, los índices vectoriales, la sobrecarga de las colecciones y los índices, y las asignaciones temporales. Valida los resultados con datos y consultas representativos; las matrices, el formato JSON, los formatos de índice más antiguos y el mapeo de memoria requieren mediciones independientes.</p>
@@ -367,7 +369,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>También puedes crear índices INVERTIDOS en rutas específicas dentro de los campos JSON. Para ello, se requieren parámetros adicionales que especifiquen la ruta JSON y el tipo de datos:</p>
+    </button></h2><p>También puedes crear índices INVERTIDOS en rutas específicas dentro de campos JSON. Para ello, se requieren parámetros adicionales que especifiquen la ruta JSON y el tipo de datos:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -643,5 +645,5 @@ curl --request POST \
       </svg>
     </button></h2><ul>
 <li><p>Compara los índices escalares y planifica los recursos en <a href="/docs/es/scalar_index.md#Whats-next">«Índice escalar</a>».</p></li>
-<li><p>Consulta <a href="/docs/es/json-indexing.md">«Indexación JSON</a> » para conocer escenarios avanzados de indexación JSON.</p></li>
+<li><p>Consulte <a href="/docs/es/json-indexing.md">«Indexación JSON</a> » para conocer escenarios avanzados de indexación JSON.</p></li>
 </ul>

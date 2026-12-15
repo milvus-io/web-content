@@ -1,11 +1,12 @@
 ---
 id: inverted.md
-title: ПЕРЕВЕРНУТОЕ
+title: INVERTED
 summary: >-
-  Используйте инвертированные индексы для фильтрации значений по скалярным
-  полям, массивам и типизированным путям JSON.
+  Используйте INVERTED для скалярной фильтрации скалярных полей, массивов и
+  типизированных путей JSON. Ознакомьтесь с поддерживаемыми фильтрами, данными
+  об использовании памяти и создании индексов.
 ---
-<h1 id="INVERTED" class="common-anchor-header">ПЕРЕВЕРНУТОЕ<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> сопоставляет значения полей сущностям, содержащим их, для ускорения скалярной фильтрации.</p>
+    </button></h1><p><code translate="no">INVERTED</code> — это скалярный индекс общего назначения, который сопоставляет каждое уникальное значение поля с сущностями, содержащими его. Вместо сканирования каждой сущности во время скалярной фильтрации он ищет соответствующие идентификаторы сущностей непосредственно в этих сопоставлениях «значение-сущность».</p>
+<p>Используйте индекс « <code translate="no">INVERTED</code> » для ускорения фильтрации по обычным скалярным полям, полям с высокой кардинальностью и множеством уникальных значений, элементам « <code translate="no">ARRAY</code> » и типизированным путям « <code translate="no">JSON</code> ». На этой странице рассматриваются поддерживаемые цели и фильтры, вопросы, связанные с памятью, а также создание индекса.</p>
 <h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Используйте « <code translate="no">INVERTED</code> » для фильтров равенства, принадлежности и диапазона по совместимым полям или JSON-путям, например <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>Используйте <code translate="no">INVERTED</code> для фильтров равенства, принадлежности и диапазона по совместимым полям или JSON-путям, таким как <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Цели индекса и фильтры<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Цели и фильтры индекса<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,7 +59,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>В следующей таблице приведены пары поддерживаемых целей индекса « <code translate="no">INVERTED</code> » и фильтров, в оценке которых индекс может помочь:</p>
+    </button></h3><p>В следующей таблице приведены пары поддерживаемых целей индекса <code translate="no">INVERTED</code> и фильтров, оценке которых может помочь индекс:</p>
 <table>
 <thead>
 <tr><th>Цель индекса</th><th>Фильтры, в которых можно использовать индекс</th></tr>
@@ -67,7 +69,7 @@ summary: >-
 <tr><td>Числовое поле (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>)</td><td>Равенство, принадлежность и интервалы (<code translate="no">&lt;</code>, <code translate="no">&lt;=</code>, <code translate="no">&gt;</code>, <code translate="no">&gt;=</code>).</td></tr>
 <tr><td><code translate="no">VARCHAR</code> поле</td><td>Равенство, принадлежность, диапазоны, сопоставление префиксов, например <code translate="no">name LIKE &quot;abc%&quot;</code>, и общее сопоставление LIKE, например <code translate="no">name LIKE &quot;a%b_c&quot;</code>.</td></tr>
 <tr><td>Обычное поле <code translate="no">ARRAY</code> с элементами <code translate="no">BOOL</code>, <code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code> или <code translate="no">VARCHAR</code> </td><td>Включение элементов и допустимые сравнения целых массивов. См. раздел <a href="/docs/ru/array_data_type.md#Array-index-support">«Поддержка индексов массивов</a>».</td></tr>
-<tr><td>Типизированный путь JSON</td><td>Фильтры, соответствующие индексированному приведению типов. Укажите параметры пути и приведения типов; см. раздел <a href="/docs/ru/json-indexing.md#Understand-cast-types">«Индексирование JSON»</a> для информации о совместимости приведений типов и раздел <a href="/docs/ru/json-indexing.md#Supported-filters">«Подробности о фильтрах JSON»</a> для информации о поведении запросов.</td></tr>
+<tr><td>Типизированный путь JSON</td><td>Фильтры, подходящие для индексированного приведения типов. Укажите параметры пути и приведения; см. раздел <a href="/docs/ru/json-indexing.md#Understand-cast-types">«Индексирование JSON»</a> для информации о совместимости приведений и <a href="/docs/ru/json-indexing.md#Supported-filters">раздел «Фильтры JSON»</a> для <a href="/docs/ru/json-indexing.md#Supported-filters">сведений о</a> поведении запросов.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
@@ -97,11 +99,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для приблизительной оценки объема загруженной памяти используйте значение <code translate="no">S</code> байт, где <code translate="no">S</code> — размер построенного индекса до сжатия при хранении. Постройте индекс на репрезентативных данных, чтобы получить значение <code translate="no">S</code>; размер исходных данных поля не является подходящей заменой.</p>
-<p>Эти приблизительные оценки охватывают память, занятую загруженным индексом, при отключенном отображении в память. Рассчитывайте их для каждого сегмента, а затем суммируйте по загруженным сегментам и репликам.</p>
+    </button></h3><p>Для приблизительной оценки объема загруженной памяти используйте значение <code translate="no">S</code> байт, где <code translate="no">S</code> — размер построенного индекса до сжатия при хранении. Постройте индекс на репрезентативных данных, чтобы получить значение <code translate="no">S</code>; размер исходных данных поля не является подходящим заменителем.</p>
+<p>Эти приблизительные оценки охватывают объем памяти, занимаемый загруженным индексом, при отключенном отображении в память. Рассчитывайте их для каждого сегмента, а затем суммируйте по загруженным сегментам и репликам.</p>
 <div class="alert note">
 <blockquote>
-<p>Предусмотрите дополнительную память для загруженных данных полей, векторных индексов, накладных расходов коллекций и индексов, а также для временных выделений памяти. Проведите проверку с использованием репрезентативных данных и запросов; массивы, JSON, устаревшие форматы индексов и отображение памяти требуют отдельных измерений.</p>
+<p>Предусмотрите дополнительную память для загруженных данных полей, векторных индексов, накладных расходов коллекций и индексов, а также временных выделений памяти. Проверьте результаты с помощью репрезентативных данных и запросов; массивы, JSON, старые форматы индексов и отображение памяти требуют отдельного измерения.</p>
 </blockquote>
 </div>
 <p><a id="How-INVERTED-indexes-work"></a></p>

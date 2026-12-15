@@ -127,7 +127,7 @@ summary: >-
 </ul></li>
 <li><code translate="no">woodpecker.logstore</code>
 <ul>
-<li>Controla as políticas de sincronização, esvaziamento, compactação e leitura para segmentos de registo. Estes são os principais parâmetros para o ajuste da taxa de transferência e da latência.</li>
+<li>Controla as políticas de sincronização, esvaziamento, compactação e leitura para segmentos de registo. Estas são as principais opções para o ajuste da taxa de transferência e da latência.</li>
 </ul></li>
 <li><code translate="no">woodpecker.storage</code>
 <ul>
@@ -317,7 +317,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh -o standalone_embed.sh
 bash standalone_embed.sh start
 <button class="copy-code-btn"></button></code></pre>
-<p>Para ajustar o Woodpecker, edite o ficheiro « <code translate="no">user.yaml</code> » gerado após o primeiro arranque e execute « <code translate="no">bash standalone_embed.sh restart</code> » para aplicar as alterações (um novo comando « <code translate="no">start</code> » regenera o ficheiro « <code translate="no">user.yaml</code> », pelo que deve aplicar as edições com « <code translate="no">restart</code> »):</p>
+<p>Para ajustar o Woodpecker, edite o ficheiro « <code translate="no">user.yaml</code> » gerado após o primeiro arranque e execute « <code translate="no">bash standalone_embed.sh restart</code> » para aplicar as alterações (um novo « <code translate="no">start</code> » regenera o « <code translate="no">user.yaml</code> », pelo que deve aplicar as edições com « <code translate="no">restart</code> »):</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-comment"># user.yaml</span>
 <span class="hljs-attr">woodpecker:</span>
   <span class="hljs-attr">logstore:</span>
@@ -375,18 +375,18 @@ docker restart milvus-standalone
         ></path>
       </svg>
     </button></h3><div class="alert note">
-<p>Para o modo de serviço do Woodpecker, recomendamos a utilização do Milvus 3.0.3 ou posterior com o Woodpecker v0.1.46 ou posterior.</p>
+<p>Defina ` <code translate="no">woodpecker.image.tag</code> ` para a <a href="#Milvus-and-Woodpecker-versions">imagem de servidor do Woodpecker recomendada para a sua versão do Milvus</a>.</p>
 </div>
-<p><strong>O modo de serviço</strong> do Woodpecker é uma funcionalidade <strong>do Milvus 3.0</strong>. Para implementações distribuídas/em cluster, pode executar o Woodpecker como um <strong>serviço dedicado</strong> (pods separados) em vez de incorporado no nó de streaming, definindo « <code translate="no">streaming.woodpecker.embedded=false</code> »:</p>
+<p><strong>O modo de serviço</strong> do Woodpecker é uma funcionalidade <strong>do Milvus 3.0</strong>. Para implementações distribuídas/em cluster, pode executar o Woodpecker como um <strong>serviço dedicado</strong> (pods separados) em vez de incorporado no nó de streaming, definindo ` <code translate="no">streaming.woodpecker.embedded=false</code>`:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Isto implementa o Woodpecker como um StatefulSet dedicado (<code translate="no">my-release-milvus-woodpecker</code>, 4 réplicas por predefinição) liderado por um serviço sem interface gráfica, agrupado em cluster por gossip nas portas <code translate="no">18080</code> (serviço), <code translate="no">17946</code> (gossip) e <code translate="no">9091</code> (métricas), com o MinIO como backend de armazenamento. O serviço necessita de um quórum de <strong>3</strong> nós; o valor predefinido de <strong>4</strong> réplicas mantém o quórum ao mesmo tempo que tolera a falha de um único nó, pelo que não se deve definir <code translate="no">woodpecker.replicaCount</code> para um valor inferior a 3. O cluster inclui então um conjunto separado de pods <code translate="no">woodpecker</code>:</p>
+<p>Isto implementa o Woodpecker como um StatefulSet dedicado (<code translate="no">my-release-milvus-woodpecker</code>, 4 réplicas por predefinição) liderado por um serviço sem interface gráfica, agrupado em cluster por gossip nas portas <code translate="no">18080</code> (serviço), <code translate="no">17946</code> (gossip) e <code translate="no">9091</code> (métricas), com o MinIO como backend de armazenamento. O serviço necessita de um quórum de <strong>3</strong> nós; o valor predefinido de <strong>4</strong> réplicas mantém o quórum ao mesmo tempo que tolera a falha de um único nó, pelo que não se deve definir « <code translate="no">woodpecker.replicaCount</code> » para um valor inferior a 3. O cluster inclui então um conjunto separado de pods « <code translate="no">woodpecker</code> »:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -426,11 +426,11 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Com base nos testes de desempenho e nos limites do backend do <a href="/docs/pt/woodpecker_architecture.md">Woodpecker</a>, otimize a taxa de transferência de escrita de ponta a ponta a partir dos seguintes aspetos:</p>
+    </button></h3><p>Com base nos testes de desempenho e nos limites do backend do <a href="/docs/pt/woodpecker_architecture.md">Woodpecker</a>, otimize a taxa de transferência de gravação de ponta a ponta a partir dos seguintes aspetos:</p>
 <ul>
 <li>Do lado do armazenamento
 <ul>
-<li><strong>Armazenamento de objetos (compatível com MinIO/S3)</strong>: Aumente a simultaneidade e o tamanho dos objetos (evite objetos muito pequenos). Esteja atento aos limites de largura de banda da rede e dos buckets. Um único nó MinIO num SSD costuma atingir um limite máximo de cerca de 100 MB/s localmente; um único EC2 para S3 pode atingir GB/s.</li>
+<li><strong>Armazenamento de objetos (compatível com MinIO/S3)</strong>: Aumente a simultaneidade e o tamanho dos objetos (evite objetos muito pequenos). Esteja atento aos limites de largura de banda da rede e dos buckets. Um único nó MinIO num SSD atinge frequentemente um limite de cerca de 100 MB/s localmente; um único EC2 para S3 pode atingir GB/s.</li>
 <li><strong>Sistemas de ficheiros locais/partilhados (locais)</strong>: Dê preferência a NVMe/discos rápidos. Certifique-se de que o sistema de ficheiros lida bem com pequenas gravações e com a latência do fsync.</li>
 </ul></li>
 <li>Parâmetros do Woodpecker
@@ -461,7 +461,7 @@ docker restart milvus-standalone
         ></path>
       </svg>
     </button></h3><p>O modo de serviço mantém o elevado débito de gravação de um WAL suportado por armazenamento de objetos, ao mesmo tempo que adiciona baixa latência (ver <a href="#Latency">Latência</a>). O ajuste do lado do armazenamento e do lado do cliente acima continua a aplicar-se; além disso, como o Woodpecker funciona como um serviço próprio, é possível escalar a capacidade de gravação horizontalmente adicionando réplicas (<code translate="no">woodpecker.replicaCount</code>, valor predefinido 4), e as gravações beneficiam da replicação de quórum de um RTT e de leituras sensíveis à topologia que evitam o reencaminhamento pelo broker.</p>
-<p><strong>Demonstração de inserção em lote</strong> — utilize o seguinte para medir a taxa de transferência de gravação:</p>
+<p><strong>Demonstração de inserção em lote</strong> — utilize o seguinte para medir a taxa de transferência de escrita:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 <span class="hljs-keyword">import</span> random
 <span class="hljs-keyword">import</span> time
@@ -534,7 +534,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O Woodpecker é um WAL nativo da nuvem concebido para armazenamento de objetos, com compromissos entre débito, custo e latência. O modo incorporado leve dá prioridade à otimização de custo e débito, uma vez que a maioria dos cenários apenas requer que os dados sejam gravados dentro de um determinado prazo, em vez de exigir baixa latência para pedidos de gravação individuais. Por conseguinte, o Woodpecker recorre a gravações em lote, com intervalos predefinidos de 10 ms para back-ends de armazenamento em sistemas de ficheiros locais e de 200 ms para back-ends de armazenamento do tipo MinIO. Durante operações de gravação lentas, a latência máxima é igual ao tempo do intervalo mais o tempo de flush.</p>
+    </button></h3><p>O Woodpecker é um WAL nativo da nuvem concebido para armazenamento de objetos, com compromissos entre débito, custo e latência. O modo incorporado leve dá prioridade à otimização de custo e débito, uma vez que a maioria dos cenários apenas exige que os dados sejam gravados dentro de um determinado prazo, em vez de exigir baixa latência para pedidos de gravação individuais. Por conseguinte, o Woodpecker recorre a gravações em lote, com intervalos predefinidos de 10 ms para backends de armazenamento em sistemas de ficheiros locais e de 200 ms para backends de armazenamento do tipo MinIO. Durante operações de gravação lentas, a latência máxima é igual ao tempo do intervalo mais o tempo de flush.</p>
 <p>Note-se que a inserção em lote é desencadeada não só por intervalos de tempo, mas também pelo tamanho do lote, cujo valor predefinido é de 2 MB.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">Modo de serviço (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -551,9 +551,9 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>O modo de serviço proporciona <strong>uma latência de gravação da ordem dos milissegundos</strong> — comparável à de um WAL tradicional em disco local com três réplicas — mantendo os custos baixos. Numa implementação típica com três réplicas e entre zonas de disponibilidade (AZ), a latência de gravação mantém-se na ordem dos milissegundos. Isto é conseguido através de:</p>
+    </button></h3><p>O modo de serviço proporciona <strong>uma latência de gravação da ordem dos milissegundos</strong> — comparável à de um WAL tradicional em disco local com três réplicas —, mantendo os custos baixos. Numa implementação típica com três réplicas entre zonas (AZ), a latência de gravação mantém-se na ordem dos milissegundos. Isto é conseguido através de:</p>
 <ul>
-<li><strong>Gravações de quórum de um RTT</strong> — a replicação orientada pelo cliente conclui uma gravação de quórum numa única ida e volta, com o tráfego entre zonas fixado no equivalente a dois dados de réplicas (em comparação com o tráfego extra entre zonas de cerca de 1/3, típico da replicação baseada em broker/líder).</li>
+<li><strong>Gravações de quórum de um RTT</strong> — a replicação orientada pelo cliente conclui uma gravação de quórum num único round trip, com o tráfego entre zonas fixado no equivalente a dois réplicas de dados (em comparação com o tráfego extra entre zonas de cerca de 1/3, típico da replicação baseada em broker/líder).</li>
 <li><strong>Leituras de um único salto sensíveis à topologia</strong> — cada leitura vai diretamente para a réplica mais próxima, em vez de ser encaminhada através de um broker, evitando as leituras aleatórias entre zonas (≈2/3 do tráfego de leitura entre zonas) dos sistemas baseados em broker.</li>
 <li><strong>Carregamento imediato para o armazenamento de objetos após a rotação do segmento</strong> — cada segmento acompanha todo o seu ciclo de vida e é carregado para o armazenamento de objetos assim que é rodado, mantendo a ocupação do disco local e os custos de armazenamento baixos, sem comprometer a latência.</li>
 <li><strong>Sem replicação contínua de nó para nó</strong> — os registos persistem no armazenamento de objetos, que funciona como armazenamento partilhado; assim, o failover apenas volta a carregar as réplicas sobreviventes (sem cópia do nó inteiro), o escalonamento não é limitado pela largura de banda de replicação entre nós e a substituição de nós em grande escala não provoca picos de replicação.</li>
@@ -591,7 +591,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>No Milvus 2.6.x, o Woodpecker é executado incorporado no Milvus e está incluído na <strong>imagem do Milvus</strong>. A tabela abaixo apresenta a biblioteca do Woodpecker utilizada por cada versão do Milvus; não existe uma imagem separada do servidor Woodpecker para implementar ou atualizar. Atualize o Milvus para atualizar a biblioteca incorporada do Woodpecker. Cada intervalo de versões inclui ambos os pontos finais.</p>
+    </button></h3><p>No Milvus 2.6.x, o Woodpecker é executado incorporado no Milvus e está incluído na <strong>imagem do Milvus</strong>. A tabela abaixo apresenta a biblioteca do Woodpecker utilizada por cada versão do Milvus; não existe uma imagem de servidor do Woodpecker separada para implementar ou atualizar. Atualize o Milvus para atualizar a biblioteca incorporada do Woodpecker. Cada intervalo de versões inclui ambos os pontos finais.</p>
 <table>
 <thead>
 <tr><th>Versão(ões) do Milvus</th><th>Biblioteca do Woodpecker incorporada</th><th>Fonte da dependência</th></tr>
@@ -606,7 +606,8 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.13–v2.6.15</td><td><code translate="no">v0.1.14-0.20260317120738-e47dc37481fd</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.13/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.15/pkg/go.mod">Última versão</a></td></tr>
 <tr><td>v2.6.16–v2.6.17</td><td><code translate="no">v0.1.14-0.20260427080535-9dc9b3189baa</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.16/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.17/pkg/go.mod">Última versão</a></td></tr>
 <tr><td>v2.6.18–v2.6.23</td><td><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.18/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.23/pkg/go.mod">Última versão</a></td></tr>
-<tr><td>v2.6.24–v2.6.25</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.25/pkg/go.mod">Última versão</a></td></tr>
+<tr><td>v2.6.24–v2.6.27</td><td><code translate="no">v0.1.44</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.24/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.27/pkg/go.mod">Última versão</a></td></tr>
+<tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p>Versões como <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> são pseudo-versões do Go que identificam um commit específico do Woodpecker. São preservadas na íntegra na tabela do modo incorporado para distinguir as atualizações de dependências entre as versões de patch do Milvus.</p>
@@ -626,19 +627,21 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><p>O modo de serviço do Woodpecker é suportado a partir do Milvus 3.0. A <strong>biblioteca cliente do Woodpecker</strong> está incluída na imagem do Milvus, enquanto a <strong>imagem do servidor do Woodpecker</strong> é lançada e implementada separadamente. Configure a versão da imagem do servidor com <code translate="no">woodpecker.image.tag</code>.</p>
-<p>O cliente é retrocompatível com versões mais antigas do servidor. Ao atualizar o Milvus, recomendamos também atualizar a imagem do serviço Woodpecker para a versão correspondente abaixo, para que tanto o cliente como o servidor recebam as correções dessa versão. A coluna «servidor» lista os pares recomendados; não especifica uma versão mínima compatível do servidor.</p>
+<p>O cliente é retrocompatível com versões mais antigas do servidor. A coluna «servidor» indica a etiqueta de imagem recomendada para cada versão do Milvus. A etiqueta do servidor pode diferir da versão do cliente incluída.</p>
 <table>
 <thead>
-<tr><th>Versão do Milvus</th><th>Cliente Woodpecker incluído</th><th>Etiqueta recomendada da imagem do servidor Woodpecker</th><th>Fonte de dependência do cliente</th></tr>
+<tr><th>Versão do Milvus</th><th>Cliente Woodpecker incluído</th><th>Tag recomendada da imagem do servidor Woodpecker</th><th>Fonte de dependência do cliente</th></tr>
 </thead>
 <tbody>
 <tr><td>v3.0.0</td><td><code translate="no">v0.1.33</code></td><td><code translate="no">v0.1.33</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.0/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.1</td><td><code translate="no">v0.1.38</code></td><td><code translate="no">v0.1.38</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.1/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.3</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">go.mod</a></td></tr>
+<tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">Primeira versão</a> · <a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">Última versão</a></td></tr>
+<tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
+<tr><td>v3.0.8+ (prevista para a versão 3.0.x)</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">Atualização de dependências do ramo 3.0</a></td></tr>
 </tbody>
 </table>
-<p>O Milvus 3.x também suporta o modo incorporado. Nesse modo, a biblioteca Woodpecker incluída utiliza a versão indicada na coluna «cliente», não sendo necessária nenhuma imagem de servidor separada.</p>
+<p>O Milvus 3.x também suporta o modo incorporado. Nesse modo, a biblioteca Woodpecker incluída utiliza a versão indicada na coluna «cliente» e não é necessária nenhuma imagem de servidor separada.</p>
 <h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">Versões mais recentes e recomendações de atualização<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -654,16 +657,9 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A partir de <strong>12 de outubro de 2026,</strong> as versões estáveis mais recentes das séries 2.6.x e 3.x são:</p>
-<table>
-<thead>
-<tr><th>Série Milvus</th><th>Versão estável mais recente do Milvus</th><th>Biblioteca/cliente Woodpecker incluída</th><th>Tag recomendada para a imagem de serviço</th></tr>
-</thead>
-<tbody>
-<tr><td>2.6.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v2.6.25">v2.6.25</a></td><td><code translate="no">v0.1.44</code> (incorporada)</td><td>Não aplicável</td></tr>
-<tr><td>3.x</td><td><a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.3">v3.0.3</a></td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td></tr>
-</tbody>
-</table>
-<p>Recomendamos a atualização para a <strong>versão estável mais recente da série de lançamentos do Milvus que escolheu</strong>, para receber as correções mais recentes, incluindo atualizações da biblioteca Woodpecker incluída. Para versões mais recentes, consulte os <a href="https://github.com/milvus-io/milvus/releases">lançamentos do Milvus</a> e a página « <code translate="no">pkg/go.mod</code> » da versão pretendida; as tabelas acima descrevem as versões disponíveis na data indicada.</p>
-<p>Para <strong>o modo de serviço do Woodpecker</strong>, recomendamos <strong>o Milvus 3.0.3 ou posterior com o Woodpecker v0.1.46 ou posterior</strong>. Ao atualizar o Milvus no modo de serviço, atualize também a imagem do servidor Woodpecker, implementada separadamente, para a versão recomendada correspondente.</p>
-<p>Para conhecer os procedimentos de atualização, consulte <a href="/docs/pt/upgrade_milvus_cluster-helm.md">«Atualizar o cluster do Milvus com o Helm</a>», <a href="/docs/pt/upgrade_milvus_cluster-operator.md">«Atualizar o cluster do Milvus com o Milvus Operator</a>» ou <a href="/docs/pt/upgrade_milvus_standalone-docker.md">«Atualizar o Milvus autónomo com o Docker Compose</a>».</p>
+    </button></h3><ul>
+<li><strong>Milvus 2.6.x, modo incorporado.</strong> Recomendamos a v2.6.28 ou posterior. A imagem do servidor Woodpecker <code translate="no">v0.1.49</code> incluída na v2.6.28 reduz os tempos de espera durante a renovação de segmentos WAL no armazenamento de objetos e corrige um problema de reprodução que poderia fazer com que as leituras fossem interrompidas prematuramente durante a compactação. <a href="https://github.com/milvus-io/milvus/pull/55723">Correções no WAL incorporado</a></li>
+<li><strong>Milvus 3.0.x, modo de serviço.</strong> Recomendamos a versão 3.0.7 ou posterior com a imagem do servidor Woodpecker <code translate="no">v0.1.50</code>. Atualize os nós de armazenamento do Woodpecker implementados separadamente para esta imagem, para que a limpeza elimine os objetos WAL do bucket após o truncamento. <a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Notas de lançamento do Woodpecker v0.1.50</a></li>
+</ul>
+<p>Escolha o patch estável mais recente da sua série Milvus. Para confirmar a versão do Woodpecker incluída, consulte <code translate="no">pkg/go.mod</code> na <a href="https://github.com/milvus-io/milvus/releases">etiqueta de lançamento</a> correspondente <a href="https://github.com/milvus-io/milvus/releases">do Milvus</a>.</p>
+<p>Para conhecer os procedimentos de atualização, consulte <a href="/docs/pt/upgrade_milvus_cluster-helm.md">«Atualizar o cluster Milvus com o Helm</a>», <a href="/docs/pt/upgrade_milvus_cluster-operator.md">«Atualizar o cluster Milvus com o Milvus Operator</a>» ou <a href="/docs/pt/upgrade_milvus_standalone-docker.md">«Atualizar o Milvus Standalone com o Docker Compose</a>».</p>

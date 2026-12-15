@@ -80,8 +80,8 @@ title: Requisitos para executar o Milvus no Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>Consulte <a href="#Additional-disk-requirements">os requisitos adicionais de espaço em disco</a>.</td></tr>
 <tr><td>MinIO</td><td>LANÇAMENTO.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Incluído no Milvus (modo de serviço: <code translate="no">v0.1.49</code>+)</td><td>Fila de mensagens predefinida. Para implementações distribuídas, o Woodpecker pode ser executado como um <strong>serviço</strong> dedicado; fixe a sua versão com <code translate="no">--set woodpecker.image.tag</code>. Para o modo de serviço, recomendamos o Milvus 3.0.3 ou posterior com o Woodpecker <code translate="no">v0.1.49</code> ou posterior.</td></tr>
-<tr><td>Pulsar</td><td>2.8.2</td><td>Opcional — apenas se mudar a fila de mensagens para o Pulsar; não é instalado por predefinição.</td></tr>
+<tr><td>Woodpecker</td><td>Incluído com o Milvus no modo incorporado. Utilize a imagem do servidor <code translate="no">v0.1.50</code> com o Milvus v3.0.7 no modo de serviço.</td><td>Fila de mensagens predefinida. Para um serviço Woodpecker dedicado, defina <code translate="no">woodpecker.image.tag</code> para a <a href="/docs/pt/woodpecker.md#Milvus-and-Woodpecker-versions">imagem recomendada para a sua versão do Milvus</a>.</td></tr>
+<tr><td>Pulsar</td><td>2.8.2</td><td>Opcional — apenas se mudar a fila de mensagens para o Pulsar; não vem instalado por predefinição.</td></tr>
 </tbody>
 </table>
 <h3 id="Additional-disk-requirements" class="common-anchor-header">Requisitos adicionais de disco<button data-href="#Additional-disk-requirements" class="anchor-icon" translate="no">
@@ -104,7 +104,7 @@ title: Requisitos para executar o Milvus no Kubernetes
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> test-data
 fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 --directory=test-data --size=2200m --bs=2300 --name=mytest
 <button class="copy-code-btn"></button></code></pre>
-<p>Idealmente, o seu disco deve atingir mais de 500 IOPS e uma latência de fsync inferior a 10 ms no 99.º percentil. Consulte a <a href="https://etcd.io/docs/v3.5/op-guide/hardware/#disks">documentação</a> do etcd para obter requisitos mais detalhados.</p>
+<p>Idealmente, o seu disco deve atingir mais de 500 IOPS e um tempo de latência fsync inferior a 10 ms no 99.º percentil. Consulte a <a href="https://etcd.io/docs/v3.5/op-guide/hardware/#disks">documentação</a> do etcd para obter requisitos mais detalhados.</p>
 <h2 id="FAQs" class="common-anchor-header">Perguntas frequentes<button data-href="#FAQs" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -137,9 +137,9 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
       </svg>
     </button></h3><p>Pode utilizar ferramentas como <a href="https://minikube.sigs.k8s.io/docs/">o minikube</a>, <a href="https://kind.sigs.k8s.io/">o kind</a> e <a href="https://kubernetes.io/docs/reference/setup-tools/kubeadm/">o Kubeadm</a> para configurar rapidamente um cluster do Kubernetes localmente. O procedimento seguinte utiliza o minikube como exemplo.</p>
 <ol>
-<li>Descarregue o minikube</li>
+<li>Descarregar o minikube</li>
 </ol>
-<p>Aceda à página <a href="https://minikube.sigs.k8s.io/docs/start/">«Começar»</a>, verifique se cumpre as condições indicadas na secção <strong>«O que vai precisar»</strong>, clique nos botões correspondentes à sua plataforma de destino e copie os comandos para descarregar e instalar o ficheiro binário.</p>
+<p>Aceda à página <a href="https://minikube.sigs.k8s.io/docs/start/">«Começar»</a>, verifique se cumpre as condições indicadas na secção <strong>«O que vai precisar»</strong>, clique nos botões correspondentes à sua plataforma de destino e copie os comandos para descarregar e instalar o binário.</p>
 <ol start="2">
 <li>Inicie um cluster K8s utilizando o minikube</li>
 </ol>

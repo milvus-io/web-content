@@ -134,25 +134,25 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>참고</strong>: 독립 실행형 모드에서는 Woodpecker를 기본 메시지 큐로 사용하며, Streaming Node 구성 요소를 활성화합니다. 독립 실행형 배포에서는 Woodpecker가 Milvus 포드에 <strong>내장되어</strong> 실행되며, 전용 Woodpecker <strong>서비스</strong> (별도의 포드)는 <strong>분산/클러스터</strong> 배포에서만 사용됩니다. 자세한 내용은 <a href="/docs/ko/architecture_overview.md">아키텍처 개요</a> 및 <a href="/docs/ko/woodpecker.md">Woodpecker를</a> 참조하십시오.</p>
+<p><strong>참고</strong>: 독립 실행형 모드에서는 Woodpecker를 기본 메시지 큐로 사용하며 Streaming Node 구성 요소를 활성화합니다. 독립 실행형 배포에서는 Woodpecker가 Milvus 포드에 <strong>내장된 형태로</strong> 실행되며, 전용 Woodpecker <strong>서비스</strong> (별도의 포드)는 <strong>분산/클러스터</strong> 배포 시에만 사용됩니다. 자세한 내용은 <a href="/docs/ko/architecture_overview.md">아키텍처 개요</a> 및 <a href="/docs/ko/woodpecker.md">Woodpecker</a> 문서를 참조하십시오.</p>
 </div>
 <p><strong>Milvus 클러스터 배포:</strong></p>
 <div class="alert note">
-<p>Woodpecker 서비스 모드의 경우, Milvus 3.0.3 이상과 Woodpecker v0.1.46 이상을 함께 사용하는 것을 권장합니다.</p>
+<p>서비스 모드의 경우, ` <code translate="no">woodpecker.image.tag</code> `을 <a href="/docs/ko/woodpecker.md#Milvus-and-Woodpecker-versions">사용 중인 Milvus 릴리스에 권장되는 Woodpecker 서버 이미지로</a> 설정하십시오.</p>
 </div>
 <p>다음 명령어는 Woodpecker를 권장 메시지 큐로 사용하여 v3.0.7에 최적화된 설정으로 Milvus 클러스터를 배포합니다:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> indexNode.enabled=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>이 명령어의 기능:</strong></p>
 <ul>
-<li><strong>Pulsar</strong> (<code translate="no">pulsarv3.enabled=false</code>)를 비활성화하고 <strong>Woodpecker를</strong> 메시지 큐로 사용합니다(유지보수 부담 경감을 위해 권장됨).</li>
+<li><strong>Pulsar</strong> (<code translate="no">pulsarv3.enabled=false</code>)를 비활성화하고 <strong>Woodpecker를</strong> 메시지 큐로 사용합니다(유지보수 부담 완화를 위해 권장됨).</li>
 <li><strong>Woodpecker를</strong> 스트리밍 노드에 내장하지 않고 <strong>전용 서비스</strong> (별도의 StatefulSet) <strong>로</strong> 실행합니다</li>
 <li>성능 향상을 위해 새로운 <strong>스트리밍 노드</strong> (Streaming <strong>Node</strong> ) 구성 요소를 활성화합니다</li>
 <li>기존 <strong>인덱스 노드를</strong> 비활성화합니다(이 기능은 이제 데이터 노드에서 처리됨).</li>
@@ -171,7 +171,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 위의 명령어는 권장 구성으로 Milvus를 배포합니다. 프로덕션 환경에서 사용하려면:</p>
 <ul>
 <li><a href="https://milvus.io/tools/sizing">Milvus 크기 조정 도구를</a> 사용하여 데이터 크기에 따라 설정을 최적화하십시오</li>
-<li>고급 구성 옵션에 대해서는 <a href="https://milvus.io/docs/system_configuration.md">‘Milvus 시스템 구성 체크리스트’를</a> 검토하십시오</li>
+<li>고급 구성 옵션에 대해서는 <a href="https://milvus.io/docs/system_configuration.md">Milvus 시스템 구성 체크리스트를</a> 검토하십시오</li>
 </ul>
 <div class="alert note">
 <p><strong>중요 사항:</strong></p>
@@ -355,7 +355,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
     </button></h3><p>다음 명령을 실행하여 Milvus 매니페스트를 가져옵니다.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">helm template my-release zilliztech/milvus &gt; milvus_manifest.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>위의 명령어는 Milvus 클러스터용 차트 템플릿을 생성하고, 그 결과를 <code translate="no">milvus_manifest.yaml</code> 라는 매니페스트 파일에 저장합니다. 이 매니페스트를 사용하면 Milvus 클러스터와 그 구성 요소 및 종속성을 별도의 파드에 설치할 수 있습니다.</p>
+<p>위의 명령어는 Milvus 클러스터용 차트 템플릿을 렌더링하고, 그 결과를 <code translate="no">milvus_manifest.yaml</code> 라는 매니페스트 파일에 저장합니다. 이 매니페스트를 사용하면 구성 요소와 종속성을 별도의 파드에 포함하여 Milvus 클러스터를 설치할 수 있습니다.</p>
 <div class="alert note">
 <ul>
 <li>모든 Milvus 구성 요소가 단일 파드에 포함되는 독립 실행 모드(standalone mode)로 Milvus 인스턴스를 설치하려면, 대신 ` <code translate="no">helm template my-release --set cluster.enabled=false --set etcd.replicaCount=1 --set minio.mode=standalone --set pulsarv3.enabled=false --set standalone.messageQueue=woodpecker --set woodpecker.enabled=true --set streaming.enabled=true zilliztech/milvus &gt; milvus_manifest.yaml</code> `을 실행하여 독립 실행 모드의 Milvus 인스턴스에 대한 차트 템플릿을 생성해야 합니다.</li>

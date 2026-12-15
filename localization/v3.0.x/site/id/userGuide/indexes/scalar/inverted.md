@@ -1,11 +1,12 @@
 ---
 id: inverted.md
-title: TERBALIK
+title: INVERTED
 summary: >-
-  Gunakan indeks TERBALIK untuk penyaringan nilai pada bidang skalar, larik, dan
-  jalur JSON bertipe.
+  Gunakan INVERTED untuk penyaringan skalar pada bidang skalar, larik, dan jalur
+  JSON bertipe. Periksa filter yang didukung, penggunaan memori, dan pembuatan
+  indeks.
 ---
-<h1 id="INVERTED" class="common-anchor-header">TERBALIK<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> memetakan nilai-nilai bidang ke entitas yang mengandungnya untuk mempercepat penyaringan skalar.</p>
+    </button></h1><p><code translate="no">INVERTED</code> adalah indeks skalar serbaguna yang memetakan setiap nilai bidang yang berbeda ke entitas yang mengandungnya. Alih-alih memindai setiap entitas selama penyaringan skalar, indeks ini mencari ID entitas yang cocok secara langsung dari pemetaan nilai-ke-entitas ini.</p>
+<p>Gunakan " <code translate="no">INVERTED</code> " untuk mempercepat proses penyaringan pada bidang skalar umum, bidang dengan kardinalitas tinggi yang memiliki banyak nilai unik, elemen " <code translate="no">ARRAY</code> ", serta jalur " <code translate="no">JSON</code> " yang bertipe. Halaman ini membahas target dan filter yang didukung, pertimbangan memori, serta pembuatan indeks.</p>
 <h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Gunakan ` <code translate="no">INVERTED</code> ` untuk filter kesamaan, keanggotaan, dan rentang pada bidang yang kompatibel atau jalur JSON, seperti ` <code translate="no">category == &quot;electronics&quot;</code>`.</p>
+<p>Gunakan <code translate="no">INVERTED</code> untuk filter kesamaan, keanggotaan, dan rentang pada bidang yang kompatibel atau jalur JSON, seperti <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Target indeks dan filter<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Target dan filter indeks<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,7 +59,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tabel berikut mencocokkan target indeks <code translate="no">INVERTED</code> yang didukung dengan filter yang dapat dievaluasi oleh indeks tersebut:</p>
+    </button></h3><p>Tabel berikut mencantumkan pasangan target indeks <code translate="no">INVERTED</code> yang didukung dengan filter yang dapat dievaluasi oleh indeks tersebut:</p>
 <table>
 <thead>
 <tr><th>Target indeks</th><th>Filter yang dapat menggunakan indeks</th></tr>
@@ -131,7 +133,7 @@ summary: >-
  </span></p>
 <p>Untuk <code translate="no">category == &quot;electronics&quot;</code>, Milvus mengambil ID <strong>1</strong> dan <strong>3</strong> dari indeks alih-alih memeriksa kategori setiap entitas.</p>
 <p></details></p>
-<h2 id="Create-indexes-on-non-JSON-fields" class="common-anchor-header">Membuat indeks pada bidang non-JSON<button data-href="#Create-indexes-on-non-JSON-fields" class="anchor-icon" translate="no">
+<h2 id="Create-indexes-on-non-JSON-fields" class="common-anchor-header">Buat indeks pada bidang non-JSON<button data-href="#Create-indexes-on-non-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

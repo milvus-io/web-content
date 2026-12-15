@@ -39,7 +39,7 @@ summary: >-
       </svg>
     </button></h2><p>Bevor Sie eine Sammlung laden, überprüfen Sie Folgendes:</p>
 <ul>
-<li>Sie haben zumindest alle Vektorfelder und optional bestimmte Skalarfelder indiziert.</li>
+<li>Sie haben mindestens alle Vektorfelder und optional bestimmte Skalarfelder indiziert.</li>
 </ul>
 <h2 id="Load-Collection" class="common-anchor-header">Sammlung laden<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -56,7 +56,13 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Wenn Sie eine Sammlung laden, lädt Milvus die Indexdateien und die Rohdaten aller Felder in den Arbeitsspeicher, um eine schnelle Reaktion auf Suchanfragen und Abfragen zu gewährleisten. Entitäten, die nach dem Laden einer Sammlung eingefügt werden, werden automatisch indiziert und geladen.</p>
+    </button></h2><p>Wenn Sie eine Sammlung laden, lädt Milvus die Indexdateien und die Rohdaten aller Felder in den Arbeitsspeicher, um eine schnelle Reaktion auf Suchvorgänge und Abfragen zu gewährleisten. Entitäten, die nach dem Laden einer Sammlung eingefügt werden, werden automatisch indiziert und geladen.</p>
+<div class="alert note">
+<blockquote>
+<p>Nach einem Neustart laden Milvus Standalone und Milvus Cluster zuvor geladene Sammlungen automatisch neu, sofern die Metadaten und die zugrunde liegenden Daten intakt geblieben sind. Für diese Sammlungen können Sie den erneuten Aufruf von „ <code translate="no">load_collection()</code> “ überspringen. Vor dem Neustart freigegebene Sammlungen bleiben entladen, bis Sie sie explizit laden.</p>
+<p>Suchvorgänge und Abfragen sind möglicherweise vorübergehend nicht verfügbar, während eine Sammlung neu geladen wird. Verwenden Sie „ <code translate="no">get_load_state()</code> “, um zu überprüfen, ob die Sammlung „ <code translate="no">Loaded</code> “ ist, bevor Sie Suchvorgänge und Abfragen fortsetzen.</p>
+</blockquote>
+</div>
 <p>Die folgenden Codeausschnitte veranschaulichen, wie eine Sammlung geladen wird.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -489,7 +495,7 @@ Console.WriteLine(res.State);
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># The RESTful API does not expose partial collection loading.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Wenn Sie bestimmte Felder laden möchten, sollten Sie beachten, dass nur die in „ <code translate="no">load_fields</code> “ enthaltenen Felder als Filter und Ausgabefelder bei Suchvorgängen und Abfragen verwendet werden können. Sie sollten immer die Namen des Primärfelds und mindestens eines Vektorfelds in „ <code translate="no">load_fields</code> “ angeben.</p>
+<p>Wenn Sie bestimmte Felder laden möchten, beachten Sie bitte, dass nur die in ` <code translate="no">load_fields</code> ` enthaltenen Felder als Filter und Ausgabefelder bei Suchvorgängen und Abfragen verwendet werden können. Sie sollten immer die Namen des Primärfelds und mindestens eines Vektorfelds in ` <code translate="no">load_fields</code>` angeben.</p>
 <p>Sie können außerdem <code translate="no">skip_load_dynamic_field</code> verwenden, um festzulegen, ob das dynamische Feld geladen werden soll. Das dynamische Feld ist ein reserviertes JSON-Feld mit dem Namen <strong>$meta</strong>, in dem alle nicht im Schema definierten Felder und deren Werte als Schlüssel-Wert-Paare gespeichert werden. Beim Laden des dynamischen Feldes werden alle Schlüssel in den Feldern geladen und stehen für die Filterung und Ausgabe zur Verfügung. Wenn nicht alle Schlüssel im dynamischen Feld für die Metadatenfilterung und -ausgabe relevant sind, setzen Sie <code translate="no">skip_load_dynamic_field</code> auf <code translate="no">True</code>.</p>
 <p>Um nach dem Laden der Sammlung weitere Felder zu laden, müssen Sie die Sammlung zunächst freigeben, um mögliche Fehler aufgrund von Indexänderungen zu vermeiden.</p>
 <h2 id="Release-Collection" class="common-anchor-header">Sammlung freigeben<button data-href="#Release-Collection" class="anchor-icon" translate="no">

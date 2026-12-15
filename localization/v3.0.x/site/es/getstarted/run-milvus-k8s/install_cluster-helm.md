@@ -138,14 +138,14 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 </div>
 <p><strong>Implementar un clúster de Milvus:</strong></p>
 <div class="alert note">
-<p>Para el modo de servicio de Woodpecker, recomendamos utilizar Milvus 3.0.3 o posterior con Woodpecker v0.1.46 o posterior.</p>
+<p>Para el modo de servicio, configura ` <code translate="no">woodpecker.image.tag</code> ` con la <a href="/docs/es/woodpecker.md#Milvus-and-Woodpecker-versions">imagen del servidor Woodpecker recomendada para tu versión de Milvus</a>.</p>
 </div>
 <p>El siguiente comando implementa un clúster de Milvus con una configuración optimizada para la versión 3.0.7, utilizando Woodpecker como cola de mensajes recomendada:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
-  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.49 \
+  --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> indexNode.enabled=<span class="hljs-literal">false</span>
@@ -160,7 +160,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <div class="alert note">
 <p><strong>Cambios en la arquitectura de Milvus 2.6.x:</strong></p>
 <ul>
-<li><strong>Cola de mensajes</strong>: ahora se recomienda <strong>Woodpecker</strong> (reduce el mantenimiento de la infraestructura en comparación con Pulsar)</li>
+<li><strong>Cola de mensajes</strong>: ahora se recomienda <strong>Woodpecker</strong> (reduce el mantenimiento de la infraestructura en comparación con Pulsar).</li>
 <li><strong>Nuevo componente</strong>: se introduce <strong>el nodo de streaming</strong>, que viene habilitado por defecto</li>
 <li><strong>Componentes fusionados</strong>: <strong>el nodo de índice</strong> y <strong>el nodo de datos</strong> se combinan en un único <strong>nodo de datos</strong></li>
 </ul>
@@ -171,7 +171,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 El comando anterior implementa Milvus con las configuraciones recomendadas. Para uso en producción:</p>
 <ul>
 <li>Utilice la <a href="https://milvus.io/tools/sizing">herramienta de dimensionamiento de Milvus</a> para optimizar los ajustes en función del tamaño de sus datos</li>
-<li>Consulte <a href="https://milvus.io/docs/system_configuration.md">la lista de comprobación de configuraciones del sistema Milvus</a> para conocer las opciones de configuración avanzadas</li>
+<li>Consulte <a href="https://milvus.io/docs/system_configuration.md">la lista de comprobación de configuraciones del sistema de Milvus</a> para conocer las opciones de configuración avanzadas</li>
 </ul>
 <div class="alert note">
 <p><strong>Notas importantes:</strong></p>
@@ -295,12 +295,12 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <pre><code translate="no" class="language-shell">helm upgrade my-release zilliztech/milvus --namespace my-namespace -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
 <ol>
-<li><p>Comprueba las configuraciones actualizadas.</p>
+<li><p>Compruebe las configuraciones actualizadas.</p>
 <pre><code translate="no" class="language-shell">helm get values my-release
 <button class="copy-code-btn"></button></code></pre>
 <p>La salida debería mostrar las configuraciones actualizadas.</p></li>
 </ol>
-<h2 id="Access-Milvus-WebUI" class="common-anchor-header">Acceder a la interfaz web de Milvus<button data-href="#Access-Milvus-WebUI" class="anchor-icon" translate="no">
+<h2 id="Access-Milvus-WebUI" class="common-anchor-header">Accede a la interfaz web de Milvus<button data-href="#Access-Milvus-WebUI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -316,7 +316,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
         ></path>
       </svg>
     </button></h2><p>Milvus incluye una herramienta gráfica integrada llamada Milvus WebUI a la que se puede acceder a través del navegador. Milvus WebUI mejora la observabilidad del sistema con una interfaz sencilla e intuitiva. Puede utilizar Milvus WebUI para observar las estadísticas y métricas de los componentes y dependencias de Milvus, comprobar los detalles de la base de datos y la recopilación de datos, y ver una lista detallada de las configuraciones de Milvus. Para obtener más información sobre Milvus WebUI, consulta <a href="/docs/es/milvus-webui.md">Milvus WebUI</a></p>
-<p>Para habilitar el acceso a Milvus WebUI, es necesario redirigir el puerto del pod del proxy a un puerto local.</p>
+<p>Para habilitar el acceso a la interfaz de usuario web de Milvus, es necesario redirigir el puerto del pod del proxy a un puerto local.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
@@ -358,7 +358,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <p>El comando anterior genera plantillas de gráficos para un clúster de Milvus y guarda el resultado en un archivo de manifiesto denominado « <code translate="no">milvus_manifest.yaml</code> ». Con este manifiesto, puedes instalar un clúster de Milvus con sus componentes y dependencias en pods independientes.</p>
 <div class="alert note">
 <ul>
-<li>Para instalar una instancia de Milvus en modo autónomo, en el que todos los componentes de Milvus se encuentran dentro de un único pod, debe ejecutar « <code translate="no">helm template my-release --set cluster.enabled=false --set etcd.replicaCount=1 --set minio.mode=standalone --set pulsarv3.enabled=false --set standalone.messageQueue=woodpecker --set woodpecker.enabled=true --set streaming.enabled=true zilliztech/milvus &gt; milvus_manifest.yaml</code> » para generar las plantillas de gráficos de una instancia de Milvus en modo autónomo.</li>
+<li>Para instalar una instancia de Milvus en modo autónomo, en la que todos los componentes de Milvus se encuentran dentro de un único pod, debe ejecutar « <code translate="no">helm template my-release --set cluster.enabled=false --set etcd.replicaCount=1 --set minio.mode=standalone --set pulsarv3.enabled=false --set standalone.messageQueue=woodpecker --set woodpecker.enabled=true --set streaming.enabled=true zilliztech/milvus &gt; milvus_manifest.yaml</code> » para generar las plantillas de gráficos de una instancia de Milvus en modo autónomo.</li>
 <li>Para modificar las configuraciones de Milvus, descarga la <a href="https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml"><code translate="no">values.yaml</code></a> plantilla, introduce en ella los ajustes que desees y utiliza <code translate="no">helm template -f values.yaml my-release zilliztech/milvus &gt; milvus_manifest.yaml</code> para generar el manifiesto en consecuencia.</li>
 </ul>
 </div>

@@ -1,12 +1,12 @@
 ---
 id: load-and-release.md
-title: Charger et libérer
+title: Chargement et libération
 summary: >-
-  Le chargement d'une collection est la condition préalable à l'exécution de
-  recherches de similarités et de requêtes dans les collections. Cette page se
-  concentre sur les procédures de chargement et de libération d'une collection.
+  Le chargement d'une collection est une condition préalable à la réalisation de
+  recherches par similarité et de requêtes dans les collections. Cette page
+  présente les procédures à suivre pour charger et décharger une collection.
 ---
-<h1 id="Load--Release" class="common-anchor-header">Charger et libérer<button data-href="#Load--Release" class="anchor-icon" translate="no">
+<h1 id="Load--Release" class="common-anchor-header">Chargement et libération<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Le chargement d'une collection est la condition préalable à l'exécution de recherches de similarités et de requêtes dans les collections. Cette page se concentre sur les procédures de chargement et de libération d'une collection.</p>
+    </button></h1><p>Le chargement d'une collection est une condition préalable à la réalisation de recherches de similarité et de requêtes dans les collections. Cette page présente les procédures de chargement et de suppression d'une collection.</p>
 <h2 id="Load-Collection" class="common-anchor-header">Chargement d'une collection<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,10 +37,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Lorsque vous chargez une collection, Milvus charge les fichiers d'index et les données brutes de tous les champs dans la mémoire pour répondre rapidement aux recherches et aux requêtes. Les entités insérées après le chargement d'une collection sont automatiquement indexées et chargées.</p>
+    </button></h2><p>Lorsque vous chargez une collection, Milvus charge les fichiers d’index et les données brutes de tous les champs en mémoire afin de garantir une réponse rapide aux recherches et aux requêtes. Les entités insérées après le chargement d’une collection sont automatiquement indexées et chargées.</p>
+<div class="alert note">
+<blockquote>
+<p>Après un redémarrage, Milvus Standalone et Milvus Cluster rechargent automatiquement les collections précédemment chargées si les métadonnées et les données sous-jacentes restent intactes. Vous pouvez éviter de relancer la commande « <code translate="no">load_collection()</code> » pour ces collections. Les collections déchargées avant le redémarrage restent déchargées jusqu’à ce que vous les chargiez explicitement.</p>
+<p>Les recherches et les requêtes peuvent être temporairement indisponibles pendant le rechargement d’une collection. Utilisez la commande ` <code translate="no">get_load_state()</code> ` pour vérifier que la collection est <code translate="no">Loaded</code> avant de reprendre les recherches et les requêtes.</p>
+</blockquote>
+</div>
 <p>Les extraits de code suivants montrent comment charger une collection.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -202,7 +213,7 @@ curl --request POST \
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Load-Specific-Fields" class="common-anchor-header">Chargement de champs spécifiques<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
+<h2 id="Load-Specific-Fields" class="common-anchor-header">Charger des champs spécifiques<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -217,13 +228,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus peut charger uniquement les champs impliqués dans les recherches et les requêtes, ce qui permet de réduire l'utilisation de la mémoire et d'améliorer les performances de recherche.</p>
+    </button></h2><p>Milvus peut charger uniquement les champs concernés par les recherches et les requêtes, ce qui réduit l’utilisation de la mémoire et améliore les performances de recherche.</p>
 <div class="alert note">
-<p>Le chargement partiel de collections est actuellement en version bêta et n'est pas recommandé pour une utilisation en production.</p>
+<p>Le chargement partiel des collections est actuellement en version bêta et n’est pas recommandé pour une utilisation en production.</p>
 </div>
-<p>L'extrait de code suivant suppose que vous avez créé une collection nommée <strong>my_collection</strong> et que la collection contient deux champs nommés <strong>my_id</strong> et <strong>my_vector</strong>.</p>
+<p>L'extrait de code suivant part du principe que vous avez créé une collection nommée <strong>my_collection</strong> et que celle-ci contient deux champs nommés <strong>my_id</strong> et <strong>my_vector</strong>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -294,10 +310,10 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>Si vous choisissez de charger des champs spécifiques, il convient de noter que seuls les champs inclus dans <code translate="no">load_fields</code> peuvent être utilisés comme filtres et champs de sortie dans les recherches et les requêtes. Vous devez toujours inclure les noms du champ primaire et d'au moins un champ vectoriel dans <code translate="no">load_fields</code>.</p>
-<p>Vous pouvez également utiliser <code translate="no">skip_load_dynamic_field</code> pour déterminer s'il faut charger le champ dynamique. Le champ dynamique est un champ JSON réservé nommé <strong>$meta</strong> qui enregistre tous les champs non définis par le schéma et leurs valeurs dans des paires clé-valeur. Lors du chargement du champ dynamique, toutes les clés des champs sont chargées et disponibles pour le filtrage et la sortie. Si toutes les clés du champ dynamique ne sont pas impliquées dans le filtrage et l'édition des métadonnées, définissez <code translate="no">skip_load_dynamic_field</code> sur <code translate="no">True</code>.</p>
-<p>Pour charger d'autres champs après le chargement de la collection, vous devez d'abord libérer la collection afin d'éviter d'éventuelles erreurs dues à des changements d'index.</p>
-<h2 id="Release-Collection" class="common-anchor-header">Libération de la collection<button data-href="#Release-Collection" class="anchor-icon" translate="no">
+<p>Si vous choisissez de charger des champs spécifiques, il est important de noter que seuls les champs inclus dans ` <code translate="no">load_fields</code> ` peuvent être utilisés comme filtres et champs de sortie dans les recherches et les requêtes. Vous devez toujours inclure les noms du champ principal et d’au moins un champ vectoriel dans ` <code translate="no">load_fields</code>`.</p>
+<p>Vous pouvez également utiliser <code translate="no">skip_load_dynamic_field</code> pour déterminer s’il faut charger le champ dynamique. Le champ dynamique est un champ JSON réservé nommé <strong>$meta</strong> qui stocke tous les champs non définis par le schéma ainsi que leurs valeurs sous forme de paires clé-valeur. Lors du chargement du champ dynamique, toutes les clés de ces champs sont chargées et disponibles pour le filtrage et l’affichage. Si toutes les clés du champ dynamique ne sont pas utilisées pour le filtrage et l’affichage des métadonnées, définissez <code translate="no">skip_load_dynamic_field</code> sur <code translate="no">True</code>.</p>
+<p>Pour charger davantage de champs après le chargement de la collection, vous devez d’abord libérer la collection afin d’éviter d’éventuelles erreurs liées à des modifications d’index.</p>
+<h2 id="Release-Collection" class="common-anchor-header">Libérer une collection<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -312,10 +328,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Les recherches et les requêtes sont des opérations gourmandes en mémoire. Pour réduire les coûts, il est conseillé de libérer les collections qui ne sont pas utilisées.</p>
+    </button></h2><p>Les recherches et les requêtes sont des opérations gourmandes en mémoire. Pour réduire la charge, il est conseillé de libérer les collections qui ne sont pas utilisées actuellement.</p>
 <p>L'extrait de code suivant montre comment libérer une collection.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

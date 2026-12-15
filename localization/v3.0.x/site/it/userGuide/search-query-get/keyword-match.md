@@ -2,12 +2,12 @@
 id: keyword-match.md
 title: Corrispondenza testuale
 summary: >-
-  La funzione di corrispondenza testuale in Milvus consente il recupero preciso
-  di documenti sulla base di termini specifici. Questa funzionalità viene
-  utilizzata principalmente per effettuare ricerche filtrate in base a
-  condizioni specifiche e può integrare il filtraggio scalare per affinare i
-  risultati della query, consentendo ricerche di similarità all’interno di
-  vettori che soddisfano criteri scalari.
+  La corrispondenza testuale in Milvus consente il recupero preciso dei
+  documenti in base a termini specifici. Questa funzionalità viene utilizzata
+  principalmente per la ricerca filtrata volta a soddisfare condizioni
+  specifiche e può integrare il filtraggio scalare per affinare i risultati
+  della query, consentendo ricerche di similarità all’interno di vettori che
+  soddisfano criteri scalari.
 ---
 <h1 id="Text-Match" class="common-anchor-header">Corrispondenza testuale<button data-href="#Text-Match" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -52,10 +52,10 @@ summary: >-
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/keyword-match.png" alt="Keyword Match" class="doc-image" id="keyword-match" /> 
-   <span>Corrispondenza per parola chiave</span>
+   <span>Corrispondenza per parole chiave</span>
   
  </span></p>
-<h2 id="Enable-text-match" class="common-anchor-header">Abilita la ricerca testuale<button data-href="#Enable-text-match" class="anchor-icon" translate="no">
+<h2 id="Enable-text-match" class="common-anchor-header">Abilita la corrispondenza testuale<button data-href="#Enable-text-match" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -234,7 +234,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
       </svg>
     </button></h3><p>Le prestazioni e la precisione della corrispondenza delle parole chiave dipendono dall’analizzatore selezionato. Analizzatori diversi sono ottimizzati per varie lingue e strutture di testo, pertanto la scelta di quello giusto può influire in modo significativo sui risultati di ricerca per il proprio caso d’uso specifico.</p>
 <p>Per impostazione predefinita, Milvus utilizza l’analizzatore <code translate="no">standard</code>, che tokenizza il testo in base agli spazi e alla punteggiatura, rimuove i token più lunghi di 40 caratteri e converte il testo in minuscolo. Non sono necessari parametri aggiuntivi per applicare questa impostazione predefinita. Per ulteriori informazioni, consultare <a href="/docs/it/standard-analyzer.md">la sezione Standard</a>.</p>
-<p>Nei casi in cui sia richiesto un analizzatore diverso, è possibile configurarne uno utilizzando il parametro ` <code translate="no">analyzer_params</code> `. Ad esempio, per applicare l’analizzatore ` <code translate="no">english</code> ` all’elaborazione di un testo in inglese:</p>
+<p>Nei casi in cui sia richiesto un analizzatore diverso, è possibile configurarne uno utilizzando il parametro ` <code translate="no">analyzer_params</code> `. Ad esempio, per applicare l’analizzatore ` <code translate="no">english</code> ` all’elaborazione di testo in inglese:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -367,15 +367,29 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
         ></path>
       </svg>
     </button></h3><p>L’espressione <code translate="no">TEXT_MATCH</code> viene utilizzata per specificare il campo e i termini da cercare. La sua sintassi è la seguente:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH(field_name, text)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH(field_name, text)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH(field_name, text)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
 <li><p><code translate="no">field_name</code>: Il nome del campo <code translate="no">VARCHAR</code> o <code translate="no">TEXT</code> abilitato alla corrispondenza da cercare.</p></li>
-<li><p><code translate="no">text</code>: I termini da cercare. È possibile specificare più termini separati da spazi o altri delimitatori appropriati in base alla lingua e all’analizzatore configurato.</p></li>
+<li><p><code translate="no">text</code>: I termini da cercare. È possibile specificare più termini separati da spazi o altri delimitatori appropriati in base al linguaggio e all'analizzatore configurato.</p></li>
 </ul>
 <p>Per impostazione predefinita, <code translate="no">TEXT_MATCH</code> utilizza la logica di corrispondenza <strong>OR</strong>, il che significa che restituirà i documenti che contengono uno qualsiasi dei termini specificati. Ad esempio, per cercare documenti contenenti il termine <code translate="no">machine</code> o <code translate="no">deep</code> nel campo <code translate="no">text</code>, utilizzare la seguente espressione:</p>
 <div class="multipleCode">
@@ -460,20 +474,34 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilizza <code translate="no">TEXT_MATCH_FUZZY</code> per tollerare le differenze ortografiche tra i token della query e quelli indicizzati. Milvus analizza il testo della query con l’analizzatore del campo e applica la corrispondenza approssimativa a ciascun token risultante. Se la query produce più token, l’espressione trova una corrispondenza con un’entità quando uno qualsiasi dei token soddisfa la distanza di modifica configurata.</p>
+    </button></h3><p>Utilizza <code translate="no">TEXT_MATCH_FUZZY</code> per tollerare le differenze ortografiche tra i token della query e quelli indicizzati. Milvus analizza il testo della query con l'analizzatore del campo e applica la corrispondenza approssimativa a ciascun token risultante. Se la query produce più token, l'espressione trova una corrispondenza con un'entità quando uno qualsiasi dei token soddisfa la distanza di modifica configurata.</p>
 <p>La sintassi è la seguente:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+ <a href="#cpp">   C++</a>
+</div>
 <pre><code translate="no" class="language-python">TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = <span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> filter=<span class="hljs-string">&quot;\&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(field_name, text, max_edit_distance = 1)&quot;</span>;
+<button class="copy-code-btn"></button></code></pre>
 <ul>
-<li><p><code translate="no">field_name</code>: Il nome del campo <code translate="no">VARCHAR</code> o <code translate="no">TEXT</code> abilitato alla corrispondenza su cui effettuare la ricerca.</p></li>
-<li><p><code translate="no">text</code>: Il testo della query da analizzare e da confrontare con i token indicizzati.</p></li>
+<li><p><code translate="no">field_name</code>: Il nome del campo <code translate="no">VARCHAR</code> o <code translate="no">TEXT</code> abilitato alla corrispondenza da cercare.</p></li>
+<li><p><code translate="no">text</code>: Il testo della query da analizzare e confrontare con i token indicizzati.</p></li>
 <li><p><code translate="no">max_edit_distance</code>: La distanza di modifica massima consentita per ciascun token della query. Il nome dell’opzione deve essere esattamente <code translate="no">max_edit_distance</code> e il suo valore deve essere <code translate="no">0</code>, <code translate="no">1</code> o <code translate="no">2</code>. Un valore pari a <code translate="no">0</code> esegue la corrispondenza esatta dei token, equivalente a <code translate="no">TEXT_MATCH</code>.</p></li>
 </ul>
-<p>Ad esempio, l’espressione seguente trova i token che differiscono di un solo carattere da <code translate="no">machne</code>, incluso <code translate="no">machine</code>:</p>
+<p>Ad esempio, l’espressione seguente trova i token che differiscono di una sola modifica da <code translate="no">machne</code>, incluso <code translate="no">machine</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -494,7 +522,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;TEXT_MATCH_FUZZY(text, &#x27;machne&#x27;, max_edit_distance = 1)&quot;</span>;
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">TEXT_MATCH_FUZZY</code> fa parte della sintassi delle espressioni di filtro, pertanto gli SDK client non richiedono un metodo dedicato per la corrispondenza approssimativa. Passare l’espressione tramite lo stesso parametro <code translate="no">filter</code> utilizzato per <code translate="no">TEXT_MATCH</code> nelle operazioni di ricerca o di query.</p>
+<p><code translate="no">TEXT_MATCH_FUZZY</code> fa parte della sintassi delle espressioni di filtro, pertanto gli SDK client non richiedono un metodo dedicato per la corrispondenza approssimativa. Passare l'espressione tramite lo stesso parametro <code translate="no">filter</code> utilizzato per <code translate="no">TEXT_MATCH</code> nelle operazioni di ricerca o di query.</p>
 <h3 id="Search-with-text-match" class="common-anchor-header">Ricerca con corrispondenza testuale<button data-href="#Search-with-text-match" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -510,7 +538,7 @@ schema-&gt;<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La corrispondenza testuale può essere utilizzata in combinazione con la ricerca per similarità vettoriale per restringere l’ambito della ricerca e migliorare le prestazioni. Filtrando la raccolta tramite la corrispondenza testuale prima della ricerca per similarità vettoriale, è possibile ridurre il numero di documenti da esaminare, con conseguente riduzione dei tempi di elaborazione delle query.</p>
+    </button></h3><p>La corrispondenza testuale può essere utilizzata in combinazione con la ricerca per somiglianza vettoriale per restringere l’ambito della ricerca e migliorare le prestazioni. Filtrando la raccolta tramite la corrispondenza testuale prima della ricerca per somiglianza vettoriale, è possibile ridurre il numero di documenti da esaminare, con conseguente riduzione dei tempi di elaborazione delle query.</p>
 <p>In questo esempio, l’espressione <code translate="no">filter</code> filtra i risultati della ricerca per includere solo i documenti che corrispondono al termine specificato <code translate="no">keyword1</code> o <code translate="no">keyword2</code>. La ricerca per somiglianza vettoriale viene quindi eseguita su questo sottoinsieme filtrato di documenti.</p>
 <div class="alert note">
 <p>È possibile evidenziare i termini corrispondenti nei risultati di ricerca configurando un evidenziatore di testo. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/text-highlighter.md">Evidenziatore di testo</a>.</p>
@@ -738,7 +766,7 @@ milvus::QueryResponse response;
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>L’abilitazione della corrispondenza dei termini per un campo comporta la creazione di un indice invertito, che consuma risorse di archiviazione. Quando si decide di abilitare questa funzionalità, è necessario considerare l’impatto sull’archiviazione, poiché varia in base alla dimensione del testo, ai token univoci e all’analizzatore utilizzato.</p></li>
+<li><p>L'abilitazione della corrispondenza dei termini per un campo comporta la creazione di un indice invertito, che consuma risorse di archiviazione. Quando si decide di abilitare questa funzionalità, è necessario considerare l'impatto sull'archiviazione, poiché varia in base alla dimensione del testo, ai token univoci e all'analizzatore utilizzato.</p></li>
 <li><p>Una volta definito un analizzatore nello schema, le relative impostazioni diventano permanenti per quella raccolta. Se si ritiene che un analizzatore diverso sia più adatto alle proprie esigenze, è possibile eliminare la raccolta esistente e crearne una nuova con la configurazione dell’analizzatore desiderata.</p></li>
 <li><p>Regole di escape nelle espressioni dell'<code translate="no">filter</code>:</p>
 <ul>

@@ -1,9 +1,9 @@
 ---
 id: inverted.md
-title: 反转
-summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，请使用反向索引。
+title: INVERTED
+summary: 对标量字段、数组和带类型的 JSON 路径进行标量过滤时，请使用 INVERTED。请查看支持的过滤器、内存使用情况以及索引创建。
 ---
-<h1 id="INVERTED" class="common-anchor-header">反转<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,7 +18,8 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> 将字段值映射到包含这些值的实体，以加速标量过滤。</p>
+    </button></h1><p><code translate="no">INVERTED</code> 是一种通用标量索引，它将每个不同的字段值映射到包含该值的实体。在进行标量过滤时，它无需扫描每个实体，而是直接从这些值到实体的映射关系中查找匹配的实体ID。</p>
+<p>使用<code translate="no">INVERTED</code> 可加速对常见标量字段、具有大量不同值的高基数字段、<code translate="no">ARRAY</code> 元素以及类型化<code translate="no">JSON</code> 路径的过滤操作。本页介绍了受支持的目标和过滤器、内存注意事项以及索引创建方法。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,12 +36,12 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>使用<code translate="no">INVERTED</code> 对兼容字段或JSON路径（例如<code translate="no">category == &quot;electronics&quot;</code> ）应用相等、成员关系和范围过滤器。</p>
+<p>使用<code translate="no">INVERTED</code> 对兼容字段或JSON路径（例如<code translate="no">category == &quot;electronics&quot;</code> ）进行相等、成员关系和范围过滤。</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">索引目标与过滤器<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">索引目标和过滤器<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -63,7 +64,7 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
 <tbody>
 <tr><td><code translate="no">BOOL</code> 字段</td><td>相等（<code translate="no">==</code> 、<code translate="no">!=</code> ）和隶属关系（<code translate="no">in</code> 、<code translate="no">not in</code> ）。</td></tr>
 <tr><td>数值字段（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）</td><td>相等性、成员关系和区间 (<code translate="no">&lt;</code>,<code translate="no">&lt;=</code>,<code translate="no">&gt;</code>,<code translate="no">&gt;=</code>)。</td></tr>
-<tr><td><code translate="no">VARCHAR</code> 字段</td><td>相等、成员关系、范围、前缀匹配（例如<code translate="no">name LIKE &quot;abc%&quot;</code> ）以及通用的 LIKE 操作（例如<code translate="no">name LIKE &quot;a%b_c&quot;</code> ）。</td></tr>
+<tr><td><code translate="no">VARCHAR</code> 字段</td><td>相等、成员关系、范围、前缀匹配（如<code translate="no">name LIKE &quot;abc%&quot;</code> ）以及通用的 LIKE 操作（如<code translate="no">name LIKE &quot;a%b_c&quot;</code> ）。</td></tr>
 <tr><td>带有<code translate="no">BOOL</code> 、<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> 或<code translate="no">VARCHAR</code> 元素的普通<code translate="no">ARRAY</code> 字段</td><td>元素包含关系及符合条件的全数组比较。参见<a href="/docs/zh/array_data_type.md#Array-index-support">“数组索引支持”</a>。</td></tr>
 <tr><td>带类型的 JSON 路径</td><td>适用于索引转换的过滤器。请指定路径和转换参数；有关转换兼容性，请参阅<a href="/docs/zh/json-indexing.md#Understand-cast-types">“JSON 索引”</a>；有关查询行为的<a href="/docs/zh/json-indexing.md#Supported-filters">详细信息</a>，请<a href="/docs/zh/json-indexing.md#Supported-filters">参阅“JSON 过滤器”</a>。</td></tr>
 </tbody>
@@ -95,11 +96,11 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要粗略估算加载内存，请使用<code translate="no">S</code> 字节，其中<code translate="no">S</code> 是存储压缩前已构建索引的大小。请在具有代表性的数据上构建索引以获得<code translate="no">S</code> ；原始字段数据大小不能作为替代参考。</p>
-<p>这些粗略估计值适用于禁用内存映射时的加载索引内存。请按分段分别计算，然后将所有加载分段和副本的数值相加。</p>
+    </button></h3><p>若需粗略估算加载内存，请使用<code translate="no">S</code> 字节，其中<code translate="no">S</code> 表示存储压缩前已构建索引的大小。请在具有代表性的数据上构建索引以获得<code translate="no">S</code> ；原始字段数据大小不能作为替代参考。</p>
+<p>这些粗略估算适用于禁用内存映射时的加载索引内存。请按每个分段分别计算，然后将所有加载分段及其副本的数值相加。</p>
 <div class="alert note">
 <blockquote>
-<p>请为加载的字段数据、向量索引、Collection和索引开销以及临时分配预留额外内存。使用具有代表性的数据和查询进行验证；数组、JSON、旧版索引格式以及内存映射需要单独测量。</p>
+<p>请为加载的字段数据、向量索引、Collection和索引开销以及临时分配预留额外内存。使用代表性数据和查询进行验证；数组、JSON、旧版索引格式以及内存映射需要单独测量。</p>
 </blockquote>
 </div>
 <p><a id="How-INVERTED-indexes-work"></a></p>
@@ -120,14 +121,14 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
       </svg>
     </button></h3><p><details>
 <summary><strong>查看值查找示例</strong></summary></p>
-<p>倒排索引将实体 ID 到字段值的映射关系反转。在图中<strong>，“electronics”</strong>映射到 ID<strong>1</strong>和<strong>3</strong>，而<strong>“books”</strong>映射到 ID<strong>2</strong>和<strong>5</strong>。</p>
+<p>倒排索引将实体 ID 到字段值的映射关系逆转。在图中<strong>，“electronics”</strong>映射到 ID<strong>1</strong>和<strong>3</strong>，而<strong>“books”</strong>映射到 ID<strong>2</strong>和<strong>5</strong>。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/how-inverted-index-works.png" alt="How Inverted Index Works" class="doc-image" id="how-inverted-index-works" /> 
    <span>倒排索引的工作原理</span>
   
  </span></p>
-<p>对于<code translate="no">category == &quot;electronics&quot;</code> ，Milvus会从索引中检索ID<strong>1和3，</strong>而非检查每个实体的类别。</p>
+<p>对于<code translate="no">category == &quot;electronics&quot;</code> ，Milvus 会从索引中检索 ID<strong>1</strong>和<strong>3，</strong>而非检查每个实体的类别。</p>
 <p></details></p>
 <h2 id="Create-indexes-on-non-JSON-fields" class="common-anchor-header">在非 JSON 字段上创建索引<button data-href="#Create-indexes-on-non-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -144,7 +145,7 @@ summary: 对标量字段、数组和类型化 JSON 路径进行值过滤时，�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要在非 JSON 字段上创建索引，请按照以下步骤操作：</p>
+    </button></h2><p>要为非 JSON 字段创建索引，请按照以下步骤操作：</p>
 <ol>
 <li><p>准备索引参数：</p>
 <p><div class="multipleCode">

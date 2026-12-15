@@ -2,9 +2,9 @@
 id: load-and-release.md
 title: Загрузка и освобождение
 summary: >-
-  Загрузка коллекции - это необходимое условие для проведения поиска и запросов
-  по сходству в коллекциях. Эта страница посвящена процедурам загрузки и
-  освобождения коллекции.
+  Загрузка коллекции является обязательным условием для проведения поиска по
+  схожести и выполнения запросов в коллекциях. На этой странице подробно описаны
+  процедуры загрузки и освобождения коллекции.
 ---
 <h1 id="Load--Release" class="common-anchor-header">Загрузка и освобождение<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Загрузка коллекции является необходимым условием для выполнения поиска и запросов по сходству в коллекциях. Эта страница посвящена процедурам загрузки и освобождения коллекции.</p>
+    </button></h1><p>Загрузка коллекции является обязательным условием для проведения поиска по схожести и выполнения запросов в коллекциях. На этой странице рассматриваются процедуры загрузки и освобождения коллекции.</p>
 <h2 id="Load-Collection" class="common-anchor-header">Загрузка коллекции<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,10 +37,21 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>При загрузке коллекции Milvus загружает индексные файлы и исходные данные всех полей в память для быстрого реагирования на поиск и запросы. Объекты, вставленные после загрузки коллекции, автоматически индексируются и загружаются.</p>
+    </button></h2><p>При загрузке коллекции Milvus загружает в память индексные файлы и исходные данные всех полей для обеспечения быстрого отклика на поиски и запросы. Сущности, вставленные после загрузки коллекции, автоматически индексируются и загружаются.</p>
+<div class="alert note">
+<blockquote>
+<p>После перезапуска Milvus Standalone и Milvus Cluster автоматически перезагружают ранее загруженные коллекции, если метаданные и базовые данные остались неизменными. Для этих коллекций можно не вызывать снова команду ` <code translate="no">load_collection()</code> `. Коллекции, освобожденные до перезапуска, остаются не загруженными до тех пор, пока вы явно не загрузите их.</p>
+<p>Поиск и запросы могут быть временно недоступны во время перезагрузки коллекции. Воспользуйтесь командой ` <code translate="no">get_load_state()</code> `, чтобы убедиться, что коллекция находится в состоянии « <code translate="no">Loaded</code> » (доступна для поиска), прежде чем возобновлять поиск и запросы.</p>
+</blockquote>
+</div>
 <p>Следующие фрагменты кода демонстрируют, как загрузить коллекцию.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -202,7 +213,7 @@ curl --request POST \
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Load-Specific-Fields" class="common-anchor-header">Загрузка определенных полей<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
+<h2 id="Load-Specific-Fields" class="common-anchor-header">Загрузка определённых полей<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -217,13 +228,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus может загружать только те поля, которые участвуют в поиске и запросах, что позволяет сократить использование памяти и повысить производительность поиска.</p>
+    </button></h2><p>Milvus может загружать только те поля, которые участвуют в поисках и запросах, что снижает потребление памяти и повышает производительность поиска.</p>
 <div class="alert note">
-<p>Частичная загрузка коллекции в настоящее время находится в бета-версии и не рекомендуется для использования в производстве.</p>
+<p>Частичная загрузка коллекции в настоящее время находится в бета-версии и не рекомендуется для использования в производственной среде.</p>
 </div>
-<p>Следующий фрагмент кода предполагает, что вы создали коллекцию с именем <strong>my_collection</strong>, и в коллекции есть два поля с именами <strong>my_id</strong> и <strong>my_vector</strong>.</p>
+<p>В следующем фрагменте кода предполагается, что вы создали коллекцию с именем <strong>my_collection</strong>, и в ней имеются два поля: <strong>my_id</strong> и <strong>my_vector</strong>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -294,10 +310,10 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>Если вы решили загрузить конкретные поля, стоит отметить, что только поля, включенные в <code translate="no">load_fields</code>, могут быть использованы в качестве фильтров и выходных полей в поиске и запросах. Вы всегда должны включать имена первичного поля и по крайней мере одного векторного поля в <code translate="no">load_fields</code>.</p>
-<p>Вы также можете использовать <code translate="no">skip_load_dynamic_field</code>, чтобы определить, нужно ли загружать динамическое поле. Динамическое поле - это зарезервированное JSON-поле с именем <strong>$meta</strong>, которое сохраняет все не определенные схемой поля и их значения в виде пар ключ-значение. При загрузке динамического поля все ключи в полях загружаются и доступны для фильтрации и вывода. Если все ключи динамического поля не участвуют в фильтрации и выводе метаданных, установите <code translate="no">skip_load_dynamic_field</code> на <code translate="no">True</code>.</p>
-<p>Чтобы загрузить дополнительные поля после загрузки коллекции, необходимо сначала освободить коллекцию, чтобы избежать возможных ошибок, вызванных изменением индекса.</p>
-<h2 id="Release-Collection" class="common-anchor-header">Освобождение коллекции<button data-href="#Release-Collection" class="anchor-icon" translate="no">
+<p>Если вы решите загружать определенные поля, стоит отметить, что в качестве фильтров и полей вывода в поисках и запросах можно использовать только те поля, которые включены в файл <code translate="no">load_fields</code>. В файл <code translate="no">load_fields</code> всегда следует включать имена основного поля и как минимум одного векторного поля.</p>
+<p>Вы также можете использовать <code translate="no">skip_load_dynamic_field</code> для определения необходимости загрузки динамического поля. Динамическое поле — это зарезервированное поле JSON с именем <strong>$meta</strong>, в котором все поля, не определённые схемой, и их значения сохраняются в виде пар «ключ-значение». При загрузке динамического поля загружаются все ключи в этих полях, и они становятся доступны для фильтрации и вывода. Если не все ключи в динамическом поле участвуют в фильтрации и выводе метаданных, установите для параметра <code translate="no">skip_load_dynamic_field</code> значение <code translate="no">True</code>.</p>
+<p>Чтобы загрузить дополнительные поля после загрузки коллекции, необходимо сначала освободить коллекцию, чтобы избежать возможных ошибок, возникающих из-за изменений в индексе.</p>
+<h2 id="Release-Collection" class="common-anchor-header">Освободить коллекцию<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -312,10 +328,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Поиск и запросы требуют большого объема памяти. Чтобы сэкономить затраты, рекомендуется освобождать коллекции, которые в данный момент не используются.</p>
+    </button></h2><p>Поиск и запросы являются операциями, требующими большого объема памяти. Для экономии ресурсов рекомендуется освободить коллекции, которые в данный момент не используются.</p>
 <p>Следующий фрагмент кода демонстрирует, как освободить коллекцию.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

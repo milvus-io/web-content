@@ -1,9 +1,10 @@
 ---
 id: load-and-release.md
-title: ロードとリリース
-summary: コレクションのロードは、コレクションで類似検索やクエリを実行するための前提条件です。このページでは、コレクションのロードとリリースの手順を中心に説明します。
+title: コレクションの読み込みと解放
+summary: >-
+  コレクションの読み込みは、類似性検索やコレクション内でのクエリを実行するための前提条件となります。このページでは、コレクションの読み込みと解放の手順について解説します。
 ---
-<h1 id="Load--Release" class="common-anchor-header">ロードとリリース<button data-href="#Load--Release" class="anchor-icon" translate="no">
+<h1 id="Load--Release" class="common-anchor-header">コレクションの読み込みと解放<button data-href="#Load--Release" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -18,8 +19,8 @@ summary: コレクションのロードは、コレクションで類似検索�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>コレクションのロードは、コレクションで類似検索とクエリを実行するための前提条件です。このページでは、コレクションのロードとリリースの手順を中心に説明します。</p>
-<h2 id="Load-Collection" class="common-anchor-header">コレクションのロード<button data-href="#Load-Collection" class="anchor-icon" translate="no">
+    </button></h1><p>コレクションへの読み込みは、コレクション内での類似性検索やクエリを実行するための前提条件となります。このページでは、コレクションの読み込みと解放の手順について説明します。</p>
+<h2 id="Load-Collection" class="common-anchor-header">コレクションの読み込み<button data-href="#Load-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -34,10 +35,21 @@ summary: コレクションのロードは、コレクションで類似検索�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>コレクションをロードすると、Milvusはインデックスファイルと全フィールドの生データをメモリにロードし、検索やクエリに迅速に対応できるようにします。コレクションのロード後に挿入されたエンティティは、自動的にインデックスが作成され、ロードされます。</p>
-<p>以下のコード・スニペットは、コレクションをロードする方法を示しています。</p>
+    </button></h2><p>コレクションを読み込むと、Milvusは検索やクエリに迅速に対応できるよう、すべてのフィールドのインデックスファイルと生データをメモリに読み込みます。コレクションの読み込み後に挿入されたエンティティは、自動的にインデックス化され、読み込まれます。</p>
+<div class="alert note">
+<blockquote>
+<p>再起動後、メタデータと基となるデータが損なわれていない場合、Milvus StandaloneおよびMilvus Clusterは以前に読み込まれたコレクションを自動的に再読み込みします。これらのコレクションについては、<code translate="no">load_collection()</code> を再度呼び出す必要はありません。再起動前に解放されたコレクションは、明示的に読み込むまで読み込まれた状態にはなりません。</p>
+<p>コレクションの再読み込み中は、検索やクエリが一時的に利用できなくなる場合があります。検索やクエリを再開する前に、<code translate="no">get_load_state()</code> を使用して、コレクションが「<code translate="no">Loaded</code> 」状態であることを確認してください。</p>
+</blockquote>
+</div>
+<p>以下のコードスニペットは、コレクションを読み込む方法を示しています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -199,7 +211,7 @@ curl --request POST \
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Load-Specific-Fields" class="common-anchor-header">特定のフィールドのロード<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
+<h2 id="Load-Specific-Fields" class="common-anchor-header">特定のフィールドを読み込む<button data-href="#Load-Specific-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -214,13 +226,18 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusは検索やクエリに関係するフィールドのみをロードし、メモリ使用量を削減し、検索パフォーマンスを向上させることができます。</p>
+    </button></h2><p>Milvus は、検索やクエリに関連するフィールドのみを読み込むことができるため、メモリ使用量を削減し、検索パフォーマンスを向上させることができます。</p>
 <div class="alert note">
-<p>部分的なコレクションのロードは現在ベータ版であり、実運用での使用は推奨されていません。</p>
+<p>コレクションの部分読み込みは現在ベータ版であり、本番環境での使用は推奨されません。</p>
 </div>
-<p>以下のコードスニペットは、<strong>my_collection</strong> という名前のコレクションを作成し、その中に<strong>my_id</strong>と<strong>my_vector</strong>という2つのフィールドがあると仮定しています。</p>
+<p>以下のコードスニペットでは、<strong>my_collection</strong> という名前のコレクションが作成されており、そのコレクション内に<strong>my_id</strong>および<strong>my_vector</strong>という 2 つのフィールドが存在することを前提としています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python">client.load_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
 <span class="highlighted-wrapper-line">    load_fields=[<span class="hljs-string">&quot;my_id&quot;</span>, <span class="hljs-string">&quot;my_vector&quot;</span>] <span class="hljs-comment"># Load only the specified fields</span></span>
@@ -291,9 +308,9 @@ fmt.Println(state)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># REST</span>
 Not support yet
 <button class="copy-code-btn"></button></code></pre>
-<p>特定のフィールドをロードすることを選択した場合、<code translate="no">load_fields</code> に含まれるフィールドのみが、検索やクエリーのフィルターや出力フィールドとして使用できることに注意してください。<code translate="no">load_fields</code> には、常にプライマリ・フィールドと少なくとも1つのベクター・フィールドの名前を含める必要があります。</p>
-<p>また、<code translate="no">skip_load_dynamic_field</code> を使用して、ダイナミック・フィールドをロードするかどうかを決定することもできます。ダイナミック・フィールドは<strong>$metaという</strong>名前の予約済みJSONフィールドで、スキーマで定義されていないすべてのフィールドとその値をキーと値のペアで保存します。ダイナミック・フィールドをロードすると、フィールド内のすべてのキーがロードされ、フィルタリングや出力に利用できるようになります。ダイナミック・フィールドのすべてのキーがメタデータのフィルタリングと出力に関与しない場合は、<code translate="no">skip_load_dynamic_field</code> を<code translate="no">True</code> に設定します。</p>
-<p>コレクションのロード後にさらにフィールドをロードするには、インデックス変更に起因するエラーの可能性を避けるために、最初にコレクションをリリースする必要があります。</p>
+<p>特定のフィールドのみを読み込む場合、検索やクエリにおけるフィルターや出力フィールドとして使用できるのは、<code translate="no">load_fields</code> に含まれるフィールドのみである点に注意してください。<code translate="no">load_fields</code> には、常にプライマリフィールドの名前と、少なくとも1つのベクトルフィールドを含める必要があります。</p>
+<p>また、<code translate="no">skip_load_dynamic_field</code> を使用して、動的フィールドを読み込むかどうかを決定することもできます。 動的フィールドは<strong>$meta</strong>という名前の予約済み JSON フィールドであり、スキーマで定義されていないすべてのフィールドとその値をキーと値のペアとして保存します。動的フィールドを読み込むと、そのフィールド内のすべてのキーが読み込まれ、フィルタリングや出力に使用できるようになります。動的フィールド内のすべてのキーがメタデータのフィルタリングや出力に関与しない場合は、<code translate="no">skip_load_dynamic_field</code> を<code translate="no">True</code> に設定してください。</p>
+<p>コレクションの読み込み後にさらにフィールドを読み込むには、インデックスの変更によってエラーが発生するのを防ぐため、まずコレクションを解放する必要があります。</p>
 <h2 id="Release-Collection" class="common-anchor-header">コレクションの解放<button data-href="#Release-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -309,10 +326,15 @@ Not support yet
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>検索とクエリはメモリを大量に消費する操作です。コストを節約するには、現在使用していないコレクションを解放することをお勧めします。</p>
-<p>次のコード・スニペットは、コレクションを解放する方法を示しています。</p>
+    </button></h2><p>検索やクエリはメモリを大量に消費する操作です。リソースの消費を抑えるため、現在使用されていないコレクションは解放することをお勧めします。</p>
+<p>以下のコードスニペットは、コレクションを解放する方法を示しています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#javascript">NodeJS</a> <a href="#go">Go</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#go">   Go</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># 8. Release the collection</span>
 client.release_collection(
     collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>

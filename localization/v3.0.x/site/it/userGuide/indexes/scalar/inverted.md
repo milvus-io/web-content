@@ -1,11 +1,12 @@
 ---
 id: inverted.md
-title: INVERTITO
+title: INVERTED
 summary: >-
-  Utilizzare gli indici INVERTED per il filtraggio in base al valore su campi
-  scalari, array e percorsi JSON tipizzati.
+  Utilizzare INVERTED per il filtraggio scalare su campi scalari, array e
+  percorsi JSON tipizzati. Verificare i filtri supportati, l'utilizzo della
+  memoria e la creazione degli indici.
 ---
-<h1 id="INVERTED" class="common-anchor-header">INVERTITO<button data-href="#INVERTED" class="anchor-icon" translate="no">
+<h1 id="INVERTED" class="common-anchor-header">INVERTED<button data-href="#INVERTED" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,7 +21,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">INVERTED</code> associa i valori dei campi alle entità che li contengono per accelerare il filtraggio scalare.</p>
+    </button></h1><p><code translate="no">INVERTED</code> è un indice scalare generico che associa ogni valore distinto di un campo alle entità che lo contengono. Anziché eseguire la scansione di ogni entità durante il filtraggio scalare, ricerca gli ID delle entità corrispondenti direttamente da queste associazioni tra valori ed entità.</p>
+<p>Utilizzare " <code translate="no">INVERTED</code> " per accelerare il filtraggio su campi scalari comuni, campi ad alta cardinalità con molti valori distinti, elementi " <code translate="no">ARRAY</code> " e percorsi " <code translate="no">JSON</code> " tipizzati. Questa pagina illustra i target e i filtri supportati, le considerazioni relative alla memoria e la creazione dell’indice.</p>
 <h2 id="Overview" class="common-anchor-header">Panoramica<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,12 +39,12 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><a id="When-to-use-INVERTED-indexes"></a></p>
-<p>Utilizzare <code translate="no">INVERTED</code> per filtri di uguaglianza, appartenenza e intervallo su campi compatibili o percorsi JSON, come ad esempio <code translate="no">category == &quot;electronics&quot;</code>.</p>
+<p>Utilizza <code translate="no">INVERTED</code> per filtri di uguaglianza, appartenenza e intervallo su campi compatibili o percorsi JSON, come <code translate="no">category == &quot;electronics&quot;</code>.</p>
 <p><a id="Supported-data-types"></a>
 <a id="Queries-accelerated-by-INVERTED"></a>
 <a id="Supported-filters"></a>
 <a id="Filter-acceleration"></a></p>
-<h3 id="Index-targets-and-filters" class="common-anchor-header">Obiettivi dell’indice e filtri<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
+<h3 id="Index-targets-and-filters" class="common-anchor-header">Obiettivi e filtri dell’indice<button data-href="#Index-targets-and-filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -57,10 +59,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La tabella seguente abbina le destinazioni di indice supportate da " <code translate="no">INVERTED</code> " ai filtri che l’indice può aiutare a valutare:</p>
+    </button></h3><p>La tabella seguente mette in relazione le destinazioni di indice supportate da <code translate="no">INVERTED</code> con i filtri che l’indice può aiutare a valutare:</p>
 <table>
 <thead>
-<tr><th>Destinazione dell’indice</th><th>Filtri che possono utilizzare l’indice</th></tr>
+<tr><th>Obiettivo dell’indice</th><th>Filtri che possono utilizzare l’indice</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code> campo</td><td>Uguaglianza (<code translate="no">==</code>, <code translate="no">!=</code>) e appartenenza (<code translate="no">in</code>, <code translate="no">not in</code>).</td></tr>
@@ -72,14 +74,14 @@ summary: >-
 </table>
 <div class="alert note">
 <blockquote>
-<p>Gli indici scalari, incluso <code translate="no">AUTOINDEX</code>, non supportano campi ARRAY ricorsivi o array con elementi nullabili. Vedere <a href="/docs/it/array_data_type.md#Array-index-support">Supporto</a> per <a href="/docs/it/array_data_type.md#Array-index-support">gli indici di array</a> per i filtri di array ordinari e <a href="/docs/it/index-structarray-fields.md#Create-scalar-indexes">Indicizzazione dei campi StructArray</a> per le regole relative ai sottocampi.</p>
+<p>Gli indici scalari, incluso <code translate="no">AUTOINDEX</code>, non supportano campi ARRAY ricorsivi o array con elementi nullabili. Vedere <a href="/docs/it/array_data_type.md#Array-index-support">Supporto</a> per <a href="/docs/it/array_data_type.md#Array-index-support">gli indici di array</a> per i filtri di array ordinari e <a href="/docs/it/index-structarray-fields.md#Create-scalar-indexes">Indici dei campi StructArray</a> per le regole relative ai sottocampi.</p>
 </blockquote>
 </div>
 <p>I filtri semplici di suffisso (<code translate="no">LIKE &quot;%abc&quot;</code>) e di sottostringa (<code translate="no">LIKE &quot;%abc%&quot;</code>) utilizzano un percorso di scansione, anche se modelli LIKE più complessi possono utilizzare questo indice. I filtri Regex non utilizzano la ricerca diretta del modello INVERTED. Queste regole si applicano dopo <a href="/docs/it/pattern-matching.md#Accelerate-pattern-matching-with-indexes">le semplificazioni della pianificazione della query</a>.</p>
 <p>Un indice scalare <code translate="no">INVERTED</code> non abilita la ricerca <code translate="no">TEXT_MATCH</code> o <code translate="no">PHRASE_MATCH</code> basata sui token; si veda <a href="/docs/it/keyword-match.md">Corrispondenza di testo</a>.</p>
 <div class="alert note">
 <blockquote>
-<p>Si tratta di funzionalità dell’indice, non di limiti alle espressioni di filtro valide. Vedere <a href="/docs/it/scalar_index.md#Filter-execution">Indice scalare</a> per i vincoli di ricerca condivisa. Per i test <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> e NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), vedere <a href="/docs/it/basic-operators.md">Operatori di base</a>.</p>
+<p>Si tratta di funzionalità dell’indice, non di limiti alle espressioni di filtro valide. Per i vincoli di ricerca condivisa, vedere <a href="/docs/it/scalar_index.md#Filter-execution">Indice scalare</a>. Per i test <code translate="no">AND</code>, <code translate="no">OR</code>, <code translate="no">NOT</code> e NULL (<code translate="no">IS NULL</code>, <code translate="no">IS NOT NULL</code>), vedere <a href="/docs/it/basic-operators.md">Operatori di base</a>.</p>
 </blockquote>
 </div>
 <h3 id="Memory-considerations" class="common-anchor-header">Considerazioni sulla memoria<button data-href="#Memory-considerations" class="anchor-icon" translate="no">
@@ -97,7 +99,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Per una stima approssimativa della memoria caricata, utilizzare <code translate="no">S</code> byte, dove <code translate="no">S</code> è la dimensione dell’indice creato prima della compressione in memoria. Creare un indice su dati rappresentativi per ottenere <code translate="no">S</code>; la dimensione grezza dei dati dei campi non è un sostituto.</p>
+    </button></h3><p>Per una stima approssimativa della memoria caricata, utilizzare <code translate="no">S</code> byte, dove <code translate="no">S</code> è la dimensione dell’indice creato prima della compressione in memoria. Creare un indice su dati rappresentativi per ottenere <code translate="no">S</code>; la dimensione dei dati grezzi dei campi non è un sostituto.</p>
 <p>Queste stime approssimative riguardano la memoria dell’indice caricato con la mappatura della memoria disabilitata. Calcolarle per segmento, quindi sommarle tra i segmenti caricati e le repliche.</p>
 <div class="alert note">
 <blockquote>
@@ -217,7 +219,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Aggiungi l’indice ` <code translate="no">INVERTED</code> `:</p>
+<li><p>Aggiungere l’indice ` <code translate="no">INVERTED</code> `:</p>
 <p><div class="multipleCode">
 <a href="#python">Python</a>
 <a href="#java">Java</a>
