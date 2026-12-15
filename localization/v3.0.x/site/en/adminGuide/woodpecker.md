@@ -236,10 +236,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>After installing the <a href="/docs/install_cluster-milvusoperator.md">Milvus Operator</a>, start a Milvus cluster with Woodpecker enabled using the official sample:</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>This sample configures Woodpecker as the message queue and enables the Streaming Node. To deploy a specific Milvus release (for example, <code translate="no">v3.0.7</code>), download <code translate="no">milvus_cluster_woodpecker.yaml</code> and set <code translate="no">spec.components.image</code> to <code translate="no">milvusdb/milvus:v3.0.7</code> before running <code translate="no">kubectl apply</code>. The first startup may take time to pull images; wait until all pods are ready:</p>
+<p>This sample configures Woodpecker as the message queue and enables the Streaming Node. Using <code translate="no">kubectl create -f</code> avoids unintentionally triggering a rolling upgrade on an existing <code translate="no">my-release</code> cluster (<code translate="no">AlreadyExists</code> is returned instead). To deploy a specific Milvus release (for example, <code translate="no">v3.0.7</code>), download <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> and set <code translate="no">spec.components.image</code> to <code translate="no">milvusdb/milvus:v3.0.7</code> before running <code translate="no">kubectl create -f</code>. The first startup may take time to pull images; wait until all pods are ready:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
