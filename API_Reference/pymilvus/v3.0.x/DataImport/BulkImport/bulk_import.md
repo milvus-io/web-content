@@ -63,23 +63,23 @@ The local import files. Each nested list contains one JSON or Parquet file, or a
 
 - **object_url** (*str*)
 Default: `""`
-The object URL of the file to import from object storage. This parameter is deprecated; use **object_urls** instead.
+**Zilliz Cloud only.** Deprecated object URL of the file to import from object storage. Use **object_urls** instead.
 
 - **object_urls** (*Optional[List[List[str]]]*)
 Default: `None`
-The object URLs that contain the data to import. Each nested list contains a single object URL or folder.
+**Zilliz Cloud only.** Object URLs of the files or folders to import, grouped per import. Each nested list contains a single object URL or folder.
 
 - **cluster_id** (*str*)
 Default: `""`
-The ID of a Milvus instance on Zilliz Cloud.
+**Zilliz Cloud only.** Cluster ID of the target deployment. Optional when the connected deployment is the target. Cannot be combined with **project_id** and **region_id**.
 
 - **project_id** (*str*)
 Default: `""`
-The ID of the project on Zilliz Cloud, for project databases.
+**Zilliz Cloud only.** Project ID of the target deployment. Must be specified together with **region_id** as an alternative to **cluster_id**.
 
 - **region_id** (*str*)
 Default: `""`
-The ID of the region on Zilliz Cloud, for project databases.
+**Zilliz Cloud only.** Region ID of the target deployment. Must be specified together with **project_id** as an alternative to **cluster_id**.
 
 - **api_key** (*str*)
 Default: `""`
@@ -88,23 +88,23 @@ Default: `""`
 
 - **access_key** (*str*)
 Default: `""`
-The access key used to access the object storage.
+**Zilliz Cloud only.** Object-storage access key for object-URL import. Must be specified together with **secret_key**.
 
 - **secret_key** (*str*)
 Default: `""`
-The secret key used to access the object storage.
+**Zilliz Cloud only.** Object-storage secret key for object-URL import. Must be specified together with **access_key**.
 
 - **token** (*str*)
 Default: `""`
-The access token used to access the object storage, for short-term credentials.
+**Zilliz Cloud only.** Object-storage session token for object-URL import.
 
 - **volume_name** (*str*)
 Default: `""`
-The name of the volume on Zilliz Cloud whose data is to be imported.
+**Zilliz Cloud only.** The name of the volume on Zilliz Cloud whose data is to be imported. Required for volume import.
 
 - **data_paths** (*Optional[List[List[str]]]*)
 Default: `None`
-The paths of the files to import from a volume. Each nested list contains one file or folder path.
+**Zilliz Cloud only.** The paths of the files to import from a volume, grouped per import. Each nested list contains one file or folder path.
 
 - **verify** (*Optional[Union[bool, str]]*)
 Default: `True`

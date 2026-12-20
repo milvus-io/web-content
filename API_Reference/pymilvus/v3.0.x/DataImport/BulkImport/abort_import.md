@@ -5,6 +5,19 @@ Aborts an import job as part of the two-phase commit (2PC) flow, discarding the 
 ## Request Syntax
 
 ```python
+# include-start milvus
+abort_import(
+    url: str,
+    job_id: str,
+    api_key: str = "",
+    db_name: str = "",
+    verify: Optional[Union[bool, str]] = True,
+    cert: Optional[Union[str, tuple]] = None,
+    headers: Optional[Dict[str, str]] = None,
+    **kwargs,
+) -> requests.Response
+# include-end
+# include-start zilliz
 abort_import(
     url: str,
     job_id: str,
@@ -18,6 +31,7 @@ abort_import(
     headers: Optional[Dict[str, str]] = None,
     **kwargs,
 ) -> requests.Response
+# include-end
 ```
 
 **PARAMETERS:**
@@ -32,15 +46,15 @@ The ID of the import job to abort.
 
 - **cluster_id** (*str*)
 Default: `""`
-The ID of a Milvus instance on Zilliz Cloud.
+**Zilliz Cloud only.** Cluster ID of the target deployment. Optional when the connected deployment is the target. Cannot be combined with **project_id** and **region_id**.
 
 - **project_id** (*str*)
 Default: `""`
-The ID of the project on Zilliz Cloud, for project databases.
+**Zilliz Cloud only.** Project ID of the target deployment. Must be specified together with **region_id** as an alternative to **cluster_id**.
 
 - **region_id** (*str*)
 Default: `""`
-The ID of the region on Zilliz Cloud, for project databases.
+**Zilliz Cloud only.** Region ID of the target deployment. Must be specified together with **project_id** as an alternative to **cluster_id**.
 
 - **api_key** (*str*)
 Default: `""`
@@ -84,6 +98,7 @@ Raised when the server rejects the request or the RPC fails. Inspect the server 
 The example aborts an import job.
 
 ```python
+# include-start milvus
 from pymilvus.bulk_writer import abort_import
 
 response = abort_import(
@@ -92,4 +107,17 @@ response = abort_import(
     job_id="job-123",
 )
 print(response.json())
+# include-end
+# include-start zilliz
+from pymilvus.bulk_writer import abort_import
+
+response = abort_import(
+    url="https://api.cloud.zilliz.com",
+    api_key="YOUR_API_KEY",
+    project_id="proj-xxxx",
+    region_id="aws-us-west-2",
+    job_id="job-123",
+)
+print(response.json())
+# include-end
 ```
