@@ -9,12 +9,20 @@ await milvusClient.listImportJobs(params: HttpImportListReq)
 ## Request Syntax
 
 ```javascript
+// include-start milvus
+await milvusClient.listImportJobs({
+    collectionName: string,
+    dbName?: string,
+})
+// include-end
+// include-start zilliz
 await milvusClient.listImportJobs({
     collectionName: string,
     dbName?: string,
     projectId?: string,
     regionId?: string,
 })
+// include-end
 ```
 
 **PARAMETERS:**
@@ -31,11 +39,15 @@ await milvusClient.listImportJobs({
 
 - **projectId** (*string*)
 
-    The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:start id="node-list-import-jobs-cloud-project-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:end id="node-list-import-jobs-cloud-project-id" -->
 
 - **regionId** (*string*)
 
-    The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:start id="node-list-import-jobs-cloud-region-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:end id="node-list-import-jobs-cloud-region-id" -->
 
 **RETURNS:**
 
@@ -67,8 +79,18 @@ This method returns a promise that resolves to a **HttpImportListResponse** obje
 ## Example
 
 ```javascript
+// include-start milvus
 const jobs = await milvusClient.listImportJobs({
     collectionName: 'my_collection',
     dbName: 'default',
 });
+// include-end
+// include-start zilliz
+const jobs = await milvusClient.listImportJobs({
+    collectionName: 'my_collection',
+    dbName: 'default',
+    projectId: 'proj-xxx',
+    regionId: 'aws-us-west-2',
+});
+// include-end
 ```

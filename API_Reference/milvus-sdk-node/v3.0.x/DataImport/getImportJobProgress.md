@@ -9,12 +9,20 @@ await milvusClient.getImportJobProgress(params: HttpImportProgressReq)
 ## Request Syntax
 
 ```javascript
+// include-start milvus
+await milvusClient.getImportJobProgress({
+    jobId: string,
+    dbName?: string,
+})
+// include-end
+// include-start zilliz
 await milvusClient.getImportJobProgress({
     jobId: string,
     dbName?: string,
     projectId?: string,
     regionId?: string,
 })
+// include-end
 ```
 
 **PARAMETERS:**
@@ -31,11 +39,15 @@ await milvusClient.getImportJobProgress({
 
 - **projectId** (*string*)
 
-    The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:start id="node-get-import-job-progress-cloud-project-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:end id="node-get-import-job-progress-cloud-project-id" -->
 
 - **regionId** (*string*)
 
-    The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:start id="node-get-import-job-progress-cloud-region-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:end id="node-get-import-job-progress-cloud-region-id" -->
 
 **RETURNS:**
 
@@ -99,7 +111,16 @@ This method returns a promise that resolves to a **HttpImportProgressResponse** 
 ## Example
 
 ```javascript
+// include-start milvus
 const progress = await milvusClient.getImportJobProgress({
     jobId: 'job-1234567890',
 });
+// include-end
+// include-start zilliz
+const progress = await milvusClient.getImportJobProgress({
+    jobId: 'job-1234567890',
+    projectId: 'proj-xxx',
+    regionId: 'aws-us-west-2',
+});
+// include-end
 ```

@@ -9,6 +9,17 @@ await milvusClient.createImportJobs(params: HttpImportCreateReq)
 ## Request Syntax
 
 ```javascript
+// include-start milvus
+await milvusClient.createImportJobs({
+    collectionName: string,
+    files: string[][],
+    dbName?: string,
+    options?: {
+        timeout: string,
+    },
+})
+// include-end
+// include-start zilliz
 await milvusClient.createImportJobs({
     collectionName: string,
     files: string[][],
@@ -19,6 +30,7 @@ await milvusClient.createImportJobs({
         timeout: string,
     },
 })
+// include-end
 ```
 
 **PARAMETERS:**
@@ -41,11 +53,15 @@ await milvusClient.createImportJobs({
 
 - **projectId** (*string*)
 
-    The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:start id="node-create-import-jobs-cloud-project-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud project. Optional.
+    <!-- doc:block:end id="node-create-import-jobs-cloud-project-id" -->
 
 - **regionId** (*string*)
 
-    The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:start id="node-create-import-jobs-cloud-region-id" -->
+    **Zilliz Cloud only.** The ID of the Zilliz Cloud region. Optional.
+    <!-- doc:block:end id="node-create-import-jobs-cloud-region-id" -->
 
 - **options** (*object*)
 
@@ -81,8 +97,18 @@ This method returns a promise that resolves to a **HttpImportCreateResponse** ob
 ## Example
 
 ```javascript
+// include-start milvus
 const job = await milvusClient.createImportJobs({
     collectionName: 'book_embeddings',
     files: [['s3://bucket/book_embeddings/part-0001.parquet']],
 });
+// include-end
+// include-start zilliz
+const job = await milvusClient.createImportJobs({
+    collectionName: 'book_embeddings',
+    files: [['s3://bucket/book_embeddings/part-0001.parquet']],
+    projectId: 'proj-xxx',
+    regionId: 'aws-us-west-2',
+});
+// include-end
 ```
