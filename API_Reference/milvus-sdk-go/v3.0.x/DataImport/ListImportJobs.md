@@ -14,14 +14,29 @@ func ListImportJobs(ctx context.Context, option *ListImportJobsOption) (*ListImp
 
 ## Request Syntax
 
+<!-- doc:block:start id="go-list-import-jobs-cloud-request-syntax" -->
+
 ```go
-option := bulkwriter.NewListImportJobsOption(uri, collectionName).
+var option *bulkwriter.ListImportJobsOption
+
+// include-start milvus
+option = bulkwriter.NewListImportJobsOption(uri, collectionName).
     WithAPIKey(apiKey).
     WithPageSize(pageSize).
     WithCurrentPage(currentPage)
+// include-end
+// include-start zilliz
+option = bulkwriter.NewListImportJobsOption(uri, collectionName).
+    WithAPIKey(apiKey).
+    WithPageSize(pageSize).
+    WithCurrentPage(currentPage)
+option.ClusterID = clusterID
+// include-end
 
 resp, err := bulkwriter.ListImportJobs(ctx, option)
 ```
+
+<!-- doc:block:end id="go-list-import-jobs-cloud-request-syntax" -->
 
 **PARAMETERS:**
 
@@ -48,8 +63,10 @@ The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the
 - **CollectionName** (*string*)
 The name of the collection whose import jobs should be listed. Required.
 
+<!-- doc:block:start id="go-list-import-jobs-cloud-options" -->
 - **ClusterID** (*string*)
-The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+**Zilliz Cloud only.** The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+<!-- doc:block:end id="go-list-import-jobs-cloud-options" -->
 
 - **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
@@ -140,6 +157,8 @@ Failure reason when `State == "Failed"`; empty otherwise.
 
 ## Example
 
+<!-- doc:block:start id="go-list-import-jobs-cloud-example" -->
+
 ```go
 import (
 	"context"
@@ -152,13 +171,24 @@ import (
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-milvusAddr := "http://127.0.0.1:19530"
 collectionName := "quick_setup"
+var option *bulkwriter.ListImportJobsOption
 
-option := bulkwriter.NewListImportJobsOption(milvusAddr, collectionName).
+// include-start milvus
+milvusAddr := "http://127.0.0.1:19530"
+option = bulkwriter.NewListImportJobsOption(milvusAddr, collectionName).
 	WithAPIKey("root:Milvus").
 	WithPageSize(20).
 	WithCurrentPage(1)
+// include-end
+// include-start zilliz
+zillizAddr := "https://api.cloud.zilliz.com"
+option = bulkwriter.NewListImportJobsOption(zillizAddr, collectionName).
+	WithAPIKey("YOUR_API_KEY").
+	WithPageSize(20).
+	WithCurrentPage(1)
+option.ClusterID = "in0x-xxxx"
+// include-end
 
 resp, err := bulkwriter.ListImportJobs(ctx, option)
 if err != nil {
@@ -169,3 +199,5 @@ for _, job := range resp.Data.Records {
 	fmt.Printf("%s\t%s\t%d%%\n", job.JobID, job.State, job.Progress)
 }
 ```
+
+<!-- doc:block:end id="go-list-import-jobs-cloud-example" -->

@@ -14,12 +14,23 @@ func AbortImport(ctx context.Context, option *AbortImportOption) (*AbortImportRe
 
 ## Request Syntax
 
+<!-- doc:block:start id="go-abort-import-cloud-request-syntax" -->
+
 ```go
-option := bulkwriter.NewAbortImportOption(uri, jobID).
+var option *bulkwriter.AbortImportOption
+
+// include-start milvus
+option = bulkwriter.NewAbortImportOption(uri, jobID).
     WithAPIKey(apiKey)
+// include-end
+// include-start zilliz
+option = bulkwriter.NewCloudAbortImportOption(uri, jobID, apiKey, clusterID)
+// include-end
 
 resp, err := bulkwriter.AbortImport(ctx, option)
 ```
+
+<!-- doc:block:end id="go-abort-import-cloud-request-syntax" -->
 
 **PARAMETERS:**
 
@@ -44,8 +55,10 @@ The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the
 - **JobID** (*string*)
 The unique identifier of the import job to abort. Pass the value returned by `BulkImport()`. Required.
 
+<!-- doc:block:start id="go-abort-import-cloud-options" -->
 - **ClusterID** (*string*)
-The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+**Zilliz Cloud only.** The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+<!-- doc:block:end id="go-abort-import-cloud-options" -->
 
 - **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
@@ -61,8 +74,10 @@ The authorization token sent as a `Bearer` header. Optional; required when the s
 - `NewAbortImportOption(uri string, jobID string)`
 This creates an AbortImportOption for self-hosted Milvus clusters.
 
+<!-- doc:block:start id="go-abort-import-cloud-constructors" -->
 - `NewCloudAbortImportOption(uri string, jobID string, apiKey string, clusterID string)`
-This creates an AbortImportOption for Zilliz Cloud clusters, pre-filling `APIKey` and `ClusterID`.
+**Zilliz Cloud only.** This creates an AbortImportOption for Zilliz Cloud clusters, pre-filling `APIKey` and `ClusterID`.
+<!-- doc:block:end id="go-abort-import-cloud-constructors" -->
 
 **RETURN TYPE:**
 
@@ -100,6 +115,8 @@ Inherited from `ResponseBase`. Human-readable error description when `Status` is
 
 ## Example
 
+<!-- doc:block:start id="go-abort-import-cloud-example" -->
+
 ```go
 import (
 	"context"
@@ -111,11 +128,18 @@ import (
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-milvusAddr := "http://127.0.0.1:19530"
 jobID := "453291002847301"
+var option *bulkwriter.AbortImportOption
 
-option := bulkwriter.NewAbortImportOption(milvusAddr, jobID).
+// include-start milvus
+milvusAddr := "http://127.0.0.1:19530"
+option = bulkwriter.NewAbortImportOption(milvusAddr, jobID).
 	WithAPIKey("root:Milvus")
+// include-end
+// include-start zilliz
+zillizAddr := "https://api.cloud.zilliz.com"
+option = bulkwriter.NewCloudAbortImportOption(zillizAddr, jobID, "YOUR_API_KEY", "in0x-xxxx")
+// include-end
 
 resp, err := bulkwriter.AbortImport(ctx, option)
 if err != nil {
@@ -126,3 +150,5 @@ if resp.Status != 0 {
 	log.Fatalf("abort import failed: %s", resp.Message)
 }
 ```
+
+<!-- doc:block:end id="go-abort-import-cloud-example" -->

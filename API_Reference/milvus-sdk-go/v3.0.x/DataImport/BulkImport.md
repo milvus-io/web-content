@@ -4,7 +4,7 @@ This function submits a bulk import job to a Milvus or Zilliz Cloud cluster via 
 
 <div class="alert note">
 
-`BulkImport()` is a package-level function in `github.com/milvus-io/milvus/client/v3/bulkwriter`, not a method on `*milvusclient.Client`. It speaks the REST `/v2/vectordb/jobs/import/create` endpoint directly, so it works with both Milvus open-source clusters (use `NewBulkImportOption`) and Zilliz Cloud (use `NewCloudBulkImportOption`).
+`BulkImport()` is a package-level function in `github.com/milvus-io/milvus/client/v3/bulkwriter`, not a method on `*milvusclient.Client`. It speaks the REST `/v2/vectordb/jobs/import/create` endpoint directly, so it works with both Milvus open-source clusters (use `NewBulkImportOption`) and Zilliz Cloud (use `NewCloudBulkImportOption` or `NewCloudBulkImportOptionV2`).
 
 </div>
 
@@ -14,13 +14,27 @@ func BulkImport(ctx context.Context, option *BulkImportOption) (*BulkImportRespo
 
 ## Request Syntax
 
+<!-- doc:block:start id="go-bulk-import-cloud-request-syntax" -->
+
 ```go
-option := bulkwriter.NewBulkImportOption(uri, collectionName, files).
+var option *bulkwriter.BulkImportOption
+
+// include-start milvus
+option = bulkwriter.NewBulkImportOption(uri, collectionName, files).
     WithPartition(partitionName).
     WithAPIKey(apiKey)
+// include-end
+// include-start zilliz
+option = bulkwriter.NewCloudBulkImportOptionV2(uri, collectionName, apiKey, objectUrls, clusterID, accessKey, secretKey).
+    WithProjectDatabase(projectID, regionID).
+    WithToken(token).
+    WithDbName(dbName)
+// include-end
 
 resp, err := bulkwriter.BulkImport(ctx, option)
 ```
+
+<!-- doc:block:end id="go-bulk-import-cloud-request-syntax" -->
 
 **PARAMETERS:**
 
@@ -28,7 +42,7 @@ resp, err := bulkwriter.BulkImport(ctx, option)
 The context for cancellation and deadlines. The HTTP request inherits this context, so canceling it aborts the in-flight call.
 
 - **option** (*BulkImportOption*)
-The fully populated import option created with `NewBulkImportOption()` for self-hosted Milvus or `NewCloudBulkImportOption()` for Zilliz Cloud. Required.
+The fully populated import option created with `NewBulkImportOption()` for self-hosted Milvus or `NewCloudBulkImportOption()` / `NewCloudBulkImportOptionV2()` for Zilliz Cloud. Required.
 
 ```go
 type BulkImportOption struct {
@@ -38,9 +52,16 @@ type BulkImportOption struct {
     PartitionName  string
     APIKey         string
     ObjectURL      string
+    ObjectUrls     [][]string
     ClusterID      string
     AccessKey      string
     SecretKey      string
+    DbName         string
+    ProjectID      string
+    RegionID       string
+    Token          string
+    VolumeName     string
+    DataPaths      [][]string
     Options        map[string]string
 }
 ```
@@ -60,17 +81,40 @@ The target partition within the collection. Optional; if omitted, data lands in 
 - **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
 
+<!-- doc:block:start id="go-bulk-import-cloud-options" -->
 - **ObjectURL** (*string*)
-The S3 or compatible object URL for cloud imports. Used with `NewCloudBulkImportOption()`. Optional.
+**Zilliz Cloud only.** Deprecated singular object URL for cloud imports. Use `ObjectUrls` instead. Optional.
+
+- **ObjectUrls** (*[][]string*)
+**Zilliz Cloud only.** The list of object URLs to import. Each inner slice contains a single object URL. Used with `NewCloudBulkImportOptionV2()`. Optional.
 
 - **ClusterID** (*string*)
-The Zilliz Cloud cluster ID. Used with `NewCloudBulkImportOption()`. Optional.
+**Zilliz Cloud only.** The Zilliz Cloud cluster ID. Used with `NewCloudBulkImportOption()` or `NewCloudBulkImportOptionV2()`. Optional.
 
 - **AccessKey** (*string*)
-The access key for the object store. Optional.
+**Zilliz Cloud only.** The access key for the object store. Optional.
 
 - **SecretKey** (*string*)
-The secret key for the object store. Optional.
+**Zilliz Cloud only.** The secret key for the object store. Optional.
+
+- **DbName** (*string*)
+The name of the target database. Optional.
+
+- **ProjectID** (*string*)
+**Zilliz Cloud only.** The Zilliz Cloud project ID for project database routing. Optional.
+
+- **RegionID** (*string*)
+**Zilliz Cloud only.** The Zilliz Cloud region ID for project database routing. Optional.
+
+- **Token** (*string*)
+**Zilliz Cloud only.** The short-term cloud credential token. Optional.
+
+- **VolumeName** (*string*)
+**Zilliz Cloud only.** The source volume name for volume import. Optional.
+
+- **DataPaths** (*[][]string*)
+**Zilliz Cloud only.** The data paths within `VolumeName` to import. Each inner slice contains a single path. Optional.
+<!-- doc:block:end id="go-bulk-import-cloud-options" -->
 
 - **Options** (*map[string]string*)
 Extra key-value parameters forwarded to the import API. Use `WithOption()` to add entries.
@@ -79,6 +123,23 @@ Extra key-value parameters forwarded to the import API. Use `WithOption()` to ad
 
 - `WithPartition(partitionName string)`
 This sets the target partition for the imported data.
+
+- `WithDbName(dbName string)`
+This sets the target database name.
+
+<!-- doc:block:start id="go-bulk-import-cloud-builders" -->
+- `WithObjectUrls(objectUrls ...[]string)`
+**Zilliz Cloud only.** This sets the object URLs that contain the data to import. Each sub-list contains a single object URL.
+
+- `WithVolumeSource(volumeName string, dataPaths ...[]string)`
+**Zilliz Cloud only.** This imports from a Zilliz Cloud volume. `dataPaths` lists the paths that contain the data to import; each sub-list contains a single path.
+
+- `WithProjectDatabase(projectID, regionID string)`
+**Zilliz Cloud only.** This sets the Zilliz Cloud project database routing fields.
+
+- `WithToken(token string)`
+**Zilliz Cloud only.** This sets the short-term cloud credential token.
+<!-- doc:block:end id="go-bulk-import-cloud-builders" -->
 
 - `WithAPIKey(key string)`
 This sets the authorization token sent as a `Bearer` header.
@@ -91,8 +152,13 @@ This adds an extra key-value parameter to the request payload. Call multiple tim
 - `NewBulkImportOption(uri string, collectionName string, files [][]string)`
 This creates a BulkImportOption for self-hosted Milvus clusters. The `files` argument is a list of batches, where each batch is a slice of file paths.
 
+<!-- doc:block:start id="go-bulk-import-cloud-constructors" -->
 - `NewCloudBulkImportOption(uri string, collectionName string, apiKey string, objectURL string, clusterID string, accessKey string, secretKey string)`
-This creates a BulkImportOption for Zilliz Cloud clusters. Uses `ObjectURL` instead of `Files` for cloud object storage.
+**Zilliz Cloud only.** This creates a BulkImportOption for Zilliz Cloud clusters. Uses `ObjectURL` instead of `Files` for cloud object storage.
+
+- `NewCloudBulkImportOptionV2(uri string, collectionName string, apiKey string, objectUrls [][]string, clusterID string, accessKey string, secretKey string)`
+**Zilliz Cloud only.** This creates a BulkImportOption for Zilliz Cloud clusters using the plural object URLs form. `objectUrls` is a list of batches, where each batch is a slice containing a single object URL.
+<!-- doc:block:end id="go-bulk-import-cloud-constructors" -->
 
 **RETURN TYPE:**
 
@@ -136,6 +202,8 @@ The unique identifier assigned to the submitted bulk import job. Pass this to `G
 
 ## Example
 
+<!-- doc:block:start id="go-bulk-import-cloud-example" -->
+
 ```go
 import (
 	"context"
@@ -148,15 +216,34 @@ import (
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-milvusAddr := "http://127.0.0.1:19530"
 collectionName := "quick_setup"
+var option *bulkwriter.BulkImportOption
+
+// include-start milvus
+milvusAddr := "http://127.0.0.1:19530"
 files := [][]string{
 	{"data/part_001.json"},
 	{"data/part_002.json"},
 }
-
-option := bulkwriter.NewBulkImportOption(milvusAddr, collectionName, files).
+option = bulkwriter.NewBulkImportOption(milvusAddr, collectionName, files).
 	WithAPIKey("root:Milvus")
+// include-end
+// include-start zilliz
+zillizAddr := "https://api.cloud.zilliz.com"
+objectUrls := [][]string{
+	{"s3://my-bucket/data/part_001.parquet"},
+	{"s3://my-bucket/data/part_002.parquet"},
+}
+option = bulkwriter.NewCloudBulkImportOptionV2(
+	zillizAddr,
+	collectionName,
+	"YOUR_API_KEY",
+	objectUrls,
+	"in0x-xxxx",
+	"YOUR_ACCESS_KEY",
+	"YOUR_SECRET_KEY",
+).WithDbName("quick_setup")
+// include-end
 
 resp, err := bulkwriter.BulkImport(ctx, option)
 if err != nil {
@@ -165,3 +252,5 @@ if err != nil {
 
 fmt.Println(resp.Data.JobID)
 ```
+
+<!-- doc:block:end id="go-bulk-import-cloud-example" -->

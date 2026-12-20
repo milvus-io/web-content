@@ -14,12 +14,23 @@ func GetImportProgress(ctx context.Context, option *GetImportProgressOption) (*G
 
 ## Request Syntax
 
+<!-- doc:block:start id="go-get-import-progress-cloud-request-syntax" -->
+
 ```go
-option := bulkwriter.NewGetImportProgressOption(uri, jobID).
+var option *bulkwriter.GetImportProgressOption
+
+// include-start milvus
+option = bulkwriter.NewGetImportProgressOption(uri, jobID).
     WithAPIKey(apiKey)
+// include-end
+// include-start zilliz
+option = bulkwriter.NewCloudGetImportProgressOption(uri, jobID, apiKey, clusterID)
+// include-end
 
 resp, err := bulkwriter.GetImportProgress(ctx, option)
 ```
+
+<!-- doc:block:end id="go-get-import-progress-cloud-request-syntax" -->
 
 **PARAMETERS:**
 
@@ -44,8 +55,10 @@ The base URL of the Milvus or Zilliz Cloud cluster. Do not include the path; the
 - **JobID** (*string*)
 The unique identifier of the import job to inspect. Pass the value returned by `BulkImport()`. Required.
 
+<!-- doc:block:start id="go-get-import-progress-cloud-options" -->
 - **ClusterID** (*string*)
-The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+**Zilliz Cloud only.** The Zilliz Cloud cluster ID. Optional; used only for cloud imports.
+<!-- doc:block:end id="go-get-import-progress-cloud-options" -->
 
 - **APIKey** (*string*)
 The authorization token sent as a `Bearer` header. Optional; required when the server enforces token-based auth.
@@ -61,8 +74,10 @@ The authorization token sent as a `Bearer` header. Optional; required when the s
 - `NewGetImportProgressOption(uri string, jobID string)`
 This creates a GetImportProgressOption for self-hosted Milvus clusters.
 
+<!-- doc:block:start id="go-get-import-progress-cloud-constructors" -->
 - `NewCloudGetImportProgressOption(uri string, jobID string, apiKey string, clusterID string)`
-This creates a GetImportProgressOption for Zilliz Cloud clusters, pre-filling `APIKey` and `ClusterID`.
+**Zilliz Cloud only.** This creates a GetImportProgressOption for Zilliz Cloud clusters, pre-filling `APIKey` and `ClusterID`.
+<!-- doc:block:end id="go-get-import-progress-cloud-constructors" -->
 
 **RETURN TYPE:**
 
@@ -153,6 +168,8 @@ Per-file progress entries with the same shape as the parent fields, scoped to on
 
 ## Example
 
+<!-- doc:block:start id="go-get-import-progress-cloud-example" -->
+
 ```go
 import (
 	"context"
@@ -166,11 +183,18 @@ import (
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-milvusAddr := "http://127.0.0.1:19530"
 jobID := "453291002847301"
+var option *bulkwriter.GetImportProgressOption
 
-option := bulkwriter.NewGetImportProgressOption(milvusAddr, jobID).
+// include-start milvus
+milvusAddr := "http://127.0.0.1:19530"
+option = bulkwriter.NewGetImportProgressOption(milvusAddr, jobID).
 	WithAPIKey("root:Milvus")
+// include-end
+// include-start zilliz
+zillizAddr := "https://api.cloud.zilliz.com"
+option = bulkwriter.NewCloudGetImportProgressOption(zillizAddr, jobID, "YOUR_API_KEY", "in0x-xxxx")
+// include-end
 
 for {
 	resp, err := bulkwriter.GetImportProgress(ctx, option)
@@ -186,3 +210,5 @@ for {
 	time.Sleep(2 * time.Second)
 }
 ```
+
+<!-- doc:block:end id="go-get-import-progress-cloud-example" -->
