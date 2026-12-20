@@ -37,7 +37,7 @@ get(GetReq.builder()
 
 - `clusterId(String clusterId)`
 
-    **Deprecated.** The ID of the cluster to query. Applies to global-cluster deployments.
+    **Zilliz Cloud only.** **Deprecated.** The ID of the cluster to query. Applies to global-cluster deployments.
 
 - `partitionName(String partitionName)`
 

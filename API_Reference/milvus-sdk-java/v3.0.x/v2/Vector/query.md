@@ -62,7 +62,7 @@ QueryReq.builder()
 
 - `clusterId(String clusterId)`
 
-    **Deprecated.** The ID of the cluster to query. Applies to global-cluster deployments.
+    **Zilliz Cloud only.** **Deprecated.** The ID of the cluster to query. Applies to global-cluster deployments.
 
 - `collectionName(String collectionName)`
 

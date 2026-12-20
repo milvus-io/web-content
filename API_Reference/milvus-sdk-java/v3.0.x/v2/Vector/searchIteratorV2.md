@@ -42,7 +42,7 @@ searchIteratorV2(SearchIteratorReqV2.builder()
 
 - `clusterId(String clusterId)`
 
-    **Deprecated.** Request-level cluster routing is no longer used.
+    **Zilliz Cloud only.** **Deprecated.** Request-level cluster routing is no longer used.
 
 - `collectionName(String collectionName)`
 

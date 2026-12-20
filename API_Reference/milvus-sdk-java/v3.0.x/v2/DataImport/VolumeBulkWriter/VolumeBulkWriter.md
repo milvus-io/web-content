@@ -1,6 +1,6 @@
 # VolumeBulkWriter
 
-Configures a VolumeBulkWriter, including its collection schema, output path, and volume connection.
+**Zilliz Cloud only.** Configures a VolumeBulkWriter, including its collection schema, output path, and volume connection.
 
 ```java
 public class VolumeBulkWriter

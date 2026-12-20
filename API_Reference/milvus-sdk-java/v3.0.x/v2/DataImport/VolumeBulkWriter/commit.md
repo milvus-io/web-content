@@ -1,6 +1,6 @@
 # commit()
 
-This operation commits the appended data.
+**Zilliz Cloud only.** This operation commits the appended data.
 
 ```java
  public void commit(boolean async)

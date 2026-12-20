@@ -1,6 +1,6 @@
 # getTotalRowCount()
 
-This operation returns the total number of rows written by this [VolumeBulkWriter](VolumeBulkWriter.md) instance.
+**Zilliz Cloud only.** This operation returns the total number of rows written by this [VolumeBulkWriter](VolumeBulkWriter.md) instance.
 
 ```java
 public Long getTotalRowCount()

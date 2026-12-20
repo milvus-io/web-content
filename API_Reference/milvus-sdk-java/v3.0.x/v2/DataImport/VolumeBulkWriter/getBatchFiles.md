@@ -1,6 +1,6 @@
 # getBatchFiles()
 
-This operation returns a list of files passed to the current [VolumeBulkWriter](VolumeBulkWriter.md) instance.
+**Zilliz Cloud only.** This operation returns a list of files passed to the current [VolumeBulkWriter](VolumeBulkWriter.md) instance.
 
 ```java
 public List<List<String>> getBatchFiles()

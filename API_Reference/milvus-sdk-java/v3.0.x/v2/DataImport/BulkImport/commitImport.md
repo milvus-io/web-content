@@ -40,6 +40,32 @@ Uses `MilvusDescribeImportRequest` for a Milvus deployment.
 
     The import job identifier to commit.
 
+### CloudDescribeImportRequest
+
+**Zilliz Cloud only.** Uses `CloudDescribeImportRequest` for a Zilliz Cloud deployment.
+
+**BUILDER METHODS:**
+
+- `apiKey(String apiKey)`
+
+    The Zilliz Cloud API key used to authenticate the request.
+
+- `clusterId(String clusterId)`
+
+    **Zilliz Cloud only.** The ID of the cluster that hosts the import job.
+
+- `projectId(String projectId)`
+
+    **Zilliz Cloud only.** For project database deployments, the ID of the project to target. Use together with `regionId` instead of `clusterId`.
+
+- `regionId(String regionId)`
+
+    **Zilliz Cloud only.** For project database deployments, the region of the project to target. Use together with `projectId` instead of `clusterId`.
+
+- `jobId(String jobId)`
+
+    The import job identifier to commit.
+
 **RETURN TYPE:**
 
 *String*

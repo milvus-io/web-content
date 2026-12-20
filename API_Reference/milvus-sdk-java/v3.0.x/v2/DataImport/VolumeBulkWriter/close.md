@@ -1,6 +1,6 @@
 # close()
 
-This operation closes the current [VolumeBulkWriter](VolumeBulkWriter.md) instance.
+**Zilliz Cloud only.** This operation closes the current [VolumeBulkWriter](VolumeBulkWriter.md) instance.
 
 ```java
 public void close()

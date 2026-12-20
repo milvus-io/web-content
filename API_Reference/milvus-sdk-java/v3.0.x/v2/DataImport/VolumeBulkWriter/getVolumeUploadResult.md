@@ -1,6 +1,6 @@
 # getVolumeUploadResult()
 
-This operation retrieves the result of the update to the specified volume.
+**Zilliz Cloud only.** This operation retrieves the result of the update to the specified volume.
 
 ```java
 public UploadFilesResult getVolumeUploadResult()
