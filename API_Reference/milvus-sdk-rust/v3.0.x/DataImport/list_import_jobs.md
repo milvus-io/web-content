@@ -26,6 +26,8 @@ let request = ListImportJobsRequest::builder()
 
     Name of the collection to filter jobs by.
 
+<!-- doc:block:start id="rust-list-import-jobs-cloud-fields" -->
+
 - `cluster_id: String`
 
     **Zilliz Cloud only.** Cluster ID of the target deployment. Cannot be combined with `project_id` and `region_id`.
@@ -37,6 +39,8 @@ let request = ListImportJobsRequest::builder()
 - `region_id: String`
 
     **Zilliz Cloud only.** Region ID of the target deployment. Must be specified together with `project_id`.
+
+<!-- doc:block:end id="rust-list-import-jobs-cloud-fields" -->
 
 - `page_size: u32`
 

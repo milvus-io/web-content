@@ -24,6 +24,8 @@ let request = DescribeImportRequest::builder()
 
     ID of the import job to abort. Required.
 
+<!-- doc:block:start id="rust-abort-import-cloud-fields" -->
+
 - `cluster_id: String`
 
     **Zilliz Cloud only.** Cluster ID of the target deployment. Cannot be combined with `project_id` and `region_id`.
@@ -35,6 +37,8 @@ let request = DescribeImportRequest::builder()
 - `region_id: String`
 
     **Zilliz Cloud only.** Region ID of the target deployment. Must be specified together with `project_id`.
+
+<!-- doc:block:end id="rust-abort-import-cloud-fields" -->
 
 **RETURN TYPE:**
 

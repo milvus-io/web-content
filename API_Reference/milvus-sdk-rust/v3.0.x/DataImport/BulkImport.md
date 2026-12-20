@@ -100,6 +100,8 @@ The request selects exactly one import mode: open-source Milvus with `files`, Zi
 
     Local or object-storage paths visible to an open-source Milvus deployment, grouped per import.
 
+<!-- doc:block:start id="rust-bulk-import-cloud-fields" -->
+
 - `object_url: String`
 
     **Zilliz Cloud only.** Deprecated singular object URL. Prefer `object_urls`.
@@ -139,6 +141,8 @@ The request selects exactly one import mode: open-source Milvus with `files`, Zi
 - `data_paths: Vec<Vec<String>>`
 
     **Zilliz Cloud only.** Data paths within the volume to import, grouped per import.
+
+<!-- doc:block:end id="rust-bulk-import-cloud-fields" -->
 
 - `options: HashMap<String, Value>`
 
