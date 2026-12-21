@@ -155,7 +155,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>En este ejemplo, Milvus carga dos réplicas de consulta y las coloca en <code translate="no">rg-a</code> y <code translate="no">rg-b</code>. La asignación de StreamingNode también está aislada por grupo de recursos. Si <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> se establece en <code translate="no">true</code>, las réplicas cuyo grupo de recursos no tenga un grupo de recursos StreamingNode coincidente no recibirán una asignación de StreamingNode hasta que haya StreamingNodes coincidentes disponibles.</p>
+<p>En este ejemplo, Milvus carga dos réplicas de consulta y las coloca en <code translate="no">rg-a</code> y <code translate="no">rg-b</code>. La asignación de StreamingNode también se aísla por grupo de recursos. Si <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> se establece en <code translate="no">true</code>, las réplicas cuyo grupo de recursos no tenga un grupo de recursos StreamingNode coincidente no recibirán una asignación de StreamingNode hasta que haya StreamingNodes coincidentes disponibles.</p>
 <p>Para ver más ejemplos de Helm, incluidos múltiples Deployments y la conmutación azul-verde de grupos de recursos, consulta <a href="/docs/es/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">«Configurar múltiples Deployments y aislamiento estricto de grupos de recursos</a>».</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilizar la API declarativa para gestionar grupos de recursos<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -245,9 +245,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Carga colecciones y particiones en un grupo de recursos.</p>
 <p>Una vez que haya nodos de consulta en un grupo de recursos, podrás cargar colecciones en dicho grupo. El siguiente fragmento de código da por hecho que ya existe una colección llamada <code translate="no">demo</code>.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -255,7 +253,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Además, puede limitarse a cargar una partición en un grupo de recursos y hacer que sus réplicas se distribuyan entre varios grupos de recursos. Lo siguiente da por hecho que ya existe una colección llamada <code translate="no">Books</code> y que tiene una partición llamada <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -316,7 +314,7 @@ except Exception:
     </button></h2><p>Actualmente, Milvus no puede escalar de forma independiente (aumentar o reducir) en entornos nativos de la nube. Sin embargo, al utilizar la <strong>API de grupos de recursos declarativos</strong> junto con la orquestación de contenedores, Milvus puede lograr fácilmente el aislamiento y la gestión de recursos para los QueryNodes.
 A continuación se presenta una buena práctica para gestionar los QueryNodes en un entorno de nube:</p>
 <ol>
-<li><p>Por defecto, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y, además, sirve como grupo de recursos de carga predeterminado para todas las colecciones; los QueryNodes redundantes siempre se le asignan. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo de <strong> recursos __default_resource_group</strong> ocupe dichos recursos.</p>
+<li><p>Por defecto, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y, además, sirve como grupo de recursos de carga predeterminado para todas las colecciones, por lo que siempre se le asignan QueryNodes redundantes. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo <strong> de recursos __default_resource_group</strong> ocupe dichos recursos.</p>
 <p>Además, si aplicamos estrictamente la restricción <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar con precisión la asignación de QueryNodes en el clúster. Supongamos que actualmente solo hay un QueryNode en el clúster e inicialicemos el clúster.
 A continuación se muestra un ejemplo de configuración:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig

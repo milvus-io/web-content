@@ -44,7 +44,7 @@ summary: >-
    <span>Ricerca Ann</span>
   
  </span></p>
-<p>Quando si esegue una ricerca Approximate Nearest Neighbor (ANN) su una collezione di questo tipo, i risultati della ricerca potrebbero includere diversi paragrafi dello stesso documento, con il rischio che altri documenti vengano trascurati, il che potrebbe non essere in linea con il caso d’uso previsto.</p>
+<p>Quando si esegue una ricerca Approximate Nearest Neighbor (ANN) su una collezione di questo tipo, i risultati della ricerca potrebbero includere diversi paragrafi dello stesso documento, con il rischio che altri documenti vengano trascurati, il che potrebbe non corrispondere al caso d’uso previsto.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grouping-search.png" alt="Grouping Search" class="doc-image" id="grouping-search" /> 
@@ -58,7 +58,7 @@ summary: >-
 <li><p>Restituirà i risultati principali per ciascun gruppo, come definito dal parametro <code translate="no">limit</code>, con l’entità più simile di ciascun gruppo.</p></li>
 </ul>
 <div class="alert note">
-<p>Per impostazione predefinita, la ricerca raggruppata restituisce una sola entità per gruppo. Se si desidera aumentare il numero di risultati da restituire per gruppo, è possibile controllare questo aspetto tramite i parametri ` <code translate="no">group_size</code> ` e ` <code translate="no">strict_group_size</code> `.</p>
+<p>Per impostazione predefinita, la ricerca raggruppata restituisce una sola entità per gruppo. Se si desidera aumentare il numero di risultati da restituire per gruppo, è possibile gestirlo tramite i parametri ` <code translate="no">group_size</code> ` e ` <code translate="no">strict_group_size</code> `.</p>
 </div>
 <h2 id="Perform-Grouping-Search" class="common-anchor-header">Esecuzione della ricerca raggruppata<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -165,8 +165,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -337,7 +337,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>Nella richiesta sopra riportata, <code translate="no">limit=3</code> indica che il sistema restituirà i risultati della ricerca suddivisi in tre gruppi, ciascuno dei quali conterrà l’entità più simile al vettore di query.</p>
-<h2 id="Configure-group-size" class="common-anchor-header">Configurazione della dimensione dei gruppi<button data-href="#Configure-group-size" class="anchor-icon" translate="no">
+<h2 id="Configure-group-size" class="common-anchor-header">Configurazione della dimensione del gruppo<button data-href="#Configure-group-size" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -409,8 +409,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -602,7 +602,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
         ></path>
       </svg>
     </button></h2><p>È possibile combinare la ricerca raggruppata con <code translate="no">order_by_fields</code> per ordinare i gruppi in base a un campo scalare. Ciò è utile quando si desiderano risultati diversi tra i vari gruppi, ma si vuole comunque che i gruppi seguano un ordine rilevante dal punto di vista aziendale, come il prezzo o la valutazione.</p>
-<p>L’esempio seguente raggruppa i risultati della ricerca in base a « <code translate="no">category</code> », restituisce fino a tre entità per gruppo e ordina i gruppi restituiti in base a « <code translate="no">price</code> » dal valore più basso a quello più alto.</p>
+<p>L’esempio seguente raggruppa i risultati della ricerca in base a ` <code translate="no">category</code>`, restituisce fino a tre entità per gruppo e ordina i gruppi restituiti in base a ` <code translate="no">price</code> ` dal valore più basso a quello più alto.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -792,6 +792,6 @@ milvus::SearchResponse response;
 <li><p><strong>Indicizzazione</strong>: Questa funzionalità di raggruppamento funziona solo per le collezioni indicizzate con i seguenti tipi di indice: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
 <li><p><strong>Numero di gruppi</strong>: il parametro ` <code translate="no">limit</code> ` controlla il numero di gruppi da cui vengono restituiti i risultati della ricerca, piuttosto che il numero specifico di entità all’interno di ciascun gruppo. Impostare un valore appropriato per ` <code translate="no">limit</code> ` aiuta a controllare la diversità della ricerca e le prestazioni della query. Ridurre ` <code translate="no">limit</code> ` può ridurre i costi di calcolo se i dati sono distribuiti in modo denso o se le prestazioni sono un fattore critico.</p></li>
 <li><p><strong>Entità per gruppo</strong>: il parametro <code translate="no">group_size</code> controlla il numero di entità restituite per gruppo. Regolare <code translate="no">group_size</code> in base al proprio caso d’uso può aumentare la ricchezza dei risultati di ricerca. Tuttavia, se i dati sono distribuiti in modo non uniforme, alcuni gruppi potrebbero restituire un numero di entità inferiore a quello specificato da <code translate="no">group_size</code>, in particolare in scenari con dati limitati.</p></li>
-<li><p><strong>Dimensione rigida del gruppo</strong>: quando si imposta ` <code translate="no">strict_group_size=True</code>`, il sistema tenterà di restituire il numero specificato di entità (`<code translate="no">group_size</code>`) per ciascun gruppo, a meno che non vi siano dati sufficienti in quel gruppo. Questa impostazione garantisce un numero costante di entità per gruppo, ma può comportare un calo delle prestazioni in caso di distribuzione non uniforme dei dati o risorse limitate. Se non è necessario un numero rigido di entità, l’impostazione di ` <code translate="no">strict_group_size=False</code> ` può migliorare la velocità delle query.</p></li>
+<li><p><strong>Dimensione rigida del gruppo</strong>: quando si imposta ` <code translate="no">strict_group_size=True</code>`, il sistema tenterà di restituire il numero specificato di entità (`<code translate="no">group_size</code>`) per ciascun gruppo, a meno che non vi siano dati sufficienti in quel gruppo. Questa impostazione garantisce un numero costante di entità per gruppo, ma può comportare un calo delle prestazioni in caso di distribuzione non uniforme dei dati o di risorse limitate. Se non è necessario un numero rigido di entità, l’impostazione di ` <code translate="no">strict_group_size=False</code> ` può migliorare la velocità delle query.</p></li>
 <li><p>Se i vettori di query esistono già nella raccolta di destinazione, valutare l’utilizzo di <code translate="no">ids</code> invece di recuperarli prima delle ricerche. Per ulteriori dettagli, consultare <a href="/docs/it/primary-key-search.md">Ricerca per chiave primaria</a>.</p></li>
 </ul>

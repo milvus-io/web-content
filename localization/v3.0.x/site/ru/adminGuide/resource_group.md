@@ -90,10 +90,10 @@ title: Управление группами ресурсов
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Для настройки параметра ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` с помощью <a href="/docs/ru/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">групп развертывания</a> Helm требуется диаграмма Milvus Helm версии <code translate="no">5.0.36</code> или более поздней. Более ранние версии диаграммы игнорируют поле ` <code translate="no">groups</code> ` без выдачи ошибок. В других конфигурациях Kubernetes установите переменную среды непосредственно в спецификации под (pod).</p>
+<p>Для настройки <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> с помощью <a href="/docs/ru/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">групп развертывания</a> Helm требуется диаграмма Milvus Helm Chart <code translate="no">5.0.36</code> или более поздней версии. Более ранние версии диаграммы игнорируют поле <code translate="no">groups</code> без вывода сообщений об ошибках. В других конфигурациях Kubernetes установите переменную среды непосредственно в спецификации под (pod).</p>
 </div>
 <p>В развертываниях Kubernetes рекомендуемый способ обеспечить стабильное размещение узлов QueryNode и StreamingNode — назначить статический лейбл группы ресурсов с помощью переменной среды. Установите <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> в спецификации под, и Milvus зарегистрирует сессию узла с лейблом сервера <code translate="no">RESOURCE_GROUP</code>.</p>
-<p>Для QueryNodes Milvus использует этот лейбл сервера в качестве группы ресурсов узла. Если указанная группа ресурсов не существует на момент присоединения QueryNode с этим лейблом к кластеру, Milvus создает её автоматически, установив для <code translate="no">requests.nodeNum</code> значение <code translate="no">0</code> и высокое значение <code translate="no">limits.nodeNum</code>. Вы по-прежнему можете использовать декларативный API групп ресурсов, чтобы настроить конфигурацию группы ресурсов позже.</p>
+<p>Для QueryNodes Milvus использует эту метку сервера в качестве группы ресурсов узла. Если указанная группа ресурсов не существует на момент присоединения QueryNode с данной меткой к кластеру, Milvus создает её автоматически, установив для <code translate="no">requests.nodeNum</code> значение <code translate="no">0</code> и высокое значение <code translate="no">limits.nodeNum</code>. Вы по-прежнему можете использовать декларативный API групп ресурсов, чтобы позже скорректировать конфигурацию группы ресурсов.</p>
 <p>Для StreamingNodes та же метка идентифицирует группу ресурсов StreamingNode. Она используется для изоляции групп ресурсов, связанных с потоковой передачей данных, включая параметры <code translate="no">streaming.primaryResourceGroup</code> и <code translate="no">streaming.strictResourceGroupIsolation.enabled</code>.</p>
 <p>Эта модель предпочтительна для облачных и мульти-AZ развертываний, поскольку принадлежность к группе ресурсов зависит от идентичности под и правил планирования. Например, если все под в Deployment, привязанном к конкретной зоне доступности (AZ), имеют одинаковую переменную среды группы ресурсов, то под, заменяющие вышедшие из строя, автоматически присоединяются к той же группе ресурсов Milvus без необходимости ручной операции переноса на другой узел.</p>
 <p>Следующие значения Helm разделяют QueryNode и StreamingNode на две статические группы ресурсов. Метки Kubernetes и значения <code translate="no">nodeSelector</code> управляют размещением, а <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> — членством в группе ресурсов Milvus.</p>
@@ -155,7 +155,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>В этом примере Milvus загружает две реплики запросов и размещает их на <code translate="no">rg-a</code> и <code translate="no">rg-b</code>. Назначение StreamingNode также изолируется по группе ресурсов. Если для параметра <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> установлено значение <code translate="no">true</code>, реплики, группа ресурсов которых не имеет соответствующей группы ресурсов StreamingNode, не получат назначение StreamingNode до тех пор, пока не станут доступны соответствующие StreamingNodes.</p>
+<p>В этом примере Milvus загружает две реплики запросов и размещает их на <code translate="no">rg-a</code> и <code translate="no">rg-b</code>. Назначение StreamingNode также изолируется по группе ресурсов. Если для параметра <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> установлено значение <code translate="no">true</code>, реплики, у которых нет соответствующей группы ресурсов StreamingNode, не получат назначение StreamingNode до тех пор, пока не станут доступны подходящие StreamingNodes.</p>
 <p>Дополнительные примеры использования Helm, включая несколько Deployments и переключение групп ресурсов по схеме «синий-зелёный», см. в разделе <a href="/docs/ru/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">«Настройка нескольких Deployments и строгая изоляция групп ресурсов</a>».</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Используйте декларативный API для управления группами ресурсов<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -246,9 +246,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Загрузите коллекции и партиции в группу ресурсов.</p>
 <p>Как только в группе ресурсов появятся узлы запросов, вы сможете загрузить коллекции в эту группу ресурсов. В следующем фрагменте кода предполагается, что коллекция с именем <code translate="no">demo</code> уже существует.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -256,7 +254,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Кроме того, можно просто загрузить раздел в группу ресурсов, при этом его реплики будут распределены между несколькими группами ресурсов. В приведенном ниже примере предполагается, что коллекция с именем <code translate="no">Books</code> уже существует и в ней есть раздел с именем <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -268,7 +266,7 @@ milvus_client.load_partitions(collection, [partition], replica_number=<span clas
 <p>Обратите внимание, что <code translate="no">_resource_groups</code> является необязательным параметром, и если его не указать, Milvus загрузит реплики на узлы запросов в группе ресурсов по умолчанию.</p>
 <p>Чтобы Milvus загружал каждую реплику коллекции в отдельную группу ресурсов, убедитесь, что количество групп ресурсов равно количеству реплик.</p></li>
 <li><p>Перенос реплик между группами ресурсов.</p>
-<p>Milvus использует <a href="/docs/ru/replica.md">реплики</a> для обеспечения балансировки нагрузки между <a href="/docs/ru/glossary.md#Segment">сегментами</a>, распределенными по нескольким узлам запросов. Переместить определенные реплики коллекции из одной группы ресурсов в другую можно следующим образом:</p>
+<p>Milvus использует <a href="/docs/ru/replica.md">реплики</a> для обеспечения балансировки нагрузки между <a href="/docs/ru/glossary.md#Segment">сегментами</a>, распределёнными по нескольким узлам запросов. Переместить определённые реплики коллекции из одной группы ресурсов в другую можно следующим образом:</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 collection_name = <span class="hljs-string">&#x27;c&#x27;</span>
@@ -383,7 +381,7 @@ scale_to(<span class="hljs-number">5</span>)
 <span class="hljs-comment"># rg1 has 3 nodes, rg2 has 1 node, __default_resource_group has 1 node.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Уменьшение масштаба кластера</p>
-<p>Аналогичным образом мы можем установить правила уменьшения масштаба, которые отдают приоритет выбору узлов QueryNodes из группы ресурсов <strong>__pending_nodes</strong>. Эту информацию можно получить с помощью API <code translate="no">describe_resource_group</code>. Достижение цели уменьшения масштаба указанной группы ресурсов.</p>
+<p>Аналогичным образом мы можем установить правила уменьшения масштаба, которые отдают приоритет выбору узлов запросов из группы ресурсов <strong>`__pending_nodes`</strong>. Эту информацию можно получить с помощью API <code translate="no">describe_resource_group</code>. Достижение цели уменьшения масштаба указанной группы ресурсов.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 from 3 nodes into 2 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(

@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Pencarian rentang meningkatkan relevansi hasil pencarian dengan membatasi jarak atau skor entitas yang ditampilkan dalam rentang tertentu. Halaman ini membantu Anda memahami apa itu pencarian rentang dan prosedur untuk melakukannya.</p>
+    </button></h1><p>Pencarian rentang meningkatkan relevansi hasil pencarian dengan membatasi jarak atau skor entitas yang ditampilkan dalam rentang tertentu. Halaman ini membantu Anda memahami apa itu pencarian rentang dan prosedur untuk melakukan pencarian rentang.</p>
 <h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,7 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Saat menjalankan permintaan Pencarian Rentang, Milvus menggunakan vektor yang paling mirip dengan vektor kueri dari hasil Pencarian ANN sebagai pusat, dengan <strong>jari-jari</strong> yang ditentukan dalam permintaan Pencarian sebagai jari-jari lingkaran luar, dan <strong>range_filter</strong> sebagai jari-jari lingkaran dalam untuk menggambar dua lingkaran konsentris. Semua vektor dengan skor kesamaan yang berada di dalam wilayah cincin yang dibentuk oleh kedua lingkaran konsentris ini akan dikembalikan. Di sini, ` <strong>range_filter`</strong> dapat diatur ke <strong>0</strong>, yang menandakan bahwa semua entitas dalam skor kesamaan (jari-jari) yang ditentukan akan dikembalikan.</p>
+    </button></h2><p>Saat menjalankan permintaan Pencarian Rentang, Milvus menggunakan vektor yang paling mirip dengan vektor kueri dari hasil Pencarian ANN sebagai pusat, dengan <strong>jari-jari</strong> yang ditentukan dalam permintaan Pencarian sebagai jari-jari lingkaran luar, dan <strong>range_filter</strong> sebagai jari-jari lingkaran dalam untuk menggambar dua lingkaran konsentris. Semua vektor dengan skor kemiripan yang berada di dalam wilayah berbentuk cincin yang dibentuk oleh kedua lingkaran konsentris ini akan dikembalikan. Di sini, ` <strong>range_filter`</strong> dapat diatur ke <strong>0</strong>, yang menandakan bahwa semua entitas dalam skor kemiripan (jari-jari) yang ditentukan akan dikembalikan.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -49,7 +49,7 @@ summary: >-
 <ul>
 <li><p>Menggunakan jenis metrik yang ditentukan (<strong>COSINE</strong>) untuk menemukan semua embedding vektor yang paling mirip dengan vektor kueri.</p></li>
 <li><p>Menyaring vektor embedding yang <strong>jarak</strong> atau <strong>skornya</strong> terhadap vektor kueri berada dalam rentang yang ditentukan oleh parameter <strong>radius</strong> dan <strong>range_filter</strong>.</p></li>
-<li><p>Mengembalikan entitas <strong>teratas K</strong> dari entitas yang telah disaring.</p></li>
+<li><p>Mengembalikan entitas <strong>top-K</strong> dari hasil yang telah disaring.</p></li>
 </ul>
 <p>Cara mengatur <strong>radius</strong> dan <strong>range_filter</strong> bervariasi tergantung pada jenis metrik pencarian. Tabel berikut mencantumkan persyaratan untuk mengatur kedua parameter ini dengan jenis metrik yang berbeda.</p>
 <table>
@@ -99,7 +99,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bagian ini menunjukkan cara melakukan pencarian rentang. Permintaan pencarian dalam potongan kode berikut tidak menyertakan tipe metrik, yang menandakan bahwa tipe metrik default <strong>COSINE</strong> yang diterapkan. Dalam hal ini, pastikan nilai <strong>radius</strong> lebih kecil daripada nilai <strong>range_filter</strong>.</p>
+    </button></h2><p>Bagian ini menunjukkan cara melakukan pencarian rentang. Permintaan pencarian dalam potongan kode berikut tidak menyertakan jenis metrik, yang menandakan bahwa jenis metrik default <strong>COSINE</strong> yang diterapkan. Dalam hal ini, pastikan nilai <strong>radius</strong> lebih kecil daripada nilai <strong>range_filter</strong>.</p>
 <p>Dalam potongan kode berikut, atur ` <code translate="no">radius</code> ` menjadi ` <code translate="no">0.4</code> ` dan ` <code translate="no">range_filter</code> ` menjadi ` <code translate="no">0.6</code> ` sehingga Milvus mengembalikan semua entitas yang jarak atau skornya terhadap vektor kueri berada dalam <strong>rentang 0,4</strong> hingga <strong>0,6</strong>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -182,9 +182,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -357,5 +357,5 @@ curl --request POST \
 <span class="hljs-comment"># {&quot;code&quot;:0,&quot;cost&quot;:0,&quot;data&quot;:[]}</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Jika vektor kueri sudah ada di koleksi target, pertimbangkan untuk menggunakan <code translate="no">ids</code> alih-alih mengambilnya sebelum melakukan pencarian. Untuk detailnya, lihat <a href="/docs/id/primary-key-search.md">Pencarian Kunci Utama</a>.</p>
+<p>Jika vektor kueri sudah ada dalam koleksi target, pertimbangkan untuk menggunakan <code translate="no">ids</code> alih-alih mengambilnya sebelum melakukan pencarian. Untuk detailnya, lihat <a href="/docs/id/primary-key-search.md">Pencarian Kunci Utama</a>.</p>
 </div>

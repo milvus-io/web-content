@@ -35,7 +35,7 @@ title: リソースグループの管理
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>リソースグループには、Milvusクラスタ内のクエリノードの一部またはすべてを含めることができます。 リソースグループ間のクエリノードの割り当て方法は、ご自身の環境に最も適した方法に基づいて決定します。たとえば、複数のコレクションを扱うシナリオでは、各リソースグループに適切な数のクエリノードを割り当て、コレクションを異なるリソースグループにロードすることで、各コレクション内の操作が他のコレクションの操作から物理的に独立するようにすることができます。</p>
+    </button></h2><p>リソースグループには、Milvusクラスタ内のクエリノードの一部またはすべてを含めることができます。 リソースグループ間のクエリノードの割り当て方法は、ご自身の環境に最も適した方法に基づいて決定します。たとえば、複数のコレクションが存在するシナリオでは、各リソースグループに適切な数のクエリノードを割り当て、コレクションを異なるリソースグループにロードすることで、各コレクション内の操作が他のコレクションの操作から物理的に独立するようにすることができます。</p>
 <p>なお、Milvus インスタンスは起動時にすべてのクエリノードを格納するためのデフォルトのリソースグループを維持しており、その名前は<strong>__default_resource_group</strong> となっています。</p>
 <p>バージョン 2.4.1 以降、Milvus は宣言型リソースグループ API を提供しており、従来のリソースグループ API は非推奨となっています。新しい宣言型 API により、ユーザーは冪等性を実現し、クラウドネイティブ環境での二次開発をより容易に行うことができます。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">リソースグループの概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
@@ -95,7 +95,7 @@ title: リソースグループの管理
 <p>Kubernetes デプロイメントにおいて、QueryNode および StreamingNode の配置を安定させるための推奨方法は、環境変数を通じて静的なリソースグループラベルを割り当てることです。Pod で<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> を設定すると、Milvus はそのラベルを持つ<code translate="no">RESOURCE_GROUP</code> サーバーにノードセッションを登録します。</p>
 <p>QueryNode の場合、Milvus はこのサーバーラベルをノードのリソースグループとして使用します。ラベルが付けられた QueryNode がクラスターに参加した際に、指定されたリソースグループが存在しない場合、Milvus は<code translate="no">requests.nodeNum</code> を<code translate="no">0</code> に設定し、<code translate="no">limits.nodeNum</code> の値を高く設定して、自動的にリソースグループを作成します。後で宣言型リソースグループ API を使用して、リソースグループの設定を調整することも可能です。</p>
 <p>StreamingNode の場合、同じラベルが StreamingNode のリソースグループを識別します。これは、<code translate="no">streaming.primaryResourceGroup</code> や<code translate="no">streaming.strictResourceGroupIsolation.enabled</code> を含む、ストリーミング関連のリソースグループ分離で使用されます。</p>
-<p>リソースグループの所属がポッドの識別情報とスケジューリングルールに従うため、このモデルはクラウドネイティブおよびマルチAZデプロイメントに推奨されます。たとえば、AZ固有のDeployment内のすべてのポッドが同じリソースグループ環境変数を持っている場合、代替ポッドは手動でのノード転送操作を必要とせずに、同じMilvusリソースグループに再参加します。</p>
+<p>リソースグループの所属がポッドの識別情報とスケジューリングルールに従うため、このモデルはクラウドネイティブおよびマルチAZデプロイメントに推奨されます。たとえば、AZ固有のDeployment内のすべてのポッドが同じリソースグループ環境変数を保持している場合、代替ポッドは手動でのノード転送操作を必要とせずに、同じMilvusリソースグループに再参加します。</p>
 <p>以下のHelm値は、QueryNodeとStreamingNodeを2つの静的リソースグループに分割します。Kubernetesラベルと<code translate="no">nodeSelector</code> の値が配置を制御し、<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> がMilvusリソースグループへの所属を制御します。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
   <span class="hljs-attr">groups:</span>
@@ -245,9 +245,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>リソースグループにコレクションとパーティションをロードします。</p>
 <p>リソースグループにクエリノードが存在すれば、そのリソースグループにコレクションをロードできます。以下のスニペットは、<code translate="no">demo</code> という名前のコレクションがすでに存在することを前提としています。</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -255,7 +253,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>また、パーティションを 1 つのリソースグループにロードするだけで、そのレプリカを複数のリソースグループに分散させることもできます。以下は、<code translate="no">Books</code> という名前のコレクションがすでに存在し、その中に<code translate="no">Novels</code> という名前のパーティションがあることを前提としています。</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -354,7 +352,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>上記のサンプルコードを使用して、追加のQueryNodeを保持<strong>するための__pending_nodes</strong>という名前のリソースグループを作成します。また、<strong>rg1</strong> <strong>およびrg2</strong>という名前のユーザー固有のリソースグループを2つ作成します。さらに、他のリソースグループが、欠落しているQueryNodeや冗長なQueryNodeの復旧<strong>を__pending_nodes</strong>から優先するように設定します。</p></li>
+<p>上記のサンプルコードを使用して、追加のQueryNodeを保持<strong>するための__pending_nodes</strong>という名前のリソースグループを作成します。また、<strong>rg1</strong>および<strong>rg2</strong>という2つのユーザー固有のリソースグループも作成します。さらに、他のリソースグループが、欠落しているQueryNodeや冗長なQueryNode<strong>を__pending_nodes</strong>から優先的に復元するように設定します。</p></li>
 <li><p>クラスタのスケールアウト</p>
 <p>次のようなスケーリング関数があると仮定します：</p>
 <pre><code translate="no" class="language-python">

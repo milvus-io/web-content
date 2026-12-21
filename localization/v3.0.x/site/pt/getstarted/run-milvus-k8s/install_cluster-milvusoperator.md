@@ -175,7 +175,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>Assim que o pod do Milvus Operator estiver a funcionar, pode implementar um cluster do Milvus da seguinte forma.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>O comando acima implementa um cluster Milvus com <strong>o Woodpecker</strong> como fila de mensagens (recomendado para a v3.0.7) e todos os novos componentes arquitetónicos, incluindo o Streaming Node.</p>
 <p><strong>Destaques da arquitetura nesta implementação:</strong></p>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>O nome da versão deve conter apenas letras, números e traços. Não são permitidos pontos no nome da versão.</li>
-<li>Para implementar uma versão específica do Milvus (por exemplo, <code translate="no">v3.0.7</code>), descarregue <code translate="no">milvus_cluster_woodpecker.yaml</code> e defina <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.7</code> antes de executar <code translate="no">kubectl apply</code>.</li>
+<li><code translate="no">kubectl create -f</code> Evita a atualização cumulativa involuntária de um cluster existente do <code translate="no">my-release</code> (é devolvido um erro «<code translate="no">AlreadyExists</code> » em caso de colisão de nomes). Para implementar uma versão específica do Milvus (por exemplo, <code translate="no">v3.0.7</code>), descarregue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> e defina <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.7</code> antes de executar <code translate="no">kubectl create -f</code>.</li>
 <li>Também pode implementar uma instância do Milvus no modo autónomo, em que todos os seus componentes estão contidos num único pod. Para tal, altere o URL do ficheiro de configuração no comando acima para <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>

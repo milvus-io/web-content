@@ -58,7 +58,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Um Woodpecker zu aktivieren, legen Sie den MQ-Typ auf „Woodpecker“ fest:</p>
+    </button></h2><p>Um Woodpecker zu aktivieren, setzen Sie den MQ-Typ auf „Woodpecker“:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">mq:</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">woodpecker</span>
 <button class="copy-code-btn"></button></code></pre>
@@ -128,7 +128,7 @@ summary: >-
 </ul></li>
 <li><code translate="no">woodpecker.logstore</code>
 <ul>
-<li>Steuert die Richtlinien für Synchronisierung, Flush, Komprimierung und Lesen von Protokollsegmenten. Dies sind die wichtigsten Einstellmöglichkeiten zur Optimierung von Durchsatz und Latenz.</li>
+<li>Steuert die Richtlinien für Synchronisierung, Flush, Komprimierung und Lesevorgänge bei Log-Segmenten. Dies sind die wichtigsten Einstellmöglichkeiten zur Optimierung von Durchsatz und Latenz.</li>
 </ul></li>
 <li><code translate="no">woodpecker.storage</code>
 <ul>
@@ -236,11 +236,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Starten Sie nach der Installation des <a href="/docs/de/install_cluster-milvusoperator.md">Milvus-Operators</a> einen Milvus-Cluster mit aktiviertem Woodpecker anhand des offiziellen Beispiels:</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+    </button></h3><p>Starten Sie nach der Installation des <a href="/docs/de/install_cluster-milvusoperator.md">Milvus Operators</a> einen Milvus-Cluster mit aktiviertem Woodpecker anhand des offiziellen Beispiels:</p>
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Dieses Beispiel konfiguriert Woodpecker als Nachrichtenwarteschlange und aktiviert den Streaming-Knoten. Um eine bestimmte Milvus-Version (z. B. <code translate="no">v3.0.7</code>) bereitzustellen, laden Sie <code translate="no">milvus_cluster_woodpecker.yaml</code> herunter und setzen Sie <code translate="no">spec.components.image</code> auf <code translate="no">milvusdb/milvus:v3.0.7</code>, bevor Sie <code translate="no">kubectl apply</code> ausführen. Der erste Start kann einige Zeit in Anspruch nehmen, da Images abgerufen werden müssen; warten Sie, bis alle Pods bereit sind:</p>
+<p>Dieses Beispiel konfiguriert Woodpecker als Nachrichtenwarteschlange und aktiviert den Streaming-Knoten. Durch die Verwendung von <code translate="no">kubectl create -f</code> wird vermieden, dass versehentlich ein rollierendes Upgrade auf einem bestehenden „ <code translate="no">my-release</code> “-Cluster ausgelöst wird (stattdessen wird „<code translate="no">AlreadyExists</code> “ zurückgegeben). Um eine bestimmte Milvus-Version bereitzustellen (z. B. <code translate="no">v3.0.7</code>), laden Sie <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> herunter und setzen Sie <code translate="no">spec.components.image</code> auf <code translate="no">milvusdb/milvus:v3.0.7</code>, bevor Sie <code translate="no">kubectl create -f</code> ausführen. Der erste Start kann einige Zeit in Anspruch nehmen, da Images abgerufen werden müssen; warten Sie, bis alle Pods bereit sind:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -360,7 +360,7 @@ EOF&#x27;</span>
 <span class="hljs-comment"># Restart the container to apply the changes</span>
 docker restart milvus-standalone
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Enable-Woodpecker-service-mode-for-a-Milvus-Cluster-Helm" class="common-anchor-header">Woodpecker im Servicemodus für einen Milvus-Cluster (Helm) aktivieren<button data-href="#Enable-Woodpecker-service-mode-for-a-Milvus-Cluster-Helm" class="anchor-icon" translate="no">
+<h3 id="Enable-Woodpecker-service-mode-for-a-Milvus-Cluster-Helm" class="common-anchor-header">Aktivieren des Woodpecker-Dienstmodus für einen Milvus-Cluster (Helm)<button data-href="#Enable-Woodpecker-service-mode-for-a-Milvus-Cluster-Helm" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -387,7 +387,7 @@ docker restart milvus-standalone
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Dadurch wird Woodpecker als dediziertes StatefulSet (<code translate="no">my-release-milvus-woodpecker</code>, standardmäßig 4 Replikate) bereitgestellt, das von einem Headless-Service angeführt wird und über Gossip-Clustering auf den Ports <code translate="no">18080</code> (Service), <code translate="no">17946</code> (Gossip) und <code translate="no">9091</code> (Metriken) läuft, wobei MinIO als Speicher-Backend dient. Der Dienst benötigt ein Quorum von <strong>3</strong> Knoten; die Standardeinstellung von <strong>4</strong> Replikaten gewährleistet das Quorum und toleriert gleichzeitig den Ausfall eines einzelnen Knotens. Stellen Sie daher „ <code translate="no">woodpecker.replicaCount</code> “ nicht auf einen Wert unter 3 ein. Der Cluster umfasst dann einen separaten Satz von „ <code translate="no">woodpecker</code> “-Pods:</p>
+<p>Dadurch wird Woodpecker als dediziertes StatefulSet (<code translate="no">my-release-milvus-woodpecker</code>, standardmäßig 4 Replikate) bereitgestellt, das von einem Headless-Service angeführt wird und über Gossip-Clustering auf den Ports <code translate="no">18080</code> (Service), <code translate="no">17946</code> (Gossip) und <code translate="no">9091</code> (Metriken) läuft, wobei MinIO als Speicher-Backend dient. Der Dienst benötigt ein Quorum von <strong>3</strong> Knoten; die Standardeinstellung von <strong>4</strong> Replikaten gewährleistet das Quorum und toleriert gleichzeitig den Ausfall eines einzelnen Knotens. Stellen Sie „ <code translate="no">woodpecker.replicaCount</code> “ daher nicht auf einen Wert unter 3 ein. Der Cluster umfasst dann einen separaten Satz von „ <code translate="no">woodpecker</code> “-Pods:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -442,7 +442,7 @@ docker restart milvus-standalone
 </ul></li>
 <li>Client-/Anwendungsseite
 <ul>
-<li>Verwenden Sie größere Batch-Größen und mehr gleichzeitig schreibende Clients.</li>
+<li>Verwenden Sie größere Batch-Größen und mehr gleichzeitige Schreiber/Clients.</li>
 <li>Steuern Sie den Zeitpunkt der Aktualisierung/des Indexaufbaus (Batch-Zusammenfassung vor dem Auslösen), um häufige kleine Schreibvorgänge zu vermeiden.</li>
 </ul></li>
 </ul>
@@ -554,12 +554,12 @@ batch_count = <span class="hljs-number">2000</span>
       </svg>
     </button></h3><p>Der Service-Modus bietet <strong>eine Schreiblatenz im Millisekundenbereich</strong> – in derselben Größenordnung wie ein herkömmliches WAL mit drei Replikaten auf lokalen Festplatten – bei gleichzeitig niedrigen Kosten. In einer typischen Bereitstellung mit drei Replikaten über mehrere AZs hinweg bleibt die Schreiblatenz im Millisekundenbereich. Dies wird erreicht durch:</p>
 <ul>
-<li><strong>Quorum-Schreibvorgänge mit einer RTT</strong> – die clientgesteuerte Replikation schließt einen Quorum-Schreibvorgang innerhalb einer einzigen Round-Trip-Zeit ab, wobei der AZ-übergreifende Datenverkehr auf das Datenvolumen von zwei Replikaten begrenzt ist (im Gegensatz zu dem zusätzlichen AZ-übergreifenden Datenverkehr von etwa einem Drittel, der bei broker-/leader-basierter Replikation typisch ist).</li>
-<li><strong>Topologiebewusste Single-Hop-Lesevorgänge</strong> – Jeder Lesevorgang erfolgt direkt an die nächstgelegene Replik, anstatt über einen Broker weitergeleitet zu werden, wodurch die zufälligen AZ-übergreifenden Lesevorgänge (≈2/3 des AZ-übergreifenden Lesedatenverkehrs) von Broker-basierten Systemen vermieden werden.</li>
+<li><strong>Quorum-Schreibvorgänge mit einer RTT</strong> – die clientgesteuerte Replikation schließt einen Quorum-Schreibvorgang innerhalb einer einzigen Round-Trip-Zeit ab, wobei der AZ-übergreifende Datenverkehr auf das Datenvolumen von zwei Replikaten begrenzt ist (im Gegensatz zu dem zusätzlichen AZ-übergreifenden Datenverkehr von etwa einem Drittel, der für Broker-/Leader-basierte Replikation typisch ist).</li>
+<li><strong>Topologiebewusste Single-Hop-Lesevorgänge</strong> – Jeder Lesevorgang erfolgt direkt an die nächstgelegene Replik, anstatt über einen Broker weitergeleitet zu werden, wodurch die zufälligen Lesevorgänge über AZ-Grenzen hinweg (≈2/3 des Leseverkehrs über AZ-Grenzen hinweg) von Broker-basierten Systemen vermieden werden.</li>
 <li><strong>Sofortiges Hochladen in den Objektspeicher nach Segmentrollover</strong> – jedes Segment verfolgt seinen gesamten Lebenszyklus und wird sofort nach dem Rollover in den Objektspeicher hochgeladen, wodurch der Speicherbedarf auf der lokalen Festplatte und die Speicherkosten niedrig gehalten werden, ohne dass dabei Kompromisse bei der Latenz eingegangen werden müssen.</li>
-<li><strong>Keine kontinuierliche Replikation von Knoten zu Knoten</strong> – Protokolle werden im Objektspeicher als gemeinsamer Speicher persistent gespeichert, sodass beim Failover nur die überlebenden Replikate erneut hochgeladen werden (keine Kopie des gesamten Knotens); die Skalierung ist nicht an die Bandbreite der Replikation zwischen den Knoten gebunden, und der Austausch zahlreicher Knoten verursacht keine Replikationsstürme.</li>
+<li><strong>Keine kontinuierliche Replikation von Knoten zu Knoten</strong> – Protokolle werden im Objektspeicher, der als gemeinsamer Speicher fungiert, dauerhaft gespeichert, sodass beim Failover nur die überlebenden Replikate erneut hochgeladen werden (keine Kopie des gesamten Knotens); die Skalierung ist nicht an die Bandbreite der Replikation zwischen den Knoten gebunden, und der groß angelegte Austausch von Knoten verursacht keine Replikationsstürme.</li>
 </ul>
-<p>Bei bereichsübergreifenden Bereitstellungen spart der Servicemodus im Vergleich zu brokerbasierten Protokollsystemen zudem etwa <strong>ein Drittel des Schreib-</strong> und <strong>zwei Drittel des Lese-Netzwerkverkehrs</strong> zwischen den Verfügbarkeitszonen ein. Die vollständige Design- und Kostenanalyse finden Sie unter <a href="/docs/de/woodpecker_architecture.md">„Woodpecker-Architektur</a>“.</p>
+<p>Bei bereichsübergreifenden Bereitstellungen spart der Servicemodus im Vergleich zu brokerbasierten Protokollsystemen zudem etwa <strong>1/3 des Schreib-</strong> und <strong>2/3 des Lese-Netzwerkverkehrs</strong> zwischen den Verfügbarkeitszonen ein. Die vollständige Design- und Kostenanalyse finden Sie unter <a href="/docs/de/woodpecker_architecture.md">„Woodpecker-Architektur</a>“.</p>
 <p>Einzelheiten zur Architektur, zu den Bereitstellungsmodi (MemoryBuffer / QuorumBuffer) und zur Leistung finden Sie unter <a href="/docs/de/woodpecker_architecture.md">„Woodpecker-Architektur</a>“.</p>
 <p>Weitere Informationen zu den Parametern finden Sie im Woodpecker <a href="https://github.com/zilliztech/woodpecker">-GitHub-Repository</a>.</p>
 <h2 id="Milvus-and-Woodpecker-versions" class="common-anchor-header">Milvus- und Woodpecker-Versionen<button data-href="#Milvus-and-Woodpecker-versions" class="anchor-icon" translate="no">
@@ -627,7 +627,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Der Woodpecker-Servicemodus wird ab Milvus 3.0 unterstützt. Die <strong>Woodpecker-Client-Bibliothek</strong> ist im Milvus-Image enthalten, während das <strong>Woodpecker-Server-Image</strong> separat veröffentlicht und bereitgestellt wird. Konfigurieren Sie die Server-Image-Version mit <code translate="no">woodpecker.image.tag</code>.</p>
+    </button></h3><p>Der Woodpecker-Service-Modus wird ab Milvus 3.0 unterstützt. Die <strong>Woodpecker-Client-Bibliothek</strong> ist im Milvus-Image enthalten, während das <strong>Woodpecker-Server-Image</strong> separat veröffentlicht und bereitgestellt wird. Konfigurieren Sie die Server-Image-Version mit <code translate="no">woodpecker.image.tag</code>.</p>
 <p>Der Client ist abwärtskompatibel mit älteren Serverversionen. Die Spalte „Server“ enthält das empfohlene Image-Tag für jede Milvus-Version. Das Server-Tag kann von der gebündelten Client-Version abweichen.</p>
 <table>
 <thead>
@@ -659,7 +659,7 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Milvus 2.6.x, eingebetteter Modus.</strong> Wir empfehlen v2.6.28 oder höher. Das in v2.6.28 enthaltene Woodpecker- <code translate="no">v0.1.49</code> reduziert Wartezeiten beim WAL-Segment-Rollover im Objektspeicher und behebt ein Replay-Problem, das dazu führen konnte, dass Lesevorgänge während der Komprimierung vorzeitig abgebrochen wurden. <a href="https://github.com/milvus-io/milvus/pull/55723">Korrekturen für das eingebettete WAL</a></li>
+<li><strong>Milvus 2.6.x, eingebetteter Modus.</strong> Wir empfehlen v2.6.28 oder höher. Das in v2.6.28 enthaltene Woodpecker- <code translate="no">v0.1.49</code> reduziert Wartezeiten beim WAL-Segment-Rollover im Objektspeicher und behebt ein Replay-Problem, das dazu führen konnte, dass Lesevorgänge während der Kompaktierung vorzeitig abgebrochen wurden. <a href="https://github.com/milvus-io/milvus/pull/55723">Korrekturen am eingebetteten WAL</a></li>
 <li><strong>Milvus 3.0.x, Service-Modus.</strong> Wir empfehlen Version 3.0.7 oder höher mit dem Woodpecker-Server-Image <code translate="no">v0.1.50</code>. Aktualisieren Sie die separat bereitgestellten Woodpecker-Speicherknoten auf dieses Image, damit bei der Bereinigung WAL-Objekte nach dem Trunkieren aus dem Bucket gelöscht werden. <a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Woodpecker v0.1.50 – Versionshinweise</a></li>
 </ul>
 <p>Wählen Sie den neuesten stabilen Patch Ihrer Milvus-Serie. Um die darin enthaltene Woodpecker-Version zu überprüfen, besuchen Sie <code translate="no">pkg/go.mod</code> unter dem entsprechenden <a href="https://github.com/milvus-io/milvus/releases">Milvus-Release-Tag</a>.</p>

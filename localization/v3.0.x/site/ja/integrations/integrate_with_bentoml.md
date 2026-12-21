@@ -1,11 +1,10 @@
 ---
 id: integrate_with_bentoml.md
 summary: >-
-  このガイドでは、MilvusベクトルデータベースとBentoCloud上でオープンソースのエンベッディングモデルと大規模言語モデルを使用して、RAG（Retrieval
-  Augmented Generation）アプリケーションを構築する方法を紹介します。
-title: MilvusとBentoMLによる検索支援型生成(RAG)
+  このガイドでは、BentoCloud上でMilvusベクトルデータベースを活用し、オープンソースの埋め込みモデルと大規模言語モデルを使用して、検索補助生成（RAG）アプリケーションを構築する方法について解説します。
+title: MilvusとBentoMLを用いた検索強化生成（RAG）
 ---
-<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">MilvusとBentoMLによる検索支援型生成(RAG)<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
+<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">MilvusとBentoMLを用いた検索強化生成（RAG）<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,8 +36,9 @@ title: MilvusとBentoMLによる検索支援型生成(RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このガイドでは、BentoCloud上のオープンソースのエンベッディングモデルと大規模言語モデルをMilvusベクトルデータベースと組み合わせて使用し、RAG（Retrieval Augmented Generation）アプリケーションを構築する方法を説明します。 BentoCloudは、動きの速いAIチームのためのAI推論プラットフォームであり、モデル推論用に調整されたフルマネージドインフラストラクチャを提供します。オープンソースのモデル・サービング・フレームワークである BentoML と連携し、高性能なモデル・サービスの簡単な作成とデプロイを容易にします。このデモでは、Pythonアプリケーションに組み込むことができるMilvusの軽量版であるMilvus Liteをベクターデータベースとして使用します。</p>
-<h2 id="Before-you-begin" class="common-anchor-header">始める前に<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
+    </button></h2><p>本ガイドでは、BentoCloud上でMilvusベクトルデータベースと組み合わせて、オープンソースの埋め込みモデルおよび大規模言語モデルを使用し、RAG（Retrieval Augmented Generation）アプリケーションを構築する方法について解説します。
+BentoCloudは、迅速な開発を進めるAIチーム向けのAI推論プラットフォームであり、モデル推論に特化したフルマネージドインフラストラクチャを提供します。 BentoCloudは、オープンソースのモデルサービングフレームワークであるBentoMLと連携し、高性能なモデルサービスの作成とデプロイを容易にします。このデモでは、ベクトルデータベースとしてMilvus Liteを使用します。Milvus Liteは、Pythonアプリケーションに組み込むことができるMilvusの軽量版です。</p>
+<h2 id="Before-you-begin" class="common-anchor-header">開始する前に<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -53,14 +53,15 @@ title: MilvusとBentoMLによる検索支援型生成(RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus LiteはPyPIから入手可能です。Python 3.8+ではpip経由でインストールできます：</p>
+    </button></h2><p>Milvus LiteはPyPIで入手可能です。Python 3.8以降では、pipを使用してインストールできます：</p>
 <pre><code translate="no" class="language-python">$ pip install -U pymilvus milvus-lite bentoml
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Google Colabを使用している場合、インストールした依存関係を有効にするために、<strong>ランタイムを再起動</strong>する必要があるかもしれません（画面上部の "Runtime "メニューをクリックし、ドロップダウンメニューから "Restart session "を選択してください）。</p>
+<p>Google Colab を使用している場合、インストールしたばかりの依存機能を有効にするには、<strong>ランタイムを再起動</strong>する必要がある場合があります（画面上部の「Runtime」メニューをクリックし、ドロップダウンメニューから「Restart session」を選択してください）。</p>
 </div>
-<p>BentoCloudにサインインした後、DeploymentsでデプロイされたBentoCloudサービスと対話することができます。 対応するEND_POINTとAPIは、Playground -&gt; Pythonにあります。 都市データは<a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">ここから</a>ダウンロードできます。</p>
-<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">BentoML/BentoCloud でエンベッディングを提供する<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
+<p>BentoCloudにサインインすると、「Deployments」でデプロイ済みのBentoCloudサービスとやり取りできます。対応するEND_POINTとAPIは、「Playground」→「Python」内にあります。
+都市データ<a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">はこちらから</a>ダウンロードできます。</p>
+<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">BentoML/BentoCloud を使用したエンベディングの提供<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,7 +76,7 @@ title: MilvusとBentoMLによる検索支援型生成(RAG)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このエンドポイントを使うには、<code translate="no">bentoml</code> をインポートし、<code translate="no">SyncHTTPClient</code> を使って HTTP クライアントをセットアップします。エンドポイントと、オプションでトークン（BentoCloud で<code translate="no">Endpoint Authorization</code> をオンにした場合）を指定します。あるいは、BentoML の<a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a>リポジトリを使って、同じモデルを BentoML で提供することもできます。</p>
+    </button></h2><p>このエンドポイントを使用するには、<code translate="no">bentoml</code> をインポートし、<code translate="no">SyncHTTPClient</code> を使用してHTTPクライアントを設定します。その際、エンドポイントと、必要に応じてトークン（BentoCloudで<code translate="no">Endpoint Authorization</code> を有効にしている場合）を指定します。あるいは、BentoMLを通じて提供される同じモデルを、その<a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a>リポジトリを使用して利用することもできます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> bentoml
 
 BENTO_EMBEDDING_MODEL_END_POINT = <span class="hljs-string">&quot;BENTO_EMBEDDING_MODEL_END_POINT&quot;</span>
@@ -85,8 +86,8 @@ embedding_client = bentoml.SyncHTTPClient(
     BENTO_EMBEDDING_MODEL_END_POINT, token=BENTO_API_TOKEN
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>embedding_client に接続したら、データを処理する必要があります。データの分割と埋め込みを行うための関数をいくつか用意しました。</p>
-<p>ファイルを読み込み、テキストを文字列のリストに前処理する。</p>
+<p>embedding_client に接続したら、データを処理する必要があります。データの分割や埋め込みを行うための関数をいくつか用意しています。</p>
+<p>ファイルを読み込み、テキストを文字列のリストに前処理します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># naively chunk on newlines</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_text</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(filename, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
@@ -94,7 +95,7 @@ embedding_client = bentoml.SyncHTTPClient(
     sentences = text.split(<span class="hljs-string">&quot;\n&quot;</span>)
     <span class="hljs-keyword">return</span> sentences
 <button class="copy-code-btn"></button></code></pre>
-<p>まず、都市データをダウンロードします。</p>
+<p>まず、都市データをダウンロードする必要があります。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> os
 <span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> urllib.request
@@ -118,7 +119,7 @@ data = response.json()
         file_path = os.path.join(save_dir, item[<span class="hljs-string">&quot;name&quot;</span>])
         urllib.request.urlretrieve(file_url, file_path)
 <button class="copy-code-btn"></button></code></pre>
-<p>次に、持っているファイルをそれぞれ処理します。</p>
+<p>次に、用意した各ファイルを処理します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># please upload your data directory under this file&#x27;s folder</span>
 cities = os.listdir(<span class="hljs-string">&quot;city_data&quot;</span>)
 <span class="hljs-comment"># store chunked text for each of the cities in a list of dicts</span>
@@ -132,7 +133,7 @@ city_chunks = []
     mapped = {<span class="hljs-string">&quot;city_name&quot;</span>: city.split(<span class="hljs-string">&quot;.&quot;</span>)[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;chunks&quot;</span>: cleaned}
     city_chunks.append(mapped)
 <button class="copy-code-btn"></button></code></pre>
-<p>文字列のリストを、25個の文字列をグループ化した埋め込みリストに分割する。</p>
+<p>文字列のリストを、25個のテキスト文字列ごとにグループ化された埋め込みのリストに分割します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_embeddings</span>(<span class="hljs-params">texts: <span class="hljs-built_in">list</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(texts) &gt; <span class="hljs-number">25</span>:
         splits = [texts[x : x + <span class="hljs-number">25</span>] <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(texts), <span class="hljs-number">25</span>)]
@@ -145,7 +146,7 @@ city_chunks = []
         sentences=texts,
     )
 <button class="copy-code-btn"></button></code></pre>
-<p>ここで、埋め込みとテキストチャンクをマッチングさせる必要がある。埋め込みリストと文章リストはインデックスで一致するはずなので、<code translate="no">enumerate</code> 。</p>
+<p>次に、埋め込みベクトルとテキストのチャンクを対応付ける必要があります。埋め込みベクトルのリストと文のリストはインデックスで一致するはずなので、どちらかのリストに対して<code translate="no">enumerate</code> を実行することで、両者を対応付けることができます。</p>
 <pre><code translate="no" class="language-python">entries = []
 <span class="hljs-keyword">for</span> city_dict <span class="hljs-keyword">in</span> city_chunks:
     <span class="hljs-comment"># No need for the embeddings list if get_embeddings already returns a list of lists</span>
@@ -162,7 +163,7 @@ city_chunks = []
         entries.append(entry)
     <span class="hljs-built_in">print</span>(entries)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">データをベクターデータベースに挿入して検索する<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Inserting-Data-into-a-Vector-Database-for-Retrieval" class="common-anchor-header">検索のためのベクトルデータベースへのデータ挿入<button data-href="#Inserting-Data-into-a-Vector-Database-for-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -177,7 +178,7 @@ city_chunks = []
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>埋め込みとデータの準備ができたら、Milvus Liteにメタデータとともにベクトルを挿入し、後でベクトル検索を行う。ここではまず、Milvus Liteに接続してクライアントを起動します。<code translate="no">MilvusClient</code> モジュールをインポートし、Milvus Lite ベクトルデータベースに接続するMilvus Lite クライアントを初期化します。次元サイズは埋め込みモデルのサイズに由来します。例えば、Sentence Transformerモデル<code translate="no">all-MiniLM-L6-v2</code> は384次元のベクトルを生成します。</p>
+    </button></h2><p>埋め込みベクトルとデータの準備が整ったため、後でベクトル検索を行えるよう、メタデータとともにベクトルをMilvus Liteに挿入します。このセクションの最初のステップは、Milvus Liteに接続してクライアントを起動することです。<code translate="no">MilvusClient</code> モジュールをインポートし、お使いのMilvus Liteベクトルデータベースに接続するMilvus Liteクライアントを初期化するだけです。次元サイズは埋め込みモデルのサイズに基づきます。例えば、Sentence Transformerモデル（<code translate="no">all-MiniLM-L6-v2</code> ）は384次元のベクトルを生成します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 COLLECTION_NAME = <span class="hljs-string">&quot;Bento_Milvus_RAG&quot;</span>  <span class="hljs-comment"># random name for your collection</span>
@@ -187,19 +188,14 @@ DIMENSION = <span class="hljs-number">384</span>
 milvus_client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p><code translate="no">MilvusClient</code> の引数については、次のとおりです：</p>
+<p><code translate="no">MilvusClient</code> の引数については：</p>
 <ul>
-<li><code translate="no">uri</code> の引数をローカルファイル、例えば<code translate="no">./milvus.db</code> に設定するのが最も便利な方法です。</li>
-<li>データ規模が大きい場合は、<a href="https://milvus.io/docs/quickstart.md">dockerやkubernetes</a>上に、よりパフォーマンスの高いMilvusサーバを構築することができます。このセットアップでは、サーバの uri、例えば<code translate="no">http://localhost:19530</code> を<code translate="no">uri</code> として使用してください。</li>
-<li>Milvusのフルマネージドクラウドサービスである<a href="https://zilliz.com/cloud">Zilliz Cloudを</a>利用する場合は、Zilliz Cloudの<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">Public EndpointとApi keyに</a>対応する<code translate="no">uri</code> と<code translate="no">token</code> を調整してください。</li>
+<li><code translate="no">uri</code> をローカルファイル（例：<code translate="no">./milvus.db</code> ）として設定するのが最も便利な方法です。これにより、<a href="https://milvus.io/docs/milvus_lite.md">Milvus Liteが</a>自動的にこのファイル内のすべてのデータを保存します。</li>
+<li>大規模なデータがある場合は、<a href="https://milvus.io/docs/quickstart.md">Docker や Kubernetes</a> 上でより高性能な Milvus サーバーを構築できます。この設定では、<code translate="no">uri</code> の代わりにサーバーの URI（例:<code translate="no">http://localhost:19530</code> ）を使用してください。</li>
+<li>Milvus向けのフルマネージドクラウドサービス<a href="https://zilliz.com/cloud">であるZilliz Cloud</a>をご利用になる場合は、Zilliz Cloudの「<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">パブリックエンドポイント」および「APIキー」</a>に対応する<code translate="no">uri</code> と<code translate="no">token</code> を調整してください。</li>
 </ul>
 </div>
-<p>または、古いconnection.connect APIを使用してください(推奨しません)：</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections
-
-connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
-<button class="copy-code-btn"></button></code></pre>
-<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">Milvus Liteコレクションの作成<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
+<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">Milvus Lite コレクションの作成<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -214,8 +210,8 @@ connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</sp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Liteを使ってコレクションを作成するには、スキーマの定義とインデックスの定義の2つのステップがあります。このセクションでは、1つのモジュールが必要です：DataTypeはフィールドにどのようなデータタイプが入るかを示します。create_schema()：コレクションのスキーマを作成し、add_field()：コレクションのスキーマにフィールドを追加します。</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+    </button></h2><p>Milvus Lite を使用してコレクションを作成するには、2 つのステップがあります。まず、スキーマを定義し、次にインデックスを定義します。このセクションでは、1 つのモジュールが必要です。DataType は、フィールドにどのようなタイプのデータが含まれるかを指定します。 また、スキーマの作成とフィールドの追加には、2つの関数を使用する必要があります。create_schema()：コレクションのスキーマを作成します。add_field()：コレクションのスキーマにフィールドを追加します。</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
 <span class="hljs-comment"># Create schema</span>
 schema = MilvusClient.create_schema(
@@ -227,8 +223,8 @@ schema = MilvusClient.create_schema(
 schema.add_field(field_name=<span class="hljs-string">&quot;id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;embedding&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=DIMENSION)
 <button class="copy-code-btn"></button></code></pre>
-<p>スキーマを作成し、データ・フィールドをうまく定義できたので、次はインデックスを定義する必要があります。検索に関しては、"インデックス "はデータを検索するためにどのようにマッピングするかを定義します。このプロジェクトでは、デフォルトの<a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEXを</a>使用してインデックスを作成します。</p>
-<p>次に、先に指定した名前、スキーマ、インデックスでコレクションを作成します。最後に、前に処理したデータを挿入します。</p>
+<p>スキーマの作成とデータフィールドの定義が完了したので、次はインデックスを定義する必要があります。検索の観点から言えば、「インデックス」とは、データを検索用にどのようにマッピングするかを定義するものです。このプロジェクトでは、デフォルトの<a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a>を使用してデータにインデックスを付けます。</p>
+<p>次に、前述の名前、スキーマ、インデックスを使用してコレクションを作成します。最後に、事前に処理済みのデータを挿入します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># prepare index parameters</span>
 index_params = milvus_client.prepare_index_params()
 
@@ -249,7 +245,7 @@ milvus_client.create_collection(
 <span class="hljs-comment"># Outside the loop, now you upsert all the entries at once</span>
 milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Set-up-Your-LLM-for-RAG" class="common-anchor-header">RAG用にLLMをセットアップする<button data-href="#Set-up-Your-LLM-for-RAG" class="anchor-icon" translate="no">
+<h2 id="Set-up-Your-LLM-for-RAG" class="common-anchor-header">RAG 用の LLM をセットアップする<button data-href="#Set-up-Your-LLM-for-RAG" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -264,12 +260,12 @@ milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>RAG アプリをビルドするには、BentoCloud に LLM をデプロイする必要があります。最新の Llama3 LLM を使ってみましょう。LLM が稼働したら、このモデルサービスのエンドポイントとトークンをコピーして、クライアントをセットアップするだけです。</p>
+    </button></h2><p>RAGアプリを構築するには、BentoCloud上にLLMをデプロイする必要があります。ここでは最新のLlama3 LLMを使用しましょう。稼働状態になったら、このモデルサービスのエンドポイントとトークンをコピーし、クライアントを設定します。</p>
 <pre><code translate="no" class="language-python">BENTO_LLM_END_POINT = <span class="hljs-string">&quot;BENTO_LLM_END_POINT&quot;</span>
 
 llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="LLM-Instructions" class="common-anchor-header">LLMの使い方<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
+<h2 id="LLM-Instructions" class="common-anchor-header">LLMの指示<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -284,7 +280,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>さて、プロンプト、コンテキスト、質問でLLM命令をセットアップします。以下は、LLMとして動作し、クライアントからの出力を文字列形式で返す関数です。</p>
+    </button></h2><p>次に、プロンプト、コンテキスト、および質問を用いてLLMの指示を設定します。以下は、LLMとして動作し、クライアントからの出力を文字列形式で返す関数です。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">dorag</span>(<span class="hljs-params">question: <span class="hljs-built_in">str</span>, context: <span class="hljs-built_in">str</span></span>):
 
     prompt = (
@@ -318,7 +314,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>質問をする準備ができました。この関数は単に質問を受け取り、背景情報から関連するコンテキストを生成するためにRAGを行います。そして、コンテキストと質問をdorag()に渡し、結果を取得します。</p>
+    </button></h2><p>これで質問をする準備が整いました。この関数は、質問を受け取り、RAGを実行して背景情報から関連するコンテキストを生成します。その後、コンテキストと質問をdorag()に渡して結果を取得します。</p>
 <pre><code translate="no" class="language-python">question = <span class="hljs-string">&quot;What state is Cambridge in?&quot;</span>
 
 
@@ -347,4 +343,4 @@ context = ask_a_question(question=question)
 <p>RAGの実装</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">print</span>(dorag(question=question, context=context))
 <button class="copy-code-btn"></button></code></pre>
-<p>ケンブリッジがどの州にあるかという質問例では、BentoMLから回答全体を表示することができます。しかし、時間をかけて解析すれば、より見栄えが良くなり、ケンブリッジがマサチューセッツ州にあることを教えてくれるはずです。</p>
+<p>「ケンブリッジはどの州にあるか」という例の質問については、BentoMLからの応答全体を出力することもできます。しかし、時間をかけて解析してみると、より見やすくなり、ケンブリッジがマサチューセッツ州にあることがわかるはずです。</p>

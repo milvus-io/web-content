@@ -173,9 +173,9 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>一旦 Milvus Operator Pod 开始运行，即可按以下步骤部署 Milvus 集群。</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>上述命令将部署一个 Milvus 集群，该集群使用<strong>Woodpecker</strong>作为消息队列（推荐用于 v3.0.7 版本），并包含所有新的架构组件，包括流式处理节点。</p>
+<p>上述命令将部署一个 Milvus 集群，该集群使用<strong>Woodpecker</strong>作为消息队列（推荐用于 v3.0.7），并包含所有新的架构组件，包括流式处理节点。</p>
 <p><strong>此部署中的架构亮点：</strong></p>
 <ul>
 <li><strong>消息队列</strong>：<a href="/docs/zh/woodpecker.md">使用 Woodpecker</a>（可减少基础设施维护工作）</li>
@@ -185,9 +185,9 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <p>若需自定义这些设置，建议您使用<a href="https://milvus.io/tools/sizing">Milvus 容量规划工具，</a>根据实际数据规模调整配置，然后下载相应的 YAML 文件。有关配置参数的更多信息，请参阅《<a href="https://milvus.io/docs/system_configuration.md">Milvus 系统配置检查清单</a>》。</p>
 <div class="alert note">
 <ul>
-<li>版本名称仅应包含字母、数字和连字符。版本名称中不允许使用点号。</li>
-<li>若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.7</code> ），请下载<code translate="no">milvus_cluster_woodpecker.yaml</code> ，并在运行<code translate="no">kubectl apply</code> 之前将<code translate="no">spec.components.image</code> 设置为<code translate="no">milvusdb/milvus:v3.0.7</code> 。</li>
-<li>您还可以以独立模式部署 Milvus 实例，此时其所有组件都包含在一个 Pod 中。要这样做，请将上述命令中的配置文件 URL 更改为<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
+<li>版本名称仅应包含字母、数字和连字符。版本名称中不允许出现点号。</li>
+<li><code translate="no">kubectl create -f</code> 可避免无意中对现有<code translate="no">my-release</code> 集群进行滚动升级（若名称冲突，将返回<code translate="no">AlreadyExists</code> ）。若要部署特定的Milvus版本（例如<code translate="no">v3.0.7</code> ），请下载<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> ，并在运行<code translate="no">kubectl create -f</code> 之前将<code translate="no">spec.components.image</code> 设置为<code translate="no">milvusdb/milvus:v3.0.7</code> 。</li>
+<li>您还可以以独立模式部署 Milvus 实例，此时其所有组件都包含在一个 Pod 中。要实现这一点，请将上述命令中的配置文件 URL 更改为<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
 <h3 id="2-Check-Milvus-cluster-status" class="common-anchor-header">2. 检查 Milvus 集群状态<button data-href="#2-Check-Milvus-cluster-status" class="anchor-icon" translate="no">
@@ -307,7 +307,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
   -p <span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;components&quot;:{&quot;disableMetric&quot;:false}}}&#x27;</span> \
   --dry-run=client -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>有关适用的配置项，请参阅<a href="/docs/zh/system_configuration.md">“系统配置”</a>。</p></li>
+<p>有关适用的配置项，请参阅《<a href="/docs/zh/system_configuration.md">系统配置》</a>。</p></li>
 <li><p>更新配置。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl patch milvus my-release --<span class="hljs-built_in">type</span>=<span class="hljs-string">&#x27;merge&#x27;</span>\
   -p <span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;components&quot;:{&quot;disableMetric&quot;:false}}}&#x27;</span></span> 
@@ -329,7 +329,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
         ></path>
       </svg>
     </button></h2><p>Milvus 随附了一个名为 Milvus WebUI 的内置 GUI 工具，您可以通过浏览器访问该工具。Milvus WebUI 通过简单直观的界面增强了系统可观察性。您可以使用 Milvus WebUI 观察 Milvus 组件和依赖项的统计数据与指标，查看数据库和 Collection 详情，并列出详细的 Milvus 配置。 有关 Milvus WebUI 的详细信息，请参阅<a href="/docs/zh/milvus-webui.md">Milvus WebUI</a></p>
-<p>要启用对 Milvus WebUI 的访问，您需要将代理 Pod 进行端口转发至本地端口。</p>
+<p>要启用对 Milvus WebUI 的访问，您需要将代理 Pod 的端口转发到本地端口。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091
 <button class="copy-code-btn"></button></code></pre>
@@ -444,6 +444,6 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li><p>探索<a href="/docs/zh/milvus-webui.md">Milvus WebUI，</a>这是一个用于 Milvus 可观测性和管理的直观 Web 界面。</p></li>
 <li><p>探索<a href="/docs/zh/milvus_backup_overview.md">Milvus Backup</a>，一款用于 Milvus 数据备份的开源工具。</p></li>
 <li><p>了解<a href="/docs/zh/birdwatcher_overview.md">Birdwatcher</a>——一款用于调试 Milvus 并进行动态配置更新的开源工具。</p></li>
-<li><p>了解<a href="https://github.com/zilliztech/attu">Attu</a>——一款用于直观管理 Milvus 的开源图形界面工具。</p></li>
+<li><p>了解<a href="https://github.com/zilliztech/attu">Attu</a>——一款用于直观管理 Milvus 的开源图形用户界面工具。</p></li>
 <li><p><a href="/docs/zh/monitor.md">使用 Prometheus 监控 Milvus</a>。</p></li>
 </ul>

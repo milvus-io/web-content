@@ -1,12 +1,12 @@
 ---
 id: with-iterators.md
-title: 검색 반복자
+title: 검색 이터레이터
 summary: >-
-  ANN 검색에는 단일 쿼리에서 검색할 수 있는 엔티티 수에 상한선이 있으며, 단순히 기본 ANN 검색만으로는 대규모 검색 요구 사항을
-  충족하지 못할 수 있습니다. topK가 16,384를 초과하는 ANN 검색 요청의 경우, SearchIterator 사용을 고려하는 것이
-  좋습니다. 이 섹션에서는 SearchIterator 사용 방법과 관련 고려 사항을 소개합니다.
+  ANN 검색은 단일 쿼리에서 검색할 수 있는 엔티티 수에 상한선이 있으며, 단순히 기본 ANN 검색만으로는 대규모 검색 요구 사항을 충족하지
+  못할 수 있습니다. topK가 16,384를 초과하는 ANN 검색 요청의 경우, SearchIterator 사용을 고려하는 것이 좋습니다.
+  이 섹션에서는 SearchIterator 사용 방법과 관련 고려 사항을 소개합니다.
 ---
-<h1 id="Search-Iterator" class="common-anchor-header">검색 반복자<button data-href="#Search-Iterator" class="anchor-icon" translate="no">
+<h1 id="Search-Iterator" class="common-anchor-header">검색 이터레이터<button data-href="#Search-Iterator" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -70,9 +70,9 @@ summary: >-
  <a href="#bash">   cURL</a>
  <a href="#cpp">   C++</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections, Collection
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 )
@@ -81,12 +81,11 @@ connections.connect(
 query_vectors = [
     [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]]
 
-collection = Collection(<span class="hljs-string">&quot;iterator_collection&quot;</span>)
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name=<span class="hljs-string">&quot;iterator_collection&quot;</span>,
     data=query_vectors,
     anns_field=<span class="hljs-string">&quot;vector&quot;</span>,
-    param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
+    search_params={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
 <span class="highlighted-wrapper-line">    batch_size=<span class="hljs-number">50</span>,</span>
     output_fields=[<span class="hljs-string">&quot;color&quot;</span>],
 <span class="highlighted-wrapper-line">    limit=<span class="hljs-number">20000</span></span>

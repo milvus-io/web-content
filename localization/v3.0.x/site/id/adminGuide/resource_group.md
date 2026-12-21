@@ -37,7 +37,7 @@ title: Mengelola Grup Sumber Daya
       </svg>
     </button></h2><p>Sebuah grup sumber daya dapat menampung beberapa atau seluruh node kueri dalam sebuah kluster Milvus. Anda dapat menentukan sendiri bagaimana ingin mengalokasikan node kueri di antara kelompok sumber daya berdasarkan apa yang paling sesuai bagi Anda. Misalnya, dalam skenario multi-koleksi, Anda dapat mengalokasikan jumlah node kueri yang sesuai ke setiap kelompok sumber daya dan memuat koleksi ke dalam kelompok sumber daya yang berbeda, sehingga operasi di dalam setiap koleksi secara fisik terpisah dari operasi di koleksi lainnya.</p>
 <p>Perhatikan bahwa sebuah instance Milvus mempertahankan grup sumber daya default untuk menampung semua node kueri saat startup dan menamainya <strong>__default_resource_group</strong>.</p>
-<p>Mulai versi 2.4.1, Milvus menyediakan API grup sumber daya deklaratif, sedangkan API grup sumber daya lama telah dihentikan penggunaannya. API deklaratif baru ini memungkinkan pengguna mencapai idempotensi, sehingga pengembangan sekunder di lingkungan cloud-native menjadi lebih mudah.</p>
+<p>Mulai versi 2.4.1, Milvus menyediakan API grup sumber daya deklaratif, sementara API grup sumber daya lama telah dihentikan penggunaannya. API deklaratif baru ini memungkinkan pengguna mencapai idempotensi, sehingga pengembangan sekunder di lingkungan cloud-native menjadi lebih mudah.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">Konsep kelompok sumber daya<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -66,7 +66,7 @@ title: Mengelola Grup Sumber Daya
 <li>Atribut ` <strong>limits</strong> ` menentukan batas maksimum untuk grup sumber daya.</li>
 <li>Atribut ` <strong>transfer_from</strong> ` dan <strong>`transfer_to`</strong> masing-masing menjelaskan dari kelompok sumber daya mana kelompok sumber daya sebaiknya memperoleh sumber daya dan ke kelompok sumber daya mana sumber daya tersebut harus ditransfer.</li>
 </ul>
-<p>Setelah konfigurasi suatu kelompok sumber daya berubah, Milvus akan menyesuaikan sumber daya Query Node saat ini semaksimal mungkin sesuai dengan konfigurasi baru, memastikan bahwa semua kelompok sumber daya pada akhirnya memenuhi kondisi berikut:</p>
+<p>Setelah konfigurasi suatu kelompok sumber daya berubah, Milvus akan menyesuaikan sumber daya Query Node saat ini sebanyak mungkin sesuai dengan konfigurasi baru, memastikan bahwa semua kelompok sumber daya pada akhirnya memenuhi kondisi berikut:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>Kecuali dalam kasus-kasus berikut:</p>
 <ul>
@@ -90,9 +90,9 @@ title: Mengelola Grup Sumber Daya
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Menetapkan ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` melalui <a href="/docs/id/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">grup penyebaran</a> Helm memerlukan Milvus Helm Chart versi <code translate="no">5.0.36</code> atau yang lebih baru. Rilis chart sebelumnya secara diam-diam mengabaikan bidang ` <code translate="no">groups</code> `. Pada pengaturan Kubernetes lainnya, tetapkan variabel lingkungan secara langsung di spesifikasi pod.</p>
+<p>Menetapkan ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` melalui <a href="/docs/id/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">grup penyebaran</a> Helm memerlukan Milvus Helm Chart versi <code translate="no">5.0.36</code> atau yang lebih baru. Rilis chart sebelumnya secara diam-diam mengabaikan bidang ` <code translate="no">groups</code> `. Pada konfigurasi Kubernetes lainnya, tetapkan variabel lingkungan secara langsung di spesifikasi pod.</p>
 </div>
-<p>Dalam penyebaran Kubernetes, cara yang disarankan untuk menjaga stabilitas penempatan QueryNode dan StreamingNode adalah dengan menetapkan label grup sumber daya statis melalui variabel lingkungan. Tetapkan ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` pada pod, dan Milvus akan mendaftarkan sesi node tersebut dengan label server ` <code translate="no">RESOURCE_GROUP</code> `.</p>
+<p>Dalam deployment Kubernetes, cara yang direkomendasikan untuk menjaga stabilitas penempatan QueryNode dan StreamingNode adalah dengan menetapkan label grup sumber daya statis melalui variabel lingkungan. Tetapkan ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` pada pod, dan Milvus akan mendaftarkan sesi node tersebut dengan label server ` <code translate="no">RESOURCE_GROUP</code> `.</p>
 <p>Untuk QueryNodes, Milvus menggunakan label server ini sebagai grup sumber daya node. Jika grup sumber daya yang disebutkan tidak ada saat QueryNode yang diberi label bergabung dengan kluster, Milvus akan membuatnya secara otomatis dengan <code translate="no">requests.nodeNum</code> diatur ke <code translate="no">0</code> dan nilai <code translate="no">limits.nodeNum</code> yang tinggi. Anda masih dapat menggunakan API grup sumber daya deklaratif untuk menyesuaikan konfigurasi grup sumber daya nanti.</p>
 <p>Untuk StreamingNodes, label yang sama mengidentifikasi grup sumber daya StreamingNode. Hal ini digunakan untuk isolasi grup sumber daya terkait streaming, termasuk ` <code translate="no">streaming.primaryResourceGroup</code> ` dan ` <code translate="no">streaming.strictResourceGroupIsolation.enabled</code>`.</p>
 <p>Model ini lebih disukai untuk penerapan cloud-native dan multi-AZ karena keanggotaan grup sumber daya mengikuti identitas pod dan aturan penjadwalan. Misalnya, jika semua pod dalam Deployment khusus AZ membawa variabel lingkungan grup sumber daya yang sama, pod pengganti akan bergabung kembali ke grup sumber daya Milvus yang sama tanpa memerlukan operasi pemindahan node secara manual.</p>
@@ -245,9 +245,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Muat koleksi dan partisi ke dalam grup sumber daya.</p>
 <p>Setelah ada node kueri di grup sumber daya, Anda dapat memuat koleksi ke grup sumber daya ini. Cuplikan kode berikut mengasumsikan bahwa koleksi bernama <code translate="no">demo</code> sudah ada.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -255,7 +253,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Selain itu, Anda dapat memuat partisi ke dalam grup sumber daya dan membagi replikanya ke beberapa grup sumber daya. Berikut ini mengasumsikan bahwa koleksi bernama <code translate="no">Books</code> sudah ada dan memiliki partisi bernama <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -282,7 +280,7 @@ num_replicas = <span class="hljs-number">1</span>
 <span class="hljs-comment"># Succeeded in moving 1 replica(s) of c from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Hapus grup sumber daya.</p>
-<p>Anda dapat menghapus grup sumber daya yang tidak memiliki node kueri (<code translate="no">limits.node_num = 0</code>) kapan saja. Dalam panduan ini, grup sumber daya <code translate="no">rg</code> saat ini memiliki satu node kueri. Anda perlu mengubah konfigurasi <code translate="no">limits.node_num</code> grup sumber daya tersebut menjadi nol terlebih dahulu.</p>
+<p>Anda dapat menghapus grup sumber daya yang tidak memiliki node kueri (<code translate="no">limits.node_num = 0</code>) kapan saja. Dalam panduan ini, grup sumber daya <code translate="no">rg</code> saat ini memiliki satu node kueri. Anda perlu mengubah konfigurasi <code translate="no">limits.node_num</code> grup sumber daya menjadi nol terlebih dahulu.</p>
 <pre><code translate="no" class="language-python">resource_group = <span class="hljs-string">&quot;rg
 try:
     milvus_client.update_resource_groups({
@@ -316,7 +314,7 @@ except Exception:
     </button></h2><p>Saat ini, Milvus tidak dapat melakukan penskalaan masuk dan keluar secara mandiri di lingkungan cloud-native. Namun, dengan menggunakan <strong>API Kelompok Sumber Daya Deklaratif</strong> bersama dengan orkestrasi kontainer, Milvus dapat dengan mudah mencapai isolasi dan pengelolaan sumber daya untuk QueryNodes.
 Berikut adalah praktik terbaik untuk mengelola QueryNodes di lingkungan cloud:</p>
 <ol>
-<li><p>Secara default, Milvus membuat <strong>__default_resource_group</strong>. Grup sumber daya ini tidak dapat dihapus dan juga berfungsi sebagai grup sumber daya pemuatan default untuk semua koleksi, serta QueryNodes redundan selalu ditugaskan ke dalamnya. Oleh karena itu, kita dapat membuat grup sumber daya "pending" untuk menampung sumber daya QueryNode yang tidak terpakai, sehingga mencegah sumber daya QueryNode tersebut diduduki oleh grup <strong> sumber daya __default_resource_group</strong>.</p>
+<li><p>Secara default, Milvus membuat <strong>__default_resource_group</strong>. Grup sumber daya ini tidak dapat dihapus dan juga berfungsi sebagai grup sumber daya pemuatan default untuk semua koleksi, serta QueryNodes redundan selalu ditugaskan ke dalamnya. Oleh karena itu, kita dapat membuat grup sumber daya "pending" untuk menampung sumber daya QueryNode yang tidak terpakai, sehingga mencegah sumber daya QueryNode tersebut ditempati oleh grup <strong> sumber daya __default_resource_group</strong>.</p>
 <p>Selain itu, jika kita menerapkan batasan <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> secara ketat, kita dapat mengontrol penugasan QueryNodes di dalam kluster dengan tepat. Mari kita asumsikan saat ini hanya ada satu QueryNode di dalam kluster dan kita inisialisasi kluster tersebut.
 Berikut adalah contoh konfigurasi:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -354,7 +352,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>Dengan menggunakan kode contoh di atas, kita membuat grup sumber daya bernama <strong>__pending_nodes</strong> untuk menampung QueryNodes tambahan. Kita juga membuat dua Grup Sumber Daya khusus pengguna bernama <strong>rg1</strong> dan <strong>rg2</strong>. Selain itu, kita memastikan bahwa grup sumber daya lainnya memprioritaskan pemulihan QueryNodes yang hilang atau berlebih dari <strong>__pending_nodes</strong>.</p></li>
+<p>Dengan menggunakan kode contoh di atas, kita membuat grup sumber daya bernama <strong>__pending_nodes</strong> untuk menampung QueryNode tambahan. Kita juga membuat dua Grup Sumber Daya khusus pengguna bernama <strong>rg1</strong> dan <strong>rg2</strong>. Selain itu, kita memastikan bahwa grup sumber daya lainnya memprioritaskan pemulihan QueryNode yang hilang atau berlebih dari <strong>__pending_nodes</strong>.</p></li>
 <li><p>Penskalaan kluster</p>
 <p>Dengan asumsi kita memiliki fungsi penskalaan berikut:</p>
 <pre><code translate="no" class="language-python">

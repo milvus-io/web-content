@@ -1,7 +1,7 @@
 ---
 id: single-vector-search.md
 title: Basic Vector Search
-summary: 在 Milvus 中使用查詢向量、輸出欄位、篩選條件、範圍和迭代器，執行基本的 ANN 搜尋。
+summary: 在 Milvus 中使用查詢向量、輸出欄位、篩選條件、範圍和迭代器執行基本的 ANN 搜尋。
 ---
 <h1 id="Basic-Vector-Search" class="common-anchor-header">Basic Vector Search<button data-href="#Basic-Vector-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -162,8 +162,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

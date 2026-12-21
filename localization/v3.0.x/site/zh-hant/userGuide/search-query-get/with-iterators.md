@@ -38,7 +38,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Search 請求會傳回搜尋結果，而 SearchIterator 則會傳回一個迭代器。您可以呼叫此迭代器的<strong>next()</strong>方法來取得搜尋結果。</p>
-<p>具體而言，您可以透過以下方式使用 SearchIterator：</p>
+<p>具體而言，您可以按照以下方式使用 SearchIterator：</p>
 <ol>
 <li><p>建立一個 SearchIterator，並設定<strong>每次搜尋請求要回傳的實體數量</strong>以及<strong>總共要回傳的實體數量</strong>。</p></li>
 <li><p>在迴圈中呼叫 SearchIterator 的<strong>next()</strong>方法，以分頁方式取得搜尋結果。</p></li>
@@ -70,9 +70,9 @@ summary: >-
  <a href="#bash">   cURL</a>
  <a href="#cpp">   C++</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections, Collection
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 )
@@ -81,12 +81,11 @@ connections.connect(
 query_vectors = [
     [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]]
 
-collection = Collection(<span class="hljs-string">&quot;iterator_collection&quot;</span>)
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name=<span class="hljs-string">&quot;iterator_collection&quot;</span>,
     data=query_vectors,
     anns_field=<span class="hljs-string">&quot;vector&quot;</span>,
-    param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
+    search_params={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
 <span class="highlighted-wrapper-line">    batch_size=<span class="hljs-number">50</span>,</span>
     output_fields=[<span class="hljs-string">&quot;color&quot;</span>],
 <span class="highlighted-wrapper-line">    limit=<span class="hljs-number">20000</span></span>
@@ -433,4 +432,4 @@ offset=0
     }
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>在上述程式碼範例中，您建立了一個無限迴圈，並在迴圈內呼叫<strong>next()</strong>方法，將搜尋結果儲存至變數中；當<strong>next()</strong>返回空值時，則關閉迭代器。</p>
+<p>在上述程式碼範例中，您建立了一個無限迴圈，並在迴圈內呼叫<strong>next()</strong>方法，將搜尋結果儲存至變數中，當<strong>next()</strong>返回空值時則關閉迭代器。</p>

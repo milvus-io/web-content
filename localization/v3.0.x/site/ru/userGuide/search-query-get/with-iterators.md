@@ -3,12 +3,12 @@ id: with-iterators.md
 title: Итератор поиска
 summary: >-
   В ANN Search установлено максимальное ограничение на количество объектов,
-  которые могут быть найдены в рамках одного запроса, и простое использование
-  базового ANN Search может не удовлетворить требованиям крупномасштабного
-  поиска. Для запросов ANN Search, в которых значение topK превышает 16 384,
-  рекомендуется рассмотреть возможность использования SearchIterator. В этом
-  разделе будет описано, как использовать SearchIterator, а также приведены
-  соответствующие рекомендации.
+  которые могут быть найдены за один запрос, и простое использование базового
+  ANN Search может не удовлетворить требованиям крупномасштабного поиска. Для
+  запросов ANN Search, в которых значение topK превышает 16 384, рекомендуется
+  рассмотреть возможность использования SearchIterator. В этом разделе будет
+  описано, как использовать SearchIterator, а также приведены соответствующие
+  рекомендации.
 ---
 <h1 id="Search-Iterator" class="common-anchor-header">Итератор поиска<button data-href="#Search-Iterator" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -25,7 +25,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Поиск ANN имеет ограничение на максимальное количество объектов, которые могут быть найдены за один запрос, и простое использование базового поиска ANN может не удовлетворить требованиям крупномасштабного поиска. Для запросов поиска ANN, в которых значение topK превышает 16 384, рекомендуется рассмотреть возможность использования SearchIterator. В этом разделе рассказывается о том, как использовать SearchIterator, а также о связанных с этим аспектах.</p>
+    </button></h1><p>Поиск ANN имеет ограничение на максимальное количество объектов, которые могут быть найдены за один запрос, и простое использование базового поиска ANN может не удовлетворить требованиям крупномасштабного поиска. Для запросов поиска ANN, в которых значение topK превышает 16 384, рекомендуется рассмотреть возможность использования SearchIterator. В этом разделе будет описано, как использовать SearchIterator, а также приведены соответствующие рекомендации.</p>
 <h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: >-
     </button></h2><p>Запрос Search возвращает результаты поиска, а SearchIterator — итератор. Для получения результатов поиска можно вызвать метод <strong>next()</strong> этого итератора.</p>
 <p>В частности, SearchIterator можно использовать следующим образом:</p>
 <ol>
-<li><p>Создайте SearchIterator и задайте <strong>количество сущностей, возвращаемых за один запрос поиска</strong>, а также <strong>общее количество сущностей, которые необходимо вернуть</strong>.</p></li>
+<li><p>Создайте SearchIterator и задайте <strong>количество сущностей, возвращаемых за один запрос</strong>, а также <strong>общее количество сущностей, которые необходимо вернуть</strong>.</p></li>
 <li><p>Вызовите метод <strong>next()</strong> SearchIterator в цикле, чтобы получить результаты поиска по страницам.</p></li>
 <li><p>Вызовите метод <strong>close()</strong> итератора, чтобы завершить цикл, если метод <strong>next()</strong> возвращает пустой результат.</p></li>
 </ol>
@@ -74,9 +74,9 @@ summary: >-
  <a href="#bash">   cURL</a>
  <a href="#cpp">   C++</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections, Collection
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 )
@@ -85,12 +85,11 @@ connections.connect(
 query_vectors = [
     [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]]
 
-collection = Collection(<span class="hljs-string">&quot;iterator_collection&quot;</span>)
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name=<span class="hljs-string">&quot;iterator_collection&quot;</span>,
     data=query_vectors,
     anns_field=<span class="hljs-string">&quot;vector&quot;</span>,
-    param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
+    search_params={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
 <span class="highlighted-wrapper-line">    batch_size=<span class="hljs-number">50</span>,</span>
     output_fields=[<span class="hljs-string">&quot;color&quot;</span>],
 <span class="highlighted-wrapper-line">    limit=<span class="hljs-number">20000</span></span>

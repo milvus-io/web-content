@@ -1,14 +1,12 @@
 ---
 id: contextual_retrieval_with_milvus.md
 summary: >-
-  上下文檢索（Contextal Retrieval）是 Anthropic
-  提出的一種先進檢索方法，用以解決目前的檢索增強世代（Retrieval-Augmented
-  Generation，RAG）解決方案中出現的文塊語意隔離（semantic isolation of chunks）問題。在目前實用的 RAG
-  范例中，文件會被分割成幾個區塊，並使用向量資料庫來搜尋查詢，擷取最相關的區塊。之後，LLM
-  會使用這些擷取的分塊來回應查詢。然而，這種分塊過程可能會導致上下文資訊的遺失，使得擷取器難以判斷相關性。
-title: 使用 Milvus 進行上下文檢索
+  「語境檢索」（Contextal Retrieval）是由 Anthropic
+  提出的一種先進檢索方法，旨在解決當前「檢索增強生成」（RAG）解決方案中出現的片段語義孤立問題。 在當前的實務 RAG
+  範式中，文件會被分割成多個片段，並透過向量資料庫搜尋查詢內容，以檢索出最相關的片段。隨後，大型語言模型（LLM）會利用這些檢索到的片段來回應查詢。然而，這種片段化過程可能會導致語境資訊的流失，使得檢索器難以判斷相關性。
+title: 使用 Milvus 進行語境檢索
 ---
-<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">使用 Milvus 進行上下文檢索<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
+<h1 id="Contextual-Retrieval-with-Milvus" class="common-anchor-header">使用 Milvus 進行語境檢索<button data-href="#Contextual-Retrieval-with-Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -25,16 +23,19 @@ title: 使用 Milvus 進行上下文檢索
       </svg>
     </button></h1><p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_parent"><img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 <a href="https://github.com/milvus-io/bootcamp/blob/master/tutorials/quickstart/contextual_retrieval_with_milvus.ipynb" target="_blank"><img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/></a></p>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" />
-   </span> <span class="img-wrapper"> <span>image</span> </span><a href="https://www.anthropic.com/news/contextual-retrieval">Contextual Retrieval</a>是 Anthropic 提出的進階檢索方法，用以解決目前的 Retrieval-Augmented Generation (RAG) 解決方案中出現的語意分離問題 (semantic isolation of chunks)。在目前實用的 RAG 范例中，文件會被分割成幾個區塊，並使用向量資料庫來搜尋查詢，擷取最相關的區塊。之後，LLM 會使用這些擷取的分塊來回應查詢。然而，這個分塊過程可能會造成上下文資訊的遺失，使得擷取者難以判斷相關性。</p>
-<p>上下文檢索改善了傳統的檢索系統，在嵌入或編入索引之前，先將相關上下文加入每個文件分塊，以提高準確性並減少檢索錯誤。結合混合檢索和重排等技術，它可以增強檢索增強生成 (RAG) 系統，特別是針對大型知識庫。此外，如果搭配即時快取，它還能提供具成本效益的解決方案，大幅降低延遲時間和作業成本，每百萬個文件標記的上下文區塊成本約為 1.02 美元。這使其成為處理大型知識庫的可擴充且有效率的方法。Anthropic 的解決方案展現出兩項精闢之處：</p>
+   <img translate="no" src="https://raw.githubusercontent.com/milvus-io/bootcamp/refs/heads/master/pics/contextual_retrieval_with_milvus.png" alt="image" class="doc-image" id="image" /> 
+   <span>圖片</span>
+  
+
+ </span><a href="https://www.anthropic.com/news/contextual-retrieval">情境檢索（Contextual Retrieval</a>）是由 Anthropic 提出的一種先進檢索方法，旨在解決當前「檢索增強生成」（RAG）解決方案中出現的片段語義孤立問題。 在當前的實務 RAG 範式中，文件會被分割成多個片段，並透過向量資料庫搜尋查詢內容，以檢索出最相關的片段。隨後，大型語言模型（LLM）會利用這些檢索到的片段來回應查詢。然而，這種片段化過程可能會導致語境資訊的流失，使得檢索系統難以判斷相關性。</p>
+<p>「語境檢索」技術透過在嵌入或索引前為每個文件片段添加相關語境，來改進傳統檢索系統，從而提升準確性並減少檢索錯誤。結合混合檢索和重新排序等技術，它能增強檢索增強生成（RAG）系統的效能，特別是在大型知識庫中。 此外，當與提示緩存結合使用時，它還提供了一種具成本效益的解決方案，能顯著降低延遲和營運成本，其中帶有上下文的片段每百萬個文件標記的成本約為 1.02 美元。這使其成為處理大型知識庫的一種可擴展且高效的方法。Anthropic 的解決方案展現了兩個值得深思的方面：</p>
 <ul>
-<li><code translate="no">Document Enhancement</code>:查詢重寫（Query rewriting）是現代資訊檢索的重要技術，通常會使用輔助資訊來使查詢內容更豐富。同樣地，為了在 RAG 中達到更好的效能，在索引之前使用 LLM 對文件進行預處理（例如清理資料來源、補充遺失的資訊、總結等），可以大幅提高檢索到相關文件的機會。換句話說，這個預處理步驟有助於使文件在相關性方面更接近查詢。</li>
-<li><code translate="no">Low-Cost Processing by Caching Long Context</code>:使用 LLM 處理文件時，一個常見的顧慮是成本問題。KVCache 是一種流行的解決方案，它允許重覆使用相同前文的中間結果。雖然大多數主機 LLM 供應商會讓這項功能對使用者透明，但 Anthropic 卻讓使用者可以控制快取過程。當快取命中時，大部分的計算都可以被儲存（這在長上下文保持相同，但每個查詢的指令改變時很常見）。如需詳細資訊，請點<a href="https://www.anthropic.com/news/prompt-caching">選此</a>處。</li>
+<li><code translate="no">Document Enhancement</code>：查詢重寫是現代資訊檢索中的一項關鍵技術，通常利用輔助資訊使查詢更具資訊性。 同樣地，為了在 RAG 中取得更佳表現，在建立索引前透過大型語言模型（LLM）對文件進行預處理（例如：清理資料來源、補充遺漏資訊、摘要等），可顯著提高檢索相關文件的機率。換言之，此預處理步驟有助於使文件在相關性方面更貼近查詢內容。</li>
+<li><code translate="no">Low-Cost Processing by Caching Long Context</code>：使用大型語言模型處理文件時，成本往往是常見的顧慮。KVCache 是一種廣受歡迎的解決方案，它允許在相同的前置上下文中重複使用中間結果。雖然大多數託管型大型語言模型供應商會讓此功能對使用者透明化，但 Anthropic 則賦予使用者對快取過程的控制權。 當發生快取命中時，可節省大部分運算資源（當長上下文保持不變，但每個查詢的指令有所變更時，此情況很常見）。如需更多詳細資訊，請點擊<a href="https://www.anthropic.com/news/prompt-caching">此處</a>。</li>
 </ul>
-<p>在本筆記簿中，我們將示範如何使用 Milvus 與 LLM 執行上下文檢索，結合密集-稀疏混合檢索與 reranker 來建立一個逐步強大的檢索系統。資料和實驗設定都是以<a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">上下文檢索</a>為基礎。</p>
+<p>在本筆記本中，我們將示範如何使用 Milvus 搭配大型語言模型（LLM）進行語境檢索，並結合密集-稀疏混合檢索與重新排序器，打造出功能日益強大的檢索系統。資料與實驗設定皆基於<a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">語境檢索</a>。</p>
 <h2 id="Preparation" class="common-anchor-header">準備工作<button data-href="#Preparation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -50,7 +51,7 @@ title: 使用 Milvus 進行上下文檢索
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Install-Dependencies" class="common-anchor-header">安裝相依性<button data-href="#Install-Dependencies" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Install-Dependencies" class="common-anchor-header">安裝依賴項<button data-href="#Install-Dependencies" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -70,9 +71,9 @@ title: 使用 Milvus 進行上下文檢索
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install anthropic</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>如果您使用的是 Google Colab，為了啟用剛安裝的相依性，您可能需要<strong>重新啟動執行時</strong>（點選畫面上方的「Runtime」功能表，並從下拉式功能表中選擇「Restart session」）。</p>
+<p>若您使用 Google Colab，為啟用剛安裝的依賴項，可能需要<strong>重新啟動執行環境</strong>（點擊螢幕頂端的「Runtime」選單，並從下拉式選單中選擇「Restart session」）。</p>
 </div>
-<p>您需要 Cohere、Voyage 和 Anthropic 的 API 金鑰才能執行程式碼。</p>
+<p>您需要從 Cohere、Voyage 和 Anthropic 取得 API 金鑰才能執行此程式碼。</p>
 <h2 id="Download-Data" class="common-anchor-header">下載資料<button data-href="#Download-Data" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -88,11 +89,11 @@ title: 使用 Milvus 進行上下文檢索
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下指令將下載原始 Anthropic<a href="https://github.com/anthropics/anthropic-cookbook/blob/main/skills/contextual-embeddings/guide.ipynb">演示</a>中使用的範例資料。</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/codebase_chunks.json</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/anthropic-cookbook/refs/heads/main/skills/contextual-embeddings/data/evaluation_set.jsonl</span>
+    </button></h2><p>以下指令將下載 Anthropic 原始<a href="https://github.com/anthropics/claude-cookbooks/blob/main/capabilities/contextual-embeddings/guide.ipynb">示範</a>中使用的範例資料。</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/codebase_chunks.json</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/anthropics/claude-cookbooks/refs/heads/main/capabilities/contextual-embeddings/data/evaluation_set.jsonl</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Define-Retriever" class="common-anchor-header">定義 Retriever<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
+<h2 id="Define-Retriever" class="common-anchor-header">定義檢索器<button data-href="#Define-Retriever" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -107,7 +108,7 @@ title: 使用 Milvus 進行上下文檢索
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>這個類別的設計非常靈活，讓您可以根據需求選擇不同的擷取模式。透過在初始化方法中指定選項，您可以決定是否使用上下文擷取、混合搜尋（結合密集與稀疏的擷取方法），或是使用 reranker 來強化結果。</p>
+    </button></h2><p>此類別設計上極具彈性，讓您能根據需求在不同的檢索模式間進行選擇。透過在初始化方法中指定選項，您可以決定是否使用情境檢索、混合搜尋（結合密集與稀疏檢索方法），或是使用重新排序器來提升結果品質。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.model.dense <span class="hljs-keyword">import</span> VoyageEmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.hybrid <span class="hljs-keyword">import</span> BGEM3EmbeddingFunction
 <span class="hljs-keyword">from</span> pymilvus.model.reranker <span class="hljs-keyword">import</span> CohereRerankFunction
@@ -451,7 +452,7 @@ title: 使用 Milvus 進行上下文檢索
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total Score: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;average_score&#x27;</span>]}</span>&quot;</span>)
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Total queries: <span class="hljs-subst">{results[<span class="hljs-string">&#x27;total_queries&#x27;</span>]}</span>&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>現在您需要為接下來的實驗初始化這些模型。您可以使用 PyMilvus 模型庫輕鬆切換到其他模型。</p>
+<p>現在您需要為接下來的實驗初始化這些模型。您可以透過 PyMilvus 模型函式庫輕鬆切換至其他模型。</p>
 <pre><code translate="no" class="language-python">dense_ef = VoyageEmbeddingFunction(api_key=<span class="hljs-string">&quot;your-voyage-api-key&quot;</span>, model_name=<span class="hljs-string">&quot;voyage-2&quot;</span>)
 sparse_ef = BGEM3EmbeddingFunction()
 cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-cohere-api-key&quot;</span>)
@@ -462,7 +463,7 @@ cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-co
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(path, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
     dataset = json.load(f)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Experiment-I-Standard-Retrieval" class="common-anchor-header">實驗一：標準檢索<button data-href="#Experiment-I-Standard-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-I-Standard-Retrieval" class="common-anchor-header">實驗 I：標準檢索<button data-href="#Experiment-I-Standard-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -477,7 +478,7 @@ cohere_rf = CohereRerankFunction(api_key=<span class="hljs-string">&quot;your-co
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>標準擷取只使用密集內嵌來擷取相關的文件。在這個實驗中，我們會使用 Pass@5 來重現原始 repo 的結果。</p>
+    </button></h2><p>標準檢索僅使用密集嵌入來檢索相關文件。在此實驗中，我們將使用 Pass@5 來重現原始儲存庫中的結果。</p>
 <pre><code translate="no" class="language-python">standard_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;standard.db&quot;</span>, collection_name=<span class="hljs-string">&quot;standard&quot;</span>, dense_embedding_function=dense_ef
 )
@@ -504,7 +505,7 @@ Pass@5: 80.92%
 Total Score: 0.8091877880184332
 Total queries: 248
 </code></pre>
-<h2 id="Experiment-II-Hybrid-Retrieval" class="common-anchor-header">實驗二：混合式檢索<button data-href="#Experiment-II-Hybrid-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-II-Hybrid-Retrieval" class="common-anchor-header">實驗 II：混合檢索<button data-href="#Experiment-II-Hybrid-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -519,7 +520,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>既然我們使用 Voyage embedding 已經獲得了令人滿意的結果，我們將繼續使用 BGE-M3 模型進行混合檢索，該模型會產生強大的稀疏嵌入。密集檢索與稀疏檢索的結果將使用 Reciprocal Rank Fusion (RRF) 方法結合，產生混合結果。</p>
+    </button></h2><p>既然我們已透過 Voyage 嵌入獲得了令人鼓舞的結果，接下來將改用能產生強大稀疏嵌入的 BGE-M3 模型來進行混合檢索。我們將透過「互逆排名融合」（RRF）方法，將密集檢索與稀疏檢索的結果結合，以產生混合檢索結果。</p>
 <pre><code translate="no" class="language-python">hybrid_retriever = MilvusContextualRetriever(
     uri=<span class="hljs-string">&quot;hybrid.db&quot;</span>,
     collection_name=<span class="hljs-string">&quot;hybrid&quot;</span>,
@@ -550,7 +551,7 @@ Pass@5: 84.69%
 Total Score: 0.8469182027649771
 Total queries: 248
 </code></pre>
-<h2 id="Experiment-III-Contextual-Retrieval" class="common-anchor-header">實驗三：內容檢索<button data-href="#Experiment-III-Contextual-Retrieval" class="anchor-icon" translate="no">
+<h2 id="Experiment-III-Contextual-Retrieval" class="common-anchor-header">實驗 III：語境檢索<button data-href="#Experiment-III-Contextual-Retrieval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -565,7 +566,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>混合式檢索顯示出了改進，但是應用上下文檢索方法可以進一步增強檢索結果。為了達到這個目的，我們會使用 Anthropic 的語言模型，為每個 chunk 預先加入整個文件的上下文。</p>
+    </button></h2><p>混合檢索雖已展現改善，但透過應用語境檢索方法，結果還能進一步提升。為此，我們將使用 Anthropic 的語言模型，為每個片段預先附加整份文件的語境資訊。</p>
 <pre><code translate="no" class="language-python">anthropic_client = anthropic.Anthropic(
     api_key=<span class="hljs-string">&quot;your-anthropic-api-key&quot;</span>,
 )
@@ -603,7 +604,7 @@ Pass@5: 87.14%
 Total Score: 0.8713517665130568
 Total queries: 248 
 </code></pre>
-<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">實驗四：使用 Reranker 進行上下文檢索<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
+<h2 id="Experiment-IV-Contextual-Retrieval-with-Reranker" class="common-anchor-header">實驗 IV：結合重新排序器的語境檢索<button data-href="#Experiment-IV-Contextual-Retrieval-with-Reranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -618,7 +619,7 @@ Total queries: 248
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>加入 Cohere reranker 可以進一步改善結果。我們不需要另外初始化一個有 reranker 的新retriever，只要簡單地設定現有的 retriever 使用 reranker 就能提升效能。</p>
+    </button></h2><p>透過加入 Cohere 重新排序器，可進一步提升結果表現。無需另行初始化帶有重新排序器的全新檢索器，我們只需配置現有檢索器以使用該重新排序器，即可提升效能。</p>
 <pre><code translate="no" class="language-python">contextual_retriever.use_reranker = <span class="hljs-literal">True</span>
 contextual_retriever.rerank_function = cohere_rf
 <button class="copy-code-btn"></button></code></pre>
@@ -629,4 +630,4 @@ Pass@5: 90.91%
 Total Score: 0.9090821812596005
 Total queries: 248
 </code></pre>
-<p>我們已經展示了幾種改善擷取效能的方法。透過更多針對情境的臨時設計，情境擷取顯示出以低成本預先處理文件的巨大潛力，進而產生更好的 RAG 系統。</p>
+<p>我們已展示多種提升檢索效能的方法。透過針對特定情境進行更多量身訂製的設計，語境檢索展現出以低成本預處理文件的顯著潛力，從而打造出更優質的 RAG 系統。</p>

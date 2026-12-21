@@ -1,11 +1,11 @@
 ---
 id: llama_agents_metadata.md
 summary: >-
-  Dans ce carnet, nous allons explorer différentes idées : Stocker les données
-  dans Milvus, utiliser llama-index avec les modèles Mistral pour les requêtes
-  de données, créer des agents automatisés de recherche et de lecture de
-  données, et développer des agents pour le filtrage des métadonnées basé sur
-  les requêtes des utilisateurs.
+  Dans ce cahier, nous explorerons différentes idées : stocker des données dans
+  Milvus, utiliser llama-index avec des modèles Mistral pour effectuer des
+  requêtes sur les données, créer des agents automatisés de recherche et de
+  lecture de données, et développer des agents permettant de filtrer les
+  métadonnées en fonction des requêtes des utilisateurs.
 title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
 ---
 <h1 id="Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="common-anchor-header">Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents<button data-href="#Multi-agent-Systems-with-Mistral-AI-Milvus-and-Llama-agents" class="anchor-icon" translate="no">
@@ -23,7 +23,7 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><h2 id="Goal-of-this-Notebook" class="common-anchor-header">Objectif de ce carnet<button data-href="#Goal-of-this-Notebook" class="anchor-icon" translate="no">
+    </button></h1><h2 id="Goal-of-this-Notebook" class="common-anchor-header">Objectif de ce cahier<button data-href="#Goal-of-this-Notebook" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,13 +38,18 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans ce carnet, nous allons explorer différentes idées :</p>
+    </button></h2><p>Dans ce cahier, nous allons explorer différentes idées :</p>
 <ul>
-<li><p>1️⃣ Stocker des données dans Milvus : Apprendre à stocker des données dans Milvus, une base de données vectorielle efficace conçue pour les recherches de similarité à grande vitesse et les applications d'IA.</p></li>
-<li><p>2️⃣ Utiliser llama-index avec les modèles Mistral pour les requêtes de données : Découvrez comment utiliser llama-index en combinaison avec les modèles Mistral pour interroger les données stockées dans Milvus.</p></li>
-<li><p>3️⃣ Créer des agents automatisés de recherche et de lecture de données : Construire des agents capables de rechercher et de lire automatiquement des données en fonction des requêtes de l'utilisateur. Ces agents automatisés amélioreront l'expérience de l'utilisateur en fournissant des réponses rapides et précises, réduisant ainsi les efforts de recherche manuelle.</p></li>
-<li><p>4️⃣ Développer des agents pour le filtrage des métadonnées sur la base des requêtes des utilisateurs : mettre en œuvre des agents capables de générer automatiquement des filtres de métadonnées à partir des requêtes des utilisateurs, afin d'affiner et de contextualiser les résultats de la recherche, d'éviter les confusions et d'améliorer la précision des informations récupérées, même pour les requêtes complexes.</p></li>
-<li><p>A la fin de ce carnet, vous aurez une compréhension complète de l'utilisation de Milvus, llama-index avec llama-agents, et des modèles Mistral pour construire un système de recherche de données robuste et efficace.</p></li>
+<li><p>1️⃣ Stocker des données dans Milvus :
+Apprenez à stocker des données dans Milvus, une base de données vectorielle efficace conçue pour les recherches de similarité à grande vitesse et les applications d’IA.</p></li>
+<li><p>2️⃣ Utiliser llama-index avec les modèles Mistral pour les requêtes de données :
+Découvrez comment utiliser llama-index en combinaison avec les modèles Mistral pour interroger les données stockées dans Milvus.</p></li>
+<li><p>3️⃣ Créer des agents automatisés de recherche et de lecture de données :
+Développer des agents capables de rechercher et de lire automatiquement des données en fonction des requêtes des utilisateurs. Ces agents automatisés amélioreront l’expérience utilisateur en fournissant des réponses rapides et précises, réduisant ainsi l’effort de recherche manuelle.</p></li>
+<li><p>4️⃣ Développer des agents pour le filtrage des métadonnées en fonction des requêtes des utilisateurs :
+Mettez en œuvre des agents capables de générer automatiquement des filtres de métadonnées à partir des requêtes des utilisateurs, afin d’affiner et de contextualiser les résultats de recherche, d’éviter toute confusion et d’améliorer la précision des informations récupérées, même pour des requêtes complexes.</p></li>
+<li><p>🔍 Résumé
+À la fin de ce cahier, vous aurez acquis une compréhension approfondie de l’utilisation de Milvus, de llama-index avec llama-agents et des modèles Mistral pour créer un système de récupération de données robuste et efficace.</p></li>
 </ul>
 <h2 id="Milvus" class="common-anchor-header">Milvus<button data-href="#Milvus" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -61,18 +66,20 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus est une base de données vectorielle open-source qui alimente les applications d'intelligence artificielle avec des embeddings vectoriels et des recherches de similarité.</p>
-<p>Dans ce carnet, nous utilisons Milvus Lite, qui est la version allégée de Milvus.</p>
-<p>Avec Milvus Lite, vous pouvez commencer à construire une application d'IA avec la recherche de similarité vectorielle en quelques minutes ! Milvus Lite peut être exécuté dans les environnements suivants :</p>
+    </button></h2><p>Milvus est une base de données vectorielle open source qui alimente les applications d’IA grâce à des représentations vectorielles et à la recherche par similarité.</p>
+<p>Dans ce cahier, nous utilisons Milvus Lite, la version allégée de Milvus.</p>
+<p>Avec Milvus Lite, vous pouvez commencer à développer une application d’IA avec recherche par similarité vectorielle en quelques minutes seulement ! Milvus Lite fonctionne bien dans les environnements suivants :</p>
 <ul>
 <li>Jupyter Notebook / Google Colab</li>
 <li>Ordinateurs portables</li>
-<li>Périphériques Edge</li>
+<li>Appareils en périphérie</li>
 </ul>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ad459431-95ac-4cbd-a931-453d08d5fdef.png" alt="image.png" class="doc-image" id="image.png" />
-   </span> <span class="img-wrapper"> <span>image.png</span> </span></p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ad459431-95ac-4cbd-a931-453d08d5fdef.png" alt="image.png" class="doc-image" id="image.png" /> 
+   <span>image.png</span>
+  
+ </span></p>
 <h2 id="llama-agents" class="common-anchor-header">llama-agents<button data-href="#llama-agents" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -88,7 +95,7 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">llama-agents</code> permet d'exécuter des agents en tant que microservices. Il est ainsi possible de faire évoluer les services à la hausse ou à la baisse.</p>
+    </button></h2><p><code translate="no">llama-agents</code> permet d'exécuter des agents sous forme de microservices. Cela permet d'augmenter ou de réduire la capacité des services.</p>
 <h2 id="llama-index" class="common-anchor-header">llama-index<button data-href="#llama-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -104,17 +111,19 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>LlamaIndex est un cadre de données pour votre application LLM. Il fournit des outils tels que :</p>
+    </button></h2><p>LlamaIndex est un framework de données pour votre application LLM. Il fournit des outils tels que :</p>
 <ul>
-<li>Les connecteurs de données ingèrent vos données existantes à partir de leur source et de leur format natifs.</li>
-<li>Les index de données structurent vos données dans des représentations intermédiaires qui sont faciles et performantes pour les LLM.</li>
-<li>Les moteurs fournissent un accès en langage naturel à vos données.</li>
-<li>Les agents sont des travailleurs de la connaissance alimentés par des LLM et complétés par des outils, allant de simples fonctions d'aide à des intégrations d'API et plus encore.</li>
+<li>Des connecteurs de données qui extraient vos données existantes depuis leur source et leur format d'origine.</li>
+<li>Les index de données structurent vos données en représentations intermédiaires faciles à exploiter et performantes pour les LLM.</li>
+<li>Les moteurs offrent un accès en langage naturel à vos données.</li>
+<li>Les agents sont des travailleurs du savoir alimentés par des LLM et assistés par des outils, allant de simples fonctions d'aide à des intégrations d'API, et bien plus encore.</li>
 </ul>
-<p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/7bd73318-7929-4675-8998-c2e9ef091906.png" alt="image.png" class="doc-image" id="image.png" />
-   </span> <span class="img-wrapper"> <span>image.png</span> </span></p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/7bd73318-7929-4675-8998-c2e9ef091906.png" alt="image.png" class="doc-image" id="image.png" /> 
+   <span>image.png</span>
+  
+ </span></p>
 <h2 id="Mistral-AI" class="common-anchor-header">Mistral AI<button data-href="#Mistral-AI" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -130,8 +139,8 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mistral AI est un laboratoire de recherche qui construit des LLM et des Embeddings Models. Ils ont récemment publié de nouvelles versions de leurs modèles, Mistral Nemo et Mistral Large, qui se sont révélés particulièrement performants dans RAG et l'appel de fonctions. C'est pourquoi nous allons les utiliser dans ce carnet.</p>
-<h2 id="Install-Dependencies" class="common-anchor-header">Installer les dépendances<button data-href="#Install-Dependencies" class="anchor-icon" translate="no">
+    </button></h2><p>Mistral AI est un laboratoire de recherche qui développe des LLM et des modèles d’embeddings. Il a récemment publié de nouvelles versions de ses modèles, Mistral Nemo et Mistral Large, qui se sont révélés particulièrement performants en matière de RAG et d’appel de fonctions. C’est pourquoi nous allons les utiliser dans ce notebook</p>
+<h2 id="Install-Dependencies" class="common-anchor-header">Installation des dépendances<button data-href="#Install-Dependencies" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -158,7 +167,7 @@ title: 'Systèmes multi-agents avec Mistral AI, Milvus et Llama-agents'
 
 nest_asyncio.apply()
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Get-your-API-Key-for-Mistral" class="common-anchor-header">Obtenez votre clé API pour Mistral<button data-href="#Get-your-API-Key-for-Mistral" class="anchor-icon" translate="no">
+<h2 id="Get-your-API-Key-for-Mistral" class="common-anchor-header">Obtenir votre clé API pour Mistral<button data-href="#Get-your-API-Key-for-Mistral" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -173,7 +182,7 @@ nest_asyncio.apply()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Vous pouvez obtenir la clé API de Mistral à partir de la <a href="https://console.mistral.ai/api-keys/">console cloud de Mistral</a>.</p>
+    </button></h2><p>Vous pouvez obtenir la clé API Mistral depuis la <a href="https://console.mistral.ai/api-keys/">console cloud Mistral</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-string">&quot;&quot;&quot;
 load_dotenv reads key-value pairs from a .env file and can set them as environment variables.
 This is useful to avoid leaking your API key for example :D
@@ -202,10 +211,10 @@ load_dotenv()
         ></path>
       </svg>
     </button></h2><pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/10k/&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/uber_2021.pdf&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/lyft_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/lyft_2021.pdf&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/uber_2021.pdf&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/lyft_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/10k/lyft_2021.pdf&#x27;</span></span>
 <button class="copy-code-btn"></button></code></pre>
-<h1 id="Prepare-Embedding-Model" class="common-anchor-header">Préparer le modèle d'intégration<button data-href="#Prepare-Embedding-Model" class="anchor-icon" translate="no">
+<h1 id="Prepare-Embedding-Model" class="common-anchor-header">Préparation du modèle d’embedding<button data-href="#Prepare-Embedding-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -220,7 +229,7 @@ load_dotenv()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Nous définissons le modèle d'intégration qui sera utilisé dans ce carnet. Nous utilisons <code translate="no">mistral-embed</code>, c'est un modèle d'intégration développé par Mistral, il a été entraîné avec les Retrievals à l'esprit, ce qui en fait un très bon modèle pour notre système Agentic RAG. Pour plus de détails, veuillez vous référer à la page <a href="https://docs.mistral.ai/capabilities/embeddings/">Embedding</a> sur la documentation Mistral.</p>
+    </button></h1><p>Nous définissons le modèle d’encodage qui sera utilisé dans ce notebook. Nous utilisons <code translate="no">mistral-embed</code>, un modèle d’encodage développé par Mistral. Il a été entraîné en vue des opérations de recherche, ce qui en fait un excellent choix pour notre système RAG agentique. Pour plus de détails, veuillez vous reporter à la page <a href="https://docs.mistral.ai/capabilities/embeddings/">« Embedding »</a> de la documentation Mistral.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> Settings
 <span class="hljs-keyword">from</span> llama_index.embeddings.mistralai <span class="hljs-keyword">import</span> MistralAIEmbedding
 
@@ -244,7 +253,8 @@ Settings.embed_model = MistralAIEmbedding(model_name=<span class="hljs-string">&
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Llama Index utilise des LLM pour répondre aux invites et aux requêtes, et est responsable de l'écriture des réponses en langage naturel. Nous définissons Mistral Nemo comme le modèle par défaut. Nemo offre une large fenêtre contextuelle pouvant aller jusqu'à 128k tokens. Son raisonnement, sa connaissance du monde et sa précision de codage sont à la pointe de la technologie dans sa catégorie de taille.</p>
+    </button></h2><p>Llama Index utilise des LLM pour répondre aux invites et aux requêtes, et est chargé de rédiger des réponses en langage naturel.
+Nous définissons Mistral Nemo comme modèle par défaut. Nemo offre une large fenêtre de contexte pouvant atteindre 128 000 tokens. Son raisonnement, sa connaissance du monde et sa précision de codage sont à la pointe de la technologie dans sa catégorie de taille.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.llms.ollama <span class="hljs-keyword">import</span> Ollama
 
 Settings.llm = Ollama(<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
@@ -264,11 +274,11 @@ Settings.llm = Ollama(<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><a href="https://milvus.io/">Milvus</a> est une base de données vectorielle open-source populaire qui alimente les applications d'IA avec une recherche de similarité vectorielle hautement performante et évolutive.</p>
+    </button></h2><p><a href="https://milvus.io/">Milvus</a> est une base de données vectorielle open source très répandue qui alimente les applications d’IA grâce à une recherche de similarité vectorielle hautement performante et évolutive.</p>
 <ul>
-<li>Définir l'uri comme un fichier local, par exemple<code translate="no">./milvus.db</code>, est la méthode la plus pratique, car elle utilise automatiquement <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> pour stocker toutes les données dans ce fichier.</li>
-<li>Si vous disposez de données à grande échelle, par exemple plus d'un million de vecteurs, vous pouvez configurer un serveur Milvus plus performant sur <a href="https://milvus.io/docs/quickstart.md">Docker ou Kubernetes</a>. Dans cette configuration, veuillez utiliser l'uri du serveur, par exemple<code translate="no">http://localhost:19530</code>, comme uri.</li>
-<li>Si vous souhaitez utiliser <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, le service cloud entièrement géré pour Milvus, ajustez l'uri et le token, qui correspondent au <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">point final public et à la clé API</a> dans Zilliz Cloud.</li>
+<li>Définir l’URI comme un fichier local, par exemple<code translate="no">./milvus.db</code>, est la méthode la plus pratique, car cela utilise automatiquement <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> pour stocker toutes les données dans ce fichier.</li>
+<li>Si vous disposez d’un volume important de données, par exemple plus d’un million de vecteurs, vous pouvez configurer un serveur Milvus plus performant sur <a href="https://milvus.io/docs/quickstart.md">Docker ou Kubernetes</a>. Dans ce cas, veuillez utiliser l’URI du serveur, par exemple<code translate="no">http://localhost:19530</code>, comme URI.</li>
+<li>Si vous souhaitez utiliser <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, le service cloud entièrement géré pour Milvus, modifiez l’URI et le jeton, qui correspondent respectivement au <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">point de terminaison public et</a> à <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#cluster-details">la clé API</a> dans Zilliz Cloud.</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus <span class="hljs-keyword">import</span> MilvusVectorStore
 <span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> (
@@ -313,9 +323,9 @@ company_engine = index.as_query_engine(similarity_top_k=<span class="hljs-number
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L'une des étapes clés de la création d'un agent efficace consiste à définir les outils qu'il peut utiliser pour accomplir ses tâches. Ces outils sont essentiellement des fonctions ou des services auxquels l'agent peut faire appel pour récupérer des informations ou effectuer des actions.</p>
-<p>Ci-dessous, nous allons définir deux outils que notre agent peut utiliser pour demander des informations financières sur Lyft et Uber à partir de l'année 2021. Ces outils seront intégrés à notre agent, ce qui lui permettra de répondre à des requêtes en langage naturel avec des informations précises et pertinentes.</p>
-<p>Si vous regardez le graphique que nous avons en haut, voici ce qu'est un "service d'agent".</p>
+    </button></h2><p>L’une des étapes clés de la création d’un agent efficace consiste à définir les outils qu’il peut utiliser pour accomplir ses tâches. Ces outils sont essentiellement des fonctions ou des services auxquels l’agent peut faire appel pour récupérer des informations ou effectuer des actions.</p>
+<p>Ci-dessous, nous allons définir deux outils que notre agent peut utiliser pour interroger des informations financières concernant Lyft et Uber pour l’année 2021. Ces outils seront intégrés à notre agent, ce qui lui permettra de répondre à des requêtes en langage naturel avec des informations précises et pertinentes.</p>
+<p>Si vous observez le graphique présenté ci-dessus, voici ce qu’est un « service d’agent ».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Define the different tools that can be used by our Agent.</span>
 query_engine_tools = [
     QueryEngineTool(
@@ -378,8 +388,8 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>Milvus</strong> prend en charge le <a href="https://zilliz.com/blog/json-metadata-filtering-in-milvus">filtrage des métadonnées</a>, une technique qui vous permet d'affiner et de réduire les résultats de la recherche en fonction d'attributs ou de balises spécifiques associés à vos données. Cette technique est particulièrement utile dans les scénarios où vous disposez d'un grand nombre de données et où vous devez récupérer uniquement le sous-ensemble de données correspondant à certains critères.</p>
-<h2 id="Use-Cases-for-Metadata-Filtering" class="common-anchor-header">Cas d'utilisation du filtrage des métadonnées<button data-href="#Use-Cases-for-Metadata-Filtering" class="anchor-icon" translate="no">
+    </button></h2><p><strong>Milvus</strong> prend en charge <a href="https://zilliz.com/blog/json-metadata-filtering-in-milvus">le filtrage des métadonnées</a>, une technique qui vous permet d’affiner et de restreindre les résultats de recherche en fonction d’attributs ou de balises spécifiques associés à vos données. Cela s’avère particulièrement utile lorsque vous disposez d’un volume important de données et que vous devez extraire uniquement le sous-ensemble pertinent répondant à certains critères.</p>
+<h2 id="Use-Cases-for-Metadata-Filtering" class="common-anchor-header">Cas d’utilisation du filtrage par métadonnées<button data-href="#Use-Cases-for-Metadata-Filtering" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -395,11 +405,11 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>Précision des résultats de recherche</strong>: En appliquant des filtres de métadonnées, vous pouvez vous assurer que les résultats de la recherche sont très pertinents par rapport à la requête de l'utilisateur. Par exemple, si vous disposez d'une collection de documents financiers, vous pouvez les filtrer en fonction du nom de la société, de l'année ou de toute autre métadonnée pertinente.</p></li>
-<li><p><strong>Efficacité</strong>: Le filtrage des métadonnées permet de réduire la quantité de données à traiter, ce qui rend les opérations de recherche plus efficaces. C'est particulièrement utile lorsqu'il s'agit d'ensembles de données volumineux.</p></li>
-<li><p><strong>Personnalisation</strong>: Différents utilisateurs ou applications peuvent avoir des exigences différentes. Le filtrage des métadonnées vous permet de personnaliser les résultats de la recherche pour répondre à des besoins spécifiques, tels que la récupération de documents d'une année ou d'une entreprise particulière.</p></li>
+<li><p><strong>Précision des résultats de recherche</strong>: en appliquant des filtres de métadonnées, vous pouvez vous assurer que les résultats de recherche sont hautement pertinents par rapport à la requête de l’utilisateur. Par exemple, si vous disposez d’une collection de documents financiers, vous pouvez les filtrer en fonction du nom de l’entreprise, de l’année ou de toute autre métadonnée pertinente.</p></li>
+<li><p><strong>Efficacité</strong>: le filtrage par métadonnées contribue à réduire la quantité de données à traiter, ce qui rend les opérations de recherche plus efficaces. Cela s’avère particulièrement avantageux lorsque l’on traite de grands ensembles de données.</p></li>
+<li><p><strong>Personnalisation</strong>: les utilisateurs ou les applications peuvent avoir des exigences différentes. Le filtrage par métadonnées vous permet de personnaliser les résultats de recherche pour répondre à des besoins spécifiques, comme la récupération de documents d’une année ou d’une entreprise en particulier.</p></li>
 </ul>
-<h2 id="Example-usage" class="common-anchor-header">Exemple d'utilisation<button data-href="#Example-usage" class="anchor-icon" translate="no">
+<h2 id="Example-usage" class="common-anchor-header">Exemple d’utilisation<button data-href="#Example-usage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -414,8 +424,9 @@ Uber's total revenue for the year ended December 31, 2021 was $17,455 million.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans le bloc de code ci-dessous, le filtrage des métadonnées est utilisé pour créer un moteur de recherche filtré qui récupère les documents sur la base d'une paire clé-valeur de métadonnées spécifique : <code translate="no">file_name</code>: <code translate="no">lyft_2021.pdf</code></p>
-<p>Le <code translate="no">QueryEngineTool</code> défini ci-dessous est plus générique que celui défini ci-dessus, dans ce dernier, nous avions un outil par entreprise (Uber et Lyft), dans celui-ci, il est plus générique. En ajoutant un filtre de métadonnées, nous pouvons alors filtrer pour obtenir uniquement les données d'un document spécifique.</p>
+    </button></h2><p>Dans le bloc de code ci-dessous, le filtrage par métadonnées est utilisé pour créer un moteur de requête filtré qui récupère des documents en fonction d’une paire clé-valeur de métadonnées spécifique : <code translate="no">file_name</code>: <code translate="no">lyft_2021.pdf</code></p>
+<p>L’ <code translate="no">QueryEngineTool</code> défini ci-dessous est plus générique que celui défini plus haut : dans ce dernier, nous avions un outil par entreprise (Uber et Lyft), tandis que celui-ci est plus général. Nous savons seulement que nous disposons de documents financiers concernant des entreprises, mais c’est tout.
+En ajoutant un filtrage par métadonnées, nous pouvons alors filtrer les résultats pour n’obtenir que les données issues d’un document spécifique.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core.vector_stores <span class="hljs-keyword">import</span> ExactMatchFilter, MetadataFilters
 
 <span class="hljs-comment"># Example usage with metadata filtering</span>
@@ -444,7 +455,7 @@ query_engine_tools = [
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">filters: filters=[MetadataFilter(key='file_name', value='lyft_2021.pdf', operator=&lt;FilterOperator.EQ: '=='&gt;)] condition=&lt;FilterCondition.AND: 'and'&gt;
 </code></pre>
-<h2 id="Function-Calling" class="common-anchor-header">Appel de fonction<button data-href="#Function-Calling" class="anchor-icon" translate="no">
+<h2 id="Function-Calling" class="common-anchor-header">Appel de fonctions<button data-href="#Function-Calling" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -459,13 +470,14 @@ query_engine_tools = [
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mistral Nemo et Large supportent l'appel de fonction natif. Il y a une intégration transparente avec les outils LlamaIndex, par le biais de la fonction <code translate="no">predict_and_call</code> sur le LLM. Cela permet à l'utilisateur d'attacher n'importe quel outil et de laisser le LLM décider quels outils appeler (le cas échéant).</p>
-<p>Pour en savoir plus sur les <a href="https://docs.llamaindex.ai/en/latest/module_guides/deploying/agents/">agents</a>, consultez le site Web de llama-index.</p>
+    </button></h2><p>Mistral Nemo et Large prennent en charge l’appel de fonctions natif. L’intégration avec les outils LlamaIndex est transparente, grâce à la fonction ` <code translate="no">predict_and_call</code> ` du LLM.
+Cela permet à l’utilisateur d’associer n’importe quel outil et de laisser le LLM décider quels outils appeler (le cas échéant).</p>
+<p>Pour en savoir plus sur <a href="https://docs.llamaindex.ai/en/latest/module_guides/deploying/agents/">les agents</a>, rendez-vous sur le site web de llama-index.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Set up the LLM we will use for Function Calling</span>
 
 llm = Ollama(model=<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Interact-with-the-Agent" class="common-anchor-header">Interagir avec l'agent<button data-href="#Interact-with-the-Agent" class="anchor-icon" translate="no">
+<h2 id="Interact-with-the-Agent" class="common-anchor-header">Interagir avec l’agent<button data-href="#Interact-with-the-Agent" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -480,10 +492,10 @@ llm = Ollama(model=<span class="hljs-string">&quot;mistral-nemo&quot;</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nous pouvons maintenant voir le filtrage des métadonnées en action :</p>
+    </button></h2><p>Nous pouvons désormais voir le filtrage par métadonnées en action :</p>
 <ol>
-<li>Dans le premier cas, l'agent ne devrait rien trouver pour répondre à la requête de l'utilisateur car elle concerne Uber et nous filtrons uniquement les documents relatifs à Lyft.</li>
-<li>Dans le second, l'agent devrait pouvoir trouver des informations sur Lyft car nous ne recherchons que les documents qui concernent Lyft.</li>
+<li>Dans le premier exemple, l’Agent ne devrait rien trouver en réponse à la requête de l’utilisateur, car celle-ci concerne Uber et nous filtrons les documents pour ne retenir que ceux concernant Lyft.</li>
+<li>Dans le deuxième exemple, l’Agent devrait pouvoir trouver des informations sur Lyft, car nous n’effectuerons la recherche que parmi les documents traitant de Lyft.</li>
 </ol>
 <pre><code translate="no" class="language-python">response = llm.predict_and_call(
     query_engine_tools,
@@ -528,8 +540,8 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
 - Operational factors like competition in ride-hailing services, unpredictability in results of operations, and uncertainty about market growth for ridesharing and related services.
 - Risks related to attracting and retaining qualified drivers and riders.
 <button class="copy-code-btn"></button></code></pre>
-<p>Dans cet exemple, le système fournit à tort des informations sur Lyft au lieu d'Uber, ce qui entraîne une réponse trompeuse. Il commence par dire qu'il ne dispose pas de l'information, puis continue.</p>
-<h2 id="Using-an-Agent-to-Extract-Metadata-Filters" class="common-anchor-header">Utilisation d'un agent pour extraire les filtres de métadonnées<button data-href="#Using-an-Agent-to-Extract-Metadata-Filters" class="anchor-icon" translate="no">
+<p>Dans cet exemple, le système fournit à tort des informations sur Lyft au lieu d’Uber, ce qui conduit à une réponse trompeuse. Il commence par indiquer qu’il ne dispose pas des informations, puis continue à s’étendre longuement sur le sujet.</p>
+<h2 id="Using-an-Agent-to-Extract-Metadata-Filters" class="common-anchor-header">Utilisation d’un agent pour extraire les filtres de métadonnées<button data-href="#Using-an-Agent-to-Extract-Metadata-Filters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -544,7 +556,7 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pour résoudre ce problème, nous pouvons utiliser un agent pour extraire automatiquement les filtres de métadonnées de la question de l'utilisateur et les appliquer pendant le processus de réponse à la question. Cela permet de s'assurer que le système récupère les informations correctes et pertinentes.</p>
+    </button></h2><p>Pour résoudre ce problème, nous pouvons utiliser un agent afin d’extraire automatiquement les filtres de métadonnées de la question de l’utilisateur et de les appliquer pendant le processus de réponse. Cela garantit que le système récupère les informations correctes et pertinentes.</p>
 <h2 id="Code-Example" class="common-anchor-header">Exemple de code<button data-href="#Code-Example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -560,7 +572,7 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>L'exemple de code ci-dessous montre comment créer un moteur de requêtes filtrées en utilisant un agent pour extraire des filtres de métadonnées de la question de l'utilisateur :</p>
+    </button></h2><p>Voici un exemple de code illustrant comment créer un moteur de requête filtrée à l’aide d’un agent permettant d’extraire les filtres de métadonnées de la question de l’utilisateur :</p>
 <h3 id="Explanation" class="common-anchor-header">Explication<button data-href="#Explanation" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -577,10 +589,10 @@ Based on the provided context, which pertains to Lyft&#x27;s Risk Factors sectio
         ></path>
       </svg>
     </button></h3><ul>
-<li><p><strong>Modèle d'invite</strong>: La classe PromptTemplate est utilisée pour définir un modèle d'extraction des filtres de métadonnées à partir de la question de l'utilisateur. Le modèle indique au modèle linguistique de prendre en compte les noms d'entreprises, les années et d'autres attributs pertinents.</p></li>
-<li><p><strong>LLM</strong>: Mistral Nemo est utilisé pour générer les filtres de métadonnées sur la base de la question de l'utilisateur. Le modèle est invité à utiliser la question et le modèle pour extraire les filtres pertinents.</p></li>
-<li><p><strong>Filtres de métadonnées</strong>: La réponse du LLM est analysée pour créer un objet <code translate="no">MetadataFilters</code>. Si aucun filtre spécifique n'est mentionné, un objet <code translate="no">MetadataFilters</code> vide est renvoyé.</p></li>
-<li><p><strong>Moteur de requête filtré</strong>: la méthode <code translate="no">index.as_query_engine(filters=metadata_filters)</code> crée un moteur de requête qui applique les filtres de métadonnées extraits à l'index. Cela garantit que seuls les documents correspondant aux critères de filtrage sont récupérés.</p></li>
+<li><p><strong>Modèle de prompt</strong>: la classe `PromptTemplate` sert à définir un modèle permettant d’extraire les filtres de métadonnées de la question de l’utilisateur. Ce modèle indique au modèle linguistique de prendre en compte les noms d’entreprises, les années et d’autres attributs pertinents.</p></li>
+<li><p><strong>LLM</strong>: Mistral Nemo est utilisé pour générer les filtres de métadonnées en fonction de la question de l’utilisateur. Le modèle reçoit la question et le modèle de prompt afin d’extraire les filtres pertinents.</p></li>
+<li><p><strong>Filtres de métadonnées</strong>: la réponse du LLM est analysée pour créer un objet ` <code translate="no">MetadataFilters</code> `. Si aucun filtre spécifique n’est mentionné, un objet ` <code translate="no">MetadataFilters</code> ` vide est renvoyé.</p></li>
+<li><p><strong>Moteur de requête filtrée</strong>: la méthode ` <code translate="no">index.as_query_engine(filters=metadata_filters)</code> ` crée un moteur de requête qui applique les filtres de métadonnées extraits à l’index. Cela garantit que seuls les documents correspondant aux critères de filtrage sont récupérés.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core.prompts.base <span class="hljs-keyword">import</span> PromptTemplate
 
@@ -647,7 +659,7 @@ response = llm.predict_and_call(
 Response with metadata filtering:
 Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
 </code></pre>
-<h2 id="Orchestrating-the-different-services-with-Mistral-Large" class="common-anchor-header">Orchestrer les différents services avec Mistral Large<button data-href="#Orchestrating-the-different-services-with-Mistral-Large" class="anchor-icon" translate="no">
+<h2 id="Orchestrating-the-different-services-with-Mistral-Large" class="common-anchor-header">Orchestration des différents services avec Mistral Large<button data-href="#Orchestrating-the-different-services-with-Mistral-Large" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -662,8 +674,8 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Mistral Large est le modèle phare de Mistral avec de très bonnes capacités de raisonnement, de connaissance et de codage. Il est idéal pour les tâches complexes qui nécessitent de grandes capacités de raisonnement ou qui sont hautement spécialisées. Il possède des capacités d'appel de fonctions avancées, ce qui est exactement ce dont nous avons besoin pour orchestrer nos différents agents.</p>
-<h3 id="Why-do-we-need-a-smarter-Model" class="common-anchor-header">Pourquoi avons-nous besoin d'un modèle plus intelligent ?<button data-href="#Why-do-we-need-a-smarter-Model" class="anchor-icon" translate="no">
+    </button></h2><p>Mistral Large est le modèle phare de Mistral, doté d’excellentes capacités de raisonnement, de connaissance et de codage. Il est idéal pour les tâches complexes qui nécessitent de grandes capacités de raisonnement ou qui sont hautement spécialisées. Il dispose de capacités avancées d’appel de fonctions, ce qui correspond exactement à ce dont nous avons besoin pour orchestrer nos différents agents.</p>
+<h3 id="Why-do-we-need-a-smarter-Model" class="common-anchor-header">Pourquoi avons-nous besoin d’un modèle plus intelligent ?<button data-href="#Why-do-we-need-a-smarter-Model" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -678,8 +690,8 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La question à laquelle nous répondons ci-dessous est particulièrement difficile car elle nécessite l'orchestration de plusieurs services et agents afin de fournir une réponse cohérente et précise. Cela implique la coordination de divers outils et agents pour récupérer et traiter des informations provenant de différentes sources, telles que des données financières provenant de différentes entreprises.</p>
-<h3 id="Whats-so-difficult-about-that" class="common-anchor-header">Qu'y a-t-il de si difficile dans tout cela ?<button data-href="#Whats-so-difficult-about-that" class="anchor-icon" translate="no">
+    </button></h3><p>La question à laquelle nous répondons ci-dessous est particulièrement complexe, car elle nécessite l’orchestration de plusieurs services et agents pour fournir une réponse cohérente et précise. Cela implique de coordonner divers outils et agents afin de récupérer et de traiter des informations provenant de différentes sources, telles que des données financières issues de différentes entreprises.</p>
+<h3 id="Whats-so-difficult-about-that" class="common-anchor-header">En quoi cela est-il si difficile ?<button data-href="#Whats-so-difficult-about-that" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -695,13 +707,13 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
         ></path>
       </svg>
     </button></h3><ul>
-<li>La complexité : La question implique de multiples agents et services, chacun avec ses propres fonctionnalités et sources de données. Coordonner ces agents pour qu'ils travaillent ensemble de manière transparente est une tâche complexe.</li>
+<li>Complexité : la question implique plusieurs agents et services, chacun disposant de ses propres fonctionnalités et sources de données. Coordonner ces agents pour qu’ils fonctionnent ensemble de manière transparente est une tâche complexe.</li>
 </ul>
 <ul>
-<li><p>Intégration des données : La question nécessite l'intégration de données provenant de différentes sources, ce qui peut s'avérer difficile en raison des variations dans les formats, les structures et les métadonnées des données.</p></li>
-<li><p>Compréhension du contexte : La question peut nécessiter de comprendre le contexte et les relations entre différents éléments d'information, ce qui est une tâche cognitivement exigeante.</p></li>
+<li><p>Intégration des données : la question nécessite d’intégrer des données provenant de différentes sources, ce qui peut s’avérer difficile en raison des variations au niveau des formats, des structures et des métadonnées.</p></li>
+<li><p>Compréhension contextuelle : la question peut nécessiter de comprendre le contexte et les relations entre différentes informations, ce qui est une tâche exigeante sur le plan cognitif.</p></li>
 </ul>
-<h3 id="Why-would-Mistral-Large-help-in-this-case" class="common-anchor-header">Pourquoi Mistral Large serait-il utile dans ce cas ?<button data-href="#Why-would-Mistral-Large-help-in-this-case" class="anchor-icon" translate="no">
+<h3 id="Why-would-Mistral-Large-help-in-this-case" class="common-anchor-header">En quoi Mistral Large pourrait-il être utile dans ce cas ?<button data-href="#Why-would-Mistral-Large-help-in-this-case" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -716,13 +728,13 @@ Uber's total revenue for the year ended December 31, 2021, is $17.455 billion.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Mistral Large est bien adapté à cette tâche grâce à ses capacités avancées de raisonnement et d'appel de fonctions. Voici en quoi il est utile :</p>
+    </button></h3><p>Mistral Large est particulièrement adapté à cette tâche grâce à ses capacités avancées de raisonnement et d’appel de fonctions. Voici en quoi il peut aider :</p>
 <ul>
-<li><p>Raisonnement avancé : Mistral Large peut gérer des tâches de raisonnement complexes, ce qui le rend idéal pour orchestrer plusieurs agents et services. Il peut comprendre les relations entre différents éléments d'information et prendre des décisions éclairées.</p></li>
-<li><p>Capacités d'appel de fonctions : Mistral Large possède des capacités avancées d'appel de fonctions, qui sont essentielles pour coordonner les actions de différents agents. Cela permet une intégration et une orchestration transparentes de divers services.</p></li>
-<li><p>Connaissances spécialisées : Mistral Large est conçu pour des tâches hautement spécialisées, ce qui le rend bien adapté au traitement de requêtes complexes nécessitant une connaissance approfondie du domaine.</p></li>
+<li><p>Raisonnement avancé : Mistral Large est capable de gérer des tâches de raisonnement complexes, ce qui en fait l’outil idéal pour orchestrer plusieurs agents et services. Il peut comprendre les relations entre différentes informations et prendre des décisions éclairées.</p></li>
+<li><p>Capacités d’appel de fonctions : Mistral Large dispose de capacités avancées d’appel de fonctions, indispensables pour coordonner les actions de différents agents. Cela permet une intégration et une orchestration transparentes de divers services.</p></li>
+<li><p>Connaissances spécialisées : Mistral Large est conçu pour des tâches hautement spécialisées, ce qui le rend particulièrement adapté au traitement de requêtes complexes nécessitant une connaissance approfondie du domaine.</p></li>
 </ul>
-<p>Pour toutes ces raisons, j'ai décidé qu'il était préférable d'utiliser Mistral Large plutôt que Mistral Nemo.</p>
+<p>Pour toutes ces raisons, j’ai décidé que l’utilisation de Mistral Large plutôt que de Mistral Nemo était plus adaptée dans ce contexte.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_agents <span class="hljs-keyword">import</span> (
     AgentService,
     ToolService,
@@ -842,4 +854,4 @@ INFO:llama_agents.message_queues.simple - Successfully published message 'human'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans ce carnet, vous avez vu comment vous pouvez utiliser les agents Lama pour effectuer différentes actions en appelant les outils appropriés. En utilisant Mistral Large en combinaison avec Mistral Nemo, nous avons démontré comment orchestrer efficacement des systèmes intelligents et économes en ressources en exploitant les forces de différents LLM. Nous avons vu que l'agent pouvait choisir la collection contenant les données demandées par l'utilisateur.</p>
+    </button></h2><p>Dans ce notebook, vous avez vu comment utiliser llama-agents pour effectuer différentes actions en appelant les outils appropriés. En combinant Mistral Large et Mistral Nemo, nous avons démontré comment orchestrer efficacement des systèmes intelligents et économes en ressources en tirant parti des atouts de différents modèles de langage à grande échelle (LLM). Nous avons vu que l’agent était capable de sélectionner la collection contenant les données demandées par l’utilisateur.</p>

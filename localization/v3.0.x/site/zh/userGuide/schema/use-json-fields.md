@@ -36,7 +36,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>JSON 字段是 Milvus 中一种由 Schema 定义的字段，用于存储结构化的键值对数据。其值可以是字符串、数字、布尔值、数组或深度嵌套的对象。</p>
+    </button></h2><p>JSON 字段是 Milvus 中通过 Schema 定义的字段，用于存储结构化的键值对数据。其值可以是字符串、数字、布尔值、数组或深度嵌套的对象。</p>
 <p>以下是一个文档中 JSON 字段可能呈现的示例：</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -77,11 +77,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要使用 JSON 字段，请在 Collection Schema 中显式定义它，将 `<code translate="no">DataType</code> ` 指定为 `<code translate="no">JSON</code>`。</p>
+    </button></h2><p>要使用 JSON 字段，请在 Schema 中显式定义它，将 `<code translate="no">DataType</code> ` 指定为 `<code translate="no">JSON</code>`。</p>
 <p>下面的示例创建了一个Collection，其Schema包含以下字段：</p>
 <ul>
 <li><p>主键（<code translate="no">product_id</code> ）</p></li>
-<li><p>一个<code translate="no">vector</code> 字段（每个 Collection 都必须包含）</p></li>
+<li><p>一个 `<code translate="no">vector</code> ` 字段（每个 Collection 都必须包含）</p></li>
 <li><p>类型为 `<code translate="no">JSON</code>` 的 `<code translate="no">metadata</code> ` 字段，可存储扁平值、数组或嵌套对象等结构化数据</p></li>
 </ul>
 <div class="multipleCode">
@@ -176,8 +176,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -453,7 +453,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>为了加快对 JSON 字段的标量过滤速度，Milvus 支持<strong>JSON 路径索引，</strong>该功能会针对具有声明标量类型的特定 JSON 路径建立索引。</p>
+    </button></h2><p>为了加快对 JSON 字段的标量过滤速度，Milvus 支持<strong>JSON 路径索引，</strong>该功能会针对声明了标量类型的特定 JSON 路径建立索引。</p>
 <div class="alert note">
 <p>对 JSON 字段进行索引是<strong>可选的</strong>。即使没有索引，您仍然可以按 JSON 路径进行查询或过滤，但这可能会因需要进行穷举搜索而导致性能下降。</p>
 </div>
@@ -474,7 +474,7 @@ curl --request POST \
       </svg>
     </button></h3><p>要创建 JSON 路径索引，请指定：</p>
 <ul>
-<li><p><strong>JSON 路径</strong>（<code translate="no">json_path</code> ）：要建立索引的 JSON 对象中键或嵌套字段的路径。</p>
+<li><p><strong>JSON 路径</strong>（<code translate="no">json_path</code> ）：您希望对其建立索引的 JSON 对象中键或嵌套字段的路径。</p>
 <ul>
 <li><p>示例：</p>
 <ul>
@@ -483,7 +483,7 @@ curl --request POST \
 </ul>
 <p>这定义了索引引擎应在 JSON 结构中的何处查找。</p></li>
 </ul></li>
-<li><p><strong>JSON 转换类型</strong>（<code translate="no">json_cast_type</code> ）：Milvus 在解析和索引指定路径下的值时应使用的数据类型。</p>
+<li><p><strong>JSON 类型转换</strong>（<code translate="no">json_cast_type</code> ）：Milvus 在解析和索引指定路径下的值时应使用的数据类型。</p>
 <ul>
 <li><p>该类型必须与被索引字段的实际数据类型相匹配。若要在索引过程中将数据类型转换为其他类型，请考虑<a href="/docs/zh/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">使用类型转换函数</a>。</p></li>
 <li><p>完整列表请参见<a href="/docs/zh/use-json-fields.md#Supported-JSON-cast-types">下文</a>。</p></li>
@@ -513,7 +513,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">array_bool</code></p></td>
-     <td><p>布尔值数组</p></td>
+     <td><p>布尔数组</p></td>
      <td><p><code translate="no">[true, false, true]</code></p></td>
    </tr>
    <tr>
@@ -609,13 +609,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -641,7 +642,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">使用 JSON 类型转换函数进行类型转换<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>如果您的 JSON 字段键包含格式不正确的值（例如，以字符串形式存储的数字），可以在建立索引时使用转换函数对值进行转换。</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">使用 JSON 类型转换函数进行类型转换<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>如果您的 JSON 字段键包含格式不正确的值（例如，以字符串形式存储的数字），可以在建立索引时使用转换函数来转换这些值。</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">支持的转换函数</h5><p>类型转换函数不区分大小写。支持以下类型：</p>
 <table>
    <tr>
@@ -811,7 +812,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在插入并为 JSON 字段建立索引后，您可以使用符合 JSON 路径语法的标准过滤表达式对其进行过滤。</p>
+    </button></h2><p>在插入并为 JSON 字段建立索引后，您可以使用符合 JSON 路径语法的标准过滤表达式，根据这些字段进行过滤。</p>
 <p>例如：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -906,7 +907,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>JSON 字段</strong>由 Schema 定义。您必须在 Schema 中显式声明该字段。</p></li>
 <li><p><strong>Dynamic Field是一个</strong>隐藏的 JSON 对象（<code translate="no">$meta</code> ），会自动存储 Schema 中未定义的任何字段。</p></li>
 </ul>
-<p>两者都支持嵌套结构和 JSON 路径索引，但 Dynamic Field 更适合可选或不断演变的数据结构。</p>
+<p>两者均支持嵌套结构和 JSON 路径索引，但 Dynamic Field 更适合可选或不断演变的数据结构。</p>
 <p>详情请参阅<a href="/docs/zh/enable-dynamic-field.md">“Dynamic Field</a>”。</p>
 <h3 id="Are-there-any-limitations-on-the-size-of-a-JSON-field" class="common-anchor-header">JSON 字段的大小是否有任何限制？<button data-href="#Are-there-any-limitations-on-the-size-of-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -958,8 +959,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
       </svg>
     </button></h3><p>是的，为了确保与查询和索引的兼容性：</p>
 <ul>
-<li><p>JSON 键中仅可使用字母、数字和下划线。</p></li>
-<li><p>请避免使用特殊字符、空格或句点（例如<code translate="no">.</code> 、<code translate="no">/</code> 等）。</p></li>
+<li><p>JSON 键名中仅可使用字母、数字和下划线。</p></li>
+<li><p>请避免使用特殊字符、空格或句点（如<code translate="no">.</code> 、<code translate="no">/</code> 等）。</p></li>
 <li><p>不兼容的键可能会导致过滤表达式中的解析问题。</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">Milvus 如何处理 JSON 字段中的字符串值？<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
@@ -1055,7 +1056,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>实体间类型不一致可能会导致<strong>部分索引</strong>。例如，如果<code translate="no">metadata[&quot;price&quot;]</code> 同时以数字（<code translate="no">99.99</code> ）和字符串（<code translate="no">&quot;99.99&quot;</code> ）形式存储，且索引定义为<code translate="no">json_cast_type=&quot;double&quot;</code> ，则仅数字值会被索引。字符串形式的条目将被跳过，不会出现在过滤结果中。</p>
+    </button></h3><p>实体间类型不一致可能会导致<strong>部分索引</strong>。例如，如果<code translate="no">metadata[&quot;price&quot;]</code> 同时以数字（<code translate="no">99.99</code> ）和字符串（<code translate="no">&quot;99.99&quot;</code> ）形式存储，且索引定义为<code translate="no">json_cast_type=&quot;double&quot;</code> ，则仅会索引数值。字符串形式的条目将被跳过，且不会出现在过滤结果中。</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">我可以使用与索引转换类型不同的过滤器类型吗？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

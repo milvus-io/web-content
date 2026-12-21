@@ -34,15 +34,15 @@ summary: 使用分组搜索功能，根据字段值汇总 ANN 搜索结果，并
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>当搜索结果中的实体在标量字段中具有相同的值时，这表明它们在某个特定属性上相似，这可能会对搜索结果产生负面影响。</p>
-<p>假设一个 Collection 存储了多个文档（用<strong>docId</strong> 表示）。 为了在将文档转换为向量时尽可能保留语义信息，每个文档会被拆分为更小、更易于管理的段落（<strong>或片段</strong>），并作为独立实体进行存储。尽管文档被划分为较小的部分，但用户通常仍希望确定哪些文档与他们的需求最相关。</p>
+    </button></h2><p>当搜索结果中的实体在某个标量字段中具有相同的值时，这表明它们在某个特定属性上相似，这可能会对搜索结果产生负面影响。</p>
+<p>假设一个 Collection 存储了多个文档（用<strong>docId</strong> 表示）。 为了在将文档转换为向量时尽可能保留语义信息，每个文档都会被拆分为更小、更易于管理的段落（<strong>或片段</strong>），并作为独立实体进行存储。尽管文档被划分为较小的部分，但用户通常仍希望确定哪些文档与他们的需求最相关。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ann-search.png" alt="Ann Search" class="doc-image" id="ann-search" /> 
    <span>Ann 搜索</span>
   
  </span></p>
-<p>当对这样的Collection执行近似最近邻（ANN）搜索时，搜索结果可能包含来自同一文档的多个段落，这可能会导致其他文档被忽略，从而与预期用例不符。</p>
+<p>当对这样的Collection执行近似最近邻（ANN）搜索时，搜索结果可能会包含来自同一文档的多个段落，这可能会导致其他文档被忽略，从而与预期用例不符。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grouping-search.png" alt="Grouping Search" class="doc-image" id="grouping-search" /> 
@@ -88,7 +88,7 @@ summary: 使用分组搜索功能，根据字段值汇总 ANN 搜索结果，并
 ]
 
 <button class="copy-code-btn"></button></code></pre>
-<p>在搜索请求中，将<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 均设置为<code translate="no">docId</code> 。Milvus 将按指定字段对结果进行分组，并从每个组中返回最相似的实体，同时为每个返回的实体提供其<code translate="no">docId</code> 的值。</p>
+<p>在搜索请求中，将<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 均设置为<code translate="no">docId</code> 。Milvus将按指定字段对结果进行分组，并从每个组中返回最相似的实体，同时为每个返回的实体提供其<code translate="no">docId</code> 的值。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -163,8 +163,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -334,7 +334,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
     }
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>在上述请求中，<code translate="no">limit=3</code> 表示系统将返回来自三个组别的搜索结果，每个组别包含与查询向量最相似的单一实体。</p>
+<p>在上述请求中，<code translate="no">limit=3</code> 表示系统将返回来自三个组别的搜索结果，每个组别包含一个与查询向量最相似的实体。</p>
 <h2 id="Configure-group-size" class="common-anchor-header">配置分组大小<button data-href="#Configure-group-size" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -407,8 +407,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -580,7 +580,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <button class="copy-code-btn"></button></code></pre>
 <p>在上例中：</p>
 <ul>
-<li><p><code translate="no">group_size</code>: 指定每个分组中期望返回的实体数量。例如，将<code translate="no">group_size=2</code> 设置为2，意味着每个分组（或每个<code translate="no">docId</code> ）理想情况下应返回两个最相似的段落（或<strong>片段</strong>）。如果未设置<code translate="no">group_size</code> ，系统默认每个分组返回一个结果。</p></li>
+<li><p><code translate="no">group_size</code>: 指定每个分组中期望返回的实体数量。例如，将<code translate="no">group_size=2</code> 设置为2意味着每个分组（或每个<code translate="no">docId</code> ）理想情况下应返回两个最相似的段落（或<strong>片段</strong>）。如果未设置<code translate="no">group_size</code> ，系统默认每个分组返回一个结果。</p></li>
 <li><p><code translate="no">strict_group_size</code>: 此布尔参数控制系统是否应严格执行由<code translate="no">group_size</code> 设定的数量。当<code translate="no">strict_group_size=True</code> 时，系统将尝试在每个组中包含<code translate="no">group_size</code> 指定的精确数量的实体（例如两个段落），除非该组中的数据不足。 默认情况下（<code translate="no">strict_group_size=False</code> ），系统会优先满足由<code translate="no">limit</code> 参数指定的组数，而非确保每个组包含<code translate="no">group_size</code> 个实体。在数据分布不均匀的情况下，这种方法通常更高效。</p></li>
 </ul>
 <p>有关参数的更多详细信息，请参阅<a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>。</p>
@@ -599,7 +599,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以将“分组搜索”与“<code translate="no">order_by_fields</code> ”结合使用，按标量字段对组进行排序。当您希望各组的结果各不相同，但仍希望组遵循价格或评分等与业务相关的排序顺序时，此方法非常有用。</p>
+    </button></h2><p>您可以将分组搜索与<code translate="no">order_by_fields</code> 结合使用，按标量字段对组进行排序。当您希望各组的结果各不相同，但仍希望组遵循与业务相关的排序（如价格或评分）时，此方法非常有用。</p>
 <p>以下示例按<code translate="no">category</code> 对搜索结果进行分组，每个组最多返回三个实体，并按<code translate="no">price</code> 从低到高对返回的组进行排序。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -769,7 +769,7 @@ milvus::SearchResponse response;
     std::cout &lt;&lt; rows &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>在上述请求中，<code translate="no">limit=20</code> 表示 Milvus 最多选择 20 个组，而非 20 个实体。由于<code translate="no">group_size=3</code> ，扁平化的结果列表中最多可包含 60 个实体。</p>
+<p>在上述请求中，<code translate="no">limit=20</code> 表示 Milvus 最多选择 20 个组，而非 20 个实体。由于<code translate="no">group_size=3</code> ，扁平化的结果列表总共最多可包含 60 个实体。</p>
 <p>当您将<code translate="no">order_by_fields</code> 与<code translate="no">group_by_field</code> 结合使用时，Milvus 会根据每个组中排名第一的实体的指定标量字段值对组进行排序。在每个组内，实体仍按其与查询向量的相似度得分进行排序。</p>
 <h2 id="Considerations" class="common-anchor-header">注意事项<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -788,7 +788,7 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>索引</strong>： 此分组功能仅适用于使用以下索引类型进行索引的 Collections：<strong>FLAT</strong>、<strong>IVF_FLAT</strong>、<strong>IVF_SQ8</strong>、<strong>HNSW</strong>、<strong>HNSW_PQ</strong>、<strong>HNSW_PRQ</strong>、<strong>HNSW_SQ</strong>、<strong>DISKANN</strong>、<strong>SPARSE_INVERTED_INDEX</strong>。</p></li>
-<li><p><strong>分组数量</strong>：<code translate="no">limit</code> 参数控制返回搜索结果的分组数量，而非每个分组内实体的具体数量。设置适当的<code translate="no">limit</code> 有助于控制搜索多样性并优化查询性能。若数据分布密集或需关注性能，减少<code translate="no">limit</code> 可降低计算成本。</p></li>
+<li><p><strong>分组数量</strong>：<code translate="no">limit</code> 参数控制返回搜索结果的分组数量，而非每个分组中实体的具体数量。设置适当的<code translate="no">limit</code> 有助于控制搜索多样性并优化查询性能。若数据分布密集或需关注性能，降低<code translate="no">limit</code> 可减少计算开销。</p></li>
 <li><p><strong>每组实体数</strong>：<code translate="no">group_size</code> 参数控制每组返回的实体数量。根据具体使用场景调整<code translate="no">group_size</code> 可增加搜索结果的丰富度。但是，如果数据分布不均，某些组返回的实体数可能会少于<code translate="no">group_size</code> 指定的数量，特别是在数据有限的情况下。</p></li>
 <li><p><strong>严格分组大小</strong>：当启用<code translate="no">strict_group_size=True</code> 时，系统将尝试为每个分组返回指定数量的实体（<code translate="no">group_size</code> ），除非该分组中的数据不足。此设置可确保每个分组的实体数量保持一致，但在数据分布不均或资源有限的情况下，可能会导致性能下降。如果不需要严格的实体数量，设置<code translate="no">strict_group_size=False</code> 可以提高查询速度。</p></li>
 <li><p>如果查询向量已在目标Collection中存在，请考虑使用<code translate="no">ids</code> ，而不是在搜索前先检索它们。有关详细信息，请参阅《<a href="/docs/zh/primary-key-search.md">主键搜索</a>》。</p></li>

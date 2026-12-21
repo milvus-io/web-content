@@ -1,13 +1,13 @@
 ---
 id: llamaindex_milvus_hybrid_search.md
-title: RAG utilizando a pesquisa híbrida com Milvus e LlamaIndex
+title: RAG utilizando a pesquisa híbrida com o Milvus e o LlamaIndex
 related_key: LlamaIndex
 summary: >-
-  Este caderno demonstra como usar o Milvus para pesquisa híbrida em pipelines
-  RAG [LlamaIndex](https://www.llamaindex.ai/). Começaremos com a pesquisa
-  híbrida padrão recomendada (semântica + BM25) e, em seguida, exploraremos
-  outros métodos alternativos de incorporação esparsa e personalização do
-  reranker híbrido.
+  Este notebook demonstra como utilizar o Milvus para a pesquisa híbrida em
+  pipelines RAG do [LlamaIndex](https://www.llamaindex.ai/). Começaremos pela
+  pesquisa híbrida predefinida recomendada (semântica + BM25) e, em seguida,
+  exploraremos outros métodos alternativos de incorporação esparsa e a
+  personalização do reclassificador híbrido.
 ---
 <p><a href="https://colab.research.google.com/github/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_hybrid_search.ipynb" target="_parent">
 <img translate="no" src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
@@ -15,7 +15,7 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_hybrid_search.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<h1 id="RAG-using-Hybrid-Search-with-Milvus-and-LlamaIndex" class="common-anchor-header">RAG utilizando a pesquisa híbrida com Milvus e LlamaIndex<button data-href="#RAG-using-Hybrid-Search-with-Milvus-and-LlamaIndex" class="anchor-icon" translate="no">
+<h1 id="RAG-using-Hybrid-Search-with-Milvus-and-LlamaIndex" class="common-anchor-header">RAG utilizando a pesquisa híbrida com o Milvus e o LlamaIndex<button data-href="#RAG-using-Hybrid-Search-with-Milvus-and-LlamaIndex" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -30,8 +30,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>A pesquisa híbrida aproveita os pontos fortes da recuperação semântica e da correspondência de palavras-chave para fornecer resultados mais precisos e contextualmente relevantes. Ao combinar as vantagens da pesquisa semântica e da correspondência de palavras-chave, a pesquisa híbrida é particularmente eficaz em tarefas complexas de recuperação de informações.</p>
-<p>Este caderno demonstra como usar o Milvus para pesquisa híbrida nos pipelines RAG <a href="https://www.llamaindex.ai/">do LlamaIndex</a>. Começaremos com a pesquisa híbrida padrão recomendada (semântica + BM25) e, em seguida, exploraremos outros métodos alternativos de incorporação esparsa e a personalização do reranker híbrido.</p>
+    </button></h1><p>A pesquisa híbrida aproveita os pontos fortes tanto da recuperação semântica como da correspondência de palavras-chave para fornecer resultados mais precisos e contextualmente relevantes. Ao combinar as vantagens da pesquisa semântica e da correspondência de palavras-chave, a pesquisa híbrida é particularmente eficaz em tarefas complexas de recuperação de informação.</p>
+<p>Este notebook demonstra como utilizar o Milvus para a pesquisa híbrida em pipelines RAG <a href="https://www.llamaindex.ai/">do LlamaIndex</a>. Começaremos com a pesquisa híbrida predefinida recomendada (semântica + BM25) e, em seguida, exploraremos outros métodos alternativos de incorporação esparsa e a personalização do reclassificador híbrido.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Pré-requisitos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -48,33 +48,33 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p><strong>Instalar dependências</strong></p>
-<p>Antes de começar, certifique-se de ter as seguintes dependências instaladas:</p>
+<p>Antes de começar, certifique-se de que tem as seguintes dependências instaladas:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-vector-stores-milvus</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-embeddings-openai</span>
 <span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install llama-index-llms-openai</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Se estiver a utilizar o Google Colab, poderá ser necessário <strong>reiniciar o tempo de execução</strong> (navegue até ao menu "Tempo de execução" na parte superior da interface e selecione "Reiniciar sessão" no menu pendente).</p>
+<p>Se estiver a utilizar o Google Colab, poderá ser necessário <strong>reiniciar o ambiente de execução</strong> (navegue até ao menu «Runtime» na parte superior da interface e selecione «Restart session» no menu suspenso).</p>
 </div>
 <p><strong>Configurar contas</strong></p>
-<p>Este tutorial usa o OpenAI para incorporação de texto e geração de respostas. É necessário preparar a <a href="https://platform.openai.com/api-keys">chave da API do OpenAI</a>.</p>
+<p>Este tutorial utiliza a OpenAI para embeddings de texto e geração de respostas. É necessário preparar a <a href="https://platform.openai.com/api-keys">chave da API da OpenAI</a>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> openai
 
 openai.api_key = <span class="hljs-string">&quot;sk-&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Para utilizar o armazenamento de vectores Milvus, especifique o seu servidor Milvus <code translate="no">URI</code> (e, opcionalmente, com o <code translate="no">TOKEN</code>). Para iniciar um servidor Milvus, pode configurar um servidor Milvus seguindo o <a href="https://milvus.io/docs/install-overview.md">guia de instalação do Milvus</a> ou simplesmente experimentar <a href="https://docs.zilliz.com/docs/register-with-zilliz-cloud">o Zilliz Cloud</a> gratuitamente.</p>
+<p>Para utilizar o armazenamento de vetores Milvus, especifique o endereço do seu servidor Milvus <code translate="no">URI</code> (e, opcionalmente, com o <code translate="no">TOKEN</code>). Para iniciar um servidor Milvus, pode configurá-lo seguindo o <a href="https://milvus.io/docs/install-overview.md">guia de instalação do Milvus</a> ou simplesmente experimentando <a href="https://docs.zilliz.com/docs/register-with-zilliz-cloud">o Zilliz Cloud</a> gratuitamente.</p>
 <blockquote>
-<p>A pesquisa de texto integral é atualmente suportada no Milvus Standalone, Milvus Distributed e Zilliz Cloud, mas ainda não no Milvus Lite (planeado para implementação futura). Contacte support@zilliz.com para obter mais informações.</p>
+<p>A pesquisa de texto completo é atualmente suportada no Milvus Standalone, no Milvus Distributed e no Zilliz Cloud, mas ainda não no Milvus Lite (implementação prevista para o futuro). Contacte support@zilliz.com para obter mais informações.</p>
 </blockquote>
 <pre><code translate="no" class="language-python">URI = <span class="hljs-string">&quot;http://localhost:19530&quot;</span>
 <span class="hljs-comment"># TOKEN = &quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><strong>Carregar dados de exemplo</strong></p>
-<p>Execute os seguintes comandos para descarregar documentos de exemplo para o diretório "data/paul_graham":</p>
+<p>Execute os seguintes comandos para descarregar documentos de amostra para o diretório «data/paul_graham»:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/paul_graham/&#x27;</span></span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham/paul_graham_essay.txt&#x27;</span></span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham/paul_graham_essay.txt&#x27;</span></span>
 <button class="copy-code-btn"></button></code></pre>
-<p>De seguida, utilize <code translate="no">SimpleDirectoryReaderLoad</code> para carregar o ensaio "What I Worked On" de Paul Graham:</p>
+<p>Em seguida, utilize <code translate="no">SimpleDirectoryReaderLoad</code> para carregar o ensaio «What I Worked On», de Paul Graham:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> SimpleDirectoryReader
 
 documents = SimpleDirectoryReader(<span class="hljs-string">&quot;./data/paul_graham/&quot;</span>).load_data()
@@ -106,11 +106,11 @@ which I ...
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta secção mostra como realizar uma pesquisa híbrida utilizando o BM25. Para começar, vamos inicializar o <code translate="no">MilvusVectorStore</code> e criar um índice para os documentos de exemplo. A configuração padrão usa:</p>
+    </button></h2><p>Esta secção mostra como realizar uma pesquisa híbrida utilizando o BM25. Para começar, vamos inicializar o <code translate="no">MilvusVectorStore</code> e criar um índice para os documentos de exemplo. A configuração predefinida utiliza:</p>
 <ul>
-<li>Embeddings densos do modelo de embedding padrão ( <code translate="no">text-embedding-ada-002</code> da OpenAI)</li>
+<li>Embeddings densos do modelo de embedding predefinido ( <code translate="no">text-embedding-ada-002</code> da OpenAI)</li>
 <li>BM25 para pesquisa de texto completo se enable_sparse for True</li>
-<li>RRFRanker com k=60 para combinar resultados se a pesquisa híbrida estiver activada</li>
+<li>O RRFRanker com k=60 para combinar resultados, caso a pesquisa híbrida esteja ativada</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Create an index over the documnts</span>
 <span class="hljs-keyword">from</span> llama_index.vector_stores.milvus <span class="hljs-keyword">import</span> MilvusVectorStore
@@ -134,21 +134,21 @@ Default sparse embedding function: BM25BuiltInFunction(input_field_names='text',
 <p>Aqui estão mais informações sobre os argumentos para configurar campos densos e esparsos no <code translate="no">MilvusVectorStore</code>:</p>
 <p><strong>campo denso</strong></p>
 <ul>
-<li><code translate="no">enable_dense (bool)</code>: Um sinalizador booleano para ativar ou desativar a incorporação densa. A predefinição é Verdadeiro.</li>
-<li><code translate="no">dim (int, optional)</code>: A dimensão dos vectores de incorporação para a coleção.</li>
-<li><code translate="no">embedding_field (str, optional)</code>: O nome do campo de incorporação densa para a coleção; a predefinição é DEFAULT_EMBEDDING_KEY.</li>
-<li><code translate="no">index_config (dict, optional)</code>: A configuração usada para construir o índice de incorporação densa. A predefinição é Nenhum.</li>
-<li><code translate="no">search_config (dict, optional)</code>: A configuração utilizada para pesquisar o índice denso Milvus. Note que isto tem de ser compatível com o tipo de índice especificado por <code translate="no">index_config</code>. A predefinição é Nenhum.</li>
-<li><code translate="no">similarity_metric (str, optional)</code>: A métrica de similaridade a utilizar para a incorporação densa, atualmente suporta IP, COSINE e L2.</li>
+<li><code translate="no">enable_dense (bool)</code>: Um sinalizador booleano para ativar ou desativar a incorporação densa. O valor predefinido é True.</li>
+<li><code translate="no">dim (int, optional)</code>: A dimensão dos vetores de incorporação para a coleção.</li>
+<li><code translate="no">embedding_field (str, optional)</code>: O nome do campo de incorporação densa para a coleção; o valor predefinido é DEFAULT_EMBEDDING_KEY.</li>
+<li><code translate="no">index_config (dict, optional)</code>: A configuração utilizada para construir o índice de incorporação densa. O valor predefinido é None.</li>
+<li><code translate="no">search_config (dict, optional)</code>: A configuração utilizada para pesquisar no índice denso do Milvus. Note-se que esta deve ser compatível com o tipo de índice especificado por ` <code translate="no">index_config</code>`. O valor predefinido é `None`.</li>
+<li><code translate="no">similarity_metric (str, optional)</code>: A métrica de similaridade a utilizar para a incorporação densa; atualmente suporta IP, COSINE e L2.</li>
 </ul>
-<p><strong>campo esparso</strong></p>
+<p><strong>campo sparse</strong></p>
 <ul>
-<li><code translate="no">enable_sparse (bool)</code>: Um sinalizador booleano para ativar ou desativar a incorporação esparsa. O padrão é False.</li>
-<li><code translate="no">sparse_embedding_field (str)</code>: O nome do campo de incorporação esparsa, com a predefinição DEFAULT_SPARSE_EMBEDDING_KEY.</li>
-<li><code translate="no">sparse_embedding_function (Union[BaseSparseEmbeddingFunction, BaseMilvusBuiltInFunction], optional)</code>: Se enable_sparse for True, este objeto deve ser fornecido para converter o texto numa incorporação esparsa. Se None, será utilizada a função de incorporação esparsa predefinida (BM25BuiltInFunction) ou será utilizado BGEM3SparseEmbedding, dada a coleção existente sem funções incorporadas.</li>
-<li><code translate="no">sparse_index_config (dict, optional)</code>: A configuração utilizada para construir o índice de incorporação esparso. A predefinição é Nenhum.</li>
+<li><code translate="no">enable_sparse (bool)</code>: Um sinalizador booleano para ativar ou desativar a incorporação esparsa. O valor predefinido é False.</li>
+<li><code translate="no">sparse_embedding_field (str)</code>: O nome do campo de incorporação esparsa; o valor predefinido é DEFAULT_SPARSE_EMBEDDING_KEY.</li>
+<li><code translate="no">sparse_embedding_function (Union[BaseSparseEmbeddingFunction, BaseMilvusBuiltInFunction], optional)</code>: Se `enable_sparse` for `True`, este objeto deve ser fornecido para converter texto numa incorporação esparsa. Se for `None`, será utilizada a função de incorporação esparsa predefinida (BM25BuiltInFunction) ou, caso não existam funções integradas, será utilizada a função `BGEM3SparseEmbedding`, dependendo da coleção existente.</li>
+<li><code translate="no">sparse_index_config (dict, optional)</code>: A configuração utilizada para construir o índice de incorporação esparsa. O valor predefinido é None.</li>
 </ul>
-<p>Para ativar a pesquisa híbrida durante a fase de consulta, defina <code translate="no">vector_store_query_mode</code> para "hybrid". Isto irá combinar e classificar os resultados de pesquisa da pesquisa semântica e da pesquisa de texto completo. Vamos testar com uma consulta de exemplo: "O que é que o autor aprendeu na Viaweb?":</p>
+<p>Para ativar a pesquisa híbrida durante a fase de consulta, defina ` <code translate="no">vector_store_query_mode</code> ` como «hybrid». Isto irá combinar e reclassificar os resultados de pesquisa tanto da pesquisa semântica como da pesquisa de texto completo. Vamos testar com uma consulta de exemplo: «O que é que o autor aprendeu na Viaweb?»:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> textwrap
 
 query_engine = index.as_query_engine(
@@ -175,9 +175,9 @@ rate as the ultimate test of a startup at Viaweb.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Os analisadores desempenham um papel vital na pesquisa de texto integral, dividindo as frases em tokens e efectuando o processamento lexical, tal como a remoção de palavras-chave e de palavras de paragem. Normalmente, são específicos do idioma. Para mais pormenores, consulte o <a href="https://milvus.io/docs/analyzer-overview.md#Analyzer-Overview">Milvus Analyzer Guide</a>.</p>
-<p>O Milvus suporta dois tipos de analisadores: <strong>Analisadores incorporados</strong> e <strong>Analisadores personalizados</strong>. Por padrão, se <code translate="no">enable_sparse</code> estiver definido como True, <code translate="no">MilvusVectorStore</code> utiliza o <code translate="no">BM25BuiltInFunction</code> com configurações padrão, empregando o analisador incorporado padrão que tokeniza o texto com base na pontuação.</p>
-<p>Para usar um analisador diferente ou personalizar o existente, você pode fornecer valores para o argumento <code translate="no">analyzer_params</code> ao construir o <code translate="no">BM25BuiltInFunction</code>. Em seguida, defina essa função como <code translate="no">sparse_embedding_function</code> em <code translate="no">MilvusVectorStore</code>.</p>
+    </button></h3><p>Os analisadores desempenham um papel vital na pesquisa de texto completo, dividindo as frases em tokens e realizando o processamento lexical, como a redução a raiz e a remoção de palavras de stop. Normalmente, são específicos para cada idioma. Para mais detalhes, consulte <a href="https://milvus.io/docs/analyzer-overview.md#Analyzer-Overview">o Guia do Analisador do Milvus</a>.</p>
+<p>O Milvus suporta dois tipos de analisadores: <strong>Analisadores Integrados</strong> e <strong>Analisadores Personalizados</strong>. Por predefinição, se <code translate="no">enable_sparse</code> estiver definido como True, <code translate="no">MilvusVectorStore</code> utiliza o <code translate="no">BM25BuiltInFunction</code> com as configurações predefinidas, recorrendo ao analisador integrado padrão que tokeniza o texto com base na pontuação.</p>
+<p>Para utilizar um analisador diferente ou personalizar o existente, pode fornecer valores ao argumento « <code translate="no">analyzer_params</code> » ao criar o « <code translate="no">BM25BuiltInFunction</code> ». Em seguida, defina esta função como « <code translate="no">sparse_embedding_function</code> » em « <code translate="no">MilvusVectorStore</code> ».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus.utils <span class="hljs-keyword">import</span> BM25BuiltInFunction
 
 bm25_function = BM25BuiltInFunction(
@@ -203,7 +203,7 @@ vector_store = MilvusVectorStore(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-04-17 03:38:48,085 [DEBUG][_create_connection]: Created new connection using: 61afd81600cb46ee89f887f16bcbfe55 (async_milvus_client.py:547)
 </code></pre>
-<h2 id="Hybrid-Search-with-Other-Sparse-Embedding" class="common-anchor-header">Pesquisa híbrida com outras incorporações esparsas<button data-href="#Hybrid-Search-with-Other-Sparse-Embedding" class="anchor-icon" translate="no">
+<h2 id="Hybrid-Search-with-Other-Sparse-Embedding" class="common-anchor-header">Pesquisa híbrida com outras funções de incorporação esparsa<button data-href="#Hybrid-Search-with-Other-Sparse-Embedding" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -218,11 +218,11 @@ vector_store = MilvusVectorStore(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para além de combinar a pesquisa semântica com a BM25, o Milvus também suporta a pesquisa híbrida utilizando uma função de incorporação esparsa como a <a href="https://arxiv.org/abs/2402.03216">BGE-M3</a>. O exemplo seguinte utiliza o sítio <code translate="no">BGEM3SparseEmbeddingFunction</code> para gerar embeddings esparsos.</p>
-<p>Primeiro, precisamos de instalar o pacote <code translate="no">FlagEmbedding</code>:</p>
+    </button></h2><p>Para além de combinar a pesquisa semântica com o BM25, o Milvus também suporta a pesquisa híbrida utilizando uma função de incorporação esparsa, como <a href="https://arxiv.org/abs/2402.03216">o BGE-M3</a>. O exemplo seguinte utiliza a função integrada <code translate="no">BGEM3SparseEmbeddingFunction</code> para gerar incorporações esparsas.</p>
+<p>Primeiro, temos de instalar o pacote <code translate="no">FlagEmbedding</code>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">pip install -q FlagEmbedding</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Em seguida, vamos construir o armazenamento e o índice de vectores utilizando o modelo predefinido do OpenAI para a incorporação de densen e o BGE-M3 incorporado para a incorporação esparsa:</p>
+<p>Em seguida, vamos criar o armazenamento de vetores e o índice utilizando o modelo padrão da OpenAI para a incorporação densa e o BGE-M3 integrado para a incorporação esparsa:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.vector_stores.milvus.utils <span class="hljs-keyword">import</span> BGEM3SparseEmbeddingFunction
 
 vector_store = MilvusVectorStore(
@@ -241,7 +241,7 @@ index = VectorStoreIndex.from_documents(documents, storage_context=storage_conte
 2025-04-17 03:39:02,074 [DEBUG][_create_connection]: Created new connection using: ff4886e2f8da44e08304b748d9ac9b51 (async_milvus_client.py:547)
 Chunks: 100%|██████████| 1/1 [00:00&lt;00:00,  1.07it/s]
 </code></pre>
-<p>Agora vamos executar uma consulta de pesquisa híbrida com uma pergunta de exemplo:</p>
+<p>Agora, vamos realizar uma consulta de pesquisa híbrida com uma pergunta de exemplo:</p>
 <pre><code translate="no" class="language-python">query_engine = index.as_query_engine(
     vector_store_query_mode=<span class="hljs-string">&quot;hybrid&quot;</span>, similarity_top_k=<span class="hljs-number">5</span>
 )
@@ -270,13 +270,13 @@ prestigious, and the challenges and rewards of running a startup.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Você também pode personalizar a função de incorporação esparsa, desde que ela herde de <code translate="no">BaseSparseEmbeddingFunction</code>, incluindo os seguintes métodos:</p>
+    </button></h3><p>Também é possível personalizar a função de embedding esparso, desde que esta herde de ` <code translate="no">BaseSparseEmbeddingFunction</code>`, incluindo os seguintes métodos:</p>
 <ul>
-<li><code translate="no">encode_queries</code>: Este método converte os textos em uma lista de embeddings esparsos para consultas.</li>
-<li><code translate="no">encode_documents</code>: Este método converte o texto numa lista de embeddings esparsos para documentos.</li>
+<li><code translate="no">encode_queries</code>: Este método converte textos numa lista de embeddings esparsos para consultas.</li>
+<li><code translate="no">encode_documents</code>: Este método converte texto numa lista de embeddings esparsos para documentos.</li>
 </ul>
-<p>A saída de cada método deve seguir o formato do embedding esparso, que é uma lista de dicionários. Cada dicionário deve ter uma chave (um número inteiro) que representa a dimensão e um valor correspondente (um float) que representa a magnitude da incorporação nessa dimensão (por exemplo, {1: 0,5, 2: 0,3}).</p>
-<p>Por exemplo, aqui está uma implementação de função de incorporação esparsa personalizada usando BGE-M3:</p>
+<p>A saída de cada método deve seguir o formato da incorporação esparsa, que é uma lista de dicionários. Cada dicionário deve ter uma chave (um número inteiro) que representa a dimensão e um valor correspondente (um número real) que representa a magnitude da incorporação nessa dimensão (por exemplo, {1: 0,5, 2: 0,3}).</p>
+<p>Por exemplo, eis uma implementação de uma função de embedding esparso personalizada utilizando o BGE-M3:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> FlagEmbedding <span class="hljs-keyword">import</span> BGEM3FlagModel
 <span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>
 <span class="hljs-keyword">from</span> llama_index.vector_stores.milvus.utils <span class="hljs-keyword">import</span> BaseSparseEmbeddingFunction
@@ -310,7 +310,7 @@ prestigious, and the challenges and rewards of running a startup.
             result[<span class="hljs-built_in">int</span>(k)] = raw_output[k]
         <span class="hljs-keyword">return</span> result
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Customize-hybrid-reranker" class="common-anchor-header">Personalizar o reranker híbrido<button data-href="#Customize-hybrid-reranker" class="anchor-icon" translate="no">
+<h2 id="Customize-hybrid-reranker" class="common-anchor-header">Personalizar o reclassificador híbrido<button data-href="#Customize-hybrid-reranker" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -325,17 +325,22 @@ prestigious, and the challenges and rewards of running a startup.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus suporta dois tipos de <a href="https://milvus.io/docs/weighted-ranker.md">estratégias de reranking</a>: Reciprocal Rank Fusion (RRF) e Weighted Scoring. O classificador padrão na pesquisa híbrida do <code translate="no">MilvusVectorStore</code> é o RRF com k=60. Para personalizar o classificador híbrido, modifique os seguintes parâmetros:</p>
+    </button></h2><p>O Milvus suporta dois tipos de <a href="https://milvus.io/docs/weighted-ranker.md">estratégias de reclassificação</a>: Reciprocal Rank Fusion (RRF) e Weighted Scoring. O classificador predefinido numa pesquisa híbrida d <code translate="no">MilvusVectorStore</code> a é o RRF com k=60. Para personalizar o classificador híbrido, altere os seguintes parâmetros:</p>
 <ul>
-<li><code translate="no">hybrid_ranker (str)</code>: Especifica o tipo de classificador utilizado nas consultas de pesquisa híbrida. Atualmente só suporta ["RRFRanker", "WeightedRanker"]. A predefinição é "RRFRanker".</li>
-<li><code translate="no">hybrid_ranker_params (dict, optional)</code>: Parâmetros de configuração para o classificador híbrido. A estrutura deste dicionário depende do classificador específico que está a ser utilizado:<ul>
-<li>Para "RRFRanker", deve incluir:<ul>
-<li>"k" (int): Um parâmetro utilizado no Reciprocal Rank Fusion (RRF). Este valor é utilizado para calcular as pontuações de classificação como parte do algoritmo RRF, que combina várias estratégias de classificação numa única pontuação para melhorar a relevância da pesquisa. O valor predefinido é 60 se não for especificado.</li>
+<li><code translate="no">hybrid_ranker (str)</code>: Especifica o tipo de classificador utilizado nas consultas de pesquisa híbrida. Atualmente, suporta apenas ["RRFRanker", “WeightedRanker”]. O valor predefinido é "RRFRanker".</li>
+<li><code translate="no">hybrid_ranker_params (dict, optional)</code>: Parâmetros de configuração para o classificador híbrido. A estrutura deste dicionário depende do classificador específico que está a ser utilizado:
+<ul>
+<li>Para o «RRFRanker», deve incluir:
+<ul>
+<li>“k” (int): Um parâmetro utilizado na Fusão Recíproca de Classificação (RRF). Este valor é utilizado para calcular as pontuações de classificação como parte do algoritmo RRF, que combina várias estratégias de classificação numa única pontuação para melhorar a relevância da pesquisa. O valor predefinido é 60, caso não seja especificado.</li>
 </ul></li>
-<li>Para "WeightedRanker", espera-se:<ul>
-<li>"weights" (lista de float): Uma lista de exatamente dois pesos:<ol>
+<li>Para o «WeightedRanker», espera-se:
+<ul>
+<li>«weights» (lista de float): Uma lista com exatamente dois pesos:
+<ol>
 <li>O peso para o componente de incorporação densa.</li>
-<li>Estes pesos são utilizados para equilibrar a importância dos componentes densos e esparsos das incorporações no processo de recuperação híbrida. Os pesos predefinidos são [1.0, 1.0] se não forem especificados.</li>
+<li>O peso para o componente de incorporação esparsa.
+Estes pesos são utilizados para equilibrar a importância dos componentes denso e esparso das incorporações no processo de recuperação híbrido. Os pesos predefinidos são [1,0; 1,0], caso não sejam especificados.</li>
 </ol></li>
 </ul></li>
 </ul></li>

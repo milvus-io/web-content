@@ -2,8 +2,8 @@
 id: range-search.md
 title: 범위 검색
 summary: >-
-  범위 검색은 반환되는 개체의 거리나 점수를 특정 범위로 제한함으로써 검색 결과의 관련성을 높여줍니다. 이 페이지에서는 범위 검색이 무엇인지,
-  그리고 범위 검색을 수행하는 방법을 이해하는 데 도움을 드립니다.
+  범위 검색은 반환되는 개체의 거리나 점수를 특정 범위 내로 제한함으로써 검색 결과의 관련성을 높여줍니다. 이 페이지에서는 범위 검색이
+  무엇인지, 그리고 범위 검색을 수행하는 방법을 이해하는 데 도움을 드립니다.
 ---
 <h1 id="Range-Search" class="common-anchor-header">범위 검색<button data-href="#Range-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>범위 검색은 반환되는 엔티티의 거리나 점수를 특정 범위로 제한하여 검색 결과의 관련성을 높입니다. 이 페이지에서는 범위 검색이 무엇인지, 그리고 범위 검색을 수행하는 절차를 이해하는 데 도움을 드립니다.</p>
+    </button></h1><p>범위 검색은 반환되는 엔티티의 거리나 점수를 특정 범위로 제한하여 검색 결과의 관련성을 높여줍니다. 이 페이지에서는 범위 검색이 무엇인지, 그리고 범위 검색을 수행하는 절차를 이해하는 데 도움을 드립니다.</p>
 <h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -43,7 +43,7 @@ summary: >-
    <span>범위 검색</span>
   
  </span></p>
-<p>위 다이어그램에서 볼 수 있듯이, 범위 검색 요청에는 <strong>반경(radius</strong> )과 <strong>범위 필터(range_filter</strong>)라는 두 가지 매개변수가 포함됩니다. Milvus는 범위 검색 요청을 수신하면 다음과 같은 작업을 수행합니다:</p>
+<p>위 다이어그램에서 볼 수 있듯이, 범위 검색 요청에는 <strong>반경(radius</strong> )과 <strong>범위 필터(range_filter</strong>)라는 두 가지 매개변수가 포함됩니다. Milvus는 범위 검색 요청을 수신하면 다음과 같은 작업을 수행합니다.</p>
 <ul>
 <li><p>지정된 메트릭 유형(<strong>COSINE</strong>)을 사용하여 쿼리 벡터와 가장 유사한 모든 벡터 임베딩을 찾습니다.</p></li>
 <li><p>쿼리 벡터와의 <strong>거리</strong> 또는 <strong>점수가</strong> <strong>반경(radius</strong> ) 및 <strong>range_filter</strong> 매개변수로 지정된 범위 내에 속하는 벡터 임베딩을 필터링합니다.</p></li>
@@ -68,7 +68,7 @@ summary: >-
    </tr>
    <tr>
      <td><p><code translate="no">COSINE</code></p></td>
-     <td><p>코사인 거리가 클수록 유사도가 더 높음을 나타냅니다.</p></td>
+     <td><p>COSINE 거리가 클수록 유사성이 더 높음을 나타냅니다.</p></td>
      <td><p>가장 유사한 벡터 임베딩을 무시하려면 다음 조건을 충족해야 합니다.</p><p><code translate="no">radius</code> &lt; 거리 &lt;= <code translate="no">range_filter</code></p></td>
    </tr>
    <tr>
@@ -78,7 +78,7 @@ summary: >-
    </tr>
    <tr>
      <td><p><code translate="no">HAMMING</code></p></td>
-     <td><p>해밍 거리가 작을수록 유사성이 더 높음을 나타냅니다.</p></td>
+     <td><p>해밍 거리가 작을수록 유사도가 높음을 나타냅니다.</p></td>
      <td><p>가장 유사한 벡터 임베딩을 무시하려면 다음 조건을 충족해야 합니다.</p><p><code translate="no">range_filter</code> &lt;= 거리 &lt; <code translate="no">radius</code></p></td>
    </tr>
 </table>
@@ -97,7 +97,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>이 섹션에서는 범위 검색을 수행하는 방법을 보여줍니다. 다음 코드 예제의 검색 요청에는 메트릭 유형이 지정되어 있지 않으므로, 기본 메트릭 유형인 <strong>COSINE이</strong> 적용됨을 의미합니다. 이 경우 <strong>반경</strong> 값이 <strong>range_filter</strong> 값보다 작도록 해야 합니다.</p>
+    </button></h2><p>이 섹션에서는 범위 검색을 수행하는 방법을 설명합니다. 다음 코드 예제의 검색 요청에는 메트릭 유형이 지정되어 있지 않으므로, 기본 메트릭 유형인 <strong>COSINE이</strong> 적용됩니다. 이 경우 <strong>반경</strong> 값이 <strong>range_filter</strong> 값보다 작아야 합니다.</p>
 <p>다음 코드 스니펫에서 ` <code translate="no">radius</code> `을 ` <code translate="no">0.4</code> `으로, ` <code translate="no">range_filter</code> `을 ` <code translate="no">0.6</code> `으로 설정하면 Milvus는 쿼리 벡터와의 거리 또는 점수가 <strong>0.4에서</strong> <strong>0.6</strong> 사이인 모든 엔티티를 반환합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -180,9 +180,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

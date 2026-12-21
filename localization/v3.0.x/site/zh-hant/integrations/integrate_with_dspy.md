@@ -1,9 +1,9 @@
 ---
 id: integrate_with_dspy.md
-summary: 本指南展示了如何使用DSPy的retriever模組之一MilvusRM來優化RAG程式。
-title: 整合 Milvus 與 DSPy
+summary: 本指南將示範如何使用 MilvusRM（DSPy 的其中一個檢索模組）來優化 RAG 程式。
+title: 將 Milvus 與 DSPy 整合
 ---
-<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">整合 Milvus 與 DSPy<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
+<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">將 Milvus 與 DSPy 整合<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,8 +35,8 @@ title: 整合 Milvus 與 DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy 由 Stanford NLP Group 推出，是一個突破性的程式框架，專門用來優化語言模型中的提示和權重，尤其是在大型語言模型 (LLM) 整合在管道的多個階段的情況下，更有價值。DSPy 採用了以學習為基礎的方法，有別於依賴手動製作和調整的傳統提示工程技術。透過吸收問答範例，DSPy 可針對特定任務動態產生最佳化的提示。這種創新的方法能夠無縫地重新組合整個管道，省去持續手動調整提示的需要。DSPy 的 Pythonic 語法提供各種可組合與宣告式模組，簡化了 LLM 的指令。</p>
-<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">使用 DSPy 的優點<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
+    </button></h2><p>由史丹佛大學自然語言處理研究組（Stanford NLP Group）推出的 DSPy，是一個開創性的程式化框架，旨在優化語言模型內的提示詞與權重，特別適用於將大型語言模型（LLMs）整合至處理流程多個階段的場景。 有別於依賴手動編寫與微調的傳統提示工程技術，DSPy 採用基於學習的方法。透過吸收問答範例，DSPy 能動態生成針對特定任務量身打造的優化提示。此創新方法使整個處理管線能夠無縫重組，無需持續手動調整提示。 DSPy 的 Python 風格語法提供了多種可組合且聲明式的模組，簡化了大型語言模型的指令下達。</p>
+<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">使用 DSPy 的優勢<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -52,9 +52,9 @@ title: 整合 Milvus 與 DSPy
         ></path>
       </svg>
     </button></h2><ul>
-<li>程式設計方法：DSPy 將管道抽象為文字轉換圖形，而不只是提示 LLM，為 LM 管道開發提供了系統化的程式設計方法。其宣告式模組可進行結構化設計與最佳化，取代傳統提示範本的試誤法。</li>
-<li>效能提升：DSPy 證實比現有方法有顯著的效能提升。透過案例研究，它的表現優於標準提示和專家建立的示範，即使編譯成較小的 LM 模型，也能展示其多功能性和有效性。</li>
-<li>模組化抽象：DSPy 有效地抽象出 LM 管線開發的複雜層面，例如分解、微調與模型選擇。有了 DSPy，一個簡潔的程式可以無縫地轉換成各種模型的指令，例如 GPT-4、Llama2-13b 或 T5-base，從而簡化開發過程並提昇效能。</li>
+<li>程式化方法：DSPy 將管線抽象化為文字轉換圖，而非僅對大型語言模型進行提示，從而為大型語言模型管線開發提供系統化的程式化方法。其宣告式模組可實現結構化的設計與優化，取代了傳統提示範本的試錯法。</li>
+<li>效能提升：相較於現有方法，DSPy 展現出顯著的效能提升。透過案例研究，其表現優於標準提示詞及專家編寫的示範程式，即使編譯為較小的語言模型，仍能展現其多功能性與有效性。</li>
+<li>模組化抽象化：DSPy 有效抽象化了大型語言模型（LM）管線開發中的複雜環節，例如分解、微調及模型選擇。透過 DSPy，一段簡潔的程式碼可無縫轉換為適用於各種模型（如 GPT-4、Llama2-13b 或 T5-base）的指令，從而簡化開發流程並提升效能。</li>
 </ul>
 <h2 id="Modules" class="common-anchor-header">模組<button data-href="#Modules" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -71,13 +71,17 @@ title: 整合 Milvus 與 DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>建構 LLM 管道有許多元件。在此，我們將介紹一些關鍵元件，以提供對 DSPy 運作方式的高層次瞭解。</p>
-<p>
+    </button></h2><p>構建大型語言模型（LLM）管道涉及眾多組件。在此，我們將介紹一些關鍵組件，以幫助您從高層面理解 DSPy 的運作方式。</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" />
-   </span> <span class="img-wrapper"> <span>DSPy 模組</span> </span></p>
-<p>簽名：DSPy 中的簽章 (Signature) 是宣告性的規格，概述模組的輸入/輸出行為，在執行任務時引導語言模型。 模組 (Module)：DSPy 模組是程式利用語言模型 (LM) 的基本元件。它們抽象出各種提示技術，例如連鎖思考或 ReAct，並可適應處理任何 DSPy Signature。這些模組具有可學習的參數，以及處理輸入和產生輸出的能力，可結合形成更大的程式，其靈感來自 PyTorch 中的 NN 模組，但專為 LM 應用程式量身打造。 優化器：DSPy 中的優化器可微調 DSPy 程式的參數，例如提示和 LLM 權重，以最大化指定的準確度等指標，進而提升程式效率。</p>
-<h2 id="Why-Milvus-in-DSPy" class="common-anchor-header">為什麼在 DSPy 中使用 Milvus<button data-href="#Why-Milvus-in-DSPy" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" /> 
+   <span>DSPy 模組</span>
+  
+ </span></p>
+<p>簽名（Signature）：DSPy 中的簽名作為宣告式規格，概述模組的輸入／輸出行為，並引導語言模型執行任務。
+模組（Module）：DSPy 模組是利用語言模型（LMs）的程式之基礎元件。 它們抽象化了各種提示技術（例如「思維鏈」或 ReAct），並能靈活處理任何 DSPy 簽名。憑藉可學習的參數以及處理輸入和產生輸出的能力，這些模組可組合成更大的程式，其設計靈感源自 PyTorch 中的神經網路模組，但專為語言模型應用量身打造。
+優化器：DSPy 中的優化器會微調 DSPy 程式的參數（例如提示詞和大型語言模型權重），以最大化精準度等指定指標，從而提升程式效率。</p>
+<h2 id="Why-Milvus-in-DSPy" class="common-anchor-header">為何在 DSPy 中選用 Milvus<button data-href="#Why-Milvus-in-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +96,7 @@ title: 整合 Milvus 與 DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy 是一個強大的程式設計框架，可提升 RAG 應用程式。這類應用程式需要擷取有用的資訊來提升答案品質，而這需要向量資料庫。Milvus 是知名的開放原始碼向量資料庫，可提升效能與擴充性。有了 DSPy 中的retriever 模組 MilvusRM，整合 Milvus 變得無縫。現在，開發人員可以利用 Milvus 強大的向量搜尋功能，使用 DSPy 輕鬆定義和優化 RAG 程式。這項合作結合了 DSPy 的程式設計能力與 Milvus 的搜尋功能，讓 RAG 應用程式更有效率且更具擴充性。</p>
+    </button></h2><p>DSPy 是一個能強化 RAG 應用的強大程式設計框架。此類應用需檢索有用資訊以提升答案品質，這需要向量資料庫的支援。Milvus 是一款廣為人知的開源向量資料庫，能提升效能與可擴展性。透過 DSPy 中的檢索模組 MilvusRM，整合 Milvus 變得無縫銜接。 如今，開發者可透過 DSPy 輕鬆定義並優化 RAG 程式，同時善用 Milvus 強大的向量搜尋能力。這項合作將 DSPy 的程式設計能力與 Milvus 的搜尋功能相結合，使 RAG 應用程式的效率與可擴展性更上一層樓。</p>
 <h2 id="Examples" class="common-anchor-header">範例<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -108,7 +112,7 @@ title: 整合 Milvus 與 DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>現在，讓我們以一個快速的範例來說明如何在 DSPy 中利用 Milvus 來優化 RAG 應用程式。</p>
+    </button></h2><p>現在，讓我們透過一個簡短的範例，示範如何在 DSPy 中運用 Milvus 來優化 RAG 應用程式。</p>
 <h3 id="Prerequisites" class="common-anchor-header">先決條件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -124,12 +128,13 @@ title: 整合 Milvus 與 DSPy
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在建立 RAG 應用程式之前，先安裝 DSPy 和 PyMilvus。</p>
+    </button></h3><p>在建置 RAG 應用程式之前，請先安裝 DSPy 和 PyMilvus。</p>
 <pre><code translate="no" class="language-python">$ pip install <span class="hljs-string">&quot;dspy-ai[milvus]&quot;</span>
 $ pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-如果您使用的是 Google Colab，為了啟用剛安裝的相依性，您可能需要 ** 重新啟動運行時間** (點選螢幕上方的「Runtime」功能表，並從下拉式功能表中選擇「Restart session」)。</div>
+若您使用 Google Colab，為啟用剛安裝的依賴項，您可能需要 **重新啟動執行環境**（點擊螢幕頂端的「Runtime」選單，並從下拉式選單中選擇「Restart session」）。
+</div>
 <h3 id="Loading-the-dataset" class="common-anchor-header">載入資料集<button data-href="#Loading-the-dataset" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -145,7 +150,7 @@ $ pip install -U pymilvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在本範例中，我們使用 HotPotQA 這個複雜問題-答案對的集合作為訓練資料集。我們可以透過 HotPotQA 類載入它們。</p>
+    </button></h3><p>在此範例中，我們使用 HotPotQA（一套複雜的問答對集合）作為訓練資料集。我們可以透過 HotPotQA 類別載入這些資料。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.datasets <span class="hljs-keyword">import</span> HotPotQA
 
 <span class="hljs-comment"># Load the dataset.</span>
@@ -157,7 +162,7 @@ dataset = HotPotQA(
 trainset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.train]
 devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.dev]
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">將資料擷取至 Milvus 向量資料庫<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
+<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">將資料導入 Milvus 向量資料庫<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -172,7 +177,7 @@ devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>將上下文資訊擷取至 Milvus 資料庫，以便進行向量檢索。這個集合應該有<code translate="no">embedding</code> 欄位和<code translate="no">text</code> 欄位。在這種情況下，我們使用 OpenAI 的<code translate="no">text-embedding-3-small</code> 模型作為預設的查詢嵌入函式。</p>
+    </button></h3><p>將上下文資訊導入 Milvus 集合中，以便進行向量檢索。此集合應包含<code translate="no">embedding</code> 欄位與<code translate="no">text</code> 欄位。在此案例中，我們使用 OpenAI 的<code translate="no">text-embedding-3-small</code> 模型作為預設的查詢嵌入函式。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> os
 
@@ -180,7 +185,7 @@ os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span 
 MILVUS_URI = <span class="hljs-string">&quot;example.db&quot;</span>
 MILVUS_TOKEN = <span class="hljs-string">&quot;&quot;</span>
 
-<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 <span class="hljs-keyword">from</span> dspy.retrieve.milvus_rm <span class="hljs-keyword">import</span> openai_embedding_function
 
 client = MilvusClient(uri=MILVUS_URI, token=MILVUS_TOKEN)
@@ -243,7 +248,7 @@ retriever_model = MilvusRM(
 turbo = dspy.OpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo&quot;</span>)
 dspy.settings.configure(lm=turbo)
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Building-signatures" class="common-anchor-header">建立簽章<button data-href="#Building-signatures" class="anchor-icon" translate="no">
+<h3 id="Building-signatures" class="common-anchor-header">建立簽名<button data-href="#Building-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -258,7 +263,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>現在我們已經載入資料，讓我們開始定義管道中子任務的簽章。我們可以定義我們簡單的輸入<code translate="no">question</code> 和輸出<code translate="no">answer</code> ，但因為我們正在建立一個 RAG 管道，所以我們會從 Milvus 擷取上下文資訊。因此，讓我們定義我們的簽章為<code translate="no">context, question --&gt; answer</code> 。</p>
+    </button></h3><p>既然已經載入資料，讓我們開始為管線的子任務定義簽名。我們可以識別簡單的輸入<code translate="no">question</code> 和輸出<code translate="no">answer</code> ，但由於我們正在建構 RAG 管線，因此將從 Milvus 擷取上下文資訊。因此，讓我們將簽名定義為<code translate="no">context, question --&gt; answer</code> 。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">GenerateAnswer</span>(dspy.Signature):
     <span class="hljs-string">&quot;&quot;&quot;Answer questions with short factoid answers.&quot;&quot;&quot;</span>
 
@@ -266,8 +271,8 @@ dspy.settings.configure(lm=turbo)
     question = dspy.InputField()
     answer = dspy.OutputField(desc=<span class="hljs-string">&quot;often between 1 and 5 words&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>我們包含<code translate="no">context</code> 和<code translate="no">answer</code> 欄位的簡短說明，以定義更清楚的指引，說明模型將會接收什麼，應該產生什麼。</p>
-<h3 id="Building-the-pipeline" class="common-anchor-header">建立管道<button data-href="#Building-the-pipeline" class="anchor-icon" translate="no">
+<p>我們為<code translate="no">context</code> 和<code translate="no">answer</code> 字段添加簡短說明，以更清晰地定義模型將接收的內容以及應產生的結果。</p>
+<h3 id="Building-the-pipeline" class="common-anchor-header">建構管線<button data-href="#Building-the-pipeline" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -282,7 +287,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>現在，讓我們定義 RAG 管道。</p>
+    </button></h3><p>現在，讓我們定義 RAG 處理流程。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">RAG</span>(dspy.Module):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, rm</span>):
         <span class="hljs-built_in">super</span>().__init__()
@@ -300,7 +305,7 @@ dspy.settings.configure(lm=turbo)
             context=[item.long_text <span class="hljs-keyword">for</span> item <span class="hljs-keyword">in</span> context], answer=prediction.answer
         )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Executing-the-pipeline-and-getting-the-results" class="common-anchor-header">執行管道並取得結果<button data-href="#Executing-the-pipeline-and-getting-the-results" class="anchor-icon" translate="no">
+<h3 id="Executing-the-pipeline-and-getting-the-results" class="common-anchor-header">執行管線並取得結果<button data-href="#Executing-the-pipeline-and-getting-the-results" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -315,13 +320,13 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>現在，我們已經建立了 RAG 管道。讓我們試試並得到結果。</p>
+    </button></h3><p>現在，我們已經建置了這條 RAG 處理流程。讓我們試運行並取得結果。</p>
 <pre><code translate="no" class="language-python">rag = RAG(retriever_model)
 <span class="hljs-built_in">print</span>(rag(<span class="hljs-string">&quot;who write At My Window&quot;</span>).answer)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Townes Van Zandt
 </code></pre>
-<p>我們可以評估資料集的量化結果。</p>
+<p>我們可以針對資料集評估定量結果。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.evaluate.evaluate <span class="hljs-keyword">import</span> Evaluate
 <span class="hljs-keyword">from</span> dspy.datasets <span class="hljs-keyword">import</span> HotPotQA
 
@@ -333,7 +338,7 @@ metric = dspy.evaluate.answer_exact_match
 score = evaluate_on_hotpotqa(rag, metric=metric)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;rag:&quot;</span>, score)
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Optimizing-the-pipeline" class="common-anchor-header">優化管道<button data-href="#Optimizing-the-pipeline" class="anchor-icon" translate="no">
+<h3 id="Optimizing-the-pipeline" class="common-anchor-header">優化處理流程<button data-href="#Optimizing-the-pipeline" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -348,11 +353,11 @@ score = evaluate_on_hotpotqa(rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>定義這個程式之後，下一步就是編譯。這個過程會更新每個模組內的參數，以提升效能。編譯過程取決於三個關鍵因素：</p>
+    </button></h3><p>定義完這個程式後，下一步是編譯。此過程會更新各模組內的參數，以提升效能。編譯過程取決於三個關鍵因素：</p>
 <ul>
-<li>訓練集：我們會利用訓練資料集中的 20 個問答範例來進行示範。</li>
-<li>驗證指標：我們會建立一個簡單的<code translate="no">validate_context_and_answer</code> 公制。此標準可驗證預測答案的準確性，並確保擷取的上下文包含該答案。</li>
-<li>特定優化器 (提詞器)：DSPy 的編譯器結合了多個 teleprompter，旨在有效優化您的程式。</li>
+<li>訓練集：本次示範將使用訓練資料集中的 20 個問答範例。</li>
+<li>驗證指標：我們將建立一個簡單的「<code translate="no">validate_context_and_answer</code> 」指標。此指標用於驗證預測答案的準確性，並確保檢索到的上下文包含該答案。</li>
+<li>特定優化器（Teleprompter）：DSPy 的編譯器整合了多個 Teleprompter，旨在有效優化您的程式。</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.teleprompt <span class="hljs-keyword">import</span> BootstrapFewShot
 
@@ -377,7 +382,7 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
 <span class="hljs-built_in">print</span>(score)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;compile_rag:&quot;</span>, score)
 <button class="copy-code-btn"></button></code></pre>
-<p>Ragas 分數從之前的 50.0 增加到 52.0，顯示答案品質有所提升。</p>
+<p>Ragas 分數已從之前的 50.0 提升至 52.0，顯示答案品質有所提升。</p>
 <h2 id="Summary" class="common-anchor-header">總結<button data-href="#Summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -393,4 +398,4 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPy 標誌著語言模型互動的一大躍進，透過其可編程介面，有助於演算法和自動最佳化模型提示和權重。利用 DSPy 實作 RAG，可輕鬆適應不同的語言模型或資料集，大幅減少繁瑣的手動介入。</p>
+    </button></h2><p>DSPy 透過其可程式化介面，在語言模型互動方面實現了飛躍性的進步，該介面能促進對模型提示詞與權重的演算法化及自動化優化。藉由運用 DSPy 來實作 RAG，適應各種語言模型或資料集變得輕而易舉，大幅減少了繁瑣的人工干預需求。</p>

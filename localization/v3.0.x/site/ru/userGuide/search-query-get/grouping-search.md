@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Групповой поиск позволяет Milvus группировать результаты поиска по значениям в указанном поле для агрегирования данных на более высоком уровне. Например, с помощью базового поиска ANN можно найти книги, похожие на рассматриваемую, а с помощью группированного поиска — категории книг, которые могут касаться тем, обсуждаемых в этой книге. В данной статье описывается, как использовать группированный поиск, а также приводятся ключевые моменты, которые следует учитывать.</p>
+    </button></h1><p>Групповой поиск позволяет Milvus группировать результаты поиска по значениям в указанном поле для агрегирования данных на более высоком уровне. Например, с помощью базового поиска по ANN можно найти книги, похожие на рассматриваемую, а с помощью группированного поиска — категории книг, которые могут касаться тем, обсуждаемых в этой книге. В данной статье описывается, как использовать группированный поиск, а также приводятся ключевые моменты, которые следует учитывать.</p>
 <h2 id="Overview" class="common-anchor-header">Обзор<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -53,7 +53,7 @@ summary: >-
  </span></p>
 <p>Чтобы повысить разнообразие результатов поиска, в запрос на поиск можно добавить параметр « <code translate="no">group_by_field</code> » для включения группового поиска. Как показано на схеме, можно установить значение параметра « <code translate="no">group_by_field</code> » равным « <code translate="no">docId</code> ». Получив такой запрос, Milvus:</p>
 <ul>
-<li><p>Выполнит поиск с помощью нейронной сети (ANN) на основе предоставленного вектора запроса, чтобы найти все сущности, наиболее похожие на запрос.</p></li>
+<li><p>Выполнит поиск с использованием нейронной сети (ANN) на основе предоставленного вектора запроса, чтобы найти все объекты, наиболее похожие на запрос.</p></li>
 <li><p>Сгруппирует результаты поиска по указанному параметру « <code translate="no">group_by_field</code> », например <code translate="no">docId</code>.</p></li>
 <li><p>Вернет лучшие результаты для каждой группы, как определено параметром <code translate="no">limit</code>, с наиболее похожим объектом из каждой группы.</p></li>
 </ul>
@@ -75,7 +75,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>В этом разделе приведены примеры кода, демонстрирующие использование группового поиска. В следующем примере предполагается, что коллекция содержит поля <code translate="no">id</code>, <code translate="no">vector</code>, <code translate="no">chunk</code> и <code translate="no">docId</code>.</p>
+    </button></h2><p>В этом разделе приведен пример кода, демонстрирующий использование группового поиска. В следующем примере предполагается, что коллекция содержит поля <code translate="no">id</code>, <code translate="no">vector</code>, <code translate="no">chunk</code> и <code translate="no">docId</code>.</p>
 <pre><code translate="no" class="language-plaintext">[
         {&quot;id&quot;: 0, &quot;vector&quot;: [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592], &quot;chunk&quot;: &quot;pink_8682&quot;, &quot;docId&quot;: 1},
         {&quot;id&quot;: 1, &quot;vector&quot;: [0.19886812562848388, 0.06023560599112088, 0.6976963061752597, 0.2614474506242501, 0.838729485096104], &quot;chunk&quot;: &quot;red_7025&quot;, &quot;docId&quot;: 5},
@@ -90,7 +90,7 @@ summary: >-
 ]
 
 <button class="copy-code-btn"></button></code></pre>
-<p>В запросе на поиск установите для полей <code translate="no">group_by_field</code> и <code translate="no">output_fields</code> значение <code translate="no">docId</code>. Milvus сгруппирует результаты по указанному полю и вернет наиболее похожую сущность из каждой группы, включая значение <code translate="no">docId</code> для каждой возвращаемой сущности.</p>
+<p>В запросе на поиск установите для полей <code translate="no">group_by_field</code> и <code translate="no">output_fields</code> значение <code translate="no">docId</code>. Milvus сгруппирует результаты по указанному полю и вернёт наиболее похожую сущность из каждой группы, включая значение <code translate="no">docId</code> для каждой возвращаемой сущности.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -165,8 +165,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -409,8 +409,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -583,9 +583,9 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <p>В приведенном выше примере:</p>
 <ul>
 <li><p><code translate="no">group_size</code>: Указывает желаемое количество объектов, которые должны возвращаться в каждой группе. Например, установка значения <code translate="no">group_size=2</code> означает, что каждая группа (или каждый <code translate="no">docId</code>) в идеале должна возвращать два наиболее похожих абзаца (или <strong>фрагмента</strong>). Если параметр <code translate="no">group_size</code> не задан, система по умолчанию возвращает один результат в каждой группе.</p></li>
-<li><p><code translate="no">strict_group_size</code>: Этот булевый параметр определяет, должна ли система строго соблюдать количество, заданное параметром <code translate="no">group_size</code>. При значении <code translate="no">strict_group_size=True</code> система будет пытаться включить в каждую группу точное количество элементов, указанное параметром <code translate="no">group_size</code> (например, два абзаца), если только в данной группе не будет недостаточно данных. По умолчанию (<code translate="no">strict_group_size=False</code>) система уделяет приоритетное внимание соблюдению количества групп, указанного параметром <code translate="no">limit</code>, а не обеспечению того, чтобы каждая группа содержала <code translate="no">group_size</code> элементов. Такой подход, как правило, более эффективен в случаях, когда распределение данных неравномерно.</p></li>
+<li><p><code translate="no">strict_group_size</code>: Этот булевый параметр определяет, должна ли система строго соблюдать количество, заданное параметром <code translate="no">group_size</code>. При значении <code translate="no">strict_group_size=True</code> система будет пытаться включить в каждую группу точное количество элементов, указанное параметром <code translate="no">group_size</code> (например, два абзаца), за исключением случаев, когда в данной группе недостаточно данных. По умолчанию (<code translate="no">strict_group_size=False</code>) система уделяет приоритетное внимание соблюдению количества групп, указанного параметром <code translate="no">limit</code>, а не обеспечению того, чтобы каждая группа содержала <code translate="no">group_size</code> элементов. Такой подход, как правило, более эффективен в случаях, когда распределение данных неравномерно.</p></li>
 </ul>
-<p>Дополнительные сведения о параметрах см. в разделе <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
+<p>Дополнительные сведения о параметрах см. в разделе <a href="https://docs.zilliz.com/reference/python/python/Vector-search">«search</a>».</p>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Сортировка групп по скалярному полю<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -601,8 +601,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы можете совместить «Групповой поиск» (Grouping Search) с «Сортировкой по скалярному полю» ( <code translate="no">order_by_fields</code> ), чтобы упорядочить группы по скалярному полю. Это полезно, когда вам нужны разнообразные результаты в разных группах, но при этом вы хотите, чтобы группы следовали порядку, значимому для бизнеса, например, по цене или рейтингу.</p>
-<p>В следующем примере результаты поиска сгруппированы по параметру « <code translate="no">category</code> », в каждую группу входит не более трёх объектов, а возвращённые группы отсортированы по значению « <code translate="no">price</code> » от наименьшего к наибольшему.</p>
+    </button></h2><p>Вы можете совместить «Групповой поиск» (Grouping Search) с «Сортировкой по скалярному полю» ( <code translate="no">order_by_fields</code> ), чтобы отсортировать группы по скалярному полю. Это полезно, когда вам нужны разнообразные результаты в разных группах, но при этом вы хотите, чтобы группы следовали порядку, значимому для бизнеса, например, по цене или рейтингу.</p>
+<p>В следующем примере результаты поиска сгруппированы по параметру « <code translate="no">category</code> », в каждую группу входит не более трёх объектов, а возвращённые группы отсортированы по параметру « <code translate="no">price</code> » от наименьшего к наибольшему значению.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -771,7 +771,7 @@ milvus::SearchResponse response;
     std::cout &lt;&lt; rows &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>В приведённом выше запросе параметр ` <code translate="no">limit=20</code> ` означает, что Milvus выбирает до 20 групп, а не 20 объектов. Поскольку ` <code translate="no">group_size=3</code>`, плоский список результатов может содержать в общей сложности до 60 объектов.</p>
+<p>В приведенном выше запросе параметр ` <code translate="no">limit=20</code> ` означает, что Milvus выбирает до 20 групп, а не 20 объектов. Поскольку ` <code translate="no">group_size=3</code>`, плоский список результатов может содержать в общей сложности до 60 объектов.</p>
 <p>При использовании <code translate="no">order_by_fields</code> вместе с <code translate="no">group_by_field</code> Milvus сортирует группы по указанному значению скалярного поля ведущего объекта каждой группы. Внутри каждой группы объекты остаются отсортированными по степени сходства с вектором запроса.</p>
 <h2 id="Considerations" class="common-anchor-header">Рекомендации<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -790,8 +790,8 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>Индексирование</strong>: Эта функция группировки работает только для коллекций, индексированных с использованием следующих типов индексов: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
-<li><p><strong>Количество групп</strong>: Параметр ` <code translate="no">limit</code> ` определяет количество групп, из которых возвращаются результаты поиска, а не конкретное количество сущностей в каждой группе. Установка подходящего значения ` <code translate="no">limit</code> ` помогает контролировать разнообразие результатов поиска и производительность запроса. Уменьшение значения ` <code translate="no">limit</code> ` может снизить вычислительные затраты, если данные распределены плотно или существует озабоченность по поводу производительности.</p></li>
+<li><p><strong>Количество групп</strong>: Параметр ` <code translate="no">limit</code> ` определяет количество групп, из которых возвращаются результаты поиска, а не конкретное количество объектов в каждой группе. Установка подходящего значения ` <code translate="no">limit</code> ` помогает контролировать разнообразие результатов поиска и производительность запроса. Уменьшение значения ` <code translate="no">limit</code> ` может снизить вычислительные затраты, если данные распределены плотно или существует озабоченность по поводу производительности.</p></li>
 <li><p><strong>Количество объектов в группе</strong>: Параметр <code translate="no">group_size</code> управляет количеством объектов, возвращаемых в каждой группе. Настройка параметра <code translate="no">group_size</code> в соответствии с вашим сценарием использования может повысить насыщенность результатов поиска. Однако при неравномерном распределении данных некоторые группы могут возвращать меньшее количество объектов, чем указано в параметре <code translate="no">group_size</code>, особенно в условиях ограниченного объема данных.</p></li>
-<li><p><strong>Строгий размер группы</strong>: при использовании параметра ` <code translate="no">strict_group_size=True</code>` система будет пытаться вернуть указанное количество сущностей (`<code translate="no">group_size</code>`) для каждой группы, за исключением случаев, когда в данной группе недостаточно данных. Этот параметр обеспечивает постоянное количество сущностей в каждой группе, но может привести к снижению производительности при неравномерном распределении данных или ограниченных ресурсах. Если строгое количество сущностей не требуется, установка параметра ` <code translate="no">strict_group_size=False</code> ` может повысить скорость выполнения запросов.</p></li>
-<li><p>Если векторы запроса уже существуют в целевой коллекции, рассмотрите возможность использования <code translate="no">ids</code> вместо их извлечения перед поиском. Подробности см. в разделе <a href="/docs/ru/primary-key-search.md">«Поиск по первичному ключу</a>».</p></li>
+<li><p><strong>Строгий размер группы</strong>: при значении <code translate="no">strict_group_size=True</code> система будет пытаться вернуть указанное количество сущностей (<code translate="no">group_size</code>) для каждой группы, за исключением случаев, когда в данной группе недостаточно данных. Этот параметр обеспечивает постоянное количество сущностей в каждой группе, но может привести к снижению производительности при неравномерном распределении данных или ограниченных ресурсах. Если строгое количество сущностей не требуется, установка значения <code translate="no">strict_group_size=False</code> может повысить скорость выполнения запросов.</p></li>
+<li><p>Если векторы запроса уже существуют в целевой коллекции, рассмотрите возможность использования параметра ` <code translate="no">ids</code> ` вместо их извлечения перед поиском. Подробности см. в разделе <a href="/docs/ru/primary-key-search.md">«Поиск по первичному ключу</a>».</p></li>
 </ul>

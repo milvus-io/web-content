@@ -92,8 +92,8 @@ title: 管理資源群組
     </button></h2><div class="alert note">
 <p>若要透過 Helm<a href="/docs/zh-hant/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">部署群組</a>設定 `<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> `，需使用 Milvus Helm Chart<code translate="no">5.0.36</code> 或更新版本。較早版本的 Chart 會靜默忽略 `<code translate="no">groups</code> ` 欄位。在其他 Kubernetes 環境中，請直接在 Pod 規格中設定環境變數。</p>
 </div>
-<p>在 Kubernetes 部署中，保持 QueryNode 和 StreamingNode 配置穩定性的建議方法，是透過環境變數指派靜態資源群組標籤。在 Pod 上設定<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ，Milvus 便會將節點會話註冊至標有<code translate="no">RESOURCE_GROUP</code> 伺服器標籤的資源群組。</p>
-<p>對於 QueryNodes，Milvus 會將此伺服器標籤用作節點的資源群組。若標記好的 QueryNode 加入叢集時，該命名資源群組尚不存在，Milvus 會自動建立該資源群組，並將<code translate="no">requests.nodeNum</code> 設定為<code translate="no">0</code> ，同時賦予較高的<code translate="no">limits.nodeNum</code> 值。您仍可日後使用宣告式資源群組 API 來調整資源群組設定。</p>
+<p>在 Kubernetes 部署中，保持 QueryNode 和 StreamingNode 配置穩定性的建議方法，是透過環境變數指派靜態資源群組標籤。在 Pod 上設定<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ，Milvus 便會將節點會話註冊至標有<code translate="no">RESOURCE_GROUP</code> 伺服器標籤的節點。</p>
+<p>對於 QueryNodes，Milvus 會將此伺服器標籤用作節點的資源群組。若標記好的 QueryNode 加入叢集時，該命名資源群組尚不存在，Milvus 會自動建立該資源群組，並將<code translate="no">requests.nodeNum</code> 設定為<code translate="no">0</code> ，同時賦予較高的<code translate="no">limits.nodeNum</code> 值。您日後仍可使用宣告式資源群組 API 來調整資源群組設定。</p>
 <p>對於 StreamingNodes，相同的標籤用以識別該 StreamingNode 的資源群組。此機制用於與串流相關的資源群組隔離，包括<code translate="no">streaming.primaryResourceGroup</code> 和<code translate="no">streaming.strictResourceGroupIsolation.enabled</code> 。</p>
 <p>此模型特別適用於雲原生及多可用區 (multi-AZ) 部署，因為資源群組的成員資格會遵循 Pod 身分識別與排程規則。例如，若某個特定可用區的 Deployment 中所有 Pod 皆攜帶相同的資源群組環境變數，則替換的 Pod 將自動重新加入相同的 Milvus 資源群組，無需執行手動的節點轉移操作。</p>
 <p>以下 Helm 值將 QueryNode 和 StreamingNode 劃分為兩個靜態資源群組。Kubernetes 標籤與<code translate="no">nodeSelector</code> 值用於控制配置位置，而<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 則控制 Milvus 資源群組的成員資格。</p>
@@ -143,7 +143,7 @@ title: 管理資源群組
         <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
           <span class="hljs-attr">value:</span> <span class="hljs-string">rg-b</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pod 開始執行後，請透過 etcd 中的動態配置來設定負載計畫。請勿將 `<code translate="no">user.yaml</code> ` 用於藍綠切換或執行時負載計畫切換，因為 `<code translate="no">user.yaml</code> ` 由 Helm 渲染，且僅在 Milvus 重新啟動後才會生效。以下指令假設 Milvus 的根路徑為 `<code translate="no">by-dev</code>`，這是 Helm 安裝的預設值。 若您的發行版使用不同的根路徑，請將<code translate="no">by-dev</code> 替換為您所設定的根路徑。</p>
+<p>Pod 開始運行後，請透過 etcd 中的動態配置來設定負載計畫。請勿將 `<code translate="no">user.yaml</code> ` 用於藍綠切換或運行時負載計畫切換，因為 `<code translate="no">user.yaml</code> ` 由 Helm 渲染，且僅在 Milvus 重新啟動後才會生效。以下指令假設 Milvus 的根路徑為 `<code translate="no">by-dev</code>`，這是 Helm 安裝的預設值。 若您的發行版使用不同的根路徑，請將<code translate="no">by-dev</code> 替換為您所設定的根路徑。</p>
 <pre><code translate="no" class="language-bash">ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
@@ -195,7 +195,7 @@ node_num = <span class="hljs-number">0</span>
     <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;Failed to create the resource group.&quot;</span>)
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>列出資源群組。</p>
-<p>建立資源群組後，您便可在資源群組清單中看到該群組。</p>
+<p>建立資源群組後，您即可在資源群組清單中看到該群組。</p>
 <p>若要檢視 Milvus 實例中的資源群組清單，請依下列步驟操作：</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group list: <span class="hljs-subst">{rgs}</span>&quot;</span>)
@@ -245,9 +245,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>將集合與分區載入至資源群組。</p>
 <p>一旦資源群組中存在查詢節點，即可將集合載入至該資源群組。以下程式碼片段假設已存在名為<code translate="no">demo</code> 的集合。</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -255,7 +253,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>此外，您也可以僅將一個分區載入至資源群組，並讓其副本分散於多個資源群組中。以下範例假設已存在名為<code translate="no">Books</code> 的集合，且該集合包含一個名為<code translate="no">Novels</code> 的分區。</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -362,7 +360,7 @@ init_cluster(<span class="hljs-number">1</span>)
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>
     <span class="hljs-keyword">pass</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>我們可以透過 API 將特定資源群組擴展至指定數量的 QueryNodes，且不會影響其他資源群組。</p>
+<p>我們可以透過 API 將特定資源群組擴展至指定數量的 QueryNodes，而不會影響其他資源群組。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 into 3 nodes, rg2 into 1 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(

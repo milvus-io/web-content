@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus では、<code translate="no">JSON</code> データ型を使用することで、単一のフィールド内に構造化データを保存し、インデックスを作成することができます。これにより、ネストされた属性を含む柔軟なスキーマを実現しつつ、JSONインデックスによる効率的なフィルタリングも可能になります。</p>
+    </button></h1><p>Milvus では、<code translate="no">JSON</code> データ型を使用することで、単一のフィールド内に構造化データを格納し、インデックスを作成することができます。これにより、ネストされた属性を含む柔軟なスキーマを実現しつつ、JSONインデックスによる効率的なフィルタリングも可能になります。</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">JSONフィールドとは？<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -63,7 +63,7 @@ summary: >-
 <li><p><code translate="no">metadata</code> は、スキーマで定義されたJSONフィールドです。</p></li>
 <li><p>フラットな値（例：<code translate="no">category</code> 、<code translate="no">in_stock</code> ）、配列（<code translate="no">tags</code> ）、およびネストされたオブジェクト（<code translate="no">supplier</code> ）を格納できます。</p></li>
 </ul>
-<h2 id="Define-a-JSON-field-in-the-schema" class="common-anchor-header">スキーマで JSON フィールドを定義する<button data-href="#Define-a-JSON-field-in-the-schema" class="anchor-icon" translate="no">
+<h2 id="Define-a-JSON-field-in-the-schema" class="common-anchor-header">スキーマでJSONフィールドを定義する<button data-href="#Define-a-JSON-field-in-the-schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -177,8 +177,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -484,7 +484,7 @@ curl --request POST \
 </ul>
 <p>これにより、インデックスエンジンがJSON構造内のどこを調べるべきかが定義されます。</p></li>
 </ul></li>
-<li><p><strong>JSON キャスト型</strong>(<code translate="no">json_cast_type</code>): 指定されたパスにある値を解釈およびインデックス作成する際に、Milvus が使用するデータ型。</p>
+<li><p><strong>JSON キャスト型</strong>(<code translate="no">json_cast_type</code>): 指定されたパスにある値を解釈およびインデックス登録する際に、Milvus が使用するデータ型。</p>
 <ul>
 <li><p>この型は、インデックス登録対象のフィールドの実際のデータ型と一致している必要があります。インデックス登録中にデータ型を別の型に変換したい場合は、<a href="/docs/ja/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">キャスト関数の使用</a>を検討してください。</p></li>
 <li><p>完全なリストについては、<a href="/docs/ja/use-json-fields.md#Supported-JSON-cast-types">以下を</a>参照してください。</p></li>
@@ -610,13 +610,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -653,7 +654,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
    <tr>
      <td><p><code translate="no">"STRING_TO_DOUBLE"</code></p></td>
      <td><p>文字列 → 数値 (double)</p></td>
-     <td><p><code translate="no">"99.99"</code> を以下に変換<code translate="no">99.99</code></p></td>
+     <td><p><code translate="no">"99.99"</code> を<code translate="no">99.99</code></p></td>
    </tr>
 </table>
 <h5 id="Example-Cast-string-numbers-to-double" class="common-anchor-header">例：文字列の数値をdouble型に変換する</h5><div class="multipleCode">
@@ -844,7 +845,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <button class="copy-code-btn"></button></code></pre>
 <p>検索やクエリでこれらの式を使用するには、以下の点を確認してください:</p>
 <ul>
-<li><p>各ベクトルフィールドに対してインデックスが作成されていること。</p></li>
+<li><p>各ベクトルフィールドに対してインデックスを作成していること。</p></li>
 <li><p>コレクションがメモリに読み込まれていること。</p></li>
 </ul>
 <p>サポートされている演算子および式の完全な一覧については、「<a href="/docs/ja/json-operators.md">JSON 演算子</a>」を参照してください。</p>
@@ -961,7 +962,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <ul>
 <li><p>JSONキーには、英字、数字、およびアンダースコアのみを使用してください。</p></li>
 <li><p>特殊文字、スペース、ドット（<code translate="no">.</code> 、<code translate="no">/</code> など）の使用は避けてください。</p></li>
-<li><p>互換性のないキーを使用すると、フィルター式で解析エラーが発生する可能性があります。</p></li>
+<li><p>互換性のないキーを使用すると、フィルタ式で解析上の問題が発生する可能性があります。</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">MilvusはJSONフィールド内の文字列値をどのように処理しますか？<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -985,7 +986,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <p><strong>無効な文字列の例</strong>：</p>
 <pre><code translate="no" class="language-plaintext">&#x27;a&quot;b&#x27;, &#x27;a\&#x27;b&#x27;
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="common-anchor-header">Milvusは、インデックス化されたJSONパスに対してどのようなフィルタリングロジックを使用しますか？<button data-href="#What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="anchor-icon" translate="no">
+<h3 id="What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="common-anchor-header">Milvusは、インデックス化されたJSONパスに対してどのようなフィルタリングロジックを使用していますか？<button data-href="#What-filtering-logic-does-Milvus-use-for-indexed-JSON-paths" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1004,9 +1005,9 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>数値インデックス</strong>:</p>
 <p><code translate="no">json_cast_type=&quot;double&quot;</code> でインデックスが作成された場合、数値フィルタ条件（例：<code translate="no">&gt;</code> 、<code translate="no">&lt;</code> 、<code translate="no">== 42</code> ）のみが当該インデックスを活用します。数値以外の条件では、総当たりスキャンに切り替わる可能性があります。</p></li>
 <li><p><strong>文字列インデックス</strong>:</p>
-<p>インデックスが<code translate="no">json_cast_type=&quot;varchar&quot;</code> を使用している場合、文字列のフィルタ条件のみがそのインデックスの恩恵を受けます。その他のタイプの条件では、総当たりスキャンに切り替わる可能性があります。</p></li>
+<p>インデックスが<code translate="no">json_cast_type=&quot;varchar&quot;</code> を使用している場合、文字列のフィルタ条件のみがそのインデックスの恩恵を受けます。その他の型については、総当たりスキャンに切り替わる可能性があります。</p></li>
 <li><p><strong>ブールインデックス</strong>:</p>
-<p>ブールインデックスは文字列インデックスと同様に動作し、条件が厳密に true または false に一致する場合にのみインデックスが使用されます。</p></li>
+<p>ブール型インデックスの動作は文字列インデックスと同様であり、条件が厳密に true または false に一致する場合にのみインデックスが使用されます。</p></li>
 </ul>
 <h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">JSONフィールドのインデックス作成時の数値の精度はどうなりますか？<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1041,7 +1042,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>いいえ、各JSONパスでサポートされる<strong>インデックスは1つだけです</strong>。データに一致する<code translate="no">json_cast_type</code> を1つ選択する必要があります。同じパスに対して異なるキャストタイプで複数のインデックスを作成することはサポートされていません。</p>
-<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">JSONパス上の値の型が不一致の場合はどうなりますか？<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
+<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">JSONパスの値の型が不一致の場合はどうなりますか？<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1056,7 +1057,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>エンティティ間で型が不一致の場合、<strong>部分的なインデックス作成</strong>につながる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値（<code translate="no">99.99</code> ）と文字列（<code translate="no">&quot;99.99&quot;</code> ）の両方の形式で格納されており、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックスに登録されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
+    </button></h3><p>エンティティ間で型が不一致の場合、<strong>部分的なインデックス作成</strong>につながる可能性があります。たとえば、<code translate="no">metadata[&quot;price&quot;]</code> が数値（<code translate="no">99.99</code> ）と文字列（<code translate="no">&quot;99.99&quot;</code> ）の両方の形式で格納されており、インデックスが<code translate="no">json_cast_type=&quot;double&quot;</code> で定義されている場合、数値のみがインデックス化されます。文字列形式のエントリはスキップされ、フィルタ結果には表示されません。</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">インデックスのキャスト型とは異なる型のフィルターを使用することはできますか？<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

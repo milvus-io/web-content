@@ -173,7 +173,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>بمجرد تشغيل pod Milvus Operator، يمكنك نشر مجموعة Milvus على النحو التالي.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>يقوم الأمر أعلاه بنشر مجموعة Milvus باستخدام <strong>Woodpecker</strong> كقائمة انتظار الرسائل (موصى به للإصدار v3.0.7) وجميع المكونات المعمارية الجديدة بما في ذلك Streaming Node.</p>
 <p><strong>أبرز ميزات البنية في هذا النشر:</strong></p>
@@ -186,7 +186,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>يجب أن يحتوي اسم الإصدار على أحرف وأرقام وشرطات فقط. لا يُسمح باستخدام النقاط في اسم الإصدار.</li>
-<li>لنشر إصدار Milvus محدد (على سبيل المثال، <code translate="no">v3.0.7</code>)، قم بتنزيل <code translate="no">milvus_cluster_woodpecker.yaml</code> وقم بتعيين <code translate="no">spec.components.image</code> إلى <code translate="no">milvusdb/milvus:v3.0.7</code> قبل تشغيل <code translate="no">kubectl apply</code>.</li>
+<li><code translate="no">kubectl create -f</code> يتجنب الترقية التراكمية غير المقصودة لمجموعة <code translate="no">my-release</code> موجودة (يتم إرجاع الخطأ<code translate="no">AlreadyExists</code> في حالة تضارب الأسماء). لنشر إصدار Milvus محدد (على سبيل المثال، <code translate="no">v3.0.7</code>)، قم بتنزيل <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> وقم بتعيين <code translate="no">spec.components.image</code> إلى <code translate="no">milvusdb/milvus:v3.0.7</code> قبل تشغيل <code translate="no">kubectl create -f</code>.</li>
 <li>يمكنك أيضًا نشر مثيل Milvus في الوضع المستقل، حيث تكون جميع مكوناته موجودة داخل بود واحد. للقيام بذلك، قم بتغيير عنوان URL لملف التكوين في الأمر أعلاه إلى <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>

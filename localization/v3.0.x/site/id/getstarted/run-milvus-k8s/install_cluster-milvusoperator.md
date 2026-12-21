@@ -175,7 +175,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>Setelah pod Milvus Operator berjalan, Anda dapat mendistribusikan kluster Milvus sebagai berikut.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Perintah di atas mengimplementasikan kluster Milvus dengan <strong>Woodpecker</strong> sebagai antrian pesan (direkomendasikan untuk v3.0.7) dan semua komponen arsitektur baru, termasuk Streaming Node.</p>
 <p><strong>Fitur utama arsitektur dalam penyebaran ini:</strong></p>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>Nama rilis hanya boleh berisi huruf, angka, dan tanda hubung. Titik tidak diperbolehkan dalam nama rilis.</li>
-<li>Untuk menerapkan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.7</code>), unduh <code translate="no">milvus_cluster_woodpecker.yaml</code> dan atur <code translate="no">spec.components.image</code> menjadi <code translate="no">milvusdb/milvus:v3.0.7</code> sebelum menjalankan <code translate="no">kubectl apply</code>.</li>
+<li><code translate="no">kubectl create -f</code> Mencegah pembaruan bertahap yang tidak disengaja pada kluster <code translate="no">my-release</code> yang sudah ada (kode kesalahan `<code translate="no">AlreadyExists</code> ` akan muncul jika terjadi tabrakan nama). Untuk mengimplementasikan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.7</code>), unduh <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> dan atur <code translate="no">spec.components.image</code> menjadi <code translate="no">milvusdb/milvus:v3.0.7</code> sebelum menjalankan perintah <code translate="no">kubectl create -f</code>.</li>
 <li>Anda juga dapat menerapkan instance Milvus dalam mode mandiri, di mana semua komponennya terdapat dalam satu pod. Untuk melakukannya, ubah URL berkas konfigurasi pada perintah di atas menjadi <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>

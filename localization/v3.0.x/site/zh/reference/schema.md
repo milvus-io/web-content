@@ -2,7 +2,7 @@
 id: schema.md
 title: Schema详解
 summary: >-
-  Schema定义了Collection的数据结构。在创建Collection之前，您需要设计好其Schema。本页面将帮助您了解Collection
+  Schema定义了Collection的数据结构。在创建Collection之前，您需要设计其Schema。本页面将帮助您了解Collection
   Schema，并自行设计一个示例Schema。
 ---
 <h1 id="Schema-Explained" class="common-anchor-header">Schema详解<button data-href="#Schema-Explained" class="anchor-icon" translate="no">
@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Schema定义了Collection的数据结构。在创建Collection之前，您需要先设计好其Schema。本页面将帮助您理解Collection Schema，并独立设计一个示例Schema。</p>
+    </button></h1><p>Schema定义了Collection的数据结构。在创建Collection之前，您需要设计其Schema。本页面将帮助您理解Collection Schema，并独立设计一个示例Schema。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,7 +36,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 中，Schema 相当于关系型数据库中的表，它定义了 Milvus 如何组织 Collection 中的数据。</p>
+    </button></h2><p>在 Milvus 中，Collection Schema 相当于关系型数据库中的表，它定义了 Milvus 如何组织 Collection 中的数据。</p>
 <p>设计良好的Schema至关重要，因为它抽象了数据模型，并决定了您能否通过搜索实现业务目标。此外，由于插入Collection的每一行数据都必须遵循Schema，因此它有助于维护数据的一致性和长期质量。 从技术角度来看，定义明确的Schema能带来井然有序的列数据存储和更简洁的索引结构，从而提升搜索性能。</p>
 <p>Collection模式包含一个主键、至少一个向量字段以及多个标量字段。下图展示了如何将一篇文章映射到一组Schema字段。</p>
 <p><span class="img-wrapper">
@@ -45,8 +45,8 @@ summary: >-
    <span>模式设计解析</span>
   
  </span></p>
-<p>搜索系统的数据模型设计涉及分析业务需求，并将信息抽象为以Schema表达的数据模型。例如，对一段文本进行搜索时，必须通过“嵌入”将字符串转换为向量，从而实现向量搜索。 除了这一基本要求外，可能还需要存储其他属性，例如发布时间戳和作者。这些元数据允许通过过滤来优化语义搜索，仅返回特定日期之后发布的文本或特定作者的文本。 您还可以将这些标量与正文一起检索，以便在应用程序中呈现搜索结果。应为每个元素分配一个唯一的标识符（以整数或字符串形式表示）来组织这些文本片段。这些元素对于实现复杂的搜索逻辑至关重要。</p>
-<p>请参阅《<a href="/docs/zh/schema-hands-on.md">Schema设计实践指南</a>》，了解如何设计一个结构合理的Schema。</p>
+<p>搜索系统的数据模型设计涉及分析业务需求，并将信息抽象为以Schema表达的数据模型。例如，对一段文本进行搜索时，必须通过“嵌入”将字符串转换为向量，从而实现向量搜索。 除了这一基本要求外，可能还需要存储其他属性，例如发布时间戳和作者。这些元数据允许通过过滤来优化语义搜索，仅返回特定日期之后发布或由特定作者撰写的文本。 您还可以将这些标量与正文一起检索，以便在应用程序中呈现搜索结果。应为每个元素分配一个唯一的标识符（以整数或字符串形式表示）来组织这些文本片段。这些元素对于实现复杂的搜索逻辑至关重要。</p>
+<p>请参阅《<a href="/docs/zh/schema-hands-on.md">Schema设计实践指南</a>》，了解如何设计出结构合理的Schema。</p>
 <h2 id="Create-Schema" class="common-anchor-header">创建Schema<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,7 +82,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -224,18 +224,18 @@ schema.addField(AddFieldReq.builder()
     ]
 }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>上述代码片段中的<code translate="no">dim</code> 参数指定了向量字段中将要存储的向量嵌入的维度。<code translate="no">FLOAT_VECTOR</code> 值表示该向量字段包含一个 32 位浮点数的列表，这些数值通常用于表示反对数。此外，Milvus 还支持以下类型的向量嵌入：</p>
+<p>上述代码片段中的<code translate="no">dim</code> 参数指定了向量字段中将要存储的向量嵌入的维度。<code translate="no">FLOAT_VECTOR</code> 值表示该向量字段包含一个 32 位浮点数列表，这些数值通常用于表示反对数。此外，Milvus 还支持以下类型的向量嵌入：</p>
 <ul>
 <li><p><code translate="no">FLOAT16_VECTOR</code></p>
 <p>此类向量字段包含一个 16 位半精度浮点数列表，通常适用于内存或带宽受限的深度学习或基于 GPU 的计算场景。</p></li>
 <li><p><code translate="no">BFLOAT16_VECTOR</code></p>
-<p>此类向量字段包含一组 16 位浮点数，其精度虽有所降低，但指数范围与 Float32 相同。此类数据常用于深度学习场景，因为它能在不显著影响精度的同时减少内存占用。</p></li>
+<p>此类向量字段包含一组 16 位浮点数，其精度虽有所降低，但指数范围与 Float32 相同。此类数据常用于深度学习场景，因为它能在不显著影响精度的前提下减少内存占用。</p></li>
 <li><p><code translate="no">INT8_VECTOR</code></p>
 <p>此类向量字段存储由 8 位有符号整数（int8）组成的向量，每个分量的取值范围为 –128 到 127。 该类型专为量化深度学习架构（如 ResNet 和 EfficientNet）量身定制，可在仅造成极小精度损失的同时，大幅缩减模型大小并提升推理速度。<strong>注意</strong>：此向量类型仅支持 HNSW 索引。</p></li>
 <li><p><code translate="no">BINARY_VECTOR</code></p>
-<p>此类向量字段包含一组由 0 和 1 组成的列表。它们在图像处理和信息检索场景中作为紧凑特征来表示数据。</p></li>
+<p>此类向量字段包含一组由 0 和 1 组成的列表。它们作为紧凑特征，用于在图像处理和信息检索场景中表示数据。</p></li>
 <li><p><code translate="no">SPARSE_FLOAT_VECTOR</code></p>
-<p>此类向量字段包含一组非零数值及其序列号，用于表示稀疏向量Embeddings。</p></li>
+<p>此类向量字段包含一组非零数及其序列号，用于表示稀疏向量Embeddings。</p></li>
 </ul>
 <h2 id="Add-Scalar-Fields" class="common-anchor-header">添加标量字段<button data-href="#Add-Scalar-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -331,7 +331,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 支持的数值类型包括<code translate="no">Int8</code> 、<code translate="no">Int16</code> 、<code translate="no">Int32</code> 、<code translate="no">Int64</code> 、<code translate="no">Float</code> 和<code translate="no">Double</code> 。有关数值字段的更多信息，请参阅《<a href="/docs/zh/number.md">数值字段</a>》。</p>
+    </button></h3><p>Milvus 支持的数值类型包括<code translate="no">Int8</code> 、<code translate="no">Int16</code> 、<code translate="no">Int32</code> 、<code translate="no">Int64</code> 、<code translate="no">Float</code> 以及<code translate="no">Double</code> 。有关数值字段的更多信息，请参阅《<a href="/docs/zh/number.md">数值字段》</a>。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -446,7 +446,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 中，复合字段是指可以划分为更小子字段的字段，例如 JSON 字段中的键或数组字段中的索引。</p>
+    </button></h2><p>在 Milvus 中，复合字段是指可以细分为更小子字段的字段，例如 JSON 字段中的键或数组字段中的索引。</p>
 <h3 id="Add-JSON-fields" class="common-anchor-header">添加 JSON 字段<button data-href="#Add-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

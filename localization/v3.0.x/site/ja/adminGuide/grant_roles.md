@@ -1,10 +1,10 @@
 ---
 id: grant_roles.md
-title: ユーザへのロールの付与
+title: ユーザーへのロールの付与
 summary: >-
-  ロールを作成し、そのロールに特権を付与した後、そのロールをユーザに付与することで、ユーザはそのロールによって定義されたリソースへのアクセスやアクションを実行できるようになります。1人のユーザに複数のロールを付与することも、複数のユーザにロールを付与することもできます。このガイドでは、ユーザにロールを付与する方法を紹介します。
+  ロールを作成し、そのロールに権限を付与した後、ユーザーにそのロールを割り当てることで、ユーザーはロールで定義されたリソースへのアクセスや操作を実行できるようになります。1人のユーザーに複数のロールを割り当てることも、1つのロールを複数のユーザーに割り当てることも可能です。このガイドでは、ユーザーにロールを割り当てる方法について説明します。
 ---
-<h1 id="Grant-Roles-to-Users" class="common-anchor-header">ユーザへのロールの付与<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
+<h1 id="Grant-Roles-to-Users" class="common-anchor-header">ユーザーへのロールの付与<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,9 +19,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>ロールを作成し、そのロールに権限を付与した後、そのロールをユーザに付与することで、ユーザはそのロールによって定義されたリソースにアクセスしたり、アクションを実行したりすることができます。1人のユーザに複数のロールを付与することも、複数のユーザに1つのロールを付与することもできます。このガイドでは、ユーザにロールを付与する方法を紹介します。</p>
-<p>Milvusの組み込みユーザ<code translate="no">root</code> には、すべての権限を持つ<code translate="no">admin</code> ロールがすでに付与されています。他のロールを割り当てる必要はありません。</p>
-<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">ユーザへのロールの付与<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
+    </button></h1><p>ロールを作成し、そのロールに権限を付与した後、ユーザーにそのロールを割り当てることで、ユーザーはロールで定義されたリソースへのアクセスや操作を実行できるようになります。1人のユーザーに複数のロールを割り当てることも、1つのロールを複数のユーザーに割り当てることも可能です。このガイドでは、ユーザーへのロールの割り当て方法について説明します。</p>
+<p>Milvusの組み込みユーザー「<code translate="no">root</code> 」には、すべての権限を持つ「<code translate="no">admin</code> 」ロールがすでに付与されています。このユーザーに他のロールを割り当てる必要はありません。</p>
+<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">ユーザーにロールを付与する<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -36,9 +36,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下の例では、ユーザ<code translate="no">user_1</code> にロール<code translate="no">role_a</code> を付与する方法を示します。</p>
+    </button></h2><p>以下の例は、ユーザー<code translate="no">user_1</code> にロール<code translate="no">role_a</code> を付与する方法を示しています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -72,7 +77,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -118,7 +123,7 @@ curl --request POST \
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Describe-user" class="common-anchor-header">ユーザの記述<button data-href="#Describe-user" class="anchor-icon" translate="no">
+<h2 id="Describe-user" class="common-anchor-header">ユーザーの説明<button data-href="#Describe-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -133,10 +138,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ユーザーにロールを付与したら、<code translate="no">describe_user()</code> メソッドで付与操作が成功したかどうかを確認できます。</p>
-<p>次の例は、ユーザ<code translate="no">user_1</code> のロールを確認する方法を示しています。</p>
+    </button></h2><p>ユーザーにロールを付与した後、<code translate="no">describe_user()</code> メソッドを使用して、付与操作が成功したかどうかを確認できます。</p>
+<p>次の例は、ユーザー<code translate="no">user_1</code> のロールを確認する方法を示しています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -184,10 +194,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ユーザーに割り当てられたロールを取り消すこともできます。</p>
-<p>次の例は、ユーザー<code translate="no">user_1</code> に割り当てられたロール<code translate="no">role_a</code> を取り消す方法を示しています。</p>
+    </button></h2><p>ユーザーに割り当てられたロールの権限を取り消すこともできます。</p>
+<p>以下の例は、ユーザー<code translate="no">user_1</code> に割り当てられたロール<code translate="no">role_a</code> を取り消す方法を示しています。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

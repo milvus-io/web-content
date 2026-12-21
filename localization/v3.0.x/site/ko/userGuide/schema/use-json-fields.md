@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus에서는 ` <code translate="no">JSON</code> ` 데이터형을 사용하여 단일 필드 내에 구조화된 데이터를 저장하고 색인을 생성할 수 있습니다. 이를 통해 중첩된 속성을 가진 유연한 스키마를 구성할 수 있으며, 동시에 JSON 색인화를 통해 효율적인 필터링이 가능합니다.</p>
+    </button></h1><p>Milvus에서는 ` <code translate="no">JSON</code> ` 데이터형을 사용하여 단일 필드 내에 구조화된 데이터를 저장하고 인덱싱할 수 있습니다. 이를 통해 중첩된 속성을 가진 유연한 스키마를 구성할 수 있으며, 동시에 JSON 인덱싱을 통해 효율적인 필터링이 가능합니다.</p>
 <h2 id="What-is-a-JSON-field" class="common-anchor-header">JSON 필드란 무엇인가요?<button data-href="#What-is-a-JSON-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -176,8 +176,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -609,13 +609,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -718,7 +719,7 @@ indexOpt3 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li><p><code translate="no">json_cast_type</code> 매개변수는 필수이며, 캐스팅 함수의 출력 유형과 동일해야 합니다.</p></li>
+<li><p><code translate="no">json_cast_type</code> 매개변수는 필수이며, 캐스트 함수의 출력 유형과 동일해야 합니다.</p></li>
 <li><p>변환에 실패하는 경우(예: 숫자가 아닌 문자열), 해당 값은 건너뛰어지며 인덱싱되지 않습니다.</p></li>
 </ul>
 </div>
@@ -960,7 +961,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <ul>
 <li><p>JSON 키에는 영문자, 숫자 및 밑줄(_)만 사용하십시오.</p></li>
 <li><p>특수 문자, 공백 또는 점(<code translate="no">.</code>, <code translate="no">/</code> 등)의 사용은 피하십시오.</p></li>
-<li><p>호환되지 않는 키를 사용하면 필터 표현식에서 구문 분석 문제가 발생할 수 있습니다.</p></li>
+<li><p>호환되지 않는 키는 필터 표현식에서 구문 분석 문제를 일으킬 수 있습니다.</p></li>
 </ul>
 <h3 id="How-does-Milvus-handle-string-values-in-JSON-fields" class="common-anchor-header">Milvus는 JSON 필드의 문자열 값을 어떻게 처리하나요?<button data-href="#How-does-Milvus-handle-string-values-in-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1001,9 +1002,9 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
       </svg>
     </button></h3><ul>
 <li><p><strong>숫자 인덱싱</strong>:</p>
-<p><code translate="no">json_cast_type=&quot;double&quot;</code> 로 인덱스가 생성된 경우, 숫자형 필터 조건(예: <code translate="no">&gt;</code>, <code translate="no">&lt;</code>, <code translate="no">== 42</code>)만 해당 인덱스를 활용합니다. 숫자가 아닌 조건의 경우 무차별 검색(brute-force scan)으로 전환될 수 있습니다.</p></li>
+<p><code translate="no">json_cast_type=&quot;double&quot;</code> 로 인덱스가 생성된 경우, 숫자형 필터 조건(예: <code translate="no">&gt;</code>, <code translate="no">&lt;</code>, <code translate="no">== 42</code>)만 해당 인덱스를 활용합니다. 숫자가 아닌 조건의 경우 무차별 스캔으로 대체될 수 있습니다.</p></li>
 <li><p><strong>문자열 인덱싱</strong>:</p>
-<p>인덱스가 ` <code translate="no">json_cast_type=&quot;varchar&quot;</code>`를 사용하는 경우, 문자열 필터 조건만 해당 인덱스의 이점을 누릴 수 있으며, 다른 유형의 조건은 무차별 스캔으로 전환될 수 있습니다.</p></li>
+<p>인덱스가 ` <code translate="no">json_cast_type=&quot;varchar&quot;</code>`를 사용하는 경우, 문자열 필터 조건만 해당 인덱스의 이점을 누릴 수 있으며, 다른 유형의 조건은 무차별 검색으로 전환될 수 있습니다.</p></li>
 <li><p><strong>부울 인덱싱</strong>:</p>
 <p>부울 인덱싱은 문자열 인덱싱과 유사하게 작동하며, 조건이 true 또는 false와 정확히 일치할 때만 인덱스가 사용됩니다.</p></li>
 </ul>
@@ -1023,8 +1024,8 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus는 인덱싱된 모든 숫자 값을 double 형식으로 저장합니다.</p>
-<p>숫자 값이 <strong>2^53을</strong> 초과하면 정밀도가 떨어질 수 있습니다. 이러한 정밀도 손실로 인해 필터 쿼리가 범위 외 값과 정확히 일치하지 않을 수 있습니다.</p>
-<h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">동일한 JSON 경로에 서로 다른 캐스트 유형을 사용하여 여러 인덱스를 생성할 수 있나요?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
+<p>숫자 값이 <strong>2^53을</strong> 초과하면 정밀도가 떨어질 수 있습니다. 이러한 정밀도 손실로 인해 필터 쿼리가 범위 외의 값과 정확히 일치하지 않을 수 있습니다.</p>
+<h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">동일한 JSON 경로에 서로 다른 형 변환 유형을 사용하여 여러 인덱스를 생성할 수 있나요?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1056,7 +1057,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>엔티티 간에 유형이 일관되지 않으면 <strong>부분 인덱싱이</strong> 발생할 수 있습니다. 예를 들어, <code translate="no">metadata[&quot;price&quot;]</code> 가 숫자(<code translate="no">99.99</code>)와 문자열(<code translate="no">&quot;99.99&quot;</code>)로 모두 저장되어 있고, 인덱스가 <code translate="no">json_cast_type=&quot;double&quot;</code> 로 정의된 경우, 숫자 값만 인덱싱됩니다. 문자열 형식의 항목은 건너뛰어지며 필터 결과에 표시되지 않습니다.</p>
-<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">인덱싱된 캐스트 유형과 다른 유형의 필터를 사용할 수 있나요?<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
+<h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">인덱싱된 형(cast type)과 다른 형식의 필터를 사용할 수 있나요?<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1071,4 +1072,4 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>필터 표현식이 인덱스의 <code translate="no">json_cast_type</code> 과 다른 유형을 사용하는 경우, 시스템은 <strong>해당 인덱스를 사용하지 않으며</strong>, 데이터가 허용하는 경우 더 느린 무차별 대입(brute-force) 스캔으로 대체될 수 있습니다. 최상의 성능을 얻으려면 항상 필터 표현식을 인덱스의 캐스트 유형과 일치시켜야 합니다.</p>
+    </button></h3><p>필터 표현식이 인덱스의 <code translate="no">json_cast_type</code> 과 다른 유형을 사용하는 경우, 시스템은 <strong>해당 인덱스를 사용하지 않으며</strong>, 데이터가 허용하는 경우 더 느린 무차별 대입 스캔으로 대체될 수 있습니다. 최상의 성능을 얻으려면 항상 필터 표현식을 인덱스의 캐스트 유형과 일치시켜야 합니다.</p>

@@ -1,13 +1,13 @@
 ---
 id: integrate_with_bentoml.md
 summary: >-
-  Esta guía demuestra cómo utilizar un modelo de incrustación de código abierto
-  y un modelo de gran lenguaje en BentoCloud con la base de datos vectorial
-  Milvus para construir una aplicación de Generación Aumentada de Recuperación
-  (RAG).
-title: Generación mejorada por recuperación (RAG) con Milvus y BentoML
+  Esta guía muestra cómo utilizar un modelo de incrustación de código abierto y
+  un modelo de lenguaje a gran escala en BentoCloud, junto con la base de datos
+  vectorial Milvus, para crear una aplicación de generación aumentada por
+  recuperación (RAG).
+title: Generación potenciada por la recuperación (RAG) con Milvus y BentoML
 ---
-<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">Generación mejorada por recuperación (RAG) con Milvus y BentoML<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
+<h1 id="Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="common-anchor-header">Generación potenciada por la recuperación (RAG) con Milvus y BentoML<button data-href="#Retrieval-Augmented-Generation-RAG-with-Milvus-and-BentoML" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -39,7 +39,8 @@ title: Generación mejorada por recuperación (RAG) con Milvus y BentoML
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta guía demuestra cómo utilizar un modelo de incrustación de código abierto y un modelo de lenguaje grande en BentoCloud con la base de datos vectorial Milvus para construir una aplicación RAG (Retrieval Augmented Generation). BentoCloud es una plataforma de inferencia de IA para equipos de IA de rápido movimiento, que ofrece una infraestructura totalmente gestionada y adaptada para la inferencia de modelos. Funciona conjuntamente con BentoML, un marco de trabajo de código abierto para el servicio de modelos, para facilitar la creación y el despliegue de servicios de modelos de alto rendimiento. En esta demostración, utilizamos Milvus Lite como base de datos vectorial, que es la versión ligera de Milvus que puede incrustarse en su aplicación Python.</p>
+    </button></h2><p>Esta guía muestra cómo utilizar un modelo de incrustación de código abierto y un modelo de lenguaje a gran escala en BentoCloud con la base de datos vectorial Milvus para crear una aplicación RAG (generación aumentada por recuperación).
+BentoCloud es una plataforma de inferencia de IA para equipos de IA dinámicos, que ofrece una infraestructura totalmente gestionada y adaptada a la inferencia de modelos. Funciona en combinación con BentoML, un marco de trabajo de código abierto para la prestación de servicios de modelos, con el fin de facilitar la creación y el despliegue de servicios de modelos de alto rendimiento. En esta demostración, utilizamos Milvus Lite como base de datos vectorial, que es la versión ligera de Milvus que se puede integrar en tu aplicación de Python.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Antes de empezar<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -55,14 +56,15 @@ title: Generación mejorada por recuperación (RAG) con Milvus y BentoML
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Lite está disponible en PyPI. Puede instalarlo a través de pip para Python 3.8+:</p>
+    </button></h2><p>Milvus Lite está disponible en PyPI. Puedes instalarlo mediante pip para Python 3.8 o superior:</p>
 <pre><code translate="no" class="language-python">$ pip install -U pymilvus milvus-lite bentoml
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Si estás utilizando Google Colab, para habilitar las dependencias que acabas de instalar, puede que necesites <strong>reiniciar el runtime</strong> (Haz clic en el menú "Runtime" en la parte superior de la pantalla, y selecciona "Restart session" en el menú desplegable).</p>
+<p>Si utilizas Google Colab, para habilitar las dependencias que acabas de instalar, es posible que tengas que <strong>reiniciar el entorno de ejecución</strong> (haz clic en el menú «Runtime» en la parte superior de la pantalla y selecciona «Restart session» en el menú desplegable).</p>
 </div>
-<p>Después de iniciar sesión en BentoCloud, podemos interactuar con los Servicios BentoCloud desplegados en Deployments, y el correspondiente END_POINT y API se encuentran en Playground -&gt; Python. Puede descargar los datos de la ciudad <a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">aquí</a>.</p>
-<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">Sirviendo Embeddings con BentoML/BentoCloud<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
+<p>Tras iniciar sesión en BentoCloud, podemos interactuar con los servicios de BentoCloud desplegados en «Deployments», y el END_POINT y la API correspondientes se encuentran en «Playground» → «Python».
+Puedes descargar los datos de ciudades <a href="https://github.com/ytang07/bento_octo_milvus_RAG/tree/main/data">aquí</a>.</p>
+<h2 id="Serving-Embeddings-with-BentoMLBentoCloud" class="common-anchor-header">Servir representaciones con BentoML/BentoCloud<button data-href="#Serving-Embeddings-with-BentoMLBentoCloud" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -77,7 +79,7 @@ title: Generación mejorada por recuperación (RAG) con Milvus y BentoML
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para utilizar este endpoint, importe <code translate="no">bentoml</code> y configure un cliente HTTP utilizando <code translate="no">SyncHTTPClient</code> especificando el endpoint y opcionalmente el token (si activa <code translate="no">Endpoint Authorization</code> en BentoCloud). Alternativamente, puede utilizar el mismo modelo servido a través de BentoML utilizando su repositorio <a href="https://github.com/bentoml/BentoSentenceTransformers">Sentence Transformers Embeddings</a>.</p>
+    </button></h2><p>Para utilizar este punto final, importa <code translate="no">bentoml</code> y configura un cliente HTTP utilizando <code translate="no">SyncHTTPClient</code>, especificando el punto final y, opcionalmente, el token (si activas la opción « <code translate="no">Endpoint Authorization</code> » en BentoCloud). Como alternativa, puedes utilizar el mismo modelo servido a través de BentoML utilizando su repositorio <a href="https://github.com/bentoml/BentoSentenceTransformers">«Sentence Transformers Embeddings</a> ».</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> bentoml
 
 BENTO_EMBEDDING_MODEL_END_POINT = <span class="hljs-string">&quot;BENTO_EMBEDDING_MODEL_END_POINT&quot;</span>
@@ -87,8 +89,8 @@ embedding_client = bentoml.SyncHTTPClient(
     BENTO_EMBEDDING_MODEL_END_POINT, token=BENTO_API_TOKEN
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Una vez que nos conectamos al embedding_client, necesitamos procesar nuestros datos. Proporcionamos varias funciones para realizar la división e incrustación de datos.</p>
-<p>Leer archivos y preprocesar el texto en una lista de cadenas.</p>
+<p>Una vez que nos conectemos a `embedding_client`, tendremos que procesar nuestros datos. Hemos proporcionado varias funciones para realizar la división y la incrustación de datos.</p>
+<p>Lee los archivos y preprocesa el texto en una lista de cadenas.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># naively chunk on newlines</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">chunk_text</span>(<span class="hljs-params">filename: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(filename, <span class="hljs-string">&quot;r&quot;</span>) <span class="hljs-keyword">as</span> f:
@@ -96,7 +98,7 @@ embedding_client = bentoml.SyncHTTPClient(
     sentences = text.split(<span class="hljs-string">&quot;\n&quot;</span>)
     <span class="hljs-keyword">return</span> sentences
 <button class="copy-code-btn"></button></code></pre>
-<p>Primero tenemos que descargar los datos de la ciudad.</p>
+<p>En primer lugar, debemos descargar los datos de las ciudades.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> os
 <span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> urllib.request
@@ -134,7 +136,7 @@ city_chunks = []
     mapped = {<span class="hljs-string">&quot;city_name&quot;</span>: city.split(<span class="hljs-string">&quot;.&quot;</span>)[<span class="hljs-number">0</span>], <span class="hljs-string">&quot;chunks&quot;</span>: cleaned}
     city_chunks.append(mapped)
 <button class="copy-code-btn"></button></code></pre>
-<p>Divide una lista de cadenas en una lista de incrustaciones, cada una agrupa 25 cadenas de texto.</p>
+<p>Divide una lista de cadenas en una lista de representaciones, agrupadas en bloques de 25 cadenas de texto.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">get_embeddings</span>(<span class="hljs-params">texts: <span class="hljs-built_in">list</span></span>) -&gt; <span class="hljs-built_in">list</span>:
     <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(texts) &gt; <span class="hljs-number">25</span>:
         splits = [texts[x : x + <span class="hljs-number">25</span>] <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(texts), <span class="hljs-number">25</span>)]
@@ -147,7 +149,7 @@ city_chunks = []
         sentences=texts,
     )
 <button class="copy-code-btn"></button></code></pre>
-<p>Ahora, tenemos que emparejar los embeddings y los trozos de texto. Dado que la lista de incrustaciones y la lista de frases deben coincidir por índice, podemos <code translate="no">enumerate</code> a través de cualquiera de las listas para hacerlas coincidir.</p>
+<p>Ahora, tenemos que emparejar las representaciones con los fragmentos de texto. Dado que la lista de representaciones y la lista de frases deben coincidir por índice, podemos utilizar ` <code translate="no">enumerate</code> ` en cualquiera de las dos listas para emparejarlas.</p>
 <pre><code translate="no" class="language-python">entries = []
 <span class="hljs-keyword">for</span> city_dict <span class="hljs-keyword">in</span> city_chunks:
     <span class="hljs-comment"># No need for the embeddings list if get_embeddings already returns a list of lists</span>
@@ -179,7 +181,8 @@ city_chunks = []
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Con nuestras incrustaciones y datos preparados, podemos insertar los vectores junto con los metadatos en Milvus Lite para la búsqueda de vectores más adelante. El primer paso en esta sección es iniciar un cliente conectándose a Milvus Lite. Simplemente importamos el módulo <code translate="no">MilvusClient</code> e inicializamos un cliente Milvus Lite que se conecta a su base de datos de vectores Milvus Lite. El tamaño de la dimensión proviene del tamaño del modelo de incrustación, por ejemplo, el modelo del transformador de frases <code translate="no">all-MiniLM-L6-v2</code> produce vectores de 384 dimensiones.</p>
+    </button></h2><p>Una vez preparados nuestros embeddings y los datos, podemos insertar los vectores junto con los metadatos en Milvus Lite para realizar búsquedas vectoriales más adelante. El primer paso de esta sección es iniciar un cliente conectándonos a Milvus Lite.
+Simplemente importamos el módulo ` <code translate="no">MilvusClient</code> ` e inicializamos un cliente de Milvus Lite que se conecta a tu base de datos vectorial de Milvus Lite. El tamaño de la dimensión viene determinado por el tamaño del modelo de incrustación; por ejemplo, el modelo Sentence Transformer <code translate="no">all-MiniLM-L6-v2</code> genera vectores de 384 dimensiones.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 COLLECTION_NAME = <span class="hljs-string">&quot;Bento_Milvus_RAG&quot;</span>  <span class="hljs-comment"># random name for your collection</span>
@@ -189,19 +192,14 @@ DIMENSION = <span class="hljs-number">384</span>
 milvus_client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>En cuanto al argumento de <code translate="no">MilvusClient</code>:</p>
+<p>En cuanto al argumento de ` <code translate="no">MilvusClient</code>`:</p>
 <ul>
-<li>Establecer el <code translate="no">uri</code> como un archivo local, por ejemplo<code translate="no">./milvus.db</code>, es el método más conveniente, ya que utiliza automáticamente <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> para almacenar todos los datos en este archivo.</li>
-<li>Si tiene una gran escala de datos, puede configurar un servidor Milvus más eficiente en <a href="https://milvus.io/docs/quickstart.md">docker o kubernetes</a>. En esta configuración, por favor utilice la uri del servidor, por ejemplo<code translate="no">http://localhost:19530</code>, como su <code translate="no">uri</code>.</li>
-<li>Si desea utilizar <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, el servicio en la nube totalmente gestionado para Milvus, ajuste el <code translate="no">uri</code> y <code translate="no">token</code>, que corresponden al <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">punto final público y la clave Api</a> en Zilliz Cloud.</li>
+<li>Configurar <code translate="no">uri</code> como un archivo local, por ejemplo,<code translate="no">./milvus.db</code>, es el método más práctico, ya que utiliza automáticamente <a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> para almacenar todos los datos de este archivo.</li>
+<li>Si dispones de una gran cantidad de datos, puedes configurar un servidor Milvus de mayor rendimiento en <a href="https://milvus.io/docs/quickstart.md">Docker o Kubernetes</a>. En esta configuración, utiliza la URI del servidor, por ejemplo,<code translate="no">http://localhost:19530</code>, como tu <code translate="no">uri</code>.</li>
+<li>Si desea utilizar <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, el servicio en la nube totalmente gestionado para Milvus, modifique los campos « <code translate="no">uri</code> » y « <code translate="no">token</code> », que se corresponden con el <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">«Public Endpoint» y la «API key»</a> de Zilliz Cloud.</li>
 </ul>
 </div>
-<p>O con la antigua API connections.connect (no recomendado):</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections
-
-connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</span>)
-<button class="copy-code-btn"></button></code></pre>
-<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">Creación de su colección Milvus Lite<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
+<h2 id="Creating-Your-Milvus-Lite-Collection" class="common-anchor-header">Creación de tu colección de Milvus Lite<button data-href="#Creating-Your-Milvus-Lite-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -216,8 +214,8 @@ connections.connect(uri=<span class="hljs-string">&quot;milvus_demo.db&quot;</sp
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Crear una colección usando Milvus Lite implica dos pasos: primero, definir el esquema, y segundo, definir el índice. Para esta sección, necesitamos un módulo: DataType nos dice qué tipo de datos habrá en un campo. También necesitamos utilizar dos funciones para crear el esquema y añadir campos. create_schema(): crea el esquema de una colección, add_field(): añade un campo al esquema de una colección.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+    </button></h2><p>La creación de una colección con Milvus Lite consta de dos pasos: en primer lugar, definir el esquema; y, en segundo lugar, definir el índice. Para esta sección, necesitamos un módulo: DataType nos indica qué tipo de datos habrá en un campo. También necesitamos utilizar dos funciones para crear el esquema y añadir campos: `create_schema()` crea un esquema de colección, y `add_field()` añade un campo al esquema de una colección.</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 
 <span class="hljs-comment"># Create schema</span>
 schema = MilvusClient.create_schema(
@@ -229,8 +227,8 @@ schema = MilvusClient.create_schema(
 schema.add_field(field_name=<span class="hljs-string">&quot;id&quot;</span>, datatype=DataType.INT64, is_primary=<span class="hljs-literal">True</span>)
 schema.add_field(field_name=<span class="hljs-string">&quot;embedding&quot;</span>, datatype=DataType.FLOAT_VECTOR, dim=DIMENSION)
 <button class="copy-code-btn"></button></code></pre>
-<p>Ahora que hemos creado nuestro esquema y definido correctamente el campo de datos, necesitamos definir el índice. En términos de búsqueda, un "índice" define cómo vamos a mapear nuestros datos para su recuperación. En este proyecto utilizaremos la opción <a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a> por defecto para indexar nuestros datos.</p>
-<p>A continuación, creamos la colección con el nombre, esquema e índice dados anteriormente. Finalmente, insertamos los datos previamente procesados.</p>
+<p>Ahora que hemos creado nuestro esquema y definido correctamente el campo de datos, debemos definir el índice. En lo que respecta a la búsqueda, un «índice» define cómo vamos a estructurar nuestros datos para su recuperación. Utilizamos la opción predeterminada <a href="https://docs.zilliz.com/docs/autoindex-explained">AUTOINDEX</a> para indexar nuestros datos en este proyecto.</p>
+<p>A continuación, creamos la colección con el nombre, el esquema y el índice indicados anteriormente. Por último, insertamos los datos procesados previamente.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># prepare index parameters</span>
 index_params = milvus_client.prepare_index_params()
 
@@ -266,12 +264,12 @@ milvus_client.insert(collection_name=COLLECTION_NAME, data=entries)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para construir una aplicación RAG, necesitamos desplegar un LLM en BentoCloud. Vamos a utilizar el último LLM Llama3. Una vez que esté funcionando, simplemente copie el endpoint y el token de este servicio modelo y configure un cliente para él.</p>
+    </button></h2><p>Para crear una aplicación RAG, debemos implementar un LLM en BentoCloud. Utilicemos el último LLM de Llama3. Una vez que esté en funcionamiento, basta con copiar el punto final y el token de este servicio de modelo y configurar un cliente para él.</p>
 <pre><code translate="no" class="language-python">BENTO_LLM_END_POINT = <span class="hljs-string">&quot;BENTO_LLM_END_POINT&quot;</span>
 
 llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="LLM-Instructions" class="common-anchor-header">Instrucciones LLM<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
+<h2 id="LLM-Instructions" class="common-anchor-header">Instrucciones del LLM<button data-href="#LLM-Instructions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -286,7 +284,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ahora, configuramos las instrucciones LLM con el prompt, el contexto y la pregunta. Aquí está la función que se comporta como un LLM y luego devuelve la salida del cliente en un formato de cadena.</p>
+    </button></h2><p>Ahora, configuramos las instrucciones del LLM con el prompt, el contexto y la pregunta. Aquí está la función que actúa como un LLM y que, a continuación, devuelve la salida del cliente en formato de cadena.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">dorag</span>(<span class="hljs-params">question: <span class="hljs-built_in">str</span>, context: <span class="hljs-built_in">str</span></span>):
 
     prompt = (
@@ -305,7 +303,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
 
     <span class="hljs-keyword">return</span> res
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="A-RAG-Example" class="common-anchor-header">Un ejemplo RAG<button data-href="#A-RAG-Example" class="anchor-icon" translate="no">
+<h2 id="A-RAG-Example" class="common-anchor-header">Un ejemplo de RAG<button data-href="#A-RAG-Example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -320,7 +318,7 @@ llm_client = bentoml.SyncHTTPClient(BENTO_LLM_END_POINT, token=BENTO_API_TOKEN)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ahora estamos listos para hacer una pregunta. Esta función simplemente toma una pregunta y luego hace RAG para generar el contexto relevante a partir de la información de fondo. A continuación, pasamos el contexto y la pregunta a dorag() y obtenemos el resultado.</p>
+    </button></h2><p>Ahora estamos listos para formular una pregunta. Esta función simplemente toma una pregunta y luego aplica RAG para generar el contexto relevante a partir de la información de fondo. A continuación, pasamos el contexto y la pregunta a dorag() y obtenemos el resultado.</p>
 <pre><code translate="no" class="language-python">question = <span class="hljs-string">&quot;What state is Cambridge in?&quot;</span>
 
 
@@ -349,4 +347,4 @@ context = ask_a_question(question=question)
 <p>Implementación de RAG</p>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">print</span>(dorag(question=question, context=context))
 <button class="copy-code-btn"></button></code></pre>
-<p>Para la pregunta de ejemplo que pregunta en qué estado se encuentra Cambridge, podemos imprimir toda la respuesta desde BentoML. Sin embargo, si nos tomamos la molestia de analizarla, tendrá un aspecto más agradable y nos dirá que Cambridge se encuentra en Massachusetts.</p>
+<p>Para la pregunta de ejemplo sobre en qué estado se encuentra Cambridge, podemos mostrar la respuesta completa de BentoML. Sin embargo, si nos tomamos el tiempo de analizarla, se ve más clara y debería indicarnos que Cambridge se encuentra en Massachusetts.</p>

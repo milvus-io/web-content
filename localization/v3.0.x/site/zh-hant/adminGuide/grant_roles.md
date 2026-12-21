@@ -2,8 +2,7 @@
 id: grant_roles.md
 title: 授予使用者角色
 summary: >-
-  建立角色並授予角色權限後，您可以將角色授予使用者，這樣使用者就可以存取資源並執行角色所定義的動
-  作。您可以向一個使用者授予多個角色，或向多個使用者授予一個角色。本指南介紹如何授予使用者角色。
+  建立角色並授予該角色權限後，您可以將該角色指派給使用者，以便使用者能存取資源並執行該角色所定義的動作。您可以將多個角色指派給單一使用者，或將單一角色指派給多位使用者。本指南將介紹如何將角色指派給使用者。
 ---
 <h1 id="Grant-Roles-to-Users" class="common-anchor-header">授予使用者角色<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,9 +19,9 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>建立角色並授予角色權限後，您可以將角色授予使用者，這樣使用者就可以存取資源並執行角色所定義的動 作。您可以向一個使用者授予多個角色，或向多個使用者授予一個角色。本指南介紹如何授予用戶角色。</p>
-<p>Milvus 中的內建使用者<code translate="no">root</code> 已經被賦予<code translate="no">admin</code> 角色，擁有所有權限。您不需要為它指派任何其他角色。</p>
-<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">授予用戶角色<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
+    </button></h1><p>建立角色並為該角色授予權限後，您可以將該角色指派給使用者，以便使用者能存取資源並執行該角色所定義的動作。您可以將多個角色指派給單一使用者，或將單一角色指派給多位使用者。本指南將介紹如何將角色指派給使用者。</p>
+<p>Milvus 中的內建使用者<code translate="no">root</code> 已預先被授予<code translate="no">admin</code> 角色，該角色擁有所有權限。您無需為其指派任何其他角色。</p>
+<h2 id="Grant-a-role-to-a-user" class="common-anchor-header">將角色授予使用者<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,9 +36,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下範例示範如何授予角色<code translate="no">role_a</code> 給使用者<code translate="no">user_1</code> 。</p>
+    </button></h2><p>以下範例示範如何將<code translate="no">role_a</code> 角色授予使用者<code translate="no">user_1</code> 。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -73,7 +77,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -134,10 +138,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>一旦授予一個角色給使用者，您可以透過<code translate="no">describe_user()</code> 方法檢查授予操作是否成功。</p>
-<p>以下範例示範如何檢查使用者的角色<code translate="no">user_1</code> 。</p>
+    </button></h2><p>向使用者授予角色後，您可以透過 `<code translate="no">describe_user()</code> ` 方法檢查授予操作是否成功。</p>
+<p>以下範例示範如何檢查使用者<code translate="no">user_1</code> 所擁有的角色。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -167,7 +176,7 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>以下是一個輸出範例。</p>
+<p>以下為輸出範例。</p>
 <pre><code translate="no" class="language-bash">{<span class="hljs-string">&#x27;user_name&#x27;</span>: <span class="hljs-string">&#x27;user_1&#x27;</span>, <span class="hljs-string">&#x27;roles&#x27;</span>: <span class="hljs-string">&#x27;role_a&#x27;</span>}
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Revoke-a-role" class="common-anchor-header">撤銷角色<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
@@ -185,10 +194,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您也可以撤銷指派給使用者的角色。</p>
-<p>下面的示例演示了如何撤銷分配給用戶<code translate="no">role_a</code> 的角色<code translate="no">user_1</code> 。</p>
+    </button></h2><p>您也可以撤銷已指派給使用者的角色。</p>
+<p>以下範例示範如何撤銷已指派給使用者<code translate="no">user_1</code> 的角色<code translate="no">role_a</code> 。</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

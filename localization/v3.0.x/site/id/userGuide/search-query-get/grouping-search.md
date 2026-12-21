@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Pencarian berkelompok memungkinkan Milvus untuk mengelompokkan hasil pencarian berdasarkan nilai-nilai dalam bidang yang ditentukan guna mengagregasi data pada tingkat yang lebih tinggi. Misalnya, Anda dapat menggunakan pencarian ANN dasar untuk menemukan buku-buku yang mirip dengan buku yang sedang dibahas, tetapi Anda dapat menggunakan pencarian berdasarkan pengelompokan untuk menemukan kategori buku yang mungkin mencakup topik-topik yang dibahas dalam buku tersebut. Topik ini menjelaskan cara menggunakan Pencarian berdasarkan Pengelompokan beserta pertimbangan-pertimbangan utamanya.</p>
+    </button></h1><p>Pencarian berkelompok memungkinkan Milvus untuk mengelompokkan hasil pencarian berdasarkan nilai-nilai dalam bidang yang ditentukan guna mengagregasi data pada tingkat yang lebih tinggi. Misalnya, Anda dapat menggunakan pencarian ANN dasar untuk menemukan buku-buku yang mirip dengan buku yang sedang dibahas, tetapi Anda dapat menggunakan pencarian berdasarkan pengelompokan untuk menemukan kategori buku yang mungkin mencakup topik-topik yang dibahas dalam buku tersebut. Topik ini menjelaskan cara menggunakan Pencarian Berbasis Pengelompokan beserta pertimbangan-pertimbangan utamanya.</p>
 <h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -58,9 +58,9 @@ summary: >-
 <li><p>Mengembalikan hasil teratas untuk setiap kelompok, sebagaimana ditentukan oleh parameter <code translate="no">limit</code>, dengan entitas yang paling mirip dari setiap kelompok.</p></li>
 </ul>
 <div class="alert note">
-<p>Secara default, Pencarian Pengelompokan hanya mengembalikan satu entitas per kelompok. Jika Anda ingin meningkatkan jumlah hasil yang akan dikembalikan per kelompok, Anda dapat mengontrolnya dengan parameter ` <code translate="no">group_size</code> ` dan ` <code translate="no">strict_group_size</code> `.</p>
+<p>Secara default, Pencarian Berkelompok hanya mengembalikan satu entitas per kelompok. Jika Anda ingin meningkatkan jumlah hasil yang akan dikembalikan per kelompok, Anda dapat mengontrolnya dengan parameter ` <code translate="no">group_size</code> ` dan ` <code translate="no">strict_group_size</code> `.</p>
 </div>
-<h2 id="Perform-Grouping-Search" class="common-anchor-header">Melakukan Pencarian Berkelompok<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
+<h2 id="Perform-Grouping-Search" class="common-anchor-header">Melakukan Pencarian Pengelompokan<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -75,7 +75,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Bagian ini menyediakan kode contoh untuk mendemonstrasikan penggunaan Pencarian Berkelompok. Contoh berikut mengasumsikan koleksi tersebut mencakup bidang-bidang untuk <code translate="no">id</code>, <code translate="no">vector</code>, <code translate="no">chunk</code>, dan <code translate="no">docId</code>.</p>
+    </button></h2><p>Bagian ini menyediakan kode contoh untuk mendemonstrasikan penggunaan Pencarian Berkelompok. Contoh berikut mengasumsikan koleksi tersebut mencakup bidang untuk <code translate="no">id</code>, <code translate="no">vector</code>, <code translate="no">chunk</code>, dan <code translate="no">docId</code>.</p>
 <pre><code translate="no" class="language-plaintext">[
         {&quot;id&quot;: 0, &quot;vector&quot;: [0.3580376395471989, -0.6023495712049978, 0.18414012509913835, -0.26286205330961354, 0.9029438446296592], &quot;chunk&quot;: &quot;pink_8682&quot;, &quot;docId&quot;: 1},
         {&quot;id&quot;: 1, &quot;vector&quot;: [0.19886812562848388, 0.06023560599112088, 0.6976963061752597, 0.2614474506242501, 0.838729485096104], &quot;chunk&quot;: &quot;red_7025&quot;, &quot;docId&quot;: 5},
@@ -90,7 +90,7 @@ summary: >-
 ]
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Dalam permintaan pencarian, atur baik <code translate="no">group_by_field</code> maupun <code translate="no">output_fields</code> menjadi <code translate="no">docId</code>. Milvus akan mengelompokkan hasil berdasarkan bidang yang ditentukan dan mengembalikan entitas yang paling mirip dari setiap kelompok, termasuk nilai <code translate="no">docId</code> untuk setiap entitas yang dikembalikan.</p>
+<p>Dalam permintaan pencarian, tetapkan baik ` <code translate="no">group_by_field</code> ` maupun ` <code translate="no">output_fields</code> ` ke ` <code translate="no">docId</code>`. Milvus akan mengelompokkan hasil berdasarkan bidang yang ditentukan dan mengembalikan entitas yang paling mirip dari setiap kelompok, termasuk nilai ` <code translate="no">docId</code> ` untuk setiap entitas yang dikembalikan.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -165,8 +165,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -409,8 +409,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -583,7 +583,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <p>Dalam contoh di atas:</p>
 <ul>
 <li><p><code translate="no">group_size</code>: Menentukan jumlah entitas yang diinginkan untuk dikembalikan per grup. Misalnya, mengatur ` <code translate="no">group_size=2</code> ` berarti setiap grup (atau setiap ` <code translate="no">docId</code>`) idealnya harus mengembalikan dua paragraf (atau <strong>potongan</strong>) yang paling mirip. Jika ` <code translate="no">group_size</code> ` tidak diatur, sistem secara default akan mengembalikan satu hasil per grup.</p></li>
-<li><p><code translate="no">strict_group_size</code>: Parameter boolean ini mengontrol apakah sistem harus secara ketat menerapkan jumlah yang ditetapkan oleh <code translate="no">group_size</code>. Ketika <code translate="no">strict_group_size=True</code>, sistem akan berusaha memasukkan jumlah entitas yang tepat sesuai dengan yang ditentukan oleh <code translate="no">group_size</code> dalam setiap grup (misalnya, dua paragraf), kecuali jika data dalam grup tersebut tidak mencukupi. Secara default (<code translate="no">strict_group_size=False</code>), sistem memprioritaskan pemenuhan jumlah grup yang ditentukan oleh parameter <code translate="no">limit</code>, daripada memastikan setiap grup berisi <code translate="no">group_size</code> entitas. Pendekatan ini umumnya lebih efisien dalam kasus di mana distribusi data tidak merata.</p></li>
+<li><p><code translate="no">strict_group_size</code>: Parameter boolean ini mengontrol apakah sistem harus secara ketat menerapkan jumlah yang ditetapkan oleh <code translate="no">group_size</code>. Saat <code translate="no">strict_group_size=True</code>, sistem akan berusaha memasukkan jumlah entitas yang tepat sesuai dengan yang ditentukan oleh <code translate="no">group_size</code> dalam setiap grup (misalnya, dua paragraf), kecuali jika data dalam grup tersebut tidak mencukupi. Secara default (<code translate="no">strict_group_size=False</code>), sistem memprioritaskan pemenuhan jumlah grup yang ditentukan oleh parameter <code translate="no">limit</code>, daripada memastikan setiap grup berisi <code translate="no">group_size</code> entitas. Pendekatan ini umumnya lebih efisien dalam kasus di mana distribusi data tidak merata.</p></li>
 </ul>
 <p>Untuk detail parameter tambahan, lihat <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Mengurutkan kelompok berdasarkan bidang skalar<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
@@ -790,7 +790,7 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>Pengindeksan</strong>: Fitur pengelompokan ini hanya berfungsi untuk koleksi yang diindeks dengan jenis indeks berikut: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
-<li><p><strong>Jumlah kelompok</strong>: Parameter ` <code translate="no">limit</code> ` mengontrol jumlah kelompok yang digunakan untuk mengembalikan hasil pencarian, bukan jumlah entitas spesifik di dalam setiap kelompok. Menetapkan nilai ` <code translate="no">limit</code> ` yang tepat membantu mengontrol keragaman hasil pencarian dan kinerja kueri. Mengurangi ` <code translate="no">limit</code> ` dapat mengurangi biaya komputasi jika data tersebar secara padat atau kinerja menjadi pertimbangan.</p></li>
+<li><p><strong>Jumlah kelompok</strong>: Parameter ` <code translate="no">limit</code> ` mengontrol jumlah kelompok yang digunakan untuk mengembalikan hasil pencarian, bukan jumlah entitas spesifik di dalam setiap kelompok. Menetapkan nilai ` <code translate="no">limit</code> ` yang tepat membantu mengontrol keragaman hasil pencarian dan kinerja kueri. Mengurangi nilai ` <code translate="no">limit</code> ` dapat mengurangi biaya komputasi jika data terdistribusi secara padat atau kinerja menjadi pertimbangan.</p></li>
 <li><p><strong>Entitas per grup</strong>: Parameter <code translate="no">group_size</code> mengontrol jumlah entitas yang dikembalikan per grup. Menyesuaikan <code translate="no">group_size</code> berdasarkan kasus penggunaan Anda dapat meningkatkan kekayaan hasil pencarian. Namun, jika data terdistribusi secara tidak merata, beberapa grup mungkin mengembalikan entitas lebih sedikit daripada yang ditentukan oleh <code translate="no">group_size</code>, terutama dalam skenario data terbatas.</p></li>
 <li><p><strong>Ukuran grup yang ketat</strong>: Saat <code translate="no">strict_group_size=True</code>, sistem akan berusaha mengembalikan jumlah entitas yang ditentukan (<code translate="no">group_size</code>) untuk setiap grup, kecuali jika data dalam grup tersebut tidak mencukupi. Pengaturan ini memastikan jumlah entitas yang konsisten per grup, tetapi dapat menyebabkan penurunan kinerja jika distribusi data tidak merata atau sumber daya terbatas. Jika jumlah entitas yang ketat tidak diperlukan, mengatur <code translate="no">strict_group_size=False</code> dapat meningkatkan kecepatan kueri.</p></li>
 <li><p>Jika vektor kueri sudah ada di koleksi tujuan, pertimbangkan untuk menggunakan ` <code translate="no">ids</code> ` alih-alih mengambilnya sebelum melakukan pencarian. Untuk detailnya, lihat <a href="/docs/id/primary-key-search.md">Pencarian Kunci Utama</a>.</p></li>

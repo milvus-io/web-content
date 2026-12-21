@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Una búsqueda por grupos permite a Milvus agrupar los resultados de la búsqueda según los valores de un campo específico para agregar datos a un nivel superior. Por ejemplo, puedes utilizar una búsqueda básica de ANN para encontrar libros similares al que tienes entre manos, pero puedes utilizar una búsqueda por agrupación para encontrar las categorías de libros que puedan incluir los temas tratados en ese libro. En este tema se describe cómo utilizar la búsqueda por agrupación, junto con las consideraciones clave.</p>
+    </button></h1><p>Una búsqueda por agrupación permite a Milvus agrupar los resultados de la búsqueda según los valores de un campo específico para agregar datos a un nivel superior. Por ejemplo, puedes utilizar una búsqueda básica de ANN para encontrar libros similares al que tienes entre manos, pero puedes utilizar una búsqueda por agrupación para encontrar las categorías de libros que puedan incluir los temas tratados en ese libro. En este tema se describe cómo utilizar la búsqueda por agrupación, junto con las consideraciones clave.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -48,7 +48,7 @@ summary: >-
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grouping-search.png" alt="Grouping Search" class="doc-image" id="grouping-search" /> 
-   <span>Búsqueda agrupada</span>
+   <span>Búsqueda por agrupaciones</span>
   
  </span></p>
 <p>Para mejorar la diversidad de los resultados de búsqueda, puede añadir el parámetro « <code translate="no">group_by_field</code> » en la solicitud de búsqueda para habilitar la búsqueda por agrupaciones. Tal y como se muestra en el diagrama, puede establecer « <code translate="no">group_by_field</code> » en « <code translate="no">docId</code> ». Al recibir esta solicitud, Milvus:</p>
@@ -60,7 +60,7 @@ summary: >-
 <div class="alert note">
 <p>De forma predeterminada, la búsqueda agrupada devuelve solo una entidad por grupo. Si desea aumentar el número de resultados que se devuelven por grupo, puede controlarlo mediante los parámetros « <code translate="no">group_size</code> » y « <code translate="no">strict_group_size</code> ».</p>
 </div>
-<h2 id="Perform-Grouping-Search" class="common-anchor-header">Realizar una búsqueda por agrupación<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
+<h2 id="Perform-Grouping-Search" class="common-anchor-header">Realizar una búsqueda agrupada<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -165,8 +165,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -409,8 +409,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -583,7 +583,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <p>En el ejemplo anterior:</p>
 <ul>
 <li><p><code translate="no">group_size</code>: Especifica el número deseado de entidades que se deben devolver por grupo. Por ejemplo, establecer <code translate="no">group_size=2</code> significa que cada grupo (o cada <code translate="no">docId</code>) debería devolver, idealmente, dos de los párrafos (o <strong>fragmentos</strong>) más similares. Si no se establece <code translate="no">group_size</code>, el sistema devuelve por defecto un resultado por grupo.</p></li>
-<li><p><code translate="no">strict_group_size</code>: Este parámetro booleano controla si el sistema debe aplicar estrictamente el recuento establecido por <code translate="no">group_size</code>. Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará incluir el número exacto de entidades especificado por <code translate="no">group_size</code> en cada grupo (por ejemplo, dos párrafos), a menos que no haya datos suficientes en ese grupo. Por defecto (<code translate="no">strict_group_size=False</code>), el sistema da prioridad a cumplir el número de grupos especificado por el parámetro <code translate="no">limit</code>, en lugar de garantizar que cada grupo contenga <code translate="no">group_size</code> entidades. Este enfoque suele ser más eficiente en casos en los que la distribución de los datos es desigual.</p></li>
+<li><p><code translate="no">strict_group_size</code>: Este parámetro booleano controla si el sistema debe aplicar estrictamente el recuento establecido por <code translate="no">group_size</code>. Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará incluir el número exacto de entidades especificado por <code translate="no">group_size</code> en cada grupo (por ejemplo, dos párrafos), a menos que no haya datos suficientes en ese grupo. Por defecto (<code translate="no">strict_group_size=False</code>), el sistema da prioridad a cumplir el número de grupos especificado por el parámetro <code translate="no">limit</code>, en lugar de garantizar que cada grupo contenga <code translate="no">group_size</code> entidades. Este enfoque suele ser más eficiente en los casos en que la distribución de los datos es desigual.</p></li>
 </ul>
 <p>Para obtener más detalles sobre los parámetros, consulte <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Ordenar grupos por un campo escalar<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
@@ -772,7 +772,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>En la solicitud anterior, « <code translate="no">limit=20</code> » significa que Milvus selecciona hasta 20 grupos, no 20 entidades. Dado que « <code translate="no">group_size=3</code> », la lista plana de resultados puede contener hasta 60 entidades en total.</p>
-<p>Cuando se utiliza <code translate="no">order_by_fields</code> junto con <code translate="no">group_by_field</code>, Milvus ordena los grupos según el valor del campo escalar especificado de la entidad principal de cada grupo. Dentro de cada grupo, las entidades se mantienen ordenadas según su puntuación de similitud con el vector de consulta.</p>
+<p>Cuando se utiliza <code translate="no">order_by_fields</code> junto con <code translate="no">group_by_field</code>, Milvus ordena los grupos según el valor del campo escalar especificado de la entidad principal de cada grupo. Dentro de cada grupo, las entidades siguen ordenadas según su puntuación de similitud con el vector de consulta.</p>
 <h2 id="Considerations" class="common-anchor-header">Consideraciones<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -792,6 +792,6 @@ milvus::SearchResponse response;
 <li><p><strong>Indexación</strong>: Esta función de agrupación solo funciona para colecciones indexadas con los siguientes tipos de índice: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
 <li><p><strong>Número de grupos</strong>: El parámetro « <code translate="no">limit</code> » controla el número de grupos a partir de los cuales se devuelven los resultados de la búsqueda, en lugar del número específico de entidades dentro de cada grupo. Establecer un valor adecuado para « <code translate="no">limit</code> » ayuda a controlar la diversidad de la búsqueda y el rendimiento de la consulta. Reducir el valor de « <code translate="no">limit</code> » puede reducir los costes de cálculo si los datos están distribuidos de forma densa o si el rendimiento es una preocupación.</p></li>
 <li><p><strong>Entidades por grupo</strong>: El parámetro <code translate="no">group_size</code> controla el número de entidades devueltas por grupo. Ajustar <code translate="no">group_size</code> en función de su caso de uso puede aumentar la riqueza de los resultados de búsqueda. Sin embargo, si los datos están distribuidos de forma desigual, algunos grupos pueden devolver menos entidades de las especificadas por <code translate="no">group_size</code>, especialmente en escenarios con datos limitados.</p></li>
-<li><p><strong>Tamaño de grupo estricto</strong>: Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará devolver el número especificado de entidades (<code translate="no">group_size</code>) para cada grupo, a menos que no haya datos suficientes en dicho grupo. Esta configuración garantiza un recuento coherente de entidades por grupo, pero puede provocar una disminución del rendimiento si la distribución de los datos es desigual o los recursos son limitados. Si no se requiere un recuento estricto de entidades, establecer <code translate="no">strict_group_size=False</code> puede mejorar la velocidad de la consulta.</p></li>
+<li><p><strong>Tamaño de grupo estricto</strong>: Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará devolver el número especificado de entidades (<code translate="no">group_size</code>) para cada grupo, a menos que no haya datos suficientes en dicho grupo. Esta configuración garantiza un recuento de entidades coherente por grupo, pero puede provocar una disminución del rendimiento si la distribución de los datos es desigual o los recursos son limitados. Si no se requiere un recuento estricto de entidades, establecer <code translate="no">strict_group_size=False</code> puede mejorar la velocidad de la consulta.</p></li>
 <li><p>Si los vectores de consulta ya existen en la colección de destino, plantéate utilizar <code translate="no">ids</code> en lugar de recuperarlos antes de las búsquedas. Para obtener más detalles, consulta <a href="/docs/es/primary-key-search.md">«Búsqueda</a> por <a href="/docs/es/primary-key-search.md">clave primaria</a>».</p></li>
 </ul>

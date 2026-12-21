@@ -2,12 +2,12 @@
 id: grant_roles.md
 title: Memberikan Peran kepada Pengguna
 summary: >-
-  Setelah membuat peran dan memberikan hak istimewa pada peran tersebut, Anda
-  dapat memberikan peran tersebut kepada pengguna sehingga pengguna dapat
-  mengakses sumber daya dan melakukan tindakan yang ditentukan oleh peran
-  tersebut. Anda dapat memberikan beberapa peran kepada pengguna atau memberikan
-  peran kepada beberapa pengguna. Panduan ini memperkenalkan cara memberikan
-  peran kepada pengguna.
+  Setelah membuat peran dan memberikan hak akses kepada peran tersebut, Anda
+  dapat memberikan peran tersebut kepada pengguna agar mereka dapat mengakses
+  sumber daya dan melakukan tindakan yang telah ditentukan oleh peran tersebut.
+  Anda dapat memberikan beberapa peran kepada satu pengguna atau memberikan satu
+  peran kepada beberapa pengguna. Panduan ini menjelaskan cara memberikan peran
+  kepada pengguna.
 ---
 <h1 id="Grant-Roles-to-Users" class="common-anchor-header">Memberikan Peran kepada Pengguna<button data-href="#Grant-Roles-to-Users" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -24,8 +24,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Setelah membuat peran dan memberikan hak istimewa pada peran tersebut, Anda dapat memberikan peran tersebut kepada pengguna agar pengguna dapat mengakses sumber daya dan melakukan tindakan yang ditentukan oleh peran tersebut. Anda dapat memberikan beberapa peran kepada pengguna atau memberikan peran kepada beberapa pengguna. Panduan ini memperkenalkan cara memberikan peran kepada pengguna.</p>
-<p>Pengguna bawaan <code translate="no">root</code> di Milvus telah diberikan peran <code translate="no">admin</code>, yang memiliki semua hak istimewa. Anda tidak perlu memberikan peran lain padanya.</p>
+    </button></h1><p>Setelah membuat peran dan memberikan hak akses kepada peran tersebut, Anda dapat memberikan peran tersebut kepada pengguna sehingga pengguna dapat mengakses sumber daya dan melakukan tindakan yang ditentukan oleh peran tersebut. Anda dapat memberikan beberapa peran kepada satu pengguna atau memberikan satu peran kepada beberapa pengguna. Panduan ini menjelaskan cara memberikan peran kepada pengguna.</p>
+<p>Pengguna bawaan <code translate="no">root</code> di Milvus telah diberikan peran <code translate="no">admin</code>, yang memiliki semua hak akses. Anda tidak perlu menetapkan peran lain kepadanya.</p>
 <h2 id="Grant-a-role-to-a-user" class="common-anchor-header">Memberikan peran kepada pengguna<button data-href="#Grant-a-role-to-a-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -41,9 +41,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Contoh berikut ini mendemonstrasikan cara memberikan peran <code translate="no">role_a</code> kepada pengguna <code translate="no">user_1</code>.</p>
+    </button></h2><p>Contoh berikut menunjukkan cara memberikan peran <code translate="no">role_a</code> kepada pengguna <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(
@@ -77,7 +82,7 @@ client.grantRole(grantRoleReq);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -123,7 +128,7 @@ curl --request POST \
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Describe-user" class="common-anchor-header">Mendeskripsikan pengguna<button data-href="#Describe-user" class="anchor-icon" translate="no">
+<h2 id="Describe-user" class="common-anchor-header">Jelaskan pengguna<button data-href="#Describe-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -138,10 +143,15 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Setelah Anda memberikan peran kepada pengguna, Anda dapat memeriksa apakah operasi pemberian berhasil melalui metode <code translate="no">describe_user()</code>.</p>
-<p>Contoh berikut ini menunjukkan cara memeriksa peran pengguna <code translate="no">user_1</code>.</p>
+    </button></h2><p>Setelah Anda memberikan peran kepada pengguna, Anda dapat memeriksa apakah operasi pemberian peran berhasil melalui metode ` <code translate="no">describe_user()</code> `.</p>
+<p>Contoh berikut menunjukkan cara memeriksa peran pengguna <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</span>)
@@ -171,7 +181,7 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
     &quot;userName&quot;: &quot;user_1&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Di bawah ini adalah contoh keluaran.</p>
+<p>Berikut adalah contoh hasilnya.</p>
 <pre><code translate="no" class="language-bash">{<span class="hljs-string">&#x27;user_name&#x27;</span>: <span class="hljs-string">&#x27;user_1&#x27;</span>, <span class="hljs-string">&#x27;roles&#x27;</span>: <span class="hljs-string">&#x27;role_a&#x27;</span>}
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Revoke-a-role" class="common-anchor-header">Mencabut peran<button data-href="#Revoke-a-role" class="anchor-icon" translate="no">
@@ -189,10 +199,15 @@ client.describe_user(user_name=<span class="hljs-string">&quot;user_1&quot;</spa
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda juga dapat mencabut peran yang telah ditetapkan ke pengguna.</p>
-<p>Contoh berikut ini menunjukkan cara mencabut peran <code translate="no">role_a</code> yang diberikan kepada pengguna <code translate="no">user_1</code>.</p>
+    </button></h2><p>Anda juga dapat mencabut peran yang telah diberikan kepada pengguna.</p>
+<p>Contoh berikut menunjukkan cara mencabut peran <code translate="no">role_a</code> yang telah ditetapkan kepada pengguna <code translate="no">user_1</code>.</p>
 <div class="multipleCode">
-   <a href="#python">Python</a> <a href="#java">Java</a> <a href="#go">Go</a> <a href="#javascript">NodeJS</a> <a href="#bash">cURL</a></div>
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.revoke_role(

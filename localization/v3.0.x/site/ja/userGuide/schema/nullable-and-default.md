@@ -41,7 +41,7 @@ summary: Null許容フィールドとデフォルト値を設定します。こ�
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Milvus 3.0.0 以降、親の<a href="/docs/ja/array-of-structs.md">StructArray</a>フィールドは null 許容に設定できます。<code translate="no">nullable=True</code> は、個々のサブフィールドではなく、親の StructArray フィールドに対して設定してください。NULL は個々の Struct 要素ではなく StructArray フィールド全体に適用され、Milvus は内部的に親の null 許容性をそのサブフィールドに伝播します。 既存のコレクションに追加される StructArray フィールドは、既存のエンティティが新しいフィールドに対して NULL を返せるように、NULL 許容でなければなりません。 Milvus 3.0.6 以降では、サブフィールドにおいて個々の Struct 要素で NULL 値を許可できるようになりました。スカラーまたはベクトルのサブフィールドでは `<code translate="no">nullable=True</code> `、配列のサブフィールドでは `<code translate="no">element_nullable=True</code> ` を指定します。ただし、Struct 要素自体は依然として NULL にすることはできません。詳細については、<a href="/docs/ja/structarray-limits.md#Nullable-and-dynamic-schema-limits">「StructArray の制限</a>」を参照してください。</p></li>
+<li><p>Milvus 3.0.0 以降、親の<a href="/docs/ja/array-of-structs.md">StructArray</a>フィールドは null 許容に設定できます。<code translate="no">nullable=True</code> は、個々のサブフィールドではなく、親の StructArray フィールドに設定してください。NULL は個々の Struct 要素ではなく StructArray フィールド全体に適用され、Milvus は内部的に親の null 許容性をそのサブフィールドに伝播します。 既存のコレクションに追加される StructArray フィールドは、既存のエンティティが新しいフィールドに対して NULL を返せるように、NULL 許容でなければなりません。 Milvus 3.0.6 以降では、サブフィールドにおいて個々の Struct 要素で NULL 値を許可できるようになりました。スカラーまたはベクトルのサブフィールドでは `<code translate="no">nullable=True</code> `、配列のサブフィールドでは `<code translate="no">element_nullable=True</code> ` を指定します。ただし、Struct 要素自体は依然として NULL にすることはできません。詳細については、<a href="/docs/ja/structarray-limits.md#Nullable-and-dynamic-schema-limits">「StructArray の制限</a>」を参照してください。</p></li>
 <li><p>nullable属性はフィールドの作成時に定義され、事後の変更はできません。既存のフィールドに対してNULL許容性を有効または無効にすることはできません。</p></li>
 <li><p>nullable としてマークされたフィールドは、パーティションキーとして使用できません。パーティションキーとなるフィールドには、常に有効で null ではない値が含まれている必要があります。詳細については、「<a href="/docs/ja/use-partition-key.md">パーティションキーの使用</a>」を参照してください。</p></li>
 </ul>
@@ -66,10 +66,10 @@ summary: Null許容フィールドとデフォルト値を設定します。こ�
 <li>入力エンティティからそのフィールドが省略されている場合。</li>
 <li>フィールドが明示的にNULLに設定されている場合（例：Pythonでの<code translate="no">None</code> ）。</li>
 </ul>
-<p>フィールドがNULL可能として定義されていない場合（デフォルトの動作）、すべてのエンティティはそのフィールドに対して有効な値を指定する必要があります。フィールドを省略したり、明示的にNULL値を割り当てたりすると、挿入またはインポート操作は失敗します。</p>
+<p>フィールドがNULL許可として定義されていない場合（デフォルトの動作）、すべてのエンティティはそのフィールドに対して有効な値を指定する必要があります。フィールドを省略したり、明示的にNULL値を割り当てたりすると、挿入またはインポート操作は失敗します。</p>
 <p>nullable 属性は、コレクションスキーマ内の<strong>スカラーフィールドとベクトルフィールド</strong>の両方でサポートされています。Milvus 3.0.0 以降では、親 StructArray フィールドでもサポートされています。 Structのサブフィールドを個別に「行レベルでNULL可」として設定しないでください。StructArrayの親フィールドで行レベルのNULL可を定義すれば、Milvusが内部的にその設定をサブフィールドに反映します。 個々の Struct 要素内のサブフィールド値で NULL を許可するには（要素レベルの NULL 許可）、Milvus 3.0.6 以降では、スカラーまたはベクトルサブフィールドに `<code translate="no">nullable=True</code> ` を、配列サブフィールドに `<code translate="no">element_nullable=True</code> ` を設定してください。「<a href="/docs/ja/create-structarray-field.md#allow-null-values-in-struct-elements--milvus-306">StructArray フィールドの作成</a>」を参照してください。</p>
 <div class="alert note">
-<p>Nullability は、フィールド値が欠落していてもよいかどうかを決定するものであり、フィールドが欠落している場合にどの値が使用されるかを定義するものではありません。</p>
+<p>Nullabilityは、フィールド値が欠落していてもよいかどうかを決定するものであり、フィールドが欠落している場合にどの値が使用されるかを定義するものではありません。</p>
 <ul>
 <li>Null 許容フィールドがデフォルト値なしで設定されている場合、そのフィールドを省略すると、NULL 値が格納されます。</li>
 <li>デフォルト値が設定されている場合、Milvus はそのデフォルト値を代わりに格納することがあります。詳細については、「<a href="/docs/ja/default-values.md">デフォルト値」を</a>参照してください。</li>
@@ -91,7 +91,7 @@ summary: Null許容フィールドとデフォルト値を設定します。こ�
         ></path>
       </svg>
     </button></h2><p>Null 許容フィールドを使用するには、コレクションスキーマを定義する際に nullable 属性を有効にする必要があります。</p>
-<p>この例では、コレクションスキーマで、`<code translate="no">embedding</code> ` という名前のベクトルフィールドを `<code translate="no">nullable=True</code>` と定義しています。これにより、データ取り込み時に、コレクション内のエンティティはベクトル値を省略するか、明示的に `NULL` に設定することができます。</p>
+<p>この例では、コレクションスキーマで、`<code translate="no">embedding</code> ` という名前のベクトルフィールドを `<code translate="no">nullable=True</code>` と定義しています。これにより、データ取り込み時に、コレクション内のエンティティはベクトル値を省略するか、明示的に `NULL` に設定できるようになります。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -159,8 +159,8 @@ client.createCollection(CreateCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -322,7 +322,7 @@ curl --request POST \
 <button class="copy-code-btn"></button></code></pre>
 <p>このスキーマでは：</p>
 <ul>
-<li><code translate="no">embedding</code> フィールドは明示的にNULL許容としてマークされています。</li>
+<li><code translate="no">embedding</code> フィールドは、明示的にNULL許容としてマークされています。</li>
 <li>エンティティは、挿入時に `<code translate="no">embedding</code> ` フィールドを省略するか、NULL 値を割り当てることができます。</li>
 <li>NULL値を許可するかどうかは、コレクションの作成時に決定されます。</li>
 </ul>
@@ -463,7 +463,7 @@ client.insert(InsertReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -561,9 +561,9 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 <button class="copy-code-btn"></button></code></pre>
 <p>この例では：</p>
 <ul>
-<li>エンティティ<strong>id = 1</strong>は有効なベクトル値を指定しています。</li>
+<li>Entity<strong>id = 1</strong>は有効なベクトル値を指定しています。</li>
 <li>エンティティ<strong>id = 2</strong>は、<code translate="no">embedding</code> フィールドに明示的にNULL値を割り当てています。</li>
-<li>エンティティ<strong>id = 3</strong>では、<code translate="no">embedding</code> フィールドを完全に省略しています。Milvus はこのフィールドを NULL として保存します。</li>
+<li>エンティティ<strong>ID = 3</strong>では、<code translate="no">embedding</code> フィールドが完全に省略されており、Milvus はこのフィールドを NULL として格納します。</li>
 </ul>
 <h2 id="Index-behavior-on-nullable-fields" class="common-anchor-header">NULL許容フィールドにおけるインデックスの動作<button data-href="#Index-behavior-on-nullable-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -580,9 +580,9 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>データの挿入後、通常通りNULL許容フィールドに対してインデックスを構築できます。主な違いは、インデックス構築時にMilvusがNULL値をどのように扱うかという点です：</p>
+    </button></h2><p>データの挿入後、NULL 許容フィールドに対して通常通りインデックスを構築できます。主な違いは、インデックス構築時に Milvus が NULL 値をどのように扱うかという点です:</p>
 <ul>
-<li>NULL 値ではない値を持つエンティティのみがインデックスに追加されます。</li>
+<li>NULL ではない値を持つエンティティのみがインデックスに追加されます。</li>
 <li>NULL値を持つエンティティはスキップされ、インデックスの構築には含まれません。</li>
 </ul>
 <p>NULL 許容のベクトルフィールドの場合、これは有効なベクトルを持つエンティティのみが、ベクトル類似度による検索対象となることを意味します。</p>
@@ -639,9 +639,9 @@ client.loadCollection(LoadCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -766,13 +766,13 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><p>NULL 許容フィールドに対して検索操作を実行する場合、Milvus は検索に使用されたフィールドの値が NULL ではないエンティティのみを評価します。ベクトルフィールドが NULL のエンティティは自動的にスキップされます。</p>
-<p>この例の `<code translate="no">embedding</code> ` のようなNULL許容ベクトルフィールドの場合：</p>
+<p>この例にある<code translate="no">embedding</code> のようなNULL許容ベクトルフィールドの場合：</p>
 <ul>
 <li>有効なベクトル値を持つエンティティのみが評価され、ランク付けされます。</li>
 <li>ベクトルがNULLのエンティティがあっても、エラーは発生しません。</li>
 <li>有効なベクトルの数が、要求された<code translate="no">topK</code> （<code translate="no">limit</code> ）よりも少ない場合、Milvusは<code translate="no">limit</code> よりも少ない結果を返すことがあります。</li>
 </ul>
-<p>次の例は、NULL 許容のベクトルフィールド `<code translate="no">embedding</code>` に対してベクトル検索を実行します：</p>
+<p>次の例は、NULL 許容のベクトルフィールド `<code translate="no">embedding</code>` に対してベクトル検索を実行しています：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -815,8 +815,8 @@ System.out.println(res);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -933,11 +933,11 @@ Console.WriteLine(res);
       </svg>
     </button></h2><div class="alert note">
 <p>Milvus 3.0.3 以降では、通常のベクトルフィールドに対するクエリや検索フィルターで `<code translate="no">IS NULL</code> ` および `<code translate="no">IS NOT NULL</code> ` を使用し、それぞれベクトルフィールドが NULL であるエンティティ、または NULL ではないエンティティを選択できるようになりました。</p>
-<p><code translate="no">embedding</code> フィールドが NULL であるエンティティを検索するには、<code translate="no">query()</code> にフィルター<code translate="no">embedding IS NULL</code> を指定します。このフィルターは、<code translate="no">search()</code> でも有効です。ただし、このフィルターを使用して<code translate="no">embedding</code> を検索しても、ヒットは返されません。<code translate="no">embedding</code> の値がないエンティティには、クエリベクトルと比較するベクトルがないためです。</p>
+<p><code translate="no">embedding</code> フィールドが NULL であるエンティティを検索するには、<code translate="no">query()</code> を使用し、フィルターとして<code translate="no">embedding IS NULL</code> を指定します。このフィルターは、<code translate="no">search()</code> でも有効です。ただし、このフィルターを使用して<code translate="no">embedding</code> を検索しても、ヒットは返されません。<code translate="no">embedding</code> の値を持たないエンティティには、クエリベクトルと比較するベクトルがないためです。</p>
 <p>サポートされている型、構文、および例については、「<a href="/docs/ja/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL」および「IS NOT NULL」演算子を</a>参照してください。</p>
 </div>
 <p><code translate="no">nullable=True</code> で定義されたスカラーフィールドの場合、<code translate="no">age &gt; 18</code> や<code translate="no">status == &quot;active&quot;</code> などの比較条件は、比較対象のフィールドが NULL のエンティティには一致しません。</p>
-<p>たとえば、NULL 許容のスカラーフィールド `<code translate="no">age</code>` がある場合、次のフィルターは年齢が 18 より大きいエンティティを選択します。</p>
+<p>たとえば、NULL 許容のスカラーフィールド `<code translate="no">age</code>` がある場合、次のフィルターは年齢が 18 より大きいエンティティを選択します:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -973,7 +973,7 @@ Console.WriteLine(res);
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">age</code> が NULL であるエンティティは、NULL 値がフィルタ条件を満たさないため、結果から除外されます。</p>
-<p>同様に、等価性チェックもNULL値とは一致しません。例えば：</p>
+<p>同様に、等価性チェックでもNULL値とは一致しません。例えば：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1023,7 +1023,7 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>あるフィールドに対して<code translate="no">nullable</code> と<code translate="no">default_value</code> の両方が設定されている場合、挿入時にMilvusがNULL入力または欠落したフィールド値をどのように処理するかは、以下のルールによって決定されます。</p>
+    </button></h2><p>あるフィールドに対して<code translate="no">nullable</code> と<code translate="no">default_value</code> の両方が設定されている場合、挿入時にMilvusがNULL入力や欠落したフィールド値をどのように処理するかは、以下のルールによって決定されます。</p>
 <table>
 <thead>
 <tr><th>Null許可が有効</th><th>デフォルト値</th><th>ユーザー入力（NULL または省略）</th><th>結果</th></tr>
@@ -1041,6 +1041,6 @@ Console.WriteLine(res);
 <li>フィールドにNULL以外のデフォルト値が設定されている場合、<code translate="no">nullable</code> が有効かどうかにかかわらず、その値が使用されます。</li>
 <li><code translate="no">nullable=True</code> が有効で、かつデフォルト値が設定されていない場合、そのフィールドにはNULLが格納されます。</li>
 <li><code translate="no">nullable=False</code> が有効で、かつデフォルト値が設定されていない場合、挿入はエラーで失敗します。</li>
-<li>NULL ではないフィールドに NULL のデフォルト値を設定することは無効であり、エラーが発生します。</li>
+<li>NULL 以外の値が指定可能なフィールドに NULL のデフォルト値を設定することは無効であり、エラーが発生します。</li>
 </ul>
 <p>デフォルト値に関する完全な例および API の使用方法については、「<a href="/docs/ja/default-values.md">デフォルト値</a>」を参照してください。</p>

@@ -4,7 +4,7 @@ title: Woodpecker
 related_key: Woodpecker
 summary: >-
   Scopri come funziona Woodpecker come coda di messaggi predefinita (WAL) in
-  Milvus e come eseguirlo in modalità embedded o in modalità servizio.
+  Milvus e come eseguirlo in modalità embedded o service.
 ---
 <h1 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -123,11 +123,11 @@ summary: >-
 </ul></li>
 <li><code translate="no">woodpecker.client</code>
 <ul>
-<li>Controlla il comportamento di aggiunta/rotazione/controllo dei segmenti sul lato client per bilanciare la velocità di trasmissione e la latenza end-to-end.</li>
+<li>Controlla il comportamento di aggiunta/rotazione/audit dei segmenti sul lato client per bilanciare la velocità di trasmissione e la latenza end-to-end.</li>
 </ul></li>
 <li><code translate="no">woodpecker.logstore</code>
 <ul>
-<li>Controlla le politiche di sincronizzazione, svuotamento, compattazione e lettura per i segmenti di log. Queste sono le impostazioni principali per la regolazione della velocità di trasmissione e della latenza.</li>
+<li>Controlla le politiche di sincronizzazione, svuotamento, compattazione e lettura per i segmenti di log. Queste sono le impostazioni principali per l’ottimizzazione della velocità di trasmissione e della latenza.</li>
 </ul></li>
 <li><code translate="no">woodpecker.storage</code>
 <ul>
@@ -205,7 +205,7 @@ summary: >-
 <li>Se si esegue l’hosting autonomo di MinIO per Woodpecker, utilizzare la versione <code translate="no">RELEASE.2024-12-18T13-15-44Z</code> o successive.</li>
 <li>Questa matrice riflette <a href="https://github.com/zilliztech/woodpecker/discussions/150">lo stato attuale della discussione</a> e potrebbe evolversi man mano che il supporto del backend viene ulteriormente convalidato.</li>
 </ul>
-<h2 id="Deployment-guides" class="common-anchor-header">Guide alla distribuzione<button data-href="#Deployment-guides" class="anchor-icon" translate="no">
+<h2 id="Deployment-guides" class="common-anchor-header">Guide all'implementazione<button data-href="#Deployment-guides" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -235,11 +235,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dopo aver installato <a href="/docs/it/install_cluster-milvusoperator.md">Milvus Operator</a>, avvia un cluster Milvus con Woodpecker abilitato utilizzando l'esempio ufficiale:</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+    </button></h3><p>Dopo aver installato <a href="/docs/it/install_cluster-milvusoperator.md">Milvus Operator</a>, avviare un cluster Milvus con Woodpecker abilitato utilizzando l’esempio ufficiale:</p>
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Questo esempio configura Woodpecker come coda di messaggi e abilita lo Streaming Node. Per distribuire una versione specifica di Milvus (ad esempio, <code translate="no">v3.0.7</code>), scarica <code translate="no">milvus_cluster_woodpecker.yaml</code> e imposta <code translate="no">spec.components.image</code> su <code translate="no">milvusdb/milvus:v3.0.7</code> prima di eseguire <code translate="no">kubectl apply</code>. Il primo avvio potrebbe richiedere del tempo per il download delle immagini; attendi che tutti i pod siano pronti:</p>
+<p>Questo esempio configura Woodpecker come coda dei messaggi e abilita lo Streaming Node. L'utilizzo di <code translate="no">kubectl create -f</code> evita di innescare involontariamente un aggiornamento graduale su un cluster <code translate="no">my-release</code> esistente (viene invece restituito<code translate="no">AlreadyExists</code> ). Per distribuire una versione specifica di Milvus (ad esempio, <code translate="no">v3.0.7</code>), scaricare <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> e impostare <code translate="no">spec.components.image</code> su <code translate="no">milvusdb/milvus:v3.0.7</code> prima di eseguire <code translate="no">kubectl create -f</code>. Il primo avvio potrebbe richiedere del tempo per il download delle immagini; attendere fino a quando tutti i pod sono pronti:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -339,7 +339,7 @@ bash standalone_embed.sh start
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Seguire la procedura " <a href="/docs/it/install_standalone-docker-compose.md">Eseguire Milvus con Docker Compose</a>". Esempio:</p>
+    </button></h3><p>Segui la guida " <a href="/docs/it/install_standalone-docker-compose.md">Eseguire Milvus con Docker Compose</a>". Esempio:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
 wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
@@ -377,7 +377,7 @@ docker restart milvus-standalone
     </button></h3><div class="alert note">
 <p>Impostare ` <code translate="no">woodpecker.image.tag</code> ` <a href="#Milvus-and-Woodpecker-versions">sull'immagine del server Woodpecker consigliata per la versione di Milvus in uso</a>.</p>
 </div>
-<p><strong>La modalità di servizio</strong> di Woodpecker è una funzionalità <strong>di Milvus 3.0</strong>. Per le distribuzioni distribuite/in cluster, è possibile eseguire Woodpecker come <strong>servizio dedicato</strong> (pod separati) anziché incorporato nel nodo di streaming impostando ` <code translate="no">streaming.woodpecker.embedded=false</code>`:</p>
+<p><strong>La modalità di servizio</strong> di Woodpecker è una funzionalità <strong>di Milvus 3.0</strong>. Per le distribuzioni distribuite/in cluster, è possibile eseguire Woodpecker come <strong>servizio dedicato</strong> (pod separati) anziché integrato nel nodo di streaming impostando ` <code translate="no">streaming.woodpecker.embedded=false</code>`:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
@@ -410,7 +410,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Il profilo di throughput e latenza di Woodpecker varia tra la modalità <strong>embedded</strong> e la modalità <strong>service</strong> (una funzionalità di Milvus 3.0). Le indicazioni riportate di seguito sono organizzate per modalità.</p>
+    </button></h2><p>Il profilo di throughput e latenza di Woodpecker varia tra la modalità <strong>embedded</strong> e quella <strong>di servizio</strong> (una funzionalità di Milvus 3.0). Le indicazioni riportate di seguito sono organizzate per modalità.</p>
 <h3 id="Embedded-mode" class="common-anchor-header">Modalità integrata<button data-href="#Embedded-mode" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -556,7 +556,7 @@ batch_count = <span class="hljs-number">2000</span>
 <li><strong>Scritture di quorum a un RTT</strong> — la replica guidata dal client completa una scrittura di quorum entro un singolo round trip, con il traffico tra zone fissato a un volume di dati pari a due repliche (rispetto al traffico tra zone aggiuntivo pari a circa 1/3, tipico della replica basata su broker/leader).</li>
 <li><strong>Letture a salto singolo sensibili alla topologia</strong> — ogni lettura va direttamente alla replica più vicina invece di essere inoltrata tramite un broker, evitando le letture casuali tra zone (≈2/3 del traffico di lettura tra zone) dei sistemi basati su broker.</li>
 <li><strong>Caricamento immediato nell’object storage dopo il rollover del segmento</strong> — ogni segmento tiene traccia del proprio intero ciclo di vita e viene caricato nell’object storage non appena viene sottoposto a rollover, mantenendo basso l’ingombro sul disco locale e i costi di archiviazione senza compromettere la latenza.</li>
-<li><strong>Nessuna replica continua da nodo a nodo</strong> — i log persistono nell’object storage che funge da storage condiviso, quindi il failover ricarica solo le repliche sopravvissute (senza copia dell’intero nodo); lo scaling non è vincolato dalla larghezza di banda della replica tra i nodi e la sostituzione di nodi su larga scala non causa picchi di replica.</li>
+<li><strong>Nessuna replica continua da nodo a nodo</strong> — i log vengono conservati nell’object storage che funge da storage condiviso, quindi il failover ricarica solo le repliche sopravvissute (senza copia dell’intero nodo); lo scaling non è vincolato dalla larghezza di banda della replica tra i nodi e la sostituzione di nodi su larga scala non causa picchi di replica.</li>
 </ul>
 <p>Nelle distribuzioni tra zone di disponibilità (AZ), la modalità di servizio consente inoltre di risparmiare circa <strong>1/3 del</strong> traffico di rete <strong>in scrittura</strong> e <strong>2/3 di quello in lettura</strong> tra le AZ rispetto ai sistemi di log basati su broker. Per l’analisi completa della progettazione e dei costi, consultare <a href="/docs/it/woodpecker_architecture.md">Architettura di Woodpecker</a>.</p>
 <p>Per i dettagli sull’architettura, le modalità di distribuzione (MemoryBuffer / QuorumBuffer) e le prestazioni, consultare <a href="/docs/it/woodpecker_architecture.md">l’architettura di Woodpecker</a>.</p>
@@ -610,7 +610,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p>Versioni come <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> sono pseudo-versioni Go che identificano uno specifico commit di Woodpecker. Sono conservate per intero nella tabella della modalità embedded per distinguere gli aggiornamenti delle dipendenze tra le versioni patch di Milvus.</p>
+<p>Versioni come <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> sono pseudo-versioni Go che identificano uno specifico commit di Woodpecker. Sono conservate per intero nella tabella in modalità incorporata per distinguere gli aggiornamenti delle dipendenze tra le versioni patch di Milvus.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">Modalità di servizio (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

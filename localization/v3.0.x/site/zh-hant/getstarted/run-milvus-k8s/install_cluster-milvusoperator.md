@@ -173,7 +173,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>一旦 Milvus Operator Pod 開始運作，即可依照以下步驟部署 Milvus 叢集。</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>上述指令會部署一個以<strong>Woodpecker</strong>作為訊息佇列（建議用於 v3.0.7）的 Milvus 叢集，並包含所有新的架構元件，包括串流節點。</p>
 <p><strong>此部署中的架構重點：</strong></p>
@@ -186,7 +186,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>版本名稱僅應包含字母、數字和連字號。版本名稱中不允許出現點號。</li>
-<li>若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.7</code> ），請先下載<code translate="no">milvus_cluster_woodpecker.yaml</code> ，並將<code translate="no">spec.components.image</code> 設定為<code translate="no">milvusdb/milvus:v3.0.7</code> ，然後執行<code translate="no">kubectl apply</code> 。</li>
+<li><code translate="no">kubectl create -f</code> 此舉可避免無意中對現有的<code translate="no">my-release</code> 叢集進行滾動升級（若名稱衝突，系統將回傳<code translate="no">AlreadyExists</code> ）。若要部署特定的 Milvus 發行版（例如<code translate="no">v3.0.7</code> ），請先下載<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> ，並在執行<code translate="no">kubectl create -f</code> 之前，將<code translate="no">spec.components.image</code> 設定為<code translate="no">milvusdb/milvus:v3.0.7</code> 。</li>
 <li>您也可以以獨立模式部署 Milvus 實例，此時所有元件皆包含於單一 Pod 之中。若要執行此操作，請將上述指令中的配置檔案 URL 變更為<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -279,7 +279,7 @@ my-release-minio-3                               1/1     Running   0          2m
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
 <p>若需，您可在上述指令中使用<code translate="no">:19530</code> 取代<code translate="no">27017:19530</code> ，讓<code translate="no">kubectl</code> 為您分配一個本地端埠，如此便無需自行處理埠號衝突問題。</p>
-<p>預設情況下，kubectl 的端口轉發僅監聽<code translate="no">localhost</code> 。若要讓 Milvus 監聽選定的或所有 IP 位址，請使用<code translate="no">address</code> 標誌。以下指令會讓端口轉發監聽主機上的所有 IP 位址。</p>
+<p>預設情況下，kubectl 的端口轉發僅監聽<code translate="no">localhost</code> 。若要讓 Milvus 監聽特定或所有 IP 位址，請使用<code translate="no">address</code> 旗標。以下指令會讓端口轉發監聽主機上的所有 IP 位址。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27017:19530</span>
 Forwarding from 0.0.0.0:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -299,7 +299,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以透過以下方式呼叫<code translate="no">patch</code> 指令，來檢視和更新 Milvus 叢集的設定：</p>
+    </button></h2><p>您可以透過以下方式呼叫<code translate="no">patch</code> 指令，來檢視並更新 Milvus 叢集的設定：</p>
 <ol>
 <li><p>執行以下命令以預覽即將套用的設定。</p>
 <p>以下範例假設您要將 `<code translate="no">spec.components.disableMetric</code> ` 參數更新為<code translate="no">false</code> 毫秒。</p>
@@ -355,7 +355,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <div class="alert note">
 <ul>
 <li>若您使用預設設定刪除 Milvus 叢集，etcd 和 MinIO 等依賴項將不會被刪除。因此，下次安裝相同的 Milvus 叢集實例時，這些依賴項將會再次被使用。</li>
-<li>若要連同 Milvus 叢集一併刪除依賴項和持久化卷請求 (PVC)，請參閱<a href="https://github.com/zilliztech/milvus-operator/blob/main/config/samples/milvus_deletion.yaml">配置檔案</a>。</li>
+<li>若要連同 Milvus 叢集一併刪除依賴項和持久化卷聲明 (PVC)，請參閱<a href="https://github.com/zilliztech/milvus-operator/blob/main/config/samples/milvus_deletion.yaml">配置檔案</a>。</li>
 </ul>
 </div>
 <h2 id="Uninstall-Milvus-Operator" class="common-anchor-header">解除安裝 Milvus Operator<button data-href="#Uninstall-Milvus-Operator" class="anchor-icon" translate="no">

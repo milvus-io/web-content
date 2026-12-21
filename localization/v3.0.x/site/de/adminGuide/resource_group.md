@@ -19,7 +19,7 @@ title: Ressourcengruppen verwalten
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>In Milvus können Sie eine Ressourcengruppe verwenden, um bestimmte Abfrageknoten physisch von anderen zu isolieren. Diese Anleitung führt Sie durch die Erstellung und Verwaltung benutzerdefinierter Ressourcengruppen sowie durch die Übertragung von Knoten zwischen diesen.</p>
+    </button></h1><p>In Milvus können Sie eine Ressourcengruppe verwenden, um bestimmte Abfrageknoten physisch von anderen zu isolieren. Diese Anleitung führt Sie durch die Erstellung und Verwaltung benutzerdefinierter Ressourcengruppen sowie durch die Verschiebung von Knoten zwischen diesen Gruppen.</p>
 <h2 id="What-is-a-resource-group" class="common-anchor-header">Was ist eine Ressourcengruppe?<button data-href="#What-is-a-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,8 +37,8 @@ title: Ressourcengruppen verwalten
       </svg>
     </button></h2><p>Eine Ressourcengruppe kann mehrere oder alle Abfrageknoten in einem Milvus-Cluster enthalten. Sie entscheiden selbst, wie Sie die Abfrageknoten auf die Ressourcengruppen verteilen möchten, je nachdem, was für Sie am sinnvollsten ist. In einem Szenario mit mehreren Sammlungen können Sie beispielsweise jeder Ressourcengruppe eine angemessene Anzahl von Abfrageknoten zuweisen und Sammlungen in verschiedene Ressourcengruppen laden, sodass die Vorgänge innerhalb jeder Sammlung physisch unabhängig von denen in anderen Sammlungen sind.</p>
 <p>Beachten Sie, dass eine Milvus-Instanz beim Start eine Standard-Ressourcengruppe unterhält, die alle Abfrageknoten enthält, und diese als <strong>__default_resource_group</strong> bezeichnet.</p>
-<p>Ab Version 2.4.1 bietet Milvus eine deklarative Ressourcengruppen-API, während die alte Ressourcengruppen-API veraltet ist. Die neue deklarative API ermöglicht es Benutzern, Idempotenz zu erreichen und die Sekundärentwicklung in Cloud-nativen Umgebungen einfacher durchzuführen.</p>
-<h2 id="Concepts-of-resource-group" class="common-anchor-header">Konzepte der Ressourcengruppe<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
+<p>Ab Version 2.4.1 bietet Milvus eine deklarative Ressourcengruppen-API, während die alte Ressourcengruppen-API veraltet ist. Die neue deklarative API ermöglicht es Benutzern, Idempotenz zu erreichen und die sekundäre Entwicklung in Cloud-nativen Umgebungen einfacher durchzuführen.</p>
+<h2 id="Concepts-of-resource-group" class="common-anchor-header">Konzepte von Ressourcengruppen<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -64,14 +64,14 @@ title: Ressourcengruppen verwalten
 <ul>
 <li>Das Attribut <strong>„requests“</strong> legt die Bedingungen fest, die eine Ressourcengruppe erfüllen muss.</li>
 <li>Das Attribut <strong>„limits“</strong> legt die maximalen Grenzwerte für eine Ressourcengruppe fest.</li>
-<li>Die Attribute <strong>„transfer_from“</strong> und <strong>„transfer_to“</strong> beschreiben, aus welchen Ressourcengruppen eine Ressourcengruppe vorzugsweise Ressourcen beziehen sollte und an welche Ressourcengruppen sie Ressourcen übertragen sollte.</li>
+<li>Die Attribute <strong>„transfer_from“</strong> und <strong>„transfer_to“</strong> beschreiben, aus welchen Ressourcengruppen eine Ressourcengruppe vorzugsweise Ressourcen beziehen sollte bzw. an welche Ressourcengruppen sie Ressourcen übertragen sollte.</li>
 </ul>
 <p>Sobald sich die Konfiguration einer Ressourcengruppe ändert, passt Milvus die aktuellen Ressourcen der Abfrageknoten so weit wie möglich an die neue Konfiguration an und stellt sicher, dass alle Ressourcengruppen letztendlich die folgende Bedingung erfüllen:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>Außer in den folgenden Fällen:</p>
 <ul>
 <li>Wenn die Anzahl der QueryNodes im Milvus-Cluster nicht ausreicht, d. h. <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code>, gibt es immer Ressourcengruppen ohne genügend QueryNodes.</li>
-<li>Wenn die Anzahl der QueryNodes im Milvus-Cluster zu hoch ist, d. h. <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, werden die redundanten QueryNodes immer zuerst in die <strong>__default_resource_group</strong> verschoben.</li>
+<li>Wenn die Anzahl der QueryNodes im Milvus-Cluster zu hoch ist, d. h. <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code>, werden die redundanten QueryNodes immer zuerst in der <strong>__default_resource_group</strong> platziert.</li>
 </ul>
 <p>Sollte sich die Anzahl der QueryNodes im Cluster ändern, wird Milvus natürlich kontinuierlich versuchen, sich an die aktuellen Bedingungen anzupassen. Daher können Sie zunächst die Änderungen an der Konfiguration der Ressourcengruppen vornehmen und anschließend die Skalierung der QueryNodes durchführen.</p>
 <h2 id="Use-environment-variable-based-static-resource-groups" class="common-anchor-header">Verwendung statischer Ressourcengruppen auf Basis von Umgebungsvariablen<button data-href="#Use-environment-variable-based-static-resource-groups" class="anchor-icon" translate="no">
@@ -90,13 +90,13 @@ title: Ressourcengruppen verwalten
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Die Einstellung von „ <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> “ über <a href="/docs/de/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">Helm-Deployment-Gruppen</a> erfordert das Milvus-Helm-Chart „ <code translate="no">5.0.36</code> “ oder höher. Frühere Chart-Versionen ignorieren das Feld „ <code translate="no">groups</code> “ stillschweigend. Bei anderen Kubernetes-Konfigurationen legen Sie die Umgebungsvariable direkt in der Pod-Spezifikation fest.</p>
+<p>Die Einstellung von ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` über <a href="/docs/de/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">Helm-Deployment-Gruppen</a> erfordert das Milvus-Helm-Chart „ <code translate="no">5.0.36</code> “ oder eine neuere Version. Frühere Chart-Versionen ignorieren das Feld ` <code translate="no">groups</code> ` stillschweigend. Bei anderen Kubernetes-Konfigurationen legen Sie die Umgebungsvariable direkt in der Pod-Spezifikation fest.</p>
 </div>
 <p>In Kubernetes-Deployments besteht die empfohlene Vorgehensweise zur Gewährleistung einer stabilen Platzierung von QueryNodes und StreamingNodes darin, über eine Umgebungsvariable ein statisches Ressourcengruppen-Label zuzuweisen. Setzen Sie „ <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> “ im Pod, und Milvus registriert die Knotensitzung mit dem Server-Label „ <code translate="no">RESOURCE_GROUP</code> “.</p>
-<p>Für QueryNodes verwendet Milvus dieses Server-Label als Ressourcengruppe des Knotens. Wenn die benannte Ressourcengruppe noch nicht existiert, wenn der mit dem Label versehene QueryNode dem Cluster beitritt, erstellt Milvus sie automatisch, wobei „ <code translate="no">requests.nodeNum</code> “ auf „ <code translate="no">0</code> “ gesetzt und ein hoher Wert für „ <code translate="no">limits.nodeNum</code> “ verwendet wird. Sie können die Konfiguration der Ressourcengruppe später weiterhin über die deklarative Ressourcengruppen-API anpassen.</p>
+<p>Für QueryNodes verwendet Milvus dieses Server-Label als Ressourcengruppe des Knotens. Falls die benannte Ressourcengruppe noch nicht existiert, wenn der mit dem Label versehene QueryNode dem Cluster beitritt, erstellt Milvus sie automatisch, wobei „ <code translate="no">requests.nodeNum</code> “ auf „ <code translate="no">0</code> “ gesetzt und ein hoher Wert für „ <code translate="no">limits.nodeNum</code> “ verwendet wird. Sie können die Konfiguration der Ressourcengruppe später weiterhin über die deklarative Ressourcengruppen-API anpassen.</p>
 <p>Bei StreamingNodes identifiziert dasselbe Label die StreamingNode-Ressourcengruppe. Dies wird für die Isolierung von Ressourcengruppen im Zusammenhang mit Streaming verwendet, einschließlich „ <code translate="no">streaming.primaryResourceGroup</code> “ und „ <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> “.</p>
 <p>Dieses Modell wird für Cloud-native und Multi-AZ-Bereitstellungen bevorzugt, da die Zugehörigkeit zu einer Ressourcengruppe den Regeln zur Pod-Identität und -Planung folgt. Wenn beispielsweise alle Pods in einem AZ-spezifischen Deployment dieselbe Umgebungsvariable für die Ressourcengruppe tragen, treten Ersatz-Pods wieder derselben Milvus-Ressourcengruppe bei, ohne dass ein manueller Knotenübertragungsvorgang erforderlich ist.</p>
-<p>Die folgenden Helm-Werte teilen „QueryNode“ und „StreamingNode“ in zwei statische Ressourcengruppen auf. Die Kubernetes-Labels und die Werte unter <code translate="no">nodeSelector</code> steuern die Platzierung, während <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> die Zugehörigkeit zur Milvus-Ressourcengruppe regelt.</p>
+<p>Die folgenden Helm-Werte teilen „QueryNode“ und „StreamingNode“ in zwei statische Ressourcengruppen auf. Die Kubernetes-Labels und die Werte unter <code translate="no">nodeSelector</code> steuern die Platzierung, während <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> die Zugehörigkeit zur Milvus-Ressourcengruppe steuert.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
   <span class="hljs-attr">groups:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-a-az1</span>
@@ -155,8 +155,8 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>In diesem Beispiel lädt Milvus zwei Abfrage-Replikate und ordnet sie <code translate="no">rg-a</code> und <code translate="no">rg-b</code> zu. Die Zuweisung von StreamingNodes erfolgt ebenfalls isoliert nach Ressourcengruppen. Wenn <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> auf <code translate="no">true</code> gesetzt ist, erhalten Replikate, deren Ressourcengruppe keine übereinstimmende StreamingNode-Ressourcengruppe aufweist, keine StreamingNode-Zuweisung, bis passende StreamingNodes verfügbar werden.</p>
-<p>Weitere Helm-Beispiele, darunter mehrere Deployments und Blue-Green-Wechsel zwischen Ressourcengruppen, finden Sie unter <a href="/docs/de/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">„Konfigurieren mehrerer Deployments und strikter Isolierung von Ressourcengruppen</a>“.</p>
+<p>In diesem Beispiel lädt Milvus zwei Abfrage-Replikate und ordnet sie <code translate="no">rg-a</code> und <code translate="no">rg-b</code> zu. Die Zuweisung von StreamingNodes erfolgt ebenfalls isoliert nach Ressourcengruppen. Wenn <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> auf <code translate="no">true</code> gesetzt ist, erhalten Replikate, deren Ressourcengruppe keine übereinstimmende StreamingNode-Ressourcengruppe hat, keine StreamingNode-Zuweisung, bis passende StreamingNodes verfügbar werden.</p>
+<p>Weitere Helm-Beispiele, darunter mehrere Deployments und Blue-Green-Wechsel zwischen Ressourcengruppen, finden Sie unter <a href="/docs/de/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">„Konfigurieren mehrerer Deployments und strikte Isolierung von Ressourcengruppen</a>“.</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Verwenden Sie die deklarative API zur Verwaltung von Ressourcengruppen<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -221,7 +221,7 @@ node_num = <span class="hljs-number">0</span>
 <li><p>Verschieben Sie Knoten zwischen Ressourcengruppen.</p>
 <p>Möglicherweise stellen Sie fest, dass die beschriebene Ressourcengruppe noch keine Abfrageknoten enthält. Verschieben Sie einige Knoten wie folgt aus der Standard-Ressourcengruppe in die von Ihnen erstellte:
 Angenommen, es gibt derzeit 1 QueryNode in der <strong>__default_resource_group</strong> des Clusters, und wir möchten einen Knoten in <strong>die</strong> erstellte <strong>Ressourcengruppe</strong> verschieben.
-  Der Befehl „<code translate="no">update_resource_groups</code> “ gewährleistet die Atomizität bei mehreren Konfigurationsänderungen, sodass für Milvus keine Zwischenzustände sichtbar sind.</p>
+ <code translate="no">update_resource_groups</code> gewährleistet die Atomizität bei mehreren Konfigurationsänderungen, sodass für Milvus keine Zwischenzustände sichtbar sind.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -246,9 +246,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Laden Sie Sammlungen und Partitionen in eine Ressourcengruppe.</p>
 <p>Sobald sich Abfrageknoten in einer Ressourcengruppe befinden, können Sie Sammlungen in diese Ressourcengruppe laden. Der folgende Codeausschnitt geht davon aus, dass bereits eine Sammlung namens „ <code translate="no">demo</code> “ existiert.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -256,7 +254,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Außerdem können Sie einfach eine Partition in eine Ressourcengruppe laden und deren Replikate auf mehrere Ressourcengruppen verteilen lassen. Im Folgenden wird davon ausgegangen, dass bereits eine Sammlung namens „ <code translate="no">Books</code> “ existiert und diese eine Partition namens „ <code translate="no">Novels</code> “ enthält.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -314,10 +312,10 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Derzeit kann Milvus in Cloud-nativen Umgebungen nicht eigenständig skalieren. Durch die Verwendung der <strong>deklarativen Ressourcengruppen-API</strong> in Verbindung mit Container-Orchestrierung kann Milvus jedoch auf einfache Weise die Ressourcenisolierung und -verwaltung für QueryNodes erreichen.
-Hier ist eine bewährte Vorgehensweise für die Verwaltung von QueryNodes in einer Cloud-Umgebung:</p>
+    </button></h2><p>Derzeit kann Milvus in cloud-nativen Umgebungen nicht eigenständig skalieren. Durch die Verwendung der <strong>deklarativen Ressourcengruppen-API</strong> in Verbindung mit Container-Orchestrierung kann Milvus jedoch auf einfache Weise die Ressourcenisolierung und -verwaltung für QueryNodes erreichen.
+Hier ist eine bewährte Vorgehensweise zur Verwaltung von QueryNodes in einer Cloud-Umgebung:</p>
 <ol>
-<li><p>Standardmäßig erstellt Milvus eine <strong>__default_resource_group</strong>. Diese Ressourcengruppe kann nicht gelöscht werden und dient zudem als Standard-Lade-Ressourcengruppe für alle Sammlungen; redundante QueryNodes werden ihr stets zugewiesen. Daher können wir eine „pending“-Ressourcengruppe erstellen, um nicht genutzte QueryNode-Ressourcen aufzunehmen, und so verhindern, dass diese Ressourcen von der <strong>`__default_resource_group`</strong> belegt werden.</p>
+<li><p>Standardmäßig erstellt Milvus eine <strong>__default_resource_group</strong>. Diese Ressourcengruppe kann nicht gelöscht werden und dient zudem als Standard-Lade-Ressourcengruppe für alle Sammlungen; redundante QueryNodes werden ihr stets zugewiesen. Daher können wir eine „pending“-Ressourcengruppe erstellen, um nicht genutzte QueryNode-Ressourcen aufzunehmen und so zu verhindern, dass diese Ressourcen von der <strong>__default_resource_group</strong> belegt werden.</p>
 <p>Wenn wir darüber hinaus die Einschränkung „ <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> “ strikt durchsetzen, können wir die Zuweisung von QueryNodes im Cluster präzise steuern. Nehmen wir an, es befindet sich derzeit nur ein QueryNode im Cluster, und initialisieren wir den Cluster.
 Hier ist ein Beispiel für eine Konfiguration:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -363,7 +361,7 @@ init_cluster(<span class="hljs-number">1</span>)
     <span class="hljs-comment"># scale the querynode number in Milvus into node_num.</span>
     <span class="hljs-keyword">pass</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Wir können die API nutzen, um eine bestimmte Ressourcengruppe auf eine festgelegte Anzahl von QueryNodes zu skalieren, ohne andere Ressourcengruppen zu beeinträchtigen.</p>
+<p>Wir können die API nutzen, um eine bestimmte Ressourcengruppe auf eine festgelegte Anzahl von QueryNodes zu skalieren, ohne dass andere Ressourcengruppen davon betroffen sind.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 into 3 nodes, rg2 into 1 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(
@@ -416,7 +414,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>Zwischen den Replikaten einer einzelnen Sammlung und den Ressourcengruppen besteht eine N-zu-N-Beziehung.</li>
-<li>Wenn mehrere Replikate einer einzelnen Sammlung in eine Ressourcengruppe geladen werden, werden die QueryNodes dieser Ressourcengruppe gleichmäßig auf die Replikate verteilt, wodurch sichergestellt wird, dass der Unterschied in der Anzahl der QueryNodes pro Replikat nicht größer als 1 ist.</li>
+<li>Wenn mehrere Replikate einer einzelnen Sammlung in eine Ressourcengruppe geladen werden, werden die QueryNodes dieser Ressourcengruppe gleichmäßig auf die Replikate verteilt, wodurch sichergestellt wird, dass der Unterschied in der Anzahl der QueryNodes, über die jedes Replikat verfügt, 1 nicht überschreitet.</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">Was kommt als Nächstes?<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

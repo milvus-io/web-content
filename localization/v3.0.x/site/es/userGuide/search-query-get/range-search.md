@@ -22,7 +22,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Una búsqueda por rango mejora la relevancia de los resultados al restringir la distancia o la puntuación de las entidades devueltas dentro de un rango específico. Esta página te ayuda a comprender qué es la búsqueda por rango y los procedimientos para llevarla a cabo.</p>
+    </button></h1><p>Una búsqueda por rango mejora la relevancia de los resultados al restringir la distancia o la puntuación de las entidades devueltas dentro de un rango específico. Esta página te ayuda a comprender en qué consiste la búsqueda por rango y los procedimientos para llevarla a cabo.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,7 +38,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Al ejecutar una solicitud de búsqueda por rango, Milvus utiliza como centro los vectores más similares al vector de consulta de los resultados de la búsqueda ANN, tomando como <strong>radio</strong> del círculo exterior el <strong>valor</strong> especificado en la solicitud de búsqueda y como radio del círculo interior el valor <strong>de range_filter</strong>, para trazar dos círculos concéntricos. Se devolverán todos los vectores cuyas puntuaciones de similitud se encuentren dentro de la región anular formada por estos dos círculos concéntricos. En este caso, el <strong>«range_filter»</strong> puede establecerse en <strong>0</strong>, lo que indica que se devolverán todas las entidades que se encuentren dentro de la puntuación de similitud especificada (radio).</p>
+    </button></h2><p>Al ejecutar una solicitud de búsqueda por rango, Milvus utiliza los vectores más similares al vector de consulta de los resultados de la búsqueda ANN como centro, con el <strong>radio</strong> especificado en la solicitud de búsqueda como radio del círculo exterior y el <strong>rango_filtro</strong> como radio del círculo interior para trazar dos círculos concéntricos. Se devolverán todos los vectores cuyas puntuaciones de similitud se encuentren dentro de la región anular formada por estos dos círculos concéntricos. En este caso, el parámetro <strong>«range_filter»</strong> puede establecerse en <strong>0</strong>, lo que indica que se devolverán todas las entidades que se encuentren dentro de la puntuación de similitud especificada (radio).</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -49,13 +49,13 @@ summary: >-
 <ul>
 <li><p>Utiliza el tipo de métrica especificado (<strong>COSINE</strong>) para encontrar todas las representaciones vectoriales más similares al vector de consulta.</p></li>
 <li><p>Filtra las representaciones vectoriales cuyas <strong>distancias</strong> o <strong>puntuaciones</strong> respecto al vector de consulta se encuentren dentro del rango especificado por los parámetros <strong>«radius»</strong> y <strong>«range_filter</strong> ».</p></li>
-<li><p>Devuelve las <strong>K primeras</strong> entidades de entre las filtradas.</p></li>
+<li><p>Devuelve las <strong>K</strong> entidades <strong>principales</strong> de entre las filtradas.</p></li>
 </ul>
 <p>La forma de configurar <strong>el radio</strong> y <strong>el filtro de rango</strong> varía según el tipo de métrica de la búsqueda. La siguiente tabla enumera los requisitos para configurar estos dos parámetros con diferentes tipos de métricas.</p>
 <table>
    <tr>
      <th><p>Tipo de métrica</p></th>
-     <th><p>Significados</p></th>
+     <th><p>Notaciones</p></th>
      <th><p>Requisitos para configurar «radius» y «range_filter»</p></th>
    </tr>
    <tr>
@@ -182,9 +182,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

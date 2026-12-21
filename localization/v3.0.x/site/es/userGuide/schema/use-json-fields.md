@@ -4,8 +4,8 @@ title: Campo JSON
 summary: >-
   Milvus te permite almacenar e indexar datos estructurados en un único campo
   utilizando el tipo de datos JSON. Esto permite crear esquemas flexibles con
-  atributos anidados, al tiempo que se mantiene un filtrado eficaz mediante la
-  indexación JSON.
+  atributos anidados, al tiempo que se mantiene la posibilidad de aplicar
+  filtros de forma eficiente mediante la indexación JSON.
 ---
 <h1 id="JSON-Field" class="common-anchor-header">Campo JSON<button data-href="#JSON-Field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -62,7 +62,7 @@ summary: >-
 <p>En este ejemplo:</p>
 <ul>
 <li><p><code translate="no">metadata</code> es el campo JSON definido en el esquema.</p></li>
-<li><p>Puedes almacenar valores planos (p. ej., <code translate="no">category</code>, <code translate="no">in_stock</code>), matrices (<code translate="no">tags</code>) y objetos anidados (<code translate="no">supplier</code>).</p></li>
+<li><p>Se pueden almacenar valores planos (p. ej., <code translate="no">category</code>, <code translate="no">in_stock</code>), matrices (<code translate="no">tags</code>) y objetos anidados (<code translate="no">supplier</code>).</p></li>
 </ul>
 <h2 id="Define-a-JSON-field-in-the-schema" class="common-anchor-header">Definir un campo JSON en el esquema<button data-href="#Define-a-JSON-field-in-the-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -80,7 +80,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Para utilizar un campo JSON, defínelo explícitamente en el esquema de la colección especificando <code translate="no">DataType</code> como <code translate="no">JSON</code>.</p>
-<p>El ejemplo siguiente crea una colección cuyo esquema contiene estos campos:</p>
+<p>El siguiente ejemplo crea una colección cuyo esquema contiene estos campos:</p>
 <ul>
 <li><p>La clave principal (<code translate="no">product_id</code>)</p></li>
 <li><p>Un campo « <code translate="no">vector</code> » (obligatorio para cada colección)</p></li>
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -481,13 +481,13 @@ curl --request POST \
 <li><p>Ejemplo:</p>
 <ul>
 <li><p>Para una clave, <code translate="no">metadata[&quot;category&quot;]</code></p></li>
-<li><p>En el caso de un campo anidado, <code translate="no">metadata[&quot;contact&quot;][&quot;email&quot;]</code></p></li>
+<li><p>Para un campo anidado, <code translate="no">metadata[&quot;contact&quot;][&quot;email&quot;]</code></p></li>
 </ul>
 <p>Esto define dónde debe buscar el motor de indexación dentro de la estructura JSON.</p></li>
 </ul></li>
 <li><p><strong>Tipo de conversión JSON</strong> (<code translate="no">json_cast_type</code>): El tipo de datos que Milvus debe utilizar al interpretar e indexar el valor en la ruta especificada.</p>
 <ul>
-<li><p>Este tipo debe coincidir con el tipo de datos real del campo que se está indexando. Si deseas convertir el tipo de datos a otro durante la indexación, considera la posibilidad de <a href="/docs/es/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">utilizar una función de conversión</a>.</p></li>
+<li><p>Este tipo debe coincidir con el tipo de datos real del campo que se está indexando. Si deseas convertir el tipo de datos a otro durante la indexación, considera <a href="/docs/es/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">utilizar una función de conversión</a>.</p></li>
 <li><p>Para ver una lista completa, consulta <a href="/docs/es/use-json-fields.md#Supported-JSON-cast-types">más abajo</a>.</p></li>
 </ul></li>
 </ul>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -942,7 +943,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>No, los campos JSON no admiten valores por defecto. Sin embargo, al definir el campo puedes establecer la opció <code translate="no">nullable=True</code> para permitir entradas vacías.</p>
-<p>Consulta « <a href="/docs/es/nullable-and-default.md">Nullable y por defecto</a> » para obtener más detalles.</p>
+<p>Consulte « <a href="/docs/es/nullable-and-default.md">Nullable y por defecto</a> » para obtener más detalles.</p>
 <h3 id="Are-there-any-naming-conventions-for-JSON-field-keys" class="common-anchor-header">¿Existen convenciones de nomenclatura para las claves de los campos JSON?<button data-href="#Are-there-any-naming-conventions-for-JSON-field-keys" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

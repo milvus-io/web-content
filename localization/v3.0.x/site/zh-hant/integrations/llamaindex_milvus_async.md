@@ -5,9 +5,9 @@ related_key: LlamaIndex
 summary: >-
   本教學將示範如何結合 LlamaIndex 與 Milvus，為 RAG 建置異步文件處理管線。LlamaIndex 提供了一種處理文件並將其儲存至
   Milvus 等向量資料庫的方法。 透過運用 LlamaIndex 的非同步 API 以及 Milvus Python
-  客戶端函式庫，我們可以提升處理管線的吞吐量，從而高效地處理並索引大量資料。
+  客戶端函式庫，我們可以提升處理管線的吞吐量，從而高效地處理並建立大量資料的索引。
 ---
-<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">結合 Milvus 與 LlamaIndex 非同步 API 的 RAG<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
+<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">結合 Milvus 與 LlamaIndex 異步 API 的 RAG<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -28,8 +28,8 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>本教學將示範如何結合<a href="https://www.llamaindex.ai/">LlamaIndex</a>與<a href="https://milvus.io/">Milvus，</a>為 RAG 建置異步文件處理管線。LlamaIndex 提供了一種處理文件並將其儲存至 Milvus 等向量資料庫的方法。 透過運用 LlamaIndex 的非同步 API 以及 Milvus Python 客戶端函式庫，我們可以提升管線的吞吐量，以高效地處理和索引大量資料。</p>
-<p>在本教學中，我們將首先從高層次角度介紹如何運用非同步方法，結合 LlamaIndex 與 Milvus 建置 RAG；接著介紹低層次方法的應用，並進行同步與非同步模式的效能比較。</p>
+<p>本教學將示範如何結合<a href="https://www.llamaindex.ai/">LlamaIndex</a>與<a href="https://milvus.io/">Milvus，</a>為 RAG 建置異步文件處理管線。LlamaIndex 提供了一種處理文件並將其儲存至 Milvus 等向量資料庫的方法。 透過運用 LlamaIndex 的非同步 API 以及 Milvus Python 客戶端函式庫，我們可以提升處理管線的吞吐量，以高效地處理並索引大量資料。</p>
+<p>在本教學中，我們將首先從高層次角度介紹如何使用非同步方法，透過 LlamaIndex 與 Milvus 建置 RAG；接著介紹低層次方法的應用，並進行同步與非同步的效能比較。</p>
 <h2 id="Before-you-begin" class="common-anchor-header">開始之前<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -56,7 +56,7 @@ summary: >-
 
 os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span class="hljs-string">&quot;sk-***********&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>若您使用 Jupyter Notebook，在執行非同步程式碼之前，需先執行這行程式碼。</p>
+<p>若您使用 Jupyter Notebook，在執行非同步程式碼之前，需先執行以下這行程式碼：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> nest_asyncio
 
 nest_asyncio.apply()
@@ -78,8 +78,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>您可以透過以下指令下載範例資料：</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">建立具備異步處理功能的 RAG<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -111,12 +111,12 @@ DIM = <span class="hljs-number">768</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>若您擁有大量資料，可在<a href="https://milvus.io/docs/quickstart.md">Docker 或 Kubernetes</a> 上架設高效能的 Milvus 伺服器。在此設定中，請將伺服器 URI（例如<code translate="no">http://localhost:19530</code> ）作為您的<code translate="no">uri</code> 。</li>
-<li>若您想使用<a href="https://zilliz.com/cloud">Zilliz Cloud</a>（Milvus 的全託管雲端服務），請調整<code translate="no">uri</code> 和<code translate="no">token</code> ，這兩者分別對應於 Zilliz Cloud 中的「<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">公開端點</a>」<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">和「API 金鑰</a>」。</li>
+<li>若您擁有大量資料，可在<a href="https://milvus.io/docs/quickstart.md">Docker 或 Kubernetes</a> 上架設高效能的 Milvus 伺服器。在此設定中，請將伺服器 URI（例如<code translate="no">http://localhost:19530</code> ）設為您的<code translate="no">uri</code> 。</li>
+<li>若您想使用<a href="https://zilliz.com/cloud">Zilliz Cloud</a>（Milvus 的全託管雲端服務），請調整<code translate="no">uri</code> 和<code translate="no">token</code> ，使其對應於 Zilliz Cloud 中的「<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">公開端點</a>」<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">和「API 金鑰</a>」。</li>
 <li>對於複雜系統（例如網路通訊），相較於同步處理，異步處理可帶來效能提升。因此我們認為 Milvus-Lite 不適合使用異步介面，因為其應用情境並不適用。</li>
 </ul>
 </div>
-<p>定義一個初始化函式，以便日後能重複使用來重建 Milvus 集合。</p>
+<p>定義一個初始化函式，以便日後能再次使用它來重建 Milvus 集合。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">init_vector_store</span>():
     <span class="hljs-keyword">return</span> MilvusVectorStore(
         uri=URI,
@@ -147,7 +147,7 @@ documents = SimpleDirectoryReader(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Document ID: 41a6f99c-489f-49ff-9821-14e2561140eb
 </code></pre>
-<p>在本地實例化一個 Hugging Face 嵌入模型。使用本地模型可避免在異步資料插入過程中觸發 API 速率限制的風險，因為並發的 API 請求會迅速累積，並耗盡您在公開 API 中的配額。不過，若您的速率限制較高，您也可以選擇改用遠端模型服務。</p>
+<p>在本地實例化一個 Hugging Face 嵌入模型。使用本地模型可避免在異步資料插入過程中觸發 API 速率限制的風險，因為並發的 API 請求會迅速累積，並耗盡您在公共 API 中的配額。不過，若您的速率限制較高，則可選擇改用遠端模型服務。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.embeddings.huggingface <span class="hljs-keyword">import</span> HuggingFaceEmbedding
 
 
@@ -171,7 +171,7 @@ index = VectorStoreIndex.from_documents(
 
 llm = OpenAI(model=<span class="hljs-string">&quot;gpt-3.5-turbo&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>在建置查詢引擎時，您亦可將 `<code translate="no">use_async</code> ` 參數設定為 `<code translate="no">True</code> `，以啟用非同步搜尋功能。</p>
+<p>在建置查詢引擎時，您亦可將<code translate="no">use_async</code> 參數設定為<code translate="no">True</code> ，以啟用非同步搜尋功能。</p>
 <pre><code translate="no" class="language-python">query_engine = index.as_query_engine(use_async=<span class="hljs-literal">True</span>, llm=llm)
 response = <span class="hljs-keyword">await</span> query_engine.aquery(<span class="hljs-string">&quot;What did the author learn?&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
@@ -236,7 +236,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
         node_list.append(node)
     <span class="hljs-keyword">return</span> node_list
 <button class="copy-code-btn"></button></code></pre>
-<p>定義一個非同步函式，用以將文件新增至向量儲存庫。我們使用 Milvus 向量儲存庫實例中的 `<code translate="no">async_add()</code> ` 函式。</p>
+<p>定義一個非同步函式，用於將文件新增至向量儲存庫。我們使用 Milvus 向量儲存庫實例中的 `<code translate="no">async_add()</code> ` 函式。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">async_add</span>(<span class="hljs-params">num_adding</span>):
     node_list = produce_nodes(num_adding)
     start_time = time.time()
@@ -289,7 +289,7 @@ Async add for 1000 took 3.22 seconds
 Sync add for 100 took 5.85 seconds
 Sync add for 1000 took 62.91 seconds
 </code></pre>
-<p>結果顯示，同步新增的過程比非同步新增慢得多。</p>
+<p>結果顯示，同步新增的過程遠比非同步方式慢得多。</p>
 <h3 id="Async-search" class="common-anchor-header">非同步搜尋<button data-href="#Async-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -361,4 +361,4 @@ Async search for 1000 queries took 8.81 seconds
 Sync search for 100 queries took 30.80 seconds
 Sync search for 1000 queries took 308.80 seconds
 </code></pre>
-<p>結果顯示，同步搜尋的執行速度遠慢於非同步搜尋。</p>
+<p>結果顯示，同步搜尋的執行速度遠比非同步搜尋慢。</p>

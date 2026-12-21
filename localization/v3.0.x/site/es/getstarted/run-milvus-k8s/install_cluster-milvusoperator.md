@@ -175,7 +175,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>Una vez que el pod de Milvus Operator esté en ejecución, puedes implementar un clúster de Milvus de la siguiente manera.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>El comando anterior implementa un clúster de Milvus con <strong>Woodpecker</strong> como cola de mensajes (recomendado para la versión 3.0.7) y todos los nuevos componentes arquitectónicos, incluido el nodo de streaming.</p>
 <p><strong>Aspectos destacados de la arquitectura en esta implementación:</strong></p>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>El nombre de la versión solo debe contener letras, números y guiones. No se permiten puntos en el nombre de la versión.</li>
-<li>Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descargue <code translate="no">milvus_cluster_woodpecker.yaml</code> y establezca <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl apply</code>.</li>
+<li><code translate="no">kubectl create -f</code> Esto evita la actualización progresiva involuntaria de un clúster existente de <code translate="no">my-release</code> (se devuelve el error «<code translate="no">AlreadyExists</code> » en caso de colisión de nombres). Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descargue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> y establezca <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl create -f</code>.</li>
 <li>También puede implementar una instancia de Milvus en modo autónomo, en el que todos sus componentes se encuentran dentro de un único pod. Para ello, cambie la URL del archivo de configuración en el comando anterior por <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -281,7 +281,7 @@ my-release-minio-3                               1/1     Running   0          2m
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
 <p>Si lo prefieres, puedes utilizar <code translate="no">:19530</code> en lugar de <code translate="no">27017:19530</code> en el comando anterior para que <code translate="no">kubectl</code> te asigne un puerto local y así no tengas que gestionar conflictos de puertos.</p>
-<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas ellas. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina host.</p>
+<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas ellas. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina anfitriona.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27017:19530</span>
 Forwarding from 0.0.0.0:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>

@@ -84,7 +84,7 @@ summary: >-
 <ul>
 <li><p>Первичный ключ (<code translate="no">product_id</code>)</p></li>
 <li><p>Поле <code translate="no">vector</code> (обязательное для каждой коллекции)</p></li>
-<li><p>Поле ` <code translate="no">metadata</code> ` типа ` <code translate="no">JSON</code>`, в котором можно хранить структурированные данные, такие как плоские значения, массивы или вложенные объекты</p></li>
+<li><p>Поле <code translate="no">metadata</code> типа <code translate="no">JSON</code>, в котором можно хранить структурированные данные, такие как плоские значения, массивы или вложенные объекты</p></li>
 </ul>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -178,8 +178,8 @@ client.createCollection(requestCreate);
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;context&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -262,7 +262,7 @@ curl --request POST \
 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Вы также можете включить функцию динамических полей для гибкого хранения не объявленных полей, но это не является обязательным условием для работы полей JSON. Дополнительную информацию см. в разделе <a href="/docs/ru/enable-dynamic-field.md">«Динамические поля</a>».</p>
+<p>Вы также можете включить функцию динамических полей для гибкого хранения недекларированных полей, но это не является обязательным условием для работы полей JSON. Дополнительную информацию см. в разделе <a href="/docs/ru/enable-dynamic-field.md">«Динамические поля</a>».</p>
 </div>
 <h2 id="Insert-entities-with-JSON-data" class="common-anchor-header">Вставка сущностей с данными JSON<button data-href="#Insert-entities-with-JSON-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -487,11 +487,11 @@ curl --request POST \
 </ul></li>
 <li><p><strong>Тип преобразования JSON</strong> (<code translate="no">json_cast_type</code>): Тип данных, который Milvus должен использовать при интерпретации и индексировании значения по указанному пути.</p>
 <ul>
-<li><p>Этот тип должен соответствовать фактическому типу данных индексируемого поля. Если вы хотите преобразовать тип данных в другой во время индексирования, рассмотрите <a href="/docs/ru/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">возможность использования функции преобразования</a>.</p></li>
+<li><p>Этот тип должен совпадать с фактическим типом данных индексируемого поля. Если вы хотите преобразовать тип данных в другой во время индексирования, рассмотрите <a href="/docs/ru/use-json-fields.md#Use-JSON-cast-functions-for-type-conversion--Milvus-2514">возможность использования функции преобразования</a>.</p></li>
 <li><p>Полный список см. <a href="/docs/ru/use-json-fields.md#Supported-JSON-cast-types">ниже</a>.</p></li>
 </ul></li>
 </ul>
-<h4 id="Supported-JSON-cast-types" class="common-anchor-header">Поддерживаемые типы преобразования JSON</h4><p>Типы преобразования нечувствительны к регистру. Поддерживаются следующие типы:</p>
+<h4 id="Supported-JSON-cast-types" class="common-anchor-header">Поддерживаемые типы преобразования JSON</h4><p>В типах преобразования не учитывается регистр. Поддерживаются следующие типы:</p>
 <table>
    <tr>
      <th><p>Тип преобразования</p></th>
@@ -500,7 +500,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">bool</code></p></td>
-     <td><p>Булево значение</p></td>
+     <td><p>Логическое значение</p></td>
      <td><p><code translate="no">true</code>, <code translate="no">false</code></p></td>
    </tr>
    <tr>
@@ -532,7 +532,7 @@ curl --request POST \
 <div class="alert note">
 <p>Для оптимальной индексации массивы должны содержать элементы одного и того же типа. Дополнительные сведения см. в разделе <a href="/docs/ru/array_data_type.md">«Поле массива</a>».</p>
 </div>
-<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">Пример: создание индексов по путям JSON</h4><p>Используя структуру JSON « <code translate="no">metadata</code> » из нашего введения, приведем примеры создания индексов по различным путям JSON:</p>
+<h4 id="Example-Create-JSON-path-indexes" class="common-anchor-header">Пример: создание индексов по JSON-путям</h4><p>Используя структуру JSON « <code translate="no">metadata</code> » из нашего введения, приведем примеры создания индексов по различным путям JSON:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -611,13 +611,14 @@ indexParams.add(IndexParam.builder()
 
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
-jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>)
-    .WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
+jsonIndex1 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;category&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;category_index&quot;</span>)
+jsonIndex2 := index.NewJSONPathIndex(index.AUTOINDEX, <span class="hljs-string">&quot;array_varchar&quot;</span>, <span class="hljs-string">`metadata[&quot;tags&quot;]`</span>).
+    WithIndexName(<span class="hljs-string">&quot;tags_array_index&quot;</span>)
 
 indexOpt1 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex1)
 indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;product_catalog&quot;</span>, <span class="hljs-string">&quot;metadata&quot;</span>, jsonIndex2)
@@ -643,7 +644,7 @@ indexOpt2 := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;p
   }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Используйте функции преобразования JSON для преобразования типов<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Если ключ поля JSON содержит значения в некорректном формате (например, числа, хранящиеся в виде строк), можно использовать функции преобразования для преобразования значений во время индексирования.</p>
+<h4 id="Use-JSON-cast-functions-for-type-conversion" class="common-anchor-header">Используйте функции преобразования JSON для преобразования типов<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.5.14+</span></h4><p>Если ключ поля JSON содержит значения в некорректном формате (например, числа, хранящиеся в виде строк), можно использовать функции преобразования типов для преобразования значений во время индексирования.</p>
 <h5 id="Supported-cast-functions" class="common-anchor-header">Поддерживаемые функции преобразования</h5><p>Функции преобразования нечувствительны к регистру. Поддерживаются следующие типы:</p>
 <table>
    <tr>
@@ -867,7 +868,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
     </button></h2><p>К этому моменту вы уже научились определять, вставлять и, при необходимости, индексировать структурированные значения внутри поля JSON.</p>
 <p>Чтобы завершить рабочий процесс в реальном приложении, вам также необходимо:</p>
 <ul>
-<li><p><strong>Создать индекс для векторных полей</strong> (обязательно для каждого векторного поля в коллекции)</p>
+<li><p><strong>создать индекс для векторных полей</strong> (обязательно для каждого векторного поля в коллекции)</p>
 <p>См. раздел <a href="/docs/ru/create-collection.md#Optional-Set-Index-Parameters">«Настройка параметров индекса</a>»</p></li>
 <li><p><strong>Загрузить коллекцию</strong></p>
 <p>См. раздел <a href="/docs/ru/load-and-release.md">«Загрузка и освобождение»</a></p></li>
@@ -1005,9 +1006,9 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
 <li><p><strong>Числовая индексация</strong>:</p>
 <p>Если индекс создан с помощью ` <code translate="no">json_cast_type=&quot;double&quot;</code>`, то только числовые условия фильтрации (например, ` <code translate="no">&gt;</code>`, ` <code translate="no">&lt;</code>`, ` <code translate="no">== 42</code>`) будут использовать этот индекс. Нечисловые условия могут привести к переходу на полное сканирование.</p></li>
 <li><p><strong>Индексирование строк</strong>:</p>
-<p>Если в индексе используется <code translate="no">json_cast_type=&quot;varchar&quot;</code>, то индекс будет использоваться только при строковых условиях фильтрации; для других типов данных может применяться полный просмотр.</p></li>
+<p>Если индекс использует <code translate="no">json_cast_type=&quot;varchar&quot;</code>, то только строковые условия фильтрации будут использовать индекс; для других типов может применяться полное сканирование.</p></li>
 <li><p><strong>Булева индексация</strong>:</p>
-<p>Индексирование по булевым значениям работает аналогично индексированию строк: индекс используется только в том случае, если условие строго соответствует значению true или false.</p></li>
+<p>Булева индексация работает аналогично строковой: индекс используется только в том случае, если условие строго соответствует значению true или false.</p></li>
 </ul>
 <h3 id="What-about-numeric-precision-when-indexing-JSON-fields" class="common-anchor-header">Как обстоит дело с числовой точностью при индексировании полей JSON?<button data-href="#What-about-numeric-precision-when-indexing-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1025,7 +1026,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Milvus хранит все индексированные числовые значения в формате double.</p>
-<p>Если числовое значение превышает <strong>2^53</strong>, может произойти потеря точности. Эта потеря точности может привести к тому, что фильтрующие запросы не будут точно сопоставляться со значениями, выходящими за пределы диапазона.</p>
+<p>Если числовое значение превышает <strong>2^53</strong>, может произойти потеря точности. Эта потеря точности может привести к тому, что фильтрующие запросы не будут точно соответствовать значениям, выходящим за пределы диапазона.</p>
 <h3 id="Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="common-anchor-header">Можно ли создать несколько индексов на одном и том же пути JSON с разными типами приведения?<button data-href="#Can-I-create-multiple-indexes-on-the-same-JSON-path-with-different-cast-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1042,7 +1043,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
         ></path>
       </svg>
     </button></h3><p>Нет, каждый путь JSON поддерживает <strong>только один индекс</strong>. Вы должны выбрать один тип преобразования ( <code translate="no">json_cast_type</code> ), соответствующий вашим данным. Создание нескольких индексов на одном и том же пути с разными типами преобразования не поддерживается.</p>
-<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">Что произойдет, если типы значений в пути JSON несовместимы?<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
+<h3 id="What-if-values-on-a-JSON-path-have-inconsistent-types" class="common-anchor-header">Что произойдет, если типы значений в JSON-пути несовместимы?<button data-href="#What-if-values-on-a-JSON-path-have-inconsistent-types" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1057,7 +1058,7 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Несогласованные типы данных в сущностях могут привести к <strong>частичной индексации</strong>. Например, если <code translate="no">metadata[&quot;price&quot;]</code> хранится как число (<code translate="no">99.99</code>) и как строка (<code translate="no">&quot;99.99&quot;</code>), а индекс определен с помощью <code translate="no">json_cast_type=&quot;double&quot;</code>, индексироваться будут только числовые значения. Записи в виде строк будут пропущены и не появятся в результатах фильтрации.</p>
+    </button></h3><p>Несогласованные типы данных в сущностях могут привести к <strong>частичной индексации</strong>. Например, если <code translate="no">metadata[&quot;price&quot;]</code> хранится как число (<code translate="no">99.99</code>) и как строка (<code translate="no">&quot;99.99&quot;</code>), а индекс определен с помощью <code translate="no">json_cast_type=&quot;double&quot;</code>, то индексироваться будут только числовые значения. Записи в виде строк будут пропущены и не появятся в результатах фильтрации.</p>
 <h3 id="Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="common-anchor-header">Можно ли использовать фильтры с типом, отличным от типа индекса?<button data-href="#Can-I-use-filters-with-a-different-type-than-the-indexed-cast-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1073,4 +1074,4 @@ filterTags := <span class="hljs-string">`json_contains(metadata[&quot;tags&quot;
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Если в выражении фильтра используется тип, отличный от типа преобразования индекса ( <code translate="no">json_cast_type</code>), система <strong>не</strong> будет <strong>использовать индекс</strong> и, если позволяют данные, может перейти к более медленному полному сканированию. Для обеспечения максимальной производительности всегда согласовывайте выражение фильтра с типом преобразования индекса.</p>
+    </button></h3><p>Если в выражении фильтра используется тип, отличный от типа преобразования индекса ( <code translate="no">json_cast_type</code>), система <strong>не</strong> будет <strong>использовать индекс</strong> и, если позволяют данные, может перейти к более медленному перебору по методу «грубой силы». Для обеспечения максимальной производительности всегда согласовывайте выражение фильтра с типом преобразования индекса.</p>

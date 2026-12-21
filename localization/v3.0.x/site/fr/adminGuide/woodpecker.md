@@ -62,7 +62,7 @@ summary: >-
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">mq:</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">woodpecker</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Remarque : le changement d’ <code translate="no">mq.type</code> e pour un cluster en cours d’exécution est une opération de mise à niveau. Suivez attentivement la procédure de mise à niveau et effectuez des tests sur un nouveau cluster avant de basculer en production.</p>
+<p>Remarque : le changement d’ <code translate="no">mq.type</code> e pour un cluster en cours d’exécution est une opération de mise à niveau. Suivez attentivement la procédure de mise à niveau et effectuez des tests sur un nouveau cluster avant de basculer vers l’environnement de production.</p>
 <h2 id="Configuration" class="common-anchor-header">Configuration<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -166,7 +166,7 @@ summary: >-
 <ul>
 <li>Avec <code translate="no">minio</code>, Woodpecker partage le même stockage d’objets que Milvus (MinIO/S3/GCS/OSS, etc.).</li>
 <li>Avec le mode « <code translate="no">local</code> », un disque local à nœud unique ne convient qu’au mode autonome. Si tous les pods peuvent accéder à un système de fichiers partagé (par exemple, NFS), le mode cluster peut également utiliser le mode « <code translate="no">local</code> ».</li>
-<li><strong><code translate="no">service</code> Ce mode exécute Woodpecker en tant que service distinct et évolutif de manière indépendante ; il n’est disponible que pour les déploiements distribués/en cluster.</strong> Les déploiements autonomes utilisent les modes intégrés (<code translate="no">minio</code> ou <code translate="no">local</code>).</li>
+<li><strong><code translate="no">service</code> Ce mode exécute Woodpecker en tant que service distinct et évolutif de manière indépendante, et n’est disponible que pour les déploiements distribués/en cluster.</strong> Les déploiements autonomes utilisent les modes intégrés (<code translate="no">minio</code> ou <code translate="no">local</code>).</li>
 </ul>
 <h2 id="Object-storage-compatibility-for-storagetypeminio" class="common-anchor-header">Compatibilité avec le stockage objet pour <code translate="no">storage.type=minio</code><button data-href="#Object-storage-compatibility-for-storagetypeminio" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -194,7 +194,7 @@ summary: >-
 <tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>Pris en charge</td><td>Prise en charge complète de l'écriture conditionnelle S3.</td></tr>
 <tr><td>Aliyun OSS</td><td>Prise en charge</td><td>Prise en charge via son interface compatible S3.</td></tr>
 <tr><td>Tencent COS</td><td>Prise en charge</td><td>Prise en charge via son interface compatible S3.</td></tr>
-<tr><td>Google Cloud Storage (GCS)</td><td>Pris en charge</td><td>Prise en charge via le mode d'interopérabilité S3.</td></tr>
+<tr><td>Google Cloud Storage (GCS)</td><td>Prise en charge</td><td>Prise en charge via le mode d'interopérabilité S3.</td></tr>
 <tr><td>Huawei Cloud OBS</td><td>Non pris en charge</td><td>Ne dispose pas de la sémantique d'écriture conditionnelle requise.</td></tr>
 <tr><td>VAST Data</td><td>Prise en charge</td><td>Vérifié par la communauté ; fonctionne uniquement avec des compartiments non versionnés.</td></tr>
 <tr><td>Autres solutions de stockage compatibles S3</td><td>Partiel</td><td>Dépend de la prise en charge complète de la sémantique d'écriture conditionnelle S3.</td></tr>
@@ -237,10 +237,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p>Après avoir installé <a href="/docs/fr/install_cluster-milvusoperator.md">Milvus Operator</a>, démarrez un cluster Milvus avec Woodpecker activé à l’aide de l’exemple officiel :</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Cet exemple configure Woodpecker comme file d’attente de messages et active le nœud de streaming. Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.7</code>), téléchargez <code translate="no">milvus_cluster_woodpecker.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.7</code> avant d’exécuter <code translate="no">kubectl apply</code>. Le premier démarrage peut prendre un certain temps pour récupérer les images ; attendez que tous les pods soient prêts :</p>
+<p>Cet exemple configure Woodpecker comme file d’attente de messages et active le nœud de streaming. L’utilisation de <code translate="no">kubectl create -f</code> évite de déclencher par inadvertance une mise à jour progressive sur un cluster <code translate="no">my-release</code> existant (la réponse<code translate="no">AlreadyExists</code> est renvoyée à la place). Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.7</code>), téléchargez <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.7</code> avant d’exécuter <code translate="no">kubectl create -f</code>. Le premier démarrage peut prendre un certain temps pour récupérer les images ; attendez que tous les pods soient prêts :</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -387,7 +387,7 @@ docker restart milvus-standalone
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cela déploie Woodpecker sous la forme d’un StatefulSet dédié (<code translate="no">my-release-milvus-woodpecker</code>, 4 répliques par défaut) géré par un service sans interface graphique, en cluster de type « gossip » sur les ports <code translate="no">18080</code> (service), <code translate="no">17946</code> (gossip) et <code translate="no">9091</code> (métriques), avec MinIO comme backend de stockage. Le service nécessite un quorum de <strong>3</strong> nœuds ; la valeur par défaut de <strong>4</strong> répliques permet de maintenir le quorum tout en tolérant la défaillance d’un seul nœud. Ne définissez donc pas <code translate="no">woodpecker.replicaCount</code> sur une valeur inférieure à 3. Le cluster comprend alors un ensemble distinct de pods <code translate="no">woodpecker</code>:</p>
+<p>Cela déploie Woodpecker sous la forme d’un StatefulSet dédié (<code translate="no">my-release-milvus-woodpecker</code>, 4 répliques par défaut) mis en avant par un service sans interface graphique, formant un cluster de type « gossip » sur les ports <code translate="no">18080</code> (service), <code translate="no">17946</code> (gossip) et <code translate="no">9091</code> (métriques), avec MinIO comme backend de stockage. Le service nécessite un quorum de <strong>3</strong> nœuds ; la valeur par défaut de <strong>4</strong> répliques permet de maintenir le quorum tout en tolérant la défaillance d’un seul nœud. Ne définissez donc pas <code translate="no">woodpecker.replicaCount</code> sur une valeur inférieure à 3. Le cluster comprend alors un ensemble distinct de pods <code translate="no">woodpecker</code>:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -411,7 +411,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Le profil de débit et de latence de Woodpecker diffère selon qu’il est en mode <strong>intégré</strong> ou en mode <strong>service</strong> (une fonctionnalité de Milvus 3.0). Les recommandations ci-dessous sont classées par mode.</p>
+    </button></h2><p>Le profil de débit et de latence de Woodpecker diffère entre le mode <strong>intégré</strong> et le mode <strong>service</strong> (une fonctionnalité de Milvus 3.0). Les recommandations ci-dessous sont classées par mode.</p>
 <h3 id="Embedded-mode" class="common-anchor-header">Mode intégré<button data-href="#Embedded-mode" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -461,7 +461,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Le mode service conserve le débit d’écriture élevé d’un WAL s’appuyant sur un stockage objet tout en offrant une faible latence (voir <a href="#Latency">Latence</a>). Les réglages côté stockage et côté client mentionnés ci-dessus restent d'actualité ; de plus, comme Woodpecker s'exécute en tant que service autonome, vous pouvez faire évoluer horizontalement la capacité d'écriture en ajoutant des répliques (<code translate="no">woodpecker.replicaCount</code>, 4 par défaut), et les écritures bénéficient d'une réplication à quorum en un seul RTT ainsi que de lectures tenant compte de la topologie qui évitent le transfert par le courtier.</p>
+    </button></h3><p>Le mode service conserve le débit d’écriture élevé d’un WAL s’appuyant sur un stockage d’objets tout en offrant une faible latence (voir <a href="#Latency">Latence</a>). Les réglages côté stockage et côté client mentionnés ci-dessus restent d'actualité ; de plus, comme Woodpecker s'exécute en tant que service indépendant, vous pouvez faire évoluer horizontalement la capacité d'écriture en ajoutant des répliques (<code translate="no">woodpecker.replicaCount</code>, 4 par défaut), et les écritures bénéficient d'une réplication à quorum en un seul RTT ainsi que de lectures tenant compte de la topologie, ce qui évite le transfert par le courtier.</p>
 <p><strong>Démonstration d’insertion par lots</strong> — utilisez ce qui suit pour mesurer le débit d’écriture :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 <span class="hljs-keyword">import</span> random
@@ -611,7 +611,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p>Les versions telles que <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> sont des pseudo-versions Go qui identifient un commit Woodpecker spécifique. Elles sont conservées dans leur intégralité dans la table « embedded-mode » afin de distinguer les mises à jour des dépendances entre les versions de correctifs Milvus.</p>
+<p>Les versions telles que <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> sont des pseudo-versions Go qui identifient un commit Woodpecker spécifique. Elles sont conservées dans leur intégralité dans la table « embedded-mode » afin de distinguer les mises à jour de dépendances entre les versions de correctifs Milvus.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">Mode service (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

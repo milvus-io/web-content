@@ -43,7 +43,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>بدءًا من Milvus 3.0.0، يمكن أن يكون حقل <a href="/docs/ar/array-of-structs.md">StructArray</a> الأصلي قابلاً للقيمة الفارغة. قم بتعيين " <code translate="no">nullable=True</code> " على حقل StructArray الأصلي، وليس على الحقول الفرعية الفردية. تنطبق القيمة NULL على حقل StructArray بأكمله، وليس على عنصر Struct فردي، ويقوم Milvus بنقل قابلية الحقل الأصلي للقيمة الفارغة إلى حقوله الفرعية داخليًا. يجب أن يكون حقل StructArray المضاف إلى مجموعة موجودة قابلاً للقيمة NULL حتى تتمكن الكيانات الموجودة من إرجاع NULL للحقل الجديد. بدءًا من Milvus 3.0.6، يمكن للحقل الفرعي أيضًا أن يسمح بقيمة NULL في عنصر Struct فردي: <code translate="no">nullable=True</code> في حقل فرعي سكالي أو متجه، <code translate="no">element_nullable=True</code> في حقل فرعي من نوع المصفوفة؛ ولا يزال عنصر Struct نفسه غير قابل لـ NULL. لمزيد من التفاصيل، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود StructArray</a>.</p></li>
+<li><p>بدءًا من Milvus 3.0.0، يمكن أن يكون حقل <a href="/docs/ar/array-of-structs.md">StructArray</a> الأصلي قابلاً للقيمة الفارغة. قم بتعيين " <code translate="no">nullable=True</code> " على حقل StructArray الأصلي، وليس على الحقول الفرعية الفردية. تنطبق القيمة NULL على حقل StructArray بأكمله، وليس على عنصر Struct فردي، ويقوم Milvus بنقل قابلية الحقل الأصلي للقيمة الفارغة إلى حقوله الفرعية داخليًا. يجب أن يكون حقل StructArray المضاف إلى مجموعة موجودة قابلاً للقيمة NULL حتى تتمكن الكيانات الموجودة من إرجاع NULL للحقل الجديد. ابتداءً من Milvus 3.0.6، يمكن للحقل الفرعي أيضًا أن يسمح بقيمة NULL في عنصر Struct فردي: <code translate="no">nullable=True</code> في حقل فرعي قياسي أو متجه، و <code translate="no">element_nullable=True</code> في حقل فرعي مصفوفة؛ ولا يزال عنصر Struct نفسه غير قابل لـ NULL. لمزيد من التفاصيل، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود StructArray</a>.</p></li>
 <li><p>يتم تعريف السمة «nullable» عند إنشاء الحقل ولا يمكن تعديلها لاحقًا. لا يمكنك تمكين أو تعطيل إمكانية القيمة «null» لحقل موجود.</p></li>
 <li><p>لا يمكن استخدام الحقول التي تم وضع علامة «nullable» عليها كمفاتيح تقسيم. يجب أن تحتوي حقول مفاتيح التقسيم دائمًا على قيم صالحة وغير فارغة. لمزيد من المعلومات، راجع <a href="/docs/ar/use-partition-key.md">«استخدام مفتاح التقسيم</a>».</p></li>
 </ul>
@@ -62,8 +62,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>في Milvus، يتم التحكم في ما إذا كان يُسمح لحقل ما بتخزين قيمة NULL من خلال سمة حقل على مستوى المخطط تسمى « <code translate="no">nullable</code> ».</p>
-<p>عندما يتم تعريف حقل بـ <code translate="no">nullable=True</code> ، يسمح Milvus بفقدان قيمة الحقل أثناء استيعاب البيانات. في الممارسة العملية، يعامل Milvus المدخلتين التاليتين على أنهما متكافئتان ويخزن قيمة الحقل كـ NULL:</p>
+    </button></h2><p>في Milvus، يتم التحكم في ما إذا كان يُسمح لحقل ما بتخزين قيمة NULL من خلال سمة حقل على مستوى المخطط تُسمى « <code translate="no">nullable</code> ».</p>
+<p>عندما يتم تعريف حقل بـ <code translate="no">nullable=True</code> ، يسمح Milvus بفقدان قيمة الحقل أثناء استيعاب البيانات. عمليًا، يعامل Milvus المدخلتين التاليتين على أنهما متكافئتان ويخزن قيمة الحقل كـ NULL:</p>
 <ul>
 <li>تم حذف الحقل من الكيان المدخل.</li>
 <li>تعيين الحقل صراحةً إلى NULL (على سبيل المثال، <code translate="no">None</code> في لغة Python).</li>
@@ -73,7 +73,7 @@ summary: >-
 <div class="alert note">
 <p>تحدد قابلية القيمة لـ NULL ما إذا كان من الممكن أن تكون قيمة الحقل مفقودة؛ وهي لا تحدد القيمة التي يتم استخدامها عند فقدان الحقل.</p>
 <ul>
-<li>إذا تم تكوين حقل قابل للقيمة الفارغة بدون قيمة افتراضية، فإن حذف الحقل يؤدي إلى تخزين قيمة NULL.</li>
+<li>إذا تم تكوين حقل قابل للفراغ بدون قيمة افتراضية، فإن حذف الحقل يؤدي إلى تخزين قيمة NULL.</li>
 <li>إذا تم تكوين قيمة افتراضية، فقد يقوم Milvus بتخزين القيمة الافتراضية بدلاً من ذلك. لمزيد من التفاصيل، راجع <a href="/docs/ar/default-values.md">«القيم الافتراضية</a>».</li>
 </ul>
 </div>
@@ -93,7 +93,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>لاستخدام الحقول القابلة للقيمة الفارغة، يجب تمكين السمة "nullable" عند تعريف مخطط المجموعة.</p>
-<p>في هذا المثال، يحدد مخطط المجموعة حقل متجهًا باسم <code translate="no">embedding</code> بقيمة <code translate="no">nullable=True</code>. وهذا يسمح للكيانات في المجموعة بحذف قيمة المتجه أو تعيينها صراحةً إلى NULL أثناء استيعاب البيانات.</p>
+<p>في هذا المثال، يحدد مخطط المجموعة حقل متجهًا باسم « <code translate="no">embedding</code> » بقيمة « <code translate="no">nullable=True</code> ». وهذا يسمح للكيانات في المجموعة بحذف قيمة المتجه أو تعيينها صراحةً إلى NULL أثناء استيعاب البيانات.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -161,8 +161,8 @@ client.createCollection(CreateCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -403,7 +403,7 @@ schema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<span class=
         ></path>
       </svg>
     </button></h2><p>بمجرد تعريف حقل على أنه قابل للقيمة الفارغة في مخطط المجموعة، يسمح Milvus بأن تكون قيمة الحقل مفقودة أو محددة صراحةً بقيمة NULL أثناء استيعاب البيانات.</p>
-<p>يُدرج المثال أدناه ثلاث كيانات في المجموعة التي تم إنشاؤها في <a href="#Define-a-nullable-field-in-the-collection-schema">«تحديد حقل قابل للقيمة الفارغة في مخطط المجموعة</a>»، مما يوضح هذه الحالات المختلفة.</p>
+<p>يُدرج المثال أدناه ثلاث كيانات في المجموعة التي تم إنشاؤها في <a href="#Define-a-nullable-field-in-the-collection-schema">«تحديد حقل قابل للقيمة NULL في مخطط المجموعة</a>»، مما يوضح هذه الحالات المختلفة.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -465,7 +465,7 @@ client.insert(InsertReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -565,7 +565,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 <ul>
 <li>يوفر الكيان <strong>id = 1</strong> قيمة متجهة صالحة.</li>
 <li>الكيان <strong>id = 2</strong> يعين صراحةً قيمة NULL لحقل <code translate="no">embedding</code>.</li>
-<li>الكيان <strong>ذو المعرف = 3</strong> يحذف الحقل « <code translate="no">embedding</code> » بالكامل؛ ويقوم Milvus بتخزينه كقيمة NULL.</li>
+<li>الكيان <strong>ذو المعرف = 3</strong> يحذف الحقل <code translate="no">embedding</code> تمامًا؛ ويقوم Milvus بتخزينه كقيمة NULL.</li>
 </ul>
 <h2 id="Index-behavior-on-nullable-fields" class="common-anchor-header">سلوك الفهرس في الحقول القابلة للقيمة NULL<button data-href="#Index-behavior-on-nullable-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -587,7 +587,7 @@ status = client-&gt;<span class="hljs-built_in">Insert</span>(milvus::<span clas
 <li>يتم إضافة الكيانات ذات القيم غير الفارغة فقط إلى الفهرس.</li>
 <li>يتم تخطي الكيانات ذات القيم NULL ولا تشارك في إنشاء الفهرس.</li>
 </ul>
-<p>بالنسبة لحقل متجه قابل للقيمة NULL، يعني هذا أن الكيانات التي تحتوي على متجهات صالحة فقط هي التي يمكن البحث عنها باستخدام تشابه المتجهات.</p>
+<p>بالنسبة لحقل متجه قابل للقيمة NULL، يعني هذا أن الكيانات التي تحتوي على متجهات صالحة هي فقط التي يمكن البحث عنها باستخدام تشابه المتجهات.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -641,9 +641,9 @@ client.loadCollection(LoadCollectionReq.builder()
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -767,14 +767,14 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>عند إجراء عمليات بحث على حقل قابل للقيمة الفارغة، يقوم Milvus بتقييم الكيانات التي تحتوي على قيم غير فارغة فقط للحقل المستخدم في البحث. يتم تخطي الكيانات التي يكون حقلها المتجه NULL تلقائيًا.</p>
+    </button></h2><p>عند إجراء عمليات بحث على حقل قابل للقيمة NULL، يقوم Milvus بتقييم الكيانات التي تحتوي على قيم غير NULL فقط للحقل المستخدم في البحث. يتم تخطي الكيانات التي يكون حقلها المتجه NULL تلقائيًا.</p>
 <p>بالنسبة لحقل متجه قابل للقيمة "null" مثل <code translate="no">embedding</code> في هذا المثال:</p>
 <ul>
-<li>يتم تقييم وترتيب الكيانات ذات القيم المتجهة الصالحة فقط.</li>
+<li>يتم تقييم وترتيب الكيانات ذات قيم المتجهات الصالحة فقط.</li>
 <li>لا تتسبب الكيانات ذات المتجهات NULL في حدوث أخطاء.</li>
 <li>إذا كان عدد المتجهات الصالحة أقل من عدد <code translate="no">topK</code> المطلوب (<code translate="no">limit</code>)، فقد يعرض Milvus نتائج أقل من <code translate="no">limit</code>.</li>
 </ul>
-<p>يقوم المثال التالي بإجراء بحث متجهي على الحقل المتجهي القابل للقيمة الفارغة <code translate="no">embedding</code>:</p>
+<p>يقوم المثال التالي بإجراء بحث متجهي على الحقل المتجه القابل للقيمة الفارغة <code translate="no">embedding</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -817,8 +817,8 @@ System.out.println(res);
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 <span class="hljs-comment">// Assumes `client` is the Milvus client from the Go schema example above.</span>
@@ -918,7 +918,7 @@ Console.WriteLine(res);
 <li>يتم استبعاد الكيانات التي تحتوي على قيم NULL لـ <code translate="no">embedding</code> من التقييم.</li>
 <li>يعتمد عدد النتائج المعروضة على عدد المتجهات الصالحة الموجودة في المجموعة.</li>
 </ul>
-<h2 id="Query-and-filtering-implications" class="common-anchor-header">آثار الاستعلام والتصفية<button data-href="#Query-and-filtering-implications" class="anchor-icon" translate="no">
+<h2 id="Query-and-filtering-implications" class="common-anchor-header">تأثيرات الاستعلام والتصفية<button data-href="#Query-and-filtering-implications" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -939,7 +939,7 @@ Console.WriteLine(res);
 <p>للاطلاع على الأنواع المدعومة، وقواعد الصياغة، والأمثلة، انظر <a href="/docs/ar/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">عوامل التشغيل IS NULL و IS NOT NULL</a>.</p>
 </div>
 <p>بالنسبة للحقول القياسية المُعرَّفة باستخدام <code translate="no">nullable=True</code> ، فإن شروط المقارنة مثل <code translate="no">age &gt; 18</code> أو <code translate="no">status == &quot;active&quot;</code> لا تتطابق مع الكيانات التي يكون فيها الحقل المقارن NULL.</p>
-<p>على سبيل المثال، في حالة وجود حقل عددي قابل للقيمة NULL <code translate="no">age</code> ، يقوم عامل التصفية التالي باختيار الكيانات التي يزيد عمرها عن 18:</p>
+<p>على سبيل المثال، في حالة وجود حقل عددي قابل للقيمة الفارغة <code translate="no">age</code> ، يقوم عامل التصفية التالي باختيار الكيانات التي يزيد عمرها عن 18:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1035,14 +1035,14 @@ Console.WriteLine(res);
 <tr><td>نعم</td><td>لا</td><td>NULL أو تم تجاهله</td><td>يتم تخزينه كـ NULL</td></tr>
 <tr><td>لا</td><td>نعم (غير NULL)</td><td>NULL أو محذوف</td><td>يستخدم القيمة الافتراضية</td></tr>
 <tr><td>لا</td><td>لا</td><td>NULL أو تم تجاهله</td><td>يُحدث خطأً</td></tr>
-<tr><td>لا</td><td>نعم (القيمة الافتراضية NULL)</td><td>NULL أو تم تجاهله</td><td>يُحدث خطأً</td></tr>
+<tr><td>لا</td><td>نعم (القيمة الافتراضية NULL)</td><td>NULL أو تم حذفه</td><td>يُحدث خطأً</td></tr>
 </tbody>
 </table>
 <p><strong>النقاط الرئيسية:</strong></p>
 <ul>
 <li>عندما يكون للحقل قيمة افتراضية غير NULL، يتم استخدام تلك القيمة بغض النظر عما إذا كان الخيار " <code translate="no">nullable</code> " ممكّنًا أم لا.</li>
 <li>عندما تكون ميزة " <code translate="no">nullable=True</code> " مفعّلة دون تعيين قيمة افتراضية، يخزن الحقل القيمة NULL.</li>
-<li>عندما يتم تعيين " <code translate="no">nullable=False</code> " دون تعيين أي قيمة افتراضية، يفشل الإدراج ويظهر خطأ.</li>
-<li>يُعد تعيين قيمة افتراضية NULL لحقل غير قابل للقيمة NULL غير صالح ويؤدي إلى ظهور خطأ.</li>
+<li>عندما يتم تعيين " <code translate="no">nullable=False</code> " دون تعيين قيمة افتراضية، يفشل الإدراج ويظهر خطأ.</li>
+<li>يعد تعيين قيمة افتراضية NULL لحقل غير قابل للقيمة NULL غير صالح ويؤدي إلى ظهور خطأ.</li>
 </ul>
 <p>للاطلاع على أمثلة كاملة واستخدام واجهة برمجة التطبيقات (API) للقيم الافتراضية، راجع <a href="/docs/ar/default-values.md">القيم الافتراضية</a>.</p>

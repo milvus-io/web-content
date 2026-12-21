@@ -37,7 +37,7 @@ title: إدارة مجموعات الموارد
       </svg>
     </button></h2><p>يمكن لمجموعة الموارد أن تحتوي على عدد من عقد الاستعلام أو جميعها في مجموعة Milvus. أنت تقرر كيفية توزيع عقد الاستعلام بين مجموعات الموارد بناءً على ما يناسبك بشكل أفضل. على سبيل المثال، في سيناريو متعدد المجموعات، يمكنك تخصيص عدد مناسب من عقد الاستعلام لكل مجموعة موارد وتحميل المجموعات في مجموعات موارد مختلفة، بحيث تكون العمليات داخل كل مجموعة مستقلة فعليًا عن تلك الموجودة في المجموعات الأخرى.</p>
 <p>لاحظ أن مثيل Milvus يحتفظ بمجموعة موارد افتراضية لتضم جميع عقد الاستعلام عند بدء التشغيل ويطلق عليها اسم <strong>__default_resource_group</strong>.</p>
-<p>بدءًا من الإصدار 2.4.1، يوفر Milvus واجهة برمجة تطبيقات (API) تعريفية لمجموعات الموارد، في حين تم إهمال واجهة برمجة التطبيقات القديمة لمجموعات الموارد. تتيح واجهة برمجة التطبيقات التعريفية الجديدة للمستخدمين تحقيق خاصية الإيدمبوتنسية، مما يسهل إجراء التطوير الثانوي في البيئات السحابية الأصلية.</p>
+<p>ابتداءً من الإصدار 2.4.1، يوفر Milvus واجهة برمجة تطبيقات (API) تعريفية لمجموعات الموارد، في حين تم إهمال واجهة برمجة التطبيقات القديمة لمجموعات الموارد. تتيح واجهة برمجة التطبيقات التعريفية الجديدة للمستخدمين تحقيق خاصية الإيدمبوتنس، مما يسهل إجراء التطوير الثانوي في البيئات السحابية الأصلية.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">مفاهيم مجموعة الموارد<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -70,7 +70,7 @@ title: إدارة مجموعات الموارد
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
 <p>باستثناء الحالات التالية:</p>
 <ul>
-<li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus غير كافٍ، أي <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> ، ستكون هناك دائمًا مجموعات موارد تفتقر إلى عدد كافٍ من عقد الاستعلام.</li>
+<li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus غير كافٍ، أي عندما يكون <code translate="no">NumOfQueryNode &lt; sum(.requests.nodeNum)</code> ، فستكون هناك دائمًا مجموعات موارد تفتقر إلى عدد كافٍ من عقد الاستعلام.</li>
 <li>عندما يكون عدد عقد الاستعلام (QueryNodes) في مجموعة Milvus زائدًا، أي <code translate="no">NumOfQueryNode &gt; sum(.limits.nodeNum)</code> ، فسيتم دائمًا وضع عقد الاستعلام الزائدة في <strong>__default_resource_group</strong> أولاً.</li>
 </ul>
 <p>وبالطبع، إذا تغير عدد عقد الاستعلام (QueryNodes) في المجموعة، فسيحاول Milvus باستمرار التكيف لتلبية الشروط النهائية. لذلك، يمكنك أولاً تطبيق تغييرات تكوين مجموعة الموارد ثم إجراء توسيع نطاق عقد الاستعلام (QueryNode).</p>
@@ -92,8 +92,8 @@ title: إدارة مجموعات الموارد
     </button></h2><div class="alert note">
 <p>يتطلب تعيين <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> من خلال <a href="/docs/ar/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">مجموعات نشر</a> Helm استخدام مخطط Milvus Helm <code translate="no">5.0.36</code> أو إصدار أحدث. تتجاهل الإصدارات السابقة من المخطط حقل <code translate="no">groups</code> دون إشعار. في إعدادات Kubernetes الأخرى، قم بتعيين متغير البيئة مباشرةً في مواصفات pod.</p>
 </div>
-<p>في عمليات نشر Kubernetes، الطريقة الموصى بها للحفاظ على استقرار وضع QueryNode وStreamingNode هي تعيين تسمية مجموعة موارد ثابتة من خلال متغير بيئي. قم بتعيين <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> على البود، وسيقوم Milvus بتسجيل جلسة العقدة باستخدام تسمية خادم <code translate="no">RESOURCE_GROUP</code>.</p>
-<p>بالنسبة لـ QueryNodes، يستخدم Milvus تسمية الخادم هذه كمجموعة موارد العقدة. إذا لم تكن مجموعة الموارد المسماة موجودة عندما تنضم QueryNode المُسمّاة إلى المجموعة، يقوم Milvus بإنشائها تلقائيًا مع تعيين <code translate="no">requests.nodeNum</code> إلى <code translate="no">0</code> وقيمة عالية لـ <code translate="no">limits.nodeNum</code>. لا يزال بإمكانك استخدام واجهة برمجة تطبيقات (API) مجموعة الموارد التصريحية لتعديل تكوين مجموعة الموارد لاحقًا.</p>
+<p>في عمليات نشر Kubernetes، الطريقة الموصى بها للحفاظ على استقرار وضع QueryNode وStreamingNode هي تعيين تسمية مجموعة موارد ثابتة من خلال متغير بيئي. قم بتعيين <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> على pod، وسيقوم Milvus بتسجيل جلسة العقدة باستخدام تسمية خادم <code translate="no">RESOURCE_GROUP</code>.</p>
+<p>بالنسبة لـ QueryNodes، يستخدم Milvus تسمية الخادم هذه كمجموعة موارد العقدة. إذا لم تكن مجموعة الموارد المسماة موجودة عندما تنضم QueryNode المُسمّاة إلى المجموعة، يقوم Milvus بإنشائها تلقائيًا مع تعيين <code translate="no">requests.nodeNum</code> على <code translate="no">0</code> وقيمة عالية لـ <code translate="no">limits.nodeNum</code>. لا يزال بإمكانك استخدام واجهة برمجة تطبيقات (API) مجموعة الموارد التصريحية لتعديل تكوين مجموعة الموارد لاحقًا.</p>
 <p>بالنسبة إلى StreamingNodes، تحدد العلامة نفسها مجموعة موارد StreamingNode. ويُستخدم هذا في عزل مجموعات الموارد المتعلقة بالبث، بما في ذلك <code translate="no">streaming.primaryResourceGroup</code> و <code translate="no">streaming.strictResourceGroupIsolation.enabled</code>.</p>
 <p>يُفضل استخدام هذا النموذج في عمليات النشر السحابية الأصلية وعمليات النشر متعددة مناطق التوافر (AZ) لأن عضوية مجموعة الموارد تتبع هوية البود وقواعد الجدولة. على سبيل المثال، إذا كانت جميع البودات في عملية نشر خاصة بمنطقة توافر معينة تحمل متغير بيئة مجموعة الموارد نفسه، فإن البودات البديلة تنضم مرة أخرى إلى نفس مجموعة موارد Milvus دون الحاجة إلى إجراء عملية نقل العقد يدويًّا.</p>
 <p>تقوم قيم Helm التالية بتقسيم QueryNode وStreamingNode إلى مجموعتين ثابتتين من الموارد. تتحكم تسميات Kubernetes وقيم <code translate="no">nodeSelector</code> في التوزيع، بينما تتحكم <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> في عضوية مجموعة موارد Milvus.</p>
@@ -155,8 +155,8 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>في هذا المثال، يقوم Milvus بتحميل نسختين متماثلتين للاستعلام ووضعهما على <code translate="no">rg-a</code> و <code translate="no">rg-b</code>. كما يتم عزل تخصيص StreamingNode حسب مجموعة الموارد. إذا تم تعيين <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> على <code translate="no">true</code> ، فلن تتلقى النسخ المتماثلة التي لا تحتوي مجموعة مواردها على مجموعة موارد StreamingNode مطابقة أي تخصيص لـ StreamingNode حتى تتوفر عناصر StreamingNode المطابقة.</p>
-<p>للاطلاع على المزيد من أمثلة Helm، بما في ذلك عمليات النشر المتعددة والتبديل بين مجموعات الموارد باللونين الأزرق والأخضر، راجع <a href="/docs/ar/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">تكوين عمليات نشر متعددة وعزل صارم لمجموعات الموارد</a>.</p>
+<p>في هذا المثال، يقوم Milvus بتحميل نسختين متماثلتين للاستعلام ووضعهما على <code translate="no">rg-a</code> و <code translate="no">rg-b</code>. كما يتم عزل تخصيص StreamingNode حسب مجموعة الموارد. إذا تم تعيين <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> على <code translate="no">true</code> ، فلن تتلقى النسخ المتماثلة التي لا تحتوي مجموعة مواردها على مجموعة موارد StreamingNode مطابقة أي تخصيص لـ StreamingNode حتى تتوفر عناصر StreamingNode مطابقة.</p>
+<p>للاطلاع على المزيد من أمثلة Helm، بما في ذلك عمليات النشر المتعددة والتبديل بين مجموعات الموارد باللونين الأزرق والأخضر، راجع <a href="/docs/ar/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">«تكوين عمليات نشر متعددة وعزل صارم لمجموعات الموارد</a>».</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">استخدام واجهة برمجة التطبيقات (API) التصريحية لإدارة مجموعة الموارد<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -221,7 +221,7 @@ node_num = <span class="hljs-number">0</span>
 <li><p>نقل العقد بين مجموعات الموارد.</p>
 <p>قد تلاحظ أن مجموعة الموارد الموصوفة لا تحتوي على أي عقدة استعلام حتى الآن. انقل بعض العقد من مجموعة الموارد الافتراضية إلى المجموعة التي أنشأتها على النحو التالي:
 بافتراض وجود عقدة استعلام واحدة حاليًا في <strong>__default_resource_group</strong> الخاصة بالمجموعة، ونريد نقل عقدة واحدة إلى <strong>مجموعة الموارد</strong> التي تم إنشاؤها.
-يضمن الأمر<code translate="no">update_resource_groups</code> التزامن التام لتغييرات التكوين المتعددة، لذا لن تظهر أي حالات وسيطة لـ Milvus.</p>
+يضمن الأمر<code translate="no">update_resource_groups</code> التزامن التام لتغييرات التكوين المتعددة، وبالتالي لن تظهر أي حالات وسيطة لـ Milvus.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -246,9 +246,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>قم بتحميل المجموعات والأقسام إلى مجموعة الموارد.</p>
 <p>بمجرد وجود عقد استعلام في مجموعة موارد، يمكنك تحميل المجموعات إلى مجموعة الموارد هذه. يفترض المقتطف التالي وجود مجموعة باسم <code translate="no">demo</code> بالفعل.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -256,7 +254,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>كما يمكنك تحميل قسم واحد فقط إلى مجموعة موارد وتوزيع نسخه المتماثلة على عدة مجموعات موارد. يفترض المقتطف التالي وجود مجموعة باسم <code translate="no">Books</code> بالفعل وأنها تحتوي على قسم باسم <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -265,7 +263,7 @@ partition = <span class="hljs-string">&quot;Novels&quot;</span>
 <span class="hljs-comment"># Use the load method of a collection to load one of its partition</span>
 milvus_client.load_partitions(collection, [partition], replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
-<p>لاحظ أن <code translate="no">_resource_groups</code> معلمة اختيارية، وتركها غير محددة سيؤدي إلى قيام Milvus بتحميل النسخ المتماثلة على عقد الاستعلام في مجموعة الموارد الافتراضية.</p>
+<p>لاحظ أن <code translate="no">_resource_groups</code> هي معلمة اختيارية، وتركها غير محددة سيؤدي إلى قيام Milvus بتحميل النسخ المتماثلة على عقد الاستعلام في مجموعة الموارد الافتراضية.</p>
 <p>لجعل Milvus يقوم بتحميل كل نسخة متماثلة لمجموعة في مجموعة موارد منفصلة، تأكد من أن عدد مجموعات الموارد يساوي عدد النسخ المتماثلة.</p></li>
 <li><p>نقل النسخ المتماثلة بين مجموعات الموارد.</p>
 <p>يستخدم Milvus <a href="/docs/ar/replica.md">النسخ المتماثلة</a> لتحقيق توازن الحمل بين <a href="/docs/ar/glossary.md#Segment">المقاطع</a> الموزعة عبر عدة عقد استعلام. يمكنك نقل نسخ متماثلة معينة من مجموعة ما من مجموعة موارد إلى أخرى على النحو التالي:</p>
@@ -318,7 +316,7 @@ except Exception:
 فيما يلي ممارسة جيدة لإدارة عقد الاستعلام (QueryNodes) في بيئة سحابية:</p>
 <ol>
 <li><p>بشكل افتراضي، يقوم Milvus بإنشاء <strong>__default_resource_group</strong>. لا يمكن حذف مجموعة الموارد هذه، كما أنها تعمل كمجموعة الموارد الافتراضية للتحميل لجميع المجموعات، ويتم تخصيص عقد الاستعلام الزائدة لها دائمًا. لذلك، يمكننا إنشاء مجموعة موارد معلقة لاحتواء موارد «QueryNode» غير المستخدمة، مما يمنع احتلال موارد «QueryNode» من قبل مجموعة <strong> الموارد __default_resource_group</strong>.</p>
-<p>بالإضافة إلى ذلك، إذا قمنا بفرض القيد <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> بصرامة، فيمكننا التحكم بدقة في تخصيص عقد الاستعلام (QueryNodes) في المجموعة. لنفترض أن هناك حاليًا عقدة استعلام واحدة فقط في المجموعة، ثم نقوم بتهيئة المجموعة.
+<p>بالإضافة إلى ذلك، إذا قمنا بفرض القيد <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> بصرامة، يمكننا التحكم بدقة في تخصيص عقدات الاستعلام (QueryNodes) في المجموعة. لنفترض أن هناك حاليًا عقدة استعلام واحدة فقط في المجموعة، ثم نقوم بتهيئة المجموعة.
 فيما يلي مثال على الإعداد:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -355,7 +353,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>باستخدام كود المثال أعلاه، نقوم بإنشاء مجموعة موارد باسم <strong>__pending_nodes</strong> لتخزين عقد QueryNode الإضافية. كما نقوم بإنشاء مجموعتي موارد خاصتين بالمستخدمين باسم <strong>rg1</strong> و <strong>rg2</strong>. بالإضافة إلى ذلك، نضمن أن تعطي مجموعة الموارد الأخرى الأولوية لاستعادة عقد QueryNode المفقودة أو الزائدة عن الحاجة من <strong>__pending_nodes</strong>.</p></li>
+<p>باستخدام كود المثال أعلاه، نقوم بإنشاء مجموعة موارد باسم <strong>__pending_nodes</strong> لتخزين عقد QueryNode إضافية. كما نقوم بإنشاء مجموعتي موارد خاصتين بالمستخدمين باسم <strong>rg1</strong> و <strong>rg2</strong>. بالإضافة إلى ذلك، نضمن أن تعطي مجموعة الموارد الأخرى الأولوية لاستعادة عقد QueryNode المفقودة أو الزائدة من <strong>__pending_nodes</strong>.</p></li>
 <li><p>توسيع نطاق المجموعة</p>
 <p>بافتراض أن لدينا دالة التوسع التالية:</p>
 <pre><code translate="no" class="language-python">

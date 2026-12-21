@@ -1,7 +1,7 @@
 ---
 id: grouping-search.md
 title: 그룹화 검색
-summary: 그룹화 검색을 사용하여 필드 값별로 ANN 검색 결과를 집계하고 중복 엔티티를 줄일 수 있습니다.
+summary: 그룹화 검색을 사용하여 ANN 검색 결과를 필드 값별로 집계하고 중복 엔티티를 줄일 수 있습니다.
 ---
 <h1 id="Grouping-Search" class="common-anchor-header">그룹화 검색<button data-href="#Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -18,7 +18,7 @@ summary: 그룹화 검색을 사용하여 필드 값별로 ANN 검색 결과를 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>그룹화 검색을 사용하면 Milvus가 지정된 필드의 값을 기준으로 검색 결과를 그룹화하여 더 높은 수준에서 데이터를 집계할 수 있습니다. 예를 들어, 기본 ANN 검색을 사용하여 현재 보고 있는 책과 유사한 책을 찾을 수 있지만, 그룹화 검색을 사용하면 해당 책에서 다루는 주제와 관련된 도서 카테고리를 찾을 수 있습니다. 이 항목에서는 그룹화 검색 사용 방법과 주요 고려 사항에 대해 설명합니다.</p>
+    </button></h1><p>그룹화 검색을 사용하면 Milvus가 지정된 필드의 값을 기준으로 검색 결과를 그룹화하여 더 높은 수준에서 데이터를 집계할 수 있습니다. 예를 들어, 기본 ANN 검색을 사용하여 현재 보고 있는 책과 유사한 책을 찾을 수 있지만, 그룹화 검색을 사용하면 해당 책에서 다루는 주제와 관련된 도서 카테고리를 찾을 수 있습니다. 이 항목에서는 그룹화 검색 사용 방법과 주요 고려 사항을 설명합니다.</p>
 <h2 id="Overview" class="common-anchor-header">개요<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,7 +35,7 @@ summary: 그룹화 검색을 사용하여 필드 값별로 ANN 검색 결과를 
         ></path>
       </svg>
     </button></h2><p>검색 결과의 엔티티들이 스칼라 필드에서 동일한 값을 공유하는 경우, 이는 특정 속성에서 유사함을 나타내며, 이는 검색 결과에 부정적인 영향을 미칠 수 있습니다.</p>
-<p>컬렉션에 여러 문서( <strong>docId</strong>로 표시)가 저장되어 있다고 가정해 보겠습니다. 문서를 벡터로 변환할 때 가능한 한 많은 의미 정보를 보존하기 위해, 각 문서는 관리하기 쉬운 작은 단락(또는 <strong>청크</strong>)으로 분할되어 별도의 엔티티로 저장됩니다. 문서가 더 작은 섹션으로 나뉘어 있더라도, 사용자는 여전히 자신의 요구와 가장 관련성이 높은 문서를 식별하는 데 관심이 있는 경우가 많습니다.</p>
+<p>컬렉션에 여러 문서( <strong>docId</strong>로 표시)가 저장되어 있다고 가정해 보겠습니다. 문서를 벡터로 변환할 때 가능한 한 많은 의미 정보를 유지하기 위해, 각 문서는 관리하기 쉬운 작은 단락(또는 <strong>청크</strong>)으로 분할되어 별도의 엔티티로 저장됩니다. 문서가 더 작은 섹션으로 나뉘어 있더라도, 사용자는 여전히 자신의 요구와 가장 관련성이 높은 문서를 식별하는 데 관심이 있는 경우가 많습니다.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ann-search.png" alt="Ann Search" class="doc-image" id="ann-search" /> 
@@ -52,11 +52,11 @@ summary: 그룹화 검색을 사용하여 필드 값별로 ANN 검색 결과를 
 <p>검색 결과의 다양성을 높이기 위해, 검색 요청에 ` <code translate="no">group_by_field</code> ` 매개변수를 추가하여 그룹화 검색(Grouping Search)을 활성화할 수 있습니다. 다이어그램에 표시된 대로, ` <code translate="no">group_by_field</code> `를 ` <code translate="no">docId</code>`로 설정할 수 있습니다. 이 요청을 수신하면 Milvus는 다음과 같이 처리합니다:</p>
 <ul>
 <li><p>제공된 쿼리 벡터를 기반으로 ANN 검색을 수행하여 쿼리와 가장 유사한 모든 엔티티를 찾습니다.</p></li>
-<li><p><code translate="no">docId</code> 와 같이 지정된 <code translate="no">group_by_field</code> 에 따라 검색 결과를 그룹화합니다.</p></li>
+<li><p><code translate="no">docId</code> 과 같이 지정된 <code translate="no">group_by_field</code> 에 따라 검색 결과를 그룹화합니다.</p></li>
 <li><p><code translate="no">limit</code> 매개변수에 정의된 대로 각 그룹의 상위 결과를 반환하며, 각 그룹에서 가장 유사한 엔티티를 포함합니다.</p></li>
 </ul>
 <div class="alert note">
-<p>기본적으로 그룹화 검색은 그룹당 하나의 엔티티만 반환합니다. 그룹당 반환할 결과 수를 늘리고 싶다면, <code translate="no">group_size</code> 및 <code translate="no">strict_group_size</code> 매개변수를 사용하여 제어할 수 있습니다.</p>
+<p>기본적으로 그룹화 검색은 그룹당 하나의 엔티티만 반환합니다. 그룹당 반환할 결과 수를 늘리고 싶다면, ` <code translate="no">group_size</code> ` 및 ` <code translate="no">strict_group_size</code> ` 매개변수를 사용하여 이를 제어할 수 있습니다.</p>
 </div>
 <h2 id="Perform-Grouping-Search" class="common-anchor-header">그룹화 검색 수행<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -163,8 +163,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -407,8 +407,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -584,7 +584,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">strict_group_size</code>: 이 부울 매개변수는 시스템이 <code translate="no">group_size</code> 로 설정된 개수를 엄격하게 적용할지 여부를 제어합니다. <code translate="no">strict_group_size=True</code> 인 경우, 해당 그룹에 충분한 데이터가 없는 경우를 제외하고 시스템은 각 그룹에 <code translate="no">group_size</code> 로 지정된 정확한 개수(예: 두 개의 단락)의 엔티티를 포함하도록 시도합니다. 기본값(<code translate="no">strict_group_size=False</code>)에서는 시스템이 각 그룹에 <code translate="no">group_size</code> 개체를 포함하도록 보장하기보다는, <code translate="no">limit</code> 매개변수로 지정된 그룹 수를 충족하는 것을 우선시합니다. 이 방식은 데이터 분포가 고르지 않은 경우 일반적으로 더 효율적입니다.</p></li>
 </ul>
 <p>매개변수에 대한 자세한 내용은 <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search를</a> 참조하십시오.</p>
-<h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">스칼라 필드를 기준으로 그룹 정렬<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
+<h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">스칼라 필드별로 그룹 정렬<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -599,7 +599,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>그룹화 검색(Grouping Search)을 그룹화 기준( <code translate="no">order_by_fields</code> )과 결합하여 스칼라 필드별로 그룹을 정렬할 수 있습니다. 이는 그룹 간에 다양한 결과를 원하지만, 그룹이 가격이나 평점과 같은 비즈니스 관련 순서를 따르도록 하고 싶을 때 유용합니다.</p>
+    </button></h2><p>그룹화 검색(Grouping Search)을 그룹화 결과 정렬( <code translate="no">order_by_fields</code> )과 결합하여 스칼라 필드별로 그룹을 정렬할 수 있습니다. 이는 그룹 간에 다양한 결과를 원하지만, 그룹이 가격이나 평점과 같은 비즈니스 관련 순서를 따르도록 하고자 할 때 유용합니다.</p>
 <p>다음 예제는 검색 결과를 ‘ <code translate="no">category</code> ’ 기준으로 그룹화하고, 그룹당 최대 3개의 엔티티를 반환하며, 반환된 그룹을 ‘ <code translate="no">price</code> ’ 순서대로 낮은 값에서 높은 값 순으로 정렬합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -770,7 +770,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>위의 요청에서 ` <code translate="no">limit=20</code> `는 Milvus가 20개의 엔티티가 아닌 최대 20개의 그룹을 선택함을 의미합니다. ` <code translate="no">group_size=3</code>`이므로, 평면 결과 목록에는 총 60개의 엔티티가 포함될 수 있습니다.</p>
-<p><code translate="no">order_by_fields</code> 를 <code translate="no">group_by_field</code> 와 함께 사용할 경우, Milvus는 각 그룹의 최상위 엔티티에 지정된 스칼라 필드 값을 기준으로 그룹을 정렬합니다. 각 그룹 내에서는 엔티티가 쿼리 벡터와의 유사도 점수 순서대로 정렬됩니다.</p>
+<p><code translate="no">order_by_fields</code> 를 <code translate="no">group_by_field</code> 와 함께 사용할 경우, Milvus는 각 그룹의 최상위 엔티티에 지정된 스칼라 필드 값을 기준으로 그룹을 정렬합니다. 각 그룹 내에서는 엔티티가 쿼리 벡터와의 유사도 점수 순서대로 정렬된 상태를 유지합니다.</p>
 <h2 id="Considerations" class="common-anchor-header">고려 사항<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -790,6 +790,6 @@ milvus::SearchResponse response;
 <li><p><strong>인덱싱</strong>: 이 그룹화 기능은 <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong> 인덱스 유형으로 인덱싱된 컬렉션에서만 작동합니다.</p></li>
 <li><p><strong>그룹 수</strong>: ` <code translate="no">limit</code> ` 매개변수는 각 그룹 내 엔티티의 구체적인 개수가 아니라, 검색 결과가 반환되는 그룹의 수를 제어합니다. 적절한 ` <code translate="no">limit</code> ` 값을 설정하면 검색의 다양성과 쿼리 성능을 조절하는 데 도움이 됩니다. 데이터가 밀집되어 있거나 성능이 중요한 경우, ` <code translate="no">limit</code> ` 값을 줄이면 계산 비용을 절감할 수 있습니다.</p></li>
 <li><p><strong>그룹당 엔티티</strong> 수: <code translate="no">group_size</code> 매개변수는 그룹당 반환되는 엔티티의 수를 제어합니다. 사용 사례에 따라 <code translate="no">group_size</code> 를 조정하면 검색 결과의 풍부함을 높일 수 있습니다. 그러나 데이터가 고르지 않게 분포되어 있는 경우, 특히 데이터가 제한적인 시나리오에서는 일부 그룹이 <code translate="no">group_size</code> 에서 지정한 수보다 적은 엔티티를 반환할 수 있습니다.</p></li>
-<li><p><strong>엄격한 그룹 크기</strong>: <code translate="no">strict_group_size=True</code> 가 설정된 경우, 해당 그룹에 충분한 데이터가 없는 경우를 제외하고 시스템은 각 그룹에 대해 지정된 개체 수(<code translate="no">group_size</code>)를 반환하려고 시도합니다. 이 설정은 그룹당 일관된 개체 수를 보장하지만, 데이터 분포가 고르지 않거나 리소스가 제한적인 경우 성능 저하를 초래할 수 있습니다. 엄격한 개체 수를 요구하지 않는다면, <code translate="no">strict_group_size=False</code> 를 설정하여 쿼리 속도를 향상시킬 수 있습니다.</p></li>
+<li><p><strong>엄격한 그룹 크기</strong>: <code translate="no">strict_group_size=True</code> 가 설정된 경우, 해당 그룹에 충분한 데이터가 없는 경우를 제외하고 시스템은 각 그룹에 대해 지정된 개체 수(<code translate="no">group_size</code>)를 반환하려고 시도합니다. 이 설정은 그룹별 개체 수를 일관되게 유지해 주지만, 데이터 분포가 고르지 않거나 리소스가 제한적인 경우 성능 저하를 초래할 수 있습니다. 엄격한 개체 수 유지가 필요하지 않은 경우, <code translate="no">strict_group_size=False</code> 를 설정하면 쿼리 속도를 향상시킬 수 있습니다.</p></li>
 <li><p>쿼리 벡터가 대상 컬렉션에 이미 존재하는 경우, 검색 전에 이를 다시 가져오는 대신 <code translate="no">ids</code> 를 사용하는 것을 고려해 보십시오. 자세한 내용은 <a href="/docs/ko/primary-key-search.md">기본 키 검색을</a> 참조하십시오.</p></li>
 </ul>

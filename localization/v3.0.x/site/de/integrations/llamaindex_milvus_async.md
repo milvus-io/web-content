@@ -11,7 +11,7 @@ summary: >-
   Durchsatz der Pipeline steigern, um große Datenmengen effizient zu verarbeiten
   und zu indizieren.
 ---
-<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG mit Milvus und der asynchronen LlamaIndex-API<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
+<h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG mit Milvus und der asynchronen API von LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -32,8 +32,8 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>Dieses Tutorial zeigt, wie man <a href="https://www.llamaindex.ai/">LlamaIndex</a> zusammen mit <a href="https://milvus.io/">Milvus</a> nutzt, um eine asynchrone Pipeline zur Dokumentverarbeitung für RAG aufzubauen. LlamaIndex bietet die Möglichkeit, Dokumente zu verarbeiten und in einer Vektordatenbank wie Milvus zu speichern. Durch die Nutzung der asynchronen API von LlamaIndex und der Milvus-Python-Client-Bibliothek können wir den Durchsatz der Pipeline steigern, um große Datenmengen effizient zu verarbeiten und zu indizieren.</p>
-<p>In diesem Tutorial stellen wir zunächst auf allgemeiner Ebene die Verwendung asynchroner Methoden zum Aufbau eines RAG mit LlamaIndex und Milvus vor und gehen anschließend auf die Verwendung von Low-Level-Methoden sowie den Leistungsvergleich zwischen synchroner und asynchroner Verarbeitung ein.</p>
+<p>Dieses Tutorial zeigt, wie man <a href="https://www.llamaindex.ai/">LlamaIndex</a> zusammen mit <a href="https://milvus.io/">Milvus</a> nutzt, um eine asynchrone Pipeline zur Dokumentenverarbeitung für RAG aufzubauen. LlamaIndex bietet die Möglichkeit, Dokumente zu verarbeiten und in einer Vektordatenbank wie Milvus zu speichern. Durch die Nutzung der asynchronen API von LlamaIndex und der Milvus-Python-Client-Bibliothek können wir den Durchsatz der Pipeline steigern, um große Datenmengen effizient zu verarbeiten und zu indizieren.</p>
+<p>In diesem Tutorial stellen wir zunächst auf hoher Ebene die Verwendung asynchroner Methoden zum Aufbau eines RAG mit LlamaIndex und Milvus vor und gehen anschließend auf die Verwendung von Low-Level-Methoden sowie den Leistungsvergleich zwischen synchroner und asynchroner Verarbeitung ein.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Bevor Sie beginnen<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -82,8 +82,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Mit den folgenden Befehlen können Sie Beispieldaten herunterladen:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">RAG mit asynchroner Verarbeitung erstellen<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -276,7 +276,7 @@ Async add for 1000 took 3.22 seconds
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:45,554 [DEBUG][_create_connection]: Created new connection using: b14dde8d6d24489bba26a907593f692d (async_milvus_client.py:600)
 </code></pre>
-<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Vergleichen Sie dies mit dem synchronen Hinzufügen.</h4><p>Definieren Sie eine Funktion zum synchronen Hinzufügen. Messen Sie anschließend die Laufzeit unter denselben Bedingungen.</p>
+<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Vergleiche dies mit dem synchronen Hinzufügen.</h4><p>Definieren Sie eine Funktion zum synchronen Hinzufügen. Messen Sie anschließend die Laufzeit unter denselben Bedingungen.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">sync_add</span>(<span class="hljs-params">num_adding</span>):
     node_list = produce_nodes(num_adding)
     start_time = time.time()

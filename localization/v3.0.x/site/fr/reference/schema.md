@@ -1,13 +1,13 @@
 ---
 id: schema.md
-title: Le schéma expliqué
+title: Explication du schéma
 summary: >-
   Un schéma définit la structure des données d'une collection. Avant de créer
-  une collection, vous devez définir la conception de son schéma. Cette page
+  une collection, vous devez élaborer la conception de son schéma. Cette page
   vous aide à comprendre le schéma d'une collection et à concevoir vous-même un
   exemple de schéma.
 ---
-<h1 id="Schema-Explained" class="common-anchor-header">Le schéma expliqué<button data-href="#Schema-Explained" class="anchor-icon" translate="no">
+<h1 id="Schema-Explained" class="common-anchor-header">Explication du schéma<button data-href="#Schema-Explained" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -47,8 +47,8 @@ summary: >-
    <span>Anatomie de la conception d’un schéma</span>
   
  </span></p>
-<p>La conception du modèle de données d’un système de recherche implique l’analyse des besoins métier et l’abstraction des informations en un modèle de données exprimé sous forme de schéma. Par exemple, la recherche d’un passage de texte doit être « indexée » en convertissant la chaîne de caractères littérale en vecteur via un « embedding » et en activant la recherche vectorielle. Au-delà de cette exigence essentielle, il peut s’avérer nécessaire de stocker d’autres propriétés telles que l’horodatage de publication et le nom de l’auteur. Ces métadonnées permettent d’affiner les recherches sémantiques par filtrage, en ne renvoyant que les textes publiés après une date spécifique ou par un auteur particulier. Vous pouvez également récupérer ces valeurs scalaires avec le texte principal pour afficher le résultat de la recherche dans l’application. Chacune doit se voir attribuer un identifiant unique, sous forme d’entier ou de chaîne de caractères, afin d’organiser ces fragments de texte. Ces éléments sont essentiels pour mettre en œuvre une logique de recherche sophistiquée.</p>
-<p>Consultez le guide <a href="/docs/fr/schema-hands-on.md">pratique « Conception de schémas</a> » pour découvrir comment créer un schéma bien conçu.</p>
+<p>La conception du modèle de données d’un système de recherche implique l’analyse des besoins métier et l’abstraction des informations en un modèle de données exprimé sous forme de schéma. Par exemple, la recherche d’un passage de texte doit être « indexée » en convertissant la chaîne de caractères littérale en vecteur via un « embedding » et en activant la recherche vectorielle. Au-delà de cette exigence essentielle, il peut s’avérer nécessaire de stocker d’autres propriétés telles que l’horodatage de publication et le nom de l’auteur. Ces métadonnées permettent d’affiner les recherches sémantiques par filtrage, en ne renvoyant que les textes publiés après une date spécifique ou par un auteur particulier. Vous pouvez également récupérer ces valeurs scalaires avec le texte principal pour afficher le résultat de la recherche dans l’application. Chacune doit se voir attribuer un identifiant unique, sous forme d’entier ou de chaîne de caractères, afin d’organiser ces extraits de texte. Ces éléments sont essentiels pour mettre en œuvre une logique de recherche sophistiquée.</p>
+<p>Consultez le guide <a href="/docs/fr/schema-hands-on.md">pratique sur la conception de schémas</a> pour découvrir comment créer un schéma bien conçu.</p>
 <h2 id="Create-Schema" class="common-anchor-header">Créer un schéma<button data-href="#Create-Schema" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -84,7 +84,7 @@ CreateCollectionReq.<span class="hljs-type">CollectionSchema</span> <span class=
 
 <span class="hljs-keyword">const</span> schema = []
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
 
 schema := entity.NewSchema()
 <button class="copy-code-btn"></button></code></pre>
@@ -158,10 +158,10 @@ schema.addField(AddFieldReq.builder()
     ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Lors de l'ajout d'un champ, vous pouvez explicitement le désigner comme champ principal en définissant sa propriété ` <code translate="no">is_primary</code> ` sur ` <code translate="no">True</code>`. Par défaut, un champ principal accepte les valeurs <strong>de type `Int64`</strong>. Dans ce cas, la valeur du champ principal doit être un nombre entier, comme dans l'exemple suivant : ` <code translate="no">12345</code>`. Si vous choisissez d'utiliser des valeurs <strong>de type `VARCHAR`</strong> dans le champ principal, la valeur doit être une chaîne de caractères, comme dans l'exemple suivant : ` <code translate="no">my_entity_1234</code>`.</p>
+<p>Lors de l’ajout d’un champ, vous pouvez explicitement le désigner comme champ principal en définissant sa propriété ` <code translate="no">is_primary</code> ` sur ` <code translate="no">True</code>`. Par défaut, un champ principal accepte les valeurs <strong>de type `Int64`</strong>. Dans ce cas, la valeur du champ principal doit être un nombre entier, comme dans l’exemple suivant : ` <code translate="no">12345</code>`. Si vous choisissez d’utiliser des valeurs <strong>de type `VARCHAR`</strong> dans le champ principal, la valeur doit être une chaîne de caractères, comme dans l’exemple suivant : ` <code translate="no">my_entity_1234</code>`.</p>
 <p>Vous pouvez également définir les propriétés <code translate="no">autoId</code> sur <code translate="no">True</code> afin que Milvus attribue automatiquement des valeurs aux champs primaires lors de l’insertion de données.</p>
 <div class="alert note">
-<p>Il est recommandé de recourir à « <code translate="no">autoId</code> » dans tous les cas, sauf si la définition manuelle des clés primaires présente un avantage.</p>
+<p>Il est recommandé de recourir à <code translate="no">autoId</code> dans tous les cas, sauf si la définition manuelle des clés primaires présente un avantage.</p>
 </div>
 <p>Pour plus de détails, consultez les sections « <a href="/docs/fr/primary-field.md">Champ primaire » et « AutoId</a> ».</p>
 <h2 id="Add-Vector-Fields" class="common-anchor-header">Ajouter des champs vectoriels<button data-href="#Add-Vector-Fields" class="anchor-icon" translate="no">
@@ -231,13 +231,13 @@ schema.addField(AddFieldReq.builder()
 <li><p><code translate="no">FLOAT16_VECTOR</code></p>
 <p>Un champ vectoriel de ce type contient une liste de nombres à virgule flottante de demi-précision sur 16 bits et s’applique généralement à des scénarios d’apprentissage profond ou de calcul sur GPU soumis à des contraintes de mémoire ou de bande passante.</p></li>
 <li><p><code translate="no">BFLOAT16_VECTOR</code></p>
-<p>Un champ vectoriel de ce type contient une liste de nombres à virgule flottante de 16 bits dont la précision est réduite, mais qui possèdent la même plage d’exposants que Float32. Ce type de données est couramment utilisé dans les scénarios d’apprentissage profond, car il réduit l’utilisation de la mémoire sans affecter significativement la précision.</p></li>
+<p>Un champ vectoriel de ce type contient une liste de nombres à virgule flottante de 16 bits dont la précision est réduite, mais qui ont la même plage d’exposants que Float32. Ce type de données est couramment utilisé dans les scénarios d’apprentissage profond, car il réduit l’utilisation de la mémoire sans affecter significativement la précision.</p></li>
 <li><p><code translate="no">INT8_VECTOR</code></p>
-<p>Un champ vectoriel de ce type stocke des vecteurs composés d’entiers signés de 8 bits (int8), chaque composante étant comprise entre –128 et 127. Conçu pour les architectures d’apprentissage profond quantifiées — telles que ResNet et EfficientNet —, il réduit considérablement la taille du modèle et accélère la vitesse d’inférence, tout en n’entraînant qu’une perte de précision minime. <strong>Remarque</strong>: ce type de vecteur n’est pris en charge que pour les index HNSW.</p></li>
+<p>Un champ vectoriel de ce type stocke des vecteurs composés d’entiers signés de 8 bits (int8), chaque composante prenant des valeurs comprises entre –128 et 127. Conçu pour les architectures d’apprentissage profond quantifiées — telles que ResNet et EfficientNet —, il réduit considérablement la taille du modèle et accélère la vitesse d’inférence, tout en n’entraînant qu’une perte de précision minime. <strong>Remarque</strong>: ce type de vecteur n’est pris en charge que pour les index HNSW.</p></li>
 <li><p><code translate="no">BINARY_VECTOR</code></p>
-<p>Un champ vectoriel de ce type contient une liste de 0 et de 1. Ces valeurs servent de caractéristiques compactes pour représenter les données dans des scénarios de traitement d’images et de recherche d’informations.</p></li>
+<p>Un champ vectoriel de ce type contient une liste de 0 et de 1. Ces éléments servent de caractéristiques compactes pour représenter les données dans des scénarios de traitement d’images et de recherche d’informations.</p></li>
 <li><p><code translate="no">SPARSE_FLOAT_VECTOR</code></p>
-<p>Un champ vectoriel de ce type contient une liste de nombres non nuls et leurs numéros d’ordre pour représenter des plongements vectoriels clairsemés.</p></li>
+<p>Un champ vectoriel de ce type contient une liste de nombres non nuls et leurs numéros de séquence afin de représenter des plongements vectoriels clairsemés.</p></li>
 </ul>
 <h2 id="Add-Scalar-Fields" class="common-anchor-header">Ajouter des champs scalaires<button data-href="#Add-Scalar-Fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -448,7 +448,7 @@ schema.addField(AddFieldReq.builder()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Dans Milvus, un champ composite est un champ qui peut être divisé en sous-champs plus petits, tels que les clés d'un champ JSON ou les indices d'un champ Array.</p>
+    </button></h2><p>Dans Milvus, un champ composite est un champ qui peut être divisé en sous-champs plus petits, tels que les clés d'un champ JSON ou les indices d'un champ de type tableau.</p>
 <h3 id="Add-JSON-fields" class="common-anchor-header">Ajouter des champs JSON<button data-href="#Add-JSON-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

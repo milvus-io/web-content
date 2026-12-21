@@ -38,7 +38,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li>En Milvus 3.x, Woodpecker es el WAL/cola de mensajes <strong>predeterminado</strong>, que proporciona escrituras ordenadas y recuperación como servicio de registro. No se requiere ningún servicio externo de colas de mensajes (como Pulsar o Kafka).</li>
+<li>En Milvus 3.x, Woodpecker es el WAL/cola de mensajes <strong>predeterminado</strong>, que proporciona escrituras ordenadas y recuperación como servicio de registro. No se requiere ningún servicio externo de cola de mensajes (como Pulsar o Kafka).</li>
 <li>Woodpecker puede ejecutarse <strong>integrado</strong> en el nodo Milvus/streaming (por defecto) o como un <strong>servicio dedicado</strong> con sus propios pods (solo en modo distribuido/clúster).</li>
 <li>Admite tres modos de « <code translate="no">storage.type</code> »: almacenamiento de objetos (<code translate="no">minio</code>, el predeterminado), sistema de archivos local (<code translate="no">local</code>) y el modo dedicado <code translate="no">service</code>. Véase <a href="#Deployment-modes">Modos de implementación</a>.</li>
 </ul>
@@ -61,7 +61,7 @@ summary: >-
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">mq:</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">woodpecker</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Nota: Cambiar « <code translate="no">mq.type</code> » en un clúster en ejecución es una operación de actualización. Sigue el procedimiento de actualización con cuidado y comprueba que todo funciona correctamente en un clúster nuevo antes de realizar el cambio en el entorno de producción.</p>
+<p>Nota: Cambiar « <code translate="no">mq.type</code> » en un clúster en ejecución es una operación de actualización. Sigue el procedimiento de actualización con cuidado y comprueba que funciona correctamente en un clúster nuevo antes de realizar el cambio en el entorno de producción.</p>
 <h2 id="Configuration" class="common-anchor-header">Configuración<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -235,11 +235,11 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tras instalar el <a href="/docs/es/install_cluster-milvusoperator.md">Milvus Operator</a>, inicia un clúster de Milvus con Woodpecker habilitado utilizando el ejemplo oficial:</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+    </button></h3><p>Tras instalar el <a href="/docs/es/install_cluster-milvusoperator.md">Milvus Operator</a>, inicie un clúster de Milvus con Woodpecker habilitado utilizando el ejemplo oficial:</p>
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Este ejemplo configura Woodpecker como cola de mensajes y habilita el nodo de streaming. Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descarga <code translate="no">milvus_cluster_woodpecker.yaml</code> y establece <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl apply</code>. El primer arranque puede tardar un tiempo en descargar las imágenes; espera hasta que todos los pods estén listos:</p>
+<p>Este ejemplo configura Woodpecker como cola de mensajes y habilita el nodo de streaming. El uso de <code translate="no">kubectl create -f</code> evita que se active involuntariamente una actualización progresiva en un clúster existente de <code translate="no">my-release</code> (en su lugar, se devuelve<code translate="no">AlreadyExists</code> ). Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descarga <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> y configura <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl create -f</code>. El primer arranque puede tardar un tiempo en descargar las imágenes; espera hasta que todos los pods estén listos:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -279,7 +279,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
       </svg>
     </button></h3><p>En primer lugar, añade y actualiza el gráfico Helm de Milvus tal y como se describe en <a href="/docs/es/install_cluster-helm.md">«Ejecutar Milvus en Kubernetes con Helm</a>».</p>
 <p>A continuación, realice la implementación siguiendo uno de los siguientes ejemplos:</p>
-<p>– Despliegue en clúster (ajustes recomendados con Woodpecker y Streaming Node habilitados):</p>
+<p>– Despliegue en clúster (configuración recomendada con Woodpecker y Streaming Node habilitados):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
   --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
@@ -386,7 +386,7 @@ docker restart milvus-standalone
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Esto implementa Woodpecker como un StatefulSet dedicado (<code translate="no">my-release-milvus-woodpecker</code>, 4 réplicas por defecto) con un servicio sin interfaz de usuario como frente, agrupado mediante el protocolo «gossip» en los puertos <code translate="no">18080</code> (servicio), <code translate="no">17946</code> (gossip) y <code translate="no">9091</code> (métricas), con MinIO como backend de almacenamiento. El servicio necesita un quórum de <strong>3</strong> nodos; el valor predeterminado de <strong>4</strong> réplicas mantiene el quórum al tiempo que tolera el fallo de un único nodo, por lo que no se debe establecer <code translate="no">woodpecker.replicaCount</code> por debajo de 3. El clúster incluye entonces un conjunto independiente de pods <code translate="no">woodpecker</code>:</p>
+<p>Esto implementa Woodpecker como un StatefulSet dedicado (<code translate="no">my-release-milvus-woodpecker</code>, 4 réplicas por defecto) respaldado por un servicio sin interfaz gráfica, agrupado mediante el protocolo «gossip» en los puertos <code translate="no">18080</code> (servicio), <code translate="no">17946</code> (gossip) y <code translate="no">9091</code> (métricas), con MinIO como backend de almacenamiento. El servicio necesita un quórum de <strong>3</strong> nodos; el valor predeterminado de <strong>4</strong> réplicas mantiene el quórum al tiempo que tolera el fallo de un único nodo, por lo que no se debe establecer <code translate="no">woodpecker.replicaCount</code> por debajo de 3. El clúster incluye entonces un conjunto independiente de pods <code translate="no">woodpecker</code>:</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -591,7 +591,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>En Milvus 2.6.x, Woodpecker se ejecuta integrado en Milvus y está incluido en la <strong>imagen de Milvus</strong>. La tabla siguiente recoge la biblioteca de Woodpecker utilizada por cada versión de Milvus; no existe una imagen de servidor de Woodpecker independiente que se deba implementar o actualizar. Actualice Milvus para actualizar la biblioteca de Woodpecker integrada. Cada rango de versiones incluye ambos puntos finales.</p>
+    </button></h3><p>En Milvus 2.6.x, Woodpecker se ejecuta integrado en Milvus y está incluido en la <strong>imagen de Milvus</strong>. La tabla siguiente recoge la biblioteca de Woodpecker utilizada por cada versión de Milvus; no existe una imagen de servidor de Woodpecker independiente que deban implementarse o actualizarse. Actualice Milvus para actualizar la biblioteca de Woodpecker integrada. Cada rango de versiones incluye ambos puntos finales.</p>
 <table>
 <thead>
 <tr><th>Versiones de Milvus</th><th>Biblioteca de Woodpecker integrada</th><th>Fuente de la dependencia</th></tr>

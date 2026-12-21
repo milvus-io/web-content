@@ -64,7 +64,7 @@ title: Gestione dei gruppi di risorse
 <ul>
 <li>L’attributo <strong>`requests</strong> ` specifica le condizioni che un gruppo di risorse deve soddisfare.</li>
 <li>L’attributo ` <strong>limits</strong> ` specifica i limiti massimi per un gruppo di risorse.</li>
-<li>Gli attributi <strong>`transfer_from</strong> ` e <strong>`transfer_to`</strong> descrivono, rispettivamente, da quali gruppi di risorse un gruppo di risorse dovrebbe preferibilmente acquisire risorse e a quali gruppi di risorse dovrebbe trasferire risorse.</li>
+<li>Gli attributi <strong>`transfer_from</strong> ` e <strong>`transfer_to`</strong> descrivono, rispettivamente, da quali gruppi di risorse un gruppo di risorse dovrebbe preferibilmente acquisire risorse e a quali gruppi di risorse dovrebbe trasferire le risorse.</li>
 </ul>
 <p>Una volta modificata la configurazione di un gruppo di risorse, Milvus adeguerà il più possibile le risorse attuali del nodo di query in base alla nuova configurazione, assicurando che tutti i gruppi di risorse soddisfino alla fine la seguente condizione:</p>
 <p><code translate="no">.requests.nodeNum &lt; nodeNumOfResourceGroup &lt; .limits.nodeNum.</code></p>
@@ -245,9 +245,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Caricare le collezioni e le partizioni in un gruppo di risorse.</p>
 <p>Una volta che in un gruppo di risorse sono presenti dei nodi di query, è possibile caricare le collezioni in tale gruppo di risorse. Il frammento di codice seguente presuppone che esista già una collezione denominata <code translate="no">demo</code>.</p>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> Collection
-
-collection_name = <span class="hljs-string">&quot;demo&quot;</span>
+<pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>)
@@ -255,7 +253,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 <span class="hljs-comment"># Or, you can ask Milvus load the collection to the desired resource group.</span>
 <span class="hljs-comment"># make sure that query nodes num should be greater or equal to replica_number</span>
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
-milvus_client.load_collection(replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups) 
+milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
 <p>Inoltre, è possibile caricare semplicemente una partizione in un gruppo di risorse e distribuire le sue repliche tra diversi gruppi di risorse. Quanto segue presuppone che esista già una collezione denominata <code translate="no">Books</code> e che questa abbia una partizione denominata <code translate="no">Novels</code>.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
@@ -316,7 +314,7 @@ except Exception:
     </button></h2><p>Attualmente, Milvus non è in grado di scalare autonomamente in avanti o indietro in ambienti cloud-native. Tuttavia, utilizzando <strong>l’API Declarative Resource Group</strong> in combinazione con l’orchestrazione dei container, Milvus può facilmente ottenere l’isolamento e la gestione delle risorse per i QueryNodes.
 Ecco una buona pratica per la gestione dei QueryNodes in un ambiente cloud:</p>
 <ol>
-<li><p>Per impostazione predefinita, Milvus crea un <strong>__default_resource_group</strong>. Questo gruppo di risorse non può essere eliminato e funge anche da gruppo di risorse di caricamento predefinito per tutte le collezioni; inoltre, i QueryNode ridondanti vengono sempre assegnati ad esso. Pertanto, è possibile creare un gruppo di risorse in sospeso per contenere le risorse dei QueryNode inattive, impedendo che tali risorse vengano occupate dal <strong>__default_resource_group</strong>.</p>
+<li><p>Per impostazione predefinita, Milvus crea un <strong>__default_resource_group</strong>. Questo gruppo di risorse non può essere eliminato e funge anche da gruppo di risorse di caricamento predefinito per tutte le collezioni; inoltre, i QueryNode ridondanti vengono sempre assegnati ad esso. Pertanto, è possibile creare un gruppo di risorse in sospeso per contenere le risorse dei QueryNode inutilizzate, impedendo che tali risorse vengano occupate dal <strong>__default_resource_group</strong>.</p>
 <p>Inoltre, se applichiamo rigorosamente il vincolo ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`, possiamo controllare con precisione l’assegnazione dei QueryNode nel cluster. Supponiamo che al momento ci sia un solo QueryNode nel cluster e inizializziamo il cluster.
 Ecco un esempio di configurazione:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
@@ -354,7 +352,7 @@ _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&qu
 
 init_cluster(<span class="hljs-number">1</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>Utilizzando il codice di esempio sopra riportato, creiamo un gruppo di risorse denominato <strong>__pending_nodes</strong> per contenere ulteriori QueryNode. Creiamo inoltre due gruppi di risorse specifici per l’utente denominati <strong>rg1</strong> e <strong>rg2</strong>. Assicuriamo inoltre che l’altro gruppo di risorse dia priorità al recupero dei QueryNode mancanti o ridondanti da <strong>__pending_nodes</strong>.</p></li>
+<p>Utilizzando il codice di esempio sopra riportato, creiamo un gruppo di risorse denominato <strong>__pending_nodes</strong> per contenere ulteriori QueryNode. Creiamo inoltre due gruppi di risorse specifici per l’utente denominati <strong>rg1</strong> e <strong>rg2</strong>. Inoltre, ci assicuriamo che l’altro gruppo di risorse dia priorità al recupero dei QueryNode mancanti o ridondanti da <strong>__pending_nodes</strong>.</p></li>
 <li><p>Scalabilità orizzontale del cluster</p>
 <p>Supponiamo di disporre della seguente funzione di scalabilità:</p>
 <pre><code translate="no" class="language-python">
@@ -382,7 +380,7 @@ scale_to(<span class="hljs-number">5</span>)
 <span class="hljs-comment"># rg1 has 3 nodes, rg2 has 1 node, __default_resource_group has 1 node.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Ridimensionamento del cluster</p>
-<p>Analogamente, possiamo stabilire regole di riduzione che diano priorità alla selezione dei QueryNodes dal gruppo di risorse <strong>__pending_nodes</strong>. Queste informazioni possono essere ottenute tramite l’API <code translate="no">describe_resource_group</code>. Raggiungere l’obiettivo di ridurre un gruppo di risorse specificato.</p>
+<p>Analogamente, possiamo stabilire regole di riduzione delle dimensioni che diano priorità alla selezione dei QueryNodes dal gruppo di risorse <strong>__pending_nodes</strong>. Queste informazioni possono essere ottenute tramite l’API <code translate="no">describe_resource_group</code>. Raggiungere l’obiettivo di ridurre le dimensioni di un gruppo di risorse specificato.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># scale rg1 from 3 nodes into 2 nodes</span>
 milvus_client.update_resource_groups({
     <span class="hljs-string">&quot;rg1&quot;</span>: ResourceGroupConfig(
@@ -432,7 +430,7 @@ scale_to(<span class="hljs-number">4</span>)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Per distribuire un'istanza Milvus multi-tenant, consultare quanto segue:</p>
+    </button></h1><p>Per distribuire un'istanza multi-tenant di Milvus, consultare quanto segue:</p>
 <ul>
 <li><a href="/docs/it/rbac.md">Abilitare RBAC</a></li>
 <li><a href="/docs/it/users_and_roles.md">Utenti e ruoli</a></li>

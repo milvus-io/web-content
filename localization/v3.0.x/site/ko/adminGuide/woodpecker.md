@@ -164,7 +164,7 @@ summary: >-
 <p>참고:</p>
 <ul>
 <li><code translate="no">minio</code> 의 경우, Woodpecker는 Milvus와 동일한 오브젝트 스토리지(MinIO/S3/GCS/OSS 등)를 공유합니다.</li>
-<li><code translate="no">local</code> 의 경우, 단일 노드 로컬 디스크는 독립 실행형(Standalone) 모드에서만 사용할 수 있습니다. 모든 파드(pod)가 공유 파일 시스템(예: NFS)에 액세스할 수 있는 경우, 클러스터(Cluster) 모드에서도 로컬 디스크( <code translate="no">local</code>)를 사용할 수 있습니다.</li>
+<li><code translate="no">local</code> 의 경우, 단일 노드 로컬 디스크는 독립 실행형(Standalone) 모드에서만 사용할 수 있습니다. 모든 파드가 공유 파일 시스템(예: NFS)에 액세스할 수 있는 경우, 클러스터(Cluster) 모드에서도 <code translate="no">local</code> 를 사용할 수 있습니다.</li>
 <li><strong><code translate="no">service</code> 이 모드는 Woodpecker를 별도로 독립적으로 확장 가능한 서비스로 실행하며, 분산/클러스터 배포에서만 사용할 수 있습니다.</strong> 독립형 배포는 내장 모드(<code translate="no">minio</code> 또는 <code translate="no">local</code>)를 사용합니다.</li>
 </ul>
 <h2 id="Object-storage-compatibility-for-storagetypeminio" class="common-anchor-header">다음에 대한 오브젝트 스토리지 호환성 <code translate="no">storage.type=minio</code><button data-href="#Object-storage-compatibility-for-storagetypeminio" class="anchor-icon" translate="no">
@@ -236,10 +236,10 @@ summary: >-
         ></path>
       </svg>
     </button></h3><p><a href="/docs/ko/install_cluster-milvusoperator.md">Milvus Operator를</a> 설치한 후, 공식 샘플을 사용하여 Woodpecker가 활성화된 Milvus 클러스터를 시작합니다.</p>
-<pre><code translate="no" class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml
+<pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>이 샘플은 Woodpecker를 메시지 큐로 구성하고 스트리밍 노드를 활성화합니다. 특정 Milvus 릴리스(예: <code translate="no">v3.0.7</code>)를 배포하려면 <code translate="no">milvus_cluster_woodpecker.yaml</code> 를 다운로드하고, <code translate="no">kubectl apply</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.7</code> 로 설정하십시오. 첫 실행 시 이미지 가져오기에 시간이 걸릴 수 있으므로, 모든 파드가 준비될 때까지 기다리십시오:</p>
+<p>이 샘플은 Woodpecker를 메시지 큐로 구성하고 스트리밍 노드를 활성화합니다. <code translate="no">kubectl create -f</code> 를 사용하면 기존 <code translate="no">my-release</code> 클러스터에서 의도치 않게 롤링 업그레이드가 트리거되는 것을 방지할 수 있습니다(대신<code translate="no">AlreadyExists</code> 가 반환됨). 특정 Milvus 릴리스(예: <code translate="no">v3.0.7</code>)를 배포하려면, <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> 를 다운로드하고 <code translate="no">kubectl create -f</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.7</code> 로 설정하십시오. 첫 실행 시 이미지 가져오기에 시간이 걸릴 수 있으므로, 모든 파드가 준비될 때까지 기다리십시오:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -431,7 +431,7 @@ docker restart milvus-standalone
 <li>스토리지 측면
 <ul>
 <li><strong>오브젝트 스토리지(MinIO/S3 호환)</strong>: 동시 처리량과 오브젝트 크기를 늘리십시오(매우 작은 오브젝트는 피하십시오). 네트워크 및 버킷 대역폭 제한을 주의 깊게 확인하십시오. SSD에 구축된 단일 MinIO 노드는 로컬에서 대개 100 MB/s 정도로 제한되는 반면, EC2에서 S3로 전송하는 단일 연결은 GB/s 수준에 도달할 수 있습니다.</li>
-<li><strong>로컬/공유 파일 시스템(로컬)</strong>: NVMe/고속 디스크를 우선적으로 사용하십시오. 파일 시스템이 소량 쓰기 및 fsync 지연 시간을 잘 처리하는지 확인하십시오.</li>
+<li><strong>로컬/공유 파일 시스템(로컬)</strong>: NVMe/고속 디스크를 우선적으로 사용하십시오. 파일 시스템이 소량 쓰기 작업과 fsync 지연 시간을 잘 처리하는지 확인하십시오.</li>
 </ul></li>
 <li>Woodpecker 조정 매개변수
 <ul>
@@ -534,7 +534,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Woodpecker는 처리량, 비용 및 지연 시간 간의 절충점을 고려하여 오브젝트 스토리지를 위해 설계된 클라우드 네이티브 WAL입니다. 대부분의 시나리오에서는 개별 쓰기 요청에 대한 낮은 지연 시간을 요구하기보다는 특정 시간 내에 데이터가 쓰여지기만 하면 되므로, 경량 임베디드 모드는 비용 및 처리량 최적화를 우선시합니다. 따라서 Woodpecker는 일괄 쓰기를 채택하며, 로컬 파일 시스템 스토리지 백엔드의 경우 기본 간격은 10ms이고, MinIO와 유사한 스토리지 백엔드의 경우 200ms입니다. 쓰기 작업 속도가 느릴 때 최대 지연 시간은 간격 시간에 플러시 시간을 더한 값과 같습니다.</p>
+    </button></h3><p>Woodpecker는 처리량, 비용 및 지연 시간 간의 절충점을 고려하여 오브젝트 스토리지를 위해 설계된 클라우드 네이티브 WAL입니다. 대부분의 시나리오에서는 개별 쓰기 요청에 대해 낮은 지연 시간을 요구하기보다는 특정 시간 내에 데이터가 기록되기만 하면 되므로, 경량 임베디드 모드는 비용 및 처리량 최적화를 우선시합니다. 따라서 Woodpecker는 일괄 쓰기를 채택하며, 로컬 파일 시스템 스토리지 백엔드의 경우 기본 간격은 10ms이고, MinIO와 유사한 스토리지 백엔드의 경우 200ms입니다. 쓰기 작업 속도가 느릴 때 최대 지연 시간은 간격 시간에 플러시 시간을 더한 값과 같습니다.</p>
 <p>배치 삽입은 시간 간격뿐만 아니라 배치 크기(기본값 2MB)에 의해서도 트리거된다는 점에 유의하십시오.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">서비스 모드 (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -551,9 +551,9 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>서비스 모드는 비용을 낮게 유지하면서도 <strong>밀리초 수준의 쓰기 지연 시간을</strong> 제공하며, 이는 기존의 3개 복제본을 사용하는 로컬 디스크 WAL과 비슷한 수준입니다. 일반적인 3개 복제본, AZ 간 배포 환경에서 쓰기 지연 시간은 밀리초 범위 내에 유지됩니다. 이는 다음을 통해 달성됩니다:</p>
+    </button></h3><p>서비스 모드는 비용을 낮게 유지하면서도 <strong>밀리초 수준의 쓰기 지연 시간을</strong> 제공하며, 이는 기존의 3개 복제본을 사용하는 로컬 디스크 WAL과 비슷한 수준입니다. 일반적인 3개 복제본, AZ 간 배포 환경에서 쓰기 지연 시간은 밀리초 범위를 유지합니다. 이는 다음을 통해 달성됩니다:</p>
 <ul>
-<li><strong>단일 RTT 쿼럼 쓰기</strong> — 클라이언트 주도형 복제는 단일 왕복(RTT) 내에 쿼럼 쓰기를 완료하며, AZ 간 트래픽은 2개의 레플리카에 해당하는 데이터 양으로 고정됩니다(브로커/리더 기반 복제에서 일반적으로 발생하는 추가적인 약 1/3의 AZ 간 트래픽과 대비).</li>
+<li><strong>단일 RTT 쿼럼 쓰기</strong> — 클라이언트 주도형 복제는 단일 왕복(RTT) 내에 쿼럼 쓰기를 완료하며, AZ 간 트래픽은 2개의 레플리카에 해당하는 데이터량으로 고정됩니다(브로커/리더 기반 복제에서 일반적으로 발생하는 추가적인 약 1/3의 AZ 간 트래픽과 대비).</li>
 <li><strong>토폴로지를 고려한 단일 홉 읽기</strong> — 각 읽기 요청은 브로커를 통해 전달되는 대신 가장 가까운 복제본으로 직접 전송되므로, 브로커 기반 시스템에서 발생하는 무작위 AZ 간 읽기(AZ 간 읽기 트래픽의 약 2/3)를 피할 수 있습니다.</li>
 <li><strong>세그먼트 롤링 후 즉시 오브젝트 스토리지 업로드</strong> — 각 세그먼트는 전체 수명 주기를 추적하며, 롤링되는 즉시 오브젝트 스토리지에 업로드되므로, 지연 시간을 희생하지 않고도 로컬 디스크 사용량과 스토리지 비용을 낮게 유지합니다.</li>
 <li><strong>지속적인 노드 간 복제 없음</strong> — 로그가 공유 스토리지 역할을 하는 오브젝트 스토리지에 영구 저장되므로, 장애 조치 시 생존한 복제본만 재업로드되며(전체 노드 복사 없음), 확장성이 노드 간 복제 대역폭에 제한받지 않고, 대규모 노드 교체 시에도 복제 폭주가 발생하지 않습니다.</li>
@@ -599,7 +599,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tbody>
 <tr><td>v2.6.0</td><td><code translate="no">v0.1.3</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.0/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v2.6.1–v2.6.2</td><td><code translate="no">v0.1.4</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.1/pkg/go.mod">첫 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.2/pkg/go.mod">최신 릴리스</a></td></tr>
-<tr><td>v2.6.3–v2.6.5</td><td><code translate="no">v0.1.6</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.3/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.5/pkg/go.mod">마지막 릴리스</a></td></tr>
+<tr><td>v2.6.3–v2.6.5</td><td><code translate="no">v0.1.6</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.3/pkg/go.mod">첫 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.5/pkg/go.mod">마지막 릴리스</a></td></tr>
 <tr><td>v2.6.6</td><td><code translate="no">v0.1.11</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.6/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v2.6.7</td><td><code translate="no">v0.1.12</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.7/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v2.6.8–v2.6.12</td><td><code translate="no">v0.1.13</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.8/pkg/go.mod">첫 번째 릴리스</a> · <a href="https://github.com/milvus-io/milvus/blob/v2.6.12/pkg/go.mod">마지막 릴리스</a></td></tr>
@@ -626,7 +626,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Woodpecker 서비스 모드는 Milvus 3.0부터 지원됩니다. <strong>Woodpecker 클라이언트 라이브러리는</strong> Milvus 이미지에 번들로 포함되어 있는 반면, <strong>Woodpecker 서버 이미지는</strong> 별도로 릴리스 및 배포됩니다. 서버 이미지 버전은 <code translate="no">woodpecker.image.tag</code> 로 구성하십시오.</p>
+    </button></h3><p>Woodpecker 서비스 모드는 Milvus 3.0부터 지원됩니다. <strong>Woodpecker 클라이언트 라이브러리는</strong> Milvus 이미지에 번들로 포함되는 반면, <strong>Woodpecker 서버 이미지는</strong> 별도로 릴리스 및 배포됩니다. 서버 이미지 버전은 <code translate="no">woodpecker.image.tag</code> 로 구성하십시오.</p>
 <p>클라이언트는 이전 서버 버전과 하위 호환됩니다. ‘서버’ 열에는 각 Milvus 릴리스에 권장되는 이미지 태그가 표시됩니다. 서버 태그는 번들된 클라이언트 버전과 다를 수 있습니다.</p>
 <table>
 <thead>

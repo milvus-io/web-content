@@ -6,7 +6,7 @@ summary: >-
   يوضح هذا الدليل التعليمي كيفية استخدام LlamaIndex مع Milvus لإنشاء مسار معالجة
   غير متزامن للوثائق من أجل RAG. يوفر LlamaIndex طريقة لمعالجة الوثائق وتخزينها
   في قاعدة بيانات متجهة مثل Milvus. من خلال الاستفادة من واجهة برمجة التطبيقات
-  (API) غير المتزامنة لـ LlamaIndex ومكتبة عميل Milvus لـ Python، يمكننا زيادة
+  (API) غير المتزامنة لـ LlamaIndex ومكتبة عميل Milvus بلغة Python، يمكننا زيادة
   إنتاجية خط الأنابيب لمعالجة وفهرسة كميات كبيرة من البيانات بكفاءة.
 ---
 <h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">RAG باستخدام Milvus وواجهة برمجة التطبيقات غير المتزامنة لـ LlamaIndex<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
@@ -80,8 +80,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>يمكنك تنزيل بيانات نموذجية باستخدام الأوامر التالية:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">بناء نظام RAG باستخدام المعالجة غير المتزامنة<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"

@@ -173,7 +173,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
         ></path>
       </svg>
     </button></h3><p>Milvus Operator 포드가 실행 중이면 다음과 같이 Milvus 클러스터를 배포할 수 있습니다.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl apply -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker.yaml</span>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>위의 명령어는 <strong>Woodpecker를</strong> 메시지 큐로 사용하고(v3.0.7 권장), 스트리밍 노드를 포함한 모든 새로운 아키텍처 구성 요소를 갖춘 Milvus 클러스터를 배포합니다.</p>
 <p><strong>이번 배포의 아키텍처 주요 특징:</strong></p>
@@ -185,8 +185,8 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <p>이러한 설정을 사용자 정의하려면 <a href="https://milvus.io/tools/sizing">Milvus Sizing Tool을</a> 사용하여 실제 데이터 크기에 따라 구성을 조정한 후, 해당 YAML 파일을 다운로드하는 것을 권장합니다. 구성 매개변수에 대한 자세한 내용은 <a href="https://milvus.io/docs/system_configuration.md">Milvus 시스템 구성 체크리스트를</a> 참조하십시오.</p>
 <div class="alert note">
 <ul>
-<li>릴리스 이름에는 영문자, 숫자 및 대시만 포함되어야 합니다. 릴리스 이름에는 점(.)을 사용할 수 없습니다.</li>
-<li>특정 Milvus 릴리스(예: <code translate="no">v3.0.7</code>)를 배포하려면, <code translate="no">milvus_cluster_woodpecker.yaml</code> 를 다운로드하고 <code translate="no">kubectl apply</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.7</code> 로 설정하십시오.</li>
+<li>릴리스 이름에는 영문자, 숫자 및 하이픈만 포함되어야 합니다. 릴리스 이름에는 점(.)을 사용할 수 없습니다.</li>
+<li><code translate="no">kubectl create -f</code> 이를 통해 기존 <code translate="no">my-release</code> 클러스터가 의도치 않게 롤업 업그레이드되는 것을 방지할 수 있습니다(이름이 중복될 경우<code translate="no">AlreadyExists</code> 오류가 반환됨). 특정 Milvus 릴리스(예: <code translate="no">v3.0.7</code>)를 배포하려면, <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> 를 다운로드하고 <code translate="no">kubectl create -f</code> 를 실행하기 전에 <code translate="no">spec.components.image</code> 를 <code translate="no">milvusdb/milvus:v3.0.7</code> 로 설정하십시오.</li>
 <li>모든 구성 요소가 단일 포드 내에 포함되는 독립 실행 모드(standalone mode)로 Milvus 인스턴스를 배포할 수도 있습니다. 이를 위해서는 위 명령어의 구성 파일 URL을 다음과 같이 변경하십시오. <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -265,12 +265,12 @@ my-release-minio-3                               1/1     Running   0          2m
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>다음 명령어를 실행하여 Milvus 클러스터가 서비스를 제공하는 포트를 확인하십시오.</p>
+    </button></h3><p>다음 명령을 실행하여 Milvus 클러스터가 서비스를 제공하는 포트를 확인하십시오.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get pod my-release-milvus-proxy-84f67cdb7f-pg6wf --template</span>
 =&#x27;{{(index (index .spec.containers 0).ports 0).containerPort}}{{&quot;\n&quot;}}&#x27;
 19530
 <button class="copy-code-btn"></button></code></pre>
-<p>출력 결과를 보면 Milvus 인스턴스가 기본 포트 <strong>19530에서</strong> 서비스를 제공하는 것을 확인할 수 있습니다.</p>
+<p>출력 결과를 보면 Milvus 인스턴스가 기본 <strong>포트인 19530에서</strong> 서비스를 제공하는 것을 확인할 수 있습니다.</p>
 <div class="alert note">
 <p>Milvus를 독립형 모드로 배포한 경우, 포드 이름을 <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> 에서 <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code> 로 변경하십시오.</p>
 </div>
@@ -349,7 +349,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>다음 명령어를 실행하여 Milvus 클러스터를 제거하십시오.</p>
+    </button></h2><p>다음 명령을 실행하여 Milvus 클러스터를 제거하십시오.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl delete milvus my-release</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">

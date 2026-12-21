@@ -29,7 +29,7 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>이 튜토리얼에서는 <a href="https://www.llamaindex.ai/">LlamaIndex와</a> <a href="https://milvus.io/">Milvus를</a> 함께 사용하여 RAG용 비동기 문서 처리 파이프라인을 구축하는 방법을 설명합니다. LlamaIndex는 문서를 처리하여 Milvus와 같은 벡터 데이터베이스에 저장할 수 있는 방법을 제공합니다. LlamaIndex의 비동기 API와 Milvus Python 클라이언트 라이브러리를 활용하면 파이프라인의 처리량을 높여 대량의 데이터를 효율적으로 처리하고 색인을 생성할 수 있습니다.</p>
+<p>이 튜토리얼에서는 <a href="https://milvus.io/">Milvus와</a> <a href="https://www.llamaindex.ai/">LlamaIndex를</a> <a href="https://milvus.io/">함께</a> 사용하여 RAG용 비동기 문서 처리 파이프라인을 구축하는 방법을 보여줍니다. LlamaIndex는 문서를 처리하여 Milvus와 같은 벡터 데이터베이스에 저장할 수 있는 방법을 제공합니다. LlamaIndex의 비동기 API와 Milvus Python 클라이언트 라이브러리를 활용하면 파이프라인의 처리량을 높여 대량의 데이터를 효율적으로 처리하고 색인을 생성할 수 있습니다.</p>
 <p>이 튜토리얼에서는 먼저 LlamaIndex와 Milvus를 사용하여 RAG를 구축하는 데 비동기 메서드를 활용하는 방법을 개괄적으로 소개한 다음, 저수준 메서드의 사용법과 동기식 및 비동기식의 성능 비교를 다룰 것입니다.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">시작하기 전에<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -79,8 +79,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>다음 명령어를 사용하여 샘플 데이터를 다운로드할 수 있습니다:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">비동기 처리를 활용한 RAG 구축<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -112,12 +112,12 @@ DIM = <span class="hljs-number">768</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>대규모 데이터를 다루는 경우, <a href="https://milvus.io/docs/quickstart.md">Docker 또는 Kubernetes에서</a> 고성능 Milvus 서버를 설정할 수 있습니다. 이 설정에서는 <code translate="no">uri</code> 값으로 서버 URI(예:<code translate="no">http://localhost:19530</code>)를 사용하십시오.</li>
+<li>대규모 데이터를 다루는 경우, <a href="https://milvus.io/docs/quickstart.md">Docker 또는 Kubernetes에</a> 고성능 Milvus 서버를 설정할 수 있습니다. 이 설정에서는 <code translate="no">uri</code> 값으로 서버 URI(예:<code translate="no">http://localhost:19530</code>)를 사용하십시오.</li>
 <li>Milvus용 완전 관리형 클라우드 서비스인 <a href="https://zilliz.com/cloud">Zilliz Cloud를</a> 사용하려면, Zilliz Cloud의 <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">공개 엔드포인트(Public Endpoint) 및 API 키</a> 에 해당하는 <code translate="no">uri</code> 와 <code translate="no">token</code> 를 조정하십시오.</li>
 <li>복잡한 시스템(예: 네트워크 통신)의 경우, 비동기 처리는 동기화 방식에 비해 성능 향상을 가져올 수 있습니다. 따라서 Milvus-Lite는 사용 시나리오가 적합하지 않으므로 비동기 인터페이스를 사용하는 데 적합하지 않다고 판단합니다.</li>
 </ul>
 </div>
-<p>Milvus 컬렉션을 재구축할 때 재사용할 수 있는 초기화 함수를 정의합니다.</p>
+<p>Milvus 컬렉션을 재구축하는 데 재사용할 수 있는 초기화 함수를 정의합니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">init_vector_store</span>():
     <span class="hljs-keyword">return</span> MilvusVectorStore(
         uri=URI,
@@ -306,7 +306,7 @@ Sync add for 1000 took 62.91 seconds
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>검색을 실행하기 전에 벡터 스토어를 재초기화하고 일부 문서를 추가합니다.</p>
+    </button></h3><p>검색을 실행하기 전에 벡터 스토어를 재초기화하고 몇 개의 문서를 추가합니다.</p>
 <pre><code translate="no" class="language-python">vector_store = init_vector_store()
 node_list = produce_nodes(num_adding=<span class="hljs-number">1000</span>)
 inserted_ids = vector_store.add(node_list)
@@ -362,4 +362,4 @@ Async search for 1000 queries took 8.81 seconds
 Sync search for 100 queries took 30.80 seconds
 Sync search for 1000 queries took 308.80 seconds
 </code></pre>
-<p>결과에 따르면 동기식 검색 프로세스는 비동기식 검색보다 훨씬 느린 것으로 나타났습니다.</p>
+<p>결과에 따르면 동기식 검색 프로세스는 비동기식 검색보다 훨씬 더 느린 것으로 나타났습니다.</p>

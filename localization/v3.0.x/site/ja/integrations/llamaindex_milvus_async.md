@@ -1,9 +1,9 @@
 ---
 id: llamaindex_milvus_async.md
-title: LlamaIndex と Milvus Async API を使用した RAG の構築
+title: LlamaIndexとMilvus Async APIを使用してRAGを構築する
 related_key: LlamaIndex
 summary: >-
-  このチュートリアルでは、LlamaIndexとMilvusを組み合わせて、RAG向けの非同期ドキュメント処理パイプラインを構築する方法について解説します。LlamaIndexを使用すると、ドキュメントを処理し、MilvusのようなベクトルDBに格納することができます。
+  このチュートリアルでは、LlamaIndexとMilvusを組み合わせて、RAG向けの非同期ドキュメント処理パイプラインを構築する方法について解説します。LlamaIndexを利用することで、ドキュメントを処理し、MilvusのようなベクトルDBに格納することができます。
   LlamaIndexの非同期APIとMilvusのPythonクライアントライブラリを活用することで、パイプラインのスループットを向上させ、大量のデータを効率的に処理・インデックス化することができます。
 ---
 <h1 id="RAG-with-Milvus-and-LlamaIndex-Async-API" class="common-anchor-header">MilvusとLlamaIndexの非同期APIを活用したRAG<button data-href="#RAG-with-Milvus-and-LlamaIndex-Async-API" class="anchor-icon" translate="no">
@@ -27,8 +27,8 @@ summary: >-
 <a href="https://github.com/milvus-io/bootcamp/blob/master/integration/llamaindex/llamaindex_milvus_async.ipynb" target="_blank">
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
-<p>このチュートリアルでは、<a href="https://milvus.io/">MilvusとLlamaIndexを</a>組み合わせて、RAG向けの非同期ドキュメント処理パイプラインを構築する方法について解説します。LlamaIndexを使用することで、ドキュメントを処理し、MilvusのようなベクトルDBに格納することができます。 LlamaIndexの非同期APIとMilvusのPythonクライアントライブラリを活用することで、パイプラインのスループットを向上させ、大量のデータを効率的に処理・インデックス化できます。</p>
-<p>このチュートリアルでは、まず高レベルな観点から、非同期メソッドを使用して LlamaIndex と Milvus で RAG を構築する方法を紹介し、その後、低レベルなメソッドの使用方法と、同期処理および非同期処理のパフォーマンス比較について解説します。</p>
+<p>このチュートリアルでは、<a href="https://milvus.io/">MilvusとLlamaIndexを</a>組み合わせて、RAG向けの非同期ドキュメント処理パイプラインを構築する方法について解説します。LlamaIndexを利用することで、ドキュメントを処理し、Milvusのようなベクトルデータベースに格納することが可能です。 LlamaIndexの非同期APIとMilvusのPythonクライアントライブラリを活用することで、パイプラインのスループットを向上させ、大量のデータを効率的に処理・インデックス化できます。</p>
+<p>このチュートリアルでは、まず大まかな概要として、非同期メソッドを使用して LlamaIndex と Milvus で RAG を構築する方法を紹介し、その後、低レベルなメソッドの使用方法や、同期処理と非同期処理のパフォーマンス比較について解説します。</p>
 <h2 id="Before-you-begin" class="common-anchor-header">始める前に<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -77,8 +77,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>以下のコマンドでサンプルデータをダウンロードできます：</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">非同期処理を用いたRAGの構築<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -111,8 +111,8 @@ DIM = <span class="hljs-number">768</span>
 <div class="alert note">
 <ul>
 <li>大規模なデータがある場合は、<a href="https://milvus.io/docs/quickstart.md">Docker または Kubernetes</a> 上で高性能な Milvus サーバーをセットアップできます。この設定では、<code translate="no">uri</code> として、サーバー URI（例:<code translate="no">http://localhost:19530</code> ）を使用してください。</li>
-<li>Milvusのフルマネージドクラウドサービス<a href="https://zilliz.com/cloud">であるZilliz Cloud</a>を使用する場合は、Zilliz Cloudの<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">パブリックエンドポイントおよびAPIキー</a>に対応する<code translate="no">uri</code> と<code translate="no">token</code> を調整してください。</li>
-<li>複雑なシステム（ネットワーク通信など）の場合、同期処理に比べて非同期処理の方がパフォーマンスが向上することがあります。そのため、Milvus-Liteでは使用されるシナリオが適していないため、非同期インターフェースの使用には向いていないと考えています。</li>
+<li>Milvus向けのフルマネージドクラウドサービス<a href="https://zilliz.com/cloud">であるZilliz Cloud</a>を使用する場合は、Zilliz Cloudの<a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">パブリックエンドポイントおよびAPIキー</a>に対応する<code translate="no">uri</code> と<code translate="no">token</code> を調整してください。</li>
+<li>複雑なシステム（ネットワーク通信など）の場合、非同期処理は同期処理に比べてパフォーマンスの向上をもたらす可能性があります。そのため、Milvus-Liteでは使用されるシナリオが適していないため、非同期インターフェースの使用には向いていないと考えています。</li>
 </ul>
 </div>
 <p>Milvusコレクションを再構築するために再利用可能な初期化関数を定義します。</p>
@@ -146,7 +146,7 @@ documents = SimpleDirectoryReader(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Document ID: 41a6f99c-489f-49ff-9821-14e2561140eb
 </code></pre>
-<p>Hugging Faceの埋め込みモデルをローカルでインスタンス化します。ローカルモデルを使用することで、非同期データ挿入中にAPIのレート制限に達するリスクを回避できます。これは、並行して行われるAPIリクエストが急速に蓄積し、パブリックAPIの利用枠を使い果たしてしまう可能性があるためです。ただし、レート制限に余裕がある場合は、代わりにリモートモデルサービスを使用することも可能です。</p>
+<p>Hugging Faceの埋め込みモデルをローカルでインスタンス化します。ローカルモデルを使用することで、非同期データ挿入中にAPIのレート制限に達するリスクを回避できます。これは、同時並行的なAPIリクエストが急速に蓄積し、パブリックAPIの予算を使い果たしてしまう可能性があるためです。ただし、レート制限に余裕がある場合は、代わりにリモートモデルサービスを使用することも可能です。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.embeddings.huggingface <span class="hljs-keyword">import</span> HuggingFaceEmbedding
 
 

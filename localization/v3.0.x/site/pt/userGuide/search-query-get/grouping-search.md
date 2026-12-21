@@ -37,7 +37,7 @@ summary: >-
         ></path>
       </svg>
     </button></h2><p>Quando as entidades nos resultados da pesquisa partilham o mesmo valor num campo escalar, isso indica que são semelhantes num determinado atributo, o que pode afetar negativamente os resultados da pesquisa.</p>
-<p>Suponha que uma coleção armazene vários documentos (designados por <strong>docId</strong>). Para reter o máximo possível de informação semântica ao converter documentos em vetores, cada documento é dividido em parágrafos (ou <strong>blocos</strong>) mais pequenos e fáceis de gerir e armazenado como entidades separadas. Embora o documento seja dividido em secções mais pequenas, os utilizadores continuam frequentemente interessados em identificar quais os documentos mais relevantes para as suas necessidades.</p>
+<p>Suponha que uma coleção armazene vários documentos (designados por <strong>docId</strong>). Para reter o máximo possível de informação semântica ao converter documentos em vetores, cada documento é dividido em parágrafos (ou <strong>fragmentos</strong>) mais pequenos e fáceis de gerir e armazenado como entidades separadas. Embora o documento seja dividido em secções mais pequenas, os utilizadores continuam frequentemente interessados em identificar quais os documentos mais relevantes para as suas necessidades.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ann-search.png" alt="Ann Search" class="doc-image" id="ann-search" /> 
@@ -54,13 +54,13 @@ summary: >-
 <p>Para melhorar a diversidade dos resultados da pesquisa, pode adicionar o parâmetro « <code translate="no">group_by_field</code> » na solicitação de pesquisa para ativar a Pesquisa por Agrupamento. Conforme mostrado no diagrama, pode definir « <code translate="no">group_by_field</code> » como « <code translate="no">docId</code> ». Ao receber esta solicitação, o Milvus irá:</p>
 <ul>
 <li><p>Efetuar uma pesquisa ANN com base no vetor de consulta fornecido para encontrar todas as entidades mais semelhantes à consulta.</p></li>
-<li><p>Agrupar os resultados da pesquisa de acordo com o parâmetro « <code translate="no">group_by_field</code> » especificado, como « <code translate="no">docId</code> ».</p></li>
-<li><p>Retornará os principais resultados para cada grupo, conforme definido pelo parâmetro « <code translate="no">limit</code> », com a entidade mais semelhante de cada grupo.</p></li>
+<li><p>Agrupar os resultados da pesquisa de acordo com o parâmetro « <code translate="no">group_by_field</code> » especificado, como, por exemplo, « <code translate="no">docId</code> ».</p></li>
+<li><p>Devolverá os principais resultados para cada grupo, conforme definido pelo parâmetro « <code translate="no">limit</code> », com a entidade mais semelhante de cada grupo.</p></li>
 </ul>
 <div class="alert note">
-<p>Por predefinição, a Pesquisa por Agrupamento devolve apenas uma entidade por grupo. Se pretender aumentar o número de resultados a devolver por grupo, pode controlar isso através dos parâmetros « <code translate="no">group_size</code> » e « <code translate="no">strict_group_size</code> ».</p>
+<p>Por predefinição, a Pesquisa Agrupada devolve apenas uma entidade por grupo. Se pretender aumentar o número de resultados a devolver por grupo, pode controlar isso através dos parâmetros « <code translate="no">group_size</code> » e « <code translate="no">strict_group_size</code> ».</p>
 </div>
-<h2 id="Perform-Grouping-Search" class="common-anchor-header">Efetuar uma Pesquisa Agrupada<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
+<h2 id="Perform-Grouping-Search" class="common-anchor-header">Efetuar uma Pesquisa de Agrupamento<button data-href="#Perform-Grouping-Search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -165,8 +165,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())
@@ -409,8 +409,8 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

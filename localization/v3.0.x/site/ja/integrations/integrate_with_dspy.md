@@ -1,9 +1,9 @@
 ---
 id: integrate_with_dspy.md
-summary: このガイドでは、DSPyのレトリーバーモジュールの1つであるMilvusRMを使用して、RAGプログラムを最適化する方法を説明します。
-title: MilvusとDSPyの連携
+summary: このガイドでは、DSPyのリトリーバーモジュールの一つであるMilvusRMを使用して、RAGプログラムを最適化する方法について説明します。
+title: MilvusとDSPyを連携させる
 ---
-<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">MilvusとDSPyの連携<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
+<h1 id="Integrate-Milvus-with-DSPy" class="common-anchor-header">MilvusとDSPyを連携させる<button data-href="#Integrate-Milvus-with-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -35,8 +35,8 @@ title: MilvusとDSPyの連携
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPyはスタンフォードNLPグループによって発表された、言語モデル内のプロンプトとウェイトを最適化するための画期的なプログラムフレームワークです。DSPyは、手作業での作成と微調整に依存する従来のプロンプトエンジニアリング技術とは異なり、学習ベースのアプローチを採用しています。DSPyは、クエリと回答の例を同化することで、特定のタスクに合わせて最適化されたプロンプトを動的に生成します。この革新的な手法により、パイプライン全体のシームレスな再組み立てが可能になり、手作業による継続的なプロンプトの調整が不要になります。DSPyのPythonicシンタックスは、様々な合成可能で宣言的なモジュールを提供し、LLMのインストラクションを簡素化します。</p>
-<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">DSPyを使用するメリット<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
+    </button></h2><p>スタンフォード大学NLPグループによって導入されたDSPyは、言語モデル内のプロンプトと重みを最適化するために設計された画期的なプログラムフレームワークであり、特に大規模言語モデル（LLM）がパイプラインの複数の段階に統合されるシナリオにおいて大きな価値を発揮します。 手作業による作成や微調整に依存する従来のプロンプトエンジニアリング手法とは異なり、DSPyは学習ベースのアプローチを採用しています。DSPyは質問と回答の例を学習することで、特定のタスクに合わせて最適化されたプロンプトを動的に生成します。この革新的な手法により、パイプライン全体のシームレスな再構築が可能となり、手作業によるプロンプトの継続的な調整が不要になります。 DSPyのPython風構文は、さまざまな組み合わせ可能な宣言型モジュールを提供し、LLMへの指示を簡素化します。</p>
+<h2 id="Benefits-of-using-DSPy" class="common-anchor-header">DSPy利用のメリット<button data-href="#Benefits-of-using-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -52,9 +52,9 @@ title: MilvusとDSPyの連携
         ></path>
       </svg>
     </button></h2><ul>
-<li>プログラミングアプローチ：DSPyは、LLMにプロンプトを出すだけでなく、パイプラインをテキスト変換グラフとして抽象化することで、LMパイプライン開発のための体系的なプログラミングアプローチを提供します。DSPyの宣言型モジュールは、従来のプロンプトテンプレートによる試行錯誤的な手法に代わって、構造化された設計と最適化を可能にします。</li>
-<li>パフォーマンスの向上：DSPyは、既存の手法と比較して大幅な性能向上を示しています。ケーススタディを通じて、標準的なプロンプトや専門家が作成したデモを凌駕し、より小さなLMモデルにコンパイルした場合でも、その汎用性と有効性を示しています。</li>
-<li>モジュール化された抽象化DSPyは、分解、微調整、モデル選択など、LMパイプライン開発の複雑な側面を効果的に抽象化します。DSPyを使用すると、簡潔なプログラムをGPT-4、Llama2-13b、T5-baseなどのさまざまなモデルの命令にシームレスに変換できるため、開発が効率化され、性能が向上します。</li>
+<li>プログラミングアプローチ：DSPyは、単にLLMにプロンプトを与えるのではなく、パイプラインをテキスト変換グラフとして抽象化することで、LMパイプライン開発のための体系的なプログラミングアプローチを提供します。その宣言型モジュールにより、構造化された設計と最適化が可能となり、従来のプロンプトテンプレートにおける試行錯誤の手法を置き換えます。</li>
+<li>パフォーマンスの向上：DSPyは、既存の手法に比べて大幅なパフォーマンス向上を実現しています。ケーススタディを通じて、標準的なプロンプティングや専門家が作成したデモンストレーションを上回る性能を示しており、より小規模なLLMモデルにコンパイルされた場合でも、その汎用性と有効性を証明しています。</li>
+<li>モジュール化された抽象化：DSPyは、分解、微調整、モデル選択など、LMパイプライン開発の複雑な側面を効果的に抽象化します。DSPyを使用すれば、簡潔なプログラムをGPT-4、Llama2-13b、T5-baseなどのさまざまなモデル向けの指示にシームレスに変換でき、開発を効率化し、パフォーマンスを向上させます。</li>
 </ul>
 <h2 id="Modules" class="common-anchor-header">モジュール<button data-href="#Modules" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -71,13 +71,17 @@ title: MilvusとDSPyの連携
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>LLMパイプラインを構築するために貢献するコンポーネントは数多くあります。ここでは、DSPyがどのように動作するかを高レベルで理解するために、いくつかの主要なコンポーネントについて説明します。</p>
-<p>
+    </button></h2><p>LLMパイプラインの構築には、数多くのコンポーネントが関わっています。ここでは、DSPyの動作を大まかに理解していただくために、いくつかの主要なコンポーネントについて説明します。</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" />
-   </span> <span class="img-wrapper"> <span>DSPyモジュール</span> </span></p>
-<p>シグネチャ：DSPyのシグネチャは宣言的な仕様として機能し、モジュールの入出力動作の概要を示し、タスク実行における言語モデルの指針となる。 モジュール：DSPyのモジュールは、言語モデル（LM）を活用したプログラムの基本コンポーネントとして機能します。連鎖思考やReActのような様々なプロンプト技術を抽象化し、あらゆるDSPyシグネチャを扱うことができます。学習可能なパラメータと、入力を処理して出力を生成する機能を持つこれらのモジュールは、PyTorchのNNモジュールからヒントを得つつ、LMアプリケーション向けに調整された、より大きなプログラムを形成するために組み合わせることができます。 オプティマイザ：DSPyのオプティマイザは、プロンプトやLLMの重みなど、DSPyプログラムのパラメータを微調整し、精度などの指定されたメトリクスを最大化することで、プログラムの効率を高めます。</p>
-<h2 id="Why-Milvus-in-DSPy" class="common-anchor-header">DSPyでmilvusを使う理由<button data-href="#Why-Milvus-in-DSPy" class="anchor-icon" translate="no">
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/dspy-01.png" alt="DSPy Modules" class="doc-image" id="dspy-modules" /> 
+   <span>DSPy モジュール</span>
+  
+ </span></p>
+<p>シグネチャ：DSPyにおけるシグネチャは宣言型仕様として機能し、モジュールの入出力挙動を定義することで、タスク実行において言語モデルを誘導します。
+モジュール：DSPyのモジュールは、言語モデル（LM）を活用するプログラムの基礎となるコンポーネントです。 これらは、Chain of ThoughtやReActといった様々なプロンプティング手法を抽象化し、あらゆるDSPyシグネチャに対応可能です。学習可能なパラメータを備え、入力の処理と出力の生成が可能なこれらのモジュールは、PyTorchのNNモジュールを参考にしつつ、LMアプリケーション向けに最適化されており、組み合わせてより大規模なプログラムを形成できます。
+オプティマイザー：DSPyのオプティマイザーは、プロンプトやLLMの重みといったDSPyプログラムのパラメータを微調整し、精度などの指定された指標を最大化することで、プログラムの効率を向上させます。</p>
+<h2 id="Why-Milvus-in-DSPy" class="common-anchor-header">DSPyでMilvusを採用する理由<button data-href="#Why-Milvus-in-DSPy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +96,7 @@ title: MilvusとDSPyの連携
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPyは、RAGアプリケーションを強化する強力なプログラミングフレームワークです。このようなアプリケーションでは、回答の質を高めるために有用な情報を取得する必要があり、ベクトルデータベースが必要となります。Milvusは、パフォーマンスとスケーラビリティを向上させるオープンソースのベクトルデータベースとして知られています。DSPyのretrieverモジュールであるMilvusRMを使えば、Milvusの統合はシームレスになります。開発者は、Milvusの強力なベクトル検索機能を活用しながら、DSPyを使用してRAGプログラムを簡単に定義し、最適化できるようになりました。この連携により、DSPyのプログラミング機能とMilvusの検索機能を組み合わせることで、RAGアプリケーションはより効率的でスケーラブルになります。</p>
+    </button></h2><p>DSPyは、RAGアプリケーションを強化する強力なプログラミングフレームワークです。このようなアプリケーションでは、回答の質を高めるために有用な情報を取得する必要があり、そのためにはベクトルデータベースが不可欠です。Milvusは、パフォーマンスとスケーラビリティを向上させることで知られるオープンソースのベクトルデータベースです。DSPyのリトリーバーモジュールであるMilvusRMにより、Milvusとの統合がシームレスに行えます。 これにより、開発者はMilvusの強力なベクトル検索機能を活用し、DSPyを使用してRAGプログラムを容易に定義・最適化できるようになりました。この連携により、DSPyのプログラミング機能とMilvusの検索機能が組み合わさり、RAGアプリケーションの効率性とスケーラビリティが向上します。</p>
 <h2 id="Examples" class="common-anchor-header">例<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -108,7 +112,7 @@ title: MilvusとDSPyの連携
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>それでは、RAGアプリケーションを最適化するためにDSPyでMilvusを活用する方法を簡単な例で説明します。</p>
+    </button></h2><p>ここでは、DSPyでMilvusを活用してRAGアプリケーションを最適化する方法について、簡単な例を交えて解説します。</p>
 <h3 id="Prerequisites" class="common-anchor-header">前提条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -124,13 +128,14 @@ title: MilvusとDSPyの連携
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>RAGアプリをビルドする前に、DSPyとPyMilvusをインストールしてください。</p>
+    </button></h3><p>RAGアプリを構築する前に、DSPyとPyMilvusをインストールしてください。</p>
 <pre><code translate="no" class="language-python">$ pip install <span class="hljs-string">&quot;dspy-ai[milvus]&quot;</span>
 $ pip install -U pymilvus
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-Google Colabを使用している場合、インストールしたばかりの依存関係を有効にするために、**ランタイムを再起動**する必要があるかもしれません（画面上部の "Runtime "メニューをクリックし、ドロップダウンメニューから "Restart session "を選択してください）。</div>
-<h3 id="Loading-the-dataset" class="common-anchor-header">データセットのロード<button data-href="#Loading-the-dataset" class="anchor-icon" translate="no">
+Google Colab を使用している場合、インストールしたばかりの依存関係を有効にするには、**ランタイムを再起動**する必要がある場合があります（画面上部の「Runtime」メニューをクリックし、ドロップダウンメニューから「Restart session」を選択してください）。
+</div>
+<h3 id="Loading-the-dataset" class="common-anchor-header">データセットの読み込み<button data-href="#Loading-the-dataset" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -145,7 +150,7 @@ Google Colabを使用している場合、インストールしたばかりの�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>この例では複雑な質問と答えのペアのコレクションであるHotPotQAをトレーニングデータセットとして使用します。HotPotQAクラスを通して読み込むことができます。</p>
+    </button></h3><p>この例では、複雑な質問・回答ペアのコレクションであるHotPotQAをトレーニングデータセットとして使用します。これらはHotPotQAクラスを通じて読み込むことができます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.datasets <span class="hljs-keyword">import</span> HotPotQA
 
 <span class="hljs-comment"># Load the dataset.</span>
@@ -157,7 +162,7 @@ dataset = HotPotQA(
 trainset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.train]
 devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> dataset.dev]
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">Milvusベクトルデータベースにデータを取り込む<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
+<h3 id="Ingest-data-into-the-Milvus-vector-database" class="common-anchor-header">Milvusベクトルデータベースへのデータ取り込み<button data-href="#Ingest-data-into-the-Milvus-vector-database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -172,7 +177,7 @@ devset = [x.with_inputs(<span class="hljs-string">&quot;question&quot;</span>) <
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ベクトル検索のためにコンテキスト情報をmilvusコレクションに取り込む。このコレクションには<code translate="no">embedding</code> フィールドと<code translate="no">text</code> フィールドが必要です。この場合、デフォルトのクエリ埋め込み関数としてOpenAIの<code translate="no">text-embedding-3-small</code> モデルを使用する。</p>
+    </button></h3><p>ベクトル検索のために、コンテキスト情報をMilvusコレクションに取り込みます。このコレクションには、<code translate="no">embedding</code> フィールドと<code translate="no">text</code> フィールドが必要です。この例では、OpenAIの<code translate="no">text-embedding-3-small</code> モデルをデフォルトのクエリ埋め込み関数として使用します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> requests
 <span class="hljs-keyword">import</span> os
 
@@ -180,7 +185,7 @@ os.environ[<span class="hljs-string">&quot;OPENAI_API_KEY&quot;</span>] = <span 
 MILVUS_URI = <span class="hljs-string">&quot;example.db&quot;</span>
 MILVUS_TOKEN = <span class="hljs-string">&quot;&quot;</span>
 
-<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType, Collection
+<span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient, DataType
 <span class="hljs-keyword">from</span> dspy.retrieve.milvus_rm <span class="hljs-keyword">import</span> openai_embedding_function
 
 client = MilvusClient(uri=MILVUS_URI, token=MILVUS_TOKEN)
@@ -215,7 +220,7 @@ text = requests.get(
         ],
     )
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Define-MilvusRM" class="common-anchor-header">MilvusRMの定義<button data-href="#Define-MilvusRM" class="anchor-icon" translate="no">
+<h3 id="Define-MilvusRM" class="common-anchor-header">MilvusRMを定義します。<button data-href="#Define-MilvusRM" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -230,7 +235,7 @@ text = requests.get(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>次にMilvusRMを定義します。</p>
+    </button></h3><p>次に、MilvusRMを定義する必要があります。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.retrieve.milvus_rm <span class="hljs-keyword">import</span> MilvusRM
 <span class="hljs-keyword">import</span> dspy
 
@@ -258,7 +263,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>データをロードしたので、パイプラインのサブタスクのシグネチャを定義する。単純な入力<code translate="no">question</code> と出力<code translate="no">answer</code> を識別することができますが、RAGパイプラインを構築しているため、Milvusからコンテキスト情報を取得します。そこで、シグネチャを<code translate="no">context, question --&gt; answer</code> と定義します。</p>
+    </button></h3><p>データの読み込みが完了したので、パイプラインのサブタスク用のシグネチャの定義を始めましょう。単純な入力<code translate="no">question</code> と出力<code translate="no">answer</code> を特定することは可能ですが、RAGパイプラインを構築しているため、Milvusからコンテキスト情報を取得します。そこで、シグネチャを<code translate="no">context, question --&gt; answer</code> として定義しましょう。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">GenerateAnswer</span>(dspy.Signature):
     <span class="hljs-string">&quot;&quot;&quot;Answer questions with short factoid answers.&quot;&quot;&quot;</span>
 
@@ -266,7 +271,7 @@ dspy.settings.configure(lm=turbo)
     question = dspy.InputField()
     answer = dspy.OutputField(desc=<span class="hljs-string">&quot;often between 1 and 5 words&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">context</code> 、<code translate="no">answer</code> のフィールドには、モデルが何を受け取り、何を生成すべきかの明確なガイドラインを定義するための短い説明を記述する。</p>
+<p><code translate="no">context</code> および<code translate="no">answer</code> フィールドには、モデルが受け取る内容や生成すべき内容について、より明確なガイドラインを示すために、簡単な説明を追加します。</p>
 <h3 id="Building-the-pipeline" class="common-anchor-header">パイプラインの構築<button data-href="#Building-the-pipeline" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -282,7 +287,7 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>では、RAGパイプラインを定義しよう。</p>
+    </button></h3><p>それでは、RAGパイプラインを定義しましょう。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">RAG</span>(dspy.Module):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, rm</span>):
         <span class="hljs-built_in">super</span>().__init__()
@@ -315,13 +320,13 @@ dspy.settings.configure(lm=turbo)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>さて、RAGパイプラインを構築しました。試しに結果を出してみましょう。</p>
+    </button></h3><p>これでRAGパイプラインの構築が完了しました。実際に試して結果を確認してみましょう。</p>
 <pre><code translate="no" class="language-python">rag = RAG(retriever_model)
 <span class="hljs-built_in">print</span>(rag(<span class="hljs-string">&quot;who write At My Window&quot;</span>).answer)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Townes Van Zandt
 </code></pre>
-<p>データセットの定量的な結果を評価することができます。</p>
+<p>データセットを用いて定量的な結果を評価することができます。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.evaluate.evaluate <span class="hljs-keyword">import</span> Evaluate
 <span class="hljs-keyword">from</span> dspy.datasets <span class="hljs-keyword">import</span> HotPotQA
 
@@ -348,11 +353,11 @@ score = evaluate_on_hotpotqa(rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>このプログラムを定義したら、次はコンパイルだ。このプロセスでは、パフォーマンスを向上させるために、各モジュール内のパラメータを更新する。コンパイルのプロセスは3つの重要な要素に依存する：</p>
+    </button></h3><p>このプログラムを定義した後の次のステップは、コンパイルです。このプロセスでは、パフォーマンスを向上させるために各モジュール内のパラメータが更新されます。コンパイルプロセスは、以下の3つの重要な要素に依存します：</p>
 <ul>
-<li>トレーニングセット：トレーニングセット：トレーニングデータセットから20の質問と回答の例をこのデモに利用する。</li>
-<li>検証メトリック：単純な<code translate="no">validate_context_and_answer</code> メトリックを確立します。このメトリックは、予測された答えの正確さを検証し、検索されたコンテキストに答えが含まれていることを確認します。</li>
-<li>特定のオプティマイザー（テレプロンプター）：DSPyのコンパイラには、プログラムを効果的に最適化するために設計された複数のテレプロンプターが組み込まれています。</li>
+<li>トレーニングセット：このデモでは、トレーニングデータセットに含まれる20件の質問・回答例を使用します。</li>
+<li>検証指標：単純な「<code translate="no">validate_context_and_answer</code> 」指標を設定します。この指標は、予測された回答の正確性を検証し、検索された文脈にその回答が含まれていることを確認します。</li>
+<li>特定のオプティマイザー（テレプロンプター）：DSPyのコンパイラには、プログラムを効果的に最適化するように設計された複数のテレプロンプターが組み込まれています。</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> dspy.teleprompt <span class="hljs-keyword">import</span> BootstrapFewShot
 
@@ -377,7 +382,7 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
 <span class="hljs-built_in">print</span>(score)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;compile_rag:&quot;</span>, score)
 <button class="copy-code-btn"></button></code></pre>
-<p>Ragasスコアは以前の値50.0から52.0に上昇し、回答の質が向上していることを示しています。</p>
+<p>Ragasスコアは、以前の50.0から52.0へと上昇しており、回答の質が向上したことを示しています。</p>
 <h2 id="Summary" class="common-anchor-header">まとめ<button data-href="#Summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -393,4 +398,4 @@ score = evaluate_on_hotpotqa(compiled_rag, metric=metric)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>DSPyは、モデル・プロンプトとウェイトのアルゴリズム的かつ自動的な最適化を容易にするプログラマブルなインターフェースを通じて、言語モデル・インタラクションの飛躍的な進歩を示しています。RAGの実装にDSPyを活用することで、様々な言語モデルやデータセットへの適応が容易になり、面倒な手作業の必要性が大幅に減少します。</p>
+    </button></h2><p>DSPyは、モデルのプロンプトや重みのアルゴリズム的かつ自動化された最適化を可能にするプログラム可能なインターフェースを通じて、言語モデルとの対話において飛躍的な進歩をもたらします。RAGの実装にDSPyを活用することで、さまざまな言語モデルやデータセットへの適応が容易になり、面倒な手作業による介入の必要性が大幅に削減されます。</p>

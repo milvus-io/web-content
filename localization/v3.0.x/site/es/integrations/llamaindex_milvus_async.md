@@ -32,7 +32,7 @@ summary: >-
 <img translate="no" src="https://img.shields.io/badge/View%20on%20GitHub-555555?style=flat&logo=github&logoColor=white" alt="GitHub Repository"/>
 </a></p>
 <p>Este tutorial muestra cómo utilizar <a href="https://www.llamaindex.ai/">LlamaIndex</a> con <a href="https://milvus.io/">Milvus</a> para crear un flujo de trabajo asíncrono de procesamiento de documentos para RAG. LlamaIndex permite procesar documentos y almacenarlos en una base de datos vectorial como Milvus. Al aprovechar la API asíncrona de LlamaIndex y la biblioteca cliente de Python de Milvus, podemos aumentar el rendimiento del proceso para procesar e indexar de forma eficiente grandes volúmenes de datos.</p>
-<p>En este tutorial, primero presentaremos a grandes rasgos el uso de métodos asíncronos para crear un RAG con LlamaIndex y Milvus; a continuación, explicaremos el uso de métodos de bajo nivel y compararemos el rendimiento de los métodos síncronos y asíncronos.</p>
+<p>En este tutorial, primero presentaremos a grandes rasgos el uso de métodos asíncronos para crear un RAG con LlamaIndex y Milvus y, a continuación, explicaremos el uso de métodos de bajo nivel y la comparación de rendimiento entre los métodos síncronos y asíncronos.</p>
 <h2 id="Before-you-begin" class="common-anchor-header">Antes de empezar<button data-href="#Before-you-begin" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -81,8 +81,8 @@ nest_asyncio.apply()
       </svg>
     </button></h3><p>Puedes descargar datos de ejemplo con los siguientes comandos:</p>
 <pre><code translate="no" class="language-bash">$ <span class="hljs-built_in">mkdir</span> -p <span class="hljs-string">&#x27;data/&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
-$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/paul_graham/paul_graham_essay.txt&#x27;</span> -O <span class="hljs-string">&#x27;data/paul_graham_essay.txt&#x27;</span>
+$ wget <span class="hljs-string">&#x27;https://raw.githubusercontent.com/run-llama/llama_index/main/docs/examples/data/10k/uber_2021.pdf&#x27;</span> -O <span class="hljs-string">&#x27;data/uber_2021.pdf&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Build-RAG-with-Asynchronous-Processing" class="common-anchor-header">Crear un RAG con procesamiento asíncrono<button data-href="#Build-RAG-with-Asynchronous-Processing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -116,7 +116,7 @@ DIM = <span class="hljs-number">768</span>
 <ul>
 <li>Si dispones de una gran cantidad de datos, puedes configurar un servidor Milvus de alto rendimiento en <a href="https://milvus.io/docs/quickstart.md">Docker o Kubernetes</a>. En esta configuración, utiliza la URI del servidor, por ejemplo,<code translate="no">http://localhost:19530</code>, como tu <code translate="no">uri</code>.</li>
 <li>Si desea utilizar <a href="https://zilliz.com/cloud">Zilliz Cloud</a>, el servicio en la nube totalmente gestionado para Milvus, ajuste los valores de <code translate="no">uri</code> y <code translate="no">token</code>, que se corresponden con el <a href="https://docs.zilliz.com/docs/on-zilliz-cloud-console#free-cluster-details">punto de acceso público y la clave API</a> de Zilliz Cloud.</li>
-<li>En el caso de sistemas complejos (como la comunicación en red), el procesamiento asíncrono puede aportar una mejora del rendimiento en comparación con la sincronización. Por ello, consideramos que Milvus-Lite no es adecuado para utilizar interfaces asíncronas, ya que los escenarios en los que se utiliza no son los adecuados.</li>
+<li>En el caso de sistemas complejos (como la comunicación en red), el procesamiento asíncrono puede aportar una mejora del rendimiento en comparación con la sincronización. Por ello, consideramos que Milvus-Lite no es adecuado para el uso de interfaces asíncronas, ya que los escenarios en los que se utiliza no son los adecuados.</li>
 </ul>
 </div>
 <p>Define una función de inicialización que podamos volver a utilizar para reconstruir la colección de Milvus.</p>
@@ -138,7 +138,7 @@ vector_store = init_vector_store()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:04:39,414 [DEBUG][_create_connection]: Created new connection using: faa8be8753f74288bffc7e6d38942f8a (async_milvus_client.py:600)
 </code></pre>
-<p>Utiliza SimpleDirectoryReader para envolver un objeto de documento de LlamaIndex a partir del archivo <code translate="no">paul_graham_essay.txt</code>.</p>
+<p>Utiliza SimpleDirectoryReader para envolver un objeto de documento de LlamaIndex procedente del archivo <code translate="no">paul_graham_essay.txt</code>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> SimpleDirectoryReader
 
 <span class="hljs-comment"># load documents</span>
@@ -150,14 +150,14 @@ documents = SimpleDirectoryReader(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">Document ID: 41a6f99c-489f-49ff-9821-14e2561140eb
 </code></pre>
-<p>Instancia un modelo de incrustación de Hugging Face localmente. El uso de un modelo local evita el riesgo de alcanzar los límites de tasa de la API durante la inserción asíncrona de datos, ya que las solicitudes simultáneas a la API pueden acumularse rápidamente y agotar tu presupuesto en la API pública. Sin embargo, si dispones de un límite de tasa elevado, puedes optar por utilizar un servicio de modelos remoto en su lugar.</p>
+<p>Instancia un modelo de incrustación de Hugging Face localmente. El uso de un modelo local evita el riesgo de alcanzar los límites de tasa de la API durante la inserción asíncrona de datos, ya que las solicitudes simultáneas a la API pueden acumularse rápidamente y agotar tu presupuesto en la API pública. No obstante, si dispones de un límite de tasa elevado, puedes optar por utilizar un servicio de modelos remoto en su lugar.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> llama_index.embeddings.huggingface <span class="hljs-keyword">import</span> HuggingFaceEmbedding
 
 
 embed_model = HuggingFaceEmbedding(model_name=<span class="hljs-string">&quot;BAAI/bge-base-en-v1.5&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Crea un índice e inserta el documento.</p>
-<p>Configuramos <code translate="no">use_async</code> en <code translate="no">True</code> para habilitar el modo de inserción asíncrona.</p>
+<p>Configuramos <code translate="no">use_async</code> como <code translate="no">True</code> para habilitar el modo de inserción asíncrona.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Create an index over the documents</span>
 <span class="hljs-keyword">from</span> llama_index.core <span class="hljs-keyword">import</span> VectorStoreIndex, StorageContext
 
@@ -213,7 +213,7 @@ response = <span class="hljs-keyword">await</span> query_engine.aquery(<span cla
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Reinicializar el almacén de vectores.</p>
+    </button></h3><p>Reinicializa el almacén de vectores.</p>
 <pre><code translate="no" class="language-python">vector_store = init_vector_store()
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:38,727 [DEBUG][_create_connection]: Created new connection using: 5e0d130f3b644555ad7ea6b8df5f1fc2 (async_milvus_client.py:600)
@@ -275,7 +275,7 @@ Async add for 1000 took 3.22 seconds
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no">2025-01-24 20:07:45,554 [DEBUG][_create_connection]: Created new connection using: b14dde8d6d24489bba26a907593f692d (async_milvus_client.py:600)
 </code></pre>
-<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Comparar con la adición sincrónica</h4><p>Definamos una función de adición sincrónica. A continuación, midamos el tiempo de ejecución en las mismas condiciones.</p>
+<h4 id="Compare-with-synchronous-add" class="common-anchor-header">Comparar con la adición sincrónica.</h4><p>Definamos una función de adición sincrónica. A continuación, midamos el tiempo de ejecución en las mismas condiciones.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">sync_add</span>(<span class="hljs-params">num_adding</span>):
     node_list = produce_nodes(num_adding)
     start_time = time.time()
@@ -331,7 +331,7 @@ inserted_ids = vector_store.add(node_list)
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-python">query_counts = [<span class="hljs-number">10</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1000</span>]
 <button class="copy-code-btn"></button></code></pre>
-<p>Realice una búsqueda asíncrona en el almacén de Milvus.</p>
+<p>Realiza una búsqueda asíncrona en el almacén de Milvus.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">for</span> count <span class="hljs-keyword">in</span> query_counts:
 
     <span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">measure_async_search</span>():

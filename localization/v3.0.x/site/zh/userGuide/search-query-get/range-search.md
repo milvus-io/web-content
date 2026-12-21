@@ -34,7 +34,7 @@ summary: 范围搜索通过将返回实体的距离或评分限制在特定范�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在执行范围搜索请求时，Milvus 会以 ANN 搜索结果中与查询向量最相似的向量为中心，以搜索请求中指定的<strong>半径</strong>作为外圈半径，以<strong>range_filter</strong>作为内圈半径，从而绘制两个同心圆。 所有相似度得分落在由这两个同心圆形成的环形区域内的向量都将被返回。在此<strong>，range_filter</strong>可设置为<strong>0</strong>，表示将返回所有在指定相似度得分（半径）范围内的实体。</p>
+    </button></h2><p>在执行范围搜索请求时，Milvus 会以 ANN 搜索结果中与查询向量最相似的向量为中心，将搜索请求中指定的<strong>半径</strong>作为外圈半径，将<strong>range_filter</strong>作为内圈半径，从而绘制两个同心圆。 所有相似度得分落在由这两个同心圆形成的环形区域内的向量都将被返回。在此<strong>，range_filter</strong>可设置为<strong>0</strong>，表示将返回所有在指定相似度得分（半径）范围内的实体。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/range-search.png" alt="Range Search" class="doc-image" id="range-search" /> 
@@ -45,7 +45,7 @@ summary: 范围搜索通过将返回实体的距离或评分限制在特定范�
 <ul>
 <li><p>使用指定的度量类型（<strong>COSINE</strong>）查找与查询向量最相似的所有向量Embeddings。</p></li>
 <li><p>筛选出与查询向量<strong>距离</strong>或<strong>相似度分数</strong>落在<strong>radius</strong>和<strong>range_filter</strong>参数指定范围内的向量嵌入。</p></li>
-<li><p>从过滤后的结果中返回<strong>排名前 K 的</strong>实体。</p></li>
+<li><p>从筛选后的结果中返回<strong>排名前 K 的</strong>实体。</p></li>
 </ul>
 <p><strong>radius</strong>和<strong>range_filter</strong>的设置方式因搜索的度量类型而异。下表列出了不同度量类型下设置这两个参数的要求。</p>
 <table>
@@ -71,7 +71,7 @@ summary: 范围搜索通过将返回实体的距离或评分限制在特定范�
    </tr>
    <tr>
      <td><p><code translate="no">JACCARD</code></p></td>
-     <td><p>贾卡德距离越小，相似度越高。</p></td>
+     <td><p>Jaccard 距离越小，相似度越高。</p></td>
      <td><p>若要忽略最相似的向量Embeddings，请确保</p><p><code translate="no">range_filter</code> &lt;= 距离 &lt;<code translate="no">radius</code></p></td>
    </tr>
    <tr>
@@ -96,7 +96,7 @@ summary: 范围搜索通过将返回实体的距离或评分限制在特定范�
         ></path>
       </svg>
     </button></h2><p>本节演示如何进行范围搜索。以下代码片段中的搜索请求未指定度量类型，这表示将应用默认度量类型<strong>COSINE</strong>。在此情况下，请确保<strong>半径值</strong>小于<strong>range_filter</strong>值。</p>
-<p>在以下代码片段中，将 `<code translate="no">radius</code> ` 设置为 `<code translate="no">0.4</code> `，并将 `<code translate="no">range_filter</code> ` 设置为 `<code translate="no">0.6</code> `，这样 Milvus 就会返回所有与查询向量的距离或得分落在<strong>0.4</strong>到<strong>0.6</strong> 之间的实体。</p>
+<p>在以下代码片段中，将<code translate="no">radius</code> 设置为<code translate="no">0.4</code> ，并将<code translate="no">range_filter</code> 设置为<code translate="no">0.6</code> ，这样 Milvus 就会返回所有与查询向量的距离或得分落在<strong>0.4</strong>到<strong>0.6</strong> 之间的实体。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -178,9 +178,9 @@ List&lt;List&lt;SearchResp.SearchResult&gt;&gt; searchResults = searchResp.getSe
     <span class="hljs-string">&quot;context&quot;</span>
     <span class="hljs-string">&quot;fmt&quot;</span>
 
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/index&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/entity&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v2/milvusclient&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
 ctx, cancel := context.WithCancel(context.Background())

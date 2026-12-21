@@ -2,12 +2,12 @@
 id: with-iterators.md
 title: مكرر البحث
 summary: >-
-  يضع «البحث باستخدام الشبكات العصبية» حدًا أقصى لعدد الكيانات التي يمكن
-  استرجاعها في استعلام واحد، وقد لا يلبي مجرد استخدام «البحث باستخدام الشبكات
-  العصبية» الأساسي متطلبات الاسترجاع على نطاق واسع. بالنسبة لطلبات البحث
-  باستخدام شبكة ANN التي يتجاوز فيها عدد topK 16,384، يُنصح بالنظر في استخدام
-  SearchIterator. سيقدم هذا القسم شرحًا لكيفية استخدام SearchIterator
-  والاعتبارات ذات الصلة.
+  يضع «البحث باستخدام الشبكات العصبية الاصطناعية» حدًا أقصى لعدد الكيانات التي
+  يمكن استرجاعها في استعلام واحد، وقد لا يلبي استخدام «البحث باستخدام الشبكات
+  العصبية الاصطناعية» الأساسي وحده متطلبات عمليات الاسترجاع واسعة النطاق.
+  بالنسبة لطلبات البحث باستخدام الشبكة العصبية الاصطناعية (ANN Search) التي
+  يتجاوز فيها عدد topK 16,384، يُنصح بالنظر في استخدام SearchIterator. سيقدم هذا
+  القسم شرحًا لكيفية استخدام SearchIterator والاعتبارات ذات الصلة.
 ---
 <h1 id="Search-Iterator" class="common-anchor-header">مكرر البحث<button data-href="#Search-Iterator" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -24,7 +24,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يضع بحث الشبكة العصبية الاصطناعية (ANN Search) حدًا أقصى لعدد الكيانات التي يمكن استرجاعها في استعلام واحد، وقد لا يلبي استخدام بحث الشبكة العصبية الاصطناعية الأساسي متطلبات الاسترجاع على نطاق واسع. بالنسبة لطلبات البحث باستخدام الشبكة العصبية الاصطناعية (ANN) التي يتجاوز فيها عدد الكيانات المحددة بـ topK 16,384، يُنصح بالنظر في استخدام SearchIterator. سيقدم هذا القسم شرحًا لكيفية استخدام SearchIterator والاعتبارات ذات الصلة.</p>
+    </button></h1><p>يضع البحث باستخدام الشبكة العصبية الاصطناعية (ANN) حدًا أقصى لعدد الكيانات التي يمكن استرجاعها في استعلام واحد، وقد لا يلبي استخدام البحث الأساسي باستخدام الشبكة العصبية الاصطناعية (ANN) متطلبات الاسترجاع على نطاق واسع. بالنسبة لطلبات البحث باستخدام الشبكة العصبية الاصطناعية (ANN) التي يتجاوز فيها عدد الكيانات المحددة بـ topK الرقم 16,384، يُنصح بالنظر في استخدام SearchIterator. سيقدم هذا القسم شرحًا لكيفية استخدام SearchIterator والاعتبارات ذات الصلة.</p>
 <h2 id="Overview" class="common-anchor-header">نظرة عامة<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,7 +45,7 @@ summary: >-
 <ol>
 <li><p>قم بإنشاء SearchIterator وقم بتعيين <strong>عدد الكيانات المطلوب إرجاعها لكل طلب بحث</strong> <strong>والعدد الإجمالي للكيانات المطلوب إرجاعها</strong>.</p></li>
 <li><p>استدعاء الطريقة <strong>next()</strong> الخاصة بـ SearchIterator في حلقة للحصول على نتائج البحث مقسمة إلى صفحات.</p></li>
-<li><p>استدعِ الطريقة <strong>close()</strong> الخاصة بالمكرر لإنهاء الحلقة إذا عادت الطريقة <strong>next()</strong> بنتيجة فارغة.</p></li>
+<li><p>استدعاء الطريقة <strong>close()</strong> الخاصة بالمكرر لإنهاء الحلقة إذا عادت الطريقة <strong>next()</strong> بنتيجة فارغة.</p></li>
 </ol>
 <h2 id="Create-SearchIterator" class="common-anchor-header">إنشاء SearchIterator<button data-href="#Create-SearchIterator" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -62,7 +62,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يوضح المقتطف البرمجي التالي كيفية إنشاء SearchIterator.</p>
+    </button></h2><p>يوضح مقتطف الشفرة التالي كيفية إنشاء SearchIterator.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -73,9 +73,9 @@ summary: >-
  <a href="#bash">   cURL</a>
  <a href="#cpp">   C++</a>
 </div>
-<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> connections, Collection
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
-connections.connect(
+client = MilvusClient(
     uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>,
     token=<span class="hljs-string">&quot;root:Milvus&quot;</span>
 )
@@ -84,12 +84,11 @@ connections.connect(
 query_vectors = [
     [<span class="hljs-number">0.3580376395471989</span>, -<span class="hljs-number">0.6023495712049978</span>, <span class="hljs-number">0.18414012509913835</span>, -<span class="hljs-number">0.26286205330961354</span>, <span class="hljs-number">0.9029438446296592</span>]]
 
-collection = Collection(<span class="hljs-string">&quot;iterator_collection&quot;</span>)
-
-iterator = collection.search_iterator(
+iterator = client.search_iterator(
+    collection_name=<span class="hljs-string">&quot;iterator_collection&quot;</span>,
     data=query_vectors,
     anns_field=<span class="hljs-string">&quot;vector&quot;</span>,
-    param={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
+    search_params={<span class="hljs-string">&quot;metric_type&quot;</span>: <span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">16</span>}},
 <span class="highlighted-wrapper-line">    batch_size=<span class="hljs-number">50</span>,</span>
     output_fields=[<span class="hljs-string">&quot;color&quot;</span>],
 <span class="highlighted-wrapper-line">    limit=<span class="hljs-number">20000</span></span>
@@ -436,4 +435,4 @@ offset=0
     }
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>في أمثلة الكود أعلاه، قمت بإنشاء حلقة لا نهائية واستدعيت الطريقة <strong>next()</strong> داخل الحلقة لتخزين نتائج البحث في متغير، وأغلقت المكرر عندما لم تُرجع الطريقة <strong>next()</strong> أي نتيجة.</p>
+<p>في أمثلة الكود أعلاه، قمت بإنشاء حلقة لا نهائية واستدعيت الأسلوب <strong>next()</strong> داخل الحلقة لتخزين نتائج البحث في متغير، وأغلقت المكرر عندما لم تُرجع الدالة <strong>next()</strong> أي نتيجة.</p>
