@@ -133,7 +133,7 @@ Once the Milvus Operator pod is running, you can deploy a Milvus cluster as foll
 $ kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 ```
 
-The command above deploys a Milvus cluster with **Woodpecker** as the message queue (recommended for v3.0.7) and all new architectural components including the Streaming Node. 
+The command above deploys a Milvus cluster with **Woodpecker** as the message queue (recommended for v3.0.8) and all new architectural components including the Streaming Node. 
 
 **Architecture highlights in this deployment:**
 - **Message Queue**: [Uses Woodpecker](woodpecker.md) (reduces infrastructure maintenance)
@@ -145,7 +145,7 @@ To customize these settings, we recommend you use the [Milvus Sizing Tool](https
 <div class="alert note">
 
 - The release name should only contain letters, numbers and dashes. Dots are not allowed in the release name.
-- `kubectl create -f` avoids unintentionally rolling-upgrading an existing `my-release` cluster (`AlreadyExists` is returned on name collision). To deploy a specific Milvus release (for example, `v3.0.7`), download `milvus_cluster_woodpecker_3_0.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.7` before running `kubectl create -f`.
+- `kubectl create -f` avoids unintentionally rolling-upgrading an existing `my-release` cluster (`AlreadyExists` is returned on name collision). To deploy a specific Milvus release (for example, `v3.0.8`), download `milvus_cluster_woodpecker_3_0.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.8` before running `kubectl create -f`.
 - You can also deploy a Milvus instance in standalone mode, where all its components are contained within a single pod. To do so, change the configuration file URL in the above command to `https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml`
 
 </div>

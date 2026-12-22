@@ -130,7 +130,7 @@ kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/m
 
 ```
 
-This sample configures Woodpecker as the message queue and enables the Streaming Node. Using `kubectl create -f` avoids unintentionally triggering a rolling upgrade on an existing `my-release` cluster (`AlreadyExists` is returned instead). To deploy a specific Milvus release (for example, `v3.0.7`), download `milvus_cluster_woodpecker_3_0.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.7` before running `kubectl create -f`. The first startup may take time to pull images; wait until all pods are ready:
+This sample configures Woodpecker as the message queue and enables the Streaming Node. Using `kubectl create -f` avoids unintentionally triggering a rolling upgrade on an existing `my-release` cluster (`AlreadyExists` is returned instead). To deploy a specific Milvus release (for example, `v3.0.8`), download `milvus_cluster_woodpecker_3_0.yaml` and set `spec.components.image` to `milvusdb/milvus:v3.0.8` before running `kubectl create -f`. The first startup may take time to pull images; wait until all pods are ready:
 
 ```bash
 kubectl get pods
@@ -169,7 +169,7 @@ Then deploy with one of the following examples:
 
 ```bash
 helm install my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.7 \
+  --set image.all.tag=v3.0.8 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set streaming.enabled=true \
@@ -180,7 +180,7 @@ helm install my-release zilliztech/milvus \
 
 ```bash
 helm install my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.7 \
+  --set image.all.tag=v3.0.8 \
   --set cluster.enabled=false \
   --set pulsarv3.enabled=false \
   --set standalone.messageQueue=woodpecker \
@@ -216,7 +216,7 @@ Follow [Run Milvus with Docker Compose](install_standalone-docker-compose.md). E
 
 ```bash
 mkdir milvus-wp-compose && cd milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 # By default, the Docker Compose standalone uses Woodpecker
 sudo docker compose up -d
 # If you need to change Woodpecker parameters further, write an override:
@@ -247,7 +247,7 @@ Woodpecker **service mode** is a **Milvus 3.0** feature. For distributed/cluster
 
 ```bash
 helm install my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.7 \
+  --set image.all.tag=v3.0.8 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set woodpecker.image.tag=v0.1.50 \
@@ -397,7 +397,7 @@ The client is backward compatible with older server versions. The server column 
 | v3.0.2 | `v0.1.42` | `v0.1.42` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod) |
 | v3.0.3–v3.0.6 | `v0.1.46` | `v0.1.46` | [First release](https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod) · [Last release](https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod) |
 | v3.0.7 | `v0.1.49` | `v0.1.50` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod) |
-| v3.0.8+ (projected for 3.0.x) | `v0.1.50` | `v0.1.50` | [3.0 branch dependency update](https://github.com/milvus-io/milvus/pull/56144) |
+| v3.0.8 | `v0.1.50` | `v0.1.50` | [go.mod](https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod) |
 
 Milvus 3.x also supports embedded mode. In that mode, the bundled Woodpecker library uses the version listed in the client column, and no separate server image is required.
 

@@ -72,7 +72,7 @@ If you prefer to deploy Milvus in standalone mode (single node) for development 
 
 ```bash
 helm install my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.7 \
+  --set image.all.tag=v3.0.8 \
   --set cluster.enabled=false \
   --set pulsarv3.enabled=false \
   --set standalone.messageQueue=woodpecker \
@@ -92,11 +92,11 @@ For service mode, set `woodpecker.image.tag` to the [recommended Woodpecker serv
 
 </div>
 
-The following command deploys a Milvus cluster with optimized settings for v3.0.7, using Woodpecker as the recommended message queue:
+The following command deploys a Milvus cluster with optimized settings for v3.0.8, using Woodpecker as the recommended message queue:
 
 ```bash
 helm install my-release zilliztech/milvus \
-  --set image.all.tag=v3.0.7 \
+  --set image.all.tag=v3.0.8 \
   --set pulsarv3.enabled=false \
   --set woodpecker.enabled=true \
   --set woodpecker.image.tag=v0.1.50 \
@@ -148,7 +148,7 @@ Verify that your deployment is successful by checking the pod status:
 kubectl get pods
 ```
 
-**Wait for all pods to show "Running" status.** With the v3.0.7 configuration, you should see pods similar to:
+**Wait for all pods to show "Running" status.** With the v3.0.8 configuration, you should see pods similar to:
 
 ```
 NAME                                             READY  STATUS   RESTARTS  AGE

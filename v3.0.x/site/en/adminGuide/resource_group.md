@@ -133,7 +133,7 @@ For more Helm examples, including multiple Deployments and blue-green resource g
 
 <div class="alert note">
 
-All code samples on this page are in PyMilvus 3.0.4. Upgrade your PyMilvus installation before running them.
+All code samples on this page are in PyMilvus 3.0.5. Upgrade your PyMilvus installation before running them.
 
 </div>
 

@@ -39,7 +39,7 @@ To resolve volume permission errors:
 1. For Docker bind mounts, grant ownership or write permissions on the host data directories before starting Milvus:
 
    ```bash
-   docker run --rm --entrypoint id milvusdb/milvus:v3.0.7
+   docker run --rm --entrypoint id milvusdb/milvus:v3.0.8
    # Update host volume ownership to match the container UID:GID (for example, 1000:1000)
    sudo chown -R <uid>:<gid> /path/to/volumes/milvus
    ```
