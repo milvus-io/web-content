@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>All code samples on this page are in PyMilvus 3.0.4. Upgrade your PyMilvus installation before running them.</p>
+<p>All code samples on this page are in PyMilvus 3.0.5. Upgrade your PyMilvus installation before running them.</p>
 </div>
 <ol>
 <li><p>Create a resource group.</p>

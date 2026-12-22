@@ -175,7 +175,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Once the Milvus Operator pod is running, you can deploy a Milvus cluster as follows.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>The command above deploys a Milvus cluster with <strong>Woodpecker</strong> as the message queue (recommended for v3.0.7) and all new architectural components including the Streaming Node.</p>
+<p>The command above deploys a Milvus cluster with <strong>Woodpecker</strong> as the message queue (recommended for v3.0.8) and all new architectural components including the Streaming Node.</p>
 <p><strong>Architecture highlights in this deployment:</strong></p>
 <ul>
 <li><strong>Message Queue</strong>: <a href="/docs/woodpecker.md">Uses Woodpecker</a> (reduces infrastructure maintenance)</li>
@@ -186,7 +186,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>The release name should only contain letters, numbers and dashes. Dots are not allowed in the release name.</li>
-<li><code translate="no">kubectl create -f</code> avoids unintentionally rolling-upgrading an existing <code translate="no">my-release</code> cluster (<code translate="no">AlreadyExists</code> is returned on name collision). To deploy a specific Milvus release (for example, <code translate="no">v3.0.7</code>), download <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> and set <code translate="no">spec.components.image</code> to <code translate="no">milvusdb/milvus:v3.0.7</code> before running <code translate="no">kubectl create -f</code>.</li>
+<li><code translate="no">kubectl create -f</code> avoids unintentionally rolling-upgrading an existing <code translate="no">my-release</code> cluster (<code translate="no">AlreadyExists</code> is returned on name collision). To deploy a specific Milvus release (for example, <code translate="no">v3.0.8</code>), download <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> and set <code translate="no">spec.components.image</code> to <code translate="no">milvusdb/milvus:v3.0.8</code> before running <code translate="no">kubectl create -f</code>.</li>
 <li>You can also deploy a Milvus instance in standalone mode, where all its components are contained within a single pod. To do so, change the configuration file URL in the above command to <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>

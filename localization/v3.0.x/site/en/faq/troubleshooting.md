@@ -73,7 +73,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>To resolve volume permission errors:</p>
 <ol>
 <li><p>For Docker bind mounts, grant ownership or write permissions on the host data directories before starting Milvus:</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
