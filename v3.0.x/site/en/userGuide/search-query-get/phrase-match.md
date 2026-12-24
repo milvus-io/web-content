@@ -35,11 +35,11 @@ Powered by the [Tantivy](https://github.com/quickwit-oss/tantivy) search engine 
 
 ## Enable phrase match
 
-Phrase match works with the `VARCHAR` field type, the string data type in Milvus. To enable phrase matching, configure your collection schema by setting both `enable_analyzer` and `enable_match` parameters to `True`, similar to [text match](keyword-match.md).
+Phrase match works on match-enabled string fields. The examples on this page use [`VARCHAR`](string.md), which is supported across client SDKs. In Milvus 3.0.x, [`TEXT`](text.md) fields also support phrase match when Storage V3 is enabled. To enable phrase matching, configure your collection schema by setting both `enable_analyzer` and `enable_match` parameters to `True`, similar to [text match](keyword-match.md).
 
 ### Set `enable_analyzer` and `enable_match`
 
-To enable phrase match for a specific `VARCHAR` field, set both `enable_analyzer` and `enable_match` parameters to `True` when defining the field schema. This configuration instructs Milvus to tokenize the text and create an inverted index with positional information required for efficient phrase matching.
+To enable phrase match for a specific `VARCHAR` or `TEXT` field, set both `enable_analyzer` and `enable_match` parameters to `True` when defining the field schema. This configuration instructs Milvus to tokenize the text and create an inverted index with positional information required for efficient phrase matching.
 
 Here's an example schema definition to enable phrase match:
 
@@ -990,7 +990,7 @@ curl -X POST "http://localhost:19530/v2/vectordb/collections/load" \
 
 ## Use phrase match
 
-Once you've enabled match for a `VARCHAR` field in your collection schema, you can perform phrase matches using the `PHRASE_MATCH` expression.
+Once you've enabled match for a `VARCHAR` or `TEXT` field in your collection schema, you can perform phrase matches using the `PHRASE_MATCH` expression.
 
 <div class="alert note">
 
@@ -1047,7 +1047,7 @@ export filter="PHRASE_MATCH(field_name, phrase, slop)"
 ```
 
 
-- `field_name`**:** The name of the `VARCHAR` field on which you perform phrase matches.
+- `field_name`**:** The name of the match-enabled `VARCHAR` or `TEXT` field on which you perform phrase matches.
 
 - `phrase`**:** The exact phrase to search for.
 
