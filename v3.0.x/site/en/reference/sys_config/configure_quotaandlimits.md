@@ -41,7 +41,7 @@ If necessary, you can also manually force to deny RW requests.
   <tbody>
     <tr>
       <td>        `true` to enable quota and limits, `false` to disable.      </td>
-      <td>false</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -63,6 +63,45 @@ If necessary, you can also manually force to deny RW requests.
         <li>collects metrics from Proxies, Query cluster and Data cluster.</li>      
         <li>seconds, (0 ~ 65536)</li>      </td>
       <td>3</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `quotaAndLimits.factorChangeThreshold`
+
+<table id="quotaAndLimits.factorChangeThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>FactorChangeThreshold defines the minimum relative change in factor to trigger an update.</li>      
+        <li>If the factor change is less than this threshold (e.g., 5%), the update is skipped</li>      
+        <li>to reduce unnecessary proxy updates. Range: (0, 1]</li>      </td>
+      <td>0.05</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `quotaAndLimits.forceDenyAllDDL`
+
+<table id="quotaAndLimits.forceDenyAllDDL">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        true to force deny all DDL requests, false to allow.      </td>
+      <td>false</td>
     </tr>
   </tbody>
 </table>
@@ -479,6 +518,46 @@ If necessary, you can also manually force to deny RW requests.
 </table>
 
 
+## `quotaAndLimits.dbRate.enabled`
+
+<table id="quotaAndLimits.dbRate.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Whether DB request throttling is enabled      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `quotaAndLimits.dbRate.max`
+
+<table id="quotaAndLimits.dbRate.max">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Maximum number of db-related requests per second.</li>      
+        <li>Setting this item to 10 indicates that Milvus processes no more than 10 db-related requests per second, including db creation/drop/alter requests.</li>      
+        <li>To use this setting, set quotaAndLimits.dbRate.enabled to true at the same time.</li>      
+        <li>		</li>      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `quotaAndLimits.dml.enabled`
 
 <table id="quotaAndLimits.dml.enabled">
@@ -560,78 +639,6 @@ If necessary, you can also manually force to deny RW requests.
 ## `quotaAndLimits.dml.insertRate.partition.max`
 
 <table id="quotaAndLimits.dml.insertRate.partition.max">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, default no limit      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-
-
-## `quotaAndLimits.dml.upsertRate.max`
-
-<table id="quotaAndLimits.dml.upsertRate.max">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, default no limit      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-
-
-## `quotaAndLimits.dml.upsertRate.db.max`
-
-<table id="quotaAndLimits.dml.upsertRate.db.max">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, default no limit      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-
-
-## `quotaAndLimits.dml.upsertRate.collection.max`
-
-<table id="quotaAndLimits.dml.upsertRate.collection.max">
-  <thead>
-    <tr>
-      <th class="width80">Description</th>
-      <th class="width20">Default Value</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        MB/s, default no limit      </td>
-      <td>-1</td>
-    </tr>
-  </tbody>
-</table>
-
-
-## `quotaAndLimits.dml.upsertRate.partition.max`
-
-<table id="quotaAndLimits.dml.upsertRate.partition.max">
   <thead>
     <tr>
       <th class="width80">Description</th>
@@ -1007,7 +1014,7 @@ If necessary, you can also manually force to deny RW requests.
         <li>DML rates would be reduced according to the ratio of time tick delay to maxTimeTickDelay,</li>      
         <li>if time tick delay is greater than maxTimeTickDelay, all DML requests would be rejected.</li>      
         <li>seconds</li>      </td>
-      <td>300</td>
+      <td>1200</td>
     </tr>
   </tbody>
 </table>
@@ -1106,6 +1113,51 @@ If necessary, you can also manually force to deny RW requests.
 </table>
 
 
+## `quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel`
+
+<table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgLowWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], low water level of the average memory usage over the QueryNodes that serve a collection, weighted by node memory capacity (total used memory divided by total memory capacity of those nodes).</li>
+        <li>Above this level, the DML rate of that collection is reduced proportionally; at or below it, no action is taken for the average check.</li>
+        <li>The per-node <code>queryNodeMemoryLowWaterLevel</code>/<code>queryNodeMemoryHighWaterLevel</code> thresholds still apply to every QueryNode in parallel; for each collection the stricter (smaller) factor wins.</li>
+        <li>Requires <code>memProtection.enabled</code>.</li>
+      </td>
+      <td>0.85</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel`
+
+<table id="quotaAndLimits.limitWriting.memProtection.queryNodeMemoryAvgHighWaterLevel">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>(0, 1], high water level of the average memory usage over the QueryNodes that serve a collection.</li>
+        <li>When the capacity-weighted average reaches this level, all DML requests to that collection are rejected, even if no single QueryNode has reached its own high watermark.</li>
+        <li>Requires <code>memProtection.enabled</code>.</li>
+      </td>
+      <td>0.95</td>
+    </tr>
+  </tbody>
+</table>
+
+
 ## `quotaAndLimits.limitWriting.growingSegmentsSizeProtection.enabled`
 
 <table id="quotaAndLimits.limitWriting.growingSegmentsSizeProtection.enabled">
@@ -1148,6 +1200,24 @@ If necessary, you can also manually force to deny RW requests.
 ## `quotaAndLimits.limitWriting.diskProtection.diskQuota`
 
 <table id="quotaAndLimits.limitWriting.diskProtection.diskQuota">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        MB, (0, +inf), default no limit      </td>
+      <td>-1</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota`
+
+<table id="quotaAndLimits.limitWriting.diskProtection.loadedDiskQuota">
   <thead>
     <tr>
       <th class="width80">Description</th>

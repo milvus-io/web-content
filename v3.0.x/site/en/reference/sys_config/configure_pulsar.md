@@ -157,7 +157,76 @@ Related configuration of pulsar, used to manage Milvus logs of recent mutation o
   <tbody>
     <tr>
       <td>        Whether to register pulsar client metrics into milvus metrics path.      </td>
-      <td>false</td>
+      <td>true</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `pulsar.backlogAutoClearBytes`
+
+<table id="pulsar.backlogAutoClearBytes">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Perform a backlog cleanup every time the data of given bytes is written.</li>      
+        <li>Because milvus use puslar reader to read the message, so if there's no pulsar subscriber when milvus running.</li>      
+        <li>If the pulsar cluster open the backlog protection (backlogQuotaDefaultLimitBytes), the backlog exceed will reported to fail the write operation</li>      
+        <li>set this option to non-zero will create a subscription seek to latest position to clear the pulsar backlog. </li>      
+        <li>If these options is non-zero, the wal data in pulsar is fully protected by retention policy, </li>      
+        <li>so admin of pulsar should give enough retention time to avoid the wal message lost.</li>      
+        <li>If these options is zero, no subscription will be created, so pulsar cluster must close the backlog protection, otherwise the milvus can not recovered if backlog exceed.</li>      
+        <li>If this option is zero or negative, it will be ignored and the default value (100m) will be used.</li>      </td>
+      <td>100m</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `pulsar.producerAccessMode`
+
+<table id="pulsar.producerAccessMode">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>The access mode of the pulsar producer that a streaming node creates for a wal topic, shared or exclusive.</li>      
+        <li>exclusive: the producer creation fails while another producer is connected to the topic, and the streaming node retries it.</li>      
+        <li>shared: multiple producers can write to the topic at the same time.</li>      
+        <li>exclusive access is enforced by pulsar broker 2.8.0 or later.</li>      </td>
+      <td>exclusive</td>
+    </tr>
+  </tbody>
+</table>
+
+
+## `pulsar.producerCreateTimeout`
+
+<table id="pulsar.producerCreateTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Description</th>
+      <th class="width20">Default Value</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>The max time that a streaming node retries creating the pulsar producer when it opens a wal, 1m by default.</li>      
+        <li>It's ok to set it into duration string, such as 30s or 1m30s, see time.ParseDuration</li>      
+        <li>When it is exceeded, the wal open fails and the streaming coord retries the assignment later. 0 disables the limit.</li>      </td>
+      <td>1m</td>
     </tr>
   </tbody>
 </table>

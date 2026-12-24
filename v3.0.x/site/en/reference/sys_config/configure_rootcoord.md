@@ -152,7 +152,7 @@ Related configuration of rootCoord, used to handle data definition language (DDL
   <tbody>
     <tr>
       <td>        TCP port of rootCoord      </td>
-      <td>53100</td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>
