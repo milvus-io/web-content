@@ -44,7 +44,7 @@ summary: >-
       </svg>
     </button></h2><ul>
 <li><p>Starting in Milvus 3.0.0, the parent <a href="/docs/array-of-structs.md">StructArray</a> field can be nullable. Set <code translate="no">nullable=True</code> on the parent StructArray field, not on individual subfields. NULL applies to the whole StructArray field, not to an individual Struct element, and Milvus propagates the parent’s nullability to its subfields internally. A StructArray field added to an existing collection must be nullable so existing entities can return NULL for the new field. Starting in Milvus 3.0.6, a subfield can additionally allow a NULL value in an individual Struct element: <code translate="no">nullable=True</code> on a scalar or vector subfield, <code translate="no">element_nullable=True</code> on an array subfield; a Struct element itself still cannot be NULL. For details, refer to <a href="/docs/structarray-limits.md#Nullable-and-dynamic-schema-limits">StructArray Limits</a>.</p></li>
-<li><p>The nullable attribute is defined when a field is created and cannot be modified afterward. You cannot enable or disable nullability for an existing field.</p></li>
+<li><p>The <code translate="no">nullable</code> and <code translate="no">element_nullable</code> attributes are defined when a field is created and cannot be modified afterward. You cannot enable or disable row-level or element-level nullability for an existing field.</p></li>
 <li><p>Fields marked as nullable cannot be used as partition keys. Partition key fields must always contain valid, non-null values. For more information, refer to <a href="/docs/use-partition-key.md">Use Partition Key</a>.</p></li>
 </ul>
 <h2 id="What-is-a-nullable-field" class="common-anchor-header">What is a nullable field?<button data-href="#What-is-a-nullable-field" class="anchor-icon" translate="no">
@@ -1010,7 +1010,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Entities where <code translate="no">status</code> is NULL are excluded from the results.</p>
-<h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Nullable fields and default values<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
+<h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Element-level nullability for ARRAY fields<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1025,7 +1025,20 @@ Console.WriteLine(res);
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>When both <code translate="no">nullable</code> and <code translate="no">default_value</code> are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.</p>
+    </button></h2><p>Starting in Milvus v3.0.8, in addition to row-level <code translate="no">nullable</code>, a top-level single-level scalar <code translate="no">ARRAY</code> field can set <code translate="no">element_nullable=True</code> (<code translate="no">element_nullable=True</code> in PyMilvus v3.0.3 and later, <code translate="no">WithElementNullable(true)</code> in the Go SDK, <code translate="no">&quot;elementNullable&quot;: true</code> in RESTful API v2) to allow individual elements inside a non-null array to be <code translate="no">NULL</code>.</p>
+<p><code translate="no">nullable</code> and <code translate="no">element_nullable</code> are configured independently:</p>
+<table>
+<thead>
+<tr><th><code translate="no">nullable</code></th><th><code translate="no">element_nullable</code></th><th>Behavior</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">True</code></td><td><code translate="no">False</code></td><td>The entire array field can be <code translate="no">NULL</code> or omitted; elements inside a non-null array cannot be <code translate="no">NULL</code>.</td></tr>
+<tr><td><code translate="no">False</code></td><td><code translate="no">True</code></td><td>Every entity must provide a non-null array, and individual elements inside the array can be <code translate="no">NULL</code> (for example, <code translate="no">[10, None, 30]</code>).</td></tr>
+<tr><td><code translate="no">True</code></td><td><code translate="no">True</code></td><td>Both the entire array field and individual elements inside a non-null array can be <code translate="no">NULL</code>.</td></tr>
+</tbody>
+</table>
+<p>When <code translate="no">element_nullable=True</code>, a null row (<code translate="no">None</code> / <code translate="no">null</code>), an empty array (<code translate="no">[]</code>), and an array containing null elements (<code translate="no">[None]</code> / <code translate="no">[null]</code>) are distinct states, and <code translate="no">max_capacity</code> counts all logical slots including null elements. The <code translate="no">ARRAY_APPEND</code> / <code translate="no">ARRAY_REMOVE</code> partial-update operators are not supported on <code translate="no">element_nullable=True</code> array fields, and scalar indexes are not supported on them either (element-level filters on these fields always evaluate against raw data). For schema examples, <code translate="no">PATH_REPLACE</code>, filtering semantics, bulk import, and limits, refer to <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
+<p>When both <code translate="no">nullable</code> and <code translate="no">default_value</code> are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.</p>
 <table>
 <thead>
 <tr><th>Nullable enabled</th><th>Default value</th><th>User input (NULL or omitted)</th><th>Result</th></tr>

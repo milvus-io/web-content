@@ -88,22 +88,7 @@ summary: >-
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;ARRAY_CONTAINS(history_temperatures, 23)&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;ARRAY_CONTAINS(history_temperatures, 23)&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;ARRAY_CONTAINS(history_temperatures, 23)&quot;</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;ARRAY_CONTAINS(history_temperatures, 23)&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;ARRAY_CONTAINS(history_temperatures, 23)&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;ARRAY_CONTAINS(history_temperatures, 23)&#x27;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// ARRAY_CONTAINS filter</span>
-<span class="hljs-keyword">var</span> filter = <span class="hljs-string">&quot;ARRAY_CONTAINS(history_temperatures, 23)&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;ARRAY_CONTAINS(history_temperatures, 23)&#x27;</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains the value <code translate="no">23</code>.</p>
+<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains the value <code translate="no">23</code>. On <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>, null elements never match any target value, and <code translate="no">ARRAY_CONTAINS</code> evaluates to <code translate="no">UNKNOWN</code> on a null array row.</p>
 <h2 id="ARRAYCONTAINSALL" class="common-anchor-header">ARRAY_CONTAINS_ALL<button data-href="#ARRAYCONTAINSALL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -134,22 +119,7 @@ summary: >-
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&quot;</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&#x27;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// ARRAY_CONTAINS_ALL filter</span>
-<span class="hljs-keyword">var</span> filter = <span class="hljs-string">&quot;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])&#x27;</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains both of the specified values.</p>
+<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains both of the specified values. On <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>, null elements never match any target value, and <code translate="no">ARRAY_CONTAINS_ALL</code> evaluates to <code translate="no">UNKNOWN</code> on a null array row.</p>
 <h2 id="ARRAYCONTAINSANY" class="common-anchor-header">ARRAY_CONTAINS_ANY<button data-href="#ARRAYCONTAINSANY" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,22 +150,7 @@ summary: >-
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&quot;</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&#x27;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// ARRAY_CONTAINS_ANY filter</span>
-<span class="hljs-keyword">var</span> filter = <span class="hljs-string">&quot;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])&#x27;</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains at least one of the values <code translate="no">23</code> or <code translate="no">24</code>.</p>
+<p>This will return all entities where the <code translate="no">history_temperatures</code> array contains at least one of the values <code translate="no">23</code> or <code translate="no">24</code>. On <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>, null elements never match any target value, and <code translate="no">ARRAY_CONTAINS_ANY</code> evaluates to <code translate="no">UNKNOWN</code> on a null array row.</p>
 <h2 id="ARRAYLENGTH" class="common-anchor-header">ARRAY_LENGTH<button data-href="#ARRAYLENGTH" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -226,22 +181,7 @@ summary: >-
 </div>
 <pre><code translate="no" class="language-python"><span class="hljs-built_in">filter</span> = <span class="hljs-string">&#x27;ARRAY_LENGTH(history_temperatures) &lt; 10&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-type">String</span> <span class="hljs-variable">filter</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;ARRAY_LENGTH(history_temperatures) &lt; 10&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go">filter := <span class="hljs-string">&quot;ARRAY_LENGTH(history_temperatures) &lt; 10&quot;</span>
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">filter</span> = <span class="hljs-string">&quot;ARRAY_LENGTH(history_temperatures) &lt; 10&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp">std::string filter = <span class="hljs-string">&quot;ARRAY_LENGTH(history_temperatures) &lt; 10&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> filter = <span class="hljs-string">&#x27;ARRAY_LENGTH(history_temperatures) &lt; 10&#x27;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-csharp"><span class="hljs-comment">// ARRAY_LENGTH filter</span>
-<span class="hljs-keyword">var</span> filter = <span class="hljs-string">&quot;ARRAY_LENGTH(history_temperatures) &lt; 10&quot;</span>;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash">filter=<span class="hljs-string">&#x27;ARRAY_LENGTH(history_temperatures) &lt; 10&#x27;</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>This will return all entities where the <code translate="no">history_temperatures</code> array has fewer than 10 elements.</p>
+<p>This will return all entities where the <code translate="no">history_temperatures</code> array has fewer than 10 elements. On <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>, <code translate="no">ARRAY_LENGTH</code> counts all logical slots, including null elements.</p>
 <h2 id="ARRAYAPPEND" class="common-anchor-header">ARRAY_APPEND<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.17+</span><button data-href="#ARRAYAPPEND" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -277,41 +217,34 @@ client.upsert(
     field_ops={<span class="hljs-string">&quot;tags&quot;</span>: FieldOp.array_append()},
 )
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> com.google.gson.JsonArray;
-<span class="hljs-keyword">import</span> com.google.gson.JsonObject;
-<span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.UpsertReq;
-<span class="hljs-keyword">import</span> java.util.*;
-
-<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
-row.addProperty(<span class="hljs-string">&quot;pk&quot;</span>, <span class="hljs-number">1</span>);
-<span class="hljs-type">JsonArray</span> <span class="hljs-variable">tags</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonArray</span>();
-tags.add(<span class="hljs-string">&quot;premium&quot;</span>);
-row.add(<span class="hljs-string">&quot;tags&quot;</span>, tags);
-
-List&lt;UpsertReq.FieldPartialUpdateOp&gt; fieldOps = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
+<p>Attaching <code translate="no">ARRAY_APPEND</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_APPEND</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.
+JsonObject row = new JsonObject();
+row.addProperty("pk", 1);
+JsonArray tags = new JsonArray();
+tags.add(“premium”);
+row.add("tags", tags);</p>
+<p>List<UpsertReq.FieldPartialUpdateOp> fieldOps = new ArrayList<>();
 fieldOps.add(UpsertReq.FieldPartialUpdateOp.builder()
-        .fieldName(<span class="hljs-string">&quot;tags&quot;</span>)
-        .opType(UpsertReq.FieldPartialUpdateOp.OpType.ARRAY_APPEND)
-        .build());
-
-<span class="hljs-type">UpsertReq</span> <span class="hljs-variable">upsertReq</span> <span class="hljs-operator">=</span> UpsertReq.builder()
-        .collectionName(<span class="hljs-string">&quot;users&quot;</span>)
-        .data(Collections.singletonList(row))
-        .fieldOps(fieldOps)
-        .build();
-
-client.upsert(upsertReq);
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+.fieldName(“tags”)
+.opType(UpsertReq.FieldPartialUpdateOp.OpType.ARRAY_APPEND)
+.build());</p>
+<p>UpsertReq upsertReq = UpsertReq.builder()
+.collectionName(“users”)
+.data(Collections.singletonList(row))
+.fieldOps(fieldOps)
+.build();</p>
+<p>client.upsert(upsertReq);</p>
+<pre><code translate="no">
+```<span class="hljs-selector-tag">go</span>
+<span class="hljs-selector-tag">import</span> (
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;users&quot;</span>).
-    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
-    WithColumns(column.NewColumnVarCharArray(<span class="hljs-string">&quot;tags&quot;</span>, [][]<span class="hljs-type">string</span>{{<span class="hljs-string">&quot;premium&quot;</span>}})).
-    WithArrayAppend(<span class="hljs-string">&quot;tags&quot;</span>))
+<span class="hljs-selector-tag">client</span><span class="hljs-selector-class">.Upsert</span>(ctx, milvusclient.<span class="hljs-built_in">NewColumnBasedInsertOption</span>(<span class="hljs-string">&quot;users&quot;</span>).
+    <span class="hljs-built_in">WithInt64Column</span>(<span class="hljs-string">&quot;pk&quot;</span>, []int64{<span class="hljs-number">1</span>}).
+    <span class="hljs-built_in">WithColumns</span>(column.<span class="hljs-built_in">NewColumnVarCharArray</span>(<span class="hljs-string">&quot;tags&quot;</span>, [][]string{{<span class="hljs-string">&quot;premium&quot;</span>}})).
+    <span class="hljs-built_in">WithArrayAppend</span>(<span class="hljs-string">&quot;tags&quot;</span>))
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
 <span class="hljs-keyword">use</span> serde_json::json;
@@ -414,105 +347,4 @@ client.upsert(
     field_ops={<span class="hljs-string">&quot;tags&quot;</span>: FieldOp.array_remove()},
 )
 <button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> com.google.gson.JsonArray;
-<span class="hljs-keyword">import</span> com.google.gson.JsonObject;
-<span class="hljs-keyword">import</span> io.milvus.v2.client.MilvusClientV2;
-<span class="hljs-keyword">import</span> io.milvus.v2.service.vector.request.UpsertReq;
-<span class="hljs-keyword">import</span> java.util.*;
-
-<span class="hljs-type">JsonObject</span> <span class="hljs-variable">row</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
-row.addProperty(<span class="hljs-string">&quot;pk&quot;</span>, <span class="hljs-number">1</span>);
-<span class="hljs-type">JsonArray</span> <span class="hljs-variable">tags</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonArray</span>();
-tags.add(<span class="hljs-string">&quot;trial&quot;</span>);
-row.add(<span class="hljs-string">&quot;tags&quot;</span>, tags);
-
-List&lt;UpsertReq.FieldPartialUpdateOp&gt; fieldOps = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
-fieldOps.add(UpsertReq.FieldPartialUpdateOp.builder()
-        .fieldName(<span class="hljs-string">&quot;tags&quot;</span>)
-        .opType(UpsertReq.FieldPartialUpdateOp.OpType.ARRAY_REMOVE)
-        .build());
-
-<span class="hljs-type">UpsertReq</span> <span class="hljs-variable">upsertReq</span> <span class="hljs-operator">=</span> UpsertReq.builder()
-        .collectionName(<span class="hljs-string">&quot;users&quot;</span>)
-        .data(Collections.singletonList(row))
-        .fieldOps(fieldOps)
-        .build();
-
-client.upsert(upsertReq);
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
-    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
-)
-
-client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;users&quot;</span>).
-    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
-    WithColumns(column.NewColumnVarCharArray(<span class="hljs-string">&quot;tags&quot;</span>, [][]<span class="hljs-type">string</span>{{<span class="hljs-string">&quot;trial&quot;</span>}})).
-    WithArrayRemove(<span class="hljs-string">&quot;tags&quot;</span>))
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
-<span class="hljs-keyword">use</span> serde_json::json;
-
-<span class="hljs-keyword">let</span> <span class="hljs-variable">res</span> = client
-    .<span class="hljs-title function_ invoke__">upsert</span>(
-        UpsertRequest::<span class="hljs-title function_ invoke__">builder</span>()
-            .<span class="hljs-title function_ invoke__">insert</span>(
-                InsertRequest::<span class="hljs-title function_ invoke__">builder</span>()
-                    .<span class="hljs-title function_ invoke__">collection_name</span>(<span class="hljs-string">&quot;users&quot;</span>)
-                    .<span class="hljs-title function_ invoke__">row</span>(json!({<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;tags&quot;</span>: [<span class="hljs-string">&quot;trial&quot;</span>]}))
-                    .<span class="hljs-title function_ invoke__">build</span>()?,
-            )
-            .<span class="hljs-title function_ invoke__">add_field_op</span>(
-                FieldPartialUpdateOp::<span class="hljs-title function_ invoke__">new</span>()
-                    .<span class="hljs-title function_ invoke__">field_name</span>(<span class="hljs-string">&quot;tags&quot;</span>)
-                    .<span class="hljs-title function_ invoke__">op_type</span>(FieldPartialUpdateOpType::ArrayRemove),
-            )
-            .<span class="hljs-title function_ invoke__">build</span>()?,
-    )
-    .<span class="hljs-keyword">await</span>?;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-cpp"><span class="hljs-keyword">auto</span> upsertRequest = milvus::<span class="hljs-built_in">UpsertRequest</span>()
-                         .<span class="hljs-built_in">WithCollectionName</span>(<span class="hljs-string">&quot;users&quot;</span>)
-                         .<span class="hljs-built_in">AddRowData</span>({{<span class="hljs-string">&quot;pk&quot;</span>, <span class="hljs-number">1</span>}, {<span class="hljs-string">&quot;tags&quot;</span>, nlohmann::json::<span class="hljs-built_in">array</span>({<span class="hljs-string">&quot;trial&quot;</span>})}})
-                         .<span class="hljs-built_in">AddFieldOp</span>(milvus::<span class="hljs-built_in">FieldPartialUpdateOp</span>(<span class="hljs-string">&quot;tags&quot;</span>, milvus::FieldPartialUpdateOp::OpType::ARRAY_REMOVE));
-
-milvus::UpsertResponse upsertResponse;
-client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertResponse);
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">upsert</span>({
-    <span class="hljs-attr">collection_name</span>: <span class="hljs-string">&quot;users&quot;</span>,
-    <span class="hljs-attr">data</span>: [{ <span class="hljs-attr">pk</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">tags</span>: [<span class="hljs-string">&quot;trial&quot;</span>] }],
-    <span class="hljs-attr">field_ops</span>: [{ <span class="hljs-attr">field_name</span>: <span class="hljs-string">&quot;tags&quot;</span>, <span class="hljs-attr">op</span>: <span class="hljs-string">&quot;ARRAY_REMOVE&quot;</span> }]
-});
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2.Requests.Dml;
-<span class="hljs-keyword">using</span> Milvus.Client.V2.Types;
-
-<span class="hljs-keyword">await</span> client.UpsertAsync(<span class="hljs-keyword">new</span> UpsertReq
-{
-    CollectionName = <span class="hljs-string">&quot;users&quot;</span>,
-    RowsData = <span class="hljs-keyword">new</span>[]
-    {
-        <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>?&gt;
-        {
-            [<span class="hljs-string">&quot;pk&quot;</span>] = <span class="hljs-number">1L</span>,
-            [<span class="hljs-string">&quot;tags&quot;</span>] = <span class="hljs-keyword">new</span>[] { <span class="hljs-string">&quot;trial&quot;</span> }
-        }
-    },
-    FieldOps = <span class="hljs-keyword">new</span>[]
-    {
-        <span class="hljs-keyword">new</span> FieldPartialUpdateOp(<span class="hljs-string">&quot;tags&quot;</span>, FieldPartialUpdateOpType.ArrayRemove)
-    }
-});
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-bash">curl --request POST \
-  --url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
-  --header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
-  --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
-  --data <span class="hljs-string">&#x27;{
-      &quot;collectionName&quot;: &quot;users&quot;,
-      &quot;data&quot;: [{&quot;pk&quot;: 1, &quot;tags&quot;: [&quot;trial&quot;]}],
-      &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_remove&quot;}]
-  }&#x27;</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>Attaching <code translate="no">ARRAY_REMOVE</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a>.</p>
+<p>Attaching <code translate="no">ARRAY_REMOVE</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_REMOVE</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
