@@ -1063,7 +1063,20 @@ string filter = "status == \"active\"";
 
 Entities where `status` is NULL are excluded from the results.
 
-## Nullable fields and default values
+## Element-level nullability for ARRAY fields
+
+Starting in Milvus v3.0.8, in addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field can set `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2) to allow individual elements inside a non-null array to be `NULL`.
+
+`nullable` and `element_nullable` are configured independently:
+
+| `nullable` | `element_nullable` | Behavior |
+| --- | --- | --- |
+| `True` | `False` | The entire array field can be `NULL` or omitted; elements inside a non-null array cannot be `NULL`. |
+| `False` | `True` | Every entity must provide a non-null array, and individual elements inside the array can be `NULL` (for example, `[10, None, 30]`). |
+| `True` | `True` | Both the entire array field and individual elements inside a non-null array can be `NULL`. |
+
+When `element_nullable=True`, a null row (`None` / `null`), an empty array (`[]`), and an array containing null elements (`[None]` / `[null]`) are distinct states, and `max_capacity` counts all logical slots including null elements. The `ARRAY_APPEND` / `ARRAY_REMOVE` partial-update operators are not supported on `element_nullable=True` array fields, and scalar indexes are not supported on them either (element-level filters on these fields always evaluate against raw data). For schema examples, `PATH_REPLACE`, filtering semantics, bulk import, and limits, refer to [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
+
 
 When both `nullable` and `default_value` are configured for a field, the following rules determine how Milvus handles NULL input or missing field values during insertion.
 
