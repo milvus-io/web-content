@@ -295,7 +295,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>Lorsque l’isolation par clé de partition est activée, Milvus regroupe les entités en fonction de la valeur de la clé de partition et crée un index distinct pour chacun de ces groupes. À la réception d’une requête de recherche, Milvus localise l’index en fonction de la valeur de la clé de partition spécifiée dans la condition de filtrage et limite la portée de la recherche aux entités incluses dans cet index, évitant ainsi d’analyser des entités non pertinentes pendant la recherche et améliorant considérablement les performances de recherche.</p><p>Pour plus de détails, consultez la section « <a href="/docs/fr/use-partition-key.md#Use-Partition-Key-Isolation">Utilisation de l’isolation par clé de partition</a> ».</p></td>
+     <td><p>Lorsque l’isolation par clé de partition est activée, Milvus regroupe les entités en fonction de la valeur de la clé de partition et crée un index distinct pour chacun de ces groupes. À la réception d’une requête de recherche, Milvus localise l’index en fonction de la valeur de la clé de partition spécifiée dans la condition de filtrage et limite la portée de la recherche aux entités incluses dans cet index, évitant ainsi de parcourir des entités non pertinentes pendant la recherche et améliorant considérablement les performances de recherche.</p><p>Pour plus de détails, consultez la section « <a href="/docs/fr/use-partition-key.md#Use-Partition-Key-Isolation">Utilisation de l’isolation par clé de partition</a> ».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
@@ -303,7 +303,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">allow_insert_auto_id</code></p></td>
-     <td><p>Détermine si une collection peut accepter des valeurs de clé primaire fournies par l’utilisateur lorsque la fonctionnalité AutoID est activée pour cette collection.</p><ul><li><p>Lorsqu’il est défini sur <strong> « true »</strong>: les insertions, les mises à jour avec insertion (upserts) et les importations en masse utilisent la clé primaire fournie par l’utilisateur si elle est présente ; sinon, les valeurs de clé primaire sont générées automatiquement.</p></li><li><p>Lorsqu’il est défini sur <strong> « false »</strong>: les valeurs de clé primaire fournies par l’utilisateur sont rejetées ou ignorées et les valeurs de clé primaire sont toujours générées automatiquement. La valeur par défaut est <strong> « false</strong> ».</p></li></ul></td>
+     <td><p>Détermine si une collection est autorisée à accepter des valeurs de clé primaire fournies par l’utilisateur lorsque la fonctionnalité AutoID est activée pour cette collection.</p><ul><li><p>Lorsqu’il est défini sur <strong> « true »</strong>: les insertions, les mises à jour avec insertion (upserts) et les importations en masse utilisent la clé primaire fournie par l’utilisateur si elle est présente ; sinon, les valeurs de clé primaire sont générées automatiquement.</p></li><li><p>Lorsqu’il est défini sur <strong> « false »</strong>: les valeurs de clé primaire fournies par l’utilisateur sont rejetées ou ignorées et les valeurs de clé primaire sont toujours générées automatiquement. La valeur par défaut est <strong> « false</strong> ».</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
@@ -313,8 +313,16 @@ curl --request POST \
      <td><p><code translate="no">consistency_level</code></p></td>
      <td><p>Modifie le niveau de cohérence de la collection. Le nouveau niveau s’applique aux recherches et requêtes ultérieures sur cette collection qui ne spécifient pas leur propre niveau de cohérence ; les paramètres par requête restent prioritaires. La valeur doit être l’une des suivantes : « <strong>Strong</strong> », « <strong>Session</strong> », « <strong>Bounded »</strong> (par défaut) ou « <strong>Eventually</strong> ». La modification de cette propriété ne nécessite pas la libération de la collection. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/tune_consistency.md">Niveau de cohérence</a> ».</p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>Le nombre de répliques de la collection. Milvus utilise cette valeur comme nombre de répliques par défaut lors du chargement de la collection ; la modifier sur une collection déjà chargée redimensionne les répliques en place, sans qu’il soit nécessaire de libérer puis de recharger la collection. Pour plus de détails, consultez la section « <a href="/docs/fr/resource_group.md">Gérer les groupes de ressources</a> ».</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>Les groupes de ressources qui hébergent les répliques de la collection, au format d’une chaîne de caractères séparée par des virgules sans espaces (par exemple, <strong>rg1,rg2</strong>). Milvus charge les répliques dans ces groupes de ressources ; la modification de cette propriété sur une collection chargée redistribue les répliques entre les groupes de ressources spécifiés, sans les décharger. Pour plus de détails, consultez la section « <a href="/docs/fr/resource_group.md">Gérer les groupes de ressources</a> ».</p></td>
+   </tr>
 </table>
-<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Exemple 1 : Définition du TTL au niveau de la collection<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Exemple 1 : Définir la durée de vie (TTL) au niveau de la collection<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -329,7 +337,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'extrait de code suivant montre comment définir le TTL d'une collection.</p>
+    </button></h3><p>L'extrait de code suivant montre comment définir la durée de vie (TTL) d’une collection.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -418,7 +426,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Exemple 2 : Définition du TTL au niveau de l’entité<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Exemple 2 : Définir le TTL au niveau de l’entité<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -844,7 +852,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La propriété ` <code translate="no">allow_insert_auto_id</code> ` permet à une collection pour laquelle l’AutoID est activé d’accepter des valeurs de clé primaire fournies par l’utilisateur lors des opérations d’insertion, d’upsert et d’importation en masse. Lorsqu’elle est définie sur <strong>« true »</strong>, Milvus utilise la valeur de clé primaire fournie par l’utilisateur si elle est présente ; sinon, il la génère automatiquement. La valeur par défaut est « <strong>false ».</strong></p>
+    </button></h3><p>La propriété ` <code translate="no">allow_insert_auto_id</code> ` permet à une collection pour laquelle l’AutoID est activé d’accepter des valeurs de clé primaire fournies par l’utilisateur lors des opérations d’insertion, d’upsert et d’importation en masse. Lorsqu’elle est définie sur <strong>« true »</strong>, Milvus utilise la valeur de clé primaire fournie par l’utilisateur si elle est présente ; sinon, il en génère une automatiquement. La valeur par défaut est <strong>« false ».</strong></p>
 <p>L'exemple ci-dessous montre comment activer la propriété ` <code translate="no">allow_insert_auto_id</code>` :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -1048,7 +1056,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>L'extrait de code suivant modifie le niveau de cohérence d'une collection existante pour le définir sur « <strong>Eventually</strong> ». Le nouveau niveau s'applique aux recherches et requêtes ultérieures sur cette collection qui ne définissent pas explicitement de niveau de cohérence ; les paramètres par requête restent prioritaires. Pour plus de détails, reportez-vous à <a href="/docs/fr/tune_consistency.md">la section Niveau de cohérence</a>.</p>
+    </button></h3><p>L'extrait de code suivant modifie le niveau de cohérence d'une collection existante pour le définir sur « <strong>Eventually</strong> ». Le nouveau niveau s'applique aux recherches et requêtes ultérieures sur cette collection qui ne définissent pas explicitement de niveau de cohérence ; les paramètres par requête restent prioritaires. Pour plus de détails, consultez la section <a href="/docs/fr/tune_consistency.md">Niveau de cohérence</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

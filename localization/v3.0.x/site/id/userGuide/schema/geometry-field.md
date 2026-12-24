@@ -27,7 +27,7 @@ beta: Milvus 2.6.4+
     </button></h1><p>Saat mengembangkan aplikasi seperti Sistem Informasi Geografis (GIS), alat pemetaan, atau layanan berbasis lokasi, Anda sering kali perlu menyimpan dan melakukan kueri terhadap data geometris. Tipe data ` <code translate="no">GEOMETRY</code> ` di Milvus mengatasi tantangan ini dengan menyediakan cara bawaan untuk menyimpan dan melakukan kueri terhadap data geometris yang fleksibel.</p>
 <p>Gunakan bidang GEOMETRY ketika Anda perlu menggabungkan kesamaan vektor dengan batasan spasial, misalnya:</p>
 <ul>
-<li><p>Layanan Berbasis Lokasi (LBS): “temukan POI serupa <strong>di dalam blok</strong> kota ini”</p></li>
+<li><p>Layanan Berbasis Lokasi (LBS): “temukan POI serupa <strong>di dalam</strong> blok kota ini”</p></li>
 <li><p>Pencarian multimodal: “temukan foto serupa <strong>dalam radius 1 km</strong> dari titik ini”</p></li>
 <li><p>Peta &amp; logistik: “aset <strong>di dalam</strong> suatu wilayah” atau “rute <strong>yang memotong</strong> jalur”</p></li>
 </ul>
@@ -1320,7 +1320,7 @@ curl --request POST \
       </svg>
     </button></h2><p>Secara default, kueri pada bidang <code translate="no">GEOMETRY</code> tanpa indeks akan melakukan pemindaian penuh terhadap semua baris, yang dapat memakan waktu lama pada kumpulan data yang besar. Untuk mempercepat kueri geometris, buat indeks <code translate="no">RTREE</code> pada bidang GEOMETRY Anda.</p>
 <p>Untuk detailnya, lihat <a href="/docs/id/rtree.md">RTREE</a>.</p>
-<h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
+<h2 id="FAQ" class="common-anchor-header">Pertanyaan Umum<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -1366,7 +1366,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Ya, bidang <code translate="no">GEOMETRY</code> mendukung mmap. Untuk informasi lebih lanjut, lihat <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">Menggunakan mmap</a>.</p>
+    </button></h3><p>Ya, bidang <code translate="no">GEOMETRY</code> mendukung mmap. Untuk informasi lebih lanjut, lihat <a href="/docs/id/mmap.md">Menggunakan mmap</a>.</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">Apakah saya dapat mendefinisikan bidang GEOMETRY sebagai nullable atau menetapkan nilai default?<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -36,7 +36,7 @@ title: Menginstal Milvus Cluster dengan Helm
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Helm menggunakan format pengemasan yang disebut chart. Chart adalah kumpulan berkas yang mendeskripsikan sekumpulan sumber daya Kubernetes yang saling terkait. Milvus menyediakan serangkaian chart untuk membantu Anda mengimplementasikan dependensi dan komponen Milvus.</p>
+    </button></h2><p>Helm menggunakan format pengemasan yang disebut chart. Chart adalah kumpulan berkas yang mendeskripsikan sekumpulan sumber daya Kubernetes yang saling terkait. Milvus menyediakan serangkaian chart untuk membantu Anda menerapkan dependensi dan komponen Milvus.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Persyaratan<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -86,7 +86,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <pre><code translate="no" class="language-bash">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Repositori Milvus Helm Charts di <code translate="no">https://github.com/milvus-io/milvus-helm</code> telah diarsipkan. Kami sekarang menggunakan repositori baru di <code translate="no">https://github.com/zilliztech/milvus-helm</code>. Repositori yang diarsipkan masih tersedia untuk chart hingga versi 4.0.31, tetapi gunakan repositori baru untuk rilis selanjutnya.</p>
+<p>Repositori Milvus Helm Charts di <code translate="no">https://github.com/milvus-io/milvus-helm</code> telah diarsipkan. Kami sekarang menggunakan repositori baru di <code translate="no">https://github.com/zilliztech/milvus-helm</code>. Repositori yang diarsipkan masih tersedia untuk chart hingga versi 4.0.31, tetapi gunakan repositori baru untuk rilis yang lebih baru.</p>
 </div>
 <p>Kemudian, unduh Milvus Helm Charts dari repositori tersebut sebagai berikut:</p>
 <pre><code translate="no"><span class="hljs-variable">$ </span>helm repo update
@@ -127,7 +127,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <p><strong>Butuh penyebaran mandiri?</strong></p>
 <p>Jika Anda lebih memilih untuk menyebarkan Milvus dalam mode mandiri (satu node) untuk pengembangan atau pengujian, gunakan perintah ini:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -140,9 +140,9 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <div class="alert note">
 <p>Untuk mode layanan, atur ` <code translate="no">woodpecker.image.tag</code> ` ke <a href="/docs/id/woodpecker.md#Milvus-and-Woodpecker-versions">gambar server Woodpecker yang direkomendasikan untuk rilis Milvus Anda</a>.</p>
 </div>
-<p>Perintah berikut ini menerapkan kluster Milvus dengan pengaturan yang dioptimalkan untuk v3.0.7, menggunakan Woodpecker sebagai antrian pesan yang direkomendasikan:</p>
+<p>Perintah berikut ini menerapkan kluster Milvus dengan pengaturan yang dioptimalkan untuk v3.0.8, menggunakan Woodpecker sebagai antrian pesan yang direkomendasikan:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
@@ -153,7 +153,7 @@ standard (default)    k8s.io/minikube-hostpath     Delete           Immediate   
 <p><strong>Fungsi perintah ini:</strong></p>
 <ul>
 <li>Menonaktifkan <strong>Pulsar</strong> (<code translate="no">pulsarv3.enabled=false</code>) dan menggunakan <strong>Woodpecker</strong> sebagai antrian pesan (direkomendasikan untuk mengurangi beban pemeliharaan)</li>
-<li>Menjalankan <strong>Woodpecker sebagai layanan khusus</strong> (StatefulSet terpisah), bukan tertanam di dalam node streaming</li>
+<li>Menjalankan <strong>Woodpecker sebagai layanan khusus</strong> (StatefulSet terpisah), bukan tertanam dalam node streaming</li>
 <li>Mengaktifkan komponen <strong>Streaming Node</strong> baru untuk meningkatkan kinerja</li>
 <li>Menonaktifkan <strong>Index Node</strong> versi lama (fungsionalitasnya kini ditangani oleh Data Node)</li>
 </ul>
@@ -195,10 +195,10 @@ Perintah di atas menerapkan Milvus dengan konfigurasi yang direkomendasikan. Unt
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Pastikan deployment Anda berhasil dengan memeriksa status pod:</p>
+    </button></h3><p>Pastikan penyebaran Anda berhasil dengan memeriksa status pod:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>Tunggu hingga semua pod menampilkan status “Running”.</strong> Dengan konfigurasi v3.0.7, Anda seharusnya melihat pod yang mirip dengan:</p>
+<p><strong>Tunggu hingga semua pod menampilkan status “Running”.</strong> Dengan konfigurasi v3.0.8, Anda seharusnya melihat pod yang mirip dengan:</p>
 <pre><code translate="no">NAME                                             READY  STATUS   RESTARTS  AGE
 my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><span class="hljs-operator">-</span>etcd<span class="hljs-number">-0</span>                                <span class="hljs-number">1</span><span class="hljs-operator">/</span><span class="hljs-number">1</span>    <span class="hljs-keyword">Running</span>   <span class="hljs-number">0</span>        <span class="hljs-number">3</span>m23s
 my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><span class="hljs-operator">-</span>etcd<span class="hljs-number">-1</span>                                <span class="hljs-number">1</span><span class="hljs-operator">/</span><span class="hljs-number">1</span>    <span class="hljs-keyword">Running</span>   <span class="hljs-number">0</span>        <span class="hljs-number">3</span>m23s
@@ -223,7 +223,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <li><strong>Ketergantungan</strong>: <code translate="no">etcd</code> (metadata), <code translate="no">minio</code> (penyimpanan objek), <code translate="no">woodpecker</code> (antrian pesan)</li>
 </ul>
 <div class="alert note">
-<p>Dengan <code translate="no">streaming.woodpecker.embedded=false</code>, Woodpecker berjalan sebagai <strong>StatefulSet khusus</strong> (<code translate="no">my-release-milvus-woodpecker</code>, 4 replika secara default — kuorum 3 node ditambah satu cadangan untuk toleransi kesalahan; jangan atur <code translate="no">woodpecker.replicaCount</code> di bawah 3) yang didukung oleh layanan headless, menggunakan MinIO sebagai backend penyimpanannya — sehingga klaster memiliki set pod <code translate="no">woodpecker</code> terpisah, berbeda dari node streaming.</p>
+<p>Dengan <code translate="no">streaming.woodpecker.embedded=false</code>, Woodpecker berjalan sebagai <strong>StatefulSet khusus</strong> (<code translate="no">my-release-milvus-woodpecker</code>, 4 replika secara default — kuorum 3 node ditambah satu cadangan untuk toleransi kesalahan; jangan atur <code translate="no">woodpecker.replicaCount</code> di bawah 3) yang didukung oleh layanan headless, menggunakan MinIO sebagai backend penyimpanannya — sehingga klaster memiliki kumpulan pod <code translate="no">woodpecker</code> terpisah, berbeda dari node streaming.</p>
 </div>
 <p>Anda juga dapat mengakses <strong>Milvus WebUI</strong> di <code translate="no">http://127.0.0.1:9091/webui/</code> setelah pengalihan port disiapkan (lihat langkah berikutnya). Untuk detailnya, lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a>.</p>
 <h3 id="3-Connect-to-Milvus" class="common-anchor-header">3. Terhubung ke Milvus<button data-href="#3-Connect-to-Milvus" class="anchor-icon" translate="no">
@@ -241,7 +241,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Untuk terhubung ke kluster Milvus Anda dari luar Kubernetes, Anda perlu mengatur penerusan port.</p>
+    </button></h3><p>Untuk terhubung ke kluster Milvus Anda dari luar Kubernetes, Anda perlu mengatur pengalihan port.</p>
 <p><strong>Konfigurasikan port forwarding:</strong></p>
 <pre><code translate="no" class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530
 <button class="copy-code-btn"></button></code></pre>
@@ -359,7 +359,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <div class="alert note">
 <ul>
 <li>Untuk menginstal instance Milvus dalam mode mandiri di mana semua komponen Milvus terdapat dalam satu pod, Anda harus menjalankan perintah ` <code translate="no">helm template my-release --set cluster.enabled=false --set etcd.replicaCount=1 --set minio.mode=standalone --set pulsarv3.enabled=false --set standalone.messageQueue=woodpecker --set woodpecker.enabled=true --set streaming.enabled=true zilliztech/milvus &gt; milvus_manifest.yaml</code> ` sebagai gantinya untuk menghasilkan templat chart untuk instance Milvus dalam mode mandiri.</li>
-<li>Untuk mengubah konfigurasi Milvus, unduh <a href="https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml"><code translate="no">values.yaml</code></a> templat, masukkan pengaturan yang Anda inginkan ke dalamnya, dan gunakan <code translate="no">helm template -f values.yaml my-release zilliztech/milvus &gt; milvus_manifest.yaml</code> untuk merender manifest sesuai dengan pengaturan tersebut.</li>
+<li>Untuk mengubah konfigurasi Milvus, unduh <a href="https://raw.githubusercontent.com/zilliztech/milvus-helm/master/charts/milvus/values.yaml"><code translate="no">values.yaml</code></a> templat tersebut, masukkan pengaturan yang Anda inginkan ke dalamnya, lalu gunakan <code translate="no">helm template -f values.yaml my-release zilliztech/milvus &gt; milvus_manifest.yaml</code> untuk merender manifest sesuai dengan pengaturan tersebut.</li>
 </ul>
 </div>
 <h3 id="2-Download-image-pulling-script" class="common-anchor-header">2. Unduh skrip pengunduhan gambar<button data-href="#2-Download-image-pulling-script" class="anchor-icon" translate="no">

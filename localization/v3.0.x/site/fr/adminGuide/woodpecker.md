@@ -4,7 +4,7 @@ title: Woodpecker
 related_key: Woodpecker
 summary: >-
   Découvrez comment Woodpecker fonctionne en tant que file d'attente de messages
-  par défaut (WAL) dans Milvus, et comment l'exécuter en mode intégré ou en mode
+  (WAL) par défaut dans Milvus, et comment l'exécuter en mode intégré ou en mode
   service.
 ---
 <h1 id="Woodpecker" class="common-anchor-header">Woodpecker<button data-href="#Woodpecker" class="anchor-icon" translate="no">
@@ -240,7 +240,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Cet exemple configure Woodpecker comme file d’attente de messages et active le nœud de streaming. L’utilisation de <code translate="no">kubectl create -f</code> évite de déclencher par inadvertance une mise à jour progressive sur un cluster <code translate="no">my-release</code> existant (la réponse<code translate="no">AlreadyExists</code> est renvoyée à la place). Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.7</code>), téléchargez <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.7</code> avant d’exécuter <code translate="no">kubectl create -f</code>. Le premier démarrage peut prendre un certain temps pour récupérer les images ; attendez que tous les pods soient prêts :</p>
+<p>Cet exemple configure Woodpecker comme file d’attente de messages et active le nœud de streaming. L’utilisation de <code translate="no">kubectl create -f</code> évite de déclencher par inadvertance une mise à jour progressive sur un cluster <code translate="no">my-release</code> existant (la réponse<code translate="no">AlreadyExists</code> est renvoyée à la place). Pour déployer une version spécifique de Milvus (par exemple, <code translate="no">v3.0.8</code>), téléchargez <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> et définissez <code translate="no">spec.components.image</code> sur <code translate="no">milvusdb/milvus:v3.0.8</code> avant d’exécuter <code translate="no">kubectl create -f</code>. Le premier démarrage peut prendre un certain temps pour récupérer les images ; attendez que tous les pods soient prêts :</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -282,7 +282,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>Déployez ensuite à l’aide de l’un des exemples suivants :</p>
 <p>– Déploiement en cluster (paramètres recommandés avec Woodpecker et Streaming Node activés) :</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -290,7 +290,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– Déploiement autonome (Woodpecker activé) :</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -342,7 +342,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>Suivez les instructions de la section « <a href="/docs/fr/install_standalone-docker-compose.md">Exécuter Milvus avec Docker Compose</a> ». Exemple :</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -380,7 +380,7 @@ docker restart milvus-standalone
 </div>
 <p><strong>Le mode service</strong> de Woodpecker est une fonctionnalité <strong>de Milvus 3.0</strong>. Pour les déploiements distribués/en cluster, vous pouvez exécuter Woodpecker en tant que <strong>service dédié</strong> (pods séparés) plutôt que de l’intégrer au nœud de streaming en définissant ` <code translate="no">streaming.woodpecker.embedded=false</code>` :</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
@@ -639,7 +639,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">Première version</a> · <a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">Dernière version</a></td></tr>
 <tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.8+ (prévue pour la version 3.0.x)</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">Mise à jour des dépendances de la branche 3.0</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p>Milvus 3.x prend également en charge le mode intégré. Dans ce mode, la bibliothèque Woodpecker fournie utilise la version indiquée dans la colonne « client », et aucune image serveur distincte n'est requise.</p>
@@ -659,7 +659,7 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Milvus 2.6.x, mode intégré.</strong> Nous recommandons la version v2.6.28 ou ultérieure. L’ <code translate="no">v0.1.49</code> de Woodpecker fournie dans la version v2.6.28 réduit les temps d’attente lors du roulement des segments WAL dans le stockage d’objets et corrige un problème de relecture pouvant entraîner l’arrêt prématuré des lectures pendant la compaction. <a href="https://github.com/milvus-io/milvus/pull/55723">Corrections du WAL intégré</a></li>
+<li><strong>Milvus 2.6.x, mode intégré.</strong> Nous recommandons la version v2.6.28 ou ultérieure. L’ <code translate="no">v0.1.49</code> de Woodpecker fournie avec la version v2.6.28 réduit les temps d’attente lors du roulement des segments WAL dans le stockage d’objets et corrige un problème de relecture pouvant entraîner l’arrêt prématuré des lectures pendant la compaction. <a href="https://github.com/milvus-io/milvus/pull/55723">Corrections du WAL intégré</a></li>
 <li><strong>Milvus 3.0.x, mode service.</strong> Nous recommandons la version 3.0.7 ou ultérieure avec l’ <code translate="no">v0.1.50</code> du serveur Woodpecker. Mettez à niveau les nœuds de stockage Woodpecker déployés séparément vers cette image afin que le nettoyage supprime les objets WAL du compartiment après la troncature. <a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Notes de mise à jour de Woodpecker v0.1.50</a></li>
 </ul>
 <p>Choisissez le dernier correctif stable de votre série Milvus. Pour vérifier la version de Woodpecker incluse, consultez <code translate="no">pkg/go.mod</code> à la <a href="https://github.com/milvus-io/milvus/releases">balise de version Milvus</a> correspondante.</p>

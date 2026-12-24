@@ -58,7 +58,7 @@ beta: Milvus 3.0.x
    <span>„Rechenleistung zu den Daten bringen“-Workflow</span>
   
  </span></p>
-<p>Sobald eine externe Sammlung erstellt ist, kann sie direkt auf Ihre Daten zugreifen und diese an demselben Ort belassen, an dem Sie sie speichern. Im Hintergrund erstellt Milvus Manifestdateien, um die Zuordnungen zwischen den Milvus-Metadaten und den Zeilen in externen Datendateien zu erfassen. Sobald die Manifestdateien bereitstehen, können Sie in der externen Sammlung Indizes erstellen, genau wie in jeder verwalteten Sammlung.</p>
+<p>Sobald eine externe Sammlung erstellt ist, kann sie direkt auf Ihre Daten zugreifen und diese an demselben Ort belassen, an dem Sie sie speichern. Im Hintergrund erstellt Milvus Manifestdateien, um die Zuordnungen zwischen den Milvus-Metadaten und den Zeilen in den externen Datendateien zu erfassen. Sobald die Manifestdateien fertig sind, können Sie in der externen Sammlung Indizes erstellen, genau wie in jeder verwalteten Sammlung.</p>
 <p>Wenn sich Ihre Daten ändern, werden die Metadaten durch manuelles Auslösen einer Aktualisierung innerhalb von weniger als einer Sekunde aktualisiert, sodass Milvus stets auf dem neuesten Stand bleibt.</p>
 <h2 id="Step-1-Create-schema" class="common-anchor-header">Schritt 1: Schema erstellen<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -159,12 +159,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>Format der Quelldaten. Verwenden Sie „ <code translate="no">parquet</code> “ für Parquet-Dateien oder „ <code translate="no">iceberg-table</code> “ für eine Iceberg-Tabelle. Bei Iceberg muss „ <code translate="no">external_source</code> “ auf die JSON-Metadatendatei der Tabelle verweisen.</p></td>
+     <td><p>Format der Quelldaten. Verwenden Sie <code translate="no">parquet</code> für Parquet-Dateien, <code translate="no">lance-table</code> für ein Lance-Datensatzverzeichnis, <code translate="no">vortex</code> für Vortex-Dateien oder <code translate="no">iceberg-table</code> für eine Iceberg-Tabelle. Bei Iceberg muss <code translate="no">external_source</code> auf die JSON-Metadatendatei der Tabelle verweisen.</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>Eine gültige Snapshot-ID aus den Metadaten der Iceberg-Tabelle. Dieser Parameter gilt nur, wenn Sie „ <code translate="no">format</code> “ auf „ <code translate="no">iceberg-table</code> “ setzen.</p></td>
+     <td><p>Eine gültige Snapshot-ID aus den Metadaten der Quelltabelle. Bei Iceberg (<code translate="no">iceberg-table</code>) wird damit der zu lesende Iceberg-Snapshot festgelegt. Bei Lance (<code translate="no">lance-table</code>) wird damit eine bestimmte Lance-Datensatzversion festgelegt, sodass Aktualisierungen auch nach dem Überschreiben des Datensatzes weiterhin diese Version lesen. Lassen Sie diesen Parameter weg, um immer die neueste Version zu lesen. Dieser Parameter gilt nur, wenn Sie „ <code translate="no">format</code> “ auf „ <code translate="no">iceberg-table</code> “ oder „ <code translate="no">lance-table</code> “ setzen.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -174,7 +174,7 @@ schema := entity.NewSchema().
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>Für eine Iceberg-Tabelle auf AWS S3 verwendet der folgende ` <code translate="no">external_spec</code> ` die IAM-Authentifizierung. Die Milvus-Bereitstellung muss bereits Zugriff auf die Metadaten-JSON-Datei sowie auf die darin referenzierten Manifest- und Datendateien haben.</p>
+<p>Für eine Iceberg-Tabelle auf AWS S3 verwendet die folgende „ <code translate="no">external_spec</code> “ die IAM-Authentifizierung. Die Milvus-Bereitstellung muss bereits Zugriff auf die Metadaten-JSON-Datei sowie auf die darin referenzierten Manifest- und Datendateien haben.</p>
 <p>Setzen Sie „ <code translate="no">external_source</code> “ auf Ihre Metadatendatei, z. B. „ <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code> “. Ersetzen Sie „ <code translate="no">snapshot_id</code> “ durch eine vorhandene Snapshot-ID aus dieser Datei und passen Sie „ <code translate="no">extfs</code> “ an Ihre Speicherumgebung an.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
@@ -188,9 +188,23 @@ schema := entity.NewSchema().
 <button class="copy-code-btn"></button></code></pre>
 <p>Informationen zu unterstützten Speicheranbietern und Iceberg-Einschränkungen finden Sie unter <a href="/docs/de/storage-v3.md">„Storage V3</a>“.</p>
 <p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>Für ein Lance-Datensatzverzeichnis auf AWS S3 setzen Sie „ <code translate="no">external_source</code> “ auf die URI des Datensatzverzeichnisses und „ <code translate="no">format</code> “ auf „ <code translate="no">lance-table</code> “. Um eine feste Datensatzversion zu fixieren, anstatt immer die neueste zu lesen, fügen Sie „ <code translate="no">snapshot_id</code> “ mit der Zielversionsnummer von Lance hinzu.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> Die Versionsnummer wird als JSON-Zahl oder als numerische Zeichenfolge akzeptiert, z. B. <code translate="no">&quot;1&quot;</code>. Vergewissern Sie sich nach der Aktualisierung der Sammlung, dass die festgelegte Version gelesen wird, indem Sie die Zeilenanzahl – beispielsweise <code translate="no">count(*)</code> über eine Abfrage oder die Statistik „ <code translate="no">row_count</code> “ der Sammlung – mit der Anzahl der Zeilen in dieser Version des Datensatzes vergleichen. Ein Wert, der nicht als Ganzzahl interpretiert werden kann, wie z. B. <code translate="no">&quot;v2&quot;</code>, wird abgelehnt: Das Erstellen oder Aktualisieren der Sammlung schlägt mit einem „invalid-spec“-Fehler fehl, anstatt stillschweigend auf die neueste Version zurückzugreifen. Nur wenn <code translate="no">snapshot_id</code> weggelassen wird, wird bei der Aktualisierung die neueste Version ausgewählt.</p>
+<p></details></p>
 <p><details summary="Authentication Options"></p>
-<p>Sie haben folgende Möglichkeiten, die Authentifizierungseinstellungen festzulegen:</p>
-<h3 id="Use-AWS-AKSK" class="common-anchor-header">AWS-AK/SK verwenden<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
+<p>Sie haben die folgenden Optionen, um die Authentifizierungseinstellungen festzulegen:</p>
+<h3 id="Use-AWS-AKSK" class="common-anchor-header">AWS AK/SK verwenden<button data-href="#Use-AWS-AKSK" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -205,7 +219,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Diese Option gilt für selbst gehostetes MinIO oder für den Fall, dass Sie über AK/SK für Ihre Arbeit verfügen.</p>
+    </button></h3><p>Diese Option gilt für selbst gehostetes MinIO oder für den Fall, dass Sie über AK/SK für die Arbeit verfügen.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -352,7 +366,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Diese Option gilt, wenn Ihre Organisation verschiedene AWS-Konten verwendet, um den Milvus-Cluster und den Bucket zu verwalten, in dem sich die Zieldatendateien befinden.</p>
+    </button></h3><p>Diese Option gilt, wenn Ihre Organisation verschiedene AWS-Konten zur Verwaltung des Milvus-Clusters und des Buckets verwendet, in dem die Zieldatendateien gespeichert sind.</p>
 <p>In diesem Fall sollte der Bucket-Eigentümer eine IAM-Rolle erstellen, die</p>
 <ul>
 <li><p>„ <code translate="no">AmazonS3FullAccess</code> “ oder eine detailliertere Richtlinie für den Bucket-Zugriff zuweist.</p></li>
@@ -455,10 +469,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>Intervall in Sekunden, in dem Milvus temporäre Authentifizierungsdaten abruft.</p></td>
+     <td><p>Gewünschte Gültigkeitsdauer (TTL) der temporären Anmeldeinformationen in Sekunden.</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">Verwenden Sie einen Anmeldeinformations-Broker<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Anstatt statische Anmeldeinformationen in „ <code translate="no">external_spec</code> “ einzubetten, können Sie Milvus zeitlich begrenzte Speicher-Anmeldeinformationen von einem Anmeldeinformations-Broker abrufen lassen. Setzen Sie „ <code translate="no">extfs.credential_endpoint</code> “ auf die HTTP(S)-Endpunkt-URL des Brokers; die von ihm zurückgegebenen Anmeldeinformationen werden für den Zugriff auf die externen Daten verwendet, und der Broker-Endpunkt selbst muss vom Cluster-Betreiber auf die Whitelist gesetzt werden. Milvus überprüft die externe Quelle und die Spezifikation bei jeder Aktualisierung erneut. Wenn der Endpunkt also später aus „ <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> “ entfernt wird, schlagen nachfolgende Aktualisierungsaufträge mit dem Fehler „ <code translate="no">external source/spec failed revalidation</code> “ fehl.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Die erforderlichen Einstellungen unterscheiden sich je nach Speicheranbieter:</p>
+<table>
+   <tr>
+      <th><p>Anbieter</p></th>
+      <th><p>Erforderliche Einstellungen zusätzlich zu <code translate="no">credential_endpoint</code></p></th>
+      <th><p>Unzulässige Einstellungen</p></th>
+   </tr>
+   <tr>
+      <td><p>S3-kompatibel (<code translate="no">cloud_provider</code> von <code translate="no">aws</code>, <code translate="no">aliyun</code> oder <code translate="no">tencent</code>)</p></td>
+      <td><p><code translate="no">region</code>sowie <code translate="no">role_arn</code> (oder <code translate="no">use_iam: "true"</code>, damit der Broker seine eigene IAM-Identität verwendet, anstatt die Rolle zu übernehmen)</p></td>
+      <td><p><code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP (<code translate="no">cloud_provider</code> oder <code translate="no">gcp</code>)</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> um die eigene Identität des Brokers zu verwenden, oder <code translate="no">gcp_target_service_account</code>, um sich als ein Ziel-Dienstkonto auszugeben</p></td>
+      <td><p><code translate="no">role_arn</code>, <code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">external_id</code>, <code translate="no">session_name</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure (<code translate="no">cloud_provider</code> von <code translate="no">azure</code>, mit einer <code translate="no">azure://</code> -Quell-URI)</p></td>
+      <td><p><code translate="no">access_key_id</code> die den Namen des Speicherkontos enthalten, sowie <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code> und <code translate="no">region</code>; bei <code translate="no">use_iam: "true"</code> ist nur der Name des Speicherkontos erforderlich, wenn die Quell-URI die Azure-Storage-Autorität (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>) angibt. Bei der Form <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> ist <code translate="no">region</code> weiterhin erforderlich, damit die Autorität aufgelöst werden kann.</p></td>
+      <td><p><code translate="no">access_key_value</code>, <code translate="no">role_arn</code>, <code translate="no">gcp_target_service_account</code>, <code translate="no">anonymous</code>; der Broker-IAM lehnt zudem <code translate="no">external_id</code> und <code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>Ein Credential Broker ist kein eigenständiger Anmeldemodus: Neben <code translate="no">credential_endpoint</code> muss die Spezifikation die Cloud-Identitätseinstellungen für den jeweiligen Anbieter enthalten – <code translate="no">role_arn</code> oder <code translate="no">use_iam: &quot;true&quot;</code> für S3-kompatible Anbieter, <code translate="no">use_iam: &quot;true&quot;</code> oder <code translate="no">gcp_target_service_account</code> für GCP sowie die oben genannten Azure-Einstellungen. Diese Identitätseinstellungen schließen sich gegenseitig sowie statische AK/SK und <code translate="no">anonymous=true</code> aus: Ein <code translate="no">external_spec</code> kann genau eine davon verwenden.</li>
+<li>Die optionale Einstellung „ <code translate="no">load_frequency</code> “ gibt die gewünschte Lebensdauer (TTL) der temporären Anmeldeinformationen in Sekunden an. Sie muss für S3-kompatible und GCP-Anmeldeinformationsbroker sowie für den Azure-Broker-IAM-Modus eine ganze Zahl zwischen 900 und 3600 sein; der Azure-Broker-Modus ohne IAM erzwingt diesen Bereich nicht.</li>
+<li>Der Cluster-Operator muss den Broker-Endpunkt in „ <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> “ auf die Zulassungsliste setzen. Diese Konfiguration ist standardmäßig eine leere Liste, was bedeutet, dass alle Anfragen an den Anmeldeinformationen-Broker abgelehnt werden. Weitere Informationen finden Sie unter <a href="/docs/de/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">„common.security.credentialBrokerAllowedEndpoints</a>“.</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">Schritt 2: Felder hinzufügen<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -475,7 +545,7 @@ schema := entity.NewSchema().
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Sobald das Schema fertig ist, können Sie wie folgt Felder hinzufügen:</p>
+    </button></h2><p>Sobald das Schema fertig ist, können Sie Felder wie folgt hinzufügen:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -586,8 +656,55 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>Zusätzlich zu Feldern auf oberster Ebene kann eine externe Sammlung StructArray-Felder enthalten, deren Elemente aus einer Struct- oder List-of-Structs-Spalte in der externen Datenquelle gelesen werden. Weitere Informationen finden Sie unter <a href="/docs/de/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">„Verwenden eines StructArray-Feldes in einer externen Sammlung</a>“.</li>
+<li>Zusätzlich zu Feldern auf oberster Ebene kann eine externe Sammlung „StructArray“-Felder enthalten, deren Elemente aus einer „Struct“- oder „List-of-Structs“-Spalte in der externen Datenquelle gelesen werden. Weitere Informationen finden Sie unter <a href="/docs/de/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">„Verwenden eines StructArray-Feldes in einer externen Sammlung</a>“.</li>
 <li>Das dynamische Feld ist nur in externen Sammlungen verfügbar, die das Format „ <code translate="no">milvus-table</code> “ verwenden, bei dem die versteckte Spalte „ <code translate="no">$meta</code> “ vom Quell-Snapshot bereitgestellt wird. Das Aktivieren des dynamischen Feldes in einer externen Sammlung mit einem anderen Format schlägt fehl. Weitere Informationen finden Sie unter <a href="/docs/de/enable-dynamic-field.md">„Dynamisches Feld aktivieren</a>“.</li>
+</ul>
+</div>
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">Vorkalkulierte spärliche Vektoren zuordnen<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Eine externe Sammlung kann ein spärliches Vektorfeld bereitstellen, dessen Werte in den Quelldaten vorab berechnet wurden. Deklarieren Sie das Feld als „ <code translate="no">SPARSE_FLOAT_VECTOR</code> “ und ordnen Sie es der Quellspalte mit dem Attribut „ <code translate="no">external_field</code> “ zu, wie Sie es bei jedem anderen Feld tun würden:</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>Die Quellspalte kann spärliche Vektoren in einer der folgenden Darstellungen speichern, sofern das Quelldateiformat dies unterstützt:</p>
+<table>
+<thead>
+<tr><th>Darstellung</th><th>Beschreibung</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow <code translate="no">map&lt;index, weight&gt;</code></td><td>Eine „Arrow Map“-Spalte mit ganzzahligen Indizes und Gleitkomma-Gewichten.</td></tr>
+<tr><td>Arrow <code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>Eine „Struct“-Spalte mit parallelen Index- und Gewichtslisten. Die untergeordneten Listen können „ <code translate="no">list</code> “ oder „ <code translate="no">large_list</code> “ lauten.</td></tr>
+<tr><td>Binär</td><td>Rohbytes, die aufeinanderfolgende Paare aus „ <code translate="no">(uint32, float32)</code> “-Indizes und -Gewichten kodieren. Ein separater „ <code translate="no">dim</code> “-Wert ist nicht erforderlich.</td></tr>
+</tbody>
+</table>
+<p>Indizes (<code translate="no">I</code>) können vom Typ <code translate="no">int32</code>, <code translate="no">uint32</code>, <code translate="no">int64</code> oder <code translate="no">uint64</code> sein, und Gewichte (<code translate="no">V</code>) können vom Typ <code translate="no">float32</code> oder <code translate="no">float64</code> sein.</p>
+<p>Beim Einlesen der externen Daten werden die Zeilen auf aufsteigende Indizes normiert, ohne die Quelldateien zu verändern. Die folgenden Quellzeilen werden verworfen:</p>
+<ul>
+<li>Zeilen, die doppelte Indizes enthalten.</li>
+<li>Zeilen mit einem Index außerhalb des Bereichs „ <code translate="no">[0, UINT32_MAX)</code> “.</li>
+<li>Zeilen mit einem negativen oder unendlichen Gewicht oder einem Gewicht, das nicht in einen `float32` passt.</li>
+<li>Binäre Zeilen, die keine vollständigen „ <code translate="no">(uint32, float32)</code> “-Paare enthalten.</li>
+</ul>
+<p>Die Behandlung von Nullwerten ist auf der Ebene ganzer Zeilen tolerant, innerhalb der Zeilen jedoch streng: Felder, die Nullwerte zulassen, akzeptieren Null-Zeilen; leere Zeilen bleiben leere spärliche Vektoren; und eine Struct, die nicht null ist und deren beide untergeordnete Listen null sind, stellt ebenfalls einen leeren Vektor dar. Eine Struct mit nur einer untergeordneten Liste, die null ist, oder mit null Indizes oder Gewichten innerhalb einer Liste wird jedoch abgelehnt.</p>
+<div class="alert note">
+<ul>
+<li>Das Hinzufügen eines Spare-Vektor-Feldes zu einer bereits erstellten externen Sammlung folgt denselben Regeln zur Schemaentwicklung wie andere Felder: Ordnen Sie es mit „ <code translate="no">external_field</code> “ zu und aktualisieren Sie die Sammlung. Informationen zu den Entwicklungsbeschränkungen finden Sie unter <a href="/docs/de/alter-external-collection-schema.md">„Alter External Collection Schema</a>“.</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Schritt 3: Erstellen einer Sammlung<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">

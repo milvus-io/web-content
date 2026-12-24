@@ -18,7 +18,7 @@ summary: 在分析過程中，使用停用詞過濾器從已分詞的文字中�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">stop</code> 篩選器會從分詞後的文字中移除指定的停用詞，有助於排除常見且意義較少的詞彙。您可以透過<code translate="no">stop_words</code> 參數來設定停用詞清單。</p>
+    </button></h1><p><code translate="no">stop</code> 篩選器會從分詞後的文字中移除指定的停用詞，有助於剔除常見且意義較少的詞彙。您可以透過<code translate="no">stop_words</code> 參數來設定停用詞清單。</p>
 <h2 id="Configuration" class="common-anchor-header">設定<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -34,7 +34,7 @@ summary: 在分析過程中，使用停用詞過濾器從已分詞的文字中�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">stop</code> 篩選器可透過<code translate="no">stop_words</code> 參數以內嵌方式接受停用詞清單，或透過<code translate="no">stop_words_file</code> 參數從已註冊的檔案資源中讀取停用詞清單。</p>
+    </button></h2><p><code translate="no">stop</code> 過濾器可透過<code translate="no">stop_words</code> 參數以內嵌方式指定停用詞清單，或透過<code translate="no">stop_words_file</code> 參數從已註冊的檔案資源中載入停用詞清單。</p>
 <h3 id="Inline-stop-words-list" class="common-anchor-header">內嵌停用詞清單<button data-href="#Inline-stop-words-list" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -155,11 +155,11 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>要從分詞過程中移除的詞彙清單。預設情況下，此篩選器會使用內建的<code translate="no">_english_</code> 字典。您可以透過以下三種方式覆寫或擴充該字典：</p><ul><li><p><strong>內建字典</strong>– 提供以下任一語言別名以使用預定義字典：</p><p><code translate="no">"_arabic_"</code>,<code translate="no">"_english_"</code>,<code translate="no">"_danish_"</code>,<code translate="no">"_dutch_"</code>,<code translate="no">"_finnish_"</code>,<code translate="no">"_french_"</code>,<code translate="no">"_german_"</code>,<code translate="no">"_hungarian_"</code>,<code translate="no">"_italian_"</code>,<code translate="no">"_norwegian_"</code>,<code translate="no">"_portuguese_"</code>,<code translate="no">"_russian_"</code>,<code translate="no">"_spanish_"</code>,<code translate="no">"_swedish_"</code>,<code translate="no">"_thai_"</code></p></li><li><p><strong>自訂清單</strong>– 傳入您自訂的術語陣列，例如<code translate="no">["foo", "bar", "baz"]</code> 。</p></li><li><p><strong>混合清單</strong>– 結合別名與自訂詞彙，例如<code translate="no">["of", "to", "_english_"]</code> 。</p><p>有關每個預定義字典確切內容的詳細資訊，請參閱<a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>。若要檢視阿拉伯語或泰語字典，請參閱<a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">阿拉伯語停用詞清單</a>或<a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">泰語停用詞清單</a>。</p></li></ul></td>
+     <td><p>要從分詞過程中移除的單字清單。預設情況下，此篩選器會使用內建的<code translate="no">_english_</code> 字典。您可以透過以下三種方式覆寫或擴充該字典：</p><ul><li><p><strong>內建字典</strong>– 提供以下任一語言別名以使用預定義字典：</p><p><code translate="no">"_arabic_"</code>,<code translate="no">"_english_"</code>,<code translate="no">"_danish_"</code>,<code translate="no">"_dutch_"</code>,<code translate="no">"_finnish_"</code>,<code translate="no">"_french_"</code>,<code translate="no">"_german_"</code>,<code translate="no">"_hungarian_"</code>,<code translate="no">"_italian_"</code>,<code translate="no">"_norwegian_"</code>,<code translate="no">"_portuguese_"</code>,<code translate="no">"_russian_"</code>,<code translate="no">"_spanish_"</code>,<code translate="no">"_swedish_"</code>,<code translate="no">"_thai_"</code></p></li><li><p><strong>自訂清單</strong>– 傳入您自訂的術語陣列，例如<code translate="no">["foo", "bar", "baz"]</code> 。</p></li><li><p><strong>混合清單</strong>– 結合別名與自訂詞彙，例如<code translate="no">["of", "to", "_english_"]</code> 。</p><p>有關各預定義詞典確切內容的詳細資訊，請參閱<a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>。若要檢視阿拉伯語或泰語詞典，請參閱<a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">阿拉伯語停用詞清單</a>或<a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">泰語停用詞清單</a>。</p></li></ul></td>
    </tr>
 </table>
 <p><code translate="no">stop</code> 篩選器是針對分詞器所產生的術語進行處理，因此必須與分詞器搭配使用。有關 Milvus 中可用的分詞器清單，請參閱<a href="/docs/zh-hant/standard-tokenizer.md">「標準分詞器</a>」及其相關頁面。</p>
-<p>定義完<code translate="no">analyzer_params</code> 後，您可在定義集合架構時將其套用至<code translate="no">VARCHAR</code> 欄位。這使Milvus能使用指定的分析器處理該欄位中的文字，以實現高效的詞元化與過濾。詳細資訊請參閱「<a href="/docs/zh-hant/analyzer-overview.md#Example-use">使用範例</a>」。</p>
+<p>定義<code translate="no">analyzer_params</code> 後，您可在定義集合架構時將其套用至<code translate="no">VARCHAR</code> 欄位。此舉可讓 Milvus 運用指定的分析器處理該欄位中的文字，以實現高效的詞元化與過濾。詳細資訊請參閱<a href="/docs/zh-hant/analyzer-overview.md#Example-use">「使用範例</a>」。</p>
 <h3 id="Load-stop-words-from-a-file-resource" class="common-anchor-header">從檔案資源載入停用詞<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-stop-words-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -175,7 +175,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>對於大型自訂停用詞清單（例如特定語言的清單、領域詞彙表，或您希望在多個集合間共享的清單），請將詞彙儲存於檔案中，並將該檔案註冊為遠端檔案資源，接著透過 `<code translate="no">stop_words_file</code> ` 參數在篩選器中引用該檔案。 您可以單獨使用 `<code translate="no">stop_words_file</code> `，或與內嵌的 `<code translate="no">stop_words</code>` 搭配使用；當兩者皆設定時，篩選器會將這兩個來源合併為單一的停用詞清單。</p>
+    </button></h3><p>對於大型自訂停用詞清單（例如特定語言的清單、領域詞彙表，或您希望在多個集合間共享的清單），請將詞彙儲存於檔案中，並將該檔案註冊為遠端檔案資源，接著透過<code translate="no">stop_words_file</code> 參數在篩選器中引用該檔案。 您可以單獨使用 `<code translate="no">stop_words_file</code> `，或與內嵌的 `<code translate="no">stop_words</code>` 搭配使用；當兩者皆設定時，篩選器會將這兩個來源合併為單一的停用詞清單。</p>
 <p>該檔案為純 UTF‑8 文字，<strong>每行</strong>包含<strong>一個停用詞</strong>。例如：</p>
 <pre><code translate="no" class="language-plaintext">the
 of
@@ -189,10 +189,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>透過 `<code translate="no">stop_words_file</code>` 在過濾器中引用已註冊的資源：</p>
+<p>註冊路徑必須是您所配置的<code translate="no">rootPath</code> 預設<code translate="no">file_resource</code> 子目錄下的完整物件金鑰，且檔案大小不得超過 64 MiB 的註冊上限（<code translate="no">common.fileResource.maxFileSize</code> ）。有關完整的前綴規則以及替代的<code translate="no">&quot;type&quot;: &quot;local&quot;</code> 格式，請參閱<a href="/docs/zh-hant/manage-file-resources.md">《管理檔案資源》</a>。</p>
+<p>請透過 `<code translate="no">stop_words_file</code>` 在篩選器中引用已註冊的資源：</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -205,7 +206,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">stop_words_file</code> 參數接受具有以下欄位的物件：</p>
+<p><code translate="no">stop_words_file</code> 參數接受一個包含以下欄位的物件：</p>
 <table>
    <tr>
      <th><p><strong>欄位</strong></p></th>
@@ -213,7 +214,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>資源類型。若要註冊透過<code translate="no">add_file_resource</code> 註冊的檔案，請使用<code translate="no">"remote"</code> 。至於自託管部署中使用的<code translate="no">"local"</code> 變體，請參閱《<a href="/docs/zh-hant/manage-file-resources.md">管理檔案資源</a>》。</p></td>
+     <td><p>資源類型。若要使用透過<code translate="no">add_file_resource</code> 註冊的檔案，請使用<code translate="no">"remote"</code> 。關於自託管部署中使用的<code translate="no">"local"</code> 變體，請參閱《<a href="/docs/zh-hant/manage-file-resources.md">管理檔案資源</a>》。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -221,7 +222,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>已註冊資源的物件儲存路徑中的檔案名稱部分（例如，若資源是透過<code translate="no">path="file/stop_words.txt"</code> 註冊的，則為<code translate="no">"stop_words.txt"</code> ）。</p></td>
+     <td><p>已註冊資源的物件儲存路徑中的檔案名稱部分（例如，若資源是透過<code translate="no">path="file/file_resource/stop_words.txt"</code> 註冊的，則為<code translate="no">"stop_words.txt"</code> ）。</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">範例<button data-href="#Examples" class="anchor-icon" translate="no">

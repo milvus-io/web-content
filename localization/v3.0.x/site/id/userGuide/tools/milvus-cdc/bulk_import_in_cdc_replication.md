@@ -1,7 +1,7 @@
 ---
 id: bulk_import_in_cdc_replication.md
 summary: >-
-  Pelajari cara melakukan impor massal ke kluster Milvus yang menggunakan
+  Pelajari cara melakukan impor massal ke klaster Milvus yang menggunakan
   replikasi CDC.
 title: Impor Massal dalam Replikasi CDC
 ---
@@ -38,11 +38,11 @@ title: Impor Massal dalam Replikasi CDC
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Impor massal biasa secara otomatis dikonfirmasi saat pekerjaan impor selesai, yang membuat data yang diimpor langsung terlihat. Dalam topologi replikasi CDC, perilaku ini tidak diperbolehkan karena kluster primer dan siaga harus menampilkan data yang diimpor pada titik logis yang sama.</p>
+    </button></h2><p>Impor massal biasa secara otomatis dikonfirmasi saat pekerjaan impor selesai, sehingga data yang diimpor langsung terlihat. Dalam topologi replikasi CDC, perilaku ini tidak diperbolehkan karena kluster primer dan siaga harus menampilkan data yang diimpor pada titik logis yang sama.</p>
 <p>Sebagai gantinya, jalankan impor dalam mode dua fase komit dengan mengatur ` <code translate="no">auto_commit=false</code>`:</p>
 <ol>
 <li><p><strong>Fase impor</strong>: Milvus memuat data di kluster primer dan mereplikasi impor ke kluster cadangan, tetapi data yang diimpor tetap tidak terlihat. Tugas impor berhenti pada status " <code translate="no">Uncommitted</code> " dan menunggu.</p></li>
-<li><p><strong>Fase komit</strong>: Anda secara eksplisit mengkomit pekerjaan impor pada klaster utama. Komit direplikasi ke klaster siaga sebagai satu pagar terurut, sehingga kedua klaster membuat data yang diimpor terlihat pada titik logis yang sama.</p></li>
+<li><p><strong>Fase komit</strong>: Anda secara eksplisit mengkomit pekerjaan impor pada klaster utama. Komit direplikasi ke klaster siaga sebagai satu pagar terurut, sehingga kedua klaster menampilkan data yang diimpor pada titik logis yang sama.</p></li>
 </ol>
 <h2 id="Step-1-Enable-import-in-a-replicating-cluster" class="common-anchor-header">Langkah 1: Aktifkan impor di kluster yang direplikasi<button data-href="#Step-1-Enable-import-in-a-replicating-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -59,8 +59,8 @@ title: Impor Massal dalam Replikasi CDC
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Impor di kluster replikasi dinonaktifkan secara default. Aktifkan dengan mengatur ` <code translate="no">dataCoord.import.enableInReplicatingCluster</code> ` menjadi ` <code translate="no">true</code> ` pada kluster primer dan kluster siaga.</p>
-<p>Jika Anda mengimplementasikan Milvus dengan Milvus Operator, tambahkan pengaturan berikut ke ` <code translate="no">spec.config</code> ` pada setiap sumber daya ` <code translate="no">Milvus</code> `:</p>
+    </button></h2><p>Impor di kluster replikasi dinonaktifkan secara default. Aktifkan dengan mengatur ` <code translate="no">dataCoord.import.enableInReplicatingCluster</code> ` menjadi ` <code translate="no">true</code> ` pada kluster primer dan kluster standby.</p>
+<p>Jika Anda menerapkan Milvus dengan Milvus Operator, tambahkan pengaturan berikut ke ` <code translate="no">spec.config</code> ` pada setiap sumber daya ` <code translate="no">Milvus</code> `:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">spec:</span>
   <span class="hljs-attr">config:</span>
     <span class="hljs-attr">dataCoord:</span>
@@ -73,7 +73,7 @@ title: Impor Massal dalam Replikasi CDC
     <span class="hljs-attr">enableInReplicatingCluster:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Pengaturan ini dapat diperbarui, sehingga dapat berlaku tanpa perlu melakukan restart penuh.</p>
-<p>Saat pengaturan ini diaktifkan, kluster replikasi hanya menerima impor dengan ` <code translate="no">auto_commit=false</code>`. Tabel berikut mencantumkan permintaan yang umumnya ditolak:</p>
+<p>Saat pengaturan ini diaktifkan, kluster replikasi hanya menerima impor dengan <code translate="no">auto_commit=false</code>. Tabel berikut mencantumkan permintaan yang umumnya ditolak:</p>
 <table>
 <thead>
 <tr><th>Situasi</th><th>Pesan kesalahan</th></tr>
@@ -99,7 +99,7 @@ title: Impor Massal dalam Replikasi CDC
         ></path>
       </svg>
     </button></h2><p>Jalankan semua panggilan impor pada kluster utama. Data yang diimpor dan keputusan komit akan direplikasi ke kluster cadangan secara otomatis, jadi jangan kirimkan atau lakukan komit impor di kluster cadangan secara manual.</p>
-<p>Setiap kluster membaca berkas impor dari penyimpanan objeknya masing-masing. Pastikan berkas yang akan diimpor tersedia di penyimpanan objek primer dan cadangan. Anda dapat mengunggah berkas ke kedua kluster, atau menggunakan penyimpanan objek yang dapat diakses oleh kedua kluster. Jika berkas tidak ada di kluster cadangan, proses impor yang direplikasi akan gagal di sana dengan pesan kesalahan "objek tidak ditemukan".</p>
+<p>Setiap kluster membaca berkas impor dari penyimpanan objeknya masing-masing. Pastikan berkas yang akan diimpor ada di penyimpanan objek primer dan cadangan. Anda dapat mengunggah berkas ke kedua kluster, atau menggunakan penyimpanan objek yang dapat diakses oleh kedua kluster. Jika berkas tidak ada di kluster cadangan, proses impor yang direplikasi akan gagal di sana dengan pesan kesalahan "objek tidak ditemukan".</p>
 <p>Contoh berikut menggunakan helper impor berbasis REST dari <code translate="no">pymilvus.bulk_writer</code>. Nilai ` <code translate="no">url</code> ` adalah alamat Milvus yang sama yang Anda gunakan untuk panggilan API lainnya.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> time
 
@@ -194,7 +194,43 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
         ></path>
       </svg>
     </button></h2><p>Setelah pekerjaan mencapai status " <code translate="no">Completed</code>", entitas yang diimpor akan terlihat di kedua kluster. Muat dan jalankan kueri pada koleksi di kluster primer, lalu jalankan kueri yang sama di kluster cadangan tanpa memuat koleksi tersebut secara manual di sana, dan pastikan entitas yang diimpor terdapat di kedua kluster.</p>
-<p>Cluster siaga bersifat read-only selama masih berstatus siaga. Jangan mengirimkan impor, commit, atau operasi DDL atau DCL lainnya secara langsung ke cluster siaga. Lakukan operasi ini di cluster utama dan biarkan replikasi CDC menerapkannya ke cluster siaga.</p>
+<p>Kluster siaga bersifat hanya baca selama masih berstatus siaga. Jangan mengirimkan impor, komit, atau operasi DDL atau DCL lainnya secara langsung ke kluster siaga. Lakukan operasi ini di kluster utama dan biarkan replikasi CDC menerapkannya ke kluster siaga.</p>
+<h2 id="Snapshot-sourced-imports-and-the-CDC-time-boundary" class="common-anchor-header">Impor yang bersumber dari snapshot dan batas waktu CDC<button data-href="#Snapshot-sourced-imports-and-the-CDC-time-boundary" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Saat Anda menginisialisasi kluster yang direplikasi melalui CDC dengan <a href="/docs/id/manage-snapshots.md">mengimpor dari snapshot</a> alih-alih berkas Parquet, muncul masalah batas tambahan: bundel snapshot dibekukan segera setelah kluster sumber melakukan flush, tetapi bundel tersebut dapat berisi baris yang ditulis <em>setelah</em> posisi flush tempat replikasi CDC diikat. Mengimpor seluruh bundel saat CDC memutar ulang dari posisi tersebut akan menduplikasi bagian akhir snapshot di kluster siaga.</p>
+<p>Untuk impor yang bersumber dari snapshot, gunakan opsi ` <code translate="no">snapshot_pch_end_ts</code> ` untuk memotong bundel pada titik flush sumber. Opsi ini tersedia di Milvus 3.0.8 dan dalam rilis hotfix 3.0.5:</p>
+<pre><code translate="no" class="language-python">resp = bulk_import(
+    url=primary_url,
+    collection_name=collection_name,
+    files=[[<span class="hljs-string">&quot;snapshots/demo_collection/metadata.json&quot;</span>]],  <span class="hljs-comment"># exact snapshot metadata path</span>
+    options={
+        <span class="hljs-string">&quot;backup&quot;</span>: <span class="hljs-string">&quot;true&quot;</span>,
+        <span class="hljs-string">&quot;source_type&quot;</span>: <span class="hljs-string">&quot;snapshot&quot;</span>,
+<span class="highlighted-wrapper-line">        <span class="hljs-string">&quot;snapshot_pch_end_ts&quot;</span>: <span class="hljs-string">&#x27;{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}&#x27;</span>,</span>
+    },
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>Nilainya adalah objek JSON yang memetakan setiap saluran penulisan dari koleksi sumber ke cap waktu data yang telah di-flush pada saluran tersebut, misalnya <code translate="no">{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}</code>. Perilaku:</p>
+<ul>
+<li>Batas tersebut bersifat <strong>inklusif</strong>: baris yang cap waktunya sama dengan batas tersebut diimpor, dan karena sesuai dengan aturan deduplikasi CDC (<code translate="no">TimeTick &lt;= checkpoint</code>), baris tersebut tidak diputar ulang. Baris yang melebihi batas tersebut dibuang dari impor dan diserahkan kepada pemutaran ulang CDC.</li>
+<li>Setiap file sumber dibaca hingga batas yang lebih kecil antara batas saluran dan rentang <code translate="no">end_ts</code> pekerjaan. Penghapusan yang melebihi batas juga diserahkan kepada pemutaran ulang CDC alih-alih diterapkan lebih awal.</li>
+<li>Setiap saluran penulisan yang muncul dalam data snapshot harus disebutkan dalam peta. Pekerjaan yang peta-nya mengabaikan saluran yang digunakan oleh snapshot akan gagal selama ekspansi, yang mencegah impor diam-diam saluran yang tidak dipotong.</li>
+<li>Opsi ini hanya berlaku bersama dengan ` <code translate="no">source_type=snapshot</code>`; pekerjaan impor lain yang menyertakannya akan ditolak. Nilainya harus berupa objek JSON yang memetakan nama saluran ke cap waktu, dengan ukuran maksimal 64 KiB, dan setiap saluran hanya boleh disebutkan sekali. Nilai yang tidak valid, peta kosong, serta nama saluran yang tidak termasuk dalam data snapshot akan ditolak.</li>
+</ul>
+<p>Tentukan baik peta maupun titik pemeriksaan replikasi CDC dari panggilan ` <code translate="no">FlushAll</code> ` yang sama di kluster sumber: perintah `FlushAll` akan mengosongkan setiap saluran penulisan pada posisinya masing-masing dan melaporkan posisi-posisi tersebut dalam responsnya, sehingga menggunakan posisi-posisi tersebut sebagai batas akan memastikan impor tetap selaras dengan titik pemeriksaan. Batas di bawah titik pemeriksaan akan secara diam-diam kehilangan baris di celah antara keduanya; batas di atasnya akan menduplikasi bagian yang tumpang tindih. Hentikan sementara pekerjaan impor di klaster sumber saat snapshot diambil dan hingga pemotongan (cut) snapshot tersebut ditetapkan, sebagaimana dijelaskan dalam alur impor snapshot.</p>
 <h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -210,7 +246,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="Which-cluster-should-I-run-the-import-and-commit-on" class="common-anchor-header">Di kluster mana saya harus menjalankan impor dan commit?<button data-href="#Which-cluster-should-I-run-the-import-and-commit-on" class="anchor-icon" translate="no">
+    </button></h2><h3 id="Which-cluster-should-I-run-the-import-and-commit-on" class="common-anchor-header">Di kluster mana saya harus menjalankan impor dan komit?<button data-href="#Which-cluster-should-I-run-the-import-and-commit-on" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -225,7 +261,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Jalankan impor dan komit di klaster utama. Klaster siaga menerima data yang diimpor dan komit melalui replikasi CDC.</p>
+    </button></h3><p>Jalankan impor dan komit di kluster utama. Kluster siaga menerima baik data yang diimpor maupun komit melalui replikasi CDC.</p>
 <h3 id="Do-I-need-to-commit-on-the-standby-cluster" class="common-anchor-header">Apakah saya perlu melakukan commit di kluster standby?<button data-href="#Do-I-need-to-commit-on-the-standby-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,7 +277,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tidak. Melakukan commit di kluster primer akan mereplikasi commit tersebut ke kluster siaga sebagai satu fence yang terurut.</p>
+    </button></h3><p>Tidak. Melakukan commit di kluster utama akan mereplikasi commit tersebut ke kluster standby sebagai satu fence yang terurut.</p>
 <h3 id="Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="common-anchor-header">Mengapa proses impor saya gagal dengan pesan " <code translate="no">import in replicating cluster is not supported yet</code>"?<button data-href="#Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -257,7 +293,7 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">dataCoord.import.enableInReplicatingCluster</code> tidak diaktifkan pada cluster tersebut. Atur menjadi " <code translate="no">true</code> " pada cluster utama dan cluster cadangan.</p>
+    </button></h3><p><code translate="no">dataCoord.import.enableInReplicatingCluster</code> tidak diaktifkan pada cluster tersebut. Atur menjadi " <code translate="no">true</code> " pada cluster primer dan cluster cadangan.</p>
 <h3 id="Why-does-my-import-fail-with-autocommittrue-import-in-replicating-cluster-is-not-supported" class="common-anchor-header">Mengapa impor saya gagal dengan pesan " <code translate="no">auto_commit=true import in replicating cluster is not supported</code>"?<button data-href="#Why-does-my-import-fail-with-autocommittrue-import-in-replicating-cluster-is-not-supported" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -273,4 +309,20 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Dalam kluster replikasi, hanya impor 2PC dengan opsi ` <code translate="no">auto_commit=false</code> ` yang diterima. Atur ` <code translate="no">options={&quot;auto_commit&quot;: &quot;false&quot;}</code> ` pada permintaan impor.</p>
+    </button></h3><p>Dalam kluster replikasi, hanya impor 2PC dengan " <code translate="no">auto_commit=false</code> " yang diterima. Atur " <code translate="no">options={&quot;auto_commit&quot;: &quot;false&quot;}</code> " pada permintaan impor.</p>
+<h3 id="Where-do-I-get-the-timestamps-for-snapshotpchendts" class="common-anchor-header">Dari mana saya mendapatkan cap waktu untuk ` <code translate="no">snapshot_pch_end_ts</code>`?<button data-href="#Where-do-I-get-the-timestamps-for-snapshotpchendts" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Dari panggilan ` <code translate="no">FlushAll</code> ` pada kluster sumber yang sama yang menjadi acuan replikasi CDC. `FlushAll` membersihkan setiap saluran penulisan pada posisinya masing-masing dan melaporkan posisi per saluran dalam responsnya; gunakan nilai-nilai tersebut sebagai batas inklusif dan lanjutkan replikasi dari titik pemeriksaan yang diperoleh dari respons yang sama. Dalam respons ` <code translate="no">FlushAll</code> `, posisi per saluran adalah cap waktu pembersihan pesan dalam ` <code translate="no">flush_all_msgs</code>`, sebuah peta dari saluran fisik ke pesan yang telah dibersihkan; bidang warisan ` <code translate="no">flush_all_ts</code> ` melaporkan posisi maksimum di seluruh saluran.</p>

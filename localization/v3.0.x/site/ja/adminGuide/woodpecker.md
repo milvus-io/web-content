@@ -181,7 +181,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>以下のマトリックスは、Woodpeckerが<code translate="no">storage.type=minio</code> で構成された場合の、現在確認されているオブジェクトストレージバックエンドの互換性をまとめたものです。<a href="https://github.com/zilliztech/woodpecker/discussions/150">この情報はGitHubディスカッション#150に基づいています</a>。</p>
+    </button></h2><p>以下のマトリックスは、Woodpeckerが<code translate="no">storage.type=minio</code> で構成された場合の、オブジェクトストレージバックエンドの現在確認されている互換性をまとめたものです。<a href="https://github.com/zilliztech/woodpecker/discussions/150">この情報はGitHubディスカッション#150に基づいています</a>。</p>
 <table>
 <thead>
 <tr><th>プロバイダー／サービス</th><th>ステータス</th><th>備考</th></tr>
@@ -238,7 +238,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>このサンプルでは、Woodpeckerをメッセージキューとして設定し、ストリーミングノードを有効にします。<code translate="no">kubectl create -f</code> を使用することで、既存の<code translate="no">my-release</code> クラスターで意図せずローリングアップグレードがトリガーされるのを防ぐことができます（代わりに<code translate="no">AlreadyExists</code> が返されます）。 特定のMilvusリリース（例：<code translate="no">v3.0.7</code> ）をデプロイするには、<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> をダウンロードし、<code translate="no">kubectl create -f</code> を実行する前に<code translate="no">spec.components.image</code> を<code translate="no">milvusdb/milvus:v3.0.7</code> に設定してください。初回起動時はイメージのプルに時間がかかる場合があります。すべてのPodの準備が整うまでお待ちください：</p>
+<p>このサンプルでは、Woodpeckerをメッセージキューとして設定し、ストリーミングノードを有効にします。<code translate="no">kubectl create -f</code> を使用することで、既存の<code translate="no">my-release</code> クラスターで意図せずローリングアップグレードがトリガーされるのを防ぐことができます（代わりに<code translate="no">AlreadyExists</code> が返されます）。 特定のMilvusリリース（例：<code translate="no">v3.0.8</code> ）をデプロイするには、<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> をダウンロードし、<code translate="no">kubectl create -f</code> を実行する前に<code translate="no">spec.components.image</code> を<code translate="no">milvusdb/milvus:v3.0.8</code> に設定してください。初回起動時はイメージの取得に時間がかかる場合があります。すべてのPodの準備が整うまでお待ちください：</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -261,7 +261,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <pre><code translate="no" class="language-bash">kubectl delete milvus my-release
 <button class="copy-code-btn"></button></code></pre>
 <p>Woodpeckerのパラメータを調整する必要がある場合は、「<a href="#Configuration">設定</a>」に記載されている手順に従ってください。</p>
-<h3 id="Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="common-anchor-header">Kubernetes上のMilvusクラスタでWoodpeckerを有効にする（Helmチャート、storage=minio）<button data-href="#Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="anchor-icon" translate="no">
+<h3 id="Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="common-anchor-header">Kubernetes上のMilvusクラスターでWoodpeckerを有効にする（Helmチャート、storage=minio）<button data-href="#Enable-Woodpecker-for-a-Milvus-Cluster-on-Kubernetes-Helm-Chart-storageminio" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -280,7 +280,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>その後、以下の例のいずれかを使用してデプロイします。</p>
 <p>– クラスタ展開（Woodpecker および Streaming Node を有効にした推奨設定）：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -288,7 +288,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– スタンドアロンデプロイ（Woodpeckerを有効化）：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -311,7 +311,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 3.x では、Docker スタンドアロン展開では、<strong>デフォルトで</strong> <strong>ローカルファイルシステムを</strong>WAL バックエンドとして使用する Woodpecker が有効になっており、追加の設定は不要です。「<a href="/docs/ja/install_standalone-docker.md">Docker で Milvus を実行する</a>」の手順に従ってください:</p>
+    </button></h3><p>Milvus 3.x では、Docker スタンドアロン展開では、<strong>デフォルトで</strong> <strong>ローカルファイルシステムを</strong>WAL バックエンドとして使用する Woodpecker が有効になっており、追加の設定は不要です。「<a href="/docs/ja/install_standalone-docker.md">Docker で Milvus を実行する</a>」の手順に従ってください：</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp
 curl -sfL https://raw.githubusercontent.com/milvus-io/milvus/master/scripts/standalone_embed.sh -o standalone_embed.sh
 bash standalone_embed.sh start
@@ -340,7 +340,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>「<a href="/docs/ja/install_standalone-docker-compose.md">Docker Compose を使用した Milvus の実行</a>」の手順に従ってください。例：</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -378,14 +378,14 @@ docker restart milvus-standalone
 </div>
 <p><strong>Woodpecker</strong> <strong>のサービス</strong> <strong>モードはMilvus 3.0の</strong>機能です。分散/クラスタ展開の場合、<code translate="no">streaming.woodpecker.embedded=false</code> を設定することで、Woodpeckerをストリーミングノードに組み込むのではなく、<strong>専用のサービス</strong>（個別のポッド）として実行できます：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.woodpecker.embedded=<span class="hljs-literal">false</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>これにより、Woodpeckerはヘッドレスサービスによってフロントエンドされ、ポート<code translate="no">18080</code> （サービス）、<code translate="no">17946</code> （ゴシップ）、<code translate="no">9091</code> （メトリクス）でゴシップクラスタリングされ、ストレージバックエンドとしてMinIOを使用する、専用のStatefulSet（<code translate="no">my-release-milvus-woodpecker</code> 、デフォルトで4つのレプリカ）としてデプロイされます。 このサービスには<strong>3ノード</strong>のクォーラムが必要です。デフォルトの<strong>レプリカ数4は</strong>、1ノードの障害を許容しつつクォーラムを維持するため、<code translate="no">woodpecker.replicaCount</code> を3未満に設定しないでください。これにより、クラスタには別の<code translate="no">woodpecker</code> ポッドセットが含まれることになります：</p>
+<p>これにより、Woodpeckerはヘッドレスサービスによってフロントエンドされ、ポート<code translate="no">18080</code> （サービス）、<code translate="no">17946</code> （ゴシップ）、<code translate="no">9091</code> （メトリクス）でゴシップクラスタリングされ、ストレージバックエンドとしてMinIOを使用する、専用のStatefulSet（<code translate="no">my-release-milvus-woodpecker</code> 、デフォルトで4つのレプリカ）としてデプロイされます。 このサービスには<strong>3ノード</strong>のクォーラムが必要です。デフォルトの<strong>レプリカ数4は</strong>、1ノードの障害を許容しつつクォーラムを維持するため、<code translate="no">woodpecker.replicaCount</code> を3未満に設定しないでください。このクラスタには、別途<code translate="no">woodpecker</code> ポッドセットが含まれます：</p>
 <pre><code translate="no"><span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">0</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">1</span>
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">2</span>
@@ -409,7 +409,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Woodpeckerのスループットおよびレイテンシの特性は、<strong>組み込み</strong>モードと<strong>サービス</strong>モード（Milvus 3.0の機能）で異なります。以下のガイダンスはモードごとに整理されています。</p>
+    </button></h2><p>Woodpeckerのスループットおよびレイテンシの特性は、<strong>組み込み</strong>モードと<strong>サービス</strong>モード（Milvus 3.0の新機能）で異なります。以下のガイダンスはモードごとに分類されています。</p>
 <h3 id="Embedded-mode" class="common-anchor-header">組み込みモード<button data-href="#Embedded-mode" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -429,7 +429,7 @@ docker restart milvus-standalone
 <ul>
 <li>ストレージ側
 <ul>
-<li><strong>オブジェクトストレージ（MinIO／S3互換）</strong>：同時実行数とオブジェクトサイズを増やします（極小のオブジェクトは避けてください）。ネットワークおよびバケットの帯域幅制限に注意してください。SSD上の単一のMinIOノードでは、ローカルで100 MB/s程度が上限となることが多いですが、単一のEC2からS3への転送ではGB/sに達することがあります。</li>
+<li><strong>オブジェクトストレージ（MinIO／S3互換）</strong>：同時実行数とオブジェクトサイズを増やします（極小のオブジェクトは避けてください）。ネットワークおよびバケットの帯域幅制限に注意してください。SSD上の単一のMinIOノードでは、ローカルで100 MB/s程度が上限となる場合が多いですが、単一のEC2からS3への転送ではGB/sに達することがあります。</li>
 <li><strong>ローカル／共有ファイルシステム（ローカル）</strong>：NVMeや高速ディスクを優先してください。ファイルシステムが小さな書き込みやfsyncのレイテンシに適切に対応していることを確認してください。</li>
 </ul></li>
 <li>Woodpeckerの調整パラメータ
@@ -533,7 +533,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Woodpeckerは、スループット、コスト、レイテンシのトレードオフを考慮してオブジェクトストレージ向けに設計されたクラウドネイティブなWALです。軽量な組み込みモードは、コストとスループットの最適化を優先します。これは、ほとんどのシナリオにおいて、個々の書き込みリクエストに対して低レイテンシが求められるのではなく、データが一定の時間内に書き込まれることが求められているためです。 そのため、Woodpeckerはバッチ書き込みを採用しており、ローカルファイルシステムストレージバックエンドではデフォルトの間隔が10ms、MinIOのようなストレージバックエンドでは200msに設定されています。書き込み処理が遅い場合、最大レイテンシは間隔時間とフラッシュ時間の合計に等しくなります。</p>
+    </button></h3><p>Woodpeckerは、スループット、コスト、レイテンシのトレードオフを考慮してオブジェクトストレージ向けに設計されたクラウドネイティブなWALです。軽量な組み込みモードは、コストとスループットの最適化を優先します。これは、ほとんどのシナリオにおいて、個々の書き込みリクエストに対して低レイテンシが求められるのではなく、データが一定の時間内に書き込まれることだけが求められるためです。 そのため、Woodpeckerはバッチ書き込みを採用しており、ローカルファイルシステムストレージバックエンドではデフォルトの間隔が10ms、MinIOのようなストレージバックエンドでは200msに設定されています。書き込み処理が遅い場合、最大レイテンシは間隔時間とフラッシュ時間の合計となります。</p>
 <p>なお、バッチ挿入は時間間隔だけでなく、デフォルトで2MBに設定されているバッチサイズによってもトリガーされる点に注意してください。</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">サービスモード (Milvus 3.0 以降)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -550,12 +550,12 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>サービスモードでは、コストを低く抑えつつ、<strong>ミリ秒レベルの書き込みレイテンシ</strong>（従来の3レプリカ構成のローカルディスクWALと同等）を実現します。一般的な3レプリカのAZ横断展開において、書き込みレイテンシはミリ秒単位に収まります。これは以下の仕組みによって実現されます：</p>
+    </button></h3><p>サービスモードでは、コストを低く抑えつつ、<strong>ミリ秒レベルの書き込みレイテンシ</strong>（従来の 3 レプリカ構成のローカルディスク WAL と同程度）を実現します。一般的な 3 レプリカの AZ 間展開では、書き込みレイテンシはミリ秒単位の範囲に収まります。これは以下の仕組みによって実現されます。</p>
 <ul>
-<li><strong>1 RTT クォーラム書き込み</strong>— クライアント主導型レプリケーションでは、1回のラウンドトリップ（RTT）以内にクォーラム書き込みを完了します。これにより、AZをまたぐトラフィックは2つのレプリカ分のデータ量に固定されます（これに対し、ブローカー／リーダーベースのレプリケーションでは、通常、約1/3分の追加のAZ間トラフィックが発生します）。</li>
-<li><strong>トポロジーを意識したシングルホップ読み取り</strong>— 各読み取りはブローカーを経由せずに最も近いレプリカへ直接行われるため、ブローカーベースのシステムに見られるランダムなAZ間読み取り（AZ間読み取りトラフィックの約2/3）を回避します。</li>
+<li><strong>1 RTT クォーラム書き込み</strong>— クライアント主導型レプリケーションでは、1回のラウンドトリップ（RTT）以内にクォーラム書き込みを完了します。これにより、AZ間トラフィックは2つのレプリカ分のデータ量に固定されます（これに対し、ブローカー／リーダーベースのレプリケーションでは、通常、約1/3の追加のAZ間トラフィックが発生します）。</li>
+<li><strong>トポロジーを意識したシングルホップ読み取り</strong>— 各読み取りはブローカーを経由せずに最も近いレプリカに直接行われるため、ブローカーベースのシステムに見られるランダムなAZ間読み取り（AZ間読み取りトラフィックの約2/3）を回避します。</li>
 <li><strong>セグメントのローリング後の即時オブジェクトストレージへのアップロード</strong>— 各セグメントはそのライフサイクル全体を追跡し、ローリングされるとすぐにオブジェクトストレージにアップロードされるため、レイテンシを犠牲にすることなく、ローカルディスクの占有容量とストレージコストを低く抑えることができる。</li>
-<li><strong>ノード間での継続的なレプリケーションなし</strong>— ログは共有ストレージとして機能するオブジェクトストレージに永続化されるため、フェイルオーバー時には生存しているレプリカのみを再アップロードします（ノード全体のコピーは行われません）。これにより、スケーリングがノード間レプリケーションの帯域幅に制限されることはなく、大規模なノード交換でもレプリケーションストームが発生しません。</li>
+<li><strong>ノード間での継続的なレプリケーションなし</strong>— ログは共有ストレージとして機能するオブジェクトストレージに永続化されるため、フェイルオーバー時には生存しているレプリカのみを再アップロードします（ノード全体のコピーは行われません）。これにより、スケーリングがノード間レプリケーションの帯域幅に制限されることがなく、大規模なノード交換でもレプリケーションストームが発生しません。</li>
 </ul>
 <p>AZをまたぐ展開において、サービスモードでは、ブローカーベースのログシステムと比較して、AZ間ネットワーク<strong>トラフィックの書き込みを</strong>約<strong>1/3</strong>、<strong>読み取りを</strong>約<strong>2/3</strong>削減できます。詳細な設計およびコスト分析については、<a href="/docs/ja/woodpecker_architecture.md">「Woodpeckerアーキテクチャ」を</a>参照してください。</p>
 <p>アーキテクチャ、デプロイモード（MemoryBuffer / QuorumBuffer）、およびパフォーマンスの詳細については、「<a href="/docs/ja/woodpecker_architecture.md">Woodpecker Architecture</a>」を参照してください。</p>
@@ -590,7 +590,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 2.6.x では、Woodpecker は Milvus に組み込まれて実行され、<strong>Milvus イメージ</strong>に含まれています。以下の表には、各 Milvus リリースで使用される Woodpecker ライブラリが記載されています。デプロイやアップグレードを行うための独立した Woodpecker サーバーイメージは存在しません。 Milvus をアップグレードすると、組み込みの Woodpecker ライブラリも更新されます。各バージョン範囲には、両方のエンドポイントが含まれています。</p>
+    </button></h3><p>Milvus 2.6.x では、Woodpecker は Milvus に組み込まれて実行され、<strong>Milvus イメージ</strong>に含まれています。以下の表には、各 Milvus リリースで使用される Woodpecker ライブラリが記載されています。別途デプロイやアップグレードを行うための Woodpecker サーバーイメージは存在しません。 Milvus をアップグレードすると、組み込みの Woodpecker ライブラリも更新されます。各バージョン範囲には、両方のエンドポイントが含まれています。</p>
 <table>
 <thead>
 <tr><th>Milvus リリース</th><th>組み込み Woodpecker ライブラリ</th><th>依存関係のソース</th></tr>
@@ -609,7 +609,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> などのバージョンは、特定の Woodpecker コミットを識別する Go の疑似バージョンです。これらは、Milvus のパッチリリース間の依存関係の更新を区別するために、embedded-mode テーブルに完全に保持されます。</p>
+<p><code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> などのバージョンは、特定の Woodpecker コミットを識別する Go の疑似バージョンです。これらは、Milvus のパッチリリース間の依存関係の更新を区別するために、embedded-mode テーブルに完全に保持されています。</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">サービスモード（Milvus 3.0以降）<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -637,11 +637,11 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">最初のリリース</a>·<a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">最新のリリース</a></td></tr>
 <tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.8+ (3.0.x 向け予定)</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">3.0 ブランチの依存関係の更新</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p>Milvus 3.x は組み込みモードもサポートしています。このモードでは、バンドルされている Woodpecker ライブラリが「クライアント」列に記載されたバージョンを使用するため、別途サーバーイメージは必要ありません。</p>
-<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">最新リリースとアップグレードの推奨事項<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
+<p>Milvus 3.x は組み込みモードもサポートしています。このモードでは、バンドルされている Woodpecker ライブラリが「クライアント」欄に記載されているバージョンを使用するため、別途サーバーイメージは必要ありません。</p>
+<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">最新リリースとアップグレードに関する推奨事項<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -657,8 +657,8 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Milvus 2.6.x、組み込みモード。</strong>v2.6.28 以降を推奨します。v2.6.28 に同梱されている Woodpecker<code translate="no">v0.1.49</code> は、オブジェクトストレージにおける WAL セグメントのロールオーバー中の待機時間を短縮し、コンパクション中に読み取りが早期に停止する原因となる可能性のあるリプレイの問題を修正しています。<a href="https://github.com/milvus-io/milvus/pull/55723">組み込み WAL の修正</a></li>
-<li><strong>Milvus 3.0.x、サービスモード。</strong>v3.0.7以降と、Woodpeckerサーバーイメージ<code translate="no">v0.1.50</code> の使用を推奨します<strong>。</strong>切り捨て後にクリーンアップ処理でバケットからWALオブジェクトが削除されるように、別途デプロイされたWoodpeckerストレージノードをこのイメージにアップグレードしてください。<a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Woodpecker v0.1.50 リリースノート</a></li>
+<li><strong>Milvus 2.6.x、組み込みモード。</strong>v2.6.28 以降を推奨します。v2.6.28 に同梱されている Woodpecker<code translate="no">v0.1.49</code> は、オブジェクトストレージでの WAL セグメントのロールオーバー中の待機時間を短縮し、コンパクション中に読み取りが早期に停止する原因となる可能性のあるリプレイの問題を修正しています。<a href="https://github.com/milvus-io/milvus/pull/55723">組み込み WAL の修正</a></li>
+<li><strong>Milvus 3.0.x、サービスモード。</strong>v3.0.7以降と、Woodpeckerサーバーイメージ<code translate="no">v0.1.50</code> の使用を推奨します<strong>。</strong>切り捨て後にクリーンアップによってバケットからWALオブジェクトが削除されるように、別途デプロイされたWoodpeckerストレージノードをこのイメージにアップグレードしてください。<a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Woodpecker v0.1.50 リリースノート</a></li>
 </ul>
 <p>お使いの Milvus シリーズで最新の安定版パッチを選択してください。同梱されている Woodpecker のバージョンを確認するには、<code translate="no">pkg/go.mod</code> の該当する<a href="https://github.com/milvus-io/milvus/releases">Milvus リリースタグを</a>参照してください。</p>
 <p>アップグレード手順については、「<a href="/docs/ja/upgrade_milvus_cluster-helm.md">Helm を使用した Milvus クラスタのアップグレード</a>」、「<a href="/docs/ja/upgrade_milvus_cluster-operator.md">Milvus Operator を使用した Milvus クラスタのアップグレード</a>」、または「<a href="/docs/ja/upgrade_milvus_standalone-docker.md">Docker Compose を使用した Milvus スタンドアロンのアップグレード</a>」を参照してください。</p>

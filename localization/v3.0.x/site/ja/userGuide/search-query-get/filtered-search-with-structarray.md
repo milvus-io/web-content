@@ -21,7 +21,7 @@ summary: >-
       </svg>
     </button></h1><p>このページでは、StructArrayフィールドのベクトル検索にスカラーフィルタリングを追加します。StructArrayのフィルタリングには2つのレベルがあります。行レベルのフィルタは親エンティティを選択し、要素レベルのフィルタは、要素レベルのベクトル検索に参加するStruct要素を制限します。</p>
 <p>このページでは、「<a href="/docs/ja/create-structarray-field.md">StructArrayフィールドの作成</a>」の<code translate="no">tech_articles</code> コレクションを使用します。このコレクションには、<code translate="no">chunks</code> という名前のStructArrayフィールドがあり、<code translate="no">section</code> 、<code translate="no">page</code> 、<code translate="no">quality_score</code> 、<code translate="no">has_code</code> などのスカラーサブフィールドに加え、検索用のベクトルサブフィールドが含まれています。</p>
-<p>これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成し、コレクションを読み込んでください。ここで示すフィールドには、4次元ベクトルを使用してください。各コードブロックでは、改めて定義されていない限り、同じ言語で書かれた前の例からの接続および変数が使用されているものと想定しています。</p>
+<p>これらの例を実行する前に、コレクションを作成し、サンプルデータを挿入し、必要なベクトルインデックスを作成し、コレクションをロードしてください。ここで示すフィールドには、4次元ベクトルを使用してください。各コードブロックでは、改めて定義されていない限り、同じ言語で書かれた前の例からの接続と変数が使用されているものと想定しています。</p>
 <h2 id="Choose-a-filter-type" class="common-anchor-header">フィルタの種類を選択する<button data-href="#Choose-a-filter-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,8 +44,8 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">category</code> などのトップレベルのスカラーフィールドによるフィルタリング。</td><td>通常のフィルタ式。</td><td>検索の前または検索中に親エンティティを選択します。</td></tr>
 <tr><td>要素レベルのベクトル検索を、スカラー条件に一致する Struct 要素に制限します。</td><td><code translate="no">element_filter</code>。</td><td>一致する Struct 要素のみを検索し、一致した要素のオフセットを返すことができます。</td></tr>
-<tr><td>Struct 要素のいずれか、すべて、または特定の数が述語に一致するかどうかに基づいてエンティティを選択します。</td><td><code translate="no">MATCH_ANY</code>、<code translate="no">MATCH_ALL</code> 、<code translate="no">MATCH_LEAST</code> 、<code translate="no">MATCH_MOST</code> 、または<code translate="no">MATCH_EXACT</code> 。</td><td>行レベルのフィルタリング。これらの演算子自体はオフセットを返しません。</td></tr>
-<tr><td><code translate="no">$[...]</code> を使用せずに、1 つの要素の位置をテストしたり、Struct 要素の数を数えたり、要素全体のサブフィールドの値を確認したりします。</td><td><code translate="no">chunks[0][section]</code> 、<code translate="no">array_length(chunks)</code> 、<code translate="no">array_contains(chunks[section], ...)</code> などの行レベルの StructArray パス。</td><td>行レベルのフィルタリング。構文については、「<a href="/docs/ja/struct-array-operators.md">StructArray 演算子</a>」を参照してください。</td></tr>
+<tr><td>Struct 要素のいずれか、すべて、または特定の数が述語に一致するかどうかに基づいてエンティティを選択します。</td><td><code translate="no">MATCH_ANY</code>、<code translate="no">MATCH_ALL</code> 、<code translate="no">MATCH_LEAST</code> 、<code translate="no">MATCH_MOST</code> 、または<code translate="no">MATCH_EXACT</code> です。</td><td>行レベルのフィルタリング。これらの演算子自体はオフセットを返しません。</td></tr>
+<tr><td><code translate="no">$[...]</code> を使用せずに、1 つの要素の位置をテストしたり、Struct 要素の数を数えたり、要素間のサブフィールドの値を確認したりします。</td><td><code translate="no">chunks[0][section]</code> 、<code translate="no">array_length(chunks)</code> 、<code translate="no">array_contains(chunks[section], ...)</code> などの行レベルの StructArray パス。</td><td>行レベルのフィルタリング。構文については、「<a href="/docs/ja/struct-array-operators.md">StructArray 演算子</a>」を参照してください。</td></tr>
 </tbody>
 </table>
 <div class="alert note">
@@ -1056,7 +1056,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;category&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[quality_score]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>両方のサブリクエストで<code translate="no">category == &quot;search&quot;</code> が適用されます。<code translate="no">chunk_req</code> 式は、そのベクトル検索に参加するStruct要素に対しても制約を課します。サポートされているハイブリッド検索の組み合わせおよびバージョン固有の制限については、「<a href="/docs/ja/hybrid-search-with-structarray.md">StructArrayを使用したハイブリッド検索</a>」および「<a href="/docs/ja/structarray-limits.md">StructArrayの制限</a>」を参照してください。</p>
+<p>両方のサブリクエストで<code translate="no">category == &quot;search&quot;</code> が適用されます。<code translate="no">chunk_req</code> 式は、そのベクトル検索に参加するStruct要素に対しても制約を課します。サポートされているハイブリッド検索の組み合わせおよびバージョンごとの制限については、「<a href="/docs/ja/hybrid-search-with-structarray.md">StructArrayを使用したハイブリッド検索</a>」および「<a href="/docs/ja/structarray-limits.md">StructArrayの制限</a>」を参照してください。</p>
 <h2 id="Predicate-support-summary" class="common-anchor-header">述語のサポート概要<button data-href="#Predicate-support-summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1085,7 +1085,7 @@ curl --request POST \
 <tr><td>ベクトルサブフィールド</td><td><code translate="no">$[...]</code> のスカラー述語の入力としてはサポートされていません。代わりに、ベクトル検索を通じてベクトルサブフィールドを使用してください。</td></tr>
 </tbody>
 </table>
-<p>JSONパス、テキスト一致関数、Geometry関数、Timestamptz式、および汎用関数呼び出しなどの未サポートのケース、ならびにMilvus 3.0.6以降で<code translate="no">$[...]</code> がサポートする配列コンテナ関数およびnull述語については、<a href="/docs/ja/struct-array-operators.md">「StructArray演算子」を</a>参照してください。</p>
+<p>JSONパス、Geometry関数、Timestamptz式、汎用関数呼び出しなどの未サポートのケース、およびMilvus 3.0.6以降で<code translate="no">$[...]</code> がサポートする配列コンテナ関数やnull述語については、<a href="/docs/ja/struct-array-operators.md">「StructArray演算子」を</a>参照してください。 Milvus 3.0.8以降では、アナライザフラグが設定されたスカラーの<code translate="no">VARCHAR</code> サブフィールドに対して、テキストマッチング関数がサポートされています。「<a href="/docs/ja/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">VARCHARサブフィールドでのテキストマッチング</a>」を参照してください。</p>
 <h2 id="Common-mistakes" class="common-anchor-header">よくある間違い<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1109,7 +1109,7 @@ curl --request POST \
 <li><p><code translate="no">$[has_code]</code> のような、単純なブール述語を記述すること。<code translate="no">$[has_code] == true</code> のような明示的な比較を使用してください。</p></li>
 <li><p>同じフィルター式内で、<code translate="no">element_filter</code> をトップレベルの述語の前に配置すること。</p></li>
 </ul>
-<h2 id="Next-steps" class="common-anchor-header">次の手順<button data-href="#Next-steps" class="anchor-icon" translate="no">
+<h2 id="Next-steps" class="common-anchor-header">次のステップ<button data-href="#Next-steps" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: Pelajari cara mengonfigurasi localStorage untuk Milvus.
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">Konfigurasi yang terkait dengan localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">Konfigurasi yang Berkaitan dengan localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -44,9 +44,11 @@ summary: Pelajari cara mengonfigurasi localStorage untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Jalur lokal ke tempat penyimpanan data vektor selama pencarian atau kueri untuk menghindari akses berulang ke layanan MinIO atau S3.</li>      
-        <li>Perhatian: Mengubah parameter ini setelah menggunakan Milvus untuk jangka waktu tertentu akan mempengaruhi akses Anda ke data lama.</li>      
-        <li>Disarankan untuk mengubah parameter ini sebelum memulai Milvus untuk pertama kalinya.</li>      </td>
+        <li>Jalur lokal ke lokasi penyimpanan data vektor selama pencarian atau kueri untuk menghindari akses berulang ke layanan MinIO atau S3.</li>      
+        <li>Harus berupa jalur sistem berkas absolut. Milvus tidak akan berjalan jika nilai ini relatif atau kosong.</li>      
+        <li>Migrasi data yang ditulis menggunakan jalur relatif pada versi sebelumnya tidak didukung.</li>      
+        <li>Peringatan: Mengubah parameter ini setelah menggunakan Milvus selama beberapa waktu akan memengaruhi akses Anda ke data lama.</li>      
+        <li>Disarankan untuk mengubah parameter ini sebelum menjalankan Milvus untuk pertama kalinya.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

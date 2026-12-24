@@ -54,10 +54,10 @@ title: 빠른 시작
         ></path>
       </svg>
     </button></h3><p>이 가이드에서는 로컬에서 실행되는 PyMilvus Python SDK의 선택적 종속성인 Milvus Lite를 사용합니다. 서버 배포에 대해서는 <a href="/docs/ko/install_standalone-docker.md">Docker</a> 또는 <a href="/docs/ko/install_cluster-milvusoperator.md">Kubernetes를</a> 참조하십시오.</p>
-<p>macOS, Linux 또는 Windows에서 Python 3.10 이상을 사용하며, <code translate="no">faiss-cpu</code> 및 <code translate="no">pyarrow</code> 와 같은 Milvus Lite의 종속성에 대한 바이너리 휠을 사용할 수 있어야 합니다. 예제에서는 PyMilvus 3.0.4와 Milvus Lite 3.2.2를 사용합니다. 두 패키지를 명시적으로 설치하십시오:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>macOS, Linux 또는 Windows에서 Python 3.10 이상을 사용하며, <code translate="no">faiss-cpu</code> 및 <code translate="no">pyarrow</code> 와 같은 Milvus Lite의 종속성에 대한 바이너리 휠을 사용할 수 있어야 합니다. 예제에서는 PyMilvus 3.0.5와 Milvus Lite 3.2.2를 사용합니다. 두 패키지를 명시적으로 설치하십시오:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Windows에서는 pip가 PyMilvus 3.0.4의 <code translate="no">milvus-lite</code> 추가 구성 요소를 건너뜁니다. 위의 명령어는 <code translate="no">milvus-lite</code> 을 명시적으로 지정하므로, Windows에서도 로컬 경로를 사용할 수 있습니다. SDK 전용 설치 요건에 대해서는 <a href="/docs/ko/install-pymilvus.md">‘Milvus Python SDK 설치’를</a> 참조하십시오.</p>
+<p>Windows에서는 pip가 PyMilvus 3.0.5의 <code translate="no">milvus-lite</code> 추가 구성 요소를 건너뜁니다. 위의 명령어는 <code translate="no">milvus-lite</code> 를 명시적으로 지정하므로, Windows에서도 로컬 경로를 사용할 수 있습니다. SDK 전용 설치 요건에 대해서는 <a href="/docs/ko/install-pymilvus.md">‘Milvus Python SDK 설치’를</a> 참조하십시오.</p>
 <div class="alert note">
 <blockquote>
 <p>Google Colab을 사용하는 경우, 방금 설치한 종속성을 활성화하려면 <strong>런타임을 다시 시작해야</strong> 할 수 있습니다. (화면 상단의 “Runtime” 메뉴를 클릭하고 드롭다운 메뉴에서 “Restart session”을 선택하세요).</p>
@@ -78,8 +78,8 @@ title: 빠른 시작
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>이미 Docker나 Kubernetes로 Milvus를 설치했거나 Zilliz Cloud 엔드포인트를 보유하고 있다면, SDK만 설치하면 됩니다. PyMilvus 3.0.4는 Python 3.9 이상이 필요하며, 이 경우 로컬 Lite 종속성은 필요하지 않습니다:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
+    </button></h3><p>이미 Docker나 Kubernetes를 통해 Milvus를 설치했거나 Zilliz Cloud 엔드포인트를 보유하고 있다면, SDK만 설치하면 됩니다. PyMilvus 3.0.5는 Python 3.9 이상이 필요하며, 이 경우 로컬 Lite 종속성은 필요하지 않습니다:</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">.db</code> 경로를 여는 대신 다음 섹션의 서버 연결 블록을 사용하십시오. SDK 버전이 사용 중인 서버와 호환되는지 확인하십시오. <a href="/docs/ko/release_notes.md">릴리스 노트를</a> 참조하십시오.</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">벡터 데이터베이스 설정<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -139,7 +139,7 @@ client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, token=<span class="hljs-string">&quot;root:Milvus&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>인증 정보를 변경한 경우, 설정된 인증 정보를 사용하십시오. 나머지 예제에서는 사용자가 선택한 <code translate="no">client</code> 를 사용하며, 별도의 로컬 Lite 데이터베이스는 필요하지 않습니다.</p>
+<p>인증 정보를 변경한 경우, 설정된 인증 정보를 사용하십시오. 나머지 예제에서는 사용자가 선택한 ' <code translate="no">client</code> '를 사용하며, 별도의 로컬 Lite 데이터베이스는 필요하지 않습니다.</p>
 <h2 id="Create-a-Collection" class="common-anchor-header">컬렉션 생성<button data-href="#Create-a-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -155,7 +155,7 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus에서는 벡터와 관련 메타데이터를 저장하기 위해 컬렉션이 필요합니다. 이를 기존 SQL 데이터베이스의 테이블로 생각하면 됩니다. 컬렉션을 생성할 때 스키마 및 인덱스 매개변수를 정의하여 차원, 인덱스 유형, 거리 메트릭과 같은 벡터 사양을 구성할 수 있습니다. 벡터 검색 성능을 위해 인덱스를 최적화하는 복잡한 개념들도 있습니다. 지금은 기본 사항에만 집중하고 가능한 한 모든 항목에 기본값을 사용하도록 하겠습니다. 최소한 컬렉션 이름과 컬렉션의 벡터 필드 차원만 설정하면 됩니다.</p>
+    </button></h2><p>Milvus에서는 벡터와 관련 메타데이터를 저장하기 위해 컬렉션이 필요합니다. 이를 기존 SQL 데이터베이스의 테이블로 생각하면 됩니다. 컬렉션을 생성할 때 스키마 및 인덱스 매개변수를 정의하여 차원, 인덱스 유형, 거리 메트릭과 같은 벡터 사양을 구성할 수 있습니다. 벡터 검색 성능을 위해 인덱스를 최적화하는 복잡한 개념들도 있습니다. 지금은 기본 사항에만 집중하고 가능한 모든 항목에 대해 기본값을 사용하도록 하겠습니다. 최소한 컬렉션 이름과 컬렉션의 벡터 필드 차원만 설정하면 됩니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">if</span> client.has_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>):
     client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>)
 client.create_collection(
@@ -202,9 +202,9 @@ client.create_collection(
         ></path>
       </svg>
     </button></h2><p>먼저 모델 라이브러리를 설치합니다. 이 패키지에는 PyTorch와 같은 필수 ML 도구가 포함되어 있습니다. 로컬 환경에 PyTorch가 설치된 적이 없다면 패키지 다운로드에 다소 시간이 걸릴 수 있습니다.</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>기본 모델을 사용하여 벡터 임베딩을 생성합니다. Milvus는 데이터가 사전(dictionary) 목록 형태로 정리되어 입력되기를 기대하며, 각 사전은 ‘엔티티(entity)’라고 불리는 데이터 레코드를 나타냅니다.</p>
+<p>기본 모델을 사용하여 벡터 임베딩을 생성합니다. Milvus는 데이터가 사전(dictionary) 목록 형태로 정렬되어 입력되기를 기대하며, 각 사전은 ‘엔티티(entity)’라고 불리는 데이터 레코드를 나타냅니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
 
 <span class="hljs-comment"># If connection to https://huggingface.co/ failed, uncomment the following path</span>
@@ -254,7 +254,7 @@ Vector dim: <span class="hljs-number">768</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>네트워크 문제로 인해 모델을 다운로드할 수 없는 경우, 임시 해결책으로 임의의 벡터를 사용하여 텍스트를 표현하고 예제를 완료할 수 있습니다. 단, 벡터가 가짜이므로 검색 결과에는 의미적 유사성이 반영되지 않는다는 점에 유의하십시오.</p>
+    </button></h2><p>네트워크 문제로 인해 모델을 다운로드할 수 없는 경우, 임시 해결책으로 무작위 벡터를 사용하여 텍스트를 표현하고 예제를 완료할 수 있습니다. 단, 벡터가 가짜이므로 검색 결과에는 의미적 유사성이 반영되지 않는다는 점에 유의하십시오.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> random
 
 <span class="hljs-comment"># Text strings to search from.</span>
@@ -375,7 +375,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>메타데이터의 값(Milvus에서는 ‘스칼라’ 필드라고 함. 스칼라는 벡터가 아닌 데이터를 의미함)을 고려하여 벡터 검색을 수행할 수도 있습니다. 이는 특정 기준을 지정하는 필터 표현식을 통해 이루어집니다. 다음 예제를 통해 <code translate="no">subject</code> 필드를 사용하여 검색하고 필터링하는 방법을 살펴보겠습니다.</p>
+    </button></h2><p>메타데이터의 값(Milvus에서는 “스칼라” 필드라고 함. 스칼라는 벡터가 아닌 데이터를 의미함)을 고려하여 벡터 검색을 수행할 수도 있습니다. 이는 특정 기준을 지정하는 필터 표현식을 통해 이루어집니다. 다음 예제를 통해 <code translate="no">subject</code> 필드를 사용하여 검색하고 필터링하는 방법을 살펴보겠습니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Insert more docs in another subject.</span>
 docs = [
     <span class="hljs-string">&quot;Machine learning has been used for drug design.&quot;</span>,
@@ -450,7 +450,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>데이터를 완전히 제거하려면, 기본 키를 지정하여 엔티티를 삭제하거나 특정 필터 표현식과 일치하는 모든 엔티티를 삭제할 수 있습니다.</p>
+    </button></h2><p>데이터를 정리하려면 기본 키를 지정하여 엔티티를 삭제하거나, 특정 필터 표현식과 일치하는 모든 엔티티를 삭제할 수 있습니다.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Delete entities by primary key</span>
 res = client.delete(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>, ids=[<span class="hljs-number">0</span>, <span class="hljs-number">2</span>])
 
@@ -483,7 +483,7 @@ res = client.delete(
         ></path>
       </svg>
     </button></h2><p>이 섹션은 로컬 Lite 경로에 적용됩니다. 서버 배포의 경우, 대신 동일한 서버 URI와 자격 증명을 사용하여 다시 연결하십시오.</p>
-<p>Milvus Lite는 로컬 저장소 경로에 데이터를 저장합니다. 기존 컬렉션을 계속 사용하려면 클라이언트를 닫은 후 동일한 경로를 다시 열어주세요:</p>
+<p>Milvus Lite는 데이터를 로컬 저장소 경로에 영구 저장합니다. 기존 컬렉션을 계속 사용하려면 클라이언트를 닫은 후 동일한 경로를 다시 열어야 합니다:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client.close()
@@ -529,7 +529,7 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
 <li><a href="/docs/ko/schema-hands-on.md">'검색용 데이터 모델 설계'를</a> 사용하여 자체 데이터에 대한 필드 및 필터를 설계하세요.</li>
 <li><a href="/docs/ko/install-overview.md">Milvus 배포 옵션을</a> 통해 로컬 및 서버 요구 사항을 비교해 보세요.</li>
 </ul>
-<p>Milvus Lite는 로컬 Python 프로그램을 시작하기에 매우 적합합니다. 대규모 데이터를 보유하고 있거나 Milvus를 프로덕션 환경에서 사용하고자 하는 경우, <a href="https://milvus.io/docs/install_standalone-docker.md">Docker</a> 및 <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">Kubernetes에</a> Milvus를 배포하는 방법에 대해 알아볼 수 있습니다. Milvus의 모든 배포 모드는 동일한 API를 사용하므로, 다른 배포 모드로 전환하더라도 클라이언트 측 코드를 크게 변경할 필요가 없습니다. 어디에 배포된 Milvus 서버의 <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Client/MilvusClient.md">URI와 토큰만</a> 지정하면 됩니다:</p>
+<p>Milvus Lite는 로컬 Python 프로그램을 시작하기에 적합합니다. 대규모 데이터를 보유하고 있거나 Milvus를 프로덕션 환경에서 사용하고자 하는 경우, <a href="https://milvus.io/docs/install_standalone-docker.md">Docker</a> 및 <a href="https://milvus.io/docs/install_cluster-milvusoperator.md">Kubernetes에</a> Milvus를 배포하는 방법에 대해 알아볼 수 있습니다. Milvus의 모든 배포 모드는 동일한 API를 사용하므로, 다른 배포 모드로 전환하더라도 클라이언트 측 코드를 크게 변경할 필요가 없습니다. 어디에 배포된 Milvus 서버의 <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Client/MilvusClient.md">URI와 토큰만</a> 지정하면 됩니다:</p>
 <pre><code translate="no" class="language-python">client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, token=<span class="hljs-string">&quot;root:Milvus&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
 <p>Milvus Lite에서 Docker 또는 Kubernetes에 배포된 Milvus로 데이터를 마이그레이션하려면 <a href="/docs/ko/milvus_lite.md#Migrating-data-from-Milvus-Lite">‘Milvus Lite에서 데이터 마이그레이션’을</a> 참조하십시오.</p>
@@ -550,5 +550,5 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Claude Code나 Cursor와 같은 AI 코딩 어시스턴트를 사용 중이라면, <a href="https://github.com/zilliztech/milvus-skill">Milvus Skill을</a> 설치하여 AI 도구가 올바른 Milvus 코드를 작성할 수 있도록 지원할 수 있습니다.</p>
+    </button></h2><p>Claude Code나 Cursor와 같은 AI 코딩 어시스턴트를 사용 중이라면, <a href="https://github.com/zilliztech/milvus-skill">Milvus Skill을</a> 설치하여 AI 도구가 올바른 Milvus 코드를 작성하도록 도울 수 있습니다.</p>
 <p>MCP 서버 및 선별된 프롬프트를 포함한 더 많은 에이전트 도구에 대해서는 <a href="/docs/ko/milvus_for_agents.md">‘AI 에이전트를 위한 Milvus’를</a> 참조하십시오.</p>

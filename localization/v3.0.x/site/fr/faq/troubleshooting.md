@@ -2,7 +2,7 @@
 id: troubleshooting.md
 summary: >-
   Diagnostiquer et résoudre les erreurs courantes liées au démarrage de Milvus
-  3.0, à Woodpecker WAL, à StreamingNode, à la mémoire/mmap, au RBAC, à etcd, à
+  3.0, à Woodpecker WAL, à StreamingNode, à la mémoire/mmap, à RBAC, à etcd, à
   MinIO et aux API.
 title: Dépannage
 ---
@@ -74,7 +74,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>Pour résoudre les erreurs de droits d’accès aux volumes :</p>
 <ol>
 <li><p>Pour les montages en bind Docker, attribuez la propriété ou les droits d’écriture sur les répertoires de données de l’hôte avant de démarrer Milvus :</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
@@ -103,7 +103,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <ul>
 <li>Si votre cluster etcd externe n’impose pas d’authentification, définissez <code translate="no">etcd.auth.enabled: false</code> dans <code translate="no">user.yaml</code> ou <code translate="no">milvus.yaml</code>.</li>
 <li>Si votre cluster etcd externe impose l’authentification, configurez des valeurs correspondantes pour <code translate="no">etcd.auth.userName</code> et <code translate="no">etcd.auth.password</code> (ou les variables d’environnement <code translate="no">etcd_auth_userName</code> et <code translate="no">etcd_auth_password</code>).</li>
-<li>L'etcd intégré (<code translate="no">etcd.use.embed: true</code>) ne prend pas en charge l'authentification ; Milvus désactive automatiquement <code translate="no">etcd.auth.enabled</code> en enregistrant un message d'avertissement dans le journal lorsque l'etcd intégré est actif.</li>
+<li>L’etcd intégré (<code translate="no">etcd.use.embed: true</code>) ne prend pas en charge l’authentification ; Milvus désactive automatiquement <code translate="no">etcd.auth.enabled</code> en enregistrant un message d’avertissement dans le journal lorsque l’etcd intégré est actif.</li>
 </ul>
 <h2 id="Woodpecker-WAL-and-StreamingNode-issues" class="common-anchor-header">Problèmes liés à Woodpecker WAL et StreamingNode<button data-href="#Woodpecker-WAL-and-StreamingNode-issues" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -163,7 +163,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <ul>
 <li>Vérifiez les limites de validation groupée côté client : <code translate="no">woodpecker.client.segmentAppend.maxBatchBytes</code> (par défaut <code translate="no">2000000</code> octets / 2 Mo) limite la charge utile totale d’un lot fusionné d’ajouts au WAL, et <code translate="no">woodpecker.client.segmentAppend.maxBatchEntries</code> (par défaut <code translate="no">1000</code>) limite le nombre d’ajouts qu’il peut contenir. Un lot est validé en une seule requête dès qu’une de ces limites est atteinte.</li>
 <li>En mode de service, vérifiez l’état de santé du pod du logstore Woodpecker, l’accessibilité d’etcd (<code translate="no">woodpecker.meta.type: etcd</code>) et les paramètres de délai d’expiration des clients (<code translate="no">woodpecker.client.segmentAppend.sendTimeout</code>, valeur par défaut <code translate="no">2s</code>; <code translate="no">woodpecker.client.quorum.selectNodesTimeout</code>, valeur par défaut <code translate="no">2s</code>; <code translate="no">woodpecker.client.quorum.quorumSelectStrategy.replicas</code>, valeur par défaut <code translate="no">3</code>).</li>
-<li>Vérifiez la pression de compactage du logstore si l'espace de stockage augmente ou si les compactages échouent (<code translate="no">woodpecker.logstore.segmentCompactionPolicy.timeout</code>, par défaut <code translate="no">300s</code>; <code translate="no">woodpecker.logstore.segmentCompactionPolicy.memoryHighWatermark</code>, par défaut <code translate="no">0.7</code>).</li>
+<li>Vérifiez la pression de compaction du logstore si l'espace de stockage augmente ou si les compactions échouent (<code translate="no">woodpecker.logstore.segmentCompactionPolicy.timeout</code>, par défaut <code translate="no">300s</code>; <code translate="no">woodpecker.logstore.segmentCompactionPolicy.memoryHighWatermark</code>, par défaut <code translate="no">0.7</code>).</li>
 </ul>
 <h3 id="StreamingNode-connectivity-and-time-tick-stalls" class="common-anchor-header">Problèmes de connectivité et de blocage des ticks temporels de StreamingNode<button data-href="#StreamingNode-connectivity-and-time-tick-stalls" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -367,7 +367,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
         ></path>
       </svg>
     </button></h3><p>Lorsqu’un pod etcd plante avec l’erreur « <code translate="no">Error: bad member ID arg (strconv.ParseUint: parsing &quot;&quot;: invalid syntax), expecting ID in Hex</code> », connectez-vous au pod et supprimez le fichier « <code translate="no">/bitnami/etcd/data/member_id</code> ».</p>
-<h3 id="3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="common-anchor-header">3. Plusieurs pods continuent de planter alors que <code translate="no">etcd-0</code> fonctionne toujours<button data-href="#3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="anchor-icon" translate="no">
+<h3 id="3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="common-anchor-header">3. Plusieurs pods continuent de planter alors que <code translate="no">etcd-0</code> est toujours en cours d'exécution<button data-href="#3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -409,7 +409,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=3
 kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <span class="hljs-comment"># Restore the backed-up key bucket data before scaling back up</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="MinIO-and-object-storage-connectivity" class="common-anchor-header">MinIO et connectivité au stockage objet<button data-href="#MinIO-and-object-storage-connectivity" class="anchor-icon" translate="no">
+<h2 id="MinIO-and-object-storage-connectivity" class="common-anchor-header">MinIO et connectivité au stockage d’objets<button data-href="#MinIO-and-object-storage-connectivity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -482,7 +482,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">1006</code></td><td><code translate="no">ErrIoBucketNotFound</code></td><td style="text-align:center">Non</td><td>L'<code translate="no">minio.bucketName</code> configurée n'existe pas ; créez le compartiment ou corrigez l'<code translate="no">minio.bucketName</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1007</code></td><td><code translate="no">ErrIoInvalidCredentials</code></td><td style="text-align:center">Non</td><td>Le stockage d'objets a rejeté les informations d'identification ; vérifiez <code translate="no">minio.accessKeyID</code> et <code translate="no">minio.secretAccessKey</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1012</code></td><td><code translate="no">ErrIoEntityTooLarge</code></td><td style="text-align:center">Non</td><td>Une charge utile unique dépasse les limites de stockage/de requête ; réduisez la taille du lot.</td></tr>
-<tr><td style="text-align:right"><code translate="no">1100</code></td><td><code translate="no">ErrParameterInvalid</code></td><td style="text-align:center">Non</td><td>Un ou plusieurs paramètres de requête sont invalides ; vérifiez le message d'erreur pour identifier le champ concerné.</td></tr>
+<tr><td style="text-align:right"><code translate="no">1100</code></td><td><code translate="no">ErrParameterInvalid</code></td><td style="text-align:center">Non</td><td>Un ou plusieurs paramètres de requête sont invalides ; vérifiez le message d’erreur pour identifier le champ concerné.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1101</code></td><td><code translate="no">ErrParameterMissing</code></td><td style="text-align:center">Non</td><td>Un paramètre de requête obligatoire est manquant.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1102</code></td><td><code translate="no">ErrParameterTooLarge</code></td><td style="text-align:center">Non</td><td>La requête ou le lot dépasse la limite de taille (par exemple <code translate="no">quotaAndLimits.limits.maxInsertSize</code>, valeur par défaut <code translate="no">-1</code> pour aucune limite, ou <code translate="no">proxy.grpc.serverMaxRecvSize</code>, valeur par défaut 128 Mio) ; divisez la requête en lots plus petits.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1400</code></td><td><code translate="no">ErrPrivilegeNotAuthenticated</code></td><td style="text-align:center">Non</td><td>Le client n'est pas authentifié ; fournissez des identifiants <code translate="no">token</code> valides.</td></tr>

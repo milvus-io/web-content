@@ -20,7 +20,7 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h1><p><code translate="no">FAISS</code> 索引类型是Milvus 3.0.0及更高版本中提供的一种专家级直通功能。它允许您提供一个<a href="https://github.com/facebookresearch/faiss/wiki/The-index-factory">Faiss索引生成器字符串</a>，而非选择固定的Milvus索引类型。</p>
-<p>当您已有经过测试的 Faiss 配方，且需要直接控制其构成时，请使用<code translate="no">FAISS</code> 。对于具有专用 Milvus 索引类型的常见配方，建议优先使用专用类型，因为它具有稳定且有文档记录的参数契约。</p>
+<p>当您已有经过测试的 Faiss 配方，且需要直接控制其组成时，请使用<code translate="no">FAISS</code> 。对于具有专用 Milvus 索引类型的常见配方，建议优先使用专用类型，因为它具有稳定且有文档记录的参数契约。</p>
 <div class="alert note">
 <p>上游 Faiss 接受的工厂字符串并不一定被 Milvus 自动支持。兼容性取决于向量字段类型、度量、维度、编译到 Milvus 镜像中的 Faiss 模块，以及生成的索引是否支持 Milvus 所需的操作。</p>
 </div>
@@ -110,10 +110,10 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>工厂字符串将 Faiss 索引描述为一组组件的序列。以下示例已通过 Milvus 3.0.0 发布测试。此列表并非详尽无遗。</p>
+    </button></h2><p>工厂字符串将 Faiss 索引描述为一组组件的序列。以下示例已通过 Milvus 3.0.0 发布测试验证。此列表并非详尽无遗。</p>
 <table>
 <thead>
-<tr><th>生成器字符串</th><th>字段类型</th><th>在发布测试中验证的指标</th><th>搜索参数</th><th>备注</th></tr>
+<tr><th>生成器字符串</th><th>字段类型</th><th>发布测试中验证的指标</th><th>搜索参数</th><th>备注</th></tr>
 </thead>
 <tbody>
 <tr><td><code translate="no">Flat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>,<code translate="no">IP</code>,<code translate="no">COSINE</code></td><td>无</td><td>精确搜索。</td></tr>
@@ -123,7 +123,7 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>,<code translate="no">k_factor</code></td><td>在 PQ 候选项检索后使用扁平化精炼器。</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>无</td><td>内置发布测试。标量过滤搜索会失败，因为索引拒绝了选择器；请单独验证未过滤的使用情况。</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>无</td><td>二进制向量的精确搜索。</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>,<code translate="no">IP</code>,<code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td>采用 LeanVec 压缩的 SVS Vamana 图索引。需要启用 SVS 的 Milvus 构建版本，并使用 Intel CPU 作为 LeanVec 存储。请参阅《<a href="/docs/zh/search_with_svs_vamana.md">使用 SVS Vamana 和 Milvus 进行搜索</a>》。</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>,<code translate="no">IP</code>,<code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td>采用 LeanVec 压缩的 SVS Vamana 图索引。需要启用 SVS 的 Milvus 构建版本，并使用 Intel CPU 作为 LeanVec 存储。请参阅《<a href="/docs/zh/../../integrations/search_with_svs_vamana.md">使用 SVS Vamana 和 Milvus 进行搜索</a>》。</td></tr>
 </tbody>
 </table>
 <p><code translate="no">COSINE</code> 条目表示构建和搜索的烟雾测试覆盖率。对于Milvus 3.0.0，这些条目无法保证索引重新加载后的评分或范围搜索正确性。请参阅《<a href="#limits">限制》</a>。</p>
@@ -328,7 +328,7 @@ client.load_collection(collection_name=collection_name)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">BFlat</code> 没有特定于家族的搜索参数。在构建搜索请求时，请传递一个空的 `<code translate="no">params</code> ` 映射。</p>
+    </button></h3><p><code translate="no">BFlat</code> 没有特定于该类别的搜索参数。在构建搜索请求时，请传递一个空的 `<code translate="no">params</code> ` 映射。</p>
 <pre><code translate="no" class="language-python"><span class="highlighted-comment-line">search_params = {<span class="hljs-string">&quot;params&quot;</span>: {}}</span>
 
 results = client.search(
@@ -368,7 +368,7 @@ results = client.search(
 <tr><td><code translate="no">faiss_index_name</code></td><td><code translate="no">params</code> in<code translate="no">add_index()</code></td><td>Faiss 索引工厂字符串。例如：<code translate="no">IVF64,Flat</code> 。</td></tr>
 </tbody>
 </table>
-<p>请在<code translate="no">search_params.params</code> 中设置工厂特定的搜索参数。下表列出了常见的示例，但并非详尽无遗。</p>
+<p>请在<code translate="no">search_params.params</code> 中设置工厂特有的搜索参数。下表列出了常见的示例，但并非详尽无遗。</p>
 <table>
 <thead>
 <tr><th>参数</th><th>工厂示例</th><th>描述</th></tr>
@@ -377,10 +377,10 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>要搜索的倒排列表数量。</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>HNSW 搜索候选项列表的大小。</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>提供给优化器的候选项数量，相对于请求的“前K项”。</td></tr>
-<tr><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>SVS Vamana 的搜索窗口大小和缓冲区容量。请参阅《<a href="/docs/zh/search_with_svs_vamana.md">使用 SVS Vamana 和 Milvus 进行搜索</a>》。</td></tr>
+<tr><td><code translate="no">search_window_size</code>,<code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>SVS Vamana 的搜索窗口大小和缓冲区容量。请参阅《<a href="/docs/zh/../../integrations/search_with_svs_vamana.md">使用 SVS Vamana 和 Milvus 进行搜索</a>》。</td></tr>
 </tbody>
 </table>
-<p>Milvus 仅转发适配器识别的附加参数。未知构建键以及具体工厂家族不支持的搜索键将被拒绝。Milvus 不会为所有可能的工厂维护通用的参数 Schema。 请查阅所选工厂的 Faiss 文档，然后针对您计划部署的具体 Milvus 版本和镜像，验证完整的构建和搜索流程。</p>
+<p>Milvus 仅转发适配器识别的附加参数。未知构建键以及具体工厂家族不支持的搜索键将被拒绝。Milvus 不会为所有可能的工厂维护通用的 Schema。 请查阅所选构建器的 Faiss 文档，然后针对您计划部署的具体 Milvus 版本和镜像，验证完整的构建和搜索流程。</p>
 <h2 id="Handle-errors-and-unsupported-operations" class="common-anchor-header">处理错误和不受支持的操作<button data-href="#Handle-errors-and-unsupported-operations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -400,7 +400,7 @@ results = client.search(
 <li><p>如果工厂字符串无效或在 Milvus 构建中不可用，索引构建将失败。在加载 Collection 之前，请检查索引状态和失败原因。</p></li>
 <li><p>如果参数类型错误，搜索将失败。例如，<code translate="no">nprobe=&quot;invalid&quot;</code> 会被拒绝，因为<code translate="no">nprobe</code> 必须是数值型。</p></li>
 <li><p>如果某个参数不适用于已构建的工厂，适配器会将其视为不受支持而拒绝。</p></li>
-<li><p>如果工厂不支持 Milvus 选择器，即使同一工厂在独立的 Faiss 中可以进行搜索，过滤搜索仍可能失败。</p></li>
+<li><p>如果某个工厂不支持 Milvus 选择器，即使该工厂在独立的 Faiss 中可以进行搜索，过滤搜索仍可能失败。</p></li>
 <li><p>请勿在<code translate="no">FAISS</code> 索引中使用<code translate="no">search_iterator()</code> 。</p></li>
 </ul>
 <h2 id="Whats-next" class="common-anchor-header">下一步<button data-href="#Whats-next" class="anchor-icon" translate="no">

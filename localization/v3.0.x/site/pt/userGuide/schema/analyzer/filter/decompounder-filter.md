@@ -2,8 +2,8 @@
 id: decompounder-filter.md
 title: Descomponedor
 summary: >-
-  Utilize o filtro «decompounder» para separar palavras compostas com um
-  dicionário integrado ou um recurso de ficheiro registado.
+  Utilize o filtro de decomposição de palavras compostas para separar palavras
+  compostas com um dicionário integrado ou um recurso de ficheiro registado.
 ---
 <h1 id="Decompounder" class="common-anchor-header">Descomponedor<button data-href="#Decompounder" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>O filtro « <code translate="no">decompounder</code> » divide palavras compostas em componentes individuais com base num dicionário especificado, facilitando a pesquisa de partes de termos compostos. Este filtro é particularmente útil para línguas que utilizam frequentemente palavras compostas, como o alemão.</p>
+    </button></h1><p>O filtro « <code translate="no">decompounder</code> » divide palavras compostas nos seus componentes individuais com base num dicionário especificado, facilitando a pesquisa de partes de termos compostos. Este filtro é particularmente útil para línguas que utilizam frequentemente palavras compostas, como o alemão.</p>
 <p>O dicionário de componentes pode ser fornecido diretamente através do parâmetro « <code translate="no">word_list</code> » ou carregado a partir de um <a href="/docs/pt/manage-file-resources.md">recurso de ficheiro registado</a> através do parâmetro « <code translate="no">word_list_file</code> ».</p>
 <h2 id="Configuration" class="common-anchor-header">Configuração<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -198,9 +198,10 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<p>O caminho de registo deve ser uma chave de objeto completa no subdiretório predefinido <code translate="no">file_resource</code> do seu <code translate="no">rootPath</code> configurado, e o ficheiro não deve exceder o limite de registo de 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Para conhecer todas as regras de prefixo e a forma alternativa <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, consulte <a href="/docs/pt/manage-file-resources.md">Gerir Recursos de Ficheiros</a>.</p>
 <p>Faça referência ao recurso registado no filtro através de ` <code translate="no">word_list_file</code>`:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
@@ -214,7 +215,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>O parâmetro ` <code translate="no">word_list_file</code> ` aceita um objeto com os seguintes campos:</p>
+<p>O parâmetro <code translate="no">word_list_file</code> aceita um objeto com os seguintes campos:</p>
 <table>
    <tr>
      <th><p><strong>Campo</strong></p></th>
@@ -222,7 +223,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>O tipo de recurso. Utilize « <code translate="no">"remote"</code> » para um ficheiro registado através de « <code translate="no">add_file_resource</code> ». Para a variante « <code translate="no">"local"</code> » utilizada em implementações auto-hospedadas, consulte <a href="/docs/pt/manage-file-resources.md">«Gerir recursos de ficheiros</a>».</p></td>
+     <td><p>O tipo de recurso. Utilize <code translate="no">"remote"</code> para um ficheiro registado através de <code translate="no">add_file_resource</code>. Para a variante <code translate="no">"local"</code> utilizada em implementações auto-hospedadas, consulte <a href="/docs/pt/manage-file-resources.md">«Gerir Recursos de Ficheiros</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -230,7 +231,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>A parte do nome do ficheiro do caminho do armazenamento de objetos do recurso registado (por exemplo, <code translate="no">"decompounder.txt"</code> se o recurso tiver sido registado em <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>A parte do nome do ficheiro do caminho do armazenamento de objetos do recurso registado (por exemplo, <code translate="no">"decompounder.txt"</code> se o recurso tiver sido registado em <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Exemplos<button data-href="#Examples" class="anchor-icon" translate="no">

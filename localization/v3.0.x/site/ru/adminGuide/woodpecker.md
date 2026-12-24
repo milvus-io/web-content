@@ -40,7 +40,7 @@ summary: >-
       </svg>
     </button></h2><ul>
 <li>В Milvus 3.x Woodpecker является WAL/очередью сообщений <strong>по умолчанию</strong>, обеспечивающей упорядоченную запись и восстановление в качестве службы ведения журнала. Внешняя служба очереди сообщений (такая как Pulsar или Kafka) не требуется.</li>
-<li>Woodpecker может работать <strong>встроенным</strong> в узел Milvus/streaming (по умолчанию) или в качестве <strong>отдельного сервиса</strong> со своими собственными подами (только в распределённом режиме/кластере).</li>
+<li>Woodpecker может работать <strong>встроенным</strong> в узел Milvus/streaming (по умолчанию) или в качестве <strong>отдельного сервиса</strong> со своими собственными под (только в распределённом режиме/кластере).</li>
 <li>Он поддерживает три режима хранения данных ( <code translate="no">storage.type</code> ): объектное хранилище (<code translate="no">minio</code>, по умолчанию), локальную файловую систему (<code translate="no">local</code>) и выделенное хранилище ( <code translate="no">service</code>). См. <a href="#Deployment-modes">раздел «Режимы развертывания</a>».</li>
 </ul>
 <h2 id="Quick-start" class="common-anchor-header">Быстрый старт<button data-href="#Quick-start" class="anchor-icon" translate="no">
@@ -124,7 +124,7 @@ summary: >-
 </ul></li>
 <li><code translate="no">woodpecker.client</code>
 <ul>
-<li>Управляет поведением добавления/последовательного обновления/аудита сегментов на стороне клиента для балансировки пропускной способности и сквозной задержки.</li>
+<li>Управляет поведением добавления/последовательного обновления/аудита сегментов на стороне клиента для обеспечения баланса между пропускной способностью и сквозной задержкой.</li>
 </ul></li>
 <li><code translate="no">woodpecker.logstore</code>
 <ul>
@@ -159,7 +159,7 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">minio</code> (по умолчанию)</td><td>Встроенный в узел Milvus/потоковой передачи</td><td>Объектное хранилище (совместимое с MinIO/S3)</td><td>Поддерживается</td><td>Поддерживается</td></tr>
 <tr><td><code translate="no">local</code></td><td>Встроен в узел Milvus/потоковой передачи</td><td>Локальная файловая система</td><td>Поддерживается</td><td>Ограничено (все узлы нуждаются в общей файловой системе, например, NFS)</td></tr>
-<tr><td><code translate="no">service</code></td><td><strong>Выделенный сервис Woodpecker</strong> (собственные поды)</td><td>Объектное хранилище (совместимое с MinIO/S3)</td><td><strong>Не поддерживается</strong></td><td>Поддерживается</td></tr>
+<tr><td><code translate="no">service</code></td><td><strong>Выделенный сервис Woodpecker</strong> (собственные под)</td><td>Объектное хранилище (совместимое с MinIO/S3)</td><td><strong>Не поддерживается</strong></td><td>Поддерживается</td></tr>
 </tbody>
 </table>
 <p>Примечания:</p>
@@ -240,7 +240,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>В этом примере Woodpecker настраивается в качестве очереди сообщений и включается узел потоковой передачи (Streaming Node). Использование <code translate="no">kubectl create -f</code> позволяет избежать непреднамеренного запуска постепенного обновления в существующем кластере <code translate="no">my-release</code> (вместо этого возвращается<code translate="no">AlreadyExists</code> ). Чтобы развернуть конкретный выпуск Milvus (например, <code translate="no">v3.0.7</code>), загрузите файл <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> и установите значение <code translate="no">spec.components.image</code> равным <code translate="no">milvusdb/milvus:v3.0.7</code> перед запуском команды <code translate="no">kubectl create -f</code>. При первом запуске загрузка образов может занять некоторое время; дождитесь, пока все поды будут готовы:</p>
+<p>В этом примере Woodpecker настраивается в качестве очереди сообщений и включается узел потоковой передачи (Streaming Node). Использование <code translate="no">kubectl create -f</code> позволяет избежать непреднамеренного запуска постепенного обновления в существующем кластере <code translate="no">my-release</code> (вместо этого возвращается<code translate="no">AlreadyExists</code> ). Чтобы развернуть конкретный выпуск Milvus (например, <code translate="no">v3.0.8</code>), загрузите файл <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> и установите значение <code translate="no">spec.components.image</code> равным <code translate="no">milvusdb/milvus:v3.0.8</code> перед запуском команды <code translate="no">kubectl create -f</code>. При первом запуске загрузка образов может занять некоторое время; подождите, пока все поды будут готовы:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -282,7 +282,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>Затем выполните развертывание, воспользовавшись одним из следующих примеров:</p>
 <p>– Развертывание кластера (рекомендуемые настройки с включенными Woodpecker и Streaming Node):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -290,14 +290,14 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– Автономное развертывание (с включенным Woodpecker):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>После развертывания следуйте инструкциям в документации для перенаправления портов и подключения. Чтобы настроить параметры Woodpecker, следуйте инструкциям, описанным в разделе <a href="#Configuration">«Конфигурация</a>».</p>
+<p>После развертывания следуйте инструкциям в документации для настройки перенаправления портов и подключения. Чтобы настроить параметры Woodpecker, следуйте инструкциям, описанным в разделе <a href="#Configuration">«Конфигурация</a>».</p>
 <h3 id="Enable-Woodpecker-for-Milvus-Standalone-in-Docker-storagelocal" class="common-anchor-header">Включение Woodpecker для автономной версии Milvus в Docker (storage=local)<button data-href="#Enable-Woodpecker-for-Milvus-Standalone-in-Docker-storagelocal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -342,7 +342,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>Следуйте инструкциям <a href="/docs/ru/install_standalone-docker-compose.md">по запуску Milvus с помощью Docker Compose</a>. Пример:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -376,11 +376,11 @@ docker restart milvus-standalone
         ></path>
       </svg>
     </button></h3><div class="alert note">
-<p>Установите <code translate="no">woodpecker.image.tag</code> на <a href="#Milvus-and-Woodpecker-versions">рекомендуемый образ сервера Woodpecker для вашего выпуска Milvus</a>.</p>
+<p>Установите <code translate="no">woodpecker.image.tag</code> в значение, соответствующее <a href="#Milvus-and-Woodpecker-versions">рекомендуемому образу сервера Woodpecker для вашего выпуска Milvus</a>.</p>
 </div>
 <p><strong>Режим службы</strong> Woodpecker — это функция <strong>Milvus 3.0</strong>. Для распределенных/кластерных развертываний вы можете запускать Woodpecker в качестве <strong>выделенной службы</strong> (отдельные поды) вместо встраивания в узел потоковой передачи, установив <code translate="no">streaming.woodpecker.embedded=false</code>:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
@@ -394,7 +394,7 @@ docker restart milvus-standalone
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">3</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Режим Woodpecker <code translate="no">service</code> предназначен только для <strong>распределенных/кластерных</strong> развертываний — в автономных развертываниях Woodpecker работает встроенным (<code translate="no">minio</code> или <code translate="no">local</code>). Milvus Operator пока не поддерживает режим службы Woodpecker.</p>
+<p>Режим Woodpecker <code translate="no">service</code> предназначен только для <strong>распределенных/кластерных</strong> развертываний — в автономных развертываниях Woodpecker работает встроенным образом (<code translate="no">minio</code> или <code translate="no">local</code>). Milvus Operator пока не поддерживает режим службы Woodpecker.</p>
 </div>
 <h2 id="Throughput-tuning-tips" class="common-anchor-header">Советы по настройке пропускной способности<button data-href="#Throughput-tuning-tips" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -436,7 +436,7 @@ docker restart milvus-standalone
 </ul></li>
 <li>Параметры Woodpecker
 <ul>
-<li>Увеличьте значения параметров ` <code translate="no">logstore.segmentSyncPolicy.maxFlushSize</code> ` и ` <code translate="no">maxFlushThreads</code> ` для более крупных операций сброса и более высокой степень параллелизма.</li>
+<li>Увеличьте значения параметров <code translate="no">logstore.segmentSyncPolicy.maxFlushSize</code> и <code translate="no">maxFlushThreads</code> для более крупных операций сброса и более высокой степень параллелизма.</li>
 <li>Настройте параметр <code translate="no">maxInterval</code> в соответствии с характеристиками носителя (пожертвуйте задержкой ради пропускной способности за счет более длительной агрегации).</li>
 <li>Для объектного хранилища рассмотрите возможность увеличения значения <code translate="no">segmentRollingPolicy.maxSize</code>, чтобы сократить количество переключений сегментов.</li>
 </ul></li>
@@ -461,7 +461,7 @@ docker restart milvus-standalone
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Режим службы обеспечивает высокую пропускную способность записи WAL, опирающегося на объектное хранилище, при этом обеспечивая низкую задержку (см. <a href="#Latency">раздел «Задержка»</a>). Вышеуказанная настройка со стороны хранилища и со стороны клиента по-прежнему применима; кроме того, поскольку Woodpecker работает как отдельный сервис, вы можете масштабировать пропускную способность записи горизонтально, добавляя реплики (<code translate="no">woodpecker.replicaCount</code>, по умолчанию 4), а записи получают преимущества от репликации с кворумом за один RTT и чтений с учетом топологии, которые позволяют избежать пересылки через брокер.</p>
+    </button></h3><p>Режим службы обеспечивает высокую пропускную способность записи WAL, опирающегося на объектное хранилище, при этом обеспечивая низкую задержку (см. <a href="#Latency">раздел «Задержка»</a>). Вышеуказанная настройка со стороны хранилища и со стороны клиента по-прежнему применима; кроме того, поскольку Woodpecker работает как отдельный сервис, вы можете горизонтально масштабировать пропускную способность записи, добавляя реплики (<code translate="no">woodpecker.replicaCount</code>, по умолчанию 4), а записи получают преимущества от кворумной репликации с одним RTT и чтения с учетом топологии, что позволяет избежать пересылки через брокер.</p>
 <p><strong>Демонстрация пакетной вставки</strong> — используйте следующее для измерения пропускной способности записи:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 <span class="hljs-keyword">import</span> random
@@ -535,7 +535,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Woodpecker — это облачный WAL, разработанный для объектного хранилища с компромиссами между пропускной способностью, стоимостью и задержкой. Легкий встроенный режим уделяет приоритетное внимание оптимизации стоимости и пропускной способности, поскольку в большинстве сценариев требуется лишь запись данных в течение определённого времени, а не низкая задержка для отдельных запросов на запись. Поэтому Woodpecker использует пакетную запись с интервалами по умолчанию 10 мс для бэкэндов хранения на основе локальной файловой системы и 200 мс для бэкэндов хранения типа MinIO. При медленных операциях записи максимальная задержка равна времени интервала плюс время сброса.</p>
+    </button></h3><p>Woodpecker — это облачный WAL, разработанный для объектного хранилища с компромиссами между пропускной способностью, стоимостью и задержкой. Легкий встроенный режим уделяет приоритетное внимание оптимизации стоимости и пропускной способности, поскольку в большинстве сценариев требуется лишь запись данных в течение определённого времени, а не низкая задержка для отдельных запросов на запись. Поэтому Woodpecker использует пакетную запись с интервалами по умолчанию 10 мс для бэкэндов хранения на основе локальной файловой системы и 200 мс для бэкэндов хранения типа MinIO. Во время медленных операций записи максимальная задержка равна времени интервала плюс время сброса.</p>
 <p>Обратите внимание, что пакетная запись запускается не только по временным интервалам, но и по размеру пакета, который по умолчанию составляет 2 МБ.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">Режим «Service» (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -552,12 +552,12 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Режим службы обеспечивает <strong>задержку записи на уровне миллисекунд</strong> — того же порядка, что и у традиционного WAL с тремя репликами на локальном диске, — при этом сохраняя низкую стоимость. В типичном развертывании с тремя репликами, распределенном между зонами (AZ), задержка записи остается в диапазоне миллисекунд. Это достигается за счет:</p>
+    </button></h3><p>Режим службы обеспечивает <strong>задержку записи на уровне миллисекунд</strong> — того же порядка, что и у традиционного WAL с тремя репликами на локальном диске — при низких затратах. В типичном развертывании с тремя репликами, распределённом между зонами (AZ), задержка записи остаётся в диапазоне миллисекунд. Это достигается за счёт:</p>
 <ul>
-<li><strong>Записи с кворумом One-RTT</strong> — репликация, управляемая клиентом, завершает запись с кворумом за один цикл обмена данными, при этом трафик между зонами ограничивается объемом данных, соответствующим двум репликам (по сравнению с дополнительным трафиком между зонами, составляющим примерно 1/3, характерным для репликации на основе брокера или лидера).</li>
-<li><strong>Чтение с одним прыжком с учётом топологии</strong> — каждое чтение направляется непосредственно на ближайшую реплику, а не пересылается через брокер, что позволяет избежать случайных чтений между зонами (≈2/3 трафика чтения между зонами), характерных для систем на основе брокера.</li>
+<li><strong>Записи с кворумом One-RTT</strong> — репликация, управляемая клиентом, завершает запись с кворумом за один цикл обмена данными, при этом трафик между зонами ограничивается объемом данных двух реплик (в отличие от дополнительного трафика между зонами, составляющего примерно 1/3, характерного для репликации на основе брокера или лидера).</li>
+<li><strong>Чтение с одним прыжком с учётом топологии</strong> — каждое чтение направляется непосредственно на ближайшую реплику, а не пересылается через брокер, что позволяет избежать случайных чтений между зонами (≈2/3 трафика чтения между зонами) в системах на основе брокера.</li>
 <li><strong>Немедленная загрузка в объектное хранилище после смены сегмента</strong> — каждый сегмент отслеживает весь свой жизненный цикл и загружается в объектное хранилище сразу после смены, что позволяет снизить занимаемое место на локальном диске и затраты на хранение без ухудшения задержки.</li>
-<li><strong>Отсутствие непрерывной репликации между узлами</strong> — журналы сохраняются в объектном хранилище, выступающем в качестве общего хранилища, поэтому при отработке отказа повторно загружаются только уцелевшие реплики (без копирования всего узла), масштабирование не ограничивается пропускной способностью межузловой репликации, а крупномасштабная замена узлов не вызывает «репликационных штормов».</li>
+<li><strong>Отсутствие непрерывной репликации между узлами</strong> — журналы сохраняются в объектном хранилище, выступающем в качестве общего хранилища, поэтому при отработке отказа повторно загружаются только уцелевшие реплики (без копирования всего узла), масштабирование не ограничивается пропускной способностью межузловой репликации, а замена большого количества узлов не вызывает «репликационных штормов».</li>
 </ul>
 <p>В развертываниях с пересечением зон доступности (AZ) режим службы также позволяет сэкономить примерно <strong>1/3</strong> сетевого трафика <strong>записи</strong> и <strong>2/3 трафика чтения</strong> между зонами доступности по сравнению с системами журналов на основе брокера. Полный анализ архитектуры и затрат см. в разделе <a href="/docs/ru/woodpecker_architecture.md">«Архитектура Woodpecker</a>».</p>
 <p>Подробности об архитектуре, режимах развертывания (MemoryBuffer / QuorumBuffer) и производительности см. в разделе <a href="/docs/ru/woodpecker_architecture.md">«Архитектура Woodpecker</a>».</p>
@@ -631,7 +631,7 @@ batch_count = <span class="hljs-number">2000</span>
 <p>Клиент обратно совместим со старыми версиями сервера. В столбце «Сервер» указан рекомендуемый тег образа для каждого выпуска Milvus. Тег сервера может отличаться от версии клиента, входящей в состав образа.</p>
 <table>
 <thead>
-<tr><th>Релиз Milvus</th><th>Входящий в состав Woodpecker клиент</th><th>Рекомендуемый тег образа сервера Woodpecker</th><th>Источник зависимостей клиента</th></tr>
+<tr><th>Релиз Milvus</th><th>Входящий в состав образа клиент Woodpecker</th><th>Рекомендуемый тег образа сервера Woodpecker</th><th>Источник зависимостей клиента</th></tr>
 </thead>
 <tbody>
 <tr><td>v3.0.0</td><td><code translate="no">v0.1.33</code></td><td><code translate="no">v0.1.33</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.0/pkg/go.mod">go.mod</a></td></tr>
@@ -639,11 +639,11 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">Первый выпуск</a> · <a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">Последний выпуск</a></td></tr>
 <tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.8+ (планируется для версии 3.0.x)</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">Обновление зависимостей ветки 3.0</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p>Milvus 3.x также поддерживает встроенный режим. В этом режиме входящая в комплект библиотека Woodpecker использует версию, указанную в столбце «клиент», и отдельный образ сервера не требуется.</p>
-<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">Последние выпуски и рекомендации по обновлению<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
+<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">Последние версии и рекомендации по обновлению<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

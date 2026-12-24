@@ -31,7 +31,7 @@ summary: >-
 <tbody>
 <tr><td><code translate="no">element_filter</code></td><td>مطابقة عناصر Struct التي تستوفي شرطًا قياسيًا.</td><td>في البحث على مستوى العناصر، يمكن أن تتضمن النتائج المطابقة إزاحات العناصر. في الاستعلام على مستوى الصفوف أو البحث المُصفى، يعتمد شكل النتيجة على واجهة برمجة التطبيقات (API) وحقول الإخراج.</td></tr>
 <tr><td><code translate="no">MATCH_*</code></td><td>تحديد الكيانات حسب عدد عناصر Struct التي تستوفي شرطًا قياسيًا.</td><td>التصفية على مستوى الصف. لا تُرجع هذه العوامل إزاحات العناصر بحد ذاتها.</td></tr>
-<tr><td>شروط المسار على مستوى الصف</td><td>اختبار موضع عنصر واحد، أو حساب عدد عناصر Struct، أو اختبار قيم الحقول الفرعية عبر العناصر بدون شرط " <code translate="no">$[...]</code> ".</td><td>التصفية على مستوى الصف. لا تُرجع هذه المسندات إزاحات العناصر.</td></tr>
+<tr><td>شروط المسار على مستوى الصف</td><td>اختبر موضع عنصر واحد، أو احسب عناصر Struct، أو اختبر قيم الحقول الفرعية عبر العناصر بدون شرط " <code translate="no">$[...]</code> ".</td><td>التصفية على مستوى الصف. لا تُرجع هذه المسندات إزاحات العناصر.</td></tr>
 </tbody>
 </table>
 <p>استخدم الحقول الفرعية القياسية، والحقول الفرعية للمصفوفات في Milvus 3.0.6 والإصدارات الأحدث، في مشغلات StructArray. تُستخدم الحقول الفرعية المتجهة في مسارات البحث المتجهة ولا تُعد مدخلات للمسلّطات القياسية.</p>
@@ -56,7 +56,7 @@ summary: >-
 <tr><th>الهدف</th><th>الاستخدام</th></tr>
 </thead>
 <tbody>
-<tr><td>تقييد البحث المتجهي على مستوى العناصر بالعناصر التي تتطابق مع الشروط القياسية.</td><td><code translate="no">element_filter</code></td></tr>
+<tr><td>تقييد البحث المتجهي على مستوى العناصر ليقتصر على العناصر التي تتطابق مع الشروط القياسية.</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>مطابقة شروط قياسية متعددة داخل نفس عنصر Struct.</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>إرجاع الكيانات التي يفي فيها عنصر Struct واحد على الأقل بشرط ما.</td><td><code translate="no">MATCH_ANY</code></td></tr>
 <tr><td>إرجاع الكيانات التي تستوفي جميع عناصر Struct فيها شرطًا ما فقط.</td><td><code translate="no">MATCH_ALL</code></td></tr>
@@ -246,7 +246,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><code translate="no">MATCH_LEAST</code> تُقيَّم بقيمة <code translate="no">true</code> إذا كان عدد العناصر التي تستوفي الشرط أكبر من أو يساوي <code translate="no">threshold</code>.</p>
+    </button></h3><p><code translate="no">MATCH_LEAST</code> تُقيَّم إلى <code translate="no">true</code> إذا كان عدد العناصر التي تستوفي الشرط أكبر من أو يساوي <code translate="no">threshold</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_LEAST(chunks, $[quality_score] &gt; 0.9, threshold=2)
 <button class="copy-code-btn"></button></code></pre>
 <p>الكيان B هو الوحيد الذي يتطابق: الكيان A ليس لديه أي عناصر مؤهلة، بينما الكيان B لديه ثلاثة.</p>
@@ -339,8 +339,8 @@ chunks[0][page] in [1, 2, 3]
 # Chained range on a positional path.
 0.8 &lt; chunks[0][quality_score] &lt; 0.95
 <button class="copy-code-btn"></button></code></pre>
-<p>بالنسبة للكيان A والكيان B، يتطابق مسند القسم الأول مع كلا الكيانين، بينما يتطابق مسند النتيجة الثاني مع الكيان B فقط، ولا يتطابق نطاق النتيجة الصارم مع أي منهما. يعد مسند <code translate="no">page</code> مثالًا عامًا؛ ولا تحدد البيانات المثال <code translate="no">page</code>.</p>
-<p>تدعم المسارات الموضعية المقارنة، و <code translate="no">in</code> ، و <code translate="no">not in</code> ، ومسندات النطاق المتسلسلة على الحقول الفرعية القياسية. لا تتطابق الكيانات عندما لا يحتوي حقل StructArray الخاص بها على أي عنصر في ذلك الموضع.</p>
+<p>بالنسبة للكيان A والكيان B، يتطابق مسند القسم الأول مع كلا الكيانين، بينما يتطابق مسند النتيجة الثاني مع الكيان B فقط، ولا يتطابق نطاق النتيجة الصارم مع أي منهما. يعد مسند <code translate="no">page</code> مثالًا عامًا؛ ولا تحدد البيانات المثالية <code translate="no">page</code>.</p>
+<p>تدعم المسارات الموضعية المقارنة، و <code translate="no">in</code> ، و <code translate="no">not in</code> ، ومسندات النطاق المتسلسلة على الحقول الفرعية القياسية. لا تتطابق الكيانات عندما لا يحتوي حقل StructArray الخاص بها على عنصر في ذلك الموضع.</p>
 <h3 id="ARRAY-operators" class="common-anchor-header">مشغلات ARRAY<button data-href="#ARRAY-operators" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -382,7 +382,7 @@ array_length(chunks) == 1
 <pre><code translate="no" class="language-text">ARRAY_CONTAINS(chunks[quality_score], 0.74)
 <button class="copy-code-btn"></button></code></pre>
 <p>الكيان A هو الوحيد الذي يتطابق.</p>
-<p>استخدم <code translate="no">array_contains</code> أو <code translate="no">array_contains_any</code> أو <code translate="no">array_contains_all</code> على مسار حقل فرعي قياسي لاختبار قيم هذا الحقل الفرعي عبر جميع عناصر Struct في الكيان. يتم تقييم كل مسار حقل فرعي على حدة، لذا يمكن أن تستوفي عناصر Struct المختلفة الشروط المحددة على الحقول الفرعية المختلفة.</p>
+<p>استخدم <code translate="no">array_contains</code> أو <code translate="no">array_contains_any</code> أو <code translate="no">array_contains_all</code> على مسار حقل فرعي قياسي لاختبار قيم هذا الحقل الفرعي عبر جميع عناصر Struct في الكيان. يتم تقييم كل مسار حقل فرعي على حدة، لذا يمكن أن تستوفي عناصر Struct المختلفة الشروط الموضوعة على الحقول الفرعية المختلفة.</p>
 <pre><code translate="no" class="language-text"># At least one chunk belongs to the &quot;index&quot; section.
 array_contains(chunks[section], &quot;index&quot;)
 
@@ -417,7 +417,7 @@ chunks is null
 # Entities that have a chunks value.
 chunks is not null
 <button class="copy-code-btn"></button></code></pre>
-<p>لمعرفة قابلية التطبيق، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود المخططات القابلة للقيمة null والديناميكية</a>. يحتوي كل من الكيان A والكيان B على قيم StructArray غير NULL.</p>
+<p>لمعرفة قابلية التطبيق، راجع <a href="/docs/ar/structarray-limits.md#Nullable-and-dynamic-schema-limits">حدود المخطط القابل للـNULL والديناميكي</a>. يحتوي كل من الكيان A والكيان B على قيم StructArray غير NULL.</p>
 <h2 id="Supported-predicates" class="common-anchor-header">المسندات المدعومة<button data-href="#Supported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -441,9 +441,9 @@ chunks is not null
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td>المسندات القياسية مثل <code translate="no">$[has_code] == true</code> أو <code translate="no">!($[has_code] == true)</code>. تجنب التعبيرات المنطقية المجردة مثل <code translate="no">$[has_code]</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>، <code translate="no">INT16</code> ، <code translate="no">INT32</code> ، <code translate="no">INT64</code></td><td>المقارنة، النطاق المتسلسل، <code translate="no">in</code> ، <code translate="no">not in</code> ، التعبيرات الحسابية التي تحتوي على <code translate="no">+</code> ، <code translate="no">-</code> ، <code translate="no">*</code> ، <code translate="no">/</code> ، أو <code translate="no">%</code> متبوعة بمقارنة، والتوليفات المنطقية.</td></tr>
-<tr><td><code translate="no">FLOAT</code>، <code translate="no">DOUBLE</code></td><td>المقارنة، والنطاق المتسلسل، و <code translate="no">in</code> ، و <code translate="no">not in</code> ، والتعبيرات الحسابية التي تحتوي على <code translate="no">+</code> ، أو <code translate="no">-</code> ، أو <code translate="no">*</code> ، أو <code translate="no">/</code> متبوعة بمقارنة، والتركيبات المنطقية. لا يُدعم عامل التشغيل <code translate="no">%</code> للحقول الفرعية ذات النقاط العائمة.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>مقارنة السلاسل، والنطاق المتسلسل، و <code translate="no">in</code> ، و <code translate="no">not in</code> ، و <code translate="no">like</code> ، و <code translate="no">=~</code> ، و <code translate="no">!~</code> ، والتركيبات المنطقية.</td></tr>
-<tr><td>الحقول الفرعية ذات القيم العددية <code translate="no">ARRAY</code> (Milvus 3.0.6 والإصدارات الأحدث)</td><td><code translate="no">array_contains</code>، و <code translate="no">array_contains_any</code> ، و <code translate="no">array_contains_all</code> ، و <code translate="no">array_length</code> على <code translate="no">$[tags]</code> ، بالإضافة إلى <code translate="no">$[tags] is null</code> و <code translate="no">$[tags] is not null</code>. يتم رفض عوامل المقارنة، و <code translate="no">in</code> ، و <code translate="no">like</code> على <code translate="no">$[tags]</code>.</td></tr>
+<tr><td><code translate="no">FLOAT</code>، <code translate="no">DOUBLE</code></td><td>المقارنة، النطاق المتسلسل، <code translate="no">in</code> ، <code translate="no">not in</code> ، التعبيرات الحسابية التي تحتوي على <code translate="no">+</code> ، <code translate="no">-</code> ، <code translate="no">*</code> ، أو <code translate="no">/</code> متبوعة بمقارنة، والتركيبات المنطقية. لا يُدعم عامل التشغيل <code translate="no">%</code> للحقول الفرعية ذات العلامة العائمة.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>مقارنة السلاسل، والنطاق المتسلسل، و <code translate="no">in</code> ، و <code translate="no">not in</code> ، و <code translate="no">like</code> ، و <code translate="no">=~</code> ، و <code translate="no">!~</code> ، والتركيبات المنطقية، ووظائف مطابقة النص (<code translate="no">TEXT_MATCH</code> ، و <code translate="no">PHRASE_MATCH</code> ، و <code translate="no">TEXT_MATCH_FUZZY</code>) في Milvus 3.0.8 والإصدارات الأحدث عند تمكين <code translate="no">enable_analyzer</code> و <code translate="no">enable_match</code> في الحقل الفرعي.</td></tr>
+<tr><td>الحقول الفرعية ذات القيم العددية <code translate="no">ARRAY</code> (Milvus 3.0.6 والإصدارات الأحدث)</td><td><code translate="no">array_contains</code>، و <code translate="no">array_contains_any</code> ، و <code translate="no">array_contains_all</code> ، و <code translate="no">array_length</code> في <code translate="no">$[tags]</code> ، بالإضافة إلى <code translate="no">$[tags] is null</code> و <code translate="no">$[tags] is not null</code>. يتم رفض عوامل المقارنة، و <code translate="no">in</code> ، و <code translate="no">like</code> في <code translate="no">$[tags]</code>.</td></tr>
 <tr><td>أي حقل فرعي قابل للكونه فارغًا (Milvus 3.0.6 والإصدارات الأحدث)</td><td><code translate="no">$[subfield] is null</code> و <code translate="no">$[subfield] is not null</code> يختبران ما إذا كانت القيمة في عنصر Struct الحالي هي null أم لا. في الحقل الفرعي الذي لا يمكنه احتواء قيم null، تكون قيمة <code translate="no">is null</code> دائمًا false.</td></tr>
 <tr><td>الحقول الفرعية المتجهة</td><td>غير مدعومة كمدخلات للمسندات القياسية لـ <code translate="no">$[...]</code> ، باستثناء <code translate="no">$[emb] is null</code> و <code translate="no">$[emb] is not null</code> في حقل فرعي متجه قابل للقيمة null في Milvus 3.0.6 والإصدارات الأحدث. استخدم الحقول الفرعية المتجهة بدلاً من ذلك من خلال البحث في EmbeddingList أو البحث المتجه على مستوى العنصر.</td></tr>
 </tbody>
@@ -464,13 +464,13 @@ chunks is not null
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بدءًا من Milvus 3.0.6، يمكن للحقل الفرعي القابل للخلو من العناصر أن يحتوي على قيمة فارغة في عنصر Struct. تتبع القيم الفارغة المنطق ثلاثي القيم في المسندات StructArray:</p>
+    </button></h2><p>بدءًا من Milvus 3.0.6، يمكن للحقل الفرعي القابل للصفر أن يحتوي على قيمة فارغة في عنصر Struct. تتبع القيم الفارغة المنطق ثلاثي القيم في المسندات StructArray:</p>
 <ul>
 <li><p>تكون المقارنة، أو <code translate="no">in</code> ، أو <code translate="no">like</code> ، أو المسند الحسابي على قيمة حقل فرعي فارغة «مجهولة» بدلاً من «خطأ». تقوم <code translate="no">&amp;&amp;</code> ، و <code translate="no">\|\|</code> ، و <code translate="no">!</code> بنقل النتائج المجهولة، لذا يظل <code translate="no">!($[lang] == &quot;en&quot;)</code> مجهولاً عندما تكون <code translate="no">$[lang]</code> فارغة.</p></li>
 <li><p><code translate="no">element_filter</code> يحتفظ فقط بعناصر Struct التي يكون مسندها صحيحًا. لا تتم مطابقة العناصر المجهولة.</p></li>
 <li><p><code translate="no">MATCH_*</code> يعتبر العنصر المجهول حالة فشل. تكون قيمة <code translate="no">MATCH_ALL</code> كاذبة عندما يكون أي عنصر مجهولًا، في حين أن StructArray الفارغ لا يزال يستوفي شرط <code translate="no">MATCH_ALL</code>.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> و <code translate="no">$[subfield] is not null</code> تكون دائمًا صحيحة أو خاطئة. فهي تقرأ صحة العنصر الحالي، لذا فإن <code translate="no">$[lang] is null</code> تتطابق تمامًا مع العناصر التي تكون قيمة <code translate="no">lang</code> الخاصة بها null.</p></li>
-<li><p>في حقل فرعي من المصفوفة، تتخطى <code translate="no">array_contains*</code> في <code translate="no">$[tags]</code> القيم الداخلية التي تساوي null ولا تتطابق أبدًا مع مصفوفة داخلية تساوي null، بينما تحسب <code translate="no">array_length($[tags])</code> القيم الداخلية التي تساوي null، ولا تكون <code translate="no">$[tags] is null</code> صحيحة إلا في حالة وجود مصفوفة داخلية تساوي null.</p></li>
+<li><p>في حقل فرعي من المصفوفة، تتجاهل <code translate="no">array_contains*</code> في <code translate="no">$[tags]</code> القيم الداخلية null ولا تتطابق أبدًا مع مصفوفة داخلية null، بينما تحسب <code translate="no">array_length($[tags])</code> القيم الداخلية null، وتكون <code translate="no">$[tags] is null</code> صحيحة فقط في حالة وجود مصفوفة داخلية null.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Chunks whose language is unknown.</span>
 element_filter(chunks, $[lang] <span class="hljs-keyword">is</span> null)
@@ -497,12 +497,54 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>لنفترض أن كل منتج يخزن أجزاء من وصفه في حقل StructArray يُسمى <code translate="no">chunks</code>. تحتوي كل قطعة على حقل فرعي للمتجه يُسمى <code translate="no">embedding</code> يسمح بقيمة NULL عندما يكون المتجه الخاص بها مفقودًا. يحتوي المنتج A على قطعتين، وإحداهما مفقود المتجه الخاص بها. تحتوي كلتا القطعتين للمنتج B على متجهات.</p>
+    </button></h3><p>لنفترض أن كل منتج يخزن أجزاء من وصفه في حقل StructArray يُسمى <code translate="no">chunks</code>. تحتوي كل قطعة على حقل فرعي للمتجه يُسمى <code translate="no">embedding</code> يسمح بقيمة NULL عندما يكون المتجه مفقودًا. يحتوي المنتج A على قطعتين، وإحداهما مفقود المتجه الخاص بها. تحتوي كلتا القطعتين للمنتج B على متجهات.</p>
 <p>لإعداد المخطط، راجع <a href="/docs/ar/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">السماح بالقيم الفارغة في عناصر Struct</a>.</p>
 <p>للعثور على المنتجات التي تفتقد جزء واحد على الأقل من متجهها، قم بتمرير هذا المرشح إلى <code translate="no">query()</code>.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">$[embedding]</code> يشير إلى المتجه في الجزء الحالي. يختار <code translate="no">MATCH_ANY</code> منتجًا عندما يكون لجزء واحد على الأقل من أجزائه متجه NULL. يُرجع الاستعلام المنتج A.</p>
+<h2 id="Text-matching-on-VARCHAR-subfields" class="common-anchor-header">مطابقة النص في الحقول الفرعية من نوع VARCHAR<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.8</span><button data-href="#Text-matching-on-VARCHAR-subfields" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>في Milvus الإصدار 3.0.8 والإصدارات الأحدث، يدعم الحقل الفرعي <code translate="no">VARCHAR</code> الذي تم تكوينه باستخدام كل من <code translate="no">enable_analyzer=True</code> و <code translate="no">enable_match=True</code> كل من <code translate="no">TEXT_MATCH</code> و <code translate="no">PHRASE_MATCH</code> و <code translate="no">TEXT_MATCH_FUZZY</code> داخل <code translate="no">element_filter</code> وجميع المحددات الخمسة <code translate="no">MATCH_*</code> (<code translate="no">MATCH_ANY</code> و <code translate="no">MATCH_ALL</code> و <code translate="no">MATCH_LEAST</code> و <code translate="no">MATCH_MOST</code> و <code translate="no">MATCH_EXACT</code>).</p>
+<p>تقبل هذه الدوال نفس تكوين المحلل والمعلمات — مثل <code translate="no">minimum_should_match</code> و phrase <code translate="no">slop</code> و <code translate="no">max_edit_distance</code> ، والتي يجب أن تكون جميعها أعدادًا صحيحة — مثل حقول المستوى الأعلى <code translate="no">VARCHAR</code>:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Keyword match with minimum_should_match</span>
+element_filter(chunks, TEXT_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, minimum_should_match=<span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># A review element must be English AND contain the exact phrase</span>
+MATCH_ANY(reviews, $[lang] == <span class="hljs-string">&quot;en&quot;</span> &amp;&amp; PHRASE_MATCH($[body], <span class="hljs-string">&quot;new york&quot;</span>))
+
+<span class="hljs-comment"># Phrase match with slop combined with another subfield predicate</span>
+MATCH_ANY(chunks, $[section] == <span class="hljs-string">&quot;index&quot;</span> &amp;&amp; PHRASE_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, <span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># Exact count of elements matching a phrase</span>
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], <span class="hljs-string">&quot;hybrid search&quot;</span>, <span class="hljs-number">1</span>), threshold=<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Fuzzy text match with max_edit_distance</span>
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], <span class="hljs-string">&quot;vectro&quot;</span>, max_edit_distance=<span class="hljs-number">1</span>))
+<button class="copy-code-btn"></button></code></pre>
+<p>ضع في اعتبارك السلوك والقيود التالية:</p>
+<ul>
+<li><p><strong>شروط العنصر نفسه</strong>: عندما يجمع مسند <code translate="no">element_filter</code> أو <code translate="no">MATCH_*</code> بين عدة شروط للحقول الفرعية مع <code translate="no">&amp;&amp;</code> ، يجب أن يستوفي العنصر نفسه في Struct جميع الشروط. لا يختار <code translate="no">MATCH_ANY(reviews, $[lang] == &quot;en&quot; &amp;&amp; PHRASE_MATCH($[body], &quot;new york&quot;))</code> كيانًا إلا عندما يكون لعنصر مراجعة واحد <code translate="no">lang</code> مضبوطًا على <code translate="no">&quot;en&quot;</code> ويحتوي <code translate="no">body</code> الخاص به على العبارة الدقيقة <code translate="no">&quot;new york&quot;</code>. لا تتطابق المراجعة باللغة الإنجليزية ذات النص الأساسي المختلف مع المراجعة المنفصلة التي يحتوي نصها الأساسي على العبارة مع المرشح.</p></li>
+<li><p><strong>الفهرسة لكل عنصر وعزل العبارات</strong>: يتم فهرسة كل عنصر من عناصر Struct كوثيقة مستقلة بترتيب «العنصر-الإزاحة». يتم عزل مواقع العبارات داخل العناصر الفردية، لذا لا يمكن أن تتطابق عبارة عبر عنصرين منفصلين عند أي قيمة لـ slop. على سبيل المثال، نصوص المراجعات <code translate="no">&quot;new&quot;</code> و <code translate="no">&quot;york&quot;</code> المخزنة في عنصرين منفصلين لا تستوفيان أبدًا الشرط <code translate="no">PHRASE_MATCH($[body], &quot;new york&quot;)</code>.</p></li>
+<li><p><strong>دلالات القيمة الفارغة والمصفوفة الفارغة</strong>: تحتفظ قيمة الحقل الفرعي الفارغة بموضع العنصر وصلاحيته، وتخضع لقواعد القيمة الفارغة على مستوى العنصر المذكورة أعلاه: يكون المسند مجهولًا ويحسب المحدد المحيط العنصر على أنه غائب (انظر <a href="#Null-values-in-element-level-predicates--Milvus-306">القيم الفارغة في المسندات على مستوى العنصر</a>). تساهم StructArray الفارغة بصفر عنصر، وتُرجع <code translate="no">MATCH_ANY</code> القيمة <code translate="no">false</code> بينما تُرجع <code translate="no">MATCH_ALL</code> القيمة <code translate="no">true</code> عند تطبيقها عليها.</p></li>
+<li><p><strong>الحقول الفرعية المضافة</strong>: تعمل مطابقة النص أيضًا على حقل فرعي <code translate="no">VARCHAR</code> سكالي تم إضافته إلى مجموعة موجودة مع تعيين علامات المحلل. تُقرأ عناصر Struct التي تسبق الحقل الفرعي كقيم فارغة ولا تتطابق أبدًا مع مسند نصي.</p></li>
+<li><p><strong>المحللات</strong>: قم بتكوين محلل واحد باستخدام <code translate="no">analyzer_params</code>. لا يُدعم <code translate="no">multi_analyzer_params</code> في الحقول الفرعية <code translate="no">VARCHAR</code> الخاصة بـ StructArray، كما لا يُدعم تمييز النص (<code translate="no">LexicalHighlighter</code>) فيها أيضًا.</p></li>
+<li><p><strong>النطاق</strong>: لا تُدعم وظائف مطابقة النص إلا في الحقول الفرعية القيمية <code translate="no">VARCHAR</code> التابعة لـ StructArray داخل <code translate="no">element_filter</code> أو <code translate="no">MATCH_*</code>. ولا تُدعم في الحقول ذات المستوى الأعلى <code translate="no">Array&lt;VARCHAR&gt;</code> ، أو الحقول الفرعية للمصفوفات المتداخلة، أو تعبيرات <code translate="no">$[subfield]</code> خارج <code translate="no">element_filter</code> / <code translate="no">MATCH_*</code>.</p></li>
+<li><p><strong>المجموعات القديمة</strong>: تظل الحقول الفرعية <code translate="no">VARCHAR</code> التي تم إنشاؤها في إصدارات Milvus السابقة لدعم مطابقة النص StructArray والتي كانت تحتوي على <code translate="no">enable_analyzer</code> أو <code translate="no">enable_match</code> غير نشطة بعد الترقية.</p></li>
+</ul>
 <h2 id="Unsupported-predicates" class="common-anchor-header">المسندات غير المدعومة<button data-href="#Unsupported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -518,10 +560,9 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لا تدعم المسندات على مستوى العناصر في <code translate="no">$[...]</code> ما يلي:</p>
+    </button></h2><p>لا تدعم المسندات على مستوى العناصر <code translate="no">$[...]</code> ما يلي:</p>
 <ul>
-<li><p>وظائف مطابقة النص، مثل <code translate="no">text_match(field, &quot;...&quot;)</code> أو <code translate="no">phrase_match(field, &quot;...&quot;)</code>.</p></li>
-<li><p>بناء جملة مسار JSON، و <code translate="no">exists</code> على مسارات JSON، أو دوال JSON مثل <code translate="no">json_contains</code> أو <code translate="no">json_contains_all</code> أو <code translate="no">json_contains_any</code>.</p></li>
+<li><p>صيغة مسار JSON، أو <code translate="no">exists</code> على مسارات JSON، أو دوال JSON مثل <code translate="no">json_contains</code> أو <code translate="no">json_contains_all</code> أو <code translate="no">json_contains_any</code>.</p></li>
 <li><p>وظائف حاويات المصفوفات مثل <code translate="no">array_contains</code> أو <code translate="no">array_contains_all</code> أو <code translate="no">array_contains_any</code> أو <code translate="no">array_length</code> على <code translate="no">$[subfield]</code> لحقل فرعي قياسي. استخدم هذه الوظائف بدلاً من ذلك على مسار حقل فرعي مثل <code translate="no">chunks[section]</code> في مسند على مستوى الصف. بدءًا من Milvus 3.0.6، يتم دعمها على <code translate="no">$[tags]</code> للحقول الفرعية القياسية <code translate="no">ARRAY</code>.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> أو <code translate="no">$[subfield] is not null</code> قبل الإصدار Milvus 3.0.6.</p></li>
 </ul>

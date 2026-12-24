@@ -1,7 +1,7 @@
 ---
 id: decompounder-filter.md
 title: 分解器
-summary: 使用拆分词过滤器，结合内联词典或已注册的文件资源，将复合词拆分开来。
+summary: 使用“拆分复合词”过滤器，结合内联词典或已注册的文件资源，将复合词拆分开来。
 ---
 <h1 id="Decompounder" class="common-anchor-header">分解器<button data-href="#Decompounder" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,7 +19,7 @@ summary: 使用拆分词过滤器，结合内联词典或已注册的文件资�
         ></path>
       </svg>
     </button></h1><p><code translate="no">decompounder</code> 过滤器会根据指定的词典将复合词拆分为各个组成部分，从而更方便地搜索复合词的组成部分。该过滤器对于经常使用复合词的语言（如德语）特别有用。</p>
-<p>组件词典可通过<code translate="no">word_list</code> 参数内联提供，也可通过<code translate="no">word_list_file</code> 参数从<a href="/docs/zh/manage-file-resources.md">已注册的文件资源中</a>加载。</p>
+<p>可以通过<code translate="no">word_list</code> 参数内联提供组件词典，也可以通过<code translate="no">word_list_file</code> 参数从<a href="/docs/zh/manage-file-resources.md">已注册的文件资源中</a>加载词典。</p>
 <h2 id="Configuration" class="common-anchor-header">配置<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -35,7 +35,7 @@ summary: 使用拆分词过滤器，结合内联词典或已注册的文件资�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">decompounder</code> 过滤器既可以通过<code translate="no">word_list</code> 参数内联提供其成分词典，也可以通过<code translate="no">word_list_file</code> 参数从已注册的文件资源中加载。</p>
+    </button></h2><p><code translate="no">decompounder</code> 过滤器既可以通过<code translate="no">word_list</code> 参数内联提供其成分词典，也可以通过<code translate="no">word_list_file</code> 参数从已注册的文件资源中加载成分词典。</p>
 <h3 id="Inline-word-list" class="common-anchor-header">内联词表<button data-href="#Inline-word-list" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -163,7 +163,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
 </table>
 <p><code translate="no">decompounder</code> 过滤器对分词器生成的词进行处理，因此必须与分词器配合使用。有关Milvus中可用分词器的列表，请参阅<a href="/docs/zh/standard-tokenizer.md">“标准分词器”</a>及其相关页面。</p>
-<p>定义<code translate="no">analyzer_params</code> 后，您可以在定义Collection模式时将其应用于<code translate="no">VARCHAR</code> 字段。这使Milvus能够使用指定的分析器处理该字段中的文本，从而实现高效的分词和过滤。有关详细信息，请参阅<a href="/docs/zh/analyzer-overview.md#Example-use">“使用示例”</a>。</p>
+<p>定义<code translate="no">analyzer_params</code> 后，您可以在定义Collection Schema时将其应用于<code translate="no">VARCHAR</code> 字段。这使Milvus能够使用指定的分析器处理该字段中的文本，从而实现高效的分词和过滤。有关详细信息，请参阅<a href="/docs/zh/analyzer-overview.md#Example-use">“使用示例”</a>。</p>
 <h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">从文件资源加载单词组件<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -196,10 +196,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>通过 `<code translate="no">word_list_file</code>` 在过滤器中引用已注册的资源：</p>
+<p>注册路径必须是您配置的<code translate="no">rootPath</code> 默认子目录<code translate="no">file_resource</code> 下的完整对象键，且文件大小不得超过 64 MiB 的注册上限（<code translate="no">common.fileResource.maxFileSize</code> ）。有关完整的前缀规则以及<code translate="no">&quot;type&quot;: &quot;local&quot;</code> 的替代形式，请参阅<a href="/docs/zh/manage-file-resources.md">《管理文件资源》</a>。</p>
+<p>在过滤器中通过 `<code translate="no">word_list_file</code>` 引用已注册的资源：</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -220,15 +221,15 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>资源类型。对于通过<code translate="no">add_file_resource</code> 注册的文件，请使用<code translate="no">"remote"</code> 。对于自托管部署中使用的<code translate="no">"local"</code> 变体，请参阅<a href="/docs/zh/manage-file-resources.md">《管理文件资源》</a>。</p></td>
+     <td><p>资源类型。对于通过<code translate="no">add_file_resource</code> 注册的文件，请使用<code translate="no">"remote"</code> 。关于自托管部署中使用的<code translate="no">"local"</code> 变体，请参阅<a href="/docs/zh/manage-file-resources.md">《管理文件资源》</a>。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
-     <td><p>在<code translate="no">add_file_resource</code> 上注册文件时使用的名称。</p></td>
+     <td><p>该文件在<code translate="no">add_file_resource</code> 上注册时使用的名称。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>已注册资源的对象存储路径中的文件名部分（例如，如果资源是在<code translate="no">path="file/decompounder.txt"</code> 上注册的，则为<code translate="no">"decompounder.txt"</code> ）。</p></td>
+     <td><p>已注册资源的对象存储路径中的文件名部分（例如，如果资源是在<code translate="no">path="file/file_resource/decompounder.txt"</code> 上注册的，则为<code translate="no">"decompounder.txt"</code> ）。</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">示例<button data-href="#Examples" class="anchor-icon" translate="no">

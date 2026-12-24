@@ -97,7 +97,7 @@ summary: >-
 <tr><td><code translate="no">Array&lt;Bool&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.BOOL</code>.</td></tr>
 <tr><td><code translate="no">Array&lt;Int8/Int16/Int32/Int64&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.INT8</code>, <code translate="no">DataType.INT16</code>, <code translate="no">DataType.INT32</code>, or <code translate="no">DataType.INT64</code>.</td></tr>
 <tr><td><code translate="no">Array&lt;Float/Double&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.FLOAT</code> or <code translate="no">DataType.DOUBLE</code>.</td></tr>
-<tr><td><code translate="no">Array&lt;VarChar&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.VARCHAR</code> and set <code translate="no">max_length</code>.</td></tr>
+<tr><td><code translate="no">Array&lt;VarChar&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.VARCHAR</code> and set <code translate="no">max_length</code>. In Milvus 3.0.8 and later, optionally set <code translate="no">enable_analyzer=True</code> and <code translate="no">enable_match=True</code> to support <code translate="no">TEXT_MATCH</code>, <code translate="no">PHRASE_MATCH</code>, and <code translate="no">TEXT_MATCH_FUZZY</code>.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;FloatVector&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.FLOAT_VECTOR</code> and set <code translate="no">dim</code>.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;Float16Vector&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.FLOAT16_VECTOR</code> and set <code translate="no">dim</code>.</td></tr>
 <tr><td><code translate="no">ArrayOfVector&lt;BFloat16Vector&gt;</code></td><td>Supported</td><td>Define the subfield as <code translate="no">DataType.BFLOAT16_VECTOR</code> and set <code translate="no">dim</code>.</td></tr>
@@ -944,6 +944,38 @@ err = cli.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span cla
 <li><p>An element-nullable vector subfield (<code translate="no">nullable=True</code>) supports element-level search only. <code translate="no">MAX_SIM*</code> metrics and EmbeddingList search are rejected on it, and null vectors do not participate in search.</p></li>
 <li><p>Scalar indexes are not supported on element-nullable subfields.</p></li>
 <li><p>In filters, a null subfield value makes the element predicate unknown rather than false. Use <code translate="no">$[lang] is null</code> or <code translate="no">$[lang] is not null</code> inside <code translate="no">element_filter</code> or <code translate="no">MATCH_*</code> to test it. For details, see <a href="/docs/pt/struct-array-operators.md">StructArray Operators</a>.</p></li>
+</ul>
+<h2 id="Enable-text-matching-on-a-VARCHAR-subfield" class="common-anchor-header">Enable text matching on a VARCHAR subfield<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.8</span><button data-href="#Enable-text-matching-on-a-VARCHAR-subfield" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In Milvus v3.0.8 and later, <code translate="no">TEXT_MATCH</code>, <code translate="no">PHRASE_MATCH</code>, and <code translate="no">TEXT_MATCH_FUZZY</code> work on a scalar <code translate="no">VARCHAR</code> subfield inside <code translate="no">element_filter</code> or <code translate="no">MATCH_*</code> expressions. Set both <code translate="no">enable_analyzer=True</code> and <code translate="no">enable_match=True</code> when defining the subfield:</p>
+<pre><code translate="no" class="language-python">chunk_schema.add_field(
+    field_name=<span class="hljs-string">&quot;text&quot;</span>,
+    datatype=DataType.VARCHAR,
+    max_length=<span class="hljs-number">65535</span>,
+    enable_analyzer=<span class="hljs-literal">True</span>,
+    enable_match=<span class="hljs-literal">True</span>,
+    analyzer_params={<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;english&quot;</span>},  <span class="hljs-comment"># Optional; defaults to standard analyzer</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<ul>
+<li><p>Setting <code translate="no">enable_match=True</code> requires <code translate="no">enable_analyzer=True</code>.</p></li>
+<li><p>Text matching is supported only on scalar <code translate="no">VARCHAR</code> subfields, not on nested array subfields.</p></li>
+<li><p>Configure a single analyzer with <code translate="no">analyzer_params</code>. <code translate="no">multi_analyzer_params</code> is not supported on <code translate="no">VARCHAR</code> subfields.</p></li>
+<li><p>You can also set the analyzer flags on a <code translate="no">VARCHAR</code> subfield that you add to an existing collection. Struct elements that predate the addition read as null values for that subfield and never match a text predicate. For the add-subfield flow, see <a href="#Add-a-subfield-to-an-existing-StructArray-field--Milvus-306">Add a subfield to an existing StructArray field</a>.</p></li>
+<li><p>For filter syntax and per-element matching semantics, see <a href="/docs/pt/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">Text matching on VARCHAR subfields</a>.</p></li>
 </ul>
 <h2 id="Understand-StructArray-field-paths" class="common-anchor-header">Understand StructArray field paths<button data-href="#Understand-StructArray-field-paths" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1887,7 +1919,7 @@ addedChunkSchema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<s
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Starting in Milvus 3.0.6, you can add a subfield to a StructArray field that already holds data. Call <code translate="no">add_collection_field()</code> with the subfield path as the field name and set <code translate="no">nullable=True</code> on the new subfield (required for every added subfield, and what allows element-level null). On an array subfield, additionally set <code translate="no">element_nullable=True</code> to allow null values inside the inner array. The new subfield inherits the row-level <code translate="no">nullable</code> setting and the <code translate="no">max_capacity</code> of the StructArray field.</p>
+    </button></h3><p>Starting in Milvus 3.0.6, you can add a subfield to a StructArray field that already holds data. Call <code translate="no">add_collection_field()</code> with the subfield path as the field name. The added subfield must allow element-level null. On an array subfield, additionally set <code translate="no">element_nullable=True</code> to allow null values inside the inner array. The new subfield inherits the row-level <code translate="no">nullable</code> setting and the <code translate="no">max_capacity</code> of the StructArray field.</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
     <a href="#go">Go</a>
@@ -1922,7 +1954,6 @@ addedChunkSchema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<s
       &quot;fieldName&quot;: &quot;chunks[lang]&quot;,
       &quot;dataType&quot;: &quot;Array&quot;,
       &quot;elementDataType&quot;: &quot;VarChar&quot;,
-      &quot;nullable&quot;: true,
       &quot;elementNullable&quot;: true,
       &quot;elementTypeParams&quot;: {&quot;max_length&quot;: &quot;16&quot;}
     }
@@ -1930,7 +1961,7 @@ addedChunkSchema.Fields.Add(<span class="hljs-keyword">new</span> FieldSchema(<s
 <button class="copy-code-btn"></button></code></pre>
 <p>Adding a subfield follows these rules:</p>
 <ul>
-<li><p>The added subfield must be created with <code translate="no">nullable=True</code>, and an added array subfield additionally takes <code translate="no">element_nullable=True</code> to allow null values inside the inner array. It cannot have a default value. Existing entities return null for the new subfield in each of their Struct elements, and entities whose StructArray field is null stay null.</p></li>
+<li><p>The added subfield must allow element-level null: set <code translate="no">nullable=True</code> in pymilvus, or <code translate="no">elementNullable=true</code> in raw REST. An added array subfield additionally takes <code translate="no">element_nullable=True</code> to allow null values inside the inner array. It cannot have a default value. Existing entities return null for the new subfield in each of their Struct elements, and entities whose StructArray field is null stay null. Row-level <code translate="no">nullable</code> always follows the StructArray field itself.</p></li>
 <li><p>The subfield can be a scalar, a vector, or a scalar array. Milvus appends it after the existing subfields.</p></li>
 <li><p>You cannot bind an index while adding the subfield. Create the index with a separate <code translate="no">create_index()</code> call. An added vector subfield supports element-level metrics only, and the collection must have an index on it before you load the collection with the new subfield included.</p></li>
 <li><p>Clients that omit the new subfield when inserting keep working, because Milvus stores null for omitted element-nullable subfields.</p></li>

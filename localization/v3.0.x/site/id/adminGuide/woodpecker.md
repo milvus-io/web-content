@@ -21,7 +21,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Woodpecker adalah <strong>antrian pesan bawaan (write-ahead log, WAL)</strong> di Milvus 3.x. Ini adalah WAL berbasis cloud yang dirancang untuk penyimpanan objek, menawarkan throughput tinggi, beban operasional rendah, dan skalabilitas yang mulus. Untuk detail arsitektur dan benchmark, lihat <a href="/docs/id/woodpecker_architecture.md">Woodpecker</a>.</p>
+    </button></h1><p>Woodpecker adalah <strong>antrian pesan (write-ahead log, WAL) bawaan</strong> di Milvus 3.x. Ini adalah WAL berbasis cloud yang dirancang untuk penyimpanan objek, menawarkan throughput tinggi, beban operasional rendah, dan skalabilitas yang mulus. Untuk detail arsitektur dan benchmark, lihat <a href="/docs/id/woodpecker_architecture.md">Woodpecker</a>.</p>
 <h2 id="Overview" class="common-anchor-header">Gambaran Umum<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -132,7 +132,7 @@ summary: >-
 <li><code translate="no">woodpecker.storage</code>
 <ul>
 <li><strong>type</strong>: <code translate="no">minio</code> untuk penyimpanan objek yang kompatibel dengan MinIO/S3 (MinIO/S3/GCS/OSS, dll.); <code translate="no">local</code> untuk sistem berkas lokal/bersama.</li>
-<li><strong>rootPath</strong>: Jalur akar untuk backend penyimpanan (berlaku untuk <code translate="no">local</code>; dengan <code translate="no">minio</code>, jalur ditentukan oleh bucket/prefix).</li>
+<li><strong>rootPath</strong>: Jalur akar untuk backend penyimpanan (berlaku untuk <code translate="no">local</code>; dengan <code translate="no">minio</code>, jalur ditentukan oleh bucket/prefiks).</li>
 </ul></li>
 </ul>
 <h2 id="Deployment-modes" class="common-anchor-header">Mode penerapan<button data-href="#Deployment-modes" class="anchor-icon" translate="no">
@@ -239,7 +239,7 @@ summary: >-
 <pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>Contoh ini mengonfigurasi Woodpecker sebagai antrian pesan dan mengaktifkan Streaming Node. Menggunakan <code translate="no">kubectl create -f</code> mencegah pemicu pembaruan bertahap yang tidak disengaja pada kluster <code translate="no">my-release</code> yang sudah ada (sebagai gantinya,<code translate="no">AlreadyExists</code> akan dikembalikan). Untuk menerapkan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.7</code>), unduh <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> dan atur <code translate="no">spec.components.image</code> menjadi <code translate="no">milvusdb/milvus:v3.0.7</code> sebelum menjalankan <code translate="no">kubectl create -f</code>. Pengaktifan pertama mungkin memerlukan waktu untuk menarik gambar; tunggu hingga semua pod siap:</p>
+<p>Contoh ini mengonfigurasi Woodpecker sebagai antrian pesan dan mengaktifkan Streaming Node. Menggunakan <code translate="no">kubectl create -f</code> mencegah pemicu pembaruan bertahap yang tidak disengaja pada kluster <code translate="no">my-release</code> yang sudah ada (sebagai gantinya,<code translate="no">AlreadyExists</code> akan dikembalikan). Untuk menerapkan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.8</code>), unduh <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> dan atur <code translate="no">spec.components.image</code> menjadi <code translate="no">milvusdb/milvus:v3.0.8</code> sebelum menjalankan <code translate="no">kubectl create -f</code>. Pengaktifan pertama mungkin memerlukan waktu untuk menarik gambar; tunggu hingga semua pod siap:</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -281,7 +281,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>Kemudian lakukan deployment dengan salah satu contoh berikut:</p>
 <p>– Deploy kluster (pengaturan yang direkomendasikan dengan Woodpecker dan Streaming Node diaktifkan):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -289,7 +289,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– Deploy mandiri (Woodpecker diaktifkan):</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -341,7 +341,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>Ikuti panduan " <a href="/docs/id/install_standalone-docker-compose.md">Jalankan Milvus dengan Docker Compose</a>". Contoh:</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -379,7 +379,7 @@ docker restart milvus-standalone
 </div>
 <p><strong>Mode layanan</strong> Woodpecker adalah fitur <strong>Milvus 3.0</strong>. Untuk penyebaran terdistribusi/kluster, Anda dapat menjalankan Woodpecker sebagai <strong>layanan khusus</strong> (pod terpisah) alih-alih tertanam di node streaming dengan mengatur ` <code translate="no">streaming.woodpecker.embedded=false</code>`:</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
@@ -393,7 +393,7 @@ docker restart milvus-standalone
 <span class="hljs-keyword">my</span>-release-milvus-woodpecker-<span class="hljs-number">3</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>Mode layanan Woodpecker ( <code translate="no">service</code> ) hanya untuk deployment <strong>terdistribusi/kluster</strong> — deployment mandiri menjalankan Woodpecker yang tertanam (<code translate="no">minio</code> atau <code translate="no">local</code>). Milvus Operator belum mendukung mode layanan Woodpecker.</p>
+<p>Mode layanan Woodpecker ( <code translate="no">service</code> ) hanya untuk implementasi <strong>terdistribusi/kluster</strong> — implementasi mandiri menjalankan Woodpecker yang tertanam (<code translate="no">minio</code> atau <code translate="no">local</code>). Milvus Operator belum mendukung mode layanan Woodpecker.</p>
 </div>
 <h2 id="Throughput-tuning-tips" class="common-anchor-header">Tips penyesuaian throughput<button data-href="#Throughput-tuning-tips" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -551,7 +551,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Mode layanan menghadirkan <strong>latensi penulisan tingkat milidetik</strong> — setara dengan WAL disk lokal tiga replika tradisional — sambil menjaga biaya tetap rendah. Dalam penyebaran tiga replika lintas AZ yang umum, latensi penulisan tetap berada dalam rentang milidetik. Hal ini dicapai melalui:</p>
+    </button></h3><p>Mode layanan menghadirkan <strong>latensi penulisan tingkat milidetik</strong> — setara dengan WAL disk lokal tiga replika tradisional — sambil menjaga biaya tetap rendah. Dalam penerapan tiga replika lintas AZ yang umum, latensi penulisan tetap berada dalam rentang milidetik. Hal ini dicapai melalui:</p>
 <ul>
 <li><strong>Penulisan kuorum satu RTT</strong> — replikasi yang digerakkan klien menyelesaikan penulisan kuorum dalam satu putaran perjalanan (round trip), dengan lalu lintas lintas-AZ dibatasi pada data setara dua replika (dibandingkan dengan lalu lintas lintas-AZ tambahan sekitar 1/3 yang umum pada replikasi berbasis broker/leader).</li>
 <li><strong>Pembacaan satu lompatan yang sadar topologi</strong> — setiap pembacaan langsung menuju replika terdekat alih-alih diteruskan melalui broker, sehingga menghindari pembacaan lintas AZ acak (≈2/3 lalu lintas pembacaan lintas AZ) yang umum terjadi pada sistem berbasis broker.</li>
@@ -591,7 +591,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Di Milvus 2.6.x, Woodpecker berjalan tertanam di Milvus dan sudah termasuk dalam <strong>gambar Milvus</strong>. Tabel di bawah ini mencatat pustaka Woodpecker yang digunakan oleh setiap rilis Milvus; tidak ada gambar server Woodpecker terpisah untuk diterapkan atau ditingkatkan. Perbarui Milvus untuk memperbarui pustaka Woodpecker yang tertanam. Setiap rentang versi mencakup kedua titik akhir tersebut.</p>
+    </button></h3><p>Di Milvus 2.6.x, Woodpecker berjalan tertanam di Milvus dan sudah termasuk dalam <strong>gambar Milvus</strong>. Tabel di bawah ini mencatat pustaka Woodpecker yang digunakan oleh setiap rilis Milvus; tidak ada gambar server Woodpecker terpisah untuk diterapkan atau ditingkatkan. Perbarui Milvus untuk memperbarui pustaka Woodpecker yang tertanam. Setiap rentang versi mencakup kedua titik akhir.</p>
 <table>
 <thead>
 <tr><th>Rilis Milvus</th><th>Pustaka Woodpecker tertanam</th><th>Sumber dependensi</th></tr>
@@ -610,7 +610,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v2.6.28</td><td><code translate="no">v0.1.49</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v2.6.28/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
-<p>Versi seperti <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> adalah versi semu Go yang mengidentifikasi commit Woodpecker tertentu. Versi-versi ini disimpan secara lengkap dalam tabel mode tertanam untuk membedakan pembaruan dependensi di antara rilis patch Milvus.</p>
+<p>Versi seperti <code translate="no">v0.1.14-0.20260519022627-fdf34b23e0d7</code> adalah versi semu Go yang mengidentifikasi commit Woodpecker tertentu. Versi-versi ini disimpan secara lengkap dalam tabel mode tertanam untuk membedakan pembaruan dependensi antara rilis patch Milvus.</p>
 <h3 id="Service-mode-Milvus-30+" class="common-anchor-header">Mode layanan (Milvus 3.0+)<button data-href="#Service-mode-Milvus-30+" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -638,11 +638,11 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">Rilis pertama</a> · <a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">Rilis terakhir</a></td></tr>
 <tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.8+ (direncanakan untuk 3.0.x)</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">Pembaruan ketergantungan cabang 3.0</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p>Milvus 3.x juga mendukung mode tertanam. Dalam mode tersebut, pustaka Woodpecker yang disertakan menggunakan versi yang tercantum di kolom klien, dan tidak diperlukan gambar server terpisah.</p>
-<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">Rilis terbaru dan rekomendasi peningkatan<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
+<h3 id="Latest-releases-and-upgrade-recommendations" class="common-anchor-header">Rilis terbaru dan rekomendasi pembaruan<button data-href="#Latest-releases-and-upgrade-recommendations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -658,7 +658,7 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Milvus 2.6.x, mode tertanam.</strong> Kami merekomendasikan v2.6.28 atau yang lebih baru. Gambar server Woodpecker <code translate="no">v0.1.49</code> yang disertakan dalam v2.6.28 mengurangi waktu tunggu selama pergantian segmen WAL di penyimpanan objek dan memperbaiki masalah pemutaran ulang yang dapat menyebabkan pembacaan terhenti lebih awal selama pemadatan. <a href="https://github.com/milvus-io/milvus/pull/55723">Perbaikan WAL tertanam</a></li>
+<li><strong>Milvus 2.6.x, mode tertanam.</strong> Kami merekomendasikan v2.6.28 atau yang lebih baru. Woodpecker <code translate="no">v0.1.49</code> yang disertakan dalam v2.6.28 mengurangi waktu tunggu selama pergantian segmen WAL di penyimpanan objek dan memperbaiki masalah pemutaran ulang yang dapat menyebabkan pembacaan terhenti lebih awal selama pemadatan. <a href="https://github.com/milvus-io/milvus/pull/55723">Perbaikan WAL tertanam</a></li>
 <li><strong>Milvus 3.0.x, mode layanan.</strong> Kami merekomendasikan v3.0.7 atau yang lebih baru dengan gambar server Woodpecker <code translate="no">v0.1.50</code>. Perbarui node penyimpanan Woodpecker yang diimplementasikan secara terpisah ke gambar ini agar proses pembersihan menghapus objek WAL dari bucket setelah pemotongan. <a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Catatan rilis Woodpecker v0.1.50</a></li>
 </ul>
 <p>Pilih patch stabil terbaru dalam seri Milvus Anda. Untuk memastikan versi Woodpecker yang disertakan, periksa <code translate="no">pkg/go.mod</code> pada <a href="https://github.com/milvus-io/milvus/releases">tag rilis Milvus</a> yang sesuai.</p>

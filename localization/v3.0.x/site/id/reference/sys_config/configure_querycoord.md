@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
 ---
-<h1 id="queryCoord-related-Configurations" class="common-anchor-header">Konfigurasi terkait queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="queryCoord-related-Configurations" class="common-anchor-header">Konfigurasi yang Berkaitan dengan queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Konfigurasi terkait queryCoord, digunakan untuk mengelola topologi dan penyeimbangan beban untuk node kueri, dan handoff dari segmen yang sedang tumbuh ke segmen yang disegel.</p>
+    </button></h1><p>Konfigurasi terkait queryCoord, yang digunakan untuk mengelola topologi dan penyeimbangan beban pada node kueri, serta proses peralihan dari segmen yang sedang tumbuh ke segmen yang telah disegel.</p>
 <h2 id="queryCoordautoHandoff" class="common-anchor-header"><code translate="no">queryCoord.autoHandoff</code><button data-href="#queryCoordautoHandoff" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Nilai sakelar untuk mengontrol apakah akan secara otomatis mengganti segmen yang sedang tumbuh dengan segmen tersegel terindeks yang sesuai saat segmen yang sedang tumbuh mencapai ambang batas penyegelan.</li>      
-        <li>Jika parameter ini disetel salah, Milvus hanya akan mencari segmen yang sedang tumbuh dengan brute force.</li>      </td>
-      <td>benar</td>
+        <li>Nilai sakelar untuk mengontrol apakah segmen yang sedang tumbuh akan secara otomatis diganti dengan segmen tertutup terindeks yang sesuai ketika segmen yang sedang tumbuh mencapai ambang batas penyegelan.</li>      
+        <li>Jika parameter ini disetel ke false, Milvus hanya akan mencari segmen yang sedang tumbuh dengan metode brute force.</li>      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -75,7 +75,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ganti nilai untuk mengontrol apakah akan menyeimbangkan penggunaan memori secara otomatis di antara node kueri dengan mendistribusikan operasi pemuatan dan pelepasan segmen secara merata.      </td>
+      <td>        Nilai sakelar untuk mengontrol apakah penggunaan memori di antara node kueri akan diseimbangkan secara otomatis dengan mendistribusikan operasi pemuatan dan pelepasan segmen secara merata.      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -104,8 +104,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Mengaktifkan saluran keseimbangan otomatis      </td>
-      <td>benar</td>
+      <td>        Aktifkan saluran penyeimbangan otomatis      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -133,8 +133,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        penyeimbang otomatis yang digunakan untuk segmen pada queryNode      </td>
-      <td>Penyeimbang Berbasis Skor</td>
+      <td>        penyeimbang otomatis yang digunakan untuk segmen pada queryNodes      </td>
+      <td>Penyeimbang Skor Tingkat Saluran</td>
     </tr>
   </tbody>
 </table>
@@ -162,8 +162,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        bobot yang digunakan saat menyeimbangkan segmen di antara queryNodes      </td>
-      <td>0.1</td>
+      <td>        Bobot yang digunakan saat menyeimbangkan segmen di antara queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -191,8 +191,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        nilai terkecil untuk tingkat ketidakseimbangan antara dari dan ke node saat melakukan keseimbangan      </td>
-      <td>0.05</td>
+      <td>        nilai terkecil untuk selisih yang tidak seimbang antara node from dan to saat melakukan penyeimbangan      </td>
+      <td>0,05</td>
     </tr>
   </tbody>
 </table>
@@ -220,8 +220,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        nilai terbesar untuk ketidakseimbangan antara dari dan ke node setelah melakukan penyeimbangan      </td>
-      <td>1.3</td>
+      <td>        nilai terbesar untuk selisih ukuran antara node "from" dan "to" setelah proses penyeimbangan dilakukan      </td>
+      <td>1,3</td>
     </tr>
   </tbody>
 </table>
@@ -243,13 +243,13 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
     </button></h2><table id="queryCoord.overloadedMemoryThresholdPercentage">
   <thead>
     <tr>
-      <th class="width80">Keterangan</th>
+      <th class="width80">Deskripsi</th>
       <th class="width20">Nilai Default</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Ambang batas penggunaan memori (dalam persentase) dalam node kueri untuk memicu penyeimbangan segmen tertutup.      </td>
+      <td>        Ambang batas penggunaan memori (dalam persentase) pada node kueri untuk memicu penyeimbangan segmen tertutup.      </td>
       <td>90</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Interval saat koordinat kueri menyeimbangkan penggunaan memori di antara node kueri.      </td>
+      <td>        Interval di mana koordinator kueri menyeimbangkan penggunaan memori di antara node kueri.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -307,7 +307,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ambang batas perbedaan penggunaan memori (dalam persentase) antara dua node kueri untuk memicu penyeimbangan segmen tertutup.      </td>
+      <td>        Ambang batas perbedaan penggunaan memori (dalam persentase) antara dua node kueri mana pun untuk memicu penyeimbangan segmen tertutup.      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -336,8 +336,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        bobot jumlah baris yang digunakan saat menyeimbangkan segmen di antara queryNode      </td>
-      <td>0.4</td>
+      <td>        Bobot jumlah baris yang digunakan saat menyeimbangkan segmen di antara node kueri      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -365,8 +365,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        bobot jumlah segmen yang digunakan saat menyeimbangkan segmen di antara queryNode      </td>
-      <td>0.4</td>
+      <td>        bobot jumlah segmen yang digunakan saat menyeimbangkan segmen di antara queryNodes      </td>
+      <td>0,4</td>
     </tr>
   </tbody>
 </table>
@@ -394,8 +394,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        bobot jumlah segmen yang digunakan saat menyeimbangkan segmen di antara queryNode      </td>
-      <td>0.1</td>
+      <td>        bobot jumlah segmen yang digunakan saat menyeimbangkan segmen di antara queryNodes      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -424,8 +424,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   <tbody>
     <tr>
       <td>
-        <li>bobot jumlah saluran yang digunakan saat menyeimbangkan saluran di antara queryNode, </li>      
-        <li>        Nilai yang lebih tinggi mengurangi kemungkinan menetapkan saluran dari koleksi yang sama ke QueryNode yang sama. Atur ke 1 untuk menonaktifkan fitur ini.</li>      </td>
+        <li>Bobot jumlah saluran yang digunakan saat menyeimbangkan saluran di antara queryNodes,</li>      
+        <li>        Nilai yang lebih tinggi mengurangi kemungkinan penugasan saluran dari koleksi yang sama ke queryNode yang sama. Atur ke 1 untuk menonaktifkan fitur ini.</li>      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -454,7 +454,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        langkah maksimum generator rencana berbasis jumlah segmen      </td>
+      <td>        jumlah segmen berdasarkan generator rencana langkah maksimum      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -483,7 +483,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        langkah maksimum generator rencana berdasarkan jumlah segmen      </td>
+      <td>        jumlah langkah maksimum generator rencana berdasarkan jumlah segmen      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -512,7 +512,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        langkah maksimum generator rencana berdasarkan jumlah segmen      </td>
+      <td>        jumlah langkah maksimum generator rencana berdasarkan jumlah segmen      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -570,8 +570,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        faktor memori delegator yang kelebihan beban     </td>
-      <td>0.1</td>
+      <td>        faktor memori yang dibebankan oleh delegator      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -599,8 +599,37 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ambang batas biaya keseimbangan, jika selisih biaya cluster setelah mengeksekusi rencana keseimbangan kurang dari nilai ini, rencana tidak akan dieksekusi      </td>
-      <td>0.001</td>
+      <td>        ambang batas biaya penyeimbangan; jika selisih biaya kluster setelah rencana penyeimbangan dijalankan lebih kecil dari nilai ini, rencana tersebut tidak akan dijalankan      </td>
+      <td>0,001</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoBalanceInterval" class="common-anchor-header"><code translate="no">queryCoord.autoBalanceInterval</code><button data-href="#queryCoordautoBalanceInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        interval untuk pemicu penyeimbangan otomatis      </td>
+      <td>3000</td>
     </tr>
   </tbody>
 </table>
@@ -628,8 +657,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        1 menit     </td>
-      <td>60000</td>
+      <td>        2 menit      </td>
+      <td>120.000</td>
     </tr>
   </tbody>
 </table>
@@ -657,8 +686,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        2 menit     </td>
-      <td>120000</td>
+      <td>        5 menit      </td>
+      <td>300.000</td>
     </tr>
   </tbody>
 </table>
@@ -686,8 +715,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        10s, Hanya QueryNode yang mengambil detak jantung dalam durasi tersebut yang tersedia      </td>
-      <td>10000</td>
+      <td>        10 detik, Hanya QueryNodes yang mengambil heartbeat dalam durasi tersebut yang tersedia      </td>
+      <td>10.000</td>
     </tr>
   </tbody>
 </table>
@@ -715,7 +744,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        batas waktu permintaan untuk querycoord yang mengambil distribusi data dari querynode, dalam milidetik      </td>
+      <td>        batas waktu permintaan untuk querycoord yang mengambil distribusi data dari querynodes, dalam milidetik      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -744,8 +773,37 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        nilai jeda untuk peringatan laporan querycoord ketika heatbeat terakhir terlalu lama, dalam milidetik      </td>
+      <td>        nilai jeda untuk peringatan querycoord ketika detak jantung terakhir terlalu lama, dalam milidetik      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordenableDataDistributionDelta" class="common-anchor-header"><code translate="no">queryCoord.enableDataDistributionDelta</code><button data-href="#queryCoordenableDataDistributionDelta" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        apakah querycoord meminta laporan distribusi data delta dari querynodes      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -773,7 +831,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        3s, interval ketika koordin kueri mencoba memeriksa kesehatan simpul kueri     </td>
+      <td>        3 detik, interval saat query coord mencoba memeriksa kesehatan query node      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -802,7 +860,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        100ms, batas waktu pemeriksaan kesehatan rpc ke node kueri     </td>
+      <td>        100 ms, batas waktu RPC pemeriksaan kesehatan ke node kueri      </td>
       <td>2000</td>
     </tr>
   </tbody>
@@ -831,7 +889,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        5000ms, batas waktu rpc broker querycoord      </td>
+      <td>        5000 ms, batas waktu RPC broker querycoord      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -860,7 +918,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        jika waktu pemulihan koleksi mencapai batas selama status pemuatan, lepaskan      </td>
+      <td>        jika waktu pemulihan koleksi mencapai batas selama status pemuatan, lepaskan koleksi tersebut      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -889,7 +947,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        nomor tugas dispatcher pengamat paralel      </td>
+      <td>        jumlah tugas pengirim pengamat paralel      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -947,7 +1005,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        interval (dalam detik) pemeriksaan sesi klaster kueri simpul      </td>
+      <td>        interval (dalam detik) pemeriksaan sesi klaster querynode      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -976,7 +1034,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        detik. paksa hentikan simpul tanpa penghentian secara halus     </td>
+      <td>        detik. memaksa penghentian node tanpa penghentian bertahap      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -1005,8 +1063,37 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        apakah mengaktifkan penghentian saldo     </td>
-      <td>benar</td>
+      <td>        apakah menghentikan balance diaktifkan      </td>
+      <td>true</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordstoppingBalanceAssignPolicy" class="common-anchor-header"><code translate="no">queryCoord.stoppingBalanceAssignPolicy</code><button data-href="#queryCoordstoppingBalanceAssignPolicy" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        menetapkan kebijakan untuk menghentikan keseimbangan, opsi: RoundRobin, RowCount, ScoreBased      </td>
+      <td>ScoreBased</td>
     </tr>
   </tbody>
 </table>
@@ -1034,8 +1121,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        nomor simpul paling sedikit untuk mengaktifkan mode eksklusif saluran      </td>
-      <td>4</td>
+      <td>        Jumlah minimum RW QueryNode per saluran yang diperlukan untuk mengaktifkan mode eksklusif saluran      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -1063,37 +1150,8 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        interval pengamat pengumpulan      </td>
+      <td>        interval pengamat pengumpulan data      </td>
       <td>200</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="queryCoordcheckExecutedFlagInterval" class="common-anchor-header"><code translate="no">queryCoord.checkExecutedFlagInterval</code><button data-href="#queryCoordcheckExecutedFlagInterval" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">Deskripsi</th>
-      <th class="width20">Nilai Default</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        interval pemeriksaan yang dieksekusi flag untuk memaksa menarik dist    </td>
-      <td>100</td>
     </tr>
   </tbody>
 </table>
@@ -1121,8 +1179,214 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        5m, interval maksimum untuk memperbarui status koleksi yang dimuat untuk memeriksa kesehatan      </td>
+      <td>        5 menit, interval maksimum pembaruan status pemuatan koleksi untuk pemeriksaan kesehatan      </td>
       <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordchannelTaskCapFraction" class="common-anchor-header"><code translate="no">queryCoord.channelTaskCapFraction</code><button data-href="#queryCoordchannelTaskCapFraction" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        fraksi dari total kapasitas eksekusi tugas yang dialokasikan untuk tugas saluran per node (0,0–1,0)      </td>
+      <td>0,3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionPenaltyDuration" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionPenaltyDuration</code><button data-href="#queryCoordresourceExhaustionPenaltyDuration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Durasi (dalam detik) di mana node kueri tetap ditandai sebagai kehabisan sumber daya setelah mencapai batas sumber daya.</li>      
+        <li>Selama periode ini, node tidak akan menerima tugas baru untuk memuat sumber daya.</li>      
+        <li>Atur ke 0 untuk menonaktifkan periode penalti.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionCleanupInterval" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionCleanupInterval</code><button data-href="#queryCoordresourceExhaustionCleanupInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Interval (dalam detik) untuk membersihkan tanda habisnya sumber daya yang telah kedaluwarsa pada node kueri.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleprecheckEnabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.precheckEnabled</code><button data-href="#queryCoordautoscaleprecheckEnabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Apakah QueryCoord melakukan pemeriksaan awal sumber daya pemuatan sebelum mengonfirmasi perubahan konfigurasi pemuatan dan mempublikasikan penghitung permintaan setelah penyiaran berhasil. Dengan pengusiran berjenjang diaktifkan, hanya estimasi permintaan yang dilakukan; pemeriksaan kapasitas dilewati.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleenabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.enabled</code><button data-href="#queryCoordautoscaleenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Apakah pemeriksaan awal sumber daya beban QueryCoord dapat menggunakan batas atas autoscale untuk menerima permintaan beban ketika kapasitas QueryNode saat ini tidak mencukupi. Ini hanya berlaku jika precheckEnabled bernilai true dan pengusiran berjenjang dinonaktifkan.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxMemoryLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxMemoryLimit</code><button data-href="#queryCoordautoscalemaxMemoryLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Kapasitas memori global maksimum QueryNode setelah autoscale, satuan: GiB (1 GiB = 1024^3 byte). Nilai 0 berarti autoscale tidak dapat menambah kapasitas memori.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxDiskLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxDiskLimit</code><button data-href="#queryCoordautoscalemaxDiskLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">Deskripsi</th>
+      <th class="width20">Nilai Default</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Jumlah maksimum LOCAL_STORAGE_SIZE Worker QueryNode setelah penskalaan otomatis, satuan: GiB (1 GiB = 1024^3 byte). 0 berarti penskalaan otomatis tidak dapat menambah kapasitas disk.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -1150,7 +1414,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        durasi waktu untuk membersihkan pipa mengecualikan segmen yang digunakan untuk menyaring data yang tidak valid, dalam detik     </td>
+      <td>        Durasi waktu segmen pengecualian pipa pembersihan yang digunakan untuk menyaring data yang tidak valid, dalam detik      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -1179,7 +1443,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Alamat TCP/IP dari queryCoord. Jika tidak ditentukan, gunakan alamat pertama yang dapat di-unicast      </td>
+      <td>        Alamat TCP/IP dari queryCoord. Jika tidak ditentukan, gunakan alamat unicast pertama yang tersedia      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1237,7 +1501,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh queryCoord, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh queryCoord, satuan: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -1266,7 +1530,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh queryCoord, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh queryCoord, satuan: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1295,7 +1559,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh klien di queryCoord, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat dikirim oleh klien di queryCoord, satuan: byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1324,7 +1588,7 @@ summary: Pelajari cara mengonfigurasi queryCoord untuk Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh klien di queryCoord, satuan: byte    </td>
+      <td>        Ukuran maksimum setiap permintaan RPC yang dapat diterima oleh klien di queryCoord, satuan: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>

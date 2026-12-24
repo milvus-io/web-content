@@ -2,8 +2,9 @@
 id: standard-tokenizer.md
 title: Tokenizer Standar
 summary: >-
-  Tokenizer bawaan di Milvus mengelompokkan huruf Unicode dan karakter numerik
-  yang berurutan menjadi token, serta memisahkannya berdasarkan karakter lain.
+  Tokenizer standar di Milvus mengelompokkan huruf Unicode dan karakter numerik
+  yang berurutan menjadi token, memisahkannya berdasarkan karakter lain, dengan
+  mode Unicode UAX #29 yang dapat diaktifkan secara opsional.
 ---
 <h1 id="Standard-Tokenizer" class="common-anchor-header">Tokenizer Standar<button data-href="#Standard-Tokenizer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -54,7 +55,7 @@ summary: >-
 </table>
 <p>Karakter di luar himpunan ini memisahkan token dan diabaikan. Karakter tersebut meliputi spasi, tanda baca, garis bawah (<code translate="no">_</code>), tanda hubung (<code translate="no">-</code>), tanda apostrof (<code translate="no">'</code>), dan simbol seperti <code translate="no">+</code>, <code translate="no">$</code>, dan <code translate="no">😀</code>. Pemisah yang berurutan tidak menghasilkan token kosong.</p>
 <p>Klasifikasi karakter mengikuti standar Rust’s <a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric"><code translate="no">char::is_alphanumeric()</code></a>. Untuk definisi properti, lihat <a href="https://www.unicode.org/reports/tr44/">Lampiran Standar Unicode #44</a>. Daftar karakter Unicode 17.0 yang lengkap tersedia di <a href="https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt"><code translate="no">DerivedCoreProperties.txt</code></a> di <code translate="no">Alphabetic</code> dan <a href="https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedGeneralCategory.txt"><code translate="no">DerivedGeneralCategory.txt</code></a> untuk <code translate="no">Nd</code>, <code translate="no">Nl</code>, dan <code translate="no">No</code>. Keanggotaan karakter bergantung pada data Unicode yang digunakan oleh versi yang diterapkan.</p>
-<p>Contoh-contoh berikut menggunakan <code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> tanpa filter. Tokenizer mempertahankan huruf besar dan kecil serta tidak memisahkan teks bahasa Mandarin yang berurutan menjadi kata-kata terpisah.</p>
+<p>Contoh-contoh berikut menggunakan <code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> tanpa filter. Tokenizer mempertahankan huruf besar dan kecil serta tidak memisahkan teks bahasa Mandarin yang berkesinambungan menjadi kata-kata terpisah.</p>
 <table>
 <thead>
 <tr><th>Masukan</th><th>Token keluaran</th></tr>
@@ -66,6 +67,33 @@ summary: >-
 <tr><td><code translate="no">Hello,World!</code></td><td><code translate="no">[&quot;Hello&quot;, &quot;World&quot;]</code></td></tr>
 </tbody>
 </table>
+<h3 id="Optional-UAX-29-word-segmentation" class="common-anchor-header">Segmentasi kata opsional UAX #29<button data-href="#Optional-UAX-29-word-segmentation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Mulai dari Milvus 3.0.8, tokenizer <code translate="no">standard</code> menerima bendera ` <code translate="no">uax29</code> ` yang mengubah batas token menjadi batas kata yang didefinisikan dalam <a href="https://www.unicode.org/reports/tr29/">Lampiran Standar Unicode #29</a>. Bendera ini dinonaktifkan secara default, sehingga konfigurasi yang ditulis sebelum versi 3.0.8 tetap menggunakan batas yang dijelaskan di atas.</p>
+<table>
+<thead>
+<tr><th>Konfigurasi</th><th>Masukan</th><th>Token keluaran</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> (default)</td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog&quot;, &quot;s&quot;, &quot;32&quot;, &quot;3&quot;]</code></td></tr>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: {&quot;type&quot;: &quot;standard&quot;, &quot;uax29&quot;: true}}</code></td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog's&quot;, &quot;32.3&quot;]</code></td></tr>
+</tbody>
+</table>
+<p>Mode UAX #29 mempertahankan urutan seperti kontraksi (<code translate="no">dog's</code>) dan angka desimal (<code translate="no">32.3</code>) sebagai token tunggal. Batas token menentukan posisi token, yang pada gilirannya memengaruhi pencocokan frasa dan kedekatan. Pengaturan penganalisis ditetapkan saat bidang dibuat, jadi pilih mode sebelum Anda memasukkan data. Nilai ` <code translate="no">uax29</code> ` harus berupa boolean; nilai lain apa pun akan gagal dalam validasi skema.</p>
+<p>Parameter ini berlaku untuk tokenizer ` <code translate="no">standard</code> ` dalam konfigurasi penganalisis khusus. <a href="/docs/id/standard-analyzer.md">Penganalisis</a> bawaan ` <a href="/docs/id/standard-analyzer.md"><code translate="no">standard</code> </a> ` selalu menggunakan batas default.</p>
 <h2 id="Configuration" class="common-anchor-header">Konfigurasi<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,6 +154,75 @@ Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;standard&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Contoh di atas menggunakan bentuk string singkat, yang selalu menggunakan batas default. Untuk mengaktifkan segmentasi kata UAX #29, berikan tokenizer sebagai objek dengan <code translate="no">type</code> diatur ke <code translate="no">standard</code> dan <code translate="no">uax29</code> diatur ke <code translate="no">true</code>:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">True</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>);
+    put(<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:  <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>},
+        {<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;standard&quot;</span>,
+        [<span class="hljs-string">&quot;uax29&quot;</span>] = <span class="hljs-literal">true</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;standard&quot;,
+    &quot;uax29&quot;: true
+  }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Tokenizer <code translate="no">standard</code> dapat bekerja bersama dengan satu atau lebih filter. Misalnya, kode berikut mendefinisikan sebuah analyzer yang menggunakan tokenizer <code translate="no">standard</code> dan filter <code translate="no">lowercase</code>:</p>

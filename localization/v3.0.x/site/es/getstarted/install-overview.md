@@ -38,7 +38,7 @@ title: Resumen de las opciones de implementación de Milvus
       </svg>
     </button></h2><p><a href="https://milvus.io/docs/milvus_lite.md">Milvus Lite</a> es una biblioteca de Python que se puede importar a sus aplicaciones. Al tratarse de una versión ligera de Milvus, resulta ideal para la creación rápida de prototipos en Jupyter Notebooks o para ejecutarse en dispositivos inteligentes con recursos limitados. Milvus Lite admite las mismas API que otras implementaciones de Milvus. El código del lado del cliente que interactúa con Milvus Lite también puede funcionar con instancias de Milvus en otros modos de implementación.</p>
 <p>Para los ejemplos locales, utiliza Python 3.10 o posterior e instala explícitamente la dependencia opcional «Lite». En Windows, pip omite el complemento « <code translate="no">milvus-lite</code> », por lo que es necesario especificar el nombre del paquete de forma explícita:</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Utilice « <code translate="no">MilvusClient(&quot;./demo.db&quot;)</code> » para abrir el almacenamiento local. Milvus Lite 3.x crea un directorio en esta ruta; un archivo de base de datos existente de Milvus Lite 2.x requiere exportación y migración. Consulte <a href="/docs/es/milvus_lite.md">«Ejecutar Milvus Lite»</a> para conocer los requisitos de la plataforma y <a href="/docs/es/quickstart.md">«Inicio rápido»</a> para ver un ejemplo completo de inserción y búsqueda.</p>
 <h2 id="Milvus-Standalone" class="common-anchor-header">Milvus Standalone<button data-href="#Milvus-Standalone" class="anchor-icon" translate="no">
@@ -97,7 +97,7 @@ title: Resumen de las opciones de implementación de Milvus
 <li><p><strong>Implementación en producción a gran escala</strong></p>
 <p>A medida que su negocio crece rápidamente y la escala de datos supera la capacidad de un único servidor, es el momento de plantearse utilizar Milvus Distributed. Puede seguir utilizando Milvus Standalone para el entorno de desarrollo o de prueba por su comodidad, y gestionar el clúster de K8s en el que se ejecuta Milvus Distributed. Esto te permitirá gestionar decenas de miles de millones de vectores, además de ofrecerte flexibilidad a la hora de adaptar el tamaño de los nodos a tu carga de trabajo concreta, ya sea en casos de alta lectura y escritura poco frecuente, o de alta escritura y baja lectura.</p></li>
 <li><p><strong>Búsqueda local en dispositivos periféricos</strong></p>
-<p>Para realizar búsquedas en dispositivos periféricos que contengan información privada o sensible, puede implementar Milvus Lite en el propio dispositivo sin depender de un servicio en la nube para realizar búsquedas de texto o imágenes. Esto resulta adecuado para casos como la búsqueda en documentos propios o la detección de objetos en el propio dispositivo.</p></li>
+<p>Para realizar búsquedas en dispositivos periféricos que contengan datos privados o confidenciales, puede implementar Milvus Lite en el propio dispositivo sin depender de un servicio en la nube para realizar búsquedas de texto o imágenes. Esto resulta adecuado para casos como la búsqueda en documentos propios o la detección de objetos en el propio dispositivo.</p></li>
 </ul>
 <p>La elección del modo de implementación de Milvus depende de la fase y la escala de su proyecto. Milvus ofrece una solución flexible y potente para diversas necesidades, desde la creación rápida de prototipos hasta la implementación empresarial a gran escala.</p>
 <ul>
@@ -106,7 +106,7 @@ title: Resumen de las opciones de implementación de Milvus
 <li><strong>Milvus Distributed</strong> ofrece escalabilidad y redundancia a nivel de componentes cuando necesitas ampliar más allá de un servidor o aislar los recursos de lectura y escritura.</li>
 </ul>
 <p>Milvus Standalone y Distributed utilizan una cola de mensajes, almacenamiento de objetos y un almacén de metadatos. Milvus Lite se ejecuta localmente sin esos servicios independientes. Para conocer las dependencias predeterminadas de las implementaciones de servidor y las opciones de servicios externos, consulta <a href="/docs/es/data-infra-integration-overview.md">Infraestructura de datos</a>.</p>
-<p>Si prefieres un servicio gestionado en lugar de gestionar tú mismo la infraestructura del servidor, plantéate utilizar <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Para una implementación práctica, continúa con <a href="/docs/es/install_standalone-docker.md">Docker</a> o <a href="/docs/es/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
+<p>Si prefiere un servicio gestionado en lugar de gestionar la infraestructura del servidor, considere <a href="https://zilliz.com/cloud">Zilliz Cloud</a>. Para una implementación práctica, continúe con <a href="/docs/es/install_standalone-docker.md">Docker</a> o <a href="/docs/es/install_cluster-milvusoperator.md">Kubernetes</a>.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/select-deployment-option.png" alt="Select deployment option for your use case" class="doc-image" id="select-deployment-option-for-your-use-case" /> 
@@ -128,7 +128,7 @@ title: Resumen de las opciones de implementación de Milvus
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>La columna «Lite» describe Milvus Lite 3.2.2. Comprueba <a href="/docs/es/milvus_lite.md#Supported-features-and-limits">los límites de Milvus Lite</a> antes de utilizar una función del servidor en una aplicación local.</p>
+    </button></h2><p>La columna «Lite» describe Milvus Lite 3.2.2. Consulta <a href="/docs/es/milvus_lite.md#Supported-features-and-limits">los límites de Milvus Lite</a> antes de dar por sentada una función del servidor en una aplicación local.</p>
 <table>
 <thead>
 <tr><th>Funcionalidad</th><th>Milvus Lite</th><th>Milvus Standalone</th><th>Milvus Distributed</th></tr>

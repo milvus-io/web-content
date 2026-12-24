@@ -20,7 +20,7 @@ beta: Milvus 3.0.x
         ></path>
       </svg>
     </button></h1><p>外部コレクションを作成した後、外部データソースはしばしば変化します。たとえば、すでに埋め込みデータを格納しているレイクハウステーブルに、後でスコア、カテゴリ、タイムスタンプなどの新しいスカラーフィールドが追加され、それらをクエリ結果として返したり、フィルタで使用したりしたい場合があります。</p>
-<p>外部コレクションを再作成したり、ソースデータをMilvusにコピーしたりする代わりに、外部データソースの既存のフィールドに対応するMilvusフィールドを追加してください。フィールドを追加した後、外部コレクションを更新することで、クエリや検索で新しいフィールドを使用できるようになります。</p>
+<p>外部コレクションを再作成したり、ソースデータをMilvusにコピーしたりする代わりに、外部データソースの既存のフィールドに対応するMilvusフィールドを追加してください。フィールドを追加した後、外部コレクションを更新することで、クエリや検索で新しいフィールドを使用できるようになります。 また、既存の StructArray フィールドにサブフィールドを追加して、ソースデータが提供する子列を公開することもできます。</p>
 <h2 id="Limits" class="common-anchor-header">制限事項<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -38,10 +38,10 @@ beta: Milvus 3.0.x
       </svg>
     </button></h2><ul>
 <li>外部コレクションでは現在、作成後のフィールド追加がサポートされています。フィールドの削除、フィールド名の変更、フィールドのデータ型の変更、ベクトルの次元の変更、<code translate="no">external_field</code> の再マッピングなど、その他のスキーマ変更はサポートされていません。</li>
-<li>外部データソースにすでに存在するフィールドのみを追加できます。この操作は、既存の外部フィールドをMilvusフィールドにマッピングするものです。外部データソースに新しいフィールドを作成したり、ソースデータをバックフィルしたりすることはありません。</li>
-<li>既存の外部コレクションへの<code translate="no">SPARSE_FLOAT_VECTOR</code> フィールドの追加はサポートされていません。</li>
-<li>Milvus 3.0.7 以降、<code translate="no">milvus-table</code> 形式を使用するコレクションにおいてのみ、既存の外部コレクションへの StructArray フィールドの追加がサポートされています。StructArray フィールド全体を追加することも、既存の StructArray フィールドにサブフィールドを追加することも可能です。 そのフィールドは、ソーススナップショットのスキーマにすでに存在している必要があります。他の形式の外部コレクションでは、StructArrayフィールドの追加はサポートされていません。コレクションを作成する際に、コレクションスキーマ内でそれらを定義してください。詳細については、<a href="#Add-a-StructArray-field">「StructArrayフィールドの追加」</a>を参照してください。</li>
-<li>既存の StructArray フィールドの場合、サブフィールドの追加は管理対象コレクションと同じルールに従います。フィールド名として `<code translate="no">structArray[subfield]</code> ` パスを使用し、サブフィールドを null 許容として宣言し、同じ名前のソースの子要素にマッピングします。サブフィールドの名前変更はサポートされていません。</li>
+<li>外部データソースの列をバックエンドとするフィールドのみを追加できます。この操作は、既存の外部フィールドを Milvus フィールドにマッピングするものです。外部データソースに新しいフィールドを作成したり、ソースデータをバックフィルしたりすることはありません。 ソースデータにその列が含まれる前にフィールドを宣言することも可能です。リフレッシュ処理では、ソースファイルに互換性のある列が含まれていることが検証された後にのみマッピングが公開され、そうでない場合は失敗します。</li>
+<li><code translate="no">SPARSE_FLOAT_VECTOR</code> フィールドは、他のフィールドと同様に追加できます。つまり、NULL許容として宣言し、<code translate="no">external_field</code> を使用してソースカラムにマッピングし、コレクションをリフレッシュします。BM25関数の出力として機能するスパースフィールドは、外部コレクションが関数出力フィールドをサポートしていないため、追加できません。</li>
+<li>既存の外部コレクションへの StructArray フィールド全体の追加は、Milvus 3.0.7 以降、<code translate="no">milvus-table</code> 形式を使用するコレクションでのみサポートされています。このフィールドは、ソーススナップショットにまだ存在している必要はありません。ソースデータよりも先に宣言することができ、リフレッシュ時にソースカラムにバインドされ、ソースファイルの検証が行われます。 他の形式の外部コレクションでは、StructArrayフィールド全体の追加はサポートされていません。コレクションを作成する際に、コレクションスキーマ内で定義してください。詳細については、「<a href="#Add-a-whole-StructArray-field">StructArrayフィールド全体の追加</a>」を参照してください。</li>
+<li>Milvus 3.0.8 以降、<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 、または<code translate="no">iceberg-table</code> 形式を使用する外部コレクションでは、既存の StructArray フィールドへのサブフィールドの追加もサポートされるようになりました（<code translate="no">milvus-table</code> では Milvus 3.0.7 以降、この機能がサポートされています）。 サブフィールドの追加は、マネージドコレクションの場合と同じルールに従います。フィールド名として<code translate="no">structArray[subfield]</code> のパスを使用し、サブフィールドをnull可能として宣言し、同じ名前のソースの子要素にマッピングします。サブフィールドの名称変更はサポートされていません。詳細については、「<a href="#Add-a-subfield-to-an-existing-StructArray-field">既存のStructArrayフィールドにサブフィールドを追加する</a>」を参照してください。</li>
 </ul>
 <h2 id="Add-a-field" class="common-anchor-header">フィールドの追加<button data-href="#Add-a-field" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -75,7 +75,7 @@ beta: Milvus 3.0.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>クエリ結果にフィールドを返したり、フィルタで使用したりする場合は、`<code translate="no">add_collection_field()</code> ` を使用してスカラーフィールドを追加します。次の例では、外部データソースの `<code translate="no">score</code> ` フィールドにマッピングされる `<code translate="no">score</code> ` フィールドを追加しています。</p>
+    </button></h3><p>クエリ結果にフィールドを返したり、フィルタで使用したりする場合は、<code translate="no">add_collection_field()</code> を使用してスカラーフィールドを追加します。次の例では、外部データソースの<code translate="no">score</code> フィールドにマッピングされる<code translate="no">score</code> フィールドを追加しています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -165,7 +165,7 @@ client.<span class="hljs-title function_ invoke__">add_collection_field</span>(
 <span class="hljs-comment"># POST /v2/vectordb/collections/struct_fields/add instead. See</span>
 <span class="hljs-comment"># Add a StructArray field for details.</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>この例では、「<code translate="no">score</code> 」がMilvusのフィールド名であり、「<code translate="no">external_field=&quot;score&quot;</code> 」はこれを外部データソースの「<code translate="no">score</code> 」フィールドにマッピングします。コレクションの作成後にフィールドが追加されるため、「<code translate="no">nullable=True</code> 」に設定します。</p>
+<p>この例では、「<code translate="no">score</code> 」がMilvusのフィールド名であり、「<code translate="no">external_field=&quot;score&quot;</code> 」はこれを外部データソースの「<code translate="no">score</code> 」フィールドにマッピングします。コレクションの作成後にフィールドが追加されるため、<code translate="no">nullable=True</code> に設定します。</p>
 <h3 id="Add-a-vector-field" class="common-anchor-header">ベクトルフィールドの追加<button data-href="#Add-a-vector-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -375,9 +375,9 @@ curl --request POST \
 }&#x27;</span> 
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>外部コレクションが読み込まれている場合は、リフレッシュが完了した後、その外部コレクションを解放して再読み込みを行うことで、追加されたフィールドをクエリの対象にすることができます。</p>
+<p>外部コレクションが読み込まれている場合は、リフレッシュが完了した後、その外部コレクションを一度解放してから再読み込みを行うことで、追加されたフィールドをクエリの対象にすることができます。</p>
 </div>
-<h2 id="Add-a-StructArray-field" class="common-anchor-header">StructArrayフィールドの追加<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
+<h2 id="Add-a-StructArray-field" class="common-anchor-header">StructArray フィールドの追加<button data-href="#Add-a-StructArray-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -392,12 +392,27 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">milvus-table</code> の外部コレクションでは、Milvus 3.0.7以降、作成後にStructArrayフィールドを追加できるようになりました。利用可能な操作は2つあります：</p>
+    </button></h2><p>外部コレクションの作成後、ソース形式に応じて2つの方法でStructArrayスキーマを拡張できます：</p>
 <ul>
-<li><code translate="no">external_field</code> を通じて、ソーススナップショットスキーマ内の StructArray フィールドにマッピングすることで、<strong>StructArray フィールド全体を追加します</strong>。</li>
-<li><code translate="no">structArray[subfield]</code> のパスをフィールド名として使用し、<strong>既存のStructArrayフィールドにサブフィールドを追加します</strong>。このサブフィールドは、ソース側の同名の子要素にマッピングされ、null許容である必要があります。</li>
+<li><code translate="no">external_field</code> を使用して、ソーススナップショットスキーマ内の StructArray フィールドにマッピングすることで、<strong>StructArray フィールド全体を追加します</strong>。これは、Milvus 3.0.7 以降、<code translate="no">milvus-table</code> の外部コレクションでのみサポートされています。</li>
+<li><code translate="no">structArray[subfield]</code> パスをフィールド名として使用し、<strong>既存の StructArray フィールドにサブフィールドを追加します</strong>。サブフィールドは、ソース内の同名の子要素にマッピングされ、null 許容でなければなりません。Milvus 3.0.8 以降、この機能は、<code translate="no">milvus-table</code> に加え、<code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 、または<code translate="no">iceberg-table</code> 形式を使用する外部コレクションでもサポートされています。</li>
 </ul>
-<p>追加するフィールドは、ソースのスナップショットスキーマにすでに存在している必要があります。フィールドの追加後、前述の手順に従って外部コレクションを更新し、解放してから再読み込みを行ってください。</p>
+<h3 id="Add-a-whole-StructArray-field" class="common-anchor-header">StructArrayフィールド全体の追加<button data-href="#Add-a-whole-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p><code translate="no">milvus-table</code> の外部コレクションでは、Milvus 3.0.7以降、<code translate="no">external_field</code> を通じてソーススナップショットスキーマ内のStructArrayフィールドにマッピングすることで、作成後にStructArrayフィールド全体を追加できます。このフィールドは、ソーススナップショットにまだ存在している必要はありません。ソースデータよりも先に宣言することができます。 リフレッシュ時には、リフレッシュ処理によってそのフィールドがソースのカラムにバインドされ、ソースファイルの検証が行われます。ソーススナップショットにそのカラムがまだ存在しない場合、リフレッシュジョブは失敗し、以前のリビジョンが有効なままとなります。フィールドの追加後は、前述の手順に従って外部コレクションをリフレッシュし、リリースして再読み込みを行ってください。</p>
 <p>次の例では、<code translate="no">extra</code> という名前の StructArray フィールド全体を追加し、これをソーススナップショットの<code translate="no">extra</code> フィールドにマッピングしています。</p>
 <div class="multipleCode">
    <a href="#bash">cURL</a>
@@ -420,7 +435,24 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>次の例では、既存の `<code translate="no">metadata</code> ` StructArrayフィールドに、`<code translate="no">tag</code> `というサブフィールドを追加します。</p>
+<h3 id="Add-a-subfield-to-an-existing-StructArray-field" class="common-anchor-header">既存の StructArray フィールドへのサブフィールドの追加<button data-href="#Add-a-subfield-to-an-existing-StructArray-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Milvus 3.0.8 以降、Parquet、Lance、Vortex、および Iceberg ソースをバックエンドとする外部コレクションでは、コレクションスキーマにすでに存在する StructArray フィールドにサブフィールドを追加できるようになりました。<code translate="no">milvus-table</code> 形式では、Milvus 3.0.7 以降、この機能がサポートされています。</p>
+<p>マネージドコレクションと同様に、フィールド名として<code translate="no">structArray[subfield]</code> パスを指定して<code translate="no">add_collection_field()</code> を呼び出し、サブフィールドをNULL許容として宣言します。サブフィールドは、親StructArrayフィールドのマッピングされたソースカラムの下にある、同じ名前のソースの子要素を読み取ります。<code translate="no">milvus-table</code> 以外の形式を使用する外部コレクションでは、新しいサブフィールドの<code translate="no">external_field</code> を、子カラム名またはその完全パス<code translate="no">parent_external_field[child]</code> のいずれかに設定します。<code translate="no">external_field</code> を省略した場合も、親のソース列にある同名の子要素へのマッピングが自動的に行われます。サブフィールドの名前変更はサポートされていません。RESTful APIでは、<code translate="no">POST /v2/vectordb/collections/fields/add</code> を使用し、フィールド名と同じブラケットパス（例：<code translate="no">metadata[tag]</code> ）を指定し、<code translate="no">externalField</code> をソースの子列に設定してください。 RESTfulリクエストにはSDKのような便利な機能がないため、サブフィールドの型を明示的に宣言する必要があります。<code translate="no">dataType</code> を<code translate="no">Array</code> に設定し、<code translate="no">elementDataType</code> を子データ型に設定します（例：<code translate="no">VarChar</code> ）。また、<code translate="no">elementNullable</code> を<code translate="no">true</code> に設定するとともに、<code translate="no">nullable</code> も設定してください。両方のヌル許容フラグが設定されていない場合、サーバーはサブフィールドを拒否します。</p>
+<p><code translate="no">milvus-table</code> の外部コレクションでは、サブフィールドがソースのスナップショットにまだ存在していなくても構いません。ソースデータよりも先に宣言することができ、リフレッシュ処理によってサブフィールドがソースの子要素にバインドされ、ソースファイルの検証が行われます。ソースに子列が存在しない場合は検証に失敗します。次の例では、既存の<code translate="no">metadata</code> StructArrayフィールドに<code translate="no">tag</code> サブフィールドを追加しています。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
 </div>
@@ -432,4 +464,27 @@ curl --request POST \
     nullable=<span class="hljs-literal">True</span>,
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">milvus-table</code> 以外の<code translate="no">external_source</code> 形式の場合、既存の外部コレクションへの StructArray フィールドまたはサブフィールドの追加はサポートされていません。コレクションを作成する際に、コレクションスキーマ内で StructArray フィールドを定義してください。詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</p>
+<p>サブフィールドが追加されたら、前述の手順に従って外部コレクションをリフレッシュし、解放してから再読み込みを行ってください。</p>
+<p>他の形式を使用する外部コレクションでは、子列はソースの更新後に追加される場合があります。つまり、ソースがまだその列を提供していなくても、スキーマの変更は成功します。次の例では、Parquetソースをバックエンドとする外部コレクションの既存の<code translate="no">metadata</code> StructArrayフィールドに、型が<code translate="no">VARCHAR</code> でNULL許容の<code translate="no">tag</code> サブフィールドを追加しています。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+</div>
+<pre><code translate="no" class="language-python">client.add_collection_field(
+    collection_name=<span class="hljs-string">&quot;product_embeddings&quot;</span>,
+    field_name=<span class="hljs-string">&quot;metadata[tag]&quot;</span>,
+    data_type=DataType.VARCHAR,
+    max_length=<span class="hljs-number">64</span>,
+    nullable=<span class="hljs-literal">True</span>,
+<span class="highlighted-wrapper-line">    external_field=<span class="hljs-string">&quot;tag&quot;</span>,</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>ここで、<code translate="no">metadata[tag]</code> はMilvusのサブフィールドパスであり、<code translate="no">external_field=&quot;tag&quot;</code> は、<code translate="no">metadata</code> のStructArrayフィールドがマッピングされるソースカラムの下にある子カラム<code translate="no">tag</code> にこれをマッピングします。 親が、<code translate="no">doc_meta</code> のような名前が変更されたソース列にマッピングされている場合、マッピングは<code translate="no">doc_meta[tag]</code> として解決され、ソースは<code translate="no">doc_meta</code> 配下に<code translate="no">tag</code> を提供する必要があります。リフレッシュが成功して新しいマッピングが公開されるまでは、<code translate="no">metadata[tag]</code> を参照するクエリや検索は、「外部コレクションをリフレッシュして再読み込みしてください」というエラーで失敗しますが、<code translate="no">metadata</code> の既存のサブフィールドは引き続き機能します。</p>
+<p>次のようにして、新しいサブフィールドをクエリ可能にしてください：</p>
+<ol>
+<li>前述の手順に従って外部コレクションをリフレッシュします。新しいリビジョンを公開する前に、リフレッシュ処理によりすべてのソースファイルが StructArray スキーマに対して検証されます。 ソースファイルに子列が含まれていない場合、またはそのデータ型が宣言されたサブフィールドと互換性がない場合、リフレッシュジョブは失敗してその理由を報告し、前のリビジョンは有効なままとなります。つまり、既存のサブフィールドは引き続き機能し、ソースデータを修正して再度リフレッシュすることができます。 保持されているセグメントのソースファイルにすでに子カラムが含まれている場合、リフレッシュではそのセグメントのフィールドバインディングのみが更新されます。</li>
+<li>前述のように、コレクションが読み込まれている場合は、それを解放して再読み込みを行い、更新されたリビジョンが反映されるようにします。</li>
+</ol>
+<div class="alert note">
+<p><code translate="no">ArrayOfVector</code> サブフィールドなどのベクトルサブフィールドに対してベクトル検索を実行する予定がある場合は、リフレッシュが成功した後、コレクションを再読み込みする前に、そのサブフィールドのインデックスを作成してください。</p>
+</div>
+<p><code translate="no">parquet</code> 、<code translate="no">lance-table</code> 、<code translate="no">vortex</code> 、および<code translate="no">iceberg-table</code> の外部コレクションの場合、StructArray フィールド全体の追加は依然としてサポートされていません。コレクションの作成時に、コレクションスキーマで StructArray フィールドを定義してください。詳細については、「<a href="/docs/ja/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">外部コレクションでの StructArray フィールドの使用</a>」を参照してください。</p>

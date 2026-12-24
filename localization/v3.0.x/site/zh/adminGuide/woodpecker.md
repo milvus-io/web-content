@@ -19,7 +19,7 @@ summary: 了解 Woodpecker 如何作为 Milvus 中的默认消息队列（WAL）
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Woodpecker 是 Milvus 3.x 中的<strong>默认消息队列（预写日志，WAL）</strong>。它是一款专为对象存储设计的云原生 WAL，具有高吞吐量、低操作开销和无缝可扩展性等特点。有关架构和基准测试的详细信息，请参阅<a href="/docs/zh/woodpecker_architecture.md">Woodpecker</a>。</p>
+    </button></h1><p>Woodpecker 是 Milvus 3.x 中的<strong>默认消息队列（预写日志，WAL）</strong>。它是一款专为对象存储设计的云原生 WAL，具有高吞吐量、低运维开销和无缝可扩展性等特点。有关架构和基准测试的详细信息，请参阅<a href="/docs/zh/woodpecker_architecture.md">Woodpecker</a>。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -37,7 +37,7 @@ summary: 了解 Woodpecker 如何作为 Milvus 中的默认消息队列（WAL）
       </svg>
     </button></h2><ul>
 <li>在 Milvus 3.x 中，Woodpecker 是<strong>默认的</strong>WAL/消息队列，作为日志服务提供有序写入和恢复功能。无需外部消息队列服务（如 Pulsar 或 Kafka）。</li>
-<li>Woodpecker 可以<strong>嵌入</strong>Milvus/流处理节点中运行（默认），也可以作为拥有独立 Pod 的<strong>专用服务</strong>运行（仅限分布式/集群环境）。</li>
+<li>Woodpecker 可以<strong>嵌入</strong>Milvus/流处理节点中运行（默认），也可以作为具有独立 Pod 的<strong>专用服务</strong>运行（仅限分布式/集群环境）。</li>
 <li>它支持三种<code translate="no">storage.type</code> 模式：对象存储（<code translate="no">minio</code> ，默认）、本地文件系统（<code translate="no">local</code> ）以及专用<code translate="no">service</code> 。请参阅<a href="#Deployment-modes">部署模式</a>。</li>
 </ul>
 <h2 id="Quick-start" class="common-anchor-header">快速入门<button data-href="#Quick-start" class="anchor-icon" translate="no">
@@ -156,13 +156,13 @@ summary: 了解 Woodpecker 如何作为 Milvus 中的默认消息队列（WAL）
 <tbody>
 <tr><td><code translate="no">minio</code> （默认）</td><td>嵌入 Milvus/流式处理节点中</td><td>对象存储（MinIO/S3兼容）</td><td>受支持</td><td>支持</td></tr>
 <tr><td><code translate="no">local</code></td><td>嵌入在 Milvus/流式处理节点中</td><td>本地文件系统</td><td>支持</td><td>受限（所有节点都需要一个共享文件系统，例如 NFS）</td></tr>
-<tr><td><code translate="no">service</code></td><td><strong>专用的 Woodpecker 服务</strong>（拥有独立的 Pod）</td><td>对象存储（MinIO/S3兼容）</td><td><strong>不支持</strong></td><td>支持</td></tr>
+<tr><td><code translate="no">service</code></td><td><strong>专用的 Woodpecker 服务</strong>（拥有独立的 Pod）</td><td>对象存储（MinIO/S3兼容）</td><td><strong>不支持</strong></td><td>受支持</td></tr>
 </tbody>
 </table>
 <p>注：</p>
 <ul>
 <li>在<code translate="no">minio</code> 中，Woodpecker与Milvus共享同一对象存储（MinIO/S3/GCS/OSS等）。</li>
-<li>在<code translate="no">local</code> 下，单节点本地磁盘仅适用于独立模式。如果所有Pod都能访问共享文件系统（例如NFS），则集群模式也可使用<code translate="no">local</code> 。</li>
+<li>在<code translate="no">local</code> 下，单节点本地磁盘仅适用于独立模式。如果所有Pod都能访问共享文件系统（例如NFS），集群模式也可使用<code translate="no">local</code> 。</li>
 <li><strong><code translate="no">service</code> 该模式将 Woodpecker 作为独立且可独立扩展的服务运行，仅适用于分布式/集群部署。</strong>独立部署则使用嵌入式模式（<code translate="no">minio</code> 或<code translate="no">local</code> ）。</li>
 </ul>
 <h2 id="Object-storage-compatibility-for-storagetypeminio" class="common-anchor-header">对象存储兼容性<code translate="no">storage.type=minio</code><button data-href="#Object-storage-compatibility-for-storagetypeminio" class="anchor-icon" translate="no">
@@ -189,7 +189,7 @@ summary: 了解 Woodpecker 如何作为 Milvus 中的默认消息队列（WAL）
 <tr><td>Azure Blob Storage</td><td>支持</td><td>使用原生 Azure SDK。</td></tr>
 <tr><td>AWS S3</td><td>已支持</td><td>原生 S3，全面支持条件写入。</td></tr>
 <tr><td>MinIO (<code translate="no">&gt;= 2024-12</code>)</td><td>已支持</td><td>完全支持 S3 条件写入。</td></tr>
-<tr><td>阿里云 OSS</td><td>支持</td><td>通过其兼容 S3 的接口予以支持。</td></tr>
+<tr><td>阿里云 OSS</td><td>已支持</td><td>通过其兼容 S3 的接口予以支持。</td></tr>
 <tr><td>腾讯COS</td><td>支持</td><td>通过其 S3 兼容接口支持。</td></tr>
 <tr><td>Google 云存储 (GCS)</td><td>支持</td><td>通过 S3 互操作模式支持。</td></tr>
 <tr><td>华为云 OBS</td><td>不支持</td><td>缺少所需的条件写入语义。</td></tr>
@@ -237,7 +237,7 @@ summary: 了解 Woodpecker 如何作为 Milvus 中的默认消息队列（WAL）
 <pre><code translate="no" class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml
 
 <button class="copy-code-btn"></button></code></pre>
-<p>此示例将 Woodpecker 配置为消息队列，并启用了流式处理节点。使用<code translate="no">kubectl create -f</code> 可避免在现有<code translate="no">my-release</code> 集群上意外触发滚动升级（系统将返回<code translate="no">AlreadyExists</code> 错误）。 若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.7</code> ），请下载<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> ，并在运行<code translate="no">kubectl create -f</code> 之前将<code translate="no">spec.components.image</code> 设置为<code translate="no">milvusdb/milvus:v3.0.7</code> 。首次启动时，拉取镜像可能需要一定时间；请等待直至所有 Pod 准备就绪：</p>
+<p>此示例将 Woodpecker 配置为消息队列，并启用流式处理节点。使用<code translate="no">kubectl create -f</code> 可避免在现有<code translate="no">my-release</code> 集群上意外触发滚动升级（此时将返回<code translate="no">AlreadyExists</code> ）。 若要部署特定的 Milvus 版本（例如<code translate="no">v3.0.8</code> ），请下载<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> ，并在运行<code translate="no">kubectl create -f</code> 之前将<code translate="no">spec.components.image</code> 设置为<code translate="no">milvusdb/milvus:v3.0.8</code> 。首次启动时，拉取镜像可能需要一定时间；请等待直至所有 Pod 准备就绪：</p>
 <pre><code translate="no" class="language-bash">kubectl get pods
 kubectl get milvus my-release -o yaml | grep -A2 status
 <button class="copy-code-btn"></button></code></pre>
@@ -279,7 +279,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <p>然后使用以下示例之一进行部署：</p>
 <p>– 集群部署（推荐设置：启用 Woodpecker 和流式处理节点）：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> streaming.enabled=<span class="hljs-literal">true</span> \
@@ -287,7 +287,7 @@ my<span class="hljs-operator">-</span><span class="hljs-keyword">release</span><
 <button class="copy-code-btn"></button></code></pre>
 <p>– 独立部署（已启用 Woodpecker）：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> cluster.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> standalone.messageQueue=woodpecker \
@@ -339,7 +339,7 @@ bash standalone_embed.sh start
       </svg>
     </button></h3><p>请参考《<a href="/docs/zh/install_standalone-docker-compose.md">使用 Docker Compose 运行 Milvus</a>》。示例：</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> milvus-wp-compose &amp;&amp; <span class="hljs-built_in">cd</span> milvus-wp-compose
-wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml
+wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml
 <span class="hljs-comment"># By default, the Docker Compose standalone uses Woodpecker</span>
 <span class="hljs-built_in">sudo</span> docker compose up -d
 <span class="hljs-comment"># If you need to change Woodpecker parameters further, write an override:</span>
@@ -377,7 +377,7 @@ docker restart milvus-standalone
 </div>
 <p>Woodpecker<strong>服务模式是</strong> <strong>Milvus 3.0</strong>的一项功能。对于分布式/集群部署，您可以通过设置 `<code translate="no">streaming.woodpecker.embedded=false</code>`，将 Woodpecker 作为<strong>专用服务</strong>（独立 Pod）运行，而非嵌入流式处理节点中：</p>
 <pre><code translate="no" class="language-bash">helm install my-release zilliztech/milvus \
-  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.7 \
+  --<span class="hljs-built_in">set</span> image.all.tag=v3.0.8 \
   --<span class="hljs-built_in">set</span> pulsarv3.enabled=<span class="hljs-literal">false</span> \
   --<span class="hljs-built_in">set</span> woodpecker.enabled=<span class="hljs-literal">true</span> \
   --<span class="hljs-built_in">set</span> woodpecker.image.tag=v0.1.50 \
@@ -428,7 +428,7 @@ docker restart milvus-standalone
 <ul>
 <li>存储端
 <ul>
-<li><strong>对象存储（MinIO/S3兼容）</strong>：提高并发数并增大对象大小（避免使用微小对象）。注意网络和存储桶带宽限制。单个基于SSD的MinIO节点本地吞吐量通常上限约为100 MB/s；单个EC2到S3的传输速率可达GB/s。</li>
+<li><strong>对象存储（MinIO/S3兼容）</strong>：提高并发数并增大对象大小（避免使用微小对象）。注意网络和存储桶的带宽限制。单个基于SSD的MinIO节点本地吞吐量通常上限约为100 MB/s；单个EC2到S3的传输速率可达GB/s。</li>
 <li><strong>本地/共享文件系统（本地）</strong>：优先使用 NVMe 或高速磁盘。确保文件系统能良好处理小文件写入及 fsync 延迟。</li>
 </ul></li>
 <li>Woodpecker 配置参数
@@ -554,11 +554,11 @@ batch_count = <span class="hljs-number">2000</span>
 <li><strong>单 RTT 法定多数写入</strong>——客户端驱动的复制可在单次往返内完成法定多数写入，跨可用区流量固定为两个副本的数据量（相比之下，基于代理/领导者的复制通常会产生额外的约 1/3 跨可用区流量）。</li>
 <li><strong>拓扑感知单跳读取</strong>——每次读取都直接发送到最近的副本，而不是通过代理转发，从而避免了基于代理系统中随机的跨可用区读取（约占跨可用区读取流量的 2/3）。</li>
 <li><strong>分段滚动后立即上传至对象存储</strong>——每个分段都会追踪其完整生命周期，并在滚动后立即上传至对象存储，从而在不牺牲延迟性能的前提下，保持本地磁盘占用空间和存储成本处于较低水平。</li>
-<li><strong>无需持续的节点间复制</strong>——日志持久化到充当共享存储的对象存储中，因此故障转移时仅需重新上传幸存的副本（无需复制整个节点），扩展不再受限于节点间复制带宽，且大规模节点替换不会引发复制风暴。</li>
+<li><strong>无需持续的节点间复制</strong>——日志持久化到充当共享存储的对象存储中，因此故障转移时仅需重新上传存活的副本（无需复制整个节点），扩展不再受限于节点间复制带宽，且大规模节点替换不会引发复制风暴。</li>
 </ul>
 <p>在跨可用区（AZ）部署中，与基于代理的日志系统相比，服务模式还可节省约<strong>1/3 的跨可用区写入</strong>网络流量和<strong>2/3 的</strong>跨可用区<strong>读取</strong>网络流量。有关完整的设计和成本分析，请参阅《<a href="/docs/zh/woodpecker_architecture.md">Woodpecker 架构</a>》。</p>
 <p>有关架构、部署模式（MemoryBuffer / QuorumBuffer）和性能的详细信息，请参阅《<a href="/docs/zh/woodpecker_architecture.md">Woodpecker 架构</a>》。</p>
-<p>有关更多参数详情，请参阅 Woodpecker<a href="https://github.com/zilliztech/woodpecker">GitHub 仓库</a>。</p>
+<p>有关更多参数详情，请参阅 Woodpecker<a href="https://github.com/zilliztech/woodpecker">GitHub 代码库</a>。</p>
 <h2 id="Milvus-and-Woodpecker-versions" class="common-anchor-header">Milvus 和 Woodpecker 版本<button data-href="#Milvus-and-Woodpecker-versions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -589,7 +589,7 @@ batch_count = <span class="hljs-number">2000</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>在 Milvus 2.6.x 中，Woodpecker 以嵌入式方式在 Milvus 中运行，并包含在<strong>Milvus 镜像中</strong>。下表记录了各 Milvus 版本所使用的 Woodpecker 库；无需单独部署或升级 Woodpecker 服务器镜像。 升级 Milvus 即可更新嵌入式 Woodpecker 库。每个版本范围均包含这两个端点。</p>
+    </button></h3><p>在 Milvus 2.6.x 中，Woodpecker 以嵌入式方式运行于 Milvus 之中，并包含在<strong>Milvus 镜像中</strong>。下表记录了各 Milvus 版本所使用的 Woodpecker 库；无需单独部署或升级 Woodpecker 服务器镜像。 升级 Milvus 即可更新嵌入式 Woodpecker 库。每个版本范围均包含这两个端点。</p>
 <table>
 <thead>
 <tr><th>Milvus 版本</th><th>嵌入式 Woodpecker 库</th><th>依赖来源</th></tr>
@@ -636,7 +636,7 @@ batch_count = <span class="hljs-number">2000</span>
 <tr><td>v3.0.2</td><td><code translate="no">v0.1.42</code></td><td><code translate="no">v0.1.42</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.2/pkg/go.mod">go.mod</a></td></tr>
 <tr><td>v3.0.3–v3.0.6</td><td><code translate="no">v0.1.46</code></td><td><code translate="no">v0.1.46</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.3/pkg/go.mod">首次发布</a>·<a href="https://github.com/milvus-io/milvus/blob/v3.0.6/pkg/go.mod">最新发布</a></td></tr>
 <tr><td>v3.0.7</td><td><code translate="no">v0.1.49</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.7/pkg/go.mod">go.mod</a></td></tr>
-<tr><td>v3.0.8+（预计用于 3.0.x）</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/pull/56144">3.0 分支依赖项更新</a></td></tr>
+<tr><td>v3.0.8</td><td><code translate="no">v0.1.50</code></td><td><code translate="no">v0.1.50</code></td><td><a href="https://github.com/milvus-io/milvus/blob/v3.0.8/pkg/go.mod">go.mod</a></td></tr>
 </tbody>
 </table>
 <p>Milvus 3.x 还支持嵌入式模式。在此模式下，捆绑的 Woodpecker 库将使用“客户端”列中列出的版本，且无需单独的服务器镜像。</p>
@@ -656,7 +656,7 @@ batch_count = <span class="hljs-number">2000</span>
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>Milvus 2.6.x，嵌入式模式。</strong>建议使用 v2.6.28 或更高版本<strong>。</strong>v2.6.28 中捆绑的 Woodpecker<code translate="no">v0.1.49</code> 减少了对象存储中 WAL 分段滚动期间的等待时间，并修复了一个可能导致压缩期间读取过早停止的重放问题。<a href="https://github.com/milvus-io/milvus/pull/55723">嵌入式 WAL 修复</a></li>
+<li><strong>Milvus 2.6.x，嵌入式模式。</strong>我们建议使用 v2.6.28 或更高版本<strong>。</strong>v2.6.28 中捆绑的 Woodpecker<code translate="no">v0.1.49</code> 减少了对象存储中 WAL 分段滚动期间的等待时间，并修复了一个可能导致紧凑过程中读取过早停止的重放问题。<a href="https://github.com/milvus-io/milvus/pull/55723">嵌入式 WAL 修复</a></li>
 <li><strong>Milvus 3.0.x，服务模式。</strong>我们建议使用 v3.0.7 或更高版本，并搭配 Woodpecker 服务器镜像<code translate="no">v0.1.50</code> 。请将单独部署的 Woodpecker 存储节点升级至此镜像，以便在截断后，清理操作能从存储桶中删除 WAL 对象。<a href="https://github.com/zilliztech/woodpecker/releases/tag/v0.1.50">Woodpecker v0.1.50 发布说明</a></li>
 </ul>
 <p>请选择您所用 Milvus 系列中的最新稳定补丁。要确认其捆绑的 Woodpecker 版本，请访问<code translate="no">pkg/go.mod</code> 并查看相应的<a href="https://github.com/milvus-io/milvus/releases">Milvus 发布标签</a>。</p>

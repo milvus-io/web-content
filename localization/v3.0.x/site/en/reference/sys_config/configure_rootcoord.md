@@ -253,7 +253,7 @@ summary: Learn how to configure rootCoord for Milvus.
   <tbody>
     <tr>
       <td>        TCP port of rootCoord      </td>
-      <td>53100</td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>

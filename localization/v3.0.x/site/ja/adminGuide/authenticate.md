@@ -22,7 +22,7 @@ title: ユーザーアクセスの認証
 <div class="alert note">
 <ul>
 <li><p>TLSとユーザー認証は、それぞれ異なるセキュリティ対策です。Milvusシステムでユーザー認証とTLSの両方を有効にしている場合は、ユーザー名、パスワード、および証明書ファイルのパスを指定する必要があります。TLSを有効にする方法については、「<a href="/docs/ja/tls.md">転送中の暗号化</a>」を参照してください。</p></li>
-<li><p>このページに掲載されているコードスニペットでは、Milvusとの通信に `new<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/About.md">MilvusClient</a>(Python)` を使用しています。</p></li>
+<li><p>このページに掲載されているコードスニペットでは、Milvusとのやり取りに `new<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/About.md">MilvusClient</a>(Python)` を使用しています。</p></li>
 </ul>
 </div>
 <h2 id="Enable-user-authentication" class="common-anchor-header">ユーザー認証を有効にする<button data-href="#Enable-user-authentication" class="anchor-icon" translate="no">
@@ -46,7 +46,7 @@ title: ユーザーアクセスの認証
  <a href="#operator"> Milvus Operator</a>
 </div>
 <div class="filter-docker">
-<p>Milvus サーバーでユーザー認証を有効にするには、Milvus 設定ファイル `<code translate="no">milvus.yaml</code>` 内で `common.security.authorizationEnabled` を `true` に設定します。設定の詳細については、「<a href="https://milvus.io/docs/configure-docker.md?tab=component">Docker Compose を使用した Milvus の設定</a>」を参照してください。</p>
+<p>Milvus サーバーでユーザー認証を有効にするには、Milvus 設定ファイル `<code translate="no">milvus.yaml</code>` 内で `common.security.authorizationEnabled` を `true` に設定します。設定に関する詳細については、「<a href="https://milvus.io/docs/configure-docker.md?tab=component">Docker Compose を使用した Milvus の設定</a>」を参照してください。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
 <span class="hljs-attr">common:</span>
 <span class="hljs-string">...</span>
@@ -97,7 +97,7 @@ title: ユーザーアクセスの認証
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>認証を有効にした後は、ユーザー名とパスワードを使用して Milvus に接続する必要があります。デフォルトでは、Milvus の起動時に<code translate="no">root</code> ユーザーがパスワード<code translate="no">Milvus</code> で作成されます。以下は、デフォルトの<code translate="no">root</code> ユーザーを使用して、認証を有効にした状態で Milvus に接続する方法の例です。</p>
+    </button></h2><p>認証を有効にした後は、ユーザー名とパスワードを使用してMilvusに接続する必要があります。デフォルトでは、Milvusの起動時に<code translate="no">root</code> というユーザーが、パスワード<code translate="no">Milvus</code> で作成されます。以下は、デフォルトの<code translate="no">root</code> ユーザーを使用して、認証を有効にした状態でMilvusに接続する方法の例です。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># use default `root` user to connect to Milvus</span>
 
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -118,7 +118,7 @@ client = MilvusClient(
     reset_connection=<span class="hljs-literal">True</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">reset_connection=True</code> を実行すると、クライアントは以降の要求で新しいパスワードを使用します。</p>
+<p><code translate="no">reset_connection=True</code> を実行すると、クライアントはそれ以降のリクエストで新しいパスワードを使用します。</p>
 <h2 id="Create-a-new-user" class="common-anchor-header">新しいユーザーの作成<button data-href="#Create-a-new-user" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -260,12 +260,46 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">9091</code> <code translate="no">/management/*</code> <code translate="no">/log/level</code>XML-PH-0002@deepl.internal）、<code translate="no">/eventlog</code> （XML-PH-0003@deepl.internal）、<code translate="no">/telemetry</code> （XML-PH-0004@deepl.internal）、<code translate="no">/debug/pprof/*</code> （XML-PH-0005@deepl.internal）、および Web コンソールにサービスを提供します。<code translate="no">common.security.adminAuthEnabled</code> 設定は、これらのエンドポイントで<code translate="no">root</code> HTTP 基本認証を必要とするかどうかを制御します。デフォルトは<code translate="no">false</code> です。これを有効にするには、Milvus の設定ファイルに以下を追加してください:</p>
+    </button></h2><p>メトリクスポート（デフォルトは<code translate="no">9091</code> ）は、<code translate="no">/management/*</code> 、<code translate="no">/log/level</code> 、<code translate="no">/eventlog</code> 、<code translate="no">/telemetry</code> 、<code translate="no">/debug/pprof/*</code> 、および Web コンソールにサービスを提供します。<code translate="no">common.security.adminAuthEnabled</code> 設定は、これらのエンドポイントで<code translate="no">root</code> の HTTP 基本認証を必要とするかどうかを制御します。デフォルトは<code translate="no">false</code> です。これを有効にするには、Milvus の設定ファイルに以下を追加してください:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>この設定を有効にしても、ヘルスプローブとメトリクスの収集は引き続き利用可能です。<code translate="no">Origin</code> ヘッダーもFetch Metadataヘッダーも含まないリクエストには、<code translate="no">X-Milvus-Admin-Request: true</code> ヘッダーを含める必要があります。設定を有効にする前に、グレースフルシャットダウンやプロファイリングスクリプトなど、これらのエンドポイントを呼び出すクライアントを更新してください。 メトリクスポートは依然としてプレーンHTTPを使用しているため、信頼できるネットワーク上、またはTLSプロキシの背後で公開してください。この設定は、<code translate="no">/management/config/alter</code> を通じて変更することはできません。</p>
+<h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">クラスタ診断の認証<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>メトリクスポート上の一部のエンドポイント、<code translate="no">GetMetrics</code> gRPC 操作、および RESTful クォータエンドポイントは、クラスタ全体に関するデータ（ノードのアドレスやハードウェア、セグメント、タスク、および各データベース内のすべてのコレクションのサイズと行数）を報告します。</p>
+<table>
+<thead>
+<tr><th>エンドポイントまたは操作</th><th>返される内容</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">GetMetrics</code> （gRPC）、<code translate="no">system_info</code> メトリクスを含む</td><td>メトリクスフレームワークを通じて報告されるクラスタおよびノード情報</td></tr>
+<tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful; サーバーは内部の<code translate="no">GetQuotaMetrics</code> RPC によってこれをサポートしています)</td><td>クラスタのクォータおよびレート制限メトリクス</td></tr>
+<tr><td>Webコンソールの診断機能は、メトリクスポート上の<code translate="no">/api/v1</code> 配下で以下のURLを経由します：<code translate="no">/api/v1/_cluster/info</code> 、<code translate="no">/api/v1/_qc/*</code> 、<code translate="no">/api/v1/_qn/*</code> 、<code translate="no">/api/v1/_dc/*</code> 、<code translate="no">/api/v1/_dn/*</code> 、<code translate="no">/api/v1/_index/list</code></td><td>QueryCoord、QueryNode、DataCoord、およびDataNodeのディストリビューション、ターゲット、レプリカ、リソースグループ、セグメント、タスク、インデックス</td></tr>
+</tbody>
+</table>
+<p><code translate="no">common.security.authorizationEnabled</code> が<code translate="no">true</code> に設定されている場合、上記のすべてに対してcluster-admin権限が必要です。呼び出し元は、以下のいずれかのユーザーで実行します：</p>
+<ul>
+<li><code translate="no">root</code> ユーザー。</li>
+<li>「<code translate="no">ManageOwnership</code> 」権限を持つ組み込みの「<code translate="no">ClusterAdmin</code> 」権限グループへの所属。</li>
+<li><code translate="no">ManageOwnership</code> がグローバルに付与された任意のロール。</li>
+</ul>
+<p>このチェックは、<code translate="no">adminAuthEnabled</code> が<code translate="no">false</code> である場合でも実行されます。管理ゲートがオフの場合、メトリクスポートは設定されたすべてのユーザーを認証します。有効なユーザー認証情報を含まないリクエストは、ポートの認証レイヤーでHTTP 401により拒否され、認証は通ったもののcluster-adminの権限を持たないリクエストは、このチェックによってHTTP 403で拒否されます。<code translate="no">adminAuthEnabled</code> が有効な場合、そもそも<code translate="no">root</code> のみが管理ゲートを通過し、そのようなリクエストはこのチェックを通過します。認証が無効な場合、何も変わりません。</p>
+<p>Webコンソールの診断機能はPrometheusによるスクレイピングとは別個に動作します。この設定にかかわらず、メトリクスポートへのヘルスプローブおよびメトリクスのスクレイピングは引き続き有効です。</p>
 <h2 id="Limitations" class="common-anchor-header">制限事項<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -296,7 +330,7 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ユーザー名は空にしてはならず、32 文字を超えてはなりません。ユーザー名は文字またはアンダースコアで始まり、文字、数字、アンダースコア (<code translate="no">_</code>)、および<code translate="no">proxy.nameValidation.allowedChars</code> で設定された追加の文字（デフォルトは<code translate="no">$</code> ）のみを含める必要があります。</p>
+    </button></h3><p>ユーザー名は空にしてはならず、32 文字を超えてはなりません。ユーザー名は文字またはアンダースコアで始まり、文字、数字、アンダースコア (<code translate="no">_</code>)、および<code translate="no">proxy.nameValidation.allowedChars</code> で設定された追加の文字（デフォルトは<code translate="no">$</code> ）のみを含む必要があります。</p>
 <h3 id="Password-requirements" class="common-anchor-header">パスワードの要件<button data-href="#Password-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

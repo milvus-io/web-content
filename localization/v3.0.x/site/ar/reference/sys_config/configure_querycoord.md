@@ -2,9 +2,9 @@
 id: configure_querycoord.md
 related_key: configure
 group: system_configuration.md
-summary: تعرف على كيفية تهيئة الاستعلام عن الاستعلامات لـ Milvus.
+summary: تعرف على كيفية تهيئة queryCoord لاستخدامه مع Milvus.
 ---
-<h1 id="queryCoord-related-Configurations" class="common-anchor-header">التكوينات المتعلقة بالاستعلام<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="queryCoord-related-Configurations" class="common-anchor-header">الإعدادات المتعلقة بـ queryCoord<button data-href="#queryCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>تكوين متعلق بالاستعلامCoord، يُستخدم لإدارة الطوبولوجيا وموازنة التحميل لعقد الاستعلام، والتسليم من المقاطع المتنامية إلى المقاطع المغلقة.</p>
+    </button></h1><p>الإعدادات ذات الصلة بـ queryCoord، والتي تُستخدم لإدارة الطوبولوجيا وموازنة الحمل لعقد الاستعلام، والتحويل من المقاطع المتنامية إلى المقاطع المختومة.</p>
 <h2 id="queryCoordautoHandoff" class="common-anchor-header"><code translate="no">queryCoord.autoHandoff</code><button data-href="#queryCoordautoHandoff" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   <tbody>
     <tr>
       <td>
-        <li>تبديل القيمة للتحكم في ما إذا كان سيتم استبدال المقطع المتنامي تلقائياً بالمقطع المختوم المفهرس المقابل عندما يصل المقطع المتنامي إلى حد الختم.</li>      
-        <li>إذا تم تعيين هذه المعلمة خطأ، يبحث ميلفوس ببساطة في المقاطع المتنامية بالقوة الغاشمة.</li>      </td>
-      <td>صواب</td>
+        <li>قيمة التبديل للتحكم في ما إذا كان سيتم استبدال المقطع المتنامي تلقائيًا بالمقطع المختوم المفهرس المقابل عندما يصل المقطع المتنامي إلى عتبة الإغلاق.</li>      
+        <li>إذا تم تعيين هذه المعلمة على «false»، فإن Milvus يكتفي بالبحث في الشرائح المتنامية باستخدام طريقة القوة الغاشمة.</li>      </td>
+      <td>صحيح</td>
     </tr>
   </tbody>
 </table>
@@ -75,8 +75,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        تبديل القيمة للتحكم في ما إذا كان سيتم موازنة استخدام الذاكرة تلقائياً بين عقد الاستعلام عن طريق توزيع عمليات تحميل المقطع وتحريره بالتساوي.      </td>
-      <td>صواب</td>
+      <td>        قيمة التبديل للتحكم في ما إذا كان سيتم موازنة استخدام الذاكرة تلقائيًا بين عقد الاستعلام عن طريق توزيع عمليات تحميل الشرائح وتحريرها بالتساوي.      </td>
+      <td>صحيح</td>
     </tr>
   </tbody>
 </table>
@@ -105,7 +105,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   <tbody>
     <tr>
       <td>        تمكين قناة التوازن التلقائي      </td>
-      <td>صواب</td>
+      <td>صحيح</td>
     </tr>
   </tbody>
 </table>
@@ -133,8 +133,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الموازن التلقائي المستخدم للشرائح على عقد الاستعلامات      </td>
-      <td>الموازن المستند إلى النقاط</td>
+      <td>        يُستخدم المُوازن التلقائي للمقاطع الموجودة على عقد الاستعلام      </td>
+      <td>موازن درجة مستوى القناة</td>
     </tr>
   </tbody>
 </table>
@@ -162,7 +162,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الوزن المستخدم عند موازنة المقاطع بين عُقد الاستعلامات      </td>
+      <td>        الوزن المستخدم عند موازنة الشرائح بين عقد الاستعلام      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -191,7 +191,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        أقل قيمة للمدى غير المتوازن بين العقد من وإلى عند إجراء الموازنة      </td>
+      <td>        أقل قيمة للنطاق غير المتوازن بين العقدتين "from" و"to" عند إجراء الموازنة      </td>
       <td>0.05</td>
     </tr>
   </tbody>
@@ -220,7 +220,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        أكبر قيمة للمدى غير المتوازن بين العقد من وإلى العقد بعد إجراء التوازن      </td>
+      <td>        أكبر قيمة لعدم التوازن بين العقدتين "from" و"to" بعد إجراء عملية الموازنة      </td>
       <td>1.3</td>
     </tr>
   </tbody>
@@ -278,7 +278,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الفترة الزمنية التي يوازن عندها تنسيق الاستعلام استخدام الذاكرة بين عقد الاستعلام.      </td>
+      <td>        الفاصل الزمني الذي تقوم فيه "coord" بتوزيع استخدام الذاكرة بين عقد الاستعلام.      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -307,7 +307,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأدنى لفرق استخدام الذاكرة (بالنسبة المئوية) بين أي عقدتي استعلام لتشغيل موازنة المقطع المختوم.      </td>
+      <td>        الحد الأدنى لفارق استخدام الذاكرة (بالنسبة المئوية) بين أي عقدتي استعلام لتشغيل موازنة المقاطع المختومة.      </td>
       <td>30</td>
     </tr>
   </tbody>
@@ -336,7 +336,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        وزن عدد الصفوف المستخدم عند موازنة المقاطع بين عقد الاستعلامات      </td>
+      <td>        وزن عدد الصفوف المستخدم عند موازنة المقاطع بين عقد الاستعلام      </td>
       <td>0.4</td>
     </tr>
   </tbody>
@@ -365,7 +365,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        وزن عدد المقاطع المستخدم عند موازنة المقاطع بين عقد الاستعلام      </td>
+      <td>        وزن عدد المقاطع المستخدم عند موازنة المقاطع بين عقد الاستعلام (queryNodes)      </td>
       <td>0.4</td>
     </tr>
   </tbody>
@@ -394,7 +394,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        وزن عدد المقاطع المستخدم عند موازنة المقاطع بين عقد الاستعلام      </td>
+      <td>        وزن عدد المقاطع المستخدم عند موازنة المقاطع بين عقد الاستعلام (queryNodes)      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -424,8 +424,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   <tbody>
     <tr>
       <td>
-        <li>وزن عدد القنوات المستخدم عند موازنة القنوات بين عقد الاستعلام, </li>      
-        <li>        تقلل القيمة الأعلى من احتمال تعيين قنوات من نفس المجموعة إلى نفس عقدة الاستعلام. اضبط على 1 لتعطيل هذه الميزة.</li>      </td>
+        <li>وزن عدد القنوات المستخدم عند موازنة القنوات بين عقد الاستعلام،</li>      
+        <li>        تقلل القيمة الأعلى من احتمالية تخصيص قنوات من نفس المجموعة لنفس عقدة الاستعلام. اضبط القيمة على 1 لتعطيل هذه الميزة.</li>      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -454,7 +454,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        عدد المقاطع المستندة إلى خطة المولدات المستندة إلى عدد المقاطع كحد أقصى للخطوات      </td>
+      <td>        الخطوات القصوى لمولد الخطة القائم على عدد المقاطع      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -483,7 +483,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لخطوات مولد الخطة المستند إلى عدد المقاطع      </td>
+      <td>        الخطوات القصوى لمولد الخطة القائم على عدد المقاطع      </td>
       <td>50</td>
     </tr>
   </tbody>
@@ -512,7 +512,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لخطوات مولد الخطة المستند إلى عدد المقاطع      </td>
+      <td>        الخطوات القصوى لمولد الخطة القائم على عدد المقاطع      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -541,7 +541,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        وزن الذاكرة لعدد صفوف المقطع المتزايد      </td>
+      <td>        وزن الذاكرة لعدد صفوف المقاطع المتزايدة      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -570,7 +570,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        عامل الذاكرة الزائدة للمفوض      </td>
+      <td>        معامل الذاكرة الزائدة للمفوض      </td>
       <td>0.1</td>
     </tr>
   </tbody>
@@ -599,8 +599,37 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        عتبة تكلفة التوازن، إذا كان فرق تكلفة المجموعة بعد تنفيذ خطة التوازن أقل من هذه القيمة، فلن يتم تنفيذ الخطة      </td>
+      <td>        عتبة تكلفة التوازن، إذا كان الفرق في تكلفة المجموعة بعد تنفيذ خطة التوازن أقل من هذه القيمة، فلن يتم تنفيذ الخطة      </td>
       <td>0.001</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoBalanceInterval" class="common-anchor-header"><code translate="no">queryCoord.autoBalanceInterval</code><button data-href="#queryCoordautoBalanceInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoBalanceInterval">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        الفاصل الزمني لتشغيل التوازن التلقائي      </td>
+      <td>3000</td>
     </tr>
   </tbody>
 </table>
@@ -628,8 +657,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        1 دقيقة      </td>
-      <td>60000</td>
+      <td>        دقيقتان      </td>
+      <td>120000</td>
     </tr>
   </tbody>
 </table>
@@ -657,8 +686,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        2 دقيقة      </td>
-      <td>120000</td>
+      <td>        5 دقائق      </td>
+      <td>300000</td>
     </tr>
   </tbody>
 </table>
@@ -686,7 +715,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        10 ثوانٍ، تتوفر فقط عُقد الاستعلام التي جلبت نبضات القلب خلال المدة      </td>
+      <td>        10 ثوانٍ، لا تتوفر سوى العقد التي استلمت إشارات النبض خلال هذه المدة      </td>
       <td>10000</td>
     </tr>
   </tbody>
@@ -715,7 +744,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        مهلة الطلب لتوزيع بيانات الاستعلامات التي تجلب نبضات القلب من عقد الاستعلام، بالمللي ثانية      </td>
+      <td>        مهلة انتظار الطلب لـ querycoord لجلب توزيع البيانات من queryNodes، بالمللي ثانية      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -744,8 +773,37 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        قيمة التأخر لتحذير تقرير الاستعلام عن الكواريكورد عندما تكون آخر نبضة حرارة قديمة جداً، بالمللي ثانية      </td>
+      <td>        قيمة التأخير التي يستند إليها "querycoord" لإصدار تحذير عندما يكون آخر نبض قديم جدًا، بالمللي ثانية      </td>
       <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordenableDataDistributionDelta" class="common-anchor-header"><code translate="no">queryCoord.enableDataDistributionDelta</code><button data-href="#queryCoordenableDataDistributionDelta" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.enableDataDistributionDelta">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        ما إذا كان querycoord يطلب تقارير توزيع البيانات التفاضلية من querynodes أم لا      </td>
+      <td>صحيح</td>
     </tr>
   </tbody>
 </table>
@@ -773,7 +831,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        3 ثوانٍ، الفاصل الزمني عند محاولة تنسيق الاستعلام التحقق من صحة عقدة الاستعلام      </td>
+      <td>        3 ثوانٍ، وهي الفترة الزمنية التي يحاول فيها "coord" التحقق من حالة "node"      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -802,7 +860,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        100 مللي ثانية، المهلة الزمنية للتحقق من صحة rpc لعقدة الاستعلام      </td>
+      <td>        100 مللي ثانية، مهلة انتهاء صلاحية استدعاء RPC لفحص حالة عقدة الاستعلام      </td>
       <td>2000</td>
     </tr>
   </tbody>
@@ -831,7 +889,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        5000 مللي ثانية، مهلة وسيط الاستعلام rpc إلى عقدة الاستعلام      </td>
+      <td>        5000 مللي ثانية، مهلة RPC لوسيط الاستعلام      </td>
       <td>5000</td>
     </tr>
   </tbody>
@@ -860,7 +918,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        إذا وصلت أزمنة استرداد المجموعة إلى الحد الأقصى أثناء حالة التحميل، فقم بتحريرها      </td>
+      <td>        إذا وصلت أوقات استعادة المجموعة إلى الحد الأقصى أثناء حالة التحميل، فقم بتحريرها      </td>
       <td>3</td>
     </tr>
   </tbody>
@@ -889,7 +947,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        رقم مهمة مرسل المراقب الموازي      </td>
+      <td>        رقم مهمة الموزع المراقب المتوازي      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -918,7 +976,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الفاصل الزمني لتكوين الرصيد التلقائي للتحقق من التوازن التلقائي      </td>
+      <td>        الفاصل الزمني لفحص تكوين التوازن التلقائي      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -947,7 +1005,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الفاصل الزمني (بالثواني) لجلسة التحقق من مجموعة الاستعلامات      </td>
+      <td>        الفاصل الزمني (بالثواني) لفحص جلسة مجموعة عقد الاستعلام      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -976,7 +1034,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        ثانية. فرض إيقاف العقدة بدون توقف رشيق      </td>
+      <td>        ثانية. إجبار العقدة على التوقف دون إيقاف تدريجي      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -1005,8 +1063,37 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        ما إذا كان تمكين إيقاف التوازن      </td>
-      <td>صواب</td>
+      <td>        ما إذا كان سيتم تمكين إيقاف التوازن أم لا      </td>
+      <td>صحيح</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordstoppingBalanceAssignPolicy" class="common-anchor-header"><code translate="no">queryCoord.stoppingBalanceAssignPolicy</code><button data-href="#queryCoordstoppingBalanceAssignPolicy" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.stoppingBalanceAssignPolicy">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        تعيين سياسة لتوزيع التوازن، الخيارات: RoundRobin، RowCount، ScoreBased      </td>
+      <td>ScoreBased</td>
     </tr>
   </tbody>
 </table>
@@ -1034,8 +1121,8 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        أدنى رقم عقدة لتمكين الوضع الحصري للقناة      </td>
-      <td>4</td>
+      <td>        الحد الأدنى لعدد استعلامات RW لكل قناة المطلوب لتمكين الوضع الحصري للقناة      </td>
+      <td>3</td>
     </tr>
   </tbody>
 </table>
@@ -1068,35 +1155,6 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
     </tr>
   </tbody>
 </table>
-<h2 id="queryCoordcheckExecutedFlagInterval" class="common-anchor-header"><code translate="no">queryCoord.checkExecutedFlagInterval</code><button data-href="#queryCoordcheckExecutedFlagInterval" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="queryCoord.checkExecutedFlagInterval">
-  <thead>
-    <tr>
-      <th class="width80">الوصف</th>
-      <th class="width20">القيمة الافتراضية</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        الفاصل الزمني لعلامة التحقق المنفذة لإجبار سحب الهاء      </td>
-      <td>100</td>
-    </tr>
-  </tbody>
-</table>
 <h2 id="queryCoordupdateCollectionLoadStatusInterval" class="common-anchor-header"><code translate="no">queryCoord.updateCollectionLoadStatusInterval</code><button data-href="#queryCoordupdateCollectionLoadStatusInterval" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1121,8 +1179,214 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        5 أمتار، الحد الأقصى للفاصل الزمني لتحديث حالة المجموعة المحملة للتحقق من الصحة      </td>
+      <td>        5 دقائق، الحد الأقصى لفترة تحديث حالة تحميل المجموعة للتحقق من سلامتها      </td>
       <td>5</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordchannelTaskCapFraction" class="common-anchor-header"><code translate="no">queryCoord.channelTaskCapFraction</code><button data-href="#queryCoordchannelTaskCapFraction" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.channelTaskCapFraction">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        نسبة السعة الإجمالية لتنفيذ المهام المخصصة لمهام القناة لكل عقدة (0.0-1.0)      </td>
+      <td>0.3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionPenaltyDuration" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionPenaltyDuration</code><button data-href="#queryCoordresourceExhaustionPenaltyDuration" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionPenaltyDuration">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>المدة (بالثواني) التي تظل فيها عقدة الاستعلام محددة على أنها مستنفدة الموارد بعد بلوغ حدود الموارد.</li>      
+        <li>خلال هذه الفترة، لن تتلقى العقدة مهام جديدة لتحميل الموارد.</li>      
+        <li>اضبط القيمة على 0 لتعطيل فترة العقوبة.</li>      </td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordresourceExhaustionCleanupInterval" class="common-anchor-header"><code translate="no">queryCoord.resourceExhaustionCleanupInterval</code><button data-href="#queryCoordresourceExhaustionCleanupInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.resourceExhaustionCleanupInterval">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        الفاصل الزمني (بالثواني) لتنظيف علامات استنفاد الموارد منتهية الصلاحية على عقد الاستعلام.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleprecheckEnabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.precheckEnabled</code><button data-href="#queryCoordautoscaleprecheckEnabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.precheckEnabled">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        ما إذا كان QueryCoord يقوم بإجراء فحص مسبق لموارد التحميل قبل تنفيذ تغييرات تكوين التحميل ونشر عدادات الطلب بعد نجاح عمليات البث. عند تمكين الإخلاء المتدرج، يتم إجراء تقدير الطلب فقط؛ ويتم تخطي فحوصات السعة.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscaleenabled" class="common-anchor-header"><code translate="no">queryCoord.autoscale.enabled</code><button data-href="#queryCoordautoscaleenabled" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.enabled">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        ما إذا كان بإمكان الفحص المسبق لموارد التحميل في QueryCoord استخدام الحدود العليا للتحجيم التلقائي لقبول طلب التحميل عندما تكون سعة QueryNode الحالية غير كافية. لا يسري هذا إلا عندما تكون قيمة precheckEnabled هي true ويكون الإخلاء المتدرج معطلاً.      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxMemoryLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxMemoryLimit</code><button data-href="#queryCoordautoscalemaxMemoryLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxMemoryLimit">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        السعة القصوى للذاكرة الإجمالية لـ QueryNode بعد التوسع التلقائي، الوحدة: GiB (1 GiB = 1024^3 بايت). 0 تعني أن التوسع التلقائي لا يمكنه إضافة سعة ذاكرة.      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="queryCoordautoscalemaxDiskLimit" class="common-anchor-header"><code translate="no">queryCoord.autoscale.maxDiskLimit</code><button data-href="#queryCoordautoscalemaxDiskLimit" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="queryCoord.autoscale.maxDiskLimit">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        الحد الأقصى لمجموع LOCAL_STORAGE_SIZE لـ Worker QueryNode بعد التوسع التلقائي، الوحدة: GiB (1 GiB = 1024^3 بايت). 0 تعني أن التوسع التلقائي لا يمكنه إضافة سعة القرص.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -1150,7 +1414,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        المدة الزمنية لمقطع استبعاد خط الأنابيب النظيف المستخدم لتصفية البيانات غير الصالحة، بالثواني      </td>
+      <td>        مدة عملية تنظيف خط الأنابيب باستثناء الجزء المستخدم لتصفية البيانات غير الصالحة، بالثواني      </td>
       <td>60</td>
     </tr>
   </tbody>
@@ -1179,7 +1443,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        عنوان TCP/IP الخاص بالاستعلام. إذا لم يتم تحديده، استخدم أول عنوان غير قابل للإرسال      </td>
+      <td>        عنوان TCP/IP لـ queryCoord. إذا لم يتم تحديده، فاستخدم أول عنوان قابل للبث الأحادي      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1208,7 +1472,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        منفذ TCP الخاص بالاستعلام      </td>
+      <td>        منفذ TCP لـ queryCoord      </td>
       <td>19531</td>
     </tr>
   </tbody>
@@ -1237,7 +1501,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب RPC الذي يمكن أن يرسله الاستعلام، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC الذي يمكن لـ queryCoord إرساله، الوحدة: بايت      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -1266,7 +1530,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب طلب استدعاء طلب تنفيذ أمر الشراء الذي يمكن أن يتلقاه الاستعلام، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن لـ queryCoord استلامه، الوحدة: بايت      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1295,7 +1559,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب RPC الذي يمكن للعملاء في الاستعلام عن طلب الشراء عن طريق النقر فوق النقر أن يرسلوه، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن للعملاء على queryCoord إرساله، الوحدة: بايت      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -1324,7 +1588,7 @@ summary: تعرف على كيفية تهيئة الاستعلام عن الاس�
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم كل طلب طلب استدعاء أوامر الشراء (RPC) الذي يمكن للعملاء على الاستعلام، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC الذي يمكن للعملاء على queryCoord استلامه، الوحدة: بايت      </td>
       <td>536870912</td>
     </tr>
   </tbody>

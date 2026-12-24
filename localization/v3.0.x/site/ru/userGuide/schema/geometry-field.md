@@ -1,6 +1,6 @@
 ---
 id: geometry-field.md
-title: Поле «Геометрия»Compatible with Milvus 2.6.4+
+title: Область геометрииCompatible with Milvus 2.6.4+
 summary: >-
   При разработке приложений, таких как геоинформационные системы (ГИС),
   инструменты для создания карт или геолокационные сервисы, часто возникает
@@ -9,7 +9,7 @@ summary: >-
   запроса гибких геометрических данных.
 beta: Milvus 2.6.4+
 ---
-<h1 id="Geometry-Field" class="common-anchor-header">Поле «Геометрия»<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.4+</span><button data-href="#Geometry-Field" class="anchor-icon" translate="no">
+<h1 id="Geometry-Field" class="common-anchor-header">Область геометрии<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.4+</span><button data-href="#Geometry-Field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -820,7 +820,7 @@ curl --request POST \
 <p>Где:</p>
 <ul>
 <li><p><code translate="no">operator</code> — один из поддерживаемых геометрических операторов (например, <code translate="no">ST_CONTAINS</code>, <code translate="no">ST_INTERSECTS</code>). Имена операторов должны быть написаны либо заглавными, либо строчными буквами. Список поддерживаемых операторов см. в разделе <a href="/docs/ru/geometry-operators.md#Supported-geometry-operators">«Поддерживаемые геометрические операторы</a>».</p></li>
-<li><p><code translate="no">geo_field</code> — это имя вашего поля <code translate="no">GEOMETRY</code>.</p></li>
+<li><p><code translate="no">geo_field</code> — это имя вашего поля « <code translate="no">GEOMETRY</code> ».</p></li>
 <li><p><code translate="no">'{wkt}'</code> — это представление геометрии в формате WKT, по которой выполняется запрос.</p></li>
 <li><p><code translate="no">distance</code> — пороговое значение, специально предназначенное для <code translate="no">ST_DWITHIN</code>.</p></li>
 </ul>
@@ -1350,7 +1350,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Нет, геометрические данные нельзя вставлять в динамическое поле. Перед вставкой геометрических данных убедитесь, что поле <code translate="no">GEOMETRY</code> явно определено в схеме вашей коллекции.</p>
+    </button></h3><p>Нет, геометрические данные нельзя вставлять в динамическое поле. Перед вставкой геометрических данных убедитесь, что поле « <code translate="no">GEOMETRY</code> » явно определено в схеме вашей коллекции.</p>
 <h3 id="Does-the-GEOMETRY-field-support-the-mmap-feature" class="common-anchor-header">Поддерживает ли поле GEOMETRY функцию mmap?<button data-href="#Does-the-GEOMETRY-field-support-the-mmap-feature" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1366,7 +1366,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Да, поле « <code translate="no">GEOMETRY</code> » поддерживает функцию mmap. Дополнительную информацию см. в разделе <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">«Использование mmap</a>».</p>
+    </button></h3><p>Да, поле « <code translate="no">GEOMETRY</code> » поддерживает функцию mmap. Дополнительную информацию см. в разделе <a href="/docs/ru/mmap.md">«Использование mmap</a>».</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">Можно ли определить поле GEOMETRY как допускающее нулевые значения или установить для него значение по умолчанию?<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1382,4 +1382,4 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Да, поле GEOMETRY поддерживает атрибут « <code translate="no">nullable</code> » и значение по умолчанию в формате WKT. Дополнительные сведения см. в разделе <a href="/docs/ru/nullable-and-default.md">«Nullable &amp; Default</a>».</p>
+    </button></h3><p>Да, поле GEOMETRY поддерживает атрибут ` <code translate="no">nullable</code> ` и значение по умолчанию в формате WKT. Дополнительные сведения см. в разделе <a href="/docs/ru/nullable-and-default.md">«Nullable &amp; Default</a>».</p>

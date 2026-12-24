@@ -283,7 +283,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>Si es necesario eliminar los datos de una colección tras un periodo específico, se recomienda configurar su tiempo de vida (TTL) en segundos. Una vez que el TTL vence, Milvus elimina todas las entidades de la colección. </p><p>La eliminación es asíncrona, lo que significa que se pueden seguir realizando búsquedas y consultas antes de que se complete la eliminación.</p><p>Para obtener más información, consulta <a href="/docs/es/set-collection-ttl.md">«Establecer el TTL</a> de <a href="/docs/es/set-collection-ttl.md">una colección</a>».</p></td>
+     <td><p>Si es necesario eliminar los datos de una colección tras un periodo específico, se recomienda configurar su tiempo de vida (TTL) en segundos. Una vez que el TTL vence, Milvus elimina todas las entidades de la colección. </p><p>La eliminación es asíncrona, lo que significa que aún es posible realizar búsquedas y consultas antes de que se complete la eliminación.</p><p>Para obtener más información, consulta <a href="/docs/es/set-collection-ttl.md">«Establecer el TTL</a> de <a href="/docs/es/set-collection-ttl.md">una colección</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
@@ -311,7 +311,15 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
-     <td><p>Modifica el nivel de consistencia de la colección. El nuevo nivel se aplica a las búsquedas y consultas posteriores en esta colección que no especifiquen un nivel de consistencia propio; la configuración por solicitud sigue teniendo prioridad. El valor debe ser uno de los siguientes: <strong>«Strong»</strong>, <strong>«Session»</strong>, <strong>«Bounded»</strong> (por defecto) o <strong>«Eventually</strong>». Cambiar esta propiedad no requiere liberar la colección. Para obtener más información, consulte <a href="/docs/es/tune_consistency.md">«Nivel</a> de <a href="/docs/es/tune_consistency.md">consistencia</a>».</p></td>
+     <td><p>Modifica el nivel de consistencia de la colección. El nuevo nivel se aplica a las búsquedas y consultas posteriores realizadas en esta colección que no especifiquen un nivel de consistencia propio; la configuración por solicitud sigue teniendo prioridad. El valor debe ser uno de los siguientes: <strong>«Strong»</strong>, <strong>«Session»</strong>, <strong>«Bounded»</strong> (por defecto) o <strong>«Eventually</strong>». Cambiar esta propiedad no requiere liberar la colección. Para obtener más información, consulte <a href="/docs/es/tune_consistency.md">«Nivel</a> de <a href="/docs/es/tune_consistency.md">consistencia</a>».</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>El número de réplicas de la colección. Milvus utiliza este valor como recuento predeterminado de réplicas al cargar la colección, y modificarlo en una colección ya cargada reajusta el tamaño de las réplicas in situ, sin necesidad de liberar ni volver a cargar la colección. Para obtener más detalles, consulta <a href="/docs/es/resource_group.md">«Gestionar grupos de recursos</a>».</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>Los grupos de recursos que alojan las réplicas de la colección, formateados como una cadena separada por comas sin espacios (por ejemplo, <strong>rg1,rg2</strong>). Milvus carga las réplicas en estos grupos de recursos, y modificar esta propiedad en una colección cargada redistribuye las réplicas entre los grupos de recursos especificados sin necesidad de liberarlas. Para obtener más información, consulta <a href="/docs/es/resource_group.md">«Gestionar grupos de recursos</a>».</p></td>
    </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Ejemplo 1: Establecer el TTL a nivel de colección<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
@@ -418,7 +426,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Ejemplo 2: Configurar el TTL a nivel de entidad<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
+<h3 id="Example-2-Set-entity-level-TTL" class="common-anchor-header">Ejemplo 2: Establecer el TTL a nivel de entidad<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Example-2-Set-entity-level-TTL" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -433,7 +441,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>El siguiente fragmento de código designa un campo existente de « <code translate="no">TIMESTAMPTZ</code> » (<code translate="no">expire_at</code>) como el campo de TTL para el TTL a nivel de entidad. La colección debe contener ya un campo de « <code translate="no">TIMESTAMPTZ</code> » con ese nombre, y no debe estar configurado « <code translate="no">collection.ttl.seconds</code> », ya que los dos modos de TTL son mutuamente excluyentes.</p>
+    </button></h3><p>El siguiente fragmento de código designa un campo existente de « <code translate="no">TIMESTAMPTZ</code> » (<code translate="no">expire_at</code>) como el campo de TTL para el TTL a nivel de entidad. La colección debe contener ya un campo « <code translate="no">TIMESTAMPTZ</code> » con ese nombre, y no debe estar configurado « <code translate="no">collection.ttl.seconds</code> », ya que los dos modos de TTL son mutuamente excluyentes.</p>
 <p>Para conocer el flujo de trabajo completo del TTL a nivel de entidad (configuración del esquema, inserción, consulta, actualización y eliminación), consulta <a href="/docs/es/set-collection-ttl.md">«Establecer el TTL a nivel de entidad</a>».</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -727,7 +735,7 @@ curl --request POST \
     }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Example-5-Enable-dynamic-field" class="common-anchor-header">Ejemplo 5: Habilitar el campo dinámico<button data-href="#Example-5-Enable-dynamic-field" class="anchor-icon" translate="no">
+<h3 id="Example-5-Enable-dynamic-field" class="common-anchor-header">Ejemplo 5: Activar el campo dinámico<button data-href="#Example-5-Enable-dynamic-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -946,7 +954,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Puedes establecer una zona horaria predeterminada para tu colección mediante la propiedad ` <code translate="no">timezone</code> `. Esto determina cómo se interpretan y muestran los datos relacionados con la hora en todas las operaciones de la colección, incluidas la inserción de datos, las consultas y la presentación de resultados.</p>
+    </button></h3><p>Puedes establecer una zona horaria predeterminada para tu colección mediante la propiedad <code translate="no">timezone</code>. Esto determina cómo se interpretan y muestran los datos relacionados con la hora en todas las operaciones de la colección, incluidas la inserción de datos, las consultas y la presentación de resultados.</p>
 <p>El valor de <code translate="no">timezone</code> debe ser un <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">identificador de zona horaria</a> válido <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">de la IANA</a>, como <code translate="no">Asia/Shanghai</code>, <code translate="no">America/Chicago</code> o <code translate="no">UTC</code>. El uso de un valor no válido o no estándar provocará un error al modificar la propiedad de la colección.</p>
 <p>El siguiente ejemplo muestra cómo configurar la zona horaria de la colección en <strong>Asia/Shanghai</strong>:</p>
 <div class="multipleCode">
@@ -1048,7 +1056,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>El siguiente fragmento de código cambia el nivel de consistencia de una colección existente a <strong>«Eventually</strong>». El nuevo nivel se aplica a las búsquedas y consultas posteriores en esta colección que no establezcan explícitamente un nivel de consistencia; la configuración por solicitud sigue teniendo prioridad. Para obtener más detalles, consulta <a href="/docs/es/tune_consistency.md">Nivel de consistencia</a>.</p>
+    </button></h3><p>El siguiente fragmento de código cambia el nivel de consistencia de una colección existente a <strong>«Eventually</strong>». El nuevo nivel se aplica a las búsquedas y consultas posteriores en esta colección que no establezcan explícitamente un nivel de consistencia; la configuración por solicitud sigue teniendo prioridad. Para obtener más detalles, consulta <a href="/docs/es/tune_consistency.md">«Nivel de consistencia</a>».</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

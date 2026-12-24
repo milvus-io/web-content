@@ -18,7 +18,7 @@ summary: デコンパウンダーフィルターを使用して、インライ�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><code translate="no">decompounder</code> フィルターは、指定された辞書に基づいて複合語を個々の構成要素に分割し、複合語の一部を検索しやすくします。このフィルターは、ドイツ語など、複合語が頻繁に使用される言語で特に役立ちます。</p>
+    </button></h1><p><code translate="no">decompounder</code> フィルターは、指定された辞書に基づいて複合語を個々の構成要素に分割し、複合語の各部分を検索しやすくします。このフィルターは、ドイツ語など、複合語が頻繁に使用される言語で特に役立ちます。</p>
 <p>構成要素辞書は、<code translate="no">word_list</code> パラメータを介してインラインで指定するか、<code translate="no">word_list_file</code> パラメータを介して<a href="/docs/ja/manage-file-resources.md">登録済みのファイルリソース</a>から読み込むことができます。</p>
 <h2 id="Configuration" class="common-anchor-header">設定<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -35,7 +35,7 @@ summary: デコンパウンダーフィルターを使用して、インライ�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">decompounder</code> フィルターは、<code translate="no">word_list</code> パラメータを介してインラインで、あるいは<code translate="no">word_list_file</code> パラメータを介して登録済みのファイルリソースから、構成要素辞書を受け入れます。</p>
+    </button></h2><p><code translate="no">decompounder</code> フィルタは、<code translate="no">word_list</code> パラメータを介してインラインで、または<code translate="no">word_list_file</code> パラメータを介して登録済みのファイルリソースから、構成要素辞書を受け入れます。</p>
 <h3 id="Inline-word-list" class="common-anchor-header">インライン単語リスト<button data-href="#Inline-word-list" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -163,7 +163,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
 </table>
 <p><code translate="no">decompounder</code> フィルターは、トークナイザーによって生成された用語に対して動作するため、トークナイザーと組み合わせて使用する必要があります。Milvusで利用可能なトークナイザーの一覧については、「<a href="/docs/ja/standard-tokenizer.md">標準トークナイザー</a>」および関連ページを参照してください。</p>
-<p><code translate="no">analyzer_params</code> を定義した後、コレクションスキーマを定義する際に、それらを<code translate="no">VARCHAR</code> フィールドに適用できます。これにより、Milvusはそのフィールド内のテキストを指定されたアナライザーを使用して処理し、効率的なトークン化とフィルタリングを行うことができます。詳細については、<a href="/docs/ja/analyzer-overview.md#Example-use">「使用例」</a>を参照してください。</p>
+<p><code translate="no">analyzer_params</code> を定義した後、コレクションスキーマを定義する際に、<code translate="no">VARCHAR</code> フィールドに適用できます。これにより、Milvusはそのフィールド内のテキストを指定されたアナライザーを使用して処理し、効率的なトークン化とフィルタリングを行うことができます。詳細については、<a href="/docs/ja/analyzer-overview.md#Example-use">「使用例」</a>を参照してください。</p>
 <h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">ファイルリソースから単語の構成要素を読み込む<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -179,8 +179,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>大規模なコンポーネント辞書（特に言語全体の単語リスト）については、コンポーネントをファイルに保存し、そのファイルをリモートファイルリソースとして登録した後、<code translate="no">word_list_file</code> パラメータを介してフィルタから参照します。<code translate="no">word_list_file</code> は単独で使用することも、インラインの<code translate="no">word_list</code> と併用することもできます。両方が設定されている場合、フィルタは2つのソースを1つのコンポーネントリストに統合します。</p>
-<p>ファイルは、<strong>1行に1つのコンポーネントワードが</strong>記述されたプレーンなUTF-8テキストです。例：</p>
+    </button></h3><p>大規模なコンポーネント辞書（特に言語全体の単語リスト）については、コンポーネントをファイルに保存し、そのファイルをリモートファイルリソースとして登録してから、フィルター内で<code translate="no">word_list_file</code> パラメーターを介して参照します。`<code translate="no">word_list_file</code> `は単独で使用することも、インラインの`<code translate="no">word_list</code>`と併用することもできます。両方が設定されている場合、フィルターは2つのソースを1つのコンポーネントリストに統合します。</p>
+<p>ファイルはプレーンなUTF-8テキストで、<strong>1行につき1つのコンポーネントワード</strong>が含まれます。例：</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -196,10 +196,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">word_list_file</code> を使用して、フィルター内で登録済みのリソースを参照します:</p>
+<p>登録パスは、設定済みの<code translate="no">rootPath</code> のデフォルトサブディレクトリ<code translate="no">file_resource</code> 配下にある完全なオブジェクトキーでなければならず、ファイルサイズは64 MiBの登録上限（<code translate="no">common.fileResource.maxFileSize</code> ）を超えてはなりません。プレフィックス規則の詳細および代替形式の<code translate="no">&quot;type&quot;: &quot;local&quot;</code> については、<a href="/docs/ja/manage-file-resources.md">「ファイルリソースの管理</a>」を参照してください。</p>
+<p>フィルター内で、<code translate="no">word_list_file</code> を使用して登録済みリソースを参照します：</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -212,7 +213,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">word_list_file</code> パラメータは、以下のフィールドを持つオブジェクトを受け付けます:</p>
+<p><code translate="no">word_list_file</code> パラメータは、以下のフィールドを持つオブジェクトを受け付けます：</p>
 <table>
    <tr>
      <th><p><strong>フィールド</strong></p></th>
@@ -220,7 +221,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>リソースタイプ。<code translate="no">add_file_resource</code> 経由で登録されたファイルの場合は、<code translate="no">"remote"</code> を使用します。セルフホスト型デプロイメントで使用される<code translate="no">"local"</code> バリエーションについては、「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」を参照してください。</p></td>
+     <td><p>リソースの種類。<code translate="no">add_file_resource</code> 経由で登録されたファイルには<code translate="no">"remote"</code> を使用します。セルフホスト型展開で使用される<code translate="no">"local"</code> のバリエーションについては、<a href="/docs/ja/manage-file-resources.md">「ファイルリソースの管理</a>」を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -228,7 +229,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>登録済みリソースのオブジェクトストアパスにおけるファイル名部分（たとえば、リソースが<code translate="no">path="file/decompounder.txt"</code> で登録された場合は<code translate="no">"decompounder.txt"</code> となります）。</p></td>
+     <td><p>登録済みリソースのオブジェクトストアパスにおけるファイル名部分（たとえば、リソースが<code translate="no">path="file/file_resource/decompounder.txt"</code> で登録された場合は<code translate="no">"decompounder.txt"</code> となります）。</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">例<button data-href="#Examples" class="anchor-icon" translate="no">
@@ -246,7 +247,7 @@ client.add_file_resource(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>アナライザー設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
+    </button></h2><p>アナライザーの設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
 <h3 id="Analyzer-configuration" class="common-anchor-header">アナライザーの設定<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

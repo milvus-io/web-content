@@ -67,7 +67,7 @@ title: Autenticación del acceso de los usuarios
 <button class="copy-code-btn"></button></code></pre>
 </div>
 <div class="filter-operator">
-<p>Para habilitar la autenticación, establezca ` <code translate="no">spec.config.common.security.authorizationEnabled</code> ` en ` <code translate="no">true</code> ` en el CRD de ` <code translate="no">Milvus</code> `. Para obtener más información sobre el CRD de Milvus, consulte <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar Milvus con Milvus Operator</a>».</p>
+<p>Para habilitar la autenticación, establece « <code translate="no">spec.config.common.security.authorizationEnabled</code> » en « <code translate="no">true</code> » en el CRD de « <code translate="no">Milvus</code> ». Para obtener más información sobre el CRD de Milvus, consulta <a href="https://milvus.io/docs/configure_operator.md?tab=component">«Configurar Milvus con Milvus Operator</a>».</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1beta1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -197,8 +197,8 @@ client.update_password(
 )
 <button class="copy-code-btn"></button></code></pre>
 <p>Para obtener más información sobre cómo actualizar las contraseñas de los usuarios, consulta <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Authentication/update_password.md">update_password()</a>.</p>
-<p>Si olvidas tu contraseña anterior, Milvus ofrece una opción de configuración que te permite designar a determinados usuarios como superusuarios. De este modo, no es necesario introducir la contraseña anterior al restablecerla.</p>
-<p>Por defecto, el campo « <code translate="no">common.security.superUsers</code> » del archivo de configuración de Milvus está vacío, lo que significa que todos los usuarios deben introducir la contraseña antigua al restablecerla. Sin embargo, puede designar a usuarios específicos como superusuarios que no necesiten introducir la contraseña antigua. En el fragmento de código siguiente, <code translate="no">root</code> y <code translate="no">foo</code> se designan como superusuarios.</p>
+<p>Si olvidas tu contraseña anterior, Milvus ofrece un parámetro de configuración que te permite designar a determinados usuarios como superusuarios. De este modo, no es necesario introducir la contraseña anterior al restablecerla.</p>
+<p>Por defecto, el campo « <code translate="no">common.security.superUsers</code> » del archivo de configuración de Milvus está vacío, lo que significa que todos los usuarios deben introducir la contraseña anterior al restablecerla. Sin embargo, puede designar a usuarios específicos como superusuarios que no necesiten introducir la contraseña anterior. En el fragmento de código siguiente, <code translate="no">root</code> y <code translate="no">foo</code> se designan como superusuarios.</p>
 <p>Debes añadir el siguiente elemento de configuración en el archivo de configuración de Milvus que rige el funcionamiento de tu instancia de Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
     <span class="hljs-attr">security:</span>
@@ -260,12 +260,46 @@ client.list_users()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>El puerto de métricas (por defecto, <code translate="no">9091</code>) da servicio a <code translate="no">/management/*</code>, <code translate="no">/log/level</code>, <code translate="no">/eventlog</code>, <code translate="no">/telemetry</code>, <code translate="no">/debug/pprof/*</code> y la consola web. La configuración <code translate="no">common.security.adminAuthEnabled</code> controla si estos puntos finales requieren una autenticación HTTP básica de tipo « <code translate="no">root</code> ». El valor por defecto es <code translate="no">false</code>. Para activarla, añade lo siguiente al archivo de configuración de Milvus:</p>
+    </button></h2><p>El puerto de métricas (por defecto, <code translate="no">9091</code>) da servicio a <code translate="no">/management/*</code>, <code translate="no">/log/level</code>, <code translate="no">/eventlog</code>, <code translate="no">/telemetry</code>, <code translate="no">/debug/pprof/*</code> y la consola web. La configuración <code translate="no">common.security.adminAuthEnabled</code> controla si estos puntos finales requieren una autenticación HTTP básica <code translate="no">root</code>. El valor por defecto es <code translate="no">false</code>. Para activarla, añade lo siguiente al archivo de configuración de Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">common:</span>
   <span class="hljs-attr">security:</span>
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Con esta configuración, las pruebas de estado y la recopilación de métricas permanecen abiertas. Las solicitudes que no incluyan ni el encabezado « <code translate="no">Origin</code> » ni los encabezados «Fetch Metadata» deben incluir el encabezado « <code translate="no">X-Milvus-Admin-Request: true</code> ». Actualiza los clientes que llaman a estos puntos de extremo, como los scripts de apagado progresivo y de perfilado, antes de activar la configuración. El puerto de métricas sigue utilizando HTTP sin cifrar, por lo que debe exponerse únicamente en una red de confianza o detrás de un proxy TLS. Esta configuración no se puede modificar a través de <code translate="no">/management/config/alter</code>.</p>
+<h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">Autorización de diagnóstico del clúster<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Algunos puntos finales del puerto de métricas, la operación gRPC « <code translate="no">GetMetrics</code> » y un punto final RESTful de cuotas proporcionan datos sobre todo el clúster: direcciones y hardware de los nodos, segmentos, tareas, así como el tamaño y el recuento de filas de cada colección en cada base de datos.</p>
+<table>
+<thead>
+<tr><th>Punto final u operación</th><th>Lo que devuelve</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">GetMetrics</code> (gRPC), incluida la métrica <code translate="no">system_info</code> </td><td>Información del clúster y de los nodos facilitada a través del marco de métricas</td></tr>
+<tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful; el servidor lo respalda con un RPC interno de « <code translate="no">GetQuotaMetrics</code> »)</td><td>Métricas de cuota y limitación de tasa del clúster</td></tr>
+<tr><td>Las rutas de diagnóstico de la consola web en el puerto de métricas, bajo <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>Distribuciones, destinos, réplicas, grupos de recursos, segmentos, tareas e índices de QueryCoord, QueryNode, DataCoord y DataNode</td></tr>
+</tbody>
+</table>
+<p>Cuando <code translate="no">common.security.authorizationEnabled</code> es <code translate="no">true</code>, todas las acciones anteriores requieren privilegios de administrador del clúster. El usuario que realiza la llamada debe hacerlo con cualquiera de las siguientes cuentas:</p>
+<ul>
+<li>El usuario « <code translate="no">root</code> ».</li>
+<li>Pertenencia al grupo de privilegios integrado « <code translate="no">ClusterAdmin</code> », que conlleva el privilegio « <code translate="no">ManageOwnership</code> ».</li>
+<li>Cualquier rol al que se le haya concedido « <code translate="no">ManageOwnership</code> » a nivel global.</li>
+</ul>
+<p>Esta comprobación se ejecuta incluso cuando <code translate="no">adminAuthEnabled</code> es <code translate="no">false</code>. Con la puerta de gestión desactivada, el puerto de métricas autentica a cualquier usuario configurado: una solicitud que no incluya credenciales de usuario válidas se rechaza con un código HTTP 401 en la capa de autenticación del puerto, y una solicitud que se autentique pero que no cuente con la concesión de cluster-admin se rechaza con un código HTTP 403 mediante esta comprobación. Con la opción « <code translate="no">adminAuthEnabled</code> » activada, solo <code translate="no">root</code> supera la puerta de gestión en primer lugar, y dichas solicitudes pasan entonces esta comprobación. Cuando la autorización está desactivada, no cambia nada.</p>
+<p>Los diagnósticos de la consola web son independientes de la recopilación de datos de Prometheus: las pruebas de estado y la recopilación de métricas del puerto de métricas permanecen activas independientemente de esta configuración.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitaciones<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -334,7 +368,7 @@ client.list_users()
 <ul>
 <li><a href="/docs/es/scaleout.md">Escalar un clúster de Milvus</a></li>
 </ul></li>
-<li>Si estás listo para implementar tu clúster en la nube:
+<li>Si está listo para implementar su clúster en la nube:
 <ul>
 <li>Aprende a <a href="/docs/es/eks.md">implementar Milvus en Amazon EKS con Terraform</a></li>
 <li>Aprende a <a href="/docs/es/gcp.md">implementar un clúster de Milvus en GCP con Kubernetes</a></li>

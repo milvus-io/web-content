@@ -27,7 +27,7 @@ beta: Milvus 2.6.4+
     </button></h1><p>Al desarrollar aplicaciones como los Sistemas de Información Geográfica (SIG), herramientas de cartografía o servicios basados en la ubicación, a menudo es necesario almacenar y consultar datos geométricos. El tipo de datos « <code translate="no">GEOMETRY</code> » de Milvus resuelve este reto al ofrecer una forma nativa de almacenar y consultar datos geométricos de manera flexible.</p>
 <p>Utiliza un campo GEOMETRY cuando necesites combinar la similitud vectorial con restricciones espaciales, por ejemplo:</p>
 <ul>
-<li><p>Servicio basado en la ubicación (LBS): «buscar puntos de interés similares <strong>dentro de</strong> esta manzana»</p></li>
+<li><p>Servicio basado en la ubicación (LBS): «encontrar puntos de interés similares <strong>dentro de</strong> esta manzana»</p></li>
 <li><p>Búsqueda multimodal: «recuperar fotos similares <strong>en un radio de 1 km</strong> de este punto»</p></li>
 <li><p>Mapas y logística: «activos <strong>dentro de</strong> una región» o «rutas <strong>que se cruzan con</strong> un trazado»</p></li>
 </ul>
@@ -49,7 +49,7 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un campo GEOMETRY es un tipo de datos definido por el esquema (<code translate="no">DataType.GEOMETRY</code>) en Milvus que almacena datos geométricos. Al trabajar con campos geométricos, interactúas con los datos utilizando el formato <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">Well-Known Text (WKT)</a>, una representación legible para los humanos que se utiliza tanto para insertar datos como para realizar consultas. Internamente, Milvus convierte el WKT a <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a> para un almacenamiento y procesamiento eficientes, pero no es necesario que manejes el WKB directamente.</p>
+    </button></h2><p>Un campo GEOMETRY es un tipo de datos definido por el esquema (<code translate="no">DataType.GEOMETRY</code>) en Milvus que almacena datos geométricos. Al trabajar con campos geométricos, interactúas con los datos utilizando el formato <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">Well-Known Text (WKT)</a>, una representación legible para el ser humano que se utiliza tanto para insertar datos como para realizar consultas. Internamente, Milvus convierte el WKT a <a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">Well-Known Binary (WKB)</a> para un almacenamiento y procesamiento eficientes, pero no es necesario que manejes el WKB directamente.</p>
 <p>El tipo de datos ` <code translate="no">GEOMETRY</code> ` admite los siguientes objetos geométricos:</p>
 <ul>
 <li><p><strong>POINT</strong>: <code translate="no">POINT (x y)</code>; por ejemplo, <code translate="no">POINT (13.403683 52.520711)</code>, donde <code translate="no">x</code> = longitud y <code translate="no">y</code> = latitud</p></li>
@@ -1366,7 +1366,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Sí, el campo « <code translate="no">GEOMETRY</code> » es compatible con mmap. Para obtener más información, consulta <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">«Usar mmap</a>».</p>
+    </button></h3><p>Sí, el campo « <code translate="no">GEOMETRY</code> » es compatible con mmap. Para obtener más información, consulta <a href="/docs/es/mmap.md">«Usar mmap</a>».</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">¿Puedo definir el campo GEOMETRY como nulo o establecer un valor por defecto?<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

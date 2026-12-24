@@ -22,7 +22,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Le pipeline di raccomandazione e di apprendimento del ranking spesso selezionano i candidati in base alla somiglianza vettoriale e poi li valutano con un modello tabulare di albero decisionale potenziato da gradiente, utilizzando caratteristiche aziendali scalari quali prezzo, percentuale di clic o popolarità. Grazie a Function Chain, Milvus valuta il modello XGBoost addestrato direttamente all’interno di QueryNode durante la ricerca, evitando una nuova interrogazione esterna e il ciclo di riclassificazione.</p>
+    </button></h1><p>Le pipeline di raccomandazione e di "learning-to-rank" spesso selezionano i candidati in base alla somiglianza vettoriale e poi li valutano con un modello tabulare di albero decisionale potenziato dal gradiente (gradient-boosted) su caratteristiche aziendali scalari quali prezzo, percentuale di clic o popolarità. Con Function Chain, Milvus valuta il modello XGBoost addestrato direttamente all’interno di QueryNode durante la ricerca, evitando una nuova interrogazione esterna e il ciclo completo di riorganizzazione dei risultati.</p>
 <p>Questa guida illustra come esportare un modello XGBoost in formato UBJ, registrarlo come <a href="/docs/it/manage-file-resources.md">risorsa file</a> e utilizzarlo per il riordino dei risultati di ricerca.</p>
 <h2 id="Limits" class="common-anchor-header">Limiti<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,13 +39,13 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prima di implementare un modello XGBoost per il riclassamento tramite Function Chain, verifica che il tuo modello e lo schema soddisfino i seguenti vincoli:</p>
+    </button></h2><p>Prima di implementare un modello XGBoost per il riclassificamento tramite Function Chain, verifica che il tuo modello e lo schema soddisfino i seguenti vincoli:</p>
 <ul>
 <li><strong>Formato del modello</strong>: solo Universal Binary JSON (<strong>UBJ</strong>, <code translate="no">.ubj</code>). I formati JSON e binari legacy di XGBoost non sono supportati.</li>
 <li><strong>Booster e alberi</strong>: supporta esclusivamente <code translate="no">gbtree</code> con <code translate="no">num_parallel_tree=1</code> e divisioni numeriche delle caratteristiche. Le divisioni categoriali, <code translate="no">gblinear</code> e <code translate="no">dart</code> vengono rifiutate.</li>
 <li><strong>Obiettivi supportati</strong>: supporta esclusivamente <code translate="no">reg:squarederror</code> e <code translate="no">binary:logistic</code>.</li>
 <li><strong>Campi delle caratteristiche</strong>: solo campi scalari numerici posizionali (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). Il numero e l’ordine degli argomenti devono corrispondere al modello addestrato. Gli argomenti letterali non sono supportati. I valori delle caratteristiche <code translate="no">NULL</code> vengono valutati come mancanti (<code translate="no">NaN</code>) e seguono la direzione di divisione predefinita addestrata per ciascun nodo.</li>
-<li><strong>Disponibilità della fase</strong>: <code translate="no">fn.xgboost(...)</code> viene eseguita su <code translate="no">L0_RERANK</code> (punteggio per segmento su QueryNode) e non è disponibile su <code translate="no">L2_RERANK</code> poiché Proxy non sincronizza le risorse dei file. Se non si ha familiarità con le fasi L0, L1 e L2, consultare <a href="/docs/it/function-chain-overview.md">Panoramica sulla catena di funzioni</a>.</li>
+<li><strong>Disponibilità dello stadio</strong>: <code translate="no">fn.xgboost(...)</code> viene eseguito su <code translate="no">L0_RERANK</code> (punteggio per segmento su QueryNode) e non è disponibile su <code translate="no">L2_RERANK</code> poiché Proxy non sincronizza le risorse dei file. Se non si ha familiarità con gli stadi L0, L1 e L2, consultare <a href="/docs/it/function-chain-overview.md">Panoramica sulla catena di funzioni</a>.</li>
 </ul>
 <h2 id="Prerequisites" class="common-anchor-header">Prerequisiti<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,7 +64,7 @@ beta: Milvus 3.0.0+
       </svg>
     </button></h2><p>Preparare la seguente configurazione per l’esportazione e la registrazione del file del modello:</p>
 <ul>
-<li>Archiviazione oggetti remota configurata per <a href="/docs/it/manage-file-resources.md">le risorse di file</a>, insieme al nome del bucket e al prefisso <code translate="no">rootPath</code> (ad esempio, <code translate="no">minio.bucketName</code> e <code translate="no">minio.rootPath</code>).</li>
+<li>Archiviazione oggetti remota configurata per <a href="/docs/it/manage-file-resources.md">le risorse file</a>, insieme al nome del bucket e al prefisso <code translate="no">rootPath</code> (ad esempio, <code translate="no">minio.bucketName</code> e <code translate="no">minio.rootPath</code>).</li>
 <li>Pacchetti Python per l’addestramento di un modello UBJ di esempio, il caricamento su S3/MinIO e la chiamata all’SDK client:</li>
 </ul>
 <pre><code translate="no" class="language-bash">python -m pip install -U pymilvus xgboost minio numpy
@@ -119,7 +119,7 @@ booster = xgb.train(
 
 <span class="highlighted-wrapper-line">booster.save_model(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">Carica e registra il modello come risorsa file<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
+<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">Caricare e registrare il modello come risorsa file<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -134,8 +134,8 @@ booster = xgb.train(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Carica <code translate="no">product_ranker.ubj</code> nel bucket dell’object store utilizzato da Milvus, quindi registra la chiave dell’oggetto con <code translate="no">add_file_resource()</code>.</p>
-<p>Sostituisci l'endpoint MinIO, le credenziali, il nome del bucket e il prefisso <code translate="no">remote_path</code> (<code translate="no">file/...</code>) in modo che corrispondano alla configurazione dell'object storage della tua distribuzione (vedi <a href="/docs/it/manage-file-resources.md">Gestire le risorse file</a> per le regole relative al prefisso della chiave dell'oggetto):</p>
+    </button></h2><p>Caricare <code translate="no">product_ranker.ubj</code> nel bucket dell’object store utilizzato da Milvus, quindi registrare la chiave dell’oggetto con <code translate="no">add_file_resource()</code>.</p>
+<p>Sostituisci l’endpoint MinIO, le credenziali, il nome del bucket e il prefisso <code translate="no">remote_path</code> in modo che corrispondano alla configurazione dell’object storage della tua distribuzione. La chiave dell’oggetto deve essere una chiave completa che inizi con la sottodirectory <code translate="no">file_resource</code> del tuo <code translate="no">rootPath</code> configurato — per una distribuzione con <code translate="no">rootPath: file</code>, ciò significa <code translate="no">file/file_resource/...</code> — e il file del modello non deve superare il limite di registrazione di 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Consultare <a href="/docs/it/manage-file-resources.md">Gestione delle risorse di file</a> per le regole complete relative al prefisso della chiave dell’oggetto:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -148,7 +148,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -164,7 +164,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> verifica in modo sincrono che l’oggetto esista all’indirizzo <code translate="no">remote_path</code> nel bucket configurato. QueryNodes carica in modo differito il modello UBJ in una cache in memoria alla prima richiesta di ricerca che fa riferimento a <code translate="no">product_xgb_ranker</code>.</p>
+<p><code translate="no">add_file_resource()</code> verifica in modo sincrono che l’oggetto esista all’indirizzo <code translate="no">remote_path</code> nel bucket configurato. I QueryNodes caricano in modo differito il modello UBJ in una cache in memoria alla prima richiesta di ricerca che fa riferimento a <code translate="no">product_xgb_ranker</code>.</p>
 <h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Eseguire il riclassificamento L0 con <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,8 +180,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Si consideri un catalogo di quattro prodotti in cui il prodotto <code translate="no">1</code> (<code translate="no">Budget cable</code>) corrisponde esattamente al vettore di query <code translate="no">[1.0, 0.0]</code> ma presenta un punteggio di " <code translate="no">price_score</code> " (<code translate="no">0.15</code>) e un punteggio di " <code translate="no">popularity</code> " (<code translate="no">0.20</code>) bassi, mentre i prodotti <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) e <code translate="no">4</code> (<code translate="no">Studio microphone</code>) hanno punteggi delle caratteristiche molto più elevati e il prodotto <code translate="no">3</code> (<code translate="no">Travel adapter</code>) si colloca nel mezzo.</p>
-<p>Creare la collezione, inserire i quattro prodotti e ricalcolare la classifica dei candidati selezionati all’indirizzo <code translate="no">L0_RERANK</code>:</p>
+    </button></h2><p>Si consideri un catalogo di quattro prodotti in cui il prodotto <code translate="no">1</code> (<code translate="no">Budget cable</code>) corrisponde esattamente al vettore di query <code translate="no">[1.0, 0.0]</code> ma presenta un punteggio di <code translate="no">price_score</code> (<code translate="no">0.15</code>) e un punteggio di <code translate="no">popularity</code> (<code translate="no">0.20</code>) bassi, mentre i prodotti <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) e <code translate="no">4</code> (<code translate="no">Studio microphone</code>) hanno punteggi delle caratteristiche molto più elevati e il prodotto <code translate="no">3</code> (<code translate="no">Travel adapter</code>) si colloca a metà.</p>
+<p>Creare la collezione, inserire i quattro prodotti e riclassificare i candidati selezionati all’indirizzo <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -277,7 +277,7 @@ results = client.search(
 <tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Restituisce il margine log-odds grezzo prima della sigmoide.</td><td style="text-align:left">Restituisce la previsione di regressione grezza.</td></tr>
 </tbody>
 </table>
-<p>Per esaminare i margini grezzi dell'albero anziché le probabilità sigmoidi, impostare ` <code translate="no">output=&quot;raw&quot;</code>`:</p>
+<p>Per esaminare i margini grezzi dell'albero anziché le probabilità sigmoidi, impostare <code translate="no">output=&quot;raw&quot;</code>:</p>
 <pre><code translate="no" class="language-python">xgb_raw_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_raw_margin&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
     fn.xgboost(
@@ -323,7 +323,7 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per implementare un modello UBJ riaddestrato senza riavviare i QueryNodes, caricare il nuovo oggetto <code translate="no">.ubj</code> su una nuova chiave oggetto e registrarlo con un nuovo nome <code translate="no">model_resource</code> (oppure rimuovere e aggiungere nuovamente il nome della risorsa). I QueryNodes eliminano automaticamente gli handle dei modelli obsoleti presenti nella cache quando le risorse dei file vengono sincronizzate.</p>
+    </button></h2><p>Per implementare un modello UBJ rieducato senza riavviare i QueryNodes, caricare il nuovo oggetto <code translate="no">.ubj</code> su una nuova chiave oggetto e registrarlo con un nuovo nome <code translate="no">model_resource</code> (oppure rimuovere e aggiungere nuovamente il nome della risorsa). I QueryNodes eliminano automaticamente gli handle dei modelli obsoleti presenti nella cache quando le risorse dei file si sincronizzano.</p>
 <p>Rimuovere una risorsa modello dopo che nessuna ricerca attiva la fa più riferimento:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>

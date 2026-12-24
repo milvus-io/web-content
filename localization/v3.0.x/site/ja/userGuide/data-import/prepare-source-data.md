@@ -47,7 +47,7 @@ summary: このページでは、コレクションへのデータの一括挿�
 <p>スキーマを設計する際には、さらに2つの点を考慮する必要があります：</p>
 <ul>
 <li><p><strong>AutoIDを有効にするかどうか</strong></p>
-<p><strong>idフィールドは</strong>コレクションのプライマリフィールドとして機能します。プライマリフィールドを自動的にインクリメントさせるには、スキーマで<strong>AutoIDを</strong>有効にします。この場合、ソースデータの各行から<strong>id</strong>フィールドを除外する必要があります。</p></li>
+<p><strong>idフィールドは</strong>コレクションの主キーとして機能します。主キーを自動的にインクリメントさせるには、スキーマで<strong>AutoIDを</strong>有効にします。この場合、ソースデータの各行から<strong>id</strong>フィールドを除外する必要があります。</p></li>
 <li><p><strong>動的フィールドを有効にするかどうか</strong></p>
 <p>スキーマで動的フィールドが有効になっている場合、ターゲットコレクションは、事前定義されたスキーマに含まれていないフィールドも格納できます。<strong>$meta</strong>フィールドは、動的フィールドとその値をキーと値のペアとして保持するための、JSONの予約済みフィールドです。上の図では、<strong>dynamic_field_1</strong>および<strong>dynamic_field_2</strong>というフィールドとその値が、<strong>$meta</strong>フィールド内にキーと値のペアとして保存されます。</p></li>
 </ul>
@@ -230,7 +230,7 @@ schema.verify()
 <tr><td>JSON、JSONL</td><td>フィールド値は、Struct要素ごとに1つずつ、サブフィールド名（<code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code> ）をキーとするオブジェクトのリストです。</td></tr>
 <tr><td>CSV</td><td>セルには、JSON 形式と同じ JSON テキストが格納されます。インポートジョブで設定された `<code translate="no">nullkey</code> ` または JSON の `<code translate="no">null</code> ` は、StructArray の値が null であることを示します。</td></tr>
 <tr><td>Parquet</td><td>StructArray フィールドごとに 1 列があり、型は<code translate="no">list&lt;struct&lt;...&gt;&gt;</code> です。サブフィールドごとに 1 つの struct 子要素があります。スカラーサブフィールドはスカラー子要素、ベクトルサブフィールドはその要素型のリスト（<code translate="no">list&lt;float32&gt;</code> など）、配列サブフィールド（Milvus 3.0.6 以降）は<code translate="no">list&lt;T&gt;</code> 子要素となります。</td></tr>
-<tr><td>NumPy</td><td>サポートされていません。NumPyファイルは、トップレベルフィールドごとに1つのファイルで構成され、StructArrayフィールドに対応する表現形式がありません。StructArrayフィールドを含むコレクションには、JSON、CSV、またはParquetファイルを使用してください。</td></tr>
+<tr><td>NumPy</td><td>サポートされていません。NumPyファイルは、トップレベルフィールドごとに1つのファイルで構成されており、StructArrayフィールドに対応する表現形式がありません。StructArrayフィールドを含むコレクションには、JSON、CSV、またはParquetファイルを使用してください。</td></tr>
 </tbody>
 </table>
 <p>サポートされているすべての形式における StructArray 値には、以下のルールが適用されます：</p>
@@ -238,11 +238,44 @@ schema.verify()
 <li><p>各 Struct 要素内では、<code translate="no">chunks[text]</code> のようなパスではなく、サブフィールド名を使用してください。<code translate="no">chunks[text]</code> という名前のフラットな列やキーは拒否されます。</p></li>
 <li><p><code translate="no">[null, {...}]</code> のような Struct 要素自体は null にできません。StructArray フィールドが null 許容である場合にのみ、StructArray 値全体が null になることができます。Milvus 3.0.6 以前では、すべての Struct 要素がすべてのサブフィールドを提供する必要があります。</p></li>
 <li><p>コレクションのサブフィールドではないキーやParquetの子要素（削除されたサブフィールドを含む）は無視されます。</p></li>
-<li><p>Milvus 3.0.6 以降、要素が null 許容であるサブフィールドのキーが欠落している場合、または `<code translate="no">null</code> ` 値が指定されている場合、その Struct 要素の null 値としてインポートされるため、サブフィールドが追加される前に書き込まれたファイルは、そのサブフィールドなしでインポートされます。 それ以外の場所にある `<code translate="no">null</code> ` は、インポートを失敗させます。配列サブフィールドの場合、<code translate="no">null</code> は null の内部配列となり、サブフィールドが許可している場合、内部配列内の `<code translate="no">null</code> ` は null の内部値となります。</p></li>
-<li><p>Milvus 3.0.6 以降、バックアップの復元などの binlog インポートやスナップショットソースからのインポートは、要素が null 許容のサブフィールドまたはスカラー配列サブフィールドを持つコレクションに対しては拒否されます。</p></li>
+<li><p>Milvus 3.0.6 以降、要素が null 許容であるサブフィールドのキーが欠落している場合、または `<code translate="no">null</code> ` 値が指定されている場合、その Struct 要素の null 値としてインポートされるため、サブフィールドが追加される前に書き込まれたファイルは、そのサブフィールドなしでインポートされます。 それ以外の場所での `<code translate="no">null</code> ` は、インポートを失敗させます。配列サブフィールドの場合、`<code translate="no">null</code> ` は null の内部配列となり、サブフィールドが許可している場合、内部配列内の `<code translate="no">null</code> ` は null の内部値となります。</p></li>
+<li><p>Milvus 3.0.8 以降、binlog インポート（バックアップからの復元）では、要素が null 可能なサブフィールド、スカラー配列サブフィールド、および追加または削除されたサブフィールドを持つコレクションが受け入れられるようになりました。<a href="#Backup-restore-sources">「バックアップ復元ソース」</a>を参照してください。</p></li>
 </ul>
-<p>pymilvus<a href="#Set-up-BulkWriter">BulkWriterは</a>、要素がNULL許容のサブフィールドやNULL許容のStructArray値を含め、サポートされているすべてのフォーマットにおいて、上記のStructArray形状をサポートしています。ライターの<code translate="no">add_row()</code> 呼び出しでは、同じ行形状を使用してください。</p>
-<p>スキーマ側の制限については、「<a href="/docs/ja/structarray-limits.md#Import-and-storage-limits">StructArrayの制限</a>」を参照してください。</p>
+<p>pymilvus<a href="#Set-up-BulkWriter">BulkWriterは</a>、要素がNULL可能なサブフィールドやNULL可能なStructArray値を含め、サポートされているすべてのフォーマットにおいて、上記のStructArray形状をサポートしています。ライターの<code translate="no">add_row()</code> 呼び出しでは、同じ行形状を使用してください。</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">バックアップおよび復元ソース<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Binlogインポートは、行ファイルを読み込むのではなく、保存されたセグメントからデータをコピーするため、上記のファイル形式とは異なるルールに従います。Milvus 3.0.8以降、Binlogインポートは、要素がNULL許容のサブフィールド、スカラー配列のサブフィールド、および追加または削除されたサブフィールドを持つコレクションを受け入れます。</p>
+<table>
+<thead>
+<tr><th>ソース</th><th>NULL 許容サブフィールドおよびスカラー配列サブフィールド</th><th>追加または削除されたサブフィールド</th><th>ソースデータ内の削除</th></tr>
+</thead>
+<tbody>
+<tr><td>Storage V1 セグメントのバイナリログ復元</td><td>バージョン 3.0.8 以降でサポートされています。V1 セグメントにはこれらのサブフィールドを格納できませんが、レガシーな V1 バックアップを、これらのサブフィールドを持つターゲットコレクションに復元することは可能です。</td><td>3.0.8 以降で、以下の条件下でサポートされています</td><td>バックアップとともに保存されたレコードの削除はリプレイされますが、最新の削除（バックアップされたデータファイルにまだマージされていないもの）はリプレイされないため、削除されたエンティティの一部が再び表示される場合があります</td></tr>
+<tr><td>Storage V2 セグメントのバイナリログ復元</td><td>3.0.8 以降でサポートされています。</td><td>3.0.8 以降、以下の条件下でサポートされています。</td><td>バックアップとともに保存された削除レコードはリプレイされますが、最新の削除（バックアップされたデータファイルにまだマージされていないもの）はリプレイされないため、削除されたエンティティの一部が再び表示される場合があります。</td></tr>
+</tbody>
+</table>
+<p>このようなコレクションを復元する際には、以下の条件が適用されます：</p>
+<ul>
+<li><p><strong>ソースのフィールド ID を使用してターゲットを再作成します。</strong>どちらのソースも、データと共に保存された物理フィールド ID によって列を識別し、フィールド名によって識別することはありません<strong>。</strong>バックアップツールは、コレクションを再作成する際に元のフィールド ID を保持します。そうでない場合は、同一の初期スキーマ上で同じ一連のスキーマ変更を再実行してください。</p></li>
+<li><p><strong>読み取り前に何がチェックされるかを把握しておく必要があります。</strong>バイナリログによる復元では、スキーマとターゲットの比較は行われません。Storage V1のバックアップでは、欠落列のチェックが事前に実行されますが、Storage V2のセグメントでは、事前チェックはベクトルフィールドのみを対象とし、必須のスカラー列が欠落している場合は読み取りエラーとして検出されます。</p></li>
+<li><p><strong>追加されたサブフィールドについては、NULL値で埋められることを想定してください。</strong>サブフィールドが追加される前に書き込まれたセグメントには<strong>、</strong>その列は格納されません<strong>。</strong>欠落しているサブフィールドが要素NULL許容型の場合、インポート処理では、格納されている兄弟サブフィールドの要素数に基づいて各Struct要素を再構築し、その数だけNULL値を埋めます。ネストされた配列サブフィールドの場合、その数だけNULLの内部配列が埋められます。 サブフィールドがすべてセグメントに存在しないヌル許容の StructArray フィールドは、ヌル値として復元されます。</p></li>
+<li><p><strong>インポートが拒否される条件を把握してください。</strong>以下の<strong>場合</strong>、インポートは失敗します：必須の列にソースデータが存在しない<strong>場合</strong>（Null不可であり、デフォルト値を持たず、かつ動的フィールドではないターゲットフィールド。関数の出力フィールドも含まれます。これは、復元中に関数が再実行されないためです）； NULL 許容でも要素 NULL 許容でもないベクトル列の場合；または、格納されたデータに、要素 NULL 許容ではないサブフィールドが欠落している StructArray フィールドの場合。サブフィールドが 1 つも格納されていない StructArray フィールドは、そのフィールドが NULL 許容でない場合、インポートが拒否されます。</p></li>
+<li><p><strong>削除処理を考慮してください。</strong>バックアップの復元では、バックアップに含まれる削除レコードは再適用されますが、バックアップされたデータファイルにまだマージされていなかった最新の削除レコードは再適用されないため、ソースで削除された行が復元後に再び表示される場合があります。この期間を短縮するには、バックアップを取る前にソースをコンパクト化してください。</p></li>
+</ul>
+<p>スキーマ側の制限については、「<a href="/docs/ja/structarray-limits.md#Import-and-storage-limits">StructArray の制限</a>」を参照してください。</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">BulkWriter の設定<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -258,10 +291,10 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriterは</strong>、生のデータセットをRESTful Import API経由でのインポートに適した形式に変換するために設計されたツールです。2種類のライターが用意されています：</p>
+    </button></h2><p><strong>BulkWriter は</strong>、生のデータセットを RESTful インポート API 経由でのインポートに適した形式に変換するために設計されたツールです。2 種類のライターが用意されています：</p>
 <ul>
-<li><strong>LocalBulkWriter</strong>：指定されたデータセットを読み取り、扱いやすい形式に変換します。</li>
-<li><strong>RemoteBulkWriter</strong>: LocalBulkWriter と同じ処理を行うほか、変換されたデータファイルを指定されたリモートオブジェクトストレージバケットに転送します。</li>
+<li><strong>LocalBulkWriter</strong>：指定されたデータセットを読み取り、使いやすい形式に変換します。</li>
+<li><strong>RemoteBulkWriter</strong>: LocalBulkWriter と同じ処理を行うほか、変換されたデータファイルを指定されたリモート オブジェクト ストレージ バケットに転送します。</li>
 </ul>
 <p><strong>RemoteBulkWriter</strong> <strong>は</strong>、変換されたデータファイルをターゲットのオブジェクトストレージバケットに転送するという点で、<strong>LocalBulkWriter</strong>とは異なります。</p>
 <h3 id="Set-up-LocalBulkWriter" class="common-anchor-header">LocalBulkWriterの設定<button data-href="#Set-up-LocalBulkWriter" class="anchor-icon" translate="no">
@@ -328,7 +361,7 @@ writer = LocalBulkWriter(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><strong>RemoteBulkWriterは</strong>、追加されたデータをローカルファイルに書き込む代わりに、リモートバケットに書き込みます。そのため、<strong>RemoteBulkWriter</strong>を作成する前に、<strong>ConnectParam</strong>オブジェクトを設定する必要があります。</p>
+    </button></h3><p><strong>RemoteBulkWriterは</strong>、追加されたデータをローカルファイルにコミットする代わりに、リモートバケットにコミットします。そのため、<strong>RemoteBulkWriter</strong>を作成する前に、<strong>ConnectParam</strong>オブジェクトを設定する必要があります。</p>
 <div class="multipleCode">
  <a href="#python">Python</a>
  <a href="#java"> Java</a>

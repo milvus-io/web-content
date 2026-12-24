@@ -442,7 +442,7 @@ chunks is not null
 <tr><td><code translate="no">BOOL</code></td><td>Scalar predicates such as <code translate="no">$[has_code] == true</code> or <code translate="no">!($[has_code] == true)</code>. Avoid bare boolean expressions such as <code translate="no">$[has_code]</code>.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td>Comparison, chained range, <code translate="no">in</code>, <code translate="no">not in</code>, arithmetic expressions with <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, <code translate="no">/</code>, or <code translate="no">%</code> followed by comparison, and logical combinations.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td>Comparison, chained range, <code translate="no">in</code>, <code translate="no">not in</code>, arithmetic expressions with <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, or <code translate="no">/</code> followed by comparison, and logical combinations. The <code translate="no">%</code> operator is not supported for floating-point subfields.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>String comparison, chained range, <code translate="no">in</code>, <code translate="no">not in</code>, <code translate="no">like</code>, <code translate="no">=~</code>, <code translate="no">!~</code>, and logical combinations.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>String comparison, chained range, <code translate="no">in</code>, <code translate="no">not in</code>, <code translate="no">like</code>, <code translate="no">=~</code>, <code translate="no">!~</code>, logical combinations, and text match functions (<code translate="no">TEXT_MATCH</code>, <code translate="no">PHRASE_MATCH</code>, <code translate="no">TEXT_MATCH_FUZZY</code>) in Milvus 3.0.8 and later when <code translate="no">enable_analyzer</code> and <code translate="no">enable_match</code> are enabled on the subfield.</td></tr>
 <tr><td>Scalar <code translate="no">ARRAY</code> subfields (Milvus 3.0.6 and later)</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code>, and <code translate="no">array_length</code> on <code translate="no">$[tags]</code>, plus <code translate="no">$[tags] is null</code> and <code translate="no">$[tags] is not null</code>. Comparison operators, <code translate="no">in</code>, and <code translate="no">like</code> on <code translate="no">$[tags]</code> are rejected.</td></tr>
 <tr><td>Any element-nullable subfield (Milvus 3.0.6 and later)</td><td><code translate="no">$[subfield] is null</code> and <code translate="no">$[subfield] is not null</code> test whether the value in the current Struct element is null. On a subfield that cannot hold null values, <code translate="no">is null</code> is always false.</td></tr>
 <tr><td>Vector subfields</td><td>Not supported as <code translate="no">$[...]</code> scalar predicate inputs, except <code translate="no">$[emb] is null</code> and <code translate="no">$[emb] is not null</code> on an element-nullable vector subfield in Milvus 3.0.6 and later. Use vector subfields through EmbeddingList search or element-level vector search instead.</td></tr>
@@ -503,6 +503,48 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">$[embedding]</code> refers to the vector in the current chunk. <code translate="no">MATCH_ANY</code> selects a product when at least one of its chunks has a NULL vector. The query returns product A.</p>
+<h2 id="Text-matching-on-VARCHAR-subfields" class="common-anchor-header">Text matching on VARCHAR subfields<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.8</span><button data-href="#Text-matching-on-VARCHAR-subfields" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In Milvus v3.0.8 and later, a scalar <code translate="no">VARCHAR</code> subfield configured with both <code translate="no">enable_analyzer=True</code> and <code translate="no">enable_match=True</code> supports <code translate="no">TEXT_MATCH</code>, <code translate="no">PHRASE_MATCH</code>, and <code translate="no">TEXT_MATCH_FUZZY</code> inside <code translate="no">element_filter</code> and all five <code translate="no">MATCH_*</code> quantifiers (<code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code>, and <code translate="no">MATCH_EXACT</code>).</p>
+<p>These functions accept the same analyzer configuration and parameters—such as <code translate="no">minimum_should_match</code>, phrase <code translate="no">slop</code>, and <code translate="no">max_edit_distance</code>, all of which must be integers—as top-level <code translate="no">VARCHAR</code> fields:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Keyword match with minimum_should_match</span>
+element_filter(chunks, TEXT_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, minimum_should_match=<span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># A review element must be English AND contain the exact phrase</span>
+MATCH_ANY(reviews, $[lang] == <span class="hljs-string">&quot;en&quot;</span> &amp;&amp; PHRASE_MATCH($[body], <span class="hljs-string">&quot;new york&quot;</span>))
+
+<span class="hljs-comment"># Phrase match with slop combined with another subfield predicate</span>
+MATCH_ANY(chunks, $[section] == <span class="hljs-string">&quot;index&quot;</span> &amp;&amp; PHRASE_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, <span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># Exact count of elements matching a phrase</span>
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], <span class="hljs-string">&quot;hybrid search&quot;</span>, <span class="hljs-number">1</span>), threshold=<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Fuzzy text match with max_edit_distance</span>
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], <span class="hljs-string">&quot;vectro&quot;</span>, max_edit_distance=<span class="hljs-number">1</span>))
+<button class="copy-code-btn"></button></code></pre>
+<p>Keep the following behavior and constraints in mind:</p>
+<ul>
+<li><p><strong>Same-element conditions</strong>: When an <code translate="no">element_filter</code> or <code translate="no">MATCH_*</code> predicate combines several subfield conditions with <code translate="no">&amp;&amp;</code>, all conditions must be satisfied by the same Struct element. <code translate="no">MATCH_ANY(reviews, $[lang] == &quot;en&quot; &amp;&amp; PHRASE_MATCH($[body], &quot;new york&quot;))</code> selects an entity only when one review element has <code translate="no">lang</code> set to <code translate="no">&quot;en&quot;</code> and its <code translate="no">body</code> contains the exact phrase <code translate="no">&quot;new york&quot;</code>. An English review with a different body plus a separate review whose body contains the phrase do not match the filter.</p></li>
+<li><p><strong>Per-element indexing and phrase isolation</strong>: Each Struct element is indexed as its own document in element-offset order. Phrase positions are isolated within individual elements, so a phrase cannot match across two separate elements at any slop value. For example, review bodies <code translate="no">&quot;new&quot;</code> and <code translate="no">&quot;york&quot;</code> stored in two separate elements never satisfy <code translate="no">PHRASE_MATCH($[body], &quot;new york&quot;)</code>.</p></li>
+<li><p><strong>Null and empty-array semantics</strong>: A null subfield value keeps its element position and validity, and follows the element-level null rules above: the predicate is unknown and the enclosing quantifier counts the element as a miss (see <a href="#Null-values-in-element-level-predicates--Milvus-306">Null values in element-level predicates</a>). An empty StructArray contributes zero elements, and <code translate="no">MATCH_ANY</code> returns <code translate="no">false</code> while <code translate="no">MATCH_ALL</code> returns <code translate="no">true</code> on it.</p></li>
+<li><p><strong>Added subfields</strong>: Text match also works on a scalar <code translate="no">VARCHAR</code> subfield added to an existing collection with the analyzer flags set. Struct elements that predate the subfield read as null values and never match a text predicate.</p></li>
+<li><p><strong>Analyzers</strong>: Configure a single analyzer with <code translate="no">analyzer_params</code>. <code translate="no">multi_analyzer_params</code> is not supported on StructArray <code translate="no">VARCHAR</code> subfields, and text highlighting (<code translate="no">LexicalHighlighter</code>) is not supported on them either.</p></li>
+<li><p><strong>Scope</strong>: Text match functions are supported only on scalar <code translate="no">VARCHAR</code> subfields of a StructArray inside <code translate="no">element_filter</code> or <code translate="no">MATCH_*</code>. They are not supported on top-level <code translate="no">Array&lt;VARCHAR&gt;</code> fields, nested array subfields, or <code translate="no">$[subfield]</code> expressions outside <code translate="no">element_filter</code> / <code translate="no">MATCH_*</code>.</p></li>
+<li><p><strong>Legacy collections</strong>: <code translate="no">VARCHAR</code> subfields created in Milvus versions prior to StructArray text-match support that had <code translate="no">enable_analyzer</code> or <code translate="no">enable_match</code> stored remain inactive after upgrade.</p></li>
+</ul>
 <h2 id="Unsupported-predicates" class="common-anchor-header">Unsupported predicates<button data-href="#Unsupported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -520,7 +562,6 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
       </svg>
     </button></h2><p>Element-level <code translate="no">$[...]</code> predicates do not support:</p>
 <ul>
-<li><p>Text match functions, such as <code translate="no">text_match(field, &quot;...&quot;)</code> or <code translate="no">phrase_match(field, &quot;...&quot;)</code>.</p></li>
 <li><p>JSON path syntax, <code translate="no">exists</code> on JSON paths, or JSON functions such as <code translate="no">json_contains</code>, <code translate="no">json_contains_all</code>, or <code translate="no">json_contains_any</code>.</p></li>
 <li><p>Array container functions such as <code translate="no">array_contains</code>, <code translate="no">array_contains_all</code>, <code translate="no">array_contains_any</code>, or <code translate="no">array_length</code> on <code translate="no">$[subfield]</code> of a scalar subfield. Use these functions on a subfield path such as <code translate="no">chunks[section]</code> in a row-level predicate instead. Starting in Milvus 3.0.6, they are supported on <code translate="no">$[tags]</code> for scalar <code translate="no">ARRAY</code> subfields.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> or <code translate="no">$[subfield] is not null</code> before Milvus 3.0.6.</p></li>

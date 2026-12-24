@@ -40,7 +40,7 @@ summary: 'Erfahren Sie, wie Sie Milvus-Metriken in Grafana visualisieren können
       </svg>
     </button></h2><ul>
 <li>Sie haben <a href="/docs/de/install_cluster-helm.md">einen Milvus-Cluster auf K8s installiert.</a></li>
-<li>Sie müssen <a href="/docs/de/monitor.md">Prometheus konfigurieren</a>, um Metriken zu überwachen und zu erfassen, bevor Sie Grafana zur Visualisierung der Metriken verwenden können. Wenn die Einrichtung erfolgreich war, können Sie auf Grafana unter <code translate="no">http://localhost:3000</code> zugreifen. Alternativ können Sie Grafana auch über die Standard- <code translate="no">user:password</code> -Adresse von Grafana unter <code translate="no">admin:admin</code> aufrufen.</li>
+<li>Sie müssen <a href="/docs/de/monitor.md">Prometheus konfigurieren</a>, um Metriken zu überwachen und zu erfassen, bevor Sie Grafana zur Visualisierung der Metriken verwenden können. Wenn die Einrichtung erfolgreich war, können Sie auf Grafana unter <code translate="no">http://localhost:3000</code> zugreifen. Alternativ können Sie Grafana auch über die Standard-Grafana- <code translate="no">user:password</code> <code translate="no">admin:admin</code> aufrufen.</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Metriken mit Grafana visualisieren<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: 'Erfahren Sie, wie Sie Milvus-Metriken in Grafana visualisieren können
         ></path>
       </svg>
     </button></h3><p>Laden Sie das Milvus-Dashboard aus der JSON-Datei herunter und importieren Sie es.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   
@@ -131,7 +131,7 @@ summary: 'Erfahren Sie, wie Sie Milvus-Metriken in Grafana visualisieren können
 <li>Passen Sie Ihre <a href="/docs/de/allocate.md">Ressourcenzuweisung</a> an</li>
 <li><a href="/docs/de/scaleout.md">einen Milvus-Cluster skalieren oder verkleinern</a></li>
 </ul></li>
-<li>Wenn Sie an einem Upgrade der Milvus-Version interessiert sind,
+<li>Wenn Sie daran interessiert sind, die Milvus-Version zu aktualisieren,
 <ul>
 <li>lesen Sie die <a href="/docs/de/upgrade_milvus_cluster-operator.md">Anleitung zum Upgrade eines Milvus-Clusters</a> sowie <a href="/docs/de/upgrade_milvus_standalone-operator.md">die Anleitung zum Upgrade von Milvus Standalone</a>.</li>
 </ul></li>

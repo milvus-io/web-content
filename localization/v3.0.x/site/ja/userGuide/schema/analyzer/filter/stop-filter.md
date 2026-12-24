@@ -175,8 +175,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>大規模なカスタムストップワードリスト（言語固有のリスト、ドメイン固有の語彙、または多くのコレクション間で共有したいリストなど）については、単語をファイルに保存し、そのファイルをリモートファイルリソースとして登録した後、<code translate="no">stop_words_file</code> パラメータを介してフィルタから参照します。<code translate="no">stop_words_file</code> は単独で使用することも、インラインの<code translate="no">stop_words</code> と併用することもできます。両方が設定されている場合、フィルターは2つのソースを1つのストップワードリストに統合します。</p>
-<p>ファイルは、<strong>1行に1つのストップワードが</strong>記述されたプレーンなUTF-8テキストです。例：</p>
+    </button></h3><p>大規模なカスタムストップワードリスト（言語固有のリスト、ドメイン固有の語彙、または多くのコレクションで共有したいリストなど）については、単語をファイルに保存し、そのファイルをリモートファイルリソースとして登録してから、<code translate="no">stop_words_file</code> パラメータを介してフィルタから参照します。<code translate="no">stop_words_file</code> は単独で使用することも、インラインの<code translate="no">stop_words</code> と併用することもできます。両方が設定されている場合、フィルターは2つのソースを1つのストップワードリストに統合します。</p>
+<p>ファイルは、<strong>1 行に 1 つのストップワードが</strong>記述されたプレーンな UTF‑8 テキストです。例：</p>
 <pre><code translate="no" class="language-plaintext">the
 of
 for
@@ -189,10 +189,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">stop_words_file</code> を使用して、フィルター内で登録済みのリソースを参照します:</p>
+<p>登録パスは、設定済みの<code translate="no">rootPath</code> のデフォルトサブディレクトリ<code translate="no">file_resource</code> 配下にある完全なオブジェクトキーでなければならず、ファイルサイズは64 MiBの登録上限（<code translate="no">common.fileResource.maxFileSize</code> ）を超えてはなりません。プレフィックス規則の詳細および代替形式の<code translate="no">&quot;type&quot;: &quot;local&quot;</code> については、<a href="/docs/ja/manage-file-resources.md">「ファイルリソースの管理</a>」を参照してください。</p>
+<p>フィルター内で、<code translate="no">stop_words_file</code> を使用して登録済みリソースを参照します：</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -205,7 +206,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">stop_words_file</code> パラメータは、以下のフィールドを持つオブジェクトを受け付けます:</p>
+<p><code translate="no">stop_words_file</code> パラメータは、以下のフィールドを持つオブジェクトを受け付けます：</p>
 <table>
    <tr>
      <th><p><strong>フィールド</strong></p></th>
@@ -213,7 +214,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>リソースタイプ。<code translate="no">add_file_resource</code> 経由で登録されたファイルの場合は、<code translate="no">"remote"</code> を使用します。セルフホスト型デプロイメントで使用される<code translate="no">"local"</code> バリエーションについては、「<a href="/docs/ja/manage-file-resources.md">ファイルリソースの管理</a>」を参照してください。</p></td>
+     <td><p>リソースの種類。<code translate="no">add_file_resource</code> 経由で登録されたファイルには<code translate="no">"remote"</code> を使用します。セルフホスト型デプロイメントで使用される<code translate="no">"local"</code> 形式については、<a href="/docs/ja/manage-file-resources.md">「ファイルリソースの管理</a>」を参照してください。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -221,7 +222,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>登録済みリソースのオブジェクトストアパスにおけるファイル名部分（たとえば、リソースが<code translate="no">path="file/stop_words.txt"</code> で登録された場合は<code translate="no">"stop_words.txt"</code> となります）。</p></td>
+     <td><p>登録済みリソースのオブジェクトストアパスにおけるファイル名部分（たとえば、リソースが<code translate="no">path="file/file_resource/stop_words.txt"</code> で登録された場合は<code translate="no">"stop_words.txt"</code> となります）。</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">例<button data-href="#Examples" class="anchor-icon" translate="no">
@@ -239,7 +240,7 @@ client.add_file_resource(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>アナライザー設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
+    </button></h2><p>アナライザーの設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
 <h3 id="Analyzer-configuration" class="common-anchor-header">アナライザーの設定<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

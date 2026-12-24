@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: Découvrez comment configurer le journal pour Milvus.
+summary: Découvrez comment configurer la journalisation pour Milvus.
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">Configurations relatives au journal<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">Configurations liées aux journaux<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -38,15 +38,15 @@ summary: Découvrez comment configurer le journal pour Milvus.
     </button></h2><table id="log.level">
   <thead>
     <tr>
-      <th class="width80">Description de l'option</th>
+      <th class="width80">Description</th>
       <th class="width20">Valeur par défaut</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <li>Niveau du journal Milvus. Options : debug, info, warn, error, panic et fatal. </li>      
-        <li>Il est recommandé d'utiliser le niveau debug dans les environnements de test et de développement, et le niveau info dans l'environnement de production.</li>      </td>
+        <li>Niveau de journalisation Milvus. Options : trace, debug, info, warn, error, panic et fatal.</li>      
+        <li>Il est recommandé d'utiliser le niveau « debug » dans les environnements de test et de développement, et le niveau « info » en environnement de production.</li>      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -76,10 +76,10 @@ summary: Découvrez comment configurer le journal pour Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Chemin racine des fichiers journaux.</li>      
-        <li>La valeur par défaut est vide, ce qui signifie que les fichiers journaux sont envoyés vers la sortie standard (stdout) et l'erreur standard (stderr).</li>      
+        <li>Chemin d'accès racine vers les fichiers journaux.</li>      
+        <li>La valeur par défaut est vide, ce qui indique que les fichiers journaux doivent être envoyés vers la sortie standard (stdout) et la sortie d'erreur standard (stderr).</li>      
         <li>Si ce paramètre est défini sur un chemin local valide, Milvus écrit et stocke les fichiers journaux dans ce chemin.</li>      
-        <li>Définissez ce paramètre comme le chemin que vous avez le droit d'écrire.</li>      </td>
+        <li>Définissez ce paramètre sur un chemin d'accès pour lequel vous disposez des droits d'écriture.</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -108,7 +108,7 @@ summary: Découvrez comment configurer le journal pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Taille maximale d'un fichier journal, unité : MO.      </td>
+      <td>        Taille maximale d’un fichier journal, unité : Mo.      </td>
       <td>300</td>
     </tr>
   </tbody>
@@ -131,13 +131,13 @@ summary: Découvrez comment configurer le journal pour Milvus.
     </button></h2><table id="log.file.maxAge">
   <thead>
     <tr>
-      <th class="width80">Description de la valeur par défaut</th>
+      <th class="width80">Description</th>
       <th class="width20">Valeur par défaut</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Durée maximale de conservation avant l'effacement automatique d'un fichier journal, unité : jour. La valeur minimale est de 1.  </td>
+      <td>        Durée maximale de conservation avant que le fichier journal ne soit automatiquement effacé, unité : jour. La valeur minimale est 1.      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -160,13 +160,13 @@ summary: Découvrez comment configurer le journal pour Milvus.
     </button></h2><table id="log.file.maxBackups">
   <thead>
     <tr>
-      <th class="width80">Description de la valeur par défaut</th>
+      <th class="width80">Description</th>
       <th class="width20">Valeur par défaut</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Nombre maximal de fichiers journaux à sauvegarder, unité : jour. La valeur minimale est de 1.  </td>
+      <td>        Nombre maximal de fichiers journaux à sauvegarder, unité : jour. La valeur minimale est 1.      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -189,13 +189,13 @@ summary: Découvrez comment configurer le journal pour Milvus.
     </button></h2><table id="log.format">
   <thead>
     <tr>
-      <th class="width80">Description de la valeur par défaut</th>
+      <th class="width80">Description</th>
       <th class="width20">Valeur par défaut</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Format du journal Milvus. Option : texte et JSON    </td>
+      <td>        Format des fichiers journaux Milvus. Options : texte et JSON      </td>
       <td>texte</td>
     </tr>
   </tbody>
@@ -224,8 +224,8 @@ summary: Découvrez comment configurer le journal pour Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Activation ou non de la sortie standard      </td>
-      <td>vrai</td>
+      <td>        Activation ou désactivation de la sortie standard (stdout)      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

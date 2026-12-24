@@ -158,12 +158,12 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>Format of the target source data. Use <code translate="no">parquet</code> for Parquet files or <code translate="no">iceberg-table</code> for an Iceberg table. For Iceberg, <code translate="no">external_source</code> must point to the table's metadata JSON file.</p></td>
+     <td><p>Format of the target source data. Use <code translate="no">parquet</code> for Parquet files, <code translate="no">lance-table</code> for a Lance dataset directory, <code translate="no">vortex</code> for Vortex files, or <code translate="no">iceberg-table</code> for an Iceberg table. For Iceberg, <code translate="no">external_source</code> must point to the table's metadata JSON file.</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>A valid snapshot ID from the Iceberg table's metadata. This parameter applies only when you set <code translate="no">format</code> to <code translate="no">iceberg-table</code>.</p></td>
+     <td><p>A valid snapshot ID from the source table's metadata. For Iceberg (<code translate="no">iceberg-table</code>), it pins the Iceberg snapshot to read. For Lance (<code translate="no">lance-table</code>), it pins a specific Lance dataset version, so refreshes keep reading that version even after the dataset is overwritten. Omit it to always read the latest version. This parameter applies only when you set <code translate="no">format</code> to <code translate="no">iceberg-table</code> or <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -186,6 +186,20 @@ schema := entity.NewSchema().
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>For supported storage providers and Iceberg restrictions, see <a href="/docs/storage-v3.md">Storage V3</a>.</p>
+<p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>For a Lance dataset directory on AWS S3, set <code translate="no">external_source</code> to the dataset directory URI and <code translate="no">format</code> to <code translate="no">lance-table</code>. To pin a fixed dataset version instead of always reading the latest one, add <code translate="no">snapshot_id</code> with the target Lance version number.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> accepts the version number as a JSON number or a numeric string, such as <code translate="no">&quot;1&quot;</code>. After refreshing the collection, confirm that the pinned version is being read by comparing the row count — for example, <code translate="no">count(*)</code> through a query or the collection’s <code translate="no">row_count</code> statistic — against the number of rows in that version of the dataset. A value that cannot be parsed as an integer, such as <code translate="no">&quot;v2&quot;</code>, is rejected: creating the collection or refreshing it fails with an invalid-spec error, rather than silently falling back to the latest version. Only omitting <code translate="no">snapshot_id</code> selects the latest version at refresh.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>You have the following options to set the authentication settings:</p>
@@ -454,10 +468,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>Interval at which Milvus retrieves temporary authentication credentials in seconds.</p></td>
+     <td><p>Requested lifetime (TTL) of the temporary credentials, in seconds.</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">Use a credential broker<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Instead of embedding static credentials in <code translate="no">external_spec</code>, you can have Milvus fetch time-limited storage credentials from a credential broker service. Set <code translate="no">extfs.credential_endpoint</code> to the broker’s HTTP(S) endpoint URL; the credentials it returns are used to access the external data, and the broker endpoint itself must be allow-listed by the cluster operator. Milvus re-validates the external source and spec on every refresh, so if the endpoint is later removed from <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>, subsequent refresh jobs fail with an <code translate="no">external source/spec failed revalidation</code> error.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>The required settings differ by storage provider:</p>
+<table>
+   <tr>
+      <th><p>Provider</p></th>
+      <th><p>Required settings alongside <code translate="no">credential_endpoint</code></p></th>
+      <th><p>Rejected settings</p></th>
+   </tr>
+   <tr>
+      <td><p>S3-compatible (<code translate="no">cloud_provider</code> of <code translate="no">aws</code>, <code translate="no">aliyun</code>, or <code translate="no">tencent</code>)</p></td>
+      <td><p><code translate="no">region</code>, plus <code translate="no">role_arn</code> (or <code translate="no">use_iam: "true"</code> to have the broker use its own IAM identity instead of assuming the role)</p></td>
+      <td><p><code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP (<code translate="no">cloud_provider</code> of <code translate="no">gcp</code>)</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> to use the broker's own identity, or <code translate="no">gcp_target_service_account</code> to impersonate a target service account</p></td>
+      <td><p><code translate="no">role_arn</code>, <code translate="no">access_key_id</code>, <code translate="no">access_key_value</code>, <code translate="no">external_id</code>, <code translate="no">session_name</code>, <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure (<code translate="no">cloud_provider</code> of <code translate="no">azure</code>, with an <code translate="no">azure://</code> source URI)</p></td>
+      <td><p><code translate="no">access_key_id</code> carrying the storage account name, plus <code translate="no">azure_client_id</code>, <code translate="no">azure_tenant_id</code>, and <code translate="no">region</code>; with <code translate="no">use_iam: "true"</code>, only the storage account name is required when the source URI names the Azure Storage authority (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). With the <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> form, <code translate="no">region</code> is still required so the authority can be resolved.</p></td>
+      <td><p><code translate="no">access_key_value</code>, <code translate="no">role_arn</code>, <code translate="no">gcp_target_service_account</code>, <code translate="no">anonymous</code>; broker IAM also rejects <code translate="no">external_id</code> and <code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>A credential broker is not a standalone credential mode: alongside <code translate="no">credential_endpoint</code>, the spec must carry the cloud identity settings for its provider — <code translate="no">role_arn</code> or <code translate="no">use_iam: &quot;true&quot;</code> for S3-compatible providers, <code translate="no">use_iam: &quot;true&quot;</code> or <code translate="no">gcp_target_service_account</code> for GCP, and the Azure settings above. Those identity settings remain mutually exclusive with one another and with static AK/SK and <code translate="no">anonymous=true</code>: an <code translate="no">external_spec</code> can use exactly one of them.</li>
+<li>The optional <code translate="no">load_frequency</code> setting is the requested lifetime (TTL) of the temporary credentials, in seconds. It must be an integer between 900 and 3600 for S3-compatible and GCP credential brokers and for Azure broker IAM; the Azure non-IAM broker mode does not enforce this range.</li>
+<li>The cluster operator must allow-list the broker endpoint in <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>. This configuration defaults to an empty list, which means all credential broker requests are denied. For details, refer to <a href="/docs/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a>.</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">Step 2: Add fields<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -587,6 +657,53 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <ul>
 <li>In addition to top-level fields, an external collection can include StructArray fields whose elements are read from a Struct or list-of-Structs column in the external data source. For details, see <a href="/docs/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">Use a StructArray field in an external collection</a>.</li>
 <li>The dynamic field is available only in external collections that use the <code translate="no">milvus-table</code> format, where the hidden <code translate="no">$meta</code> column is supplied by the source snapshot. Enabling the dynamic field in an external collection with any other format fails. For details, see <a href="/docs/enable-dynamic-field.md">Enable Dynamic Field</a>.</li>
+</ul>
+</div>
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">Map precomputed sparse vectors<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>An external collection can expose a sparse vector field whose values are precomputed in the source data. Declare the field as <code translate="no">SPARSE_FLOAT_VECTOR</code> and map it to the source column with <code translate="no">external_field</code> as you would for any other field:</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>The source column can store sparse vectors in any of the following representations, provided the source file format supports it:</p>
+<table>
+<thead>
+<tr><th>Representation</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow <code translate="no">map&lt;index, weight&gt;</code></td><td>An Arrow Map column with integer indices and floating-point weights.</td></tr>
+<tr><td>Arrow <code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>A Struct column with parallel index and weight lists. The child lists may be <code translate="no">list</code> or <code translate="no">large_list</code>.</td></tr>
+<tr><td>Binary</td><td>Raw bytes encoding consecutive <code translate="no">(uint32, float32)</code> index-weight pairs. A separate <code translate="no">dim</code> is not required.</td></tr>
+</tbody>
+</table>
+<p>Indices (<code translate="no">I</code>) may be typed <code translate="no">int32</code>, <code translate="no">uint32</code>, <code translate="no">int64</code>, or <code translate="no">uint64</code>, and weights (<code translate="no">V</code>) may be typed <code translate="no">float32</code> or <code translate="no">float64</code>.</p>
+<p>When the external data is read, rows are normalized to ascending indices without modifying the source files. The following source rows are rejected:</p>
+<ul>
+<li>Rows containing duplicate indices.</li>
+<li>Rows with an index outside the range <code translate="no">[0, UINT32_MAX)</code>.</li>
+<li>Rows with a negative or non-finite weight, or a weight that does not fit a float32.</li>
+<li>Binary rows that do not contain complete <code translate="no">(uint32, float32)</code> pairs.</li>
+</ul>
+<p>Null handling is permissive on whole rows but strict within them: nullable fields accept null rows, empty rows remain empty sparse vectors, and a non-null Struct whose two child lists are both null also represents an empty vector. However, a Struct with only one null child list, or null indices or weights inside a list, is rejected.</p>
+<div class="alert note">
+<ul>
+<li>Adding a sparse vector field to an already-created external collection follows the same schema-evolution rules as other fields: map it with <code translate="no">external_field</code> and refresh the collection. For the evolution limits, refer to <a href="/docs/alter-external-collection-schema.md">Alter External Collection Schema</a>.</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">Step 3: Create a collection<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">

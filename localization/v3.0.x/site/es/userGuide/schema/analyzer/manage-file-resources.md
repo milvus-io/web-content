@@ -1,11 +1,11 @@
 ---
 id: manage-file-resources.md
-title: Gestión de recursos de archivo
+title: Gestionar recursos de archivo
 summary: >-
-  Registre y gestione archivos de diccionario externos que los analizadores de
-  texto Milvus pueden cargar en tiempo de ejecución.
+  Registra y gestiona los archivos de diccionarios externos que los analizadores
+  de texto de Milvus pueden cargar en tiempo de ejecución.
 ---
-<h1 id="Manage-File-Resources" class="common-anchor-header">Gestión de recursos de archivo<button data-href="#Manage-File-Resources" class="anchor-icon" translate="no">
+<h1 id="Manage-File-Resources" class="common-anchor-header">Gestionar recursos de archivo<button data-href="#Manage-File-Resources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -20,10 +20,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Un <strong>recurso de archivo</strong> es una referencia registrada en el servidor a un archivo de diccionario externo que los analizadores de texto consumen en tiempo de ejecución. En Milvus 3.0, cuatro componentes analizadores pueden cargar sus diccionarios desde un recurso de archivo en lugar de desde una matriz en línea:</p>
+    </button></h1><p>Un <strong>recurso de archivo</strong> es una referencia registrada en el servidor a un archivo de diccionario externo que los analizadores de texto utilizan en tiempo de ejecución. En Milvus 3.0, cuatro componentes analizadores pueden cargar sus diccionarios desde un recurso de archivo en lugar de desde una matriz en línea:</p>
 <table>
    <tr>
-     <th><p><strong>Componente analizador</strong></p></th>
+     <th><p><strong>Componente de análisis</strong></p></th>
      <th><p><strong>Parámetro que acepta un recurso de archivo</strong></p></th>
    </tr>
    <tr>
@@ -31,7 +31,7 @@ summary: >-
      <td><p><code translate="no">extra_dict_file</code></p></td>
    </tr>
    <tr>
-     <td><p><a href="/docs/es/stop-filter.md">Filtro de parada</a></p></td>
+     <td><p><a href="/docs/es/stop-filter.md">Filtro de palabras vacías</a></p></td>
      <td><p><code translate="no">stop_words_file</code></p></td>
    </tr>
    <tr>
@@ -43,10 +43,10 @@ summary: >-
      <td><p><code translate="no">synonyms_file</code></p></td>
    </tr>
 </table>
-<p>Los recursos de archivo resuelven dos problemas prácticos de las matrices de diccionarios en línea:</p>
+<p>Los recursos de archivo resuelven dos problemas prácticos relacionados con las matrices de diccionarios en línea:</p>
 <ul>
-<li><p>Los diccionarios reales son grandes. Un vocabulario chino Jieba puede tener decenas de miles de líneas; las tablas de sinónimos suelen tener miles de reglas. Integrarlos en la configuración del analizador es poco práctico.</p></li>
-<li><p>El mismo diccionario suele compartirse en todas las colecciones. Registrarlo una vez y luego referenciarlo por su nombre mantiene los esquemas pequeños y hace que las actualizaciones del diccionario sean una sola operación.</p></li>
+<li><p>Los diccionarios reales son muy extensos. Un vocabulario chino de Jieba puede tener decenas de miles de líneas; las tablas de sinónimos suelen contener miles de reglas. Incorporarlas directamente en la configuración del analizador no es práctico.</p></li>
+<li><p>El mismo diccionario suele compartirse entre colecciones. Registrarlo una sola vez y luego hacer referencia a él por su nombre permite mantener los esquemas reducidos y convierte las actualizaciones del diccionario en una única operación.</p></li>
 </ul>
 <h2 id="File-resource-types" class="common-anchor-header">Tipos de recursos de archivo<button data-href="#File-resource-types" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -67,24 +67,68 @@ summary: >-
 <table>
    <tr>
      <th><p><strong>Tipo</strong></p></th>
-     <th><p><strong>Dónde vive el archivo</strong></p></th>
+     <th><p><strong>Ubicación del archivo</strong></p></th>
      <th><p><strong>Quién gestiona el archivo</strong></p></th>
-     <th><p><strong>Ajustar</strong></p></th>
+     <th><p><strong>Fit</strong></p></th>
    </tr>
    <tr>
      <td><p><strong>Remoto</strong></p></td>
-     <td><p>En el almacén de objetos (MinIO / S3 / GCS / Azure) que su cluster Milvus ya está configurado para usar</p></td>
+     <td><p>En el almacén de objetos (MinIO / S3 / GCS / Azure) que tu clúster de Milvus ya tiene configurado para utilizar</p></td>
      <td><p>Milvus, a través de las API de cliente <code translate="no">add_file_resource</code> / <code translate="no">remove_file_resource</code> / <code translate="no">list_file_resources</code> </p></td>
-     <td><p>Recomendado para la mayoría de los despliegues.</p></td>
+     <td><p>Recomendado para la mayoría de las implementaciones.</p></td>
    </tr>
    <tr>
      <td><p><strong>Local</strong></p></td>
-     <td><p>En la misma ruta absoluta en el sistema de archivos local de cada componente Milvus (DataNode, QueryNode, StreamingNode)</p></td>
-     <td><p>Usted - monte el archivo usted mismo, por ejemplo a través de un volumen Kubernetes</p></td>
-     <td><p>Escenarios de código abierto / autoalojados en los que prefiere gestionar los archivos de diccionario fuera de Milvus.</p></td>
+     <td><p>En la misma ruta absoluta del sistema de archivos local de cada componente de Milvus (DataNode, QueryNode, StreamingNode)</p></td>
+     <td><p>Tú mismo montas el archivo, por ejemplo, a través de un volumen de Kubernetes</p></td>
+     <td><p>Escenarios de código abierto o autohospedados en los que prefiera gestionar los archivos de diccionario fuera de Milvus.</p></td>
    </tr>
 </table>
-<p>El resto de esta página recorre ambos tipos, comenzando con el tipo remoto más común.</p>
+<p>El resto de esta página describe ambos tipos, comenzando por el tipo remoto, que es el más habitual.</p>
+<h2 id="Allowed-directories-and-size-limits" class="common-anchor-header">Directorios permitidos y límites de tamaño<button data-href="#Allowed-directories-and-size-limits" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Milvus 3.0.8 introduce límites de admisión que se aplican a los recursos <strong>de nueva creación</strong> y a los diccionarios de los analizadores:</p>
+<table>
+   <tr>
+     <th><p><strong>Lo que vas a colocar</strong></p></th>
+     <th><p><strong>Dónde debe ubicarse por defecto</strong></p></th>
+     <th><p><strong>Configurado por</strong></p></th>
+   </tr>
+   <tr>
+     <td><p>Recursos de archivos remotos (objetos registrados)</p></td>
+     <td><p>Claves de objeto que comienzan por <code translate="no">&lt;minio.rootPath&gt;/file_resource/</code> — p. ej. <code translate="no">file/file_resource/chinese_terms.txt</code></p></td>
+     <td><p><code translate="no">common.fileResource.allowedPath</code> (prefijo completo de la clave del objeto; si se deja vacío, se utiliza la raíz del almacenamiento más <code translate="no">file_resource</code>; se requiere reinicio)</p></td>
+   </tr>
+   <tr>
+     <td><p>Recursos de archivo en implementaciones en disco local</p></td>
+     <td><p>Rutas absolutas bajo <code translate="no">&lt;localStorage.path&gt;/file_resource</code> (por defecto, <code translate="no">/var/lib/milvus/data/file_resource</code>)</p></td>
+     <td><p><code translate="no">common.fileResource.allowedPath</code> (directorio absoluto; las rutas de solicitud locales pueden ser relativas a este)</p></td>
+   </tr>
+   <tr>
+     <td><p>Diccionarios del analizador local (<code translate="no">"type": "local"</code>)</p></td>
+     <td><p>Rutas en <code translate="no">&lt;localStorage.path&gt;/analyzer</code> (por defecto, <code translate="no">/var/lib/milvus/data/analyzer</code>)</p></td>
+     <td><p><code translate="no">function.analyzer.local_resource_path</code> (directorio absoluto; las rutas relativas a los diccionarios se añaden a este; requiere reinicio)</p></td>
+   </tr>
+</table>
+<p>Límites de tamaño, ambos por defecto en <strong>64 MiB</strong>:</p>
+<ul>
+<li>Recursos de archivos registrados: <code translate="no">common.fileResource.maxFileSize</code> (por defecto, <code translate="no">64m</code>). Milvus lee el objeto durante <code translate="no">add_file_resource</code> y rechaza los archivos de mayor tamaño.</li>
+<li>Diccionarios del analizador: <code translate="no">function.analyzer.max_dict_size</code> (por defecto, <code translate="no">67108864</code> bytes), que se aplican cuando un analizador nuevo o modificado carga su diccionario.</li>
+</ul>
+<p>Reglas de compatibilidad: <strong>los registros y los esquemas existentes no se vuelven a comprobar.</strong> Los recursos registrados antes de que existiera el límite siguen funcionando, y las rutas de los diccionarios resueltas en el momento de la creación del esquema se conservan, por lo que los esquemas creados anteriormente no se reorientan si más adelante se cambian los directorios base. Los cambios en <code translate="no">common.fileResource.allowedPath</code>, <code translate="no">function.analyzer.local_resource_path</code> y <code translate="no">function.analyzer.max_dict_size</code> requieren un reinicio.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Requisitos previos<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -101,8 +145,8 @@ summary: >-
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Para los recursos de archivos <strong>remotos</strong>, su implementación de Milvus debe estar configurada con un almacén de objetos. La mayoría de los despliegues ya lo están - compruebe la sección <code translate="no">minio:</code> de su <code translate="no">milvus.yaml</code> (o los valores equivalentes de la tabla Helm). Tenga en cuenta los valores <code translate="no">bucketName</code> y <code translate="no">rootPath</code>; los necesitará cuando registre los recursos de archivo.</p></li>
-<li><p>Para los recursos de archivos <strong>locales</strong>, debe ser capaz de colocar archivos en cada pod / contenedor Milvus en la misma ruta absoluta. La forma de hacerlo depende de su despliegue (montaje bind, volumen respaldado por ConfigMap, contenedor init, etc.).</p></li>
+<li><p>Para los recursos de archivos <strong>remotos</strong>, tu implementación de Milvus debe estar configurada con un almacén de objetos. La mayoría de las implementaciones ya lo están: comprueba la sección <code translate="no">minio:</code> de tu <code translate="no">milvus.yaml</code> (o los valores equivalentes del gráfico Helm). Toma nota de los valores <code translate="no">bucketName</code> y <code translate="no">rootPath</code>; los necesitarás al registrar recursos de archivos. Los nuevos registros deben colocar el objeto bajo el prefijo de clave de objeto permitido; por defecto, la raíz del almacenamiento más <code translate="no">file_resource/</code> (véase <a href="#allowed-directories-and-size-limits">«Directorios permitidos y límites de tamaño</a>»).</p></li>
+<li><p>En el caso de los recursos de archivos <strong>locales</strong>, debe poder colocar los archivos en cada pod o contenedor de Milvus en la misma ruta absoluta. La forma de hacerlo depende de su implementación (montaje vinculado, volumen respaldado por ConfigMap, contenedor de inicio, etc.).</p></li>
 </ul>
 <h2 id="Register-a-remote-file-resource" class="common-anchor-header">Registrar un recurso de archivo remoto<button data-href="#Register-a-remote-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -119,8 +163,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Registrar un recurso de archivo remoto es un flujo de trabajo de tres pasos: <strong>cargue</strong> el archivo en el almacenamiento de objetos, <strong>regístrelo</strong> en Milvus con el nombre elegido y, a continuación, <strong>haga referencia a</strong> él desde cualquier analizador que lo necesite.</p>
-<h3 id="Step-1-Upload-the-dictionary-file-to-object-storage" class="common-anchor-header">Primer paso Cargar el archivo del diccionario en el almacenamiento de objetos<button data-href="#Step-1-Upload-the-dictionary-file-to-object-storage" class="anchor-icon" translate="no">
+    </button></h2><p>El registro de un recurso de archivo remoto es un proceso de tres pasos: <strong>subir</strong> el archivo al almacenamiento de objetos, <strong>registrarlo</strong> en Milvus con el nombre elegido y, a continuación, <strong>hacer referencia a</strong> él desde cualquier analizador que lo necesite.</p>
+<h3 id="Step-1-Upload-the-dictionary-file-to-object-storage" class="common-anchor-header">Paso 1. Subir el archivo de diccionario al almacenamiento de objetos<button data-href="#Step-1-Upload-the-dictionary-file-to-object-storage" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -135,15 +179,19 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Utilice sus propias herramientas (<code translate="no">mc</code>, <code translate="no">aws s3 cp</code>, <code translate="no">boto3</code>, o cualquier cliente compatible con S3) para colocar el archivo en el cubo que Milvus está configurado para utilizar.</p>
+    </button></h3><p>Utiliza tus propias herramientas (<code translate="no">mc</code>, <code translate="no">aws s3 cp</code>, <code translate="no">boto3</code> o cualquier cliente compatible con S3) para colocar el archivo en el bucket que Milvus tiene configurado.</p>
 <p>Por ejemplo, si <code translate="no">milvus.yaml</code> contiene:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">minio:</span>
   <span class="hljs-attr">bucketName:</span> <span class="hljs-string">milvus-bucket</span>
   <span class="hljs-attr">rootPath:</span> <span class="hljs-string">file</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Cargar un archivo llamado <code translate="no">chinese_terms.txt</code> con <code translate="no">rootPath</code> como prefijo coloca el objeto en <code translate="no">s3://milvus-bucket/file/chinese_terms.txt</code>.</p>
-<p>El argumento <code translate="no">path</code> que pasará a <code translate="no">add_file_resource</code> en el Paso 2 es la <strong>clave completa del objeto, incluyendo el prefijo rootPath</strong> - para el ejemplo anterior, <code translate="no">path=&quot;file/chinese_terms.txt&quot;</code>. Una ruta sin el prefijo (por ejemplo, sólo <code translate="no">&quot;chinese_terms.txt&quot;</code>) se rechaza con el error <code translate="no">file resource path not exist</code>.</p>
-<h3 id="Step-2-Register-the-file-with-addfileresource" class="common-anchor-header">Paso 2. Registrar el archivo Registrar el archivo con <code translate="no">add_file_resource</code><button data-href="#Step-2-Register-the-file-with-addfileresource" class="anchor-icon" translate="no">
+<p>Al subir un archivo llamado <code translate="no">chinese_terms.txt</code> en el subdirectorio predeterminado <code translate="no">file_resource</code>, el objeto se almacena en <code translate="no">s3://milvus-bucket/file/file_resource/chinese_terms.txt</code>.</p>
+<p>El argumento <code translate="no">path</code> que pasarás a <code translate="no">add_file_resource</code> en el paso 2 es la <strong>clave completa del objeto, incluyendo el prefijo rootPath y el directorio <code translate="no">file_resource</code> </strong>; para el ejemplo anterior, <code translate="no">path=&quot;file/file_resource/chinese_terms.txt&quot;</code>. Se permiten subdirectorios anidados bajo el prefijo, por ejemplo, <code translate="no">file/file_resource/dicts/chinese_terms.txt</code>. Dos errores que cabe esperar:</p>
+<ul>
+<li>Una clave fuera del prefijo permitido (por ejemplo, solo <code translate="no">&quot;file/chinese_terms.txt&quot;</code> o <code translate="no">&quot;chinese_terms.txt&quot;</code>) se rechaza con el error <code translate="no">file resource path is outside the configured directory</code>.</li>
+<li>Una clave bajo el prefijo cuyo objeto no exista se rechaza con el error « <code translate="no">file resource path not exist</code> »: sube primero el archivo y vuelve a intentarlo.</li>
+</ul>
+<h3 id="Step-2-Register-the-file-with-addfileresource" class="common-anchor-header">Paso 2. Registra el archivo con <code translate="no">add_file_resource</code><button data-href="#Step-2-Register-the-file-with-addfileresource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -164,12 +212,12 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 
 client.add_file_resource(
     name=<span class="hljs-string">&quot;chinese_terms&quot;</span>,                <span class="hljs-comment"># short, unique name you&#x27;ll reference later</span>
-    path=<span class="hljs-string">&quot;file/chinese_terms.txt&quot;</span>,       <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/chinese_terms.txt&quot;</span>,  <span class="hljs-comment"># complete object key: rootPath prefix + file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource</code> valida de forma sincrónica: la llamada vuelve sólo después de que Milvus haya confirmado que el objeto existe en <code translate="no">path</code> en el almacén de objetos configurado. Si falta el objeto, la llamada genera el error <code translate="no">MilvusException(code=65535, &quot;file resource path not exist&quot;)</code> - cargue el archivo primero, luego vuelva a intentarlo.</p>
-<p>La llamada es idempotente. Llamar a <code translate="no">add_file_resource</code> dos veces con los mismos <code translate="no">name</code> y <code translate="no">path</code> no crea duplicados.</p>
-<h3 id="Step-3-Reference-the-file-resource-from-an-analyzer" class="common-anchor-header">Tercer paso. Hacer referencia al recurso de archivo desde un analizador<button data-href="#Step-3-Reference-the-file-resource-from-an-analyzer" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource</code> se valida de forma sincrónica: la llamada solo devuelve un resultado una vez que Milvus ha confirmado que el objeto existe en <code translate="no">path</code> en el almacén de objetos configurado <strong>y</strong> que su tamaño no supera el límite (Milvus lee el objeto en el momento del registro; el límite predeterminado es de 64 MiB a través de <code translate="no">common.fileResource.maxFileSize</code>). Si el objeto no existe, la llamada genera un error de « <code translate="no">MilvusException(code=65535, &quot;file resource path not exist&quot;)</code> »; si es demasiado grande, la llamada falla con un error de « <code translate="no">size ... exceeds common.fileResource.maxFileSize</code> »: reduzca el tamaño del archivo o aumente el límite antes de volver a intentarlo.</p>
+<p>La llamada es idempotente para un registro sin cambios: llamar dos veces a ` <code translate="no">add_file_resource</code> ` con el mismo ` <code translate="no">name</code> ` y ` <code translate="no">path</code> ` no crea duplicados, y no se vuelve a comprobar un registro sin cambios. Registrar el mismo ` <code translate="no">name</code> ` con un ` <code translate="no">path</code> ` diferente da lugar a un error ` <code translate="no">file resource &lt;name&gt; already exists</code> `: elimina primero el recurso si necesitas que el nombre apunte a otro archivo.</p>
+<h3 id="Step-3-Reference-the-file-resource-from-an-analyzer" class="common-anchor-header">Paso 3. Hacer referencia al recurso de archivo desde un analizador<button data-href="#Step-3-Reference-the-file-resource-from-an-analyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -184,16 +232,16 @@ client.add_file_resource(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Siempre que un parámetro del analizador acepte una referencia de archivo (<code translate="no">extra_dict_file</code>, <code translate="no">stop_words_file</code>, <code translate="no">word_list_file</code>, <code translate="no">synonyms_file</code>), utilice la forma remota canónica:</p>
+    </button></h3><p>Siempre que un parámetro de analizador acepte una referencia de archivo (<code translate="no">extra_dict_file</code>, <code translate="no">stop_words_file</code>, <code translate="no">word_list_file</code>, <code translate="no">synonyms_file</code>), utiliza la forma remota canónica:</p>
 <pre><code translate="no" class="language-python">{
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;remote&quot;</span>,
     <span class="hljs-string">&quot;resource_name&quot;</span>: <span class="hljs-string">&quot;chinese_terms&quot;</span>,    <span class="hljs-comment"># must match the name in add_file_resource</span>
     <span class="hljs-string">&quot;file_name&quot;</span>: <span class="hljs-string">&quot;chinese_terms.txt&quot;</span>,    <span class="hljs-comment"># filename only — Milvus uses this to identify the file inside the resource</span>
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>Los cuatro parámetros del analizador utilizan la misma forma; sólo difiere la clave del analizador que los rodea. Para ver ejemplos concretos por analizador, consulte Jieba tokenizer, Stop filter, Decompounder filter y Synonym filter.</p>
-<p>Los nombres de los parámetros son <code translate="no">resource_name</code> y <code translate="no">file_name</code> - no <code translate="no">name</code> y <code translate="no">file</code>. El uso de <code translate="no">name</code> / <code translate="no">file</code> (o <code translate="no">&quot;type&quot;: &quot;resource&quot;</code> en lugar de <code translate="no">&quot;type&quot;: &quot;remote&quot;</code>) genera <code translate="no">MilvusException</code> en el momento de creación del analizador con un mensaje como <code translate="no">resource name of remote file ... must be set</code>.</p>
-<h2 id="List-file-resources" class="common-anchor-header">Lista de recursos de archivos<button data-href="#List-file-resources" class="anchor-icon" translate="no">
+<p>Los cuatro parámetros del analizador tienen la misma estructura; solo difiere la clave del analizador que los rodea. Para ver ejemplos concretos por analizador, consulta el tokenizador Jieba, el filtro Stop, el filtro Decompounder y el filtro de sinónimos.</p>
+<p>Los nombres de los parámetros son <code translate="no">resource_name</code> y <code translate="no">file_name</code>, no <code translate="no">name</code> ni <code translate="no">file</code>. El uso de <code translate="no">name</code> / <code translate="no">file</code> (o <code translate="no">&quot;type&quot;: &quot;resource&quot;</code> en lugar de <code translate="no">&quot;type&quot;: &quot;remote&quot;</code>) provoca un error de « <code translate="no">MilvusException</code> » en el momento de la creación del analizador, con un mensaje similar a « <code translate="no">resource name of remote file ... must be set</code> ».</p>
+<h2 id="List-file-resources" class="common-anchor-header">Recursos de archivos de lista<button data-href="#List-file-resources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -211,9 +259,9 @@ client.add_file_resource(
     </button></h2><pre><code translate="no" class="language-python">resources = client.list_file_resources()
 <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> resources:
     <span class="hljs-built_in">print</span>(r.name, r.path)
-<span class="hljs-comment"># chinese_terms file/chinese_terms.txt</span>
+<span class="hljs-comment"># chinese_terms file/file_resource/chinese_terms.txt</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">list_file_resources()</code> devuelve una lista de objetos <code translate="no">FileResourceInfo</code>, cada uno con atributos <code translate="no">.name</code> y <code translate="no">.path</code>. La agrupación vacía devuelve <code translate="no">[]</code>. No hay ningún <code translate="no">get</code> por recurso; <code translate="no">list_file_resources</code> es la única API de lectura.</p>
+<p><code translate="no">list_file_resources()</code> devuelve una lista de objetos ` <code translate="no">FileResourceInfo</code> `, cada uno con los atributos ` <code translate="no">.name</code> ` y ` <code translate="no">.path</code> `. El clúster vacío devuelve ` <code translate="no">[]</code>`. No existe ` <code translate="no">get</code>` por recurso; ` <code translate="no">list_file_resources</code> ` es la única API de lectura.</p>
 <h2 id="Remove-a-file-resource" class="common-anchor-header">Eliminar un recurso de archivo<button data-href="#Remove-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -231,8 +279,8 @@ client.add_file_resource(
       </svg>
     </button></h2><pre><code translate="no" class="language-python">client.remove_file_resource(name=<span class="hljs-string">&quot;chinese_terms&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">remove_file_resource</code> es idempotente: llamarlo para un nombre que no existe devuelve <code translate="no">None</code> sin levantar.</p>
-<p>Antes de eliminar un recurso de archivo, elimine o modifique cualquier colección cuyas configuraciones de analizador hagan referencia a él. Mantener un recurso de archivo hasta que ninguna colección dependa de él evita el riesgo de que las búsquedas del analizador fallen después de que el recurso haya desaparecido.</p>
+<p><code translate="no">remove_file_resource</code> es idempotente: si se invoca con un nombre que no existe, devuelve <code translate="no">None</code> sin generar ningún error.</p>
+<p>Antes de eliminar un recurso de archivo, elimina o modifica cualquier colección cuya configuración del analizador haga referencia a él. Mantener un recurso de archivo hasta que ninguna colección dependa de él evita el riesgo de que las búsquedas del analizador fallen una vez que el recurso haya desaparecido.</p>
 <h2 id="Use-a-local-file-resource" class="common-anchor-header">Utilizar un recurso de archivo local<button data-href="#Use-a-local-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -248,14 +296,16 @@ client.add_file_resource(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Un recurso de archivo <strong>local</strong> apunta directamente a una ruta en el sistema de archivos local de cada componente Milvus. No hay llamada a <code translate="no">add_file_resource</code> - Milvus no rastrea los recursos locales. Usted mismo coloca el fichero en la misma ruta absoluta en cada pod o contenedor relevante, y luego lo referencia por ruta:</p>
+    </button></h2><p>Un recurso de archivo <strong>local</strong> apunta directamente a una ruta del sistema de archivos local de cada componente de Milvus. No hay ninguna llamada a ` <code translate="no">add_file_resource</code> `: Milvus no realiza un seguimiento de los recursos locales. Debes colocar tú mismo el archivo en la misma ruta en todos los pods o contenedores relevantes y, a continuación, hacer referencia a él por su ruta:</p>
 <pre><code translate="no" class="language-python">{
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;local&quot;</span>,
-    <span class="hljs-string">&quot;path&quot;</span>: <span class="hljs-string">&quot;/var/lib/milvus/dicts/chinese_terms.txt&quot;</span>,
+    <span class="hljs-string">&quot;path&quot;</span>: <span class="hljs-string">&quot;/var/lib/milvus/data/analyzer/chinese_terms.txt&quot;</span>,
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>Los recursos de archivos locales solo son válidos en despliegues donde usted controla los sistemas de archivos de DataNodes, QueryNodes y StreamingNodes - típicamente Milvus autoalojado en bare-metal o en un clúster Kubernetes donde puede añadir un montaje de volumen. El archivo debe existir exactamente en la misma ruta absoluta en cada componente; de lo contrario, algunos nodos fallan al cargar el analizador.</p>
-<p>El archivo se abre cuando el analizador se crea por primera vez. Si la ruta no existe en ese momento, la creación del analizador falla con <code translate="no">MilvusException(code=2000, &quot;IOError: No such file or directory&quot;)</code>.</p>
+<p>Las rutas de los diccionarios locales se resuelven en relación con el directorio de diccionarios del analizador — <code translate="no">function.analyzer.local_resource_path</code>, por defecto <code translate="no">&lt;localStorage.path&gt;/analyzer</code> (es decir, <code translate="no">/var/lib/milvus/data/analyzer</code>). A ese directorio se le añade una ruta <strong>relativa</strong> <code translate="no">path</code>, y la ruta absoluta resuelta se conserva junto con el esquema, de modo que los cambios posteriores en el directorio base no afectan a los esquemas que ya existen. Una ruta <strong>absoluta</strong> debe encontrarse dentro de ese directorio; se rechazan las rutas que estén fuera de él, al igual que las que contengan un enlace simbólico (<code translate="no">file path is outside the configured directory or contains a symbolic link</code>). El archivo en sí debe ser un archivo normal, y su tamaño está limitado a <code translate="no">function.analyzer.max_dict_size</code> (por defecto, 64 MiB) cuando un analizador nuevo o modificado lo carga.</p>
+<p>Ten en cuenta la distinción entre directorios: los diccionarios de los analizadores locales se encuentran en <code translate="no">&lt;localStorage.path&gt;/analyzer</code>, mientras que el directorio <code translate="no">&lt;localStorage.path&gt;/file_resource</code>, descrito en <a href="#allowed-directories-and-size-limits">«Directorios permitidos y límites de tamaño»</a>, se aplica a los recursos gestionados a través de <code translate="no">add_file_resource</code> en implementaciones en disco local.</p>
+<p>Los recursos de archivos locales solo son válidos en implementaciones en las que se controlan los sistemas de archivos de los DataNodes, QueryNodes y StreamingNodes; normalmente, se trata de Milvus autohospedado en un servidor físico o en un clúster de Kubernetes en el que se pueda añadir un montaje de volumen. El archivo debe encontrarse exactamente en la misma ruta absoluta en todos los componentes; de lo contrario, algunos nodos fallarán al cargar el analizador.</p>
+<p>El archivo se abre cuando se crea el analizador por primera vez. Si la ruta no existe en ese momento, la creación del analizador falla con el error « <code translate="no">MilvusException(code=2000, &quot;IOError: No such file or directory&quot;)</code> ».</p>
 <h2 id="Considerations" class="common-anchor-header">Consideraciones<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -272,7 +322,7 @@ client.add_file_resource(
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><strong>La disponibilidad de todo el cluster no es instantánea.</strong> Tras el regreso de <code translate="no">add_file_resource</code>, Milvus sincroniza el archivo con todos los componentes que lo necesitan. Durante esta breve ventana, puede fallar la creación de una colección que haga referencia al recurso en nodos que aún no se hayan sincronizado. La solución típica es reintentar la llamada de creación después de unos segundos.</p></li>
-<li><p><strong>Eliminar sólo cuando ninguna colección dependa del recurso.</strong> Elimine o modifique cualquier colección cuya configuración del analizador haga referencia al recurso antes de llamar a <code translate="no">remove_file_resource</code>, para evitar que las búsquedas del analizador no encuentren el archivo.</p></li>
-<li><p><strong>Sólo metadatos.</strong> <code translate="no">list_file_resources()</code> devuelve <code translate="no">name</code> y <code translate="no">path</code> - no hay tamaño, suma de comprobación, tiempo de carga ni otros metadatos. Mantenga un registro de las versiones del diccionario con su propia convención de nomenclatura si lo necesita.</p></li>
+<li><p><strong>La disponibilidad en todo el clúster no es instantánea.</strong> Una vez que se devuelve el resultado de ` <code translate="no">add_file_resource</code> `, Milvus sincroniza el archivo con todos los componentes que lo necesitan. Durante este breve intervalo, es posible que no se pueda crear una colección que haga referencia al recurso en los nodos que aún no se hayan sincronizado. La solución habitual es volver a intentar la llamada de creación tras unos segundos.</p></li>
+<li><p><strong>Elimínelo solo cuando ninguna colección dependa del recurso.</strong> Elimine o modifique cualquier colección cuya configuración del analizador haga referencia al recurso antes de llamar a ` <code translate="no">remove_file_resource</code>`, para evitar que el analizador no encuentre el archivo al realizar búsquedas.</p></li>
+<li><p><strong>Solo metadatos.</strong> <code translate="no">list_file_resources()</code> devuelve <code translate="no">name</code> y <code translate="no">path</code>; no hay tamaño, suma de comprobación, hora de carga ni otros metadatos. Lleva un registro de las versiones del diccionario con tu propia convención de nomenclatura si lo necesitas.</p></li>
 </ul>

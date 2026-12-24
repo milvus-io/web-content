@@ -1,7 +1,9 @@
 ---
 id: standard-tokenizer.md
 title: 표준 토큰화기
-summary: 'Milvus의 표준 토큰화기는 연속된 유니코드 문자와 숫자를 토큰으로 묶고, 그 외의 문자를 기준으로 분할합니다.'
+summary: >-
+  Milvus의 표준 토큰화기는 유니코드 문자 및 숫자가 연속적으로 나타날 경우 이를 토큰으로 묶고, 그 외의 문자가 나올 때는 분할하며,
+  유니코드 UAX #29 모드를 선택적으로 적용합니다.
 ---
 <h1 id="Standard-Tokenizer" class="common-anchor-header">표준 토큰화기<button data-href="#Standard-Tokenizer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -44,7 +46,7 @@ summary: 'Milvus의 표준 토큰화기는 연속된 유니코드 문자와 숫�
 <tr><th>유니코드 속성 또는 범주</th><th>의미</th><th>토큰에 유지되는 문자의 예</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">Alphabetic</code></td><td>한자와 일본어 가나를 포함한 다양한 문자 체계의 문자 및 일부 결합 기호</td><td><code translate="no">中文测试</code>, <code translate="no">カタカナ</code></td></tr>
+<tr><td><code translate="no">Alphabetic</code></td><td>한자 및 일본어 가나를 포함한 다양한 문자 체계의 문자, 그리고 일부 결합 기호</td><td><code translate="no">中文测试</code>, <code translate="no">カタカナ</code></td></tr>
 <tr><td><code translate="no">Nd</code> (<code translate="no">Decimal_Number</code>)</td><td>십진수 숫자</td><td><code translate="no">٣</code></td></tr>
 <tr><td><code translate="no">Nl</code> (<code translate="no">Letter_Number</code>)</td><td>문자 형태의 숫자</td><td><code translate="no">Ⅷ</code></td></tr>
 <tr><td><code translate="no">No</code> (<code translate="no">Other_Number</code>)</td><td>원 안에 있는 숫자, 위첨자, 분수 등 기타 숫자 문자</td><td><code translate="no">①²¾</code></td></tr>
@@ -52,7 +54,7 @@ summary: 'Milvus의 표준 토큰화기는 연속된 유니코드 문자와 숫�
 </table>
 <p>이 집합에 속하지 않는 문자는 토큰을 구분하며 무시됩니다. 여기에는 공백, 구두점, 밑줄(<code translate="no">_</code>), 하이픈(<code translate="no">-</code>), 아포스트로피(<code translate="no">'</code>) 및 <code translate="no">+</code>, <code translate="no">$</code>, <code translate="no">😀</code> 와 같은 기호가 포함됩니다. 연속된 구분자는 빈 토큰을 생성하지 않습니다.</p>
 <p>문자 분류는 Rust의 <a href="https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric"><code translate="no">char::is_alphanumeric()</code></a>을 따릅니다. 속성 정의에 대해서는 <a href="https://www.unicode.org/reports/tr44/">유니코드 표준 부록 #44를</a> 참조하십시오. 전체 유니코드 17.0 문자 목록은 <a href="https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt"><code translate="no">DerivedCoreProperties.txt</code></a><code translate="no">Alphabetic</code> 및 <a href="https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedGeneralCategory.txt"><code translate="no">DerivedGeneralCategory.txt</code></a><code translate="no">Nd</code>, <code translate="no">Nl</code> 및 <code translate="no">No</code> 에서 확인할 수 있습니다. 문자 포함 여부는 배포된 버전에서 사용하는 유니코드 데이터에 따라 달라집니다.</p>
-<p>다음 예제에서는 필터가 적용되지 않은 <code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> 를 사용합니다. 토큰화기는 대소문자를 그대로 유지하며, 연속된 중국어 텍스트를 개별 단어로 분할하지 않습니다.</p>
+<p>다음 예제는 필터가 적용되지 않은 <code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> 를 사용합니다. 토큰화기는 대소문자를 그대로 유지하며, 연속된 중국어 텍스트를 개별 단어로 분할하지 않습니다.</p>
 <table>
 <thead>
 <tr><th>입력</th><th>출력 토큰</th></tr>
@@ -64,6 +66,33 @@ summary: 'Milvus의 표준 토큰화기는 연속된 유니코드 문자와 숫�
 <tr><td><code translate="no">Hello,World!</code></td><td><code translate="no">[&quot;Hello&quot;, &quot;World&quot;]</code></td></tr>
 </tbody>
 </table>
+<h3 id="Optional-UAX-29-word-segmentation" class="common-anchor-header">선택 사항인 UAX #29 단어 분할<button data-href="#Optional-UAX-29-word-segmentation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Milvus 3.0.8부터 <code translate="no">standard</code> 토큰화기는 <a href="https://www.unicode.org/reports/tr29/">유니코드 표준 부록 #29에</a> 정의된 단어 경계로 토큰 경계를 전환하는 ` <code translate="no">uax29</code> ` 플래그를 지원합니다. 이 플래그는 기본적으로 비활성화되어 있으므로, 3.0.8 이전에 작성된 구성은 위에서 설명한 경계를 유지합니다.</p>
+<table>
+<thead>
+<tr><th>구성</th><th>입력</th><th>출력 토큰</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> (기본값)</td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog&quot;, &quot;s&quot;, &quot;32&quot;, &quot;3&quot;]</code></td></tr>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: {&quot;type&quot;: &quot;standard&quot;, &quot;uax29&quot;: true}}</code></td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog's&quot;, &quot;32.3&quot;]</code></td></tr>
+</tbody>
+</table>
+<p>UAX #29 모드는 축약형(<code translate="no">dog's</code>) 및 소수(<code translate="no">32.3</code>)와 같은 시퀀스를 단일 토큰으로 유지합니다. 토큰 경계는 토큰의 위치를 결정하며, 이는 구문 및 근접 일치에 영향을 미칩니다. 분석기 설정은 필드 생성 시 고정되므로, 데이터를 수집하기 전에 모드를 선택해야 합니다. ` <code translate="no">uax29</code> `는 부울 값이어야 하며, 그 외의 값은 스키마 유효성 검사에 실패합니다.</p>
+<p>이 매개변수는 사용자 정의 분석기 구성 내의 <code translate="no">standard</code> 토큰화기에 적용됩니다. 내장된 <a href="/docs/ko/standard-analyzer.md"><code translate="no">standard</code> 분석기는</a> 항상 기본 경계를 사용합니다.</p>
 <h2 id="Configuration" class="common-anchor-header">구성<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -79,7 +108,7 @@ summary: 'Milvus의 표준 토큰화기는 연속된 유니코드 문자와 숫�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">standard</code> 토큰화기를 사용하여 분석기를 구성하려면, <code translate="no">analyzer_params</code> 에서 <code translate="no">tokenizer</code> 을 <code translate="no">standard</code> 으로 설정하십시오.</p>
+    </button></h2><p><code translate="no">standard</code> 토큰화기를 사용하여 분석기를 구성하려면, <code translate="no">analyzer_params</code> 에서 <code translate="no">tokenizer</code> 를 <code translate="no">standard</code> 로 설정하십시오.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -124,6 +153,75 @@ Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;standard&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>위의 예제는 항상 기본 경계를 사용하는 축약형 문자열 형식을 사용합니다. UAX #29 단어 분할을 활성화하려면, ` <code translate="no">type</code> `을 ` <code translate="no">standard</code> `으로, ` <code translate="no">uax29</code> `을 ` <code translate="no">true</code>`으로 설정한 객체 형태로 토큰화기를 전달하십시오:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">True</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>);
+    put(<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:  <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>},
+        {<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;standard&quot;</span>,
+        [<span class="hljs-string">&quot;uax29&quot;</span>] = <span class="hljs-literal">true</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;standard&quot;,
+    &quot;uax29&quot;: true
+  }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">standard</code> 토큰화기는 하나 이상의 필터와 함께 작동할 수 있습니다. 예를 들어, 다음 코드는 <code translate="no">standard</code> 토큰화기와 <code translate="no">lowercase</code> 필터를 사용하는 분석기를 정의합니다:</p>

@@ -42,7 +42,7 @@ summary: >-
     </button></h2><p><strong>DISKANN</strong> combines two key techniques for efficient vector search:</p>
 <ul>
 <li><p><strong>Vamana Graph</strong> – A <strong>disk-based</strong>, <strong>graph-based</strong> index that connects data points (or vectors) for efficient navigation during search.</p></li>
-<li><p><strong>Product Quantization (PQ)</strong> – An <strong>in-memory</strong> compression method that reduces the size of vectors, enabling quick approximate distance calculations between vectors.</p></li>
+<li><p><strong>Product Quantization (PQ)</strong> – An <strong>in-memory</strong> compression method that reduces the size of vectors, enabling quick approximate distance calculations between vectors. Since Milvus v3.0.6, you can also choose RaBitQ for these in-memory navigation codes; see <a href="/docs/diskann.md#RaBitQ-navigation-codes">RaBitQ navigation codes</a>.</p></li>
 </ul>
 <h3 id="Index-construction" class="common-anchor-header">Index construction<button data-href="#Index-construction" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -88,6 +88,27 @@ summary: >-
 <li><p><code translate="no">pq_code_budget_gb_ratio</code> is a user-defined ratio, representing the fraction of the total data size reserved for PQ codes. This parameter allows for a trade-off between search accuracy and memory resources. For more information on parameter tuning, refer to <a href="/docs/diskann.md#Configure-DISKANN">DISKANN configs</a>.</p></li>
 </ul>
 <p>For technical details on the underlying PQ method, refer to <a href="/docs/ivf-pq.md#PQ">IVF_PQ</a>.</p>
+<h4 id="RaBitQ-navigation-codes" class="common-anchor-header">RaBitQ navigation codes</h4><p>Since Milvus v3.0.6, DISKANN can use RaBitQ instead of PQ for the in-memory codes that score graph navigation. Set <code translate="no">quant_type</code> to <code translate="no">&quot;RABITQ&quot;</code> in the index build params; when you omit this parameter, DISKANN builds PQ navigation codes.</p>
+<p>The navigation encoding is configured separately from the compressed vectors stored on SSD:</p>
+<ul>
+<li><code translate="no">quant_type</code> and <code translate="no">rbq_bits</code> only control the in-memory codes used to estimate distances between the query and the neighbors while traversing the Vamana graph. <code translate="no">rbq_bits</code> sets the number of bits per dimension for these RaBitQ codes (1 to 9, <code translate="no">1</code> by default when omitted).</li>
+<li>The vectors stored on SSD are unaffected: they can remain uncompressed for the highest final-scoring accuracy, or be compressed with PQ to save disk space. During a search, DISKANN uses the RaBitQ navigation codes to rank candidates and recomputes the distances of the final results from the vectors read from SSD, so the navigation encoding does not affect final scoring precision.</li>
+</ul>
+<p>For example, to build a DISKANN index with 4-bit RaBitQ navigation codes:</p>
+<pre><code translate="no" class="language-python">index_params.add_index(
+    field_name=<span class="hljs-string">&quot;your_vector_field_name&quot;</span>, <span class="hljs-comment"># Name of the vector field to be indexed</span>
+    index_type=<span class="hljs-string">&quot;DISKANN&quot;</span>, <span class="hljs-comment"># Type of the index to create</span>
+    index_name=<span class="hljs-string">&quot;vector_index&quot;</span>, <span class="hljs-comment"># Name of the index to create</span>
+    metric_type=<span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-comment"># Metric type used to measure similarity</span>
+    params={
+        <span class="hljs-string">&quot;quant_type&quot;</span>: <span class="hljs-string">&quot;RABITQ&quot;</span>, <span class="hljs-comment"># Use RaBitQ codes for graph navigation</span>
+        <span class="hljs-string">&quot;rbq_bits&quot;</span>: <span class="hljs-number">4</span> <span class="hljs-comment"># Bits per dimension for the RaBitQ navigation codes</span>
+    } <span class="hljs-comment"># Index building params</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>RaBitQ navigation codes require FP32 vectors (<code translate="no">FLOAT_VECTOR</code> fields). The only supported navigation codecs are <code translate="no">PQ</code> and <code translate="no">RABITQ</code> (case-sensitive).</p>
+</div>
 <h3 id="Search-process" class="common-anchor-header">Search process<button data-href="#Search-process" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -225,7 +246,8 @@ summary: >-
       </svg>
     </button></h3><p>These parameters influence how the DISKANN index is constructed. Adjusting them can affect the index size, build time, and search quality.</p>
 <div class="alert note">
-<p>All the index building params in the list below can only be configured via your Milvus configuration file (<code translate="no">milvus.yaml</code>)</p>
+<p><code translate="no">MaxDegree</code>, <code translate="no">SearchListSize</code>, <code translate="no">PQCodeBudgetGBRatio</code>, and <code translate="no">SearchCacheBudgetGBRatio</code> in the list below can only be configured via your Milvus configuration file (<code translate="no">milvus.yaml</code>)</p>
+<p><code translate="no">accelerate_build</code>, <code translate="no">disk_pq_dims</code>, and the navigation params (<code translate="no">quant_type</code> and <code translate="no">rbq_bits</code>) are set in the index build params, as shown in <a href="/docs/diskann.md#RaBitQ-navigation-codes">RaBitQ navigation codes</a>.</p>
 </div>
 <table>
    <tr>
@@ -265,6 +287,13 @@ summary: >-
  In most cases, we recommend you set a value within this range: [0.0, 0.3).</p></td>
    </tr>
    <tr>
+     <td></td>
+     <td><p><code translate="no">accelerate_build</code></p></td>
+     <td><p>Skips the second refinement round of Vamana graph construction so the index builds faster, at the cost of a slight recall drop (about 30% faster builds with an about 1% recall regression).</p></td>
+     <td><p><strong>Type</strong>: Boolean<br><strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]<br><strong>Default value</strong>: <code translate="no">false</code></p></td>
+     <td><p>Set to <code translate="no">true</code> when index build time matters more than the last percentage point of recall, such as frequent full rebuilds or tight build windows. Keep the default <code translate="no">false</code> for the highest recall.</p></td>
+   </tr>
+   <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">PQCodeBudgetGBRatio</code></p></td>
      <td><p>Controls the size of the PQ codes (compressed representations of data points) compared to the size of the uncompressed data.</p></td>
@@ -274,6 +303,27 @@ summary: >-
      <td><p>A higher ratio leads to more accurate search results by allocating a larger proportion of memory for PQ codes, effectively storing more information about the original vectors. However, this requires more memory, limiting the capacity for handling large datasets.
  A lower ratio reduces memory usage but potentially sacrifices accuracy, as smaller PQ codes retain less information. This approach is suitable for scenarios where memory constraints are a concern, potentially enabling the indexing of larger datasets.</p>
 <p>In most cases, we recommend you set a value within this range: (0.0625, 0.25]</p></td>
+   </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">disk_pq_dims</code></p></td>
+     <td><p>Number of PQ dimensions used to compress the vectors stored on SSD. <code translate="no">0</code> stores the uncompressed vectors on SSD, which lets final rescoring approach exact accuracy. A positive value stores PQ-compressed vectors on SSD to save disk space at a recall cost. When compression is enabled, set this larger than the number of bytes used by the in-memory PQ codes.</p></td>
+     <td><p><strong>Type</strong>: Integer<br><strong>Default value</strong>: <code translate="no">0</code> (uncompressed vectors on SSD)</p></td>
+     <td><p>Keep the default <code translate="no">0</code> for the best recall. Set a positive value only when SSD capacity is the binding constraint; higher values preserve more accuracy but consume more disk.</p></td>
+   </tr>
+   <tr>
+     <td><p>Navigation (RaBitQ)</p></td>
+     <td><p><code translate="no">quant_type</code></p></td>
+     <td><p>The codec used for the in-memory codes that score graph navigation. <code translate="no">PQ</code> builds PQ navigation codes; <code translate="no">RABITQ</code> builds RaBitQ navigation codes (available since Milvus v3.0.6, FP32 vector fields only). This setting is independent of the compressed vectors stored on SSD. Applies to index building; set it in the index build params.</p></td>
+     <td><p><strong>Type</strong>: String<br><strong>Range</strong>: [<code translate="no">PQ</code>, <code translate="no">RABITQ</code>]<br><strong>Default value</strong>: <code translate="no">PQ</code> (applied when omitted)</p></td>
+     <td><p>Keep the default <code translate="no">PQ</code> unless you specifically want RaBitQ-based navigation scoring. With <code translate="no">RABITQ</code>, the in-memory code size scales linearly with <code translate="no">rbq_bits</code>, so the default <code translate="no">1</code> keeps the navigation footprint smallest.</p></td>
+   </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">rbq_bits</code></p></td>
+     <td><p>The number of bits per dimension used to encode the RaBitQ navigation codes. Only applies when <code translate="no">quant_type</code> is <code translate="no">RABITQ</code>. Higher values improve the navigation estimates at the cost of in-memory storage. Applies to index building; set it in the index build params.</p></td>
+     <td><p><strong>Type</strong>: Integer<br><strong>Range</strong>: [1, 9]<br><strong>Default value</strong>: <code translate="no">1</code> (applied when omitted)</p></td>
+     <td><p>Raise this value (for example, <code translate="no">4</code>) when recall falls short and search latency allows it. The query-side precision is configured separately at search time via <code translate="no">rbq_bits_query</code>.</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Index-specific search params<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -295,6 +345,7 @@ summary: >-
 <div class="alert note">
 <p>The <code translate="no">BeamWidthRatio</code> in the list below can only be configured via your Milvus configuration file (<code translate="no">milvus.yaml</code>)</p>
 <p>The <code translate="no">search_list</code> in the list below can only be configured in the search params in SDK.</p>
+<p>The <code translate="no">rbq_bits_query</code> in the list below can only be configured in the search params in SDK, and only applies to indexes built with <code translate="no">quant_type="RABITQ"</code>.</p>
 </div>
 <table>
    <tr>
@@ -320,7 +371,23 @@ summary: >-
      <td><p>During a search operation, this parameter determines the size of the candidate pool that the algorithm maintains as it traverses the graph. A larger value increases the chances of finding the true nearest neighbors (higher recall) but also increases search latency.</p></td>
      <td><p><strong>Type</strong>: Integer
  <strong>Range</strong>: [1, <em>int_max</em>]</p>
-<p><strong>Default value</strong>: <code translate="no">100</code></p></td>
+<p><strong>Default value</strong>: <code translate="no">max(limit, 16)</code>. An explicit value must be greater than or equal to <code translate="no">limit</code>.</p></td>
      <td><p>For a good balance between performance and accuracy, it is recommended to set this value to be equal to or slightly larger than the number of results you want to retrieve (top_k).</p></td>
+   </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">filter_threshold</code></p></td>
+     <td><p>Threshold that decides when a filtered search switches to the PQ + Refine strategy, based on the fraction of the dataset left after filtering: once the matching fraction reaches this threshold, candidates are scored with PQ codes and refined against the vectors read from SSD. Negative values let the threshold be chosen dynamically based on <code translate="no">limit</code>.</p></td>
+     <td><p><strong>Type</strong>: Float<br><strong>Range</strong>: [-1.0, 1.0]<br><strong>Default value</strong>: <code translate="no">-1.0</code> (dynamic threshold)</p></td>
+     <td><p>Keep the default <code translate="no">-1.0</code> unless filtered-search latency is unsatisfactory. Adjust it only when you know the selectivity profile of your filters: a lower value switches to PQ + Refine earlier, favoring speed; a value closer to <code translate="no">1.0</code> keeps graph traversal until filters keep most of the dataset eligible, favoring accuracy.</p></td>
+   </tr>
+   <tr>
+     <td><p>Navigation (RaBitQ)</p></td>
+     <td><p><code translate="no">rbq_bits_query</code></p></td>
+     <td><p>The number of bits used to quantize the query vector for the RaBitQ navigation distance estimates. Only applies to indexes built with <code translate="no">quant_type="RABITQ"</code>. Setting it to <code translate="no">0</code> uses the unquantized (FP32) query. This only affects the navigation scoring; the distances of the final results are still recomputed from the vectors read from SSD.</p></td>
+     <td><p><strong>Type</strong>: Integer
+ <strong>Range</strong>: [0, 8]</p>
+<p><strong>Default value</strong>: <code translate="no">4</code></p></td>
+     <td><p>The default <code translate="no">4</code> balances navigation speed and estimate accuracy. Lower it to speed up graph traversal when recall has headroom; set it to <code translate="no">0</code> when recall falls short and latency allows.</p></td>
    </tr>
 </table>

@@ -63,7 +63,7 @@ NAME                  PROVISIONER                  RECLAIMPOLICY    VOLUMEBIINDI
 standard (default)    k8s.io/minikube-hostpath     Delete           Immediate             <span class="hljs-literal">false</span> 
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Periksa <a href="/docs/id/prerequisite-helm.md">persyaratan perangkat keras dan perangkat lunak</a> sebelum instalasi.</p></li>
-<li><p>Sebelum menginstal Milvus, disarankan untuk menggunakan <a href="https://milvus.io/tools/sizing">Milvus Sizing Tool</a> guna memperkirakan persyaratan perangkat keras berdasarkan ukuran data Anda. Hal ini membantu memastikan kinerja optimal dan alokasi sumber daya yang tepat untuk instalasi Milvus Anda.</p></li>
+<li><p>Sebelum menginstal Milvus, disarankan untuk menggunakan <a href="https://milvus.io/tools/sizing">Alat Penentuan Ukuran Milvus (Milvus Sizing Tool</a> ) guna memperkirakan persyaratan perangkat keras berdasarkan ukuran data Anda. Hal ini membantu memastikan kinerja optimal dan alokasi sumber daya yang tepat untuk instalasi Milvus Anda.</p></li>
 </ul>
 <div class="alert note">
 <p>Jika Anda mengalami masalah saat menarik gambar, hubungi kami di <a href="mailto:community@zilliz.com">community@zilliz.com</a> dengan detail mengenai masalah tersebut, dan kami akan memberikan dukungan yang diperlukan.</p>
@@ -177,10 +177,10 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Setelah pod Milvus Operator berjalan, Anda dapat mendistribusikan kluster Milvus sebagai berikut.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Perintah di atas mengimplementasikan kluster Milvus dengan <strong>Woodpecker</strong> sebagai antrian pesan (direkomendasikan untuk v3.0.7) dan semua komponen arsitektur baru, termasuk Streaming Node.</p>
+<p>Perintah di atas mengimplementasikan kluster Milvus dengan <strong>Woodpecker</strong> sebagai antrian pesan (direkomendasikan untuk v3.0.8) dan semua komponen arsitektur baru, termasuk Streaming Node.</p>
 <p><strong>Fitur utama arsitektur dalam penyebaran ini:</strong></p>
 <ul>
-<li><strong>Antrian Pesan</strong>: <a href="/docs/id/woodpecker.md">Menggunakan Woodpecker</a> (mengurangi beban pemeliharaan infrastruktur)</li>
+<li><strong>Antrian Pesan</strong>: <a href="/docs/id/woodpecker.md">Menggunakan Woodpecker</a> (mengurangi pemeliharaan infrastruktur)</li>
 <li><strong>Streaming Node</strong>: Diaktifkan untuk pemrosesan data yang lebih baik</li>
 <li><strong>Mix Coordinator</strong>: Komponen koordinator yang terkonsolidasi untuk meningkatkan efisiensi</li>
 </ul>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>Nama rilis hanya boleh berisi huruf, angka, dan tanda hubung. Titik tidak diperbolehkan dalam nama rilis.</li>
-<li><code translate="no">kubectl create -f</code> Mencegah pembaruan bertahap yang tidak disengaja pada kluster <code translate="no">my-release</code> yang sudah ada (kode kesalahan `<code translate="no">AlreadyExists</code> ` akan muncul jika terjadi tabrakan nama). Untuk mengimplementasikan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.7</code>), unduh <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> dan atur <code translate="no">spec.components.image</code> menjadi <code translate="no">milvusdb/milvus:v3.0.7</code> sebelum menjalankan perintah <code translate="no">kubectl create -f</code>.</li>
+<li><code translate="no">kubectl create -f</code> Mencegah pembaruan bertahap yang tidak disengaja pada kluster <code translate="no">my-release</code> yang sudah ada (kode kesalahan `<code translate="no">AlreadyExists</code> ` akan muncul jika terjadi tabrakan nama). Untuk mengimplementasikan rilis Milvus tertentu (misalnya, <code translate="no">v3.0.8</code>), unduh <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> dan atur ` <code translate="no">spec.components.image</code> ` menjadi ` <code translate="no">milvusdb/milvus:v3.0.8</code> ` sebelum menjalankan perintah ` <code translate="no">kubectl create -f</code>`.</li>
 <li>Anda juga dapat menerapkan instance Milvus dalam mode mandiri, di mana semua komponennya terdapat dalam satu pod. Untuk melakukannya, ubah URL berkas konfigurasi pada perintah di atas menjadi <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -330,7 +330,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus dilengkapi dengan alat GUI bawaan bernama Milvus WebUI yang dapat Anda akses melalui browser. Milvus WebUI meningkatkan kemampuan pemantauan sistem dengan antarmuka yang sederhana dan intuitif. Anda dapat menggunakan Milvus WebUI untuk memantau statistik dan metrik komponen serta dependensi Milvus, memeriksa detail database dan koleksi, serta menampilkan daftar konfigurasi Milvus secara terperinci. Untuk detail tentang Milvus WebUI, lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a></p>
+    </button></h2><p>Milvus dilengkapi dengan alat GUI bawaan bernama Milvus WebUI yang dapat Anda akses melalui browser. Milvus Web UI meningkatkan kemampuan pemantauan sistem dengan antarmuka yang sederhana dan intuitif. Anda dapat menggunakan Milvus Web UI untuk memantau statistik dan metrik komponen serta dependensi Milvus, memeriksa detail database dan koleksi, serta menampilkan daftar konfigurasi Milvus secara terperinci. Untuk detail tentang Milvus WebUI, lihat <a href="/docs/id/milvus-webui.md">Milvus WebUI</a></p>
 <p>Untuk mengaktifkan akses ke Milvus WebUI, Anda perlu melakukan port forwarding pod proxy ke port lokal.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091
@@ -406,7 +406,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
 <li>Metadata: <a href="/docs/id/meta_storage_operator.md">Konfigurasikan etcd dengan Milvus Operator</a></li>
 </ul>
 <div class="alert note">
-<p>Storage V3 dinonaktifkan secara default. Aktifkan sebelum menggunakan fitur yang bergantung padanya. Untuk persyaratan dan pertimbangan kompatibilitas, lihat <a href="/docs/id/storage-v3.md">Storage V3</a>.</p>
+<p>Storage V3 dinonaktifkan secara default. Aktifkan fitur ini sebelum menggunakan fitur-fitur yang bergantung padanya. Untuk persyaratan dan pertimbangan kompatibilitas, lihat <a href="/docs/id/storage-v3.md">Storage V3</a>.</p>
 </div>
 <h2 id="Whats-next" class="common-anchor-header">Langkah selanjutnya<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

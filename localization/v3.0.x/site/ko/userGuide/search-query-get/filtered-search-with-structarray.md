@@ -22,8 +22,8 @@ summary: >-
         ></path>
       </svg>
     </button></h1><p>이 페이지를 사용하여 StructArray 필드에 대한 벡터 검색에 스칼라 필터링을 추가할 수 있습니다. StructArray 필터링에는 두 가지 수준이 있습니다. 행 수준 필터는 상위 엔티티를 선택하고, 요소 수준 필터는 요소 수준 벡터 검색에 포함될 Struct 요소를 제한합니다.</p>
-<p>이 페이지에서는 <a href="/docs/ko/create-structarray-field.md">‘StructArray 필드 생성’의</a> <code translate="no">tech_articles</code> 컬렉션을 사용합니다. 이 컬렉션에는 <code translate="no">chunks</code> 라는 StructArray 필드가 있으며, <code translate="no">section</code>, <code translate="no">page</code>, <code translate="no">quality_score</code>, <code translate="no">has_code</code> 와 같은 스칼라 하위 필드와 검색용 벡터 하위 필드가 포함되어 있습니다.</p>
-<p>이 예제를 실행하기 전에 컬렉션을 생성하고, 예제 데이터를 삽입하며, 필요한 벡터 인덱스를 생성한 후 컬렉션을 로드하십시오. 여기에 표시된 필드에는 4차원 벡터를 사용하십시오. 각 코드 블록은 별도로 정의하지 않는 한, 동일한 언어로 작성된 이전 예제의 연결 및 변수를 사용한다고 가정합니다.</p>
+<p>이 페이지에서는 <a href="/docs/ko/create-structarray-field.md">‘StructArray 필드 만들기’의</a> <code translate="no">tech_articles</code> 컬렉션을 사용합니다. 이 컬렉션에는 <code translate="no">chunks</code> 라는 StructArray 필드가 있으며, <code translate="no">section</code>, <code translate="no">page</code>, <code translate="no">quality_score</code>, <code translate="no">has_code</code> 와 같은 스칼라 하위 필드와 검색용 벡터 하위 필드가 포함되어 있습니다.</p>
+<p>이 예제를 실행하기 전에 컬렉션을 생성하고, 예제 데이터를 삽입하며, 필요한 벡터 인덱스를 생성한 후 컬렉션을 로드하십시오. 여기에 표시된 필드에는 4차원 벡터를 사용하십시오. 각 코드 블록은 별도로 정의하지 않는 한, 동일한 언어의 이전 예제에서 사용된 연결 및 변수를 가정합니다.</p>
 <h2 id="Choose-a-filter-type" class="common-anchor-header">필터 유형 선택<button data-href="#Choose-a-filter-type" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: >-
 </thead>
 <tbody>
 <tr><td><code translate="no">category</code> 와 같은 최상위 스칼라 필드로 필터링합니다.</td><td>일반 필터 표현식.</td><td>검색 전이나 검색 중에 상위 엔티티를 선택합니다.</td></tr>
-<tr><td>요소 수준 벡터 검색을 스칼라 조건과 일치하는 Struct 요소로 제한합니다.</td><td><code translate="no">element_filter</code>.</td><td>일치하는 Struct 요소만 검색하며, 일치하는 요소의 오프셋을 반환할 수 있습니다.</td></tr>
+<tr><td>스칼라 조건에 일치하는 Struct 요소로 요소 수준 벡터 검색을 제한합니다.</td><td><code translate="no">element_filter</code>.</td><td>일치하는 Struct 요소만 검색하며, 일치하는 요소의 오프셋을 반환할 수 있습니다.</td></tr>
 <tr><td>Struct 요소 중 일부, 전체 또는 특정 개수가 술어와 일치하는지 여부에 따라 엔티티를 선택합니다.</td><td><code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code> 또는 <code translate="no">MATCH_EXACT</code>.</td><td>행 수준 필터링. 이 연산자들은 그 자체로는 오프셋을 반환하지 않습니다.</td></tr>
-<tr><td><code translate="no">$[...]</code> 를 사용하지 않고 하나의 요소 위치를 테스트하거나, Struct 요소의 개수를 세거나, 여러 요소에 걸쳐 하위 필드 값을 확인합니다.</td><td><code translate="no">chunks[0][section]</code>, <code translate="no">array_length(chunks)</code> 또는 <code translate="no">array_contains(chunks[section], ...)</code> 과 같은 행 수준 StructArray 경로.</td><td>행 수준 필터링. 구문에 대해서는 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오.</td></tr>
+<tr><td><code translate="no">$[...]</code> 를 사용하지 않고 하나의 요소 위치를 테스트하거나, Struct 요소의 개수를 세거나, 요소 전반에 걸쳐 하위 필드 값을 확인합니다.</td><td><code translate="no">chunks[0][section]</code>, <code translate="no">array_length(chunks)</code> 또는 <code translate="no">array_contains(chunks[section], ...)</code> 과 같은 행 수준 StructArray 경로.</td><td>행 수준 필터링. 구문에 대해서는 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
@@ -68,7 +68,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>조건이 개별 Struct 요소가 아닌 상위 엔티티에 속하는 경우 일반 필터 표현식을 사용하십시오. 이는 EmbeddingList 검색과 요소 수준 검색 모두에서 작동합니다.</p>
+    </button></h2><p>조건이 개별 Struct 요소가 아닌 상위 엔티티에 속하는 경우 일반 필터 표현식을 사용합니다. 이는 EmbeddingList 검색과 요소 수준 검색 모두에서 작동합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -285,7 +285,7 @@ curl --request POST \
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>위의 필터는 최상위 ` <code translate="no">category</code> ` 필드가 ` <code translate="no">&quot;search&quot;</code>`인 엔티티만 선택합니다. 이 필터는 일치하는 단일 Struct 요소를 식별하지 않습니다.</p>
-<h2 id="Filter-element-level-vector-search" class="common-anchor-header">요소 수준 벡터 검색 필터링<button data-href="#Filter-element-level-vector-search" class="anchor-icon" translate="no">
+<h2 id="Filter-element-level-vector-search" class="common-anchor-header">요소 수준 벡터 검색 필터<button data-href="#Filter-element-level-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -520,7 +520,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[page]&quot;, &quot;chunks[quality_score]&quot;, &quot;chunks[has_code]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>이 예제에서 최상위 술어 ` <code translate="no">category == &quot;search&quot;</code> `는 후보 엔티티를 선택하며, ` <code translate="no">element_filter</code> `는 ` <code translate="no">section</code>`, ` <code translate="no">quality_score</code>`, ` <code translate="no">has_code</code> `가 모두 동일한 Struct 요소 내에서 일치하는 청크로만 요소 수준 벡터 검색을 제한합니다.</p>
+<p>이 예제에서 최상위 술어 ` <code translate="no">category == &quot;search&quot;</code> `는 후보 엔티티를 선택하며, ` <code translate="no">element_filter</code> `는 ` <code translate="no">section</code>`, ` <code translate="no">quality_score</code>`, ` <code translate="no">has_code</code> `가 모두 동일한 Struct 요소 내에서 일치하는 청크로 요소 수준 벡터 검색을 제한합니다.</p>
 <div class="alert note">
 <p>경고</p>
 <p>최상위 술어와 <code translate="no">element_filter</code> 를 결합할 때는 <code translate="no">element_filter</code> 를 식의 맨 끝에 배치해야 합니다. 필터 식에는 <code translate="no">element_filter</code> 가 하나만 포함될 수 있으며, <code translate="no">element_filter</code> 나 <code translate="no">MATCH_*</code> 를 다른 StructArray 연산자 안에 중첩할 수 없습니다.</p>
@@ -540,7 +540,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>필터가 상위 엔티티가 Struct 요소를 기준으로 자격 요건을 충족하는지 여부를 결정해야 할 때는 <code translate="no">MATCH_*</code> 연산자를 사용합니다. 이 연산자들은 행 수준 필터로, 엔티티를 선택하지만 자체적으로는 요소 오프셋을 반환하지 않습니다.</p>
+    </button></h2><p>필터가 부모 엔티티가 Struct 요소를 기준으로 자격 요건을 충족하는지 여부를 결정해야 할 때는 <code translate="no">MATCH_*</code> 연산자를 사용합니다. 이 연산자들은 행 수준 필터로, 엔티티를 선택하지만 자체적으로는 요소 오프셋을 반환하지 않습니다.</p>
 <table>
 <thead>
 <tr><th>연산자</th><th>다음과 같은 경우에 사용합니다</th><th>예시</th></tr>
@@ -783,7 +783,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>하이브리드 검색에서는 조건이 적용되어야 하는 위치에 StructArray 필터를 적용하십시오. 부모 엔티티 조건을 충족해야 하는 각 하위 요청에 해당 조건을 적용하십시오. <code translate="no">element_filter</code> 는 부모 엔티티 조건 적용 후, 요소 수준 제약 조건이 필요한 StructArray 요소 수준 요청에만 연결하십시오.</p>
+    </button></h2><p>하이브리드 검색에서는 조건이 적용되어야 할 위치에 StructArray 필터를 적용하십시오. 부모 엔티티 조건을 충족해야 하는 각 하위 요청에 해당 조건을 적용하십시오. <code translate="no">element_filter</code> 는 부모 엔티티 조건 적용 후, 요소 수준 제약 조건이 필요한 StructArray 요소 수준 요청에만 연결하십시오.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1087,7 +1087,7 @@ curl --request POST \
 <tr><td>벡터 하위 필드</td><td><code translate="no">$[...]</code> 의 스칼라 술어 입력으로는 지원되지 않습니다. 대신 벡터 검색을 통해 벡터 하위 필드를 사용하십시오.</td></tr>
 </tbody>
 </table>
-<p>JSON 경로, 텍스트 일치 함수, 기하 함수, Timestamptz 표현식, 제네릭 함수 호출과 같은 지원되지 않는 경우와, Milvus 3.0.6부터 <code translate="no">$[...]</code> 에서 지원하는 배열 컨테이너 함수 및 null 술어에 대해서는 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오.</p>
+<p>JSON 경로, Geometry 함수, Timestamptz 표현식, 제네릭 함수 호출과 같이 지원되지 않는 경우와, Milvus 3.0.6부터 <code translate="no">$[...]</code> 에서 지원하는 배열 컨테이너 함수 및 null 술어에 대해서는 <a href="/docs/ko/struct-array-operators.md">StructArray 연산자를</a> 참조하십시오. Milvus 3.0.8 이상에서는 분석기 플래그가 설정된 스칼라 <code translate="no">VARCHAR</code> 하위 필드에 대해 텍스트 일치 함수가 지원됩니다. <a href="/docs/ko/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">VARCHAR 하위 필드의 텍스트 일치를</a> 참조하십시오.</p>
 <h2 id="Common-mistakes" class="common-anchor-header">흔히 저지르는 실수<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1104,8 +1104,8 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><code translate="no">element_filter</code> 나 <code translate="no">MATCH_*</code> 외부에서 <code translate="no">$[subfield]</code> 를 사용하는 경우.</p></li>
-<li><p><code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code> 과 같은 StructArray 연산자 구문 대신 <code translate="no">chunks.section</code> 을 사용하는 경우.</p></li>
+<li><p><code translate="no">element_filter</code> 또는 <code translate="no">MATCH_*</code> 외부에서 <code translate="no">$[subfield]</code> 를 사용하는 경우.</p></li>
+<li><p><code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code> 와 같은 StructArray 연산자 구문 대신 <code translate="no">chunks.section</code> 를 사용하는 경우.</p></li>
 <li><p>행 수준 필터링만 필요한 경우 <code translate="no">element_filter</code> 를 사용하는 경우. 엔티티를 선택하기만 하면 되는 경우에는 대신 <code translate="no">MATCH_ANY</code> 를 사용하십시오.</p></li>
 <li><p><code translate="no">MATCH_*</code> 가 요소 오프셋을 반환할 것이라고 기대하지 마십시오. 이 연산자들은 엔티티를 선택할 뿐, 그 자체로는 일치하는 단일 요소를 식별하지 않습니다.</p></li>
 <li><p><code translate="no">$[has_code]</code> 와 같은 단순한 부울 술어를 작성하는 경우. <code translate="no">$[has_code] == true</code> 와 같은 명시적인 비교 연산자를 사용하십시오.</p></li>

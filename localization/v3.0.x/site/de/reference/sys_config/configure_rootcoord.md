@@ -4,7 +4,7 @@ related_key: configure
 group: system_configuration.md
 summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
 ---
-<h1 id="rootCoord-related-Configurations" class="common-anchor-header">rootCoord-bezogene Konfigurationen<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="rootCoord-related-Configurations" class="common-anchor-header">Konfigurationen im Zusammenhang mit rootCoord<button data-href="#rootCoord-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Mit rootCoord zusammenhängende Konfiguration, die für die Bearbeitung von DDL- und DCL-Anfragen verwendet wird</p>
+    </button></h1><p>Zugehörige Konfiguration von rootCoord zur Verarbeitung von DDL- (Data Definition Language) und DCL- (Data Control Language) Anweisungen</p>
 <h2 id="rootCoorddmlChannelNum" class="common-anchor-header"><code translate="no">rootCoord.dmlChannelNum</code><button data-href="#rootCoorddmlChannelNum" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -44,7 +44,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die Anzahl der DML-Kanäle, die beim Start von rootCoord erstellt werden.      </td>
+      <td>        Die Anzahl der DML-Kanäle, die beim Start von rootCoord angelegt werden sollen.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -74,8 +74,8 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Die maximale Anzahl der Partitionen in jeder Sammlung.</li>      
-        <li>Wenn dieser Parameter auf 0 oder 1 gesetzt ist, können keine neuen Partitionen erstellt werden.</li>      
+        <li>Die maximale Anzahl von Partitionen in jeder Sammlung.</li>      
+        <li>Neue Partitionen können nicht erstellt werden, wenn dieser Parameter auf 0 oder 1 gesetzt ist.</li>      
         <li>Bereich: [0, INT64MAX]</li>      </td>
       <td>1024</td>
     </tr>
@@ -106,8 +106,8 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Die minimale Zeilenzahl eines Segments, die für die Erstellung eines Index erforderlich ist.</li>      
-        <li>Segmente, die kleiner als dieser Parameter sind, werden nicht indiziert und werden mit Brute-Force durchsucht.</li>      </td>
+        <li>Die Mindestanzahl an Zeilen eines Segments, die zum Erstellen eines Index erforderlich ist.</li>      
+        <li>Segmente, deren Größe unter diesem Wert liegt, werden nicht indiziert und stattdessen mit Brute-Force durchsucht.</li>      </td>
       <td>1024</td>
     </tr>
   </tbody>
@@ -136,7 +136,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Maximale Anzahl von Datenbanken      </td>
+      <td>        Maximale Anzahl von Datenbank-      </td>
       <td>64</td>
     </tr>
   </tbody>
@@ -165,7 +165,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Obergrenze für die Summe des Produkts aus partitionNumber und shardNumber      </td>
+      <td>        Obergrenze für die Summe der Produkte aus partitionNumber und shardNumber      </td>
       <td>65536</td>
     </tr>
   </tbody>
@@ -194,7 +194,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Sekunden. erzwingt das Anhalten des Knotens ohne ordnungsgemäßes Anhalten      </td>
+      <td>        Sekunden. Knoten ohne ordnungsgemäßen Abbruch zwangsweise anhalten      </td>
       <td>5</td>
     </tr>
   </tbody>
@@ -223,7 +223,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        TCP/IP-Adresse von rootCoord. Wenn nicht angegeben, wird die erste unicastbare Adresse verwendet.      </td>
+      <td>        TCP/IP-Adresse von rootCoord. Falls nicht angegeben, wird die erste Unicast-fähige Adresse verwendet      </td>
       <td></td>
     </tr>
   </tbody>
@@ -253,7 +253,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>        TCP-Port von rootCoord      </td>
-      <td>53100</td>
+      <td>22125</td>
     </tr>
   </tbody>
 </table>
@@ -281,7 +281,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die rootCoord senden kann, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die rootCoord senden kann, Einheit: Byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -310,7 +310,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die der RootCoord empfangen kann, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die der rootCoord empfangen kann, Einheit: Byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -339,7 +339,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf rootCoord senden können, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf rootCoord senden können, Einheit: Byte      </td>
       <td>268435456</td>
     </tr>
   </tbody>
@@ -368,7 +368,7 @@ summary: 'Erfahren Sie, wie Sie rootCoord für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf rootCoord empfangen können, Einheit: Byte    </td>
+      <td>        Die maximale Größe jeder RPC-Anfrage, die die Clients auf rootCoord empfangen können, Einheit: Byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>

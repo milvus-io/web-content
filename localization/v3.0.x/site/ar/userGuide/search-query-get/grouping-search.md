@@ -352,7 +352,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بشكل افتراضي، لا يُرجع «البحث المجمّع» سوى كيان واحد لكل مجموعة. إذا كنت تريد عدة نتائج لكل مجموعة، فقم بتعديل المعلمتين <code translate="no">group_size</code> و <code translate="no">strict_group_size</code>.</p>
+    </button></h2><p>بشكل افتراضي، لا يُرجع «البحث المجمّع» سوى كيان واحد لكل مجموعة. إذا كنت تريد الحصول على نتائج متعددة لكل مجموعة، فقم بتعديل المعلمتين <code translate="no">group_size</code> و <code translate="no">strict_group_size</code>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -583,9 +583,88 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <p>في المثال أعلاه:</p>
 <ul>
 <li><p><code translate="no">group_size</code>: يحدد العدد المطلوب من الكيانات المراد إرجاعها لكل مجموعة. على سبيل المثال، يعني تعيين <code translate="no">group_size=2</code> أن كل مجموعة (أو كل <code translate="no">docId</code>) يجب أن تُرجع، في الحالة المثالية، فقرتين (أو <strong>مقطعين</strong>) من أكثر الفقرات (أو <strong>المقطوعات</strong>) تشابهًا. إذا لم يتم تعيين <code translate="no">group_size</code> ، فإن النظام يعود افتراضيًا إلى إرجاع نتيجة واحدة لكل مجموعة.</p></li>
-<li><p><code translate="no">strict_group_size</code>: يتحكم هذا المعامل المنطقي في ما إذا كان يجب على النظام تطبيق العدد المحدد بواسطة <code translate="no">group_size</code> بصرامة أم لا. عند تعيين <code translate="no">strict_group_size=True</code> ، سيحاول النظام تضمين العدد الدقيق للكيانات المحددة بواسطة <code translate="no">group_size</code> في كل مجموعة (على سبيل المثال، فقرتان)، ما لم تكن البيانات في تلك المجموعة غير كافية. بشكل افتراضي (<code translate="no">strict_group_size=False</code>)، يعطي النظام الأولوية لتحقيق عدد المجموعات المحدد بواسطة المعلمة <code translate="no">limit</code> ، بدلاً من ضمان احتواء كل مجموعة على <code translate="no">group_size</code> كيانات. ويُعد هذا النهج أكثر كفاءة بشكل عام في الحالات التي يكون فيها توزيع البيانات غير متساوٍ.</p></li>
+<li><p><code translate="no">strict_group_size</code>: يتحكم هذا المعامل المنطقي في ما إذا كان يجب على النظام تطبيق العدد المحدد بواسطة <code translate="no">group_size</code> بصرامة أم لا. عند تفعيل <code translate="no">strict_group_size=True</code> ، سيحاول النظام تضمين العدد الدقيق للكيانات المحددة بواسطة <code translate="no">group_size</code> في كل مجموعة (على سبيل المثال، فقرتان)، ما لم تكن البيانات في تلك المجموعة غير كافية. بشكل افتراضي (<code translate="no">strict_group_size=False</code>)، يعطي النظام الأولوية لتحقيق عدد المجموعات المحدد بواسطة المعلمة <code translate="no">limit</code> ، بدلاً من ضمان احتواء كل مجموعة على <code translate="no">group_size</code> كيانات. ويُعد هذا النهج أكثر كفاءة بشكل عام في الحالات التي يكون فيها توزيع البيانات غير متساوٍ.</p></li>
 </ul>
 <p>للحصول على تفاصيل إضافية حول المعلمات، راجع <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">التجميع حسب حقول متعددة أو مسارات JSON<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>بالإضافة إلى حقل قياسي واحد، يمكنك تجميع نتائج البحث حسب مجموعة من الحقول القياسية أو حسب مسار إلى حقل JSON. استخدم <code translate="no">group_by_fields</code> (قائمة بأسماء الحقول) للتجميع حسب المفاتيح المركبة، واستخدم مسارًا بين قوسين كحقل تجميع للتجميع حسب قيمة JSON.</p>
+<p>للتجميع حسب حقول عددية متعددة، قم بتمرير أسماء الحقول معًا. يقوم المثال التالي بتجميع النتائج حسب القيم المجمعة لـ <code translate="no">category</code> و <code translate="no">brand</code> ، بحيث تمثل كل مجموعة زوجًا فريدًا من الفئة والعلامة التجارية:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>للتجميع حسب قيمة متداخلة داخل حقل JSON، قم بتمرير المسار بدلاً من اسم الحقل العادي. يمكن أن يشير المسار إلى حقل JSON، مثل <code translate="no">metadata[&quot;category&quot;]</code> (بما في ذلك المسارات متعددة المستويات مثل <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>)، أو مفتاح مخزن في <a href="/docs/ar/enable-dynamic-field.md">الحقل الديناميكي</a>، مثل <code translate="no">$meta[&quot;label&quot;]</code>. يقوم Milvus أولاً بتحديد حقل التجميع بناءً على اسم حقل المخطط الدقيق؛ ويتم التعامل مع الإشارة الموضوعة بين قوسين والتي يكون بادئتها حقل JSON على أنها مسار JSON، ويتم تحديد أي اسم آخر غير مطابق بناءً على الحقل الديناميكي.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>يرجى ملاحظة القيود التالية:</p>
+<ul>
+<li><strong>مسارات JSON هي حقل واحد فقط.</strong> لا يمكن دمج مسار JSON أو حقل ديناميكي مع حقول تجميع أخرى في نفس الطلب. من بين حقول التجميع، يمكن أن يكون حقل JSON واحدًا على الأكثر (مع أو بدون مسار).</li>
+<li><strong>تحليل المسار.</strong> يجب أن تكون بادئة المسار حقل JSON في المخطط أو الحقل الديناميكي. يظهر خطأ عند عدم وجود حقل ديناميكي في المجموعة إذا كان الاسم لا يطابق أيًا منهما.</li>
+<li><strong>أنواع البيانات القابلة للتجميع.</strong> يمكن للبحث ANN التجميع حسب الحقول <code translate="no">BOOL</code> و <code translate="no">INT8</code>–<code translate="no">INT64</code> و <code translate="no">VARCHAR</code> و <code translate="no">TIMESTAMPTZ</code> و <code translate="no">JSON</code> (الحقل بأكمله أو المسار). يؤدي التجميع حسب الحقول ذات النقاط العائمة أو المصفوفات أو المتجهات الثنائية إلى ظهور خطأ.</li>
+<li><strong>كتابة المفرد والجمع.</strong> إذا تم توفير كل من <code translate="no">group_by_field</code> (المفرد) و <code translate="no">group_by_fields</code> (الجمع)، يستخدم Milvus القيمة المفرد ويتجاهل قائمة الجمع. في واجهة برمجة التطبيقات RESTful، لا تخلط بين <code translate="no">groupingField</code> من المستوى الأعلى و <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> في <code translate="no">searchParams</code> ؛ حيث يتم رفض مثل هذه الطلبات لكونها غامضة.</li>
+<li><strong>يختلف تجميع الاستعلامات القياسية.</strong> يدعم التجميع في <a href="/docs/ar/get-and-scalar-query.md#Aggregate-Query-Results">الاستعلامات المجمعة</a> (<code translate="no">query()</code> مع <code translate="no">group_by_fields</code> وتعبيرات التجميع) حقولًا متعددة، ولكنه يقبل فقط <code translate="no">INT8</code>–<code translate="no">INT64</code> و <code translate="no">VARCHAR</code> و <code translate="no">TIMESTAMPTZ</code> ، ولا يقبل حقول JSON أو مسارات JSON.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">ترتيب المجموعات حسب حقل قياسي<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -601,8 +680,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يمكنك الجمع بين «Grouping Search» و« <code translate="no">order_by_fields</code> » لترتيب المجموعات حسب حقل قياسي. ويكون هذا مفيدًا عندما تريد نتائج متنوعة عبر المجموعات، ولكنك لا تزال ترغب في أن تتبع المجموعات ترتيبًا ذا صلة بالأعمال، مثل السعر أو التقييم.</p>
-<p>يقوم المثال التالي بتجميع نتائج البحث حسب « <code translate="no">category</code> » (المعرف)، ويعرض ما يصل إلى ثلاث كيانات لكل مجموعة، ويقوم بترتيب المجموعات المعروضة حسب « <code translate="no">price</code> » (التقييم) من الأقل إلى الأعلى.</p>
+    </button></h2><p>يمكنك الجمع بين «Grouping Search» و« <code translate="no">order_by_fields</code> » لترتيب المجموعات حسب حقل قياسي. وهذا مفيد عندما تريد نتائج متنوعة عبر المجموعات، ولكنك لا تزال ترغب في أن تتبع المجموعات ترتيبًا ذا صلة بالأعمال، مثل السعر أو التقييم.</p>
+<p>يقوم المثال التالي بتجميع نتائج البحث حسب « <code translate="no">category</code> » (التصنيف)، ويعرض ما يصل إلى ثلاث كيانات لكل مجموعة، ويقوم بترتيب المجموعات المعروضة حسب « <code translate="no">price</code> » (التصنيف) من الأقل إلى الأعلى.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -771,7 +850,7 @@ milvus::SearchResponse response;
     std::cout &lt;&lt; rows &lt;&lt; std::endl;
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>في الطلب أعلاه، تعني <code translate="no">limit=20</code> أن Milvus يختار ما يصل إلى 20 مجموعة، وليس 20 كيانًا. ونظرًا لـ <code translate="no">group_size=3</code> ، يمكن أن تحتوي قائمة النتائج المسطحة على ما يصل إلى 60 كيانًا في المجموع.</p>
+<p>في الطلب أعلاه، تعني <code translate="no">limit=20</code> أن Milvus يختار ما يصل إلى 20 مجموعة، وليس 20 كيانًا. ونظرًا لـ <code translate="no">group_size=3</code> ، يمكن أن تحتوي قائمة النتائج المسطحة على ما يصل إلى 60 كيانًا إجمالًا.</p>
 <p>عند استخدام <code translate="no">order_by_fields</code> مع <code translate="no">group_by_field</code> ، يقوم Milvus بترتيب المجموعات حسب قيمة الحقل القياسي المحددة للكيان الأعلى في كل مجموعة. داخل كل مجموعة، تظل الكيانات مرتبة حسب درجة تشابهها مع متجه الاستعلام.</p>
 <h2 id="Considerations" class="common-anchor-header">اعتبارات<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -792,6 +871,6 @@ milvus::SearchResponse response;
 <li><p><strong>الفهرسة</strong>: تعمل ميزة التجميع هذه فقط مع المجموعات التي تم فهرستها باستخدام أنواع الفهرس التالية: <strong>FLAT،</strong> <strong>IVF_FLAT،</strong> <strong>IVF_SQ8،</strong> <strong>HNSW،</strong> <strong>HNSW_PQ،</strong> <strong>HNSW_PRQ،</strong> <strong>HNSW_SQ،</strong> <strong>DISKANN،</strong> <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
 <li><p><strong>عدد المجموعات</strong>: يتحكم المعلمة <code translate="no">limit</code> <strong>في</strong> عدد المجموعات التي تُعاد منها نتائج البحث، بدلاً من العدد المحدد للكيانات داخل كل مجموعة. يساعد تعيين قيمة مناسبة لـ <code translate="no">limit</code> في التحكم في تنوع البحث وأداء الاستعلام. يمكن أن يؤدي تقليل <code translate="no">limit</code> إلى خفض تكاليف الحساب إذا كانت البيانات موزعة بكثافة أو كان الأداء يمثل مصدر قلق.</p></li>
 <li><p><strong>الكيانات لكل مجموعة</strong>: يتحكم المعلمة <code translate="no">group_size</code> في عدد الكيانات التي يتم إرجاعها لكل مجموعة. يمكن أن يؤدي تعديل <code translate="no">group_size</code> بناءً على حالة الاستخدام الخاصة بك إلى زيادة ثراء نتائج البحث. ومع ذلك، إذا كانت البيانات موزعة بشكل غير متساوٍ، فقد تعرض بعض المجموعات عددًا أقل من الكيانات مقارنةً بما هو محدد بواسطة <code translate="no">group_size</code> ، خاصةً في سيناريوهات البيانات المحدودة.</p></li>
-<li><p><strong>حجم المجموعة الصارم</strong>: عند استخدام المعلمة <code translate="no">strict_group_size=True</code> ، سيحاول النظام إرجاع العدد المحدد من الكيانات (<code translate="no">group_size</code>) لكل مجموعة، ما لم تكن البيانات في تلك المجموعة غير كافية. يضمن هذا الإعداد اتساق عدد الكيانات لكل مجموعة، ولكنه قد يؤدي إلى انخفاض الأداء في حالة التوزيع غير المتساوي للبيانات أو محدودية الموارد. إذا لم تكن هناك حاجة إلى عدد صارم من الكيانات، فإن تعيين المعلمة <code translate="no">strict_group_size=False</code> يمكن أن يحسّن سرعة الاستعلام.</p></li>
-<li><p>إذا كانت متجهات الاستعلام موجودة بالفعل في المجموعة المستهدفة، ففكر في استخدام <code translate="no">ids</code> بدلاً من استردادها قبل إجراء عمليات البحث. لمزيد من التفاصيل، راجع <a href="/docs/ar/primary-key-search.md">البحث</a> باستخدام <a href="/docs/ar/primary-key-search.md">المفتاح الأساسي</a>.</p></li>
+<li><p><strong>حجم المجموعة الصارم</strong>: عند استخدام المعلمة <code translate="no">strict_group_size=True</code> ، سيحاول النظام إرجاع العدد المحدد من الكيانات (<code translate="no">group_size</code>) لكل مجموعة، ما لم تكن البيانات في تلك المجموعة غير كافية. يضمن هذا الإعداد اتساق عدد الكيانات لكل مجموعة، ولكنه قد يؤدي إلى انخفاض الأداء في حالة التوزيع غير المتساوي للبيانات أو محدودية الموارد. إذا لم تكن هناك حاجة إلى أعداد صارمة للكيانات، فإن تعيين المعلمة <code translate="no">strict_group_size=False</code> يمكن أن يحسّن سرعة الاستعلام.</p></li>
+<li><p>إذا كانت متجهات الاستعلام موجودة بالفعل في المجموعة المستهدفة، ففكر في استخدام <code translate="no">ids</code> بدلاً من استردادها قبل إجراء عمليات البحث. للحصول على التفاصيل، راجع <a href="/docs/ar/primary-key-search.md">البحث</a> باستخدام <a href="/docs/ar/primary-key-search.md">المفتاح الأساسي</a>.</p></li>
 </ul>

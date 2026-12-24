@@ -20,9 +20,9 @@ summary: Pelajari tentang konfigurasi sistem Milvus.
         ></path>
       </svg>
     </button></h1><p>Topik ini memperkenalkan bagian-bagian umum dari konfigurasi sistem di Milvus.</p>
-<p>Milvus memiliki sejumlah besar parameter yang mengatur konfigurasi sistem. Setiap konfigurasi memiliki nilai default yang dapat digunakan secara langsung. Anda dapat memodifikasi parameter-parameter ini secara fleksibel agar Milvus dapat lebih baik mendukung aplikasi Anda. Lihat <a href="/docs/id/configure-docker.md">Konfigurasi Milvus</a> untuk informasi lebih lanjut.</p>
+<p>Milvus memiliki sejumlah besar parameter yang mengatur konfigurasi sistem. Setiap konfigurasi memiliki nilai default yang dapat digunakan secara langsung. Anda dapat memodifikasi parameter-parameter ini secara fleksibel agar Milvus dapat lebih optimal mendukung aplikasi Anda. Lihat <a href="/docs/id/configure-docker.md">Konfigurasi Milvus</a> untuk informasi lebih lanjut.</p>
 <div class="alert note">
-Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Milvus dimulai.
+Pada rilis saat ini, semua parameter baru berlaku setelah dikonfigurasi saat Milvus dimulai.
 </div>
 <h2 id="Sections" class="common-anchor-header">Bagian<button data-href="#Sections" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,7 +39,7 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Untuk memudahkan pemeliharaan, Milvus mengklasifikasikan konfigurasinya ke dalam bagian-bagian berdasarkan komponen, ketergantungan, dan penggunaan umumnya.</p>
+    </button></h2><p>Untuk memudahkan pemeliharaan, Milvus mengklasifikasikan konfigurasinya ke dalam 32 bagian berdasarkan komponen, ketergantungan, dan penggunaan umumnya.</p>
 <h3 id="etcd" class="common-anchor-header"><code translate="no">etcd</code><button data-href="#etcd" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -55,8 +55,8 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Konfigurasi terkait etcd, yang digunakan untuk menyimpan metadata Milvus dan penemuan layanan.</p>
-<p>Lihat <a href="/docs/id/configure_etcd.md">Konfigurasi Terkait etcd</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
+    </button></h3><p>Konfigurasi terkait etcd, yang digunakan untuk menyimpan metadata Milvus &amp; penemuan layanan.</p>
+<p>Lihat <a href="/docs/id/configure_etcd.md">Konfigurasi Terkait etcd</a> untuk deskripsi terperinci mengenai setiap parameter di bawah bagian ini.</p>
 <h3 id="metastore" class="common-anchor-header"><code translate="no">metastore</code><button data-href="#metastore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -107,7 +107,7 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Lihat <a href="/docs/id/configure_localstorage.md">Konfigurasi terkait localStorage</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+    </button></h3><p>Lihat <a href="/docs/id/configure_localstorage.md">Konfigurasi terkait localStorage</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="minio" class="common-anchor-header"><code translate="no">minio</code><button data-href="#minio" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -123,7 +123,7 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Konfigurasi terkait MinIO/S3/GCS atau layanan lain yang mendukung API S3, yang bertanggung jawab atas persistensi data untuk Milvus.</p>
+    </button></h3><p>Konfigurasi terkait MinIO/S3/GCS atau layanan lain apa pun yang mendukung API S3, yang bertanggung jawab atas persistensi data untuk Milvus.</p>
 <p>Untuk kemudahan, kami menyebut layanan penyimpanan tersebut sebagai MinIO/S3 dalam uraian berikut.</p>
 <p>Lihat <a href="/docs/id/configure_minio.md">Konfigurasi terkait minio</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="mq" class="common-anchor-header"><code translate="no">mq</code><button data-href="#mq" class="anchor-icon" translate="no">
@@ -141,15 +141,32 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus mendukung empat MQ: rocksmq (berbasis RockDB), Pulsar, Kafka, dan Woodpecker.</p>
+    </button></h3><p>Milvus mendukung empat antrian pesan (MQ): rocksmq (berbasis RocksDB), Pulsar, Kafka, dan Woodpecker.</p>
 <p>Anda dapat mengubah MQ dengan mengatur bidang mq.type.</p>
-<p>Jika Anda tidak mengatur bidang `mq.type` sesuai default, ada catatan mengenai pengaktifan prioritas jika kita mengonfigurasi beberapa MQ dalam berkas ini.</p>
+<p>Jika bidang mq.type tidak diatur, prioritas berikut akan digunakan saat beberapa MQ dikonfigurasi dalam berkas ini:</p>
 <ol>
-<li><p>mode standalone (lokal): rocksmq (default) &gt; Pulsar &gt; Kafka</p></li>
-<li><p>mode cluster:  Pulsar (default) &gt; Kafka (rocksmq tidak didukung dalam mode cluster)</p></li>
-<li><p>Woodpecker dapat digunakan baik dalam mode standalone maupun cluster dengan mengatur mq.type menjadi woodpecker.</p></li>
+<li><p>mode mandiri (lokal): rocksmq (default) &gt; Pulsar &gt; Kafka &gt; Woodpecker</p></li>
+<li><p>mode cluster: Pulsar (default) &gt; Kafka (rocksmq tidak didukung dalam mode cluster) &gt; Woodpecker</p></li>
 </ol>
-<p>Lihat <a href="/docs/id/configure_mq.md">Konfigurasi Terkait MQ</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<p>Catatan: Prioritas MQ ini kompatibel dengan instans yang sudah ada. Untuk instans baru, disarankan untuk secara eksplisit menggunakan Woodpecker guna mencapai kinerja yang lebih baik, kemudahan operasional, dan efisiensi biaya.</p>
+<p>Lihat <a href="/docs/id/configure_mq.md">Konfigurasi terkait MQ</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<h3 id="woodpecker" class="common-anchor-header"><code translate="no">woodpecker</code><button data-href="#woodpecker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Konfigurasi terkait Woodpecker, yang digunakan untuk mengelola log Milvus dari operasi mutasi terbaru, streaming log keluaran, serta menyediakan pembacaan dan penulisan log berurutan yang tertanam.</p>
+<p>Lihat <a href="/docs/id/configure_woodpecker.md">Konfigurasi terkait Woodpecker</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="pulsar" class="common-anchor-header"><code translate="no">pulsar</code><button data-href="#pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -165,8 +182,8 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Konfigurasi terkait Pulsar, yang digunakan untuk mengelola log Milvus dari operasi mutasi terbaru, log streaming keluaran, dan menyediakan layanan publikasi-langganan log.</p>
-<p>Lihat <a href="/docs/id/configure_pulsar.md">Konfigurasi terkait Pulsar</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
+    </button></h3><p>Konfigurasi terkait Pulsar, yang digunakan untuk mengelola log Milvus dari operasi mutasi terbaru, log streaming keluaran, serta menyediakan layanan publikasi-langganan log.</p>
+<p>Lihat <a href="/docs/id/configure_pulsar.md">Konfigurasi terkait pulsar</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="rocksmq" class="common-anchor-header"><code translate="no">rocksmq</code><button data-href="#rocksmq" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,9 +199,9 @@ Pada rilis saat ini, semua parameter hanya berlaku setelah dikonfigurasi saat Mi
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Jika Anda ingin mengaktifkan Kafka, konfigurasi Pulsar perlu dikomentari</p>
+    </button></h3><p>Jika Anda ingin mengaktifkan Kafka, Anda perlu mengomentari konfigurasi Pulsar</p>
 <p>kafka:</p>
-<p>daftarBroker: localhost:9092</p>
+<p>brokerList: localhost:9092</p>
 <p>saslUsername:</p>
 <p>saslPassword:</p>
 <p>saslMechanisms:</p>
@@ -200,8 +217,33 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
+<p>produsen:</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
 <p>batas waktu baca: 10</p>
+<p>queuedmaxkbytes: 100000</p>
 <p>Lihat <a href="/docs/id/configure_rocksmq.md">Konfigurasi terkait rocksmq</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<h3 id="mixCoord" class="common-anchor-header"><code translate="no">mixCoord</code><button data-href="#mixCoord" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Konfigurasi terkait mixCoord</p>
+<p>Lihat <a href="/docs/id/configure_mixcoord.md">Konfigurasi terkait mixCoord</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="rootCoord" class="common-anchor-header"><code translate="no">rootCoord</code><button data-href="#rootCoord" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -218,7 +260,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Konfigurasi terkait rootCoord, yang digunakan untuk menangani permintaan bahasa definisi data (DDL) dan bahasa kontrol data (DCL)</p>
-<p>Lihat <a href="/docs/id/configure_rootcoord.md">Konfigurasi terkait rootCoord</a> untuk penjelasan terperinci mengenai setiap parameter di bawah bagian ini.</p>
+<p>Lihat <a href="/docs/id/configure_rootcoord.md">Konfigurasi terkait rootCoord</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="proxy" class="common-anchor-header"><code translate="no">proxy</code><button data-href="#proxy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -234,7 +276,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Konfigurasi terkait proxy, yang digunakan untuk memvalidasi permintaan klien dan menyaring hasil yang dikembalikan.</p>
+    </button></h3><p>Konfigurasi terkait proxy, yang digunakan untuk memvalidasi permintaan klien dan membatasi hasil yang dikembalikan.</p>
 <p>Lihat <a href="/docs/id/configure_proxy.md">Konfigurasi terkait proxy</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="queryCoord" class="common-anchor-header"><code translate="no">queryCoord</code><button data-href="#queryCoord" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -251,7 +293,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Konfigurasi terkait queryCoord, digunakan untuk mengelola topologi dan penyeimbangan beban untuk node kueri, serta serah terima dari segmen yang berkembang ke segmen yang disegel.</p>
+    </button></h3><p>Konfigurasi terkait queryCoord, yang digunakan untuk mengelola topologi dan penyeimbangan beban untuk node kueri, serta serah terima dari segmen yang berkembang ke segmen yang disegel.</p>
 <p>Lihat <a href="/docs/id/configure_querycoord.md">Konfigurasi terkait queryCoord</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="queryNode" class="common-anchor-header"><code translate="no">queryNode</code><button data-href="#queryNode" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -349,7 +391,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Topik ini memperkenalkan konfigurasi Milvus yang terkait dengan saluran pesan.</p>
+    </button></h3><p>Topik ini memperkenalkan konfigurasi terkait saluran pesan (message channel) di Milvus.</p>
 <p>Lihat <a href="/docs/id/configure_msgchannel.md">Konfigurasi terkait msgChannel</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="log" class="common-anchor-header"><code translate="no">log</code><button data-href="#log" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -416,7 +458,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Mengonfigurasi TLS internal.</p>
+    </button></h3><p>Konfigurasikan TLS internal.</p>
 <p>Lihat <a href="/docs/id/configure_internaltls.md">Konfigurasi terkait internaltls</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="common" class="common-anchor-header"><code translate="no">common</code><button data-href="#common" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -449,7 +491,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>QuotaConfig, konfigurasi kuota dan batasan Milvus.</p>
+    </button></h3><p>QuotaConfig, konfigurasi kuota dan batas Milvus.</p>
 <p>Secara default, kami mengaktifkan:</p>
 <ol>
 <li><p>Perlindungan TT;</p></li>
@@ -496,12 +538,12 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>#Saat menggunakan pengindeksan GPU, Milvus akan memanfaatkan kumpulan memori (memory pool) untuk menghindari alokasi dan pelepasan memori yang sering terjadi.</p>
+    </button></h3><p>#Saat menggunakan pengindeksan GPU, Milvus akan memanfaatkan kumpulan memori untuk menghindari alokasi dan pelepasan memori yang sering.</p>
 <p>#di sini, Anda dapat mengatur ukuran memori yang ditempati oleh kumpulan memori, dengan satuan MB.</p>
 <p>#perhatikan bahwa ada kemungkinan Milvus mengalami crash jika kebutuhan memori aktual melebihi nilai yang ditetapkan oleh maxMemSize.</p>
 <p>#jika initMemSize dan MaxMemSize keduanya diatur ke nol,</p>
 <p>#Milvus akan secara otomatis menginisialisasi setengah dari memori GPU yang tersedia,</p>
-<p>#maxMemSize akan menggunakan seluruh memori GPU yang tersedia.</p>
+<p>#maxMemSize akan mencakup seluruh memori GPU yang tersedia.</p>
 <p>Lihat <a href="/docs/id/configure_gpu.md">Konfigurasi terkait GPU</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="streamingNode" class="common-anchor-header"><code translate="no">streamingNode</code><button data-href="#streamingNode" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -519,7 +561,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Konfigurasi apa pun yang terkait dengan server node streaming.</p>
-<p>Lihat <a href="/docs/id/configure_streamingnode.md">Konfigurasi terkait streamingNode</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<p>Lihat <a href="/docs/id/configure_streamingnode.md">Konfigurasi terkait streamingNode</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="streaming" class="common-anchor-header"><code translate="no">streaming</code><button data-href="#streaming" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -536,7 +578,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Konfigurasi apa pun yang terkait dengan layanan streaming.</p>
-<p>Lihat <a href="/docs/id/configure_streaming.md">Konfigurasi terkait streaming</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<p>Lihat <a href="/docs/id/configure_streaming.md">Konfigurasi terkait streaming</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
 <h3 id="knowhere" class="common-anchor-header"><code translate="no">knowhere</code><button data-href="#knowhere" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -554,3 +596,46 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
       </svg>
     </button></h3><p>Konfigurasi apa pun yang terkait dengan mesin pencari vektor knowhere</p>
 <p>Lihat <a href="/docs/id/configure_knowhere.md">Konfigurasi terkait knowhere</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>
+<h3 id="credential" class="common-anchor-header"><code translate="no">credential</code><button data-href="#credential" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>konfigurasi kredensial, mendukung apikey, AKSK, kredensial GCP</p>
+<p>contoh:</p>
+<p>kredensial:</p>
+<p>nama_kredensial_apikey_Anda:</p>
+<p>apikey:  # Kredensial API Key Anda</p>
+<p>nama_kredensial_AKSK_Anda:</p>
+<p>ID_kunci_akses:</p>
+<p>kunci_akses_rahasia:</p>
+<p>nama_kredensial_gcp_Anda:</p>
+<p>kredensial_json:</p>
+<p>Lihat <a href="/docs/id/configure_credential.md">Konfigurasi terkait kredensial</a> untuk deskripsi terperinci mengenai setiap parameter di bagian ini.</p>
+<h3 id="function" class="common-anchor-header"><code translate="no">function</code><button data-href="#function" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Konfigurasi apa pun yang terkait dengan fungsi</p>
+<p>Lihat <a href="/docs/id/configure_function.md">Konfigurasi terkait fungsi</a> untuk penjelasan terperinci mengenai setiap parameter di bagian ini.</p>

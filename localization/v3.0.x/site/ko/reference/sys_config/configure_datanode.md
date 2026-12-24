@@ -77,7 +77,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodedataSyncmaxParallelSyncMgrTasks" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasks</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasks" class="anchor-icon" translate="no">
+<h2 id="dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +92,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasks">
+    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore">
   <thead>
     <tr>
       <th class="width80">설명</th>
@@ -101,8 +101,8 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        데이터노드 동기화 관리자의 전체 최대 동시 동기화 작업 수      </td>
-      <td>256</td>
+      <td>        CPU 코어당 데이터노드 동기화 관리자의 최대 동시 동기화 작업 수      </td>
+      <td>16</td>
     </tr>
   </tbody>
 </table>
@@ -159,7 +159,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        건너뛴 기록 n개마다 1개를 소비합니다.      </td>
+      <td>        건너뛴 레코드 n개마다 1을 소모합니다.      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -188,8 +188,37 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        x초 동안 타임틱 메시지만 남아 있을 때 건너뛰기 모드를 켭니다.      </td>
+      <td>        x초 동안 타임틱 메시지만 남았을 때 건너뛰기 모드를 켭니다.      </td>
       <td>60</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodedataSyncioConcurrency" class="common-anchor-header"><code translate="no">dataNode.dataSync.ioConcurrency</code><button data-href="#dataNodedataSyncioConcurrency" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.dataSync.ioConcurrency">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        데이터노드 객체 저장소 I/O 풀(압축 및 통계 작업용 다운로드/업로드)의 동시성. 0 또는 음수는 자동(CPU*2)을 의미합니다.      </td>
+      <td>0</td>
     </tr>
   </tbody>
 </table>
@@ -218,7 +247,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   <tbody>
     <tr>
       <td>
-        <li>메모리에 버퍼링된 세그먼트 내 각 빈 로그 파일의 최대 크기입니다. 이 값을 초과하는 크기의 빈 로그 파일은 MinIO 또는 S3 서비스로 플러시됩니다.</li>      
+        <li>메모리에 버퍼링된 세그먼트 내 각 빈로그 파일의 최대 크기입니다. 이 값을 초과하는 크기의 빈로그 파일은 MinIO 또는 S3 서비스로 플러시됩니다.</li>      
         <li>단위: 바이트</li>      
         <li>이 매개변수를 너무 작게 설정하면 시스템이 소량의 데이터를 너무 자주 저장하게 됩니다. 너무 크게 설정하면 시스템의 메모리 요구량이 증가합니다.</li>      </td>
       <td>16777216</td>
@@ -544,7 +573,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        UpdateChannelCheckpoint RPC당 채널 체크포인트의 최대 개수.      </td>
+      <td>        UpdateChannelCheckpoint RPC당 최대 채널 체크포인트 수.      </td>
       <td>128</td>
     </tr>
   </tbody>
@@ -578,7 +607,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxConcurrentTaskNum" class="common-anchor-header"><code translate="no">dataNode.import.maxConcurrentTaskNum</code><button data-href="#dataNodeimportmaxConcurrentTaskNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportconcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.import.concurrencyPerCPUCore</code><button data-href="#dataNodeimportconcurrencyPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,7 +622,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxConcurrentTaskNum">
+    </button></h2><table id="dataNode.import.concurrencyPerCPUCore">
   <thead>
     <tr>
       <th class="width80">설명</th>
@@ -602,8 +631,8 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        데이터노드에서 동시에 실행할 수 있는 최대 가져오기/사전 가져오기 작업 수입니다.      </td>
-      <td>16</td>
+      <td>        CPU 코어당 가져오기/사전 가져오기 작업의 실행 동시성 단위입니다.      </td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -660,12 +689,12 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        가져오기 중에 데이터노드가 청크 관리자로부터 읽는 데이터 블록 크기(MB 단위).      </td>
+      <td>        가져오기 중 기본 삽입 버퍼 크기(MB 단위). 실제 버퍼 크기는 샤드 수를 기준으로 동적으로 계산됩니다.      </td>
       <td>16</td>
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxTaskSlotNum" class="common-anchor-header"><code translate="no">dataNode.import.maxTaskSlotNum</code><button data-href="#dataNodeimportmaxTaskSlotNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportreadDeleteBufferSizeInMB" class="common-anchor-header"><code translate="no">dataNode.import.readDeleteBufferSizeInMB</code><button data-href="#dataNodeimportreadDeleteBufferSizeInMB" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -680,7 +709,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxTaskSlotNum">
+    </button></h2><table id="dataNode.import.readDeleteBufferSizeInMB">
   <thead>
     <tr>
       <th class="width80">설명</th>
@@ -689,8 +718,192 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        각 가져오기/사전 가져오기 작업이 차지하는 슬롯의 최대 수입니다.      </td>
-      <td>16</td>
+      <td>        레거시 L0 가져오기 슬롯 추정 및 유형 지정 스냅샷 삭제 맵에 사용되는 삭제 메모리 할당량(MB 단위). 공유 L0 스냅샷 작업은 제한된 삭제 배치를 사용하며, 두 단계 모두에서 비트맵에 대한 리더별 삭제 할당량을 풀링합니다. 또한, 어드미션은 행 버퍼를 예약하며, 이 할당량의 2배보다 큰 가져오기 메모리 할당량을 필요로 합니다.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportreshardSpillMaxStreams" class="common-anchor-header"><code translate="no">dataNode.import.reshardSpillMaxStreams</code><button data-href="#dataNodeimportreshardSpillMaxStreams" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.reshardSpillMaxStreams">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        하나의 ImportTaskV3 재샤딩 실행이 열어둘 수 있는 스필 파일(Arrow IPC 스트림)의 최대 수입니다. 버킷은 고정 해시를 통해 스트림에 매핑되므로, 하나의 버킷에 속한 모든 범위는 정확히 하나의 파일에 포함되며, 스트림 수보다 버킷 수가 많은 실행에서도 이 상한치 이상의 파일을 열지 않습니다. 스트림 파일은 해당 범위가 모두 소모되는 즉시 제거되며, 실제 스트림 수는 min(버킷 수, 이 값)입니다. 최소 1 이상이어야 합니다.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportmemoryLimitPercentage" class="common-anchor-header"><code translate="no">dataNode.import.memoryLimitPercentage</code><button data-href="#dataNodeimportmemoryLimitPercentage" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.memoryLimitPercentage">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        임포트/프리임포트 태스크에 대한 메모리 제한의 백분율입니다.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportcopyObjectTimeout" class="common-anchor-header"><code translate="no">dataNode.import.copyObjectTimeout</code><button data-href="#dataNodeimportcopyObjectTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.copyObjectTimeout">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        스냅샷 복원 시 하나의 개체를 복사하는 데 걸리는 시간(초)으로, 재시도 횟수를 포함합니다.      </td>
+      <td>3600</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryInitialInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryInitialInterval</code><button data-href="#dataNodeimportwriteRetryInitialInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryInitialInterval">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>가져오기 쓰기 재시도를 위한 초기 백오프 간격(초). 양의 정수여야 하며,</li>      
+        <li>양수가 아니거나 구문 분석할 수 없는 값인 경우 기본값으로 대체됩니다.</li>      </td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryMaxInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryMaxInterval</code><button data-href="#dataNodeimportwriteRetryMaxInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryMaxInterval">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>가져오기 쓰기 재시도에 대한 최대 백오프 간격(초). 양의 정수여야 하며;</li>      
+        <li>양수가 아니거나 구문 분석할 수 없는 값인 경우 기본값으로 대체됩니다. 이 값을</li>      
+        <li>writeRetryInitialInterval의 두 배 이상으로 설정해야 하며, 그렇지 않으면 실제 상한값이 초기 간격의 두 배로 상향 조정됩니다.</li>      </td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodesnapshotcopyConcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.snapshot.copyConcurrencyPerCPUCore</code><button data-href="#dataNodesnapshotcopyConcurrencyPerCPUCore" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.snapshot.copyConcurrencyPerCPUCore">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>CPU 코어당 노드 전체의 동시 스냅샷 내보내기/복원 복사 허용 횟수: 각 DataNode는 CPU 코어 수 × 이 값만큼의 동시 파일 복사를 허용합니다.</li>
+        <li>허용 풀은 노드상의 스냅샷 내보내기 복사 작업과 스냅샷 복원 복사 작업이 공유합니다.</li>
+        <li>풀 크기는 DataNode 시작 시 한 번만 설정되므로, 이 값을 변경하려면 재시작이 필요합니다.</li>
+        <li>이 설정은 더 이상 효과가 없는, 사용이 중단된 ` <code translate="no">dataCoord.snapshot.exportCopyConcurrency</code>`을 대체합니다.</li>
+      </td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -718,7 +931,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        배치 모드에서 실행되는 레벨 0 압축을 위한 최소 여유 메모리 비율      </td>
+      <td>        배치 모드에서 실행되는 레벨 0 압축을 위한 최소 여유 메모리 비율입니다.      </td>
       <td>0.5</td>
     </tr>
   </tbody>
@@ -777,7 +990,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   <tbody>
     <tr>
       <td>        mixCompaction 수행 시 mergeSort 모드를 활성화할지 여부.      </td>
-      <td>false</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -829,13 +1042,133 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   <thead>
     <tr>
       <th class="width80">설명</th>
-      <th class="width20">기본값</th>
+      <th class="width20">기본값</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        TEXT 필드에 대한 기존 LOB 파일의 미사용 공간 비율에 대한 임계값입니다. 압축 과정에서 이 비율이 임계값보다 낮으면 Milvus는 기존 LOB 파일을 재사용합니다. 이 비율이 임계값 이상이면 Milvus는 남은 LOB 페이로드를 새로운 LOB 파일에 다시 기록하여 공간을 회수합니다.      </td>
+      <td>        TEXT 열 압축을 위한 빈 공간 비율 임계값입니다. hole_ratio &gt;= threshold인 경우 LOB 파일을 다시 작성하고, 그렇지 않은 경우 기존 LOB 파일을 재사용합니다.      </td>
       <td>0.3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodecompactionenableDeferredBloomFilter" class="common-anchor-header"><code translate="no">dataNode.compaction.enableDeferredBloomFilter</code><button data-href="#dataNodecompactionenableDeferredBloomFilter" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.compaction.enableDeferredBloomFilter">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>여러 출력 세그먼트를 생성할 것으로 예상되는 혼합 압축에서 기본 키 Blocked Bloom 필터의 크기 조정을 연기할지 여부입니다. DataCoord는 이 설정을 읽어와 압축 계획에 포함하여 DataNode로 전달합니다.</li>
+        <li>이 설정이 활성화되면 Milvus는 압축 후 필터를 구축하며, 사전 추정치 대신 각 출력 세그먼트에 기록된 실제 행 수에 따라 크기를 조정합니다. 이때 추정 용량은 초기 해시 캐시를 위한 참고 정보로만 사용됩니다. 이를 통해 추정치가 너무 높을 때 메모리가 과도하게 할당되는 것을 방지할 수 있으며, 부정확한 추정치는 메모리 사용량에만 영향을 미칠 뿐 정확성에는 영향을 미치지 않습니다.</li>
+        <li>단일 출력 세그먼트를 생성할 것으로 추정되는 혼합 압축은 항상 기존 크기 조정 방식을 사용합니다. 이 설정은 Basic Bloom 필터 유형에는 영향을 미치지 않습니다.</li>
+      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.inlineThreshold">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        이 임계값(바이트 단위)보다 작은 TEXT 값은 LOB 파일이 아닌 인라인으로 저장됩니다.      </td>
+      <td>65536</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.maxLobFileBytes">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        TEXT 열 저장을 위한 단일 LOB 파일의 최대 크기(바이트 단위).      </td>
+      <td>67108864</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.flushThresholdBytes">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        TEXT 열 라이터 버퍼의 플러시 임계값(바이트 단위).      </td>
+      <td>16777216</td>
     </tr>
   </tbody>
 </table>
@@ -863,7 +1196,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        초. 정상 종료 절차 없이 노드를 강제 중지합니다.      </td>
+      <td>        초. 정상적인 종료 절차 없이 노드를 강제 정지합니다.      </td>
       <td>1800</td>
     </tr>
   </tbody>
@@ -950,7 +1283,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        클러스터링 압축 작업 하나당 할당되는 워커 풀 크기입니다.      </td>
+      <td>        클러스터링 압축 작업 하나당 작업자 풀 크기.      </td>
       <td>8</td>
     </tr>
   </tbody>
@@ -974,13 +1307,42 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   <thead>
     <tr>
       <th class="width80">설명</th>
-      <th class="width20">기본값블룸 필터에 PK를 적용할 때의 병렬화 계수이며, 기본값은 4*CPU_C</th> 
+      <th class="width20">기본값블룸 필터에 PK를 적용할 때의 병렬화 계수이며, 기본값은 2*CPU_C</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        블룸 필터에 PK를 적용할 때의 병렬화 계수이며, 기본값은 4*CPU_CORE_NUM입니다.      </td>
-      <td>4</td>
+      <td>        블룸 필터에 PK를 적용할 때의 병렬화 계수이며, 기본값은 2*CPU_CORE_NUM입니다.      </td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodestorageformat" class="common-anchor-header"><code translate="no">dataNode.storage.format</code><button data-href="#dataNodestorageformat" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.storage.format">
+  <thead>
+    <tr>
+      <th class="width80">설명</th>
+      <th class="width20">기본값</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        데이터 삽입 시 저장 형식, 옵션: [parquet, vortex]      </td>
+      <td>parquet</td>
     </tr>
   </tbody>
 </table>
@@ -1013,93 +1375,6 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.inlineThreshold">
-  <thead>
-    <tr>
-      <th class="width80">설명</th>
-      <th class="width20">기본값</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        TEXT 필드 값의 저장 경로를 선택하는 데 사용되는 크기 임계값(바이트 단위). 이 임계값보다 작은 값은 필드 데이터 내에 인라인으로 저장됩니다. 이 임계값 이상인 값은 LOB 페이로드로 별도로 저장되며, 필드 데이터에는 내부 참조가 저장됩니다.      </td>
-      <td>65536</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.maxLobFileBytes">
-  <thead>
-    <tr>
-      <th class="width80">설명</th>
-      <th class="width20">기본값</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        TEXT 페이로드를 저장하는 단일 LOB 파일의 최대 크기(바이트 단위). LOB 파일이 이 크기에 도달하면 Milvus는 이후의 TEXT LOB 페이로드를 다른 LOB 파일에 기록합니다.      </td>
-      <td>67108864</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.flushThresholdBytes">
-  <thead>
-    <tr>
-      <th class="width80">설명</th>
-      <th class="width20">기본값</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Milvus가 증가 중인 세그먼트에서 버퍼링된 TEXT LOB 페이로드를 스토리지로 플러시하도록 트리거하는 버퍼 크기 임계값(바이트 단위).      </td>
-      <td>16777216</td>
-    </tr>
-  </tbody>
-</table>
 <h2 id="dataNodeip" class="common-anchor-header"><code translate="no">dataNode.ip</code><button data-href="#dataNodeip" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1124,7 +1399,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        dataNode의 TCP/IP 주소입니다. 지정되지 않은 경우 첫 번째 유니캐스트 가능한 주소를 사용합니다.      </td>
+      <td>        dataNode의 TCP/IP 주소. 지정되지 않은 경우, 첫 번째 유니캐스트 가능한 주소를 사용합니다.      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1182,7 +1457,7 @@ summary: Milvus용 dataNode를 구성하는 방법을 알아보세요.
   </thead>
   <tbody>
     <tr>
-      <td>        데이터노드가 전송할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
+      <td>        dataNode가 전송할 수 있는 각 RPC 요청의 최대 크기, 단위: 바이트      </td>
       <td>536870912</td>
     </tr>
   </tbody>

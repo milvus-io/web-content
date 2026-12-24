@@ -1,11 +1,11 @@
 ---
 id: decompounder-filter.md
-title: Разделитель сложных слов
+title: Фильтр «Decompounder»
 summary: >-
   Используйте фильтр «Разделение сложных слов» для разделения сложных слов с
   помощью встроенного словаря или зарегистрированного файлового ресурса.
 ---
-<h1 id="Decompounder" class="common-anchor-header">Разделитель сложных слов<button data-href="#Decompounder" class="anchor-icon" translate="no">
+<h1 id="Decompounder" class="common-anchor-header">Фильтр «Decompounder»<button data-href="#Decompounder" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -37,7 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Фильтр <code translate="no">decompounder</code> принимает словарь компонентов либо непосредственно в коде с помощью параметра <code translate="no">word_list</code>, либо из зарегистрированного файлового ресурса с помощью параметра <code translate="no">word_list_file</code>.</p>
+    </button></h2><p>Фильтр ` <code translate="no">decompounder</code> ` принимает словарь компонентов либо непосредственно в строке с помощью параметра ` <code translate="no">word_list</code> `, либо из зарегистрированного файлового ресурса с помощью параметра ` <code translate="no">word_list_file</code> `.</p>
 <h3 id="Inline-word-list" class="common-anchor-header">Встроенный список слов<button data-href="#Inline-word-list" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -181,8 +181,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для больших словарей компонентов — особенно для списков слов на целых языках — сохраните компоненты в файле и зарегистрируйте файл в качестве удалённого файлового ресурса, а затем укажите на него в фильтре с помощью параметра « <code translate="no">word_list_file</code> ». Вы можете использовать « <code translate="no">word_list_file</code> » отдельно или вместе со встроенным « <code translate="no">word_list</code> »; если заданы оба параметра, фильтр объединяет два источника в один список компонентов.</p>
-<p>Файл представляет собой обычный текст в кодировке UTF‑8, <strong>в каждой строке</strong> которого находится <strong>одно слово-компонент</strong>. Например:</p>
+    </button></h3><p>Для больших словарей компонентов — особенно для списков слов на целых языках — сохраните компоненты в файле и зарегистрируйте файл в качестве удалённого файлового ресурса, а затем укажите на него в фильтре с помощью параметра ` <code translate="no">word_list_file</code> `. Вы можете использовать ` <code translate="no">word_list_file</code> ` самостоятельно или вместе со встроенным ` <code translate="no">word_list</code>`; если заданы оба параметра, фильтр объединяет эти два источника в один список компонентов.</p>
+<p>Файл представляет собой простой текст в кодировке UTF‑8, <strong>в каждой строке</strong> которого находится <strong>одно слово-компонент</strong>. Например:</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -198,10 +198,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Ссылайтесь на зарегистрированный ресурс в фильтре с помощью параметра ` <code translate="no">word_list_file</code>`:</p>
+<p>Путь регистрации должен представлять собой полный ключ объекта в подкаталоге по умолчанию <code translate="no">file_resource</code> вашего настроенного ресурса <code translate="no">rootPath</code>, а размер файла не должен превышать ограничение на регистрацию в 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Полные правила префиксов и альтернативную форму <code translate="no">&quot;type&quot;: &quot;local&quot;</code> см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p>
+<p>Ссылайтесь на зарегистрированный ресурс в фильтре с помощью <code translate="no">word_list_file</code>:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -214,7 +215,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>Параметр ` <code translate="no">word_list_file</code> ` принимает объект со следующими полями:</p>
+<p>Параметр <code translate="no">word_list_file</code> принимает объект со следующими полями:</p>
 <table>
    <tr>
      <th><p><strong>Поле</strong></p></th>
@@ -222,7 +223,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Тип ресурса. Используйте <code translate="no">"remote"</code> для файла, зарегистрированного с помощью <code translate="no">add_file_resource</code>. Для варианта <code translate="no">"local"</code>, используемого в самохостируемых развертываниях, см. раздел <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
+     <td><p>Тип ресурса. Используйте <code translate="no">"remote"</code> для файла, зарегистрированного с помощью <code translate="no">add_file_resource</code>. Информацию о варианте <code translate="no">"local"</code>, используемом в развертываниях с собственным хостингом, см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -230,7 +231,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"decompounder.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"decompounder.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Примеры<button data-href="#Examples" class="anchor-icon" translate="no">

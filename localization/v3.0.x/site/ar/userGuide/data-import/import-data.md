@@ -2,7 +2,7 @@
 id: import-data.md
 order: 1
 title: استيراد البيانات
-summary: توضح هذه الصفحة الإجراءات المتبعة لاستيراد البيانات المعدة مسبقًا.
+summary: توضح هذه الصفحة الإجراءات اللازمة لاستيراد البيانات المعدة مسبقًا.
 ---
 <h1 id="Import-data" class="common-anchor-header">استيراد البيانات<button data-href="#Import-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -36,9 +36,14 @@ summary: توضح هذه الصفحة الإجراءات المتبعة لاست
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>لقد قمت بالفعل بإعداد بياناتك ووضعها في دلو Milvus.</p>
-<p>وإذا لم تكن قد قمت بذلك، فيجب عليك استخدام <strong>RemoteBulkWriter</strong> لإعداد البيانات أولاً، والتأكد من أن البيانات المُعدة قد تم نقلها بالفعل إلى دلو Milvus على مثيل MinIO الذي تم تشغيله مع مثيل Milvus الخاص بك. لمزيد من التفاصيل، راجع <a href="/docs/ar/prepare-source-data.md">إعداد البيانات المصدرية</a>.</p></li>
-<li><p>لقد قمت بالفعل بإنشاء مجموعة باستخدام المخطط الذي تستخدمه لإعداد بياناتك. إذا لم يكن الأمر كذلك، فراجع " <a href="/docs/ar/manage-collections.md">إدارة المجموعات</a>".</p></li>
+<li><p>لقد قمت بالفعل بإعداد بياناتك وإتاحتها لـ Milvus بإحدى الطرق التالية:</p>
+<ul>
+<li><p>وضعها في دلو Milvus.</p>
+<p>وإذا لم تكن قد قمت بذلك، فيجب عليك استخدام <strong>RemoteBulkWriter</strong> لإعداد بياناتك أولاً، والتأكد من أن البيانات المعدة قد تم نقلها بالفعل إلى دلو Milvus على مثيل MinIO الذي تم تشغيله مع مثيل Milvus الخاص بك. لمزيد من التفاصيل، راجع " <a href="/docs/ar/prepare-source-data.md">إعداد البيانات المصدر</a>".</p></li>
+<li><p>احتفظ بها في سلة خارجية متوافقة مع S3 ودع مهمة الاستيراد تقرأها مباشرةً.</p>
+<p>يمكن لعملية الاستيراد المجمّع العادية قراءة ملفات JSON وJSONL وCSV وParquet وNumPy مباشرةً من سلة خارجية متوافقة مع S3 باستخدام خيارات الاستيراد " <code translate="no">storage.*</code> " لكل طلب، دون الحاجة إلى نسخ الملفات إلى سلة Milvus أولاً. لمزيد من التفاصيل، راجع " <a href="#Import-from-an-external-S3-compatible-bucket">الاستيراد من سلة خارجية متوافقة مع S3</a>".</p></li>
+</ul></li>
+<li><p>لقد قمت بالفعل بإنشاء مجموعة بالمخطط الذي تستخدمه لإعداد بياناتك. إذا لم تكن قد قمت بذلك، فراجع <a href="/docs/ar/manage-collections.md">إدارة المجموعات</a>.</p></li>
 </ul>
 <div class="language-python">
 <p>يُنشئ مقتطف الشفرة التالي مجموعة بسيطة باستخدام المخطط المحدد. لمزيد من المعلومات حول المعلمات، راجع <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_schema.md"><code translate="no">create_schema()</code></a> و <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/MilvusClient/Collections/create_collection.md"><code translate="no">create_collection()</code></a> في مرجع SDK.</p>
@@ -132,24 +137,23 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
 <li><p><code translate="no">collectionName</code></p>
 <p>اسم المجموعة المستهدفة.</p></li>
 <li><p><code translate="no">files</code></p>
-<p>قائمة بالقوائم التي تحتوي على مسارات الملفات بالنسبة إلى المسار الجذري لحاوية Milvus على مثيل MioIO الذي تم تشغيله مع مثيل Milvus الخاص بك. القوائم الفرعية المحتملة هي كما يلي:</p>
+<p>قائمة من قوائم مسارات الملفات النسبية لمسار الجذر لحاوية Milvus على مثيل MinIO الذي تم تشغيله مع مثيل Milvus الخاص بك. القوائم الفرعية المحتملة هي كما يلي:</p>
 <ul>
 <li><p><strong>ملفات JSON</strong></p>
 <p>إذا كان الملف المُعد بتنسيق JSON، <strong>فيجب أن تحتوي كل قائمة فرعية على مسار ملف JSON واحد مُعد</strong>.</p>
 <pre><code translate="no">[
     <span class="hljs-string">&quot;/d1782fa1-6b65-4ff3-b05a-43a436342445/1.json&quot;</span>
-],
+]
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p><strong>ملفات Parquet</strong></p>
 <p>إذا كان الملف المُعد بتنسيق Parquet، <strong>فيجب أن تحتوي كل قائمة فرعية على مسار ملف Parquet واحد مُعد</strong>.</p>
 <pre><code translate="no">[
     <span class="hljs-string">&quot;/a6fb2d1c-7b1b-427c-a8a3-178944e3b66d/1.parquet&quot;</span>
 ]
-
 <button class="copy-code-btn"></button></code></pre></li>
 </ul></li>
 </ul>
-<p>القيم المحتملة التي يمكن إرجاعها هي كما يلي:</p>
+<p>النتائج المحتملة هي كما يلي:</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">200</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -157,6 +161,66 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
     <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
+<h3 id="Import-from-an-external-S3-compatible-bucket" class="common-anchor-header">الاستيراد من دلو خارجي متوافق مع S3<button data-href="#Import-from-an-external-S3-compatible-bucket" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>بدلاً من نسخ الملفات إلى دلو Milvus، يمكنك توجيه مهمة الاستيراد مباشرةً إلى دلو خارجي متوافق مع S3 عن طريق تمرير خيارات <code translate="no">storage.*</code> في خريطة <code translate="no">options</code> الخاصة بجسم الطلب. وبذلك تمتلك مهمة الاستيراد اتصالًا مخصصًا بالمصدر: حيث تُقرأ جميع ملفات البيانات من الحاوية المصدر التي تحددها، بينما تظل المقاطع والفهارس والملفات الوسيطة ونتائج الاستيراد تُكتب إلى وحدة التخزين المُعدة الخاصة بالمجموعة.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;collectionName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;target&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;files&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;exports/part-000.parquet&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;exports/part-001.parquet&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;options&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;storage.endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;s3.us-east-1.amazonaws.com&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.bucket&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;source-bucket&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.accessKeyID&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;source-access-key&gt;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.secretAccessKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&lt;source-secret-key&gt;&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;storage.region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-east-1&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<table>
+<thead>
+<tr><th>الخيار</th><th>المتطلبات / الإعداد الافتراضي</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">storage.type</code></td><td>اختياري. يُدعم <code translate="no">remote</code> فقط وهو الإعداد الافتراضي.</td></tr>
+<tr><td><code translate="no">storage.endpoint</code></td><td>مطلوب. مضيف أو <code translate="no">host:port</code> ، بدون مخطط أو بيانات اعتماد أو مسار أو استعلام أو جزء، على سبيل المثال <code translate="no">s3.us-east-1.amazonaws.com</code>.</td></tr>
+<tr><td><code translate="no">storage.bucket</code></td><td>مطلوب. اسم دلو S3 صالح.</td></tr>
+<tr><td><code translate="no">storage.accessKeyID</code></td><td>مطلوب. مفتاح وصول ثابت لحاوية المصدر.</td></tr>
+<tr><td><code translate="no">storage.secretAccessKey</code></td><td>مطلوب. مفتاح سري ثابت يطابق مفتاح الوصول.</td></tr>
+<tr><td><code translate="no">storage.useSSL</code></td><td>قيمة منطقية اختيارية، <code translate="no">true</code> بشكل افتراضي.</td></tr>
+<tr><td><code translate="no">storage.region</code></td><td>اختياري. عند حذفه، يتم تطبيق اكتشاف المنطقة من خلال SDK للتخزين.</td></tr>
+<tr><td><code translate="no">storage.useVirtualHost</code></td><td>قيمة منطقية اختيارية، <code translate="no">false</code> بشكل افتراضي.</td></tr>
+</tbody>
+</table>
+<div class="alert note">
+<ul>
+<li>أسماء الخيارات حساسة لحالة الأحرف. يتطلب توفير أي خيار <code translate="no">storage.*</code> تكوينًا كاملاً ومستقلاً للمصدر: لا يرث المصدر أبدًا بيانات اعتماد المجموعة أو إعدادات IAM أو الحاوية أو المسار الجذري. تؤدي الخيارات المفقودة أو المكررة أو غير المعروفة أو غير الصحيحة إلى فشل الطلب قبل جدولة المهمة.</li>
+<li><code translate="no">files</code> هي مفاتيح كائنات كاملة <strong>بالنسبة لحاوية المصدر</strong>، مثل <code translate="no">exports/part-000.parquet</code>. يتم رفض <code translate="no">/</code> وأنظمة URI (<code translate="no">s3://</code> ، <code translate="no">https://</code>) في بداية العنوان، ويتم تمرير المفاتيح إلى حاوية المصدر كما هي: لا يتم إضافة مسار جذر في البداية، ولا يتم توحيد مكونات النقطة أو الفواصل المتكررة. تظل المفاتيح التي تحتوي على فاصلة صالحة.</li>
+<li>تُعد أذونات قراءة الكائنات (GET/HEAD) كافية عند توفير <code translate="no">storage.region</code> ؛ وقد يتطلب حذف المنطقة اكتشاف موقع الحاوية. يقتصر الاستيراد على القراءة من الحاوية المصدر — ولا يتم اللجوء أبدًا إلى قراءة حاوية Milvus في حالة فشل المصدر.</li>
+<li><code translate="no">storage.*</code> يتم حجب القيم، بما في ذلك بيانات الاعتماد، في السجلات وإزالتها من مهمة الاستيراد بمجرد وصولها إلى حالة نهائية.</li>
+</ul>
+</div>
+<p><strong>قيود عمليات الاستيراد من الدلاء الخارجية</strong></p>
+<ul>
+<li><code translate="no">storage.*</code> يتم دعم الخيارات فقط لعمليات استيراد الملفات العادية (JSON، JSONL، CSV، Parquet، NumPy). ولا يمكن دمجها مع عمليات استعادة النسخ الاحتياطية، أو عمليات الاستيراد المستندة إلى اللقطات، أو عمليات استيراد المقاطع المخصصة للحذف فقط.</li>
+<li>يتم رفض عمليات الاستيراد من الحاويات الخارجية في المجموعة التي تتميز بتوبولوجيا النسخ المتماثل (CDC)، حتى عند تمكين عمليات الاستيراد العادية في المجموعات التي تتميز بالنسخ المتماثل باستخدام الالتزام اليدوي.</li>
+<li>يجب ترقية جميع الوكلاء والمنسقين وعمال الاستيراد في المجموعة إلى إصدار يدعم هذه الخيارات قبل استخدامها. يتجاهل العمال الأقدم الخيارات غير المعروفة بصمت ويقرؤون من تخزين المجموعة بدلاً من ذلك.</li>
+</ul>
 <h2 id="bulkimport-parameters" class="common-anchor-header"><code translate="no">bulk_import</code> المعلمات<button data-href="#bulkimport-parameters" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -181,15 +245,15 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
 <tbody>
 <tr><td><code translate="no">url</code></td><td><code translate="no">str</code></td><td>عنوان الخادم، على سبيل المثال <code translate="no">http://127.0.0.1:19530</code> أو <code translate="no">https://api.cloud.zilliz.com</code>.</td></tr>
 <tr><td><code translate="no">collection_name</code></td><td><code translate="no">str</code></td><td>المجموعة المستهدفة.</td></tr>
-<tr><td><code translate="no">db_name</code></td><td><code translate="no">str</code></td><td>قاعدة البيانات المستهدفة. تُرسل كرأس <code translate="no">DB-Name</code> لنظام RBAC.</td></tr>
-<tr><td><code translate="no">files</code></td><td><code translate="no">list[list[str]]</code></td><td>الملفات المتاحة بالفعل لمثيل Milvus، على سبيل المثال على MinIO. هذه <strong>مسارات من جانب الخادم، وليست عناوين URL للكائنات</strong>. كل قائمة فرعية عبارة عن ملف JSON أو Parquet واحد، أو مجموعة واحدة من ملفات NumPy.</td></tr>
-<tr><td><code translate="no">partition_name</code></td><td><code translate="no">str</code></td><td>القسم المستهدف. يتم تمريره عبر حجج كلمات رئيسية إضافية بدلاً من معلمة مُعلنة، لذا من السهل تفويته في التوقيع. اتركه فارغًا للمجموعات التي تستخدم مفتاح القسم.</td></tr>
+<tr><td><code translate="no">db_name</code></td><td><code translate="no">str</code></td><td>قاعدة البيانات المستهدفة. يتم إرسالها كرأس <code translate="no">DB-Name</code> لـ RBAC.</td></tr>
+<tr><td><code translate="no">files</code></td><td><code translate="no">list[list[str]]</code></td><td>الملفات المتاحة بالفعل لمثيل Milvus، على سبيل المثال على MinIO. هذه <strong>مسارات من جانب الخادم، وليست عناوين URL للكائنات</strong>. كل قائمة فرعية عبارة عن ملف JSON أو Parquet واحد، أو مجموعة واحدة من ملفات NumPy. عندما يحمل <code translate="no">options</code> إعدادات المصدر <code translate="no">storage.*</code> ، يكون كل إدخال بدلاً من ذلك مفتاح كائن نسبي إلى دلو المصدر الخارجي؛ انظر <a href="#Import-from-an-external-S3-compatible-bucket">الاستيراد من دلو خارجي متوافق مع S3</a>.</td></tr>
+<tr><td><code translate="no">partition_name</code></td><td><code translate="no">str</code></td><td>قسم الهدف. يتم تمريره عبر حجج كلمات رئيسية إضافية بدلاً من معلمة مُعلنة، لذا من السهل تجاهله في التوقيع. اتركه فارغًا للمجموعات التي تستخدم مفتاح تقسيم.</td></tr>
 <tr><td><code translate="no">object_url</code></td><td><code translate="no">str</code></td><td>عنوان URL لكائن واحد على تخزين الكائنات السحابي. تم استبداله بـ <code translate="no">object_urls</code>.</td></tr>
 <tr><td><code translate="no">object_urls</code></td><td><code translate="no">list[list[str]]</code></td><td>عناوين URL للكائنات في تخزين الكائنات السحابي، على سبيل المثال <code translate="no">s3://bucket/prefix/1.parquet</code>. كل قائمة فرعية تمثل كائنًا واحدًا أو بادئة واحدة تنتهي بـ <code translate="no">/</code>. استخدم هذا <strong>بدلاً من</strong> <code translate="no">files</code> ؛ فهما وسيلتا نقل مختلفتان، وليستا مترادفتين.</td></tr>
 <tr><td><code translate="no">cluster_id</code></td><td><code translate="no">str</code></td><td>معرف مجموعة Zilliz Cloud.</td></tr>
 <tr><td><code translate="no">project_id</code></td><td><code translate="no">str</code></td><td>معرف مشروع Zilliz Cloud، لقواعد بيانات المشروع.</td></tr>
 <tr><td><code translate="no">region_id</code></td><td><code translate="no">str</code></td><td>منطقة قاعدة بيانات المشروع.</td></tr>
-<tr><td><code translate="no">api_key</code></td><td><code translate="no">str</code></td><td>مفتاح واجهة برمجة التطبيقات (API)، أو <code translate="no">username:password</code> للمثيل المُستضاف ذاتيًا.</td></tr>
+<tr><td><code translate="no">api_key</code></td><td><code translate="no">str</code></td><td>مفتاح واجهة برمجة التطبيقات (API)، أو <code translate="no">username:password</code> للمثيل الذي يتم استضافته ذاتيًا.</td></tr>
 <tr><td><code translate="no">access_key</code> / <code translate="no">secret_key</code></td><td><code translate="no">str</code></td><td>بيانات اعتماد تخزين الكائنات لـ <code translate="no">object_urls</code>.</td></tr>
 <tr><td><code translate="no">token</code></td><td><code translate="no">str</code></td><td>رمز الجلسة لبيانات اعتماد تخزين الكائنات قصيرة الأجل.</td></tr>
 <tr><td><code translate="no">volume_name</code></td><td><code translate="no">str</code></td><td>وحدة تخزين Zilliz Cloud المراد الاستيراد منها. يتطلب <code translate="no">data_paths</code>.</td></tr>
@@ -197,11 +261,27 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/create&qu
 <tr><td><code translate="no">verify</code></td><td><code translate="no">bool</code> أو <code translate="no">str</code></td><td>التحقق من شهادة TLS الخاصة بالخادم؛ <code translate="no">True</code> بشكل افتراضي. يتم التعامل مع السلسلة على أنها مسار حزمة CA.</td></tr>
 <tr><td><code translate="no">cert</code></td><td><code translate="no">str</code> أو <code translate="no">tuple</code></td><td>شهادة العميل لـ TLS المتبادل: مسار ملف، أو زوج <code translate="no">('cert', 'key')</code>.</td></tr>
 <tr><td><code translate="no">headers</code></td><td><code translate="no">dict[str, str]</code></td><td>رؤوس HTTP إضافية مدمجة في الطلب؛ وتكون لقيم المتصل الأسبقية. استخدمها لإرسال مفتاح التماثل، على سبيل المثال <code translate="no">{IDEMPOTENCY_KEY_HEADER: &quot;nightly-2026-09-07-batch-3&quot;}</code> ؛ انظر <a href="/docs/ar/idempotent-import.md">الاستيراد المجمّع المتماثل</a>.</td></tr>
-<tr><td><code translate="no">options</code></td><td><code translate="no">dict</code></td><td>يتم توجيه خيارات الاستيراد الإضافية إلى الخادم في نص الطلب.</td></tr>
+<tr><td><code translate="no">options</code></td><td><code translate="no">dict</code></td><td>يتم توجيه خيارات الاستيراد الإضافية إلى الخادم في نص الطلب، مثل <code translate="no">auto_commit</code> ، أو مفاتيح <code translate="no">storage.*</code> التي تقرأ الملفات المصدرية من دلو خارجي متوافق مع S3؛ انظر <a href="#Import-from-an-external-S3-compatible-bucket">الاستيراد من دلو خارجي متوافق مع S3</a>.</td></tr>
 </tbody>
 </table>
 <p>يتم توجيه أي حجج كلمات رئيسية متبقية إلى <code translate="no">requests.post</code> ، لذا فإن <code translate="no">timeout</code> و <code translate="no">proxies</code>
 تعملان كما هو الحال هناك. يرسل الغلاف مهلة انتظار مدتها 20 ثانية بشكل افتراضي.</p>
+<h2 id="Snapshot-imports-in-CDC-replication" class="common-anchor-header">عمليات الاستيراد من اللقطات في تكرار CDC<button data-href="#Snapshot-imports-in-CDC-replication" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>تدعم عمليات الاستيراد القائمة على اللقطات خيارًا إضافيًا يقوم بقص ذيل اللقطة عند نقطة التفريغ لكل قناة في المجموعة المصدرية بحيث لا يقوم إعادة تشغيل CDC بتكرارها. تعد عمليات الاستيراد القائمة على اللقطات إلى مجموعة موجودة بالفعل جزءًا من أدوات النسخ الاحتياطي والاستعادة بدلاً من تدفق الاستيراد العادي؛ لمزيد من التفاصيل، راجع <a href="/docs/ar/bulk_import_in_cdc_replication.md#Snapshot-sourced-imports-and-the-CDC-time-boundary">وثائق Milvus CDC</a>.</p>
 <h2 id="Check-import-progress" class="common-anchor-header">التحقق من تقدم عملية الاستيراد<button data-href="#Check-import-progress" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -405,7 +485,8 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
 <li><p>يقتصر الحد الأقصى لعدد طلبات الاستيراد المتزامنة على <strong>1024</strong> طلبًا.</p></li>
 </ul>
 <ul>
-<li>يمكن تحديد اسم قسم واحد فقط في طلب الاستيراد. إذا لم يتم تحديد اسم قسم، فسيتم إدراج البيانات في القسم الافتراضي. بالإضافة إلى ذلك، لا يمكنك تعيين اسم قسم في طلب الاستيراد إذا كنت قد قمت بتعيين مفتاح القسم في المجموعة الهدف.</li>
+<li><p>يمكن تحديد اسم قسم واحد فقط في طلب الاستيراد. إذا لم يتم تحديد اسم قسم، فسيتم إدراج البيانات في القسم الافتراضي. بالإضافة إلى ذلك، لا يمكنك تعيين اسم قسم في طلب الاستيراد إذا كنت قد قمت بتعيين مفتاح القسم في المجموعة الهدف.</p></li>
+<li><p>تنطبق خيارات « <code translate="no">storage.*</code> » التي تقرأ الملفات المصدرية من دلو خارجي على عمليات استيراد الملفات العادية فقط. ولا يمكن دمجها مع عمليات استعادة النسخ الاحتياطية، أو عمليات الاستيراد المستندة إلى اللقطات، أو عمليات استيراد المقاطع المخصصة للحذف فقط، أو طوبولوجيات النسخ المتماثل (CDC). لمزيد من التفاصيل، راجع <a href="#Import-from-an-external-S3-compatible-bucket">«الاستيراد من دلو خارجي متوافق مع S3</a>».</p></li>
 </ul>
 <h2 id="Constraints" class="common-anchor-header">القيود<button data-href="#Constraints" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -422,19 +503,19 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قبل استيراد البيانات، تأكد من أنك على دراية بالقيود المتعلقة بسلوكيات Milvus التالية:</p>
+    </button></h2><p>قبل استيراد البيانات، تأكد من أنك قد أخذت في الاعتبار القيود المتعلقة بسلوكيات Milvus التالية:</p>
 <ul>
-<li><p>القيود المتعلقة بسلوك التحميل (Load):</p>
+<li><p>القيود المتعلقة بسلوك التحميل:</p>
 <ul>
-<li>إذا تم تحميل مجموعة بالفعل قبل الاستيراد، فيمكنك استخدام وظيفة «تحميل القسم» ( <code translate="no">refresh_load</code> ) لتحميل البيانات المستوردة حديثًا بعد اكتمال عملية الاستيراد.</li>
+<li>إذا تم تحميل مجموعة بالفعل قبل الاستيراد، فيمكنك استخدام وظيفة « <code translate="no">refresh_load</code> » لتحميل البيانات المستوردة حديثًا بعد اكتمال عملية الاستيراد.</li>
 </ul></li>
-<li><p>القيود المتعلقة بسلوكي الاستعلام والبحث:</p>
+<li><p>القيود المتعلقة بسلوكيات الاستعلام والبحث:</p>
 <ul>
 <li><p>قبل أن تصبح حالة مهمة الاستيراد " <strong>مكتملة" (Completed</strong>)، من المؤكد أن البيانات المستوردة حديثًا لن تظهر في عمليات الاستعلام والبحث.</p></li>
 <li><p>بمجرد أن تصبح حالة المهمة " <strong>مكتملة</strong>"،</p>
 <ul>
-<li><p>وإذا لم تكن المجموعة محملة، فيمكنك استخدام الدالة <code translate="no">load</code> لتحميل البيانات المستوردة حديثًا.</p></li>
-<li><p>إذا كانت المجموعة قد تم تحميلها بالفعل، فيمكنك استدعاء <code translate="no">load(is_refresh=True)</code> لتحميل البيانات المستوردة.</p></li>
+<li><p>وإذا لم تكن المجموعة محملة، يمكنك استخدام الدالة <code translate="no">load</code> لتحميل البيانات المستوردة حديثًا.</p></li>
+<li><p>وإذا كانت المجموعة قد تم تحميلها بالفعل، فيمكنك استدعاء الدالة <code translate="no">load(is_refresh=True)</code> لتحميل البيانات المستوردة.</p></li>
 </ul></li>
 </ul></li>
 <li><p>القيود المتعلقة بسلوك الحذف:</p>
@@ -458,4 +539,4 @@ curl --request POST &quot;http://${MILVUS_URI}/v2/vectordb/jobs/import/list&quot
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>نوصي بشدة باستخدام ميزة الاستيراد متعدد الملفات، التي تتيح لك تحميل عدة ملفات في طلب واحد. لا تعمل هذه الطريقة على تبسيط عملية الاستيراد فحسب، بل تعزز أيضًا أداء الاستيراد بشكل كبير. وفي الوقت نفسه، من خلال دمج عمليات التحميل، يمكنك تقليل الوقت المستغرق في إدارة البيانات وجعل سير عملك أكثر كفاءة.</p>
+    </button></h2><p>نوصي بشدة باستخدام ميزة الاستيراد متعدد الملفات، والتي تتيح لك تحميل عدة ملفات في طلب واحد. لا تعمل هذه الطريقة على تبسيط عملية الاستيراد فحسب، بل تعزز أيضًا أداء الاستيراد بشكل كبير. وفي الوقت نفسه، من خلال دمج عمليات التحميل، يمكنك تقليل الوقت المستغرق في إدارة البيانات وجعل سير عملك أكثر كفاءة.</p>

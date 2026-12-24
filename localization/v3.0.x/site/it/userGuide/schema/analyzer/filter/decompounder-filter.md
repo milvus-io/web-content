@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Il filtro <code translate="no">decompounder</code> suddivide le parole composte nei singoli componenti in base a un dizionario specificato, facilitando la ricerca delle parti dei termini composti. Questo filtro è particolarmente utile per le lingue che utilizzano frequentemente parole composte, come il tedesco.</p>
+    </button></h1><p>Il filtro <code translate="no">decompounder</code> suddivide le parole composte nelle singole parti che le compongono in base a un dizionario specificato, facilitando la ricerca delle parti dei termini composti. Questo filtro è particolarmente utile per le lingue che utilizzano frequentemente parole composte, come il tedesco.</p>
 <p>Il dizionario dei componenti può essere fornito direttamente tramite il parametro ` <code translate="no">word_list</code> ` oppure caricato da una <a href="/docs/it/manage-file-resources.md">risorsa file registrata</a> tramite il parametro ` <code translate="no">word_list_file</code> `.</p>
 <h2 id="Configuration" class="common-anchor-header">Configurazione<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -165,7 +165,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
 </table>
 <p>Il filtro " <code translate="no">decompounder</code> " opera sui termini generati dal tokenizer, pertanto deve essere utilizzato in combinazione con un tokenizer. Per un elenco dei tokenizer disponibili in Milvus, consultare la pagina <a href="/docs/it/standard-tokenizer.md">"Standard Tokenizer</a> " e le pagine correlate.</p>
-<p>Dopo aver definito i filtri " <code translate="no">analyzer_params</code>", è possibile applicarli a un campo " <code translate="no">VARCHAR</code> " durante la definizione dello schema di una collezione. Ciò consente a Milvus di elaborare il testo in quel campo utilizzando l’analizzatore specificato per una tokenizzazione e un filtraggio efficienti. Per ulteriori dettagli, consultare la sezione <a href="/docs/it/analyzer-overview.md#Example-use">"Esempio di utilizzo"</a>.</p>
+<p>Dopo aver definito i filtri " <code translate="no">analyzer_params</code>", è possibile applicarli a un campo " <code translate="no">VARCHAR</code> " durante la definizione dello schema di una collezione. Ciò consente a Milvus di elaborare il testo in quel campo utilizzando l’analizzatore specificato per una tokenizzazione e un filtraggio efficienti. Per i dettagli, consultare <a href="/docs/it/analyzer-overview.md#Example-use">"Esempio di utilizzo</a>".</p>
 <h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">Caricare i componenti delle parole da una risorsa file<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +182,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
         ></path>
       </svg>
     </button></h3><p>Per dizionari di componenti di grandi dimensioni — in particolare elenchi di parole di un'intera lingua — memorizzare i componenti in un file e registrare il file come risorsa file remota, quindi fare riferimento ad esso dal filtro tramite il parametro ` <code translate="no">word_list_file</code> `. È possibile utilizzare ` <code translate="no">word_list_file</code> ` da solo o insieme a ` <code translate="no">word_list</code>` in linea; quando entrambi sono impostati, il filtro unisce le due fonti in un unico elenco di componenti.</p>
-<p>Il file è un testo semplice in formato UTF‑8 con <strong>una parola che identifica un componente per riga</strong>. Ad esempio:</p>
+<p>Il file è un testo semplice in formato UTF‑8 con <strong>una parola componente per riga</strong>. Ad esempio:</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -198,10 +198,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Fai riferimento alla risorsa registrata nel filtro tramite ` <code translate="no">word_list_file</code>`:</p>
+<p>Il percorso di registrazione deve essere una chiave oggetto completa all’interno della sottodirectory predefinita <code translate="no">file_resource</code> del file <code translate="no">rootPath</code> configurato, e il file non deve superare il limite di registrazione di 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Per le regole complete relative ai prefissi e il formato alternativo <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, consultare <a href="/docs/it/manage-file-resources.md">Gestione delle risorse di file</a>.</p>
+<p>Fare riferimento alla risorsa registrata nel filtro tramite ` <code translate="no">word_list_file</code>`:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -222,7 +223,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Il tipo di risorsa. Utilizzare ` <code translate="no">"remote"</code> ` per un file registrato tramite ` <code translate="no">add_file_resource</code>`. Per la variante ` <code translate="no">"local"</code> ` utilizzata nelle distribuzioni self-hosted, fare riferimento a <a href="/docs/it/manage-file-resources.md">Gestione delle risorse file</a>.</p></td>
+     <td><p>Il tipo di risorsa. Utilizzare <code translate="no">"remote"</code> per un file registrato tramite <code translate="no">add_file_resource</code>. Per la variante <code translate="no">"local"</code> utilizzata nelle distribuzioni self-hosted, fare riferimento a <a href="/docs/it/manage-file-resources.md">Gestione delle risorse file</a>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -230,7 +231,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>La porzione relativa al nome del file nel percorso dell’object store della risorsa registrata (ad esempio, <code translate="no">"decompounder.txt"</code> se la risorsa è stata registrata su <code translate="no">path="file/decompounder.txt"</code>).</p></td>
+     <td><p>La porzione del nome del file contenuta nel percorso dell’object store della risorsa registrata (ad esempio, <code translate="no">"decompounder.txt"</code> se la risorsa è stata registrata su <code translate="no">path="file/file_resource/decompounder.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Esempi<button data-href="#Examples" class="anchor-icon" translate="no">

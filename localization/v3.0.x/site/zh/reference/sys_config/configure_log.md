@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: 了解如何为 Milvus 配置日志。
+summary: 了解如何配置 Milvus 的日志。
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">日志相关配置<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">与日志相关的配置<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,9 +45,9 @@ summary: 了解如何为 Milvus 配置日志。
   <tbody>
     <tr>
       <td>
-        <li>Milvus 日志级别。选项：debug、info、warn、error、panic 和 fatal。 </li>      
-        <li>建议在测试和开发环境下使用 debug 级别，在生产环境下使用 info 级别。</li>      </td>
-      <td>信息</td>
+        <li>Milvus 日志级别。选项：trace、debug、info、warn、error、panic 和 fatal。</li>      
+        <li>建议在测试和开发环境中使用“调试”级别，在生产环境中使用“信息”级别。</li>      </td>
+      <td>info</td>
     </tr>
   </tbody>
 </table>
@@ -69,7 +69,7 @@ summary: 了解如何为 Milvus 配置日志。
     </button></h2><table id="log.file.rootPath">
   <thead>
     <tr>
-      <th class="width80">说明</th>
+      <th class="width80">描述</th>
       <th class="width20">默认值</th> 
     </tr>
   </thead>
@@ -78,8 +78,8 @@ summary: 了解如何为 Milvus 配置日志。
       <td>
         <li>日志文件的根路径。</li>      
         <li>默认值为空，表示将日志文件输出到标准输出（stdout）和标准错误（stderr）。</li>      
-        <li>如果该参数设置为有效的本地路径，Milvus 将在此路径下写入并存储日志文件。</li>      
-        <li>将此参数设置为您有权限写入的路径。</li>      </td>
+        <li>如果将此参数设置为有效的本地路径，Milvus 会将日志文件写入并存储在此路径中。</li>      
+        <li>请将此参数设置为您有权写入的路径。</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -102,13 +102,13 @@ summary: 了解如何为 Milvus 配置日志。
     </button></h2><table id="log.file.maxSize">
   <thead>
     <tr>
-      <th class="width80">说明</th>
+      <th class="width80">描述</th>
       <th class="width20">默认值</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        日志文件的最大大小，单位：MB：MB。      </td>
+      <td>        日志文件的最大大小，单位：MB。      </td>
       <td>300</td>
     </tr>
   </tbody>
@@ -131,13 +131,13 @@ summary: 了解如何为 Milvus 配置日志。
     </button></h2><table id="log.file.maxAge">
   <thead>
     <tr>
-      <th class="width80">说明</th>
+      <th class="width80">描述</th>
       <th class="width20">默认值</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        日志文件自动清除前的最长保留时间，单位：天。最小值为 1。    </td>
+      <td>        日志文件在自动清除前的最大保留时间，单位：天。最小值为 1。      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -160,13 +160,13 @@ summary: 了解如何为 Milvus 配置日志。
     </button></h2><table id="log.file.maxBackups">
   <thead>
     <tr>
-      <th class="width80">说明</th>
+      <th class="width80">描述</th>
       <th class="width20">默认值</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        要备份的日志文件的最大数量，单位：天。最小值为 1。    </td>
+      <td>        要备份的日志文件最大数量，单位：天。最小值为 1。      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -195,8 +195,8 @@ summary: 了解如何为 Milvus 配置日志。
   </thead>
   <tbody>
     <tr>
-      <td>        Milvus 日志格式。选项：文本和 JSON    </td>
-      <td>文本</td>
+      <td>        Milvus 日志格式。选项：text 和 JSON      </td>
+      <td>text</td>
     </tr>
   </tbody>
 </table>
@@ -218,14 +218,14 @@ summary: 了解如何为 Milvus 配置日志。
     </button></h2><table id="log.stdout">
   <thead>
     <tr>
-      <th class="width80">说明</th>
+      <th class="width80">描述</th>
       <th class="width20">默认值</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        是否启用 Stdout      </td>
-      <td>真</td>
+      <td>        是否启用标准输出      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

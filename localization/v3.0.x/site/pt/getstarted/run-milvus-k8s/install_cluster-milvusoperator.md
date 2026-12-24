@@ -137,7 +137,7 @@ service/milvus-operator-controller-manager-metrics-service created
 service/milvus-operator-webhook-service created
 deployment.apps/milvus-operator-controller-manager created
 <button class="copy-code-btn"></button></code></pre>
-<p>Pode verificar se o pod do Milvus Operator está a ser executado da seguinte forma:</p>
+<p>Pode verificar se o pod do Milvus Operator está a funcionar da seguinte forma:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get pods -n milvus-operator</span>
 
 NAME                               READY   STATUS    RESTARTS   AGE
@@ -177,7 +177,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Assim que o pod do Milvus Operator estiver a funcionar, pode implementar um cluster do Milvus da seguinte forma.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>O comando acima implementa um cluster Milvus com <strong>o Woodpecker</strong> como fila de mensagens (recomendado para a v3.0.7) e todos os novos componentes arquitetónicos, incluindo o Streaming Node.</p>
+<p>O comando acima implementa um cluster Milvus com <strong>o Woodpecker</strong> como fila de mensagens (recomendado para a v3.0.8) e todos os novos componentes arquitetónicos, incluindo o Streaming Node.</p>
 <p><strong>Destaques da arquitetura nesta implementação:</strong></p>
 <ul>
 <li><strong>Fila de mensagens</strong>: <a href="/docs/pt/woodpecker.md">utiliza o Woodpecker</a> (reduz a manutenção da infraestrutura)</li>
@@ -188,7 +188,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>O nome da versão deve conter apenas letras, números e traços. Não são permitidos pontos no nome da versão.</li>
-<li><code translate="no">kubectl create -f</code> Evita a atualização cumulativa involuntária de um cluster existente do <code translate="no">my-release</code> (é devolvido um erro «<code translate="no">AlreadyExists</code> » em caso de colisão de nomes). Para implementar uma versão específica do Milvus (por exemplo, <code translate="no">v3.0.7</code>), descarregue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> e defina <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.7</code> antes de executar <code translate="no">kubectl create -f</code>.</li>
+<li><code translate="no">kubectl create -f</code> Evita a atualização cumulativa involuntária de um cluster existente do <code translate="no">my-release</code> (é devolvido o erro «<code translate="no">AlreadyExists</code> » em caso de colisão de nomes). Para implementar uma versão específica do Milvus (por exemplo, <code translate="no">v3.0.8</code>), descarregue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> e defina <code translate="no">spec.components.image</code> como <code translate="no">milvusdb/milvus:v3.0.8</code> antes de executar <code translate="no">kubectl create -f</code>.</li>
 <li>Também pode implementar uma instância do Milvus no modo autónomo, em que todos os seus componentes estão contidos num único pod. Para tal, altere o URL do ficheiro de configuração no comando acima para <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -210,7 +210,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Execute o seguinte comando para verificar o estado do cluster do Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Assim que o seu cluster Milvus estiver pronto, o resultado do comando acima deverá ser semelhante ao seguinte. Se o campo « <code translate="no">status.status</code> » permanecer como « <code translate="no">Unhealthy</code> », o seu cluster Milvus ainda está a ser criado.</p>
+<p>Assim que o seu cluster Milvus estiver pronto, a saída do comando acima deverá ser semelhante à seguinte. Se o campo « <code translate="no">status.status</code> » permanecer como « <code translate="no">Unhealthy</code> », o seu cluster Milvus ainda está a ser criado.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -276,7 +276,7 @@ my-release-minio-3                               1/1     Running   0          2m
 <div class="alert note">
 <p>Se tiver implementado o Milvus no modo autónomo, altere o nome do pod de « <code translate="no">my-release-milvus-proxy-xxxxxxxxxx-xxxxx</code> » para « <code translate="no">my-release-milvus-xxxxxxxxxx-xxxxx</code> ».</p>
 </div>
-<p>Em seguida, execute o comando seguinte para reencaminhar uma porta local para a porta em que o Milvus está a funcionar.</p>
+<p>Em seguida, execute o comando seguinte para redirecionar uma porta local para a porta em que o Milvus está a funcionar.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward service/my-release-milvus 27017:19530</span>
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -401,7 +401,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
       </svg>
     </button></h2><p>Esta implementação utiliza <strong>o Woodpecker</strong> como fila de mensagens, <strong>o etcd</strong> para metadados e <strong>o MinIO</strong> para armazenamento de objetos, todos provisionados pelo Milvus Operator. Para utilizar um backend diferente com o Operator, consulte:</p>
 <ul>
-<li>Fila de mensagens: <a href="/docs/pt/woodpecker.md">Woodpecker</a> (padrão) · <a href="/docs/pt/message_storage_operator.md#Configure-Pulsar">Pulsar</a> · <a href="/docs/pt/message_storage_operator.md#Configure-Kafka">Kafka</a> · <a href="/docs/pt/message_storage_operator.md#Configure-RocksMQ">RocksMQ</a></li>
+<li>Fila de mensagens: <a href="/docs/pt/woodpecker.md">Woodpecker</a> (predefinição) · <a href="/docs/pt/message_storage_operator.md#Configure-Pulsar">Pulsar</a> · <a href="/docs/pt/message_storage_operator.md#Configure-Kafka">Kafka</a> · <a href="/docs/pt/message_storage_operator.md#Configure-RocksMQ">RocksMQ</a></li>
 <li>Armazenamento de objetos: <a href="/docs/pt/object_storage_operator.md">Configurar o armazenamento de objetos com o Milvus Operator</a></li>
 <li>Metadados: <a href="/docs/pt/meta_storage_operator.md">Configure o etcd com o Milvus Operator</a></li>
 </ul>

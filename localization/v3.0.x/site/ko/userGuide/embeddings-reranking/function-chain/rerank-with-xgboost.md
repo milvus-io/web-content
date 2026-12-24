@@ -2,8 +2,8 @@
 id: rerank-with-xgboost.md
 title: XGBoost를 활용한 재순위 지정Compatible with Milvus 3.0.0+
 summary: >-
-  훈련된 UBJ XGBoost 모델을 파일 리소스로 등록하고, 이를 함수 체인에서 사용하여 QueryNode에서 검색 후보에 대한 순위를
-  재조정합니다.
+  훈련된 UBJ XGBoost 모델을 파일 리소스로 등록하고, 이를 함수 체인(Function Chain)에서 사용하여 QueryNode에서
+  검색 후보들의 순위를 재조정합니다.
 beta: Milvus 3.0.0+
 ---
 <h1 id="Rerank-with-XGBoost" class="common-anchor-header">XGBoost를 활용한 재순위 지정<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
@@ -21,8 +21,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>추천 및 순위 학습 파이프라인은 종종 벡터 유사도를 기반으로 후보 항목을 선별한 후, 가격, 클릭률, 인기 등 스칼라형 비즈니스 특징을 기반으로 한 표형 그라디언트 부스팅 의사결정 트리 모델을 통해 점수를 매깁니다. Function Chain을 통해 Milvus는 검색 과정에서 QueryNode 내부에서 직접 훈련된 XGBoost 모델을 평가하므로, 외부 재쿼리 및 재순위 지정으로 인한 왕복 처리를 피할 수 있습니다.</p>
-<p>이 가이드에서는 XGBoost 모델을 UBJ 형식으로 내보내고, <a href="/docs/ko/manage-file-resources.md">파일 리소스로</a> 등록한 후 이를 사용하여 검색 후보를 재순위화하는 방법을 설명합니다.</p>
+    </button></h1><p>추천 및 순위 학습 파이프라인은 종종 벡터 유사도를 기반으로 후보 항목을 선별한 후, 가격, 클릭률, 인기 등 스칼라 비즈니스 특징을 기반으로 한 표형 그라디언트 부스팅 결정 트리 모델을 통해 점수를 매깁니다. Function Chain을 통해 Milvus는 검색 과정에서 QueryNode 내부에서 직접 훈련된 XGBoost 모델을 평가하므로, 외부 재쿼리 및 재순위 지정으로 인한 왕복 처리를 피할 수 있습니다.</p>
+<p>이 가이드에서는 XGBoost 모델을 UBJ 형식으로 내보내고, <a href="/docs/ko/manage-file-resources.md">파일 리소스로</a> 등록한 후 이를 사용하여 검색 후보를 재순위 지정하는 방법을 설명합니다.</p>
 <h2 id="Limits" class="common-anchor-header">제한 사항<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -40,8 +40,8 @@ beta: Milvus 3.0.0+
       </svg>
     </button></h2><p>Function Chain 재순위를 위해 XGBoost 모델을 배포하기 전에, 모델과 스키마가 다음 제약 조건을 충족하는지 확인하십시오.</p>
 <ul>
-<li><strong>모델 형식</strong>: 유니버설 바이너리 JSON(<strong>UBJ</strong>, <code translate="no">.ubj</code>)만 지원됩니다. JSON 및 레거시 바이너리 XGBoost 형식은 지원되지 않습니다.</li>
-<li><strong>부스터 및 트리</strong>: <code translate="no">num_parallel_tree=1</code> 및 숫자형 특징 분할(numeric feature splits)이 포함된 <code translate="no">gbtree</code> 만 지원합니다. 범주형 분할(categorical splits), <code translate="no">gblinear</code> 및 <code translate="no">dart</code> 은 허용되지 않습니다.</li>
+<li><strong>모델 형식</strong>: Universal Binary JSON(<strong>UBJ</strong>, <code translate="no">.ubj</code>)만 지원됩니다. JSON 및 레거시 바이너리 XGBoost 형식은 지원되지 않습니다.</li>
+<li><strong>부스터 및 트리</strong>: <code translate="no">num_parallel_tree=1</code> 및 숫자형 특징 분할(numeric feature splits)이 포함된 <code translate="no">gbtree</code> 만 지원합니다. 범주형 분할(categorical splits), <code translate="no">gblinear</code> 및 <code translate="no">dart</code> 는 허용되지 않습니다.</li>
 <li><strong>지원되는 목적 함수</strong>: <code translate="no">reg:squarederror</code> 및 <code translate="no">binary:logistic</code> 만 지원합니다.</li>
 <li><strong>특성 필드</strong>: 위치 기반 숫자 스칼라 필드만 허용됩니다(<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code>, <code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code>). 인자 개수와 순서는 훈련된 모델과 일치해야 합니다. 리터럴 인자는 지원되지 않습니다. <code translate="no">NULL</code> 특성 값은 누락된 값(<code translate="no">NaN</code>)으로 평가되며, 각 노드의 훈련된 기본 분할 방향을 따릅니다.</li>
 <li><strong>스테이지 사용 가능 여부</strong>: <code translate="no">fn.xgboost(...)</code> 는 <code translate="no">L0_RERANK</code> (QueryNode에서 세그먼트별 스코어링)에서 실행되며, Proxy가 파일 리소스를 동기화하지 않기 때문에 <code translate="no">L2_RERANK</code> 에서는 사용할 수 없습니다. L0, L1 및 L2 스테이지를 처음 사용하는 경우, <a href="/docs/ko/function-chain-overview.md">함수 체인 개요를</a> 참조하십시오.</li>
@@ -118,7 +118,7 @@ booster = xgb.train(
 
 <span class="highlighted-wrapper-line">booster.save_model(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">모델을 파일 리소스로 업로드하고 등록하세요<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
+<h2 id="Upload-and-register-the-model-as-a-file-resource" class="common-anchor-header">모델을 파일 리소스로 업로드하고 등록합니다<button data-href="#Upload-and-register-the-model-as-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -134,7 +134,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p><code translate="no">product_ranker.ubj</code> 파일을 Milvus에서 사용하는 오브젝트 스토어 버킷에 업로드한 다음, <code translate="no">add_file_resource()</code> 를 통해 해당 오브젝트 키를 등록합니다.</p>
-<p>배포 환경의 오브젝트 스토리지 구성에 맞게 MinIO 엔드포인트, 자격 증명, 버킷 이름 및 <code translate="no">remote_path</code> 접두사(<code translate="no">file/...</code>)를 변경하십시오(오브젝트 키 접두사 규칙에 대해서는 <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’</a> 참조):</p>
+<p>배포 환경의 오브젝트 스토리지 구성에 맞게 MinIO 엔드포인트, 자격 증명, 버킷 이름 및 <code translate="no">remote_path</code> 접두사를 변경하십시오. 오브젝트 키는 구성된 <code translate="no">rootPath</code> 의 <code translate="no">file_resource</code> 하위 디렉터리로 시작하는 완전한 키여야 합니다(예: <code translate="no">rootPath: file</code> 을 사용하는 배포 환경의 경우 <code translate="no">file/file_resource/...</code> ). 또한 모델 파일은 64 MiB 등록 제한(<code translate="no">common.fileResource.maxFileSize</code>)을 초과해서는 안 됩니다. 전체 객체 키 접두사 규칙에 대해서는 <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’를</a> 참조하십시오:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -147,7 +147,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -163,8 +163,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> 구성된 버킷의 <code translate="no">remote_path</code> 에 객체가 존재하는지 동기식으로 검증합니다. QueryNodes는 <code translate="no">product_xgb_ranker</code> 을 참조하는 첫 번째 검색 요청 시 UBJ 모델을 메모리 내 캐시에 지연 로드합니다.</p>
-<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">다음 명령을 사용하여 L0 재순위를 실행하십시오. <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
+<p><code translate="no">add_file_resource()</code> 구성된 버킷의 <code translate="no">remote_path</code> 에 객체가 존재하는지 동기식으로 검증합니다. QueryNodes는 <code translate="no">product_xgb_ranker</code> 를 참조하는 첫 번째 검색 요청 시 UBJ 모델을 메모리 내 캐시에 지연 로드합니다.</p>
+<h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">다음과 같이 L0 재순위를 실행합니다. <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -179,7 +179,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>4개의 상품으로 구성된 카탈로그를 가정해 보겠습니다. 상품 <code translate="no">1</code> (<code translate="no">Budget cable</code>)은 쿼리 벡터 <code translate="no">[1.0, 0.0]</code> 과 정확히 일치하지만, <code translate="no">price_score</code> (<code translate="no">0.15</code>)와 <code translate="no">popularity</code> (<code translate="no">0.20</code>) 점수가 낮은 반면, 상품 <code translate="no">2</code> (<code translate="no">Flagship headphones</code>)과 <code translate="no">4</code> (<code translate="no">Studio microphone</code>)은 훨씬 더 높은 특징 점수를 가지고 있으며, 상품 <code translate="no">3</code> (<code translate="no">Travel adapter</code>)은 중간 수준에 위치합니다.</p>
+    </button></h2><p>4개의 상품으로 구성된 카탈로그를 고려해 보겠습니다. 상품 <code translate="no">1</code> (<code translate="no">Budget cable</code>)은 쿼리 벡터 <code translate="no">[1.0, 0.0]</code> 과 정확히 일치하지만, <code translate="no">price_score</code> (<code translate="no">0.15</code>)와 <code translate="no">popularity</code> (<code translate="no">0.20</code>) 점수가 낮은 반면, 상품 <code translate="no">2</code> (<code translate="no">Flagship headphones</code>)과 <code translate="no">4</code> (<code translate="no">Studio microphone</code>)은 훨씬 더 높은 특징 점수를 가지고 있으며, 상품 <code translate="no">3</code> (<code translate="no">Travel adapter</code>)은 중간 수준입니다.</p>
 <p>컬렉션을 생성하고, 네 가지 제품을 삽입한 다음, <code translate="no">L0_RERANK</code> 에서 리콜된 후보들을 재순위 지정해 보십시오:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -306,7 +306,7 @@ raw_results = client.search(
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>시그모이드 함수는 단조 증가하므로 순위는 동일하게 유지되지만, 반환된 점수는 원시 로그 오즈 마진을 반영합니다(순위가 높은 상품은 양수, 순위가 낮은 상품은 음수).</p>
+<p>시그모이드 함수는 단조 증가하므로 순위는 동일하게 유지되지만, 반환된 점수는 원시 로그 오즈 마진을 반영합니다(순위가 높은 제품은 양수, 순위가 낮은 제품은 음수).</p>
 <h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">모델 리소스 업데이트 또는 제거<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -322,8 +322,8 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>QueryNodes를 재시작하지 않고 재훈련된 UBJ 모델을 배포하려면, 새로운 <code translate="no">.ubj</code> 객체를 새로운 객체 키에 업로드하고 새로운 <code translate="no">model_resource</code> 이름 아래에 등록하십시오(또는 리소스 이름을 제거한 후 다시 추가하십시오). 파일 리소스가 동기화되면 QueryNodes는 오래된 캐시된 모델 핸들을 자동으로 제거합니다.</p>
-<p>활성 검색에서 해당 모델 리소스를 참조하지 않게 된 후 리소스를 제거하려면:</p>
+    </button></h2><p>QueryNodes를 재시작하지 않고 재훈련된 UBJ 모델을 배포하려면, 새로운 <code translate="no">.ubj</code> 객체를 새로운 객체 키에 업로드하고 새로운 <code translate="no">model_resource</code> 이름 아래에 등록하십시오(또는 리소스 이름을 제거한 후 다시 추가하십시오). QueryNodes는 파일 리소스가 동기화될 때 오래된 캐시된 모델 핸들을 자동으로 제거합니다.</p>
+<p>활성 검색에서 더 이상 참조하지 않는 모델 리소스를 제거하려면:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Clean-up" class="common-anchor-header">정리<button data-href="#Clean-up" class="anchor-icon" translate="no">

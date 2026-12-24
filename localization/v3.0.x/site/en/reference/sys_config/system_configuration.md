@@ -39,7 +39,7 @@ In current release, all parameters take effect only after being configured at th
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>For the convenience of maintenance, Milvus classifies its configurations into sections based on its components, dependencies, and general usage.</p>
+    </button></h2><p>For the convenience of maintenance, Milvus classifies its configurations into 32 sections based on its components, dependencies, and general usage.</p>
 <h3 id="etcd" class="common-anchor-header"><code translate="no">etcd</code><button data-href="#etcd" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -141,15 +141,32 @@ In current release, all parameters take effect only after being configured at th
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus supports four MQ: rocksmq(based on RockDB), Pulsar, Kafka and Woodpecker.</p>
-<p>You can change your mq by setting mq.type field.</p>
-<p>If you don’t set mq.type field as default, there is a note about enabling priority if we config multiple mq in this file.</p>
+    </button></h3><p>Milvus supports four message queues (MQ): rocksmq (based on RocksDB), Pulsar, Kafka, and Woodpecker.</p>
+<p>You can change the MQ by setting the mq.type field.</p>
+<p>If the mq.type field is not set, the following priority is used when multiple MQs are configured in this file:</p>
 <ol>
-<li><p>standalone(local) mode: rocksmq(default) > Pulsar > Kafka</p></li>
-<li><p>cluster mode:  Pulsar(default) > Kafka (rocksmq is unsupported in cluster mode)</p></li>
-<li><p>Woodpecker can be used in both standalone and cluster mode by setting mq.type to woodpecker.</p></li>
+<li><p>standalone (local) mode: rocksmq (default) > Pulsar > Kafka > Woodpecker</p></li>
+<li><p>cluster mode: Pulsar (default) > Kafka (rocksmq is unsupported in cluster mode) > Woodpecker</p></li>
 </ol>
+<p>Note: These MQ priorities are compatible with existing instances. For new instances, it is recommended to explicitly use Woodpecker to achieve better performance, operational simplicity, and cost efficiency.</p>
 <p>See <a href="/docs/configure_mq.md">mq-related Configurations</a> for detailed description for each parameter under this section.</p>
+<h3 id="woodpecker" class="common-anchor-header"><code translate="no">woodpecker</code><button data-href="#woodpecker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Related configuration of woodpecker, used to manage Milvus logs of recent mutation operations, output streaming log, and provide embedded log sequential read and write.</p>
+<p>See <a href="/docs/configure_woodpecker.md">woodpecker-related Configurations</a> for detailed description for each parameter under this section.</p>
 <h3 id="pulsar" class="common-anchor-header"><code translate="no">pulsar</code><button data-href="#pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -200,8 +217,33 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
+<p>producer:</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
 <p>readTimeout: 10</p>
+<p>queuedmaxkbytes: 100000</p>
 <p>See <a href="/docs/configure_rocksmq.md">rocksmq-related Configurations</a> for detailed description for each parameter under this section.</p>
+<h3 id="mixCoord" class="common-anchor-header"><code translate="no">mixCoord</code><button data-href="#mixCoord" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Related configuration of mixCoord</p>
+<p>See <a href="/docs/configure_mixcoord.md">mixCoord-related Configurations</a> for detailed description for each parameter under this section.</p>
 <h3 id="rootCoord" class="common-anchor-header"><code translate="no">rootCoord</code><button data-href="#rootCoord" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -554,3 +596,46 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
       </svg>
     </button></h3><p>Any configuration related to the knowhere vector search engine</p>
 <p>See <a href="/docs/configure_knowhere.md">knowhere-related Configurations</a> for detailed description for each parameter under this section.</p>
+<h3 id="credential" class="common-anchor-header"><code translate="no">credential</code><button data-href="#credential" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>credential configs, support apikey, AKSK, gcp credential</p>
+<p>examples:</p>
+<p>credential:</p>
+<p>your_apikey_crendential_name:</p>
+<p>apikey:  # Your apikey credential</p>
+<p>your_aksk_crendential_name:</p>
+<p>access_key_id:</p>
+<p>secret_access_key:</p>
+<p>your_gcp_credential_name:</p>
+<p>credential_json:</p>
+<p>See <a href="/docs/configure_credential.md">credential-related Configurations</a> for detailed description for each parameter under this section.</p>
+<h3 id="function" class="common-anchor-header"><code translate="no">function</code><button data-href="#function" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Any configuration related to functions</p>
+<p>See <a href="/docs/configure_function.md">function-related Configurations</a> for detailed description for each parameter under this section.</p>

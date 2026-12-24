@@ -241,9 +241,42 @@ schema.verify()
 <li><p>A Struct element itself cannot be null, such as <code translate="no">[null, {...}]</code>. A whole StructArray value can be null only when the StructArray field is nullable. Before Milvus 3.0.6, every Struct element must provide every subfield.</p></li>
 <li><p>Keys or Parquet children that are not subfields of the collection, including dropped subfields, are ignored.</p></li>
 <li><p>Starting in Milvus 3.0.6, a missing key or a <code translate="no">null</code> value for an element-nullable subfield imports as a null value for that Struct element, so files written before a subfield was added import without it. A <code translate="no">null</code> anywhere else fails the import. For an array subfield, <code translate="no">null</code> is a null inner array, and <code translate="no">null</code> inside the inner array is a null inner value when the subfield allows it.</p></li>
-<li><p>Starting in Milvus 3.0.6, binlog import, such as a backup restore, and snapshot-source import are rejected for collections that have element-nullable subfields or scalar array subfields.</p></li>
+<li><p>Starting in Milvus 3.0.8, binlog import (a restore from a backup) accepts collections that have element-nullable subfields, scalar array subfields, and added or dropped subfields. See <a href="#Backup-restore-sources">Backup restore sources</a>.</p></li>
 </ul>
 <p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> supports the StructArray shapes above in every supported format, including element-nullable subfields and nullable StructArray values. Use the same row shapes in the writer’s <code translate="no">add_row()</code> calls.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Backup restore sources<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Binlog import copies data from stored segments instead of reading row files, so it follows different rules from the file formats above. Starting in Milvus 3.0.8, binlog import accepts collections that have element-nullable subfields, scalar array subfields, and added or dropped subfields.</p>
+<table>
+<thead>
+<tr><th>Source</th><th>Element-nullable and scalar array subfields</th><th>Added or dropped subfields</th><th>Deletes in source data</th></tr>
+</thead>
+<tbody>
+<tr><td>Binlog restore of Storage V1 segments</td><td>Supported since 3.0.8. V1 segments cannot store these subfields, but a legacy V1 backup can be restored into a target collection that has them.</td><td>Supported since 3.0.8, under the conditions below</td><td>Delete records stored with the backup are replayed; the most recent deletes (not yet merged into the backed-up data files) are not, so some deleted entities can reappear</td></tr>
+<tr><td>Binlog restore of Storage V2 segments</td><td>Supported since 3.0.8</td><td>Supported since 3.0.8, under the conditions below</td><td>Delete records stored with the backup are replayed; the most recent deletes (not yet merged into the backed-up data files) are not, so some deleted entities can reappear</td></tr>
+</tbody>
+</table>
+<p>The following conditions apply when you restore such a collection:</p>
+<ul>
+<li><p><strong>Recreate the target with the source’s field IDs.</strong> Both sources identify columns by the physical field ID stored with the data, never by field name. Backup tools preserve the original field IDs when they recreate the collection; otherwise, replay the same sequence of schema changes on an identical initial schema.</p></li>
+<li><p><strong>Know what is checked before the read.</strong> Binlog restore does not compare schemas against the target: for Storage V1 backups the missing-column check runs up front, while for Storage V2 segments the up-front check covers vector fields only, and a missing required scalar column surfaces as a read failure.</p></li>
+<li><p><strong>Expect null fills for added subfields.</strong> Segments written before a subfield was added do not store its column. When the missing subfield is element-nullable, the import rebuilds each Struct element with the element count of a stored sibling subfield and fills that many null values — for a nested array subfield, that many null inner arrays. A nullable StructArray field whose subfields are all absent from a segment restores as null values.</p></li>
+<li><p><strong>Know when the import is rejected.</strong> The import fails when a required column has no source data: a target field that is not nullable, has no default value, and is not the dynamic field — function-output fields included, because functions do not re-run during a restore; a vector column that is neither nullable nor element-nullable; or a StructArray field whose stored data lacks a subfield that is not element-nullable. A StructArray field with none of its subfields stored is rejected when the field is not nullable.</p></li>
+<li><p><strong>Account for deletes.</strong> A backup restore replays the delete records included in the backup, but not the most recent deletes that had not yet been merged into the backed-up data files, so rows deleted at the source may reappear after the restore. To reduce this window, compact the source before taking the backup.</p></li>
+</ul>
 <p>For the schema-side limits, see <a href="/docs/structarray-limits.md#Import-and-storage-limits">StructArray Limits</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Set up BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"

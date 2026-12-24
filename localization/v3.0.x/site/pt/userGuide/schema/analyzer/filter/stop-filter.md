@@ -157,7 +157,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>Uma lista de palavras a remover da tokenização. Por predefinição, o filtro utiliza o dicionário « <code translate="no">_english_</code> » integrado. Pode substituí-lo ou alargá-lo de três formas:</p><ul><li><p><strong>Dicionários integrados</strong> – forneça um destes aliases de idioma para utilizar um dicionário predefinido:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Lista personalizada</strong> – passe um array com os seus próprios termos, por exemplo, <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Lista mista</strong> – combine aliases e termos personalizados, por exemplo, <code translate="no">["of", "to", "_english_"]</code>.</p><p>Para obter detalhes sobre o conteúdo exato de cada dicionário predefinido, consulte <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Para consultar o dicionário de árabe ou tailandês, consulte a <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">lista de palavras irrelevantes em árabe</a> ou <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">a lista de palavras irrelevantes em tailandês</a>.</p></li></ul></td>
+     <td><p>Uma lista de palavras a remover da tokenização. Por predefinição, o filtro utiliza o dicionário « <code translate="no">_english_</code> » incorporado. Pode substituí-lo ou alargá-lo de três formas:</p><ul><li><p><strong>Dicionários integrados</strong> – forneça um destes aliases de idioma para utilizar um dicionário predefinido:</p><p><code translate="no">"_arabic_"</code>, <code translate="no">"_english_"</code>, <code translate="no">"_danish_"</code>, <code translate="no">"_dutch_"</code>, <code translate="no">"_finnish_"</code>, <code translate="no">"_french_"</code>, <code translate="no">"_german_"</code>, <code translate="no">"_hungarian_"</code>, <code translate="no">"_italian_"</code>, <code translate="no">"_norwegian_"</code>, <code translate="no">"_portuguese_"</code>, <code translate="no">"_russian_"</code>, <code translate="no">"_spanish_"</code>, <code translate="no">"_swedish_"</code>, <code translate="no">"_thai_"</code></p></li><li><p><strong>Lista personalizada</strong> – passe um array com os seus próprios termos, por exemplo, <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>Lista mista</strong> – combine aliases e termos personalizados, por exemplo, <code translate="no">["of", "to", "_english_"]</code>.</p><p>Para obter detalhes sobre o conteúdo exato de cada dicionário predefinido, consulte <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. Para consultar o dicionário de árabe ou tailandês, consulte a <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">lista de palavras irrelevantes em árabe</a> ou <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">a lista de palavras irrelevantes em tailandês</a>.</p></li></ul></td>
    </tr>
 </table>
 <p>O filtro « <code translate="no">stop</code> » opera sobre os termos gerados pelo tokenizador, pelo que deve ser utilizado em combinação com um tokenizador. Para obter uma lista dos tokenizadores disponíveis no Milvus, consulte <a href="/docs/pt/standard-tokenizer.md">«Tokenizador Padrão»</a> e as suas páginas relacionadas.</p>
@@ -191,9 +191,10 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
+<p>O caminho de registo deve ser uma chave de objeto completa no subdiretório predefinido <code translate="no">file_resource</code> do seu <code translate="no">rootPath</code> configurado, e o ficheiro não deve exceder o limite de registo de 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Para consultar as regras completas de prefixo e o formato alternativo <code translate="no">&quot;type&quot;: &quot;local&quot;</code>, consulte <a href="/docs/pt/manage-file-resources.md">«Gerir recursos de ficheiros</a>».</p>
 <p>Faça referência ao recurso registado no filtro através de ` <code translate="no">stop_words_file</code>`:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
@@ -207,7 +208,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>O parâmetro ` <code translate="no">stop_words_file</code> ` aceita um objeto com os seguintes campos:</p>
+<p>O parâmetro <code translate="no">stop_words_file</code> aceita um objeto com os seguintes campos:</p>
 <table>
    <tr>
      <th><p><strong>Campo</strong></p></th>
@@ -215,7 +216,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>O tipo de recurso. Utilize « <code translate="no">"remote"</code> » para um ficheiro registado através de « <code translate="no">add_file_resource</code> ». Para a variante « <code translate="no">"local"</code> » utilizada em implementações auto-hospedadas, consulte <a href="/docs/pt/manage-file-resources.md">«Gerir recursos de ficheiros</a>».</p></td>
+     <td><p>O tipo de recurso. Utilize <code translate="no">"remote"</code> para um ficheiro registado através de <code translate="no">add_file_resource</code>. Para a variante <code translate="no">"local"</code> utilizada em implementações auto-hospedadas, consulte <a href="/docs/pt/manage-file-resources.md">«Gerir Recursos de Ficheiros</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -223,7 +224,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>A parte do nome do ficheiro do caminho do armazenamento de objetos do recurso registado (por exemplo, <code translate="no">"stop_words.txt"</code> se o recurso tiver sido registado em <code translate="no">path="file/stop_words.txt"</code>).</p></td>
+     <td><p>A parte do nome do ficheiro do caminho do armazenamento de objetos do recurso registado (por exemplo, <code translate="no">"stop_words.txt"</code> se o recurso tiver sido registado em <code translate="no">path="file/file_resource/stop_words.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">Exemplos<button data-href="#Examples" class="anchor-icon" translate="no">

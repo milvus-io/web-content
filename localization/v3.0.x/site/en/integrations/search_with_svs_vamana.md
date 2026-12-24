@@ -45,7 +45,7 @@ title: Search with SVS Vamana and Milvus
 <li>Familiarity with <a href="https://milvus.io/docs/faiss.md">FAISS index-factory strings</a></li>
 </ul>
 <div class="alert note">
-<p>SVS is not included in the default Milvus build. To use the <code translate="no">SVSVamana</code> factories, build Milvus from source with <code translate="no">make USE_SVS=ON</code>. In a build without SVS, index building fails because Faiss does not recognize the factory string.</p>
+<p>Milvus binaries for Linux x86-64 released since v3.0.7 include SVS by default; to opt out, build from source with <code translate="no">make USE_SVS=OFF</code>. In a build without SVS, index building fails because Faiss does not recognize the factory string. SVS indexes require an x86-64 CPU, and the LeanVec and LVQ index types additionally require an SVS runtime build that supports them on the host CPU.</p>
 </div>
 <p>LVQ and LeanVec compression run only on Intel CPUs, and run faster on CPUs with AVX-512. On other CPUs, index building fails for <code translate="no">LVQ*</code> and <code translate="no">LeanVec*</code> factory strings.</p>
 <h2 id="How-SVS-Vamana-works" class="common-anchor-header">How SVS Vamana works<button data-href="#How-SVS-Vamana-works" class="anchor-icon" translate="no">

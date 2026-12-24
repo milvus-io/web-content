@@ -2,9 +2,9 @@
 id: configure_localstorage.md
 related_key: configure
 group: system_configuration.md
-summary: تعرف على كيفية تكوين LocalStorage لـ Milvus.
+summary: تعرف على كيفية تهيئة localStorage لـ Milvus.
 ---
-<h1 id="localStorage-related-Configurations" class="common-anchor-header">التكوينات المتعلقة بالتخزين المحلي<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="localStorage-related-Configurations" class="common-anchor-header">الإعدادات المتعلقة بـ localStorage<button data-href="#localStorage-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,8 +45,10 @@ summary: تعرف على كيفية تكوين LocalStorage لـ Milvus.
     <tr>
       <td>
         <li>المسار المحلي لمكان تخزين البيانات المتجهة أثناء البحث أو الاستعلام لتجنب الوصول المتكرر إلى خدمة MinIO أو S3.</li>      
-        <li>تنبيه: سيؤثر تغيير هذه المعلمة بعد استخدام Milvus لفترة من الوقت على وصولك إلى البيانات القديمة.</li>      
-        <li>يوصى بتغيير هذه المعلمة قبل بدء تشغيل ميلفوس للمرة الأولى.</li>      </td>
+        <li>يجب أن يكون مسارًا مطلقًا لنظام الملفات. يرفض Milvus التشغيل إذا كانت هذه القيمة نسبية أو فارغة.</li>      
+        <li>لا يتم دعم ترحيل البيانات المكتوبة باستخدام مسار نسبي في الإصدارات الأقدم.</li>      
+        <li>تحذير: سيؤثر تغيير هذا المعامل بعد استخدام Milvus لفترة من الوقت على وصولك إلى البيانات القديمة.</li>      
+        <li>يُنصح بتغيير هذه المعلمة قبل تشغيل Milvus لأول مرة.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

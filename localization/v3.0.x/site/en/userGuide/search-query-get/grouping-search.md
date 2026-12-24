@@ -586,6 +586,85 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">strict_group_size</code>: This boolean parameter controls whether the system should strictly enforce the count set by <code translate="no">group_size</code>. When <code translate="no">strict_group_size=True</code>, the system will attempt to include the exact number of entities specified by <code translate="no">group_size</code> in each group (e.g., two paragraphs), unless there isn’t enough data in that group. By default (<code translate="no">strict_group_size=False</code>), the system prioritizes meeting the number of groups specified by the <code translate="no">limit</code> parameter, rather than ensuring each group contains <code translate="no">group_size</code> entities. This approach is generally more efficient in cases where data distribution is uneven.</p></li>
 </ul>
 <p>For additional parameter details, refer to <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">Group by multiple fields or JSON paths<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Besides a single scalar field, you can group search results by a combination of scalar fields or by a path into a JSON field. Use <code translate="no">group_by_fields</code> (a list of field names) to group by composite keys, and use a bracketed path as the grouping field to group by a JSON value.</p>
+<p>To group by multiple scalar fields, pass the field names together. The following example groups results by the combined values of <code translate="no">category</code> and <code translate="no">brand</code>, so that each group represents a unique category-brand pair:</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>To group by a value nested inside a JSON field, pass the path instead of a plain field name. The path can reference a JSON field, such as <code translate="no">metadata[&quot;category&quot;]</code> (including multi-level paths such as <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>), or a key stored in the <a href="/docs/enable-dynamic-field.md">dynamic field</a>, such as <code translate="no">$meta[&quot;label&quot;]</code>. Milvus resolves a grouping field by exact schema-field name first; a bracketed reference whose prefix is a JSON field is treated as a JSON path, and any other unmatched name is resolved against the dynamic field.</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Note the following constraints:</p>
+<ul>
+<li><strong>JSON paths are single-field only.</strong> A JSON or dynamic-field path cannot be combined with other grouping fields in the same request. Among the grouping fields, at most one can be a JSON field (with or without a path).</li>
+<li><strong>Path resolution.</strong> The path prefix must be a JSON field in the schema or the dynamic field. A name that matches neither errors when the collection has no dynamic field.</li>
+<li><strong>Groupable data types.</strong> ANN search can group by <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code>, and <code translate="no">JSON</code> fields (whole field or path). Grouping by floating-point, array, or binary-vector fields returns an error.</li>
+<li><strong>Singular and plural spellings.</strong> If both <code translate="no">group_by_field</code> (singular) and <code translate="no">group_by_fields</code> (plural) are supplied, Milvus uses the singular value and ignores the plural list. In the RESTful API, do not mix the top-level <code translate="no">groupingField</code> with <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> in <code translate="no">searchParams</code>; such requests are rejected as ambiguous.</li>
+<li><strong>Scalar-query aggregation differs.</strong> Grouping in <a href="/docs/get-and-scalar-query.md#Aggregate-Query-Results">aggregate queries</a> (<code translate="no">query()</code> with <code translate="no">group_by_fields</code> and aggregation expressions) supports multiple fields but only <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, and <code translate="no">TIMESTAMPTZ</code>, and does not accept JSON fields or JSON paths.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Order groups by a scalar field<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -55,7 +55,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>При простой настройке достаточно просто установить токенизатор на значение <code translate="no">&quot;jieba&quot;</code>. Например:</p>
+    </button></h3><p>При простой настройке достаточно просто установить токенизатор в значение <code translate="no">&quot;jieba&quot;</code>. Например:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -306,7 +306,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">dict</code></p></td>
-     <td><p>Список словарей, которые анализатор загрузит в качестве источника словарного запаса. Встроенные варианты:</p><ul><li><p><code translate="no">"_default_"</code>: Загружает встроенный в движок словарь упрощённого китайского языка. Подробности см. в фай <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">ле dict.txt</a>.</p></li><li><p><code translate="no">"_extend_default_"</code>: Загружает всё содержимое файла <code translate="no">"_default_"</code> плюс дополнительное дополнение для традиционного китайского. Подробности см. в <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">файле dict.txt.big</a>.</p><p>Вы также можете комбинировать встроенный словарь с любым количеством пользовательских словарей. Пример: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
+     <td><p>Список словарей, которые анализатор загрузит в качестве источника словарного запаса. Встроенные варианты:</p><ul><li><p><code translate="no">"_default_"</code>: Загружает встроенный в движок словарь упрощённого китайского языка. Подробности см. в фай <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">ле dict.txt</a>.</p></li><li><p><code translate="no">"_extend_default_"</code>: Загружает всё содержимое файла <code translate="no">"_default_"</code>, а также дополнительное дополнение для традиционного китайского. Подробности см. в <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">файле dict.txt.big</a>.</p><p>Вы также можете комбинировать встроенный словарь с любым количеством пользовательских словарей. Пример: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
      <td><p><code translate="no">["_default_"]</code></p></td>
    </tr>
    <tr>
@@ -319,11 +319,17 @@ analyzerParams=<span class="hljs-string">&#x27;{
      <td><p>Булевый флаг, указывающий, следует ли включить скрытую марковскую модель (HMM) для вероятностной сегментации слов, отсутствующих в словаре.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>Доступно начиная с Milvus 3.0.8. Способ подсчёта позиций токенов, влияющий на сопоставление фраз и сопоставление по близости. Возможные значения:</p><ul><li><p><code translate="no">"char"</code>: Позиции подсчитываются по символам Unicode; каждый токен занимает столько позиций, сколько в нём символов.</p></li><li><p><code translate="no">"token"</code>: Позиции считаются по выведенным токенам; каждый токен занимает одну позицию. Требуется, чтобы параметр « <code translate="no">mode</code> » был установлен в значение « <code translate="no">"exact"</code> »: режим поиска « » выводит перекрывающиеся токены и не может выражать позиции на основе токенов, поэтому сочетание параметров « <code translate="no">"token"</code> » и « <code translate="no">"search"</code> » приводит к сбою при проверке схемы.</p></li></ul></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
 </table>
-<p>Чтобы загрузить большой пользовательский словарь из внешнего файла вместо его встраивания с помощью ` <code translate="no">dict</code>`, см. <a href="/docs/ru/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">раздел «Пользовательская настройка с использованием файла словаря»</a> ниже.</p>
-<p>После определения параметров ` <code translate="no">analyzer_params</code>` вы можете применить их к полю ` <code translate="no">VARCHAR</code> ` при определении схемы коллекции. Это позволяет Milvus обрабатывать текст в этом поле с использованием указанного анализатора для эффективной токенизации и фильтрации. Подробности см. в разделе <a href="/docs/ru/analyzer-overview.md#Example-use">«Пример использования</a>».</p>
+<p>В режиме <code translate="no">&quot;char&quot;</code> (по умолчанию) позиция каждого токена соответствует его смещению по символам во входных данных; в режиме <code translate="no">&quot;token&quot;</code> позиции представляют собой последовательные индексы токенов. Настройки анализатора фиксируются при создании поля, поэтому выберите режим до начала загрузки данных.</p>
+<p>Чтобы загрузить большой пользовательский словарь из внешнего файла вместо его встраивания с помощью <code translate="no">dict</code>, см. раздел <a href="/docs/ru/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">«Пользовательская конфигурация с использованием файла словаря»</a> ниже.</p>
+<p>После определения параметров <code translate="no">analyzer_params</code> вы можете применить их к полю <code translate="no">VARCHAR</code> при определении схемы коллекции. Это позволяет Milvus обрабатывать текст в этом поле с использованием указанного анализатора для эффективной токенизации и фильтрации. Подробности см. в разделе <a href="/docs/ru/analyzer-overview.md#Example-use">«Пример использования</a>».</p>
 <!-- This section is published to both Cloud manuals, so the heading stays product-neutral. -->
-### Пользовательская настройка с помощью файла словаря
+### Пользовательская настройка с использованием файла словаря
 <p>Для больших пользовательских словарей — глоссариев по конкретным областям, терминологии продуктов или списков собственных имен — сохраните слова в файле и зарегистрируйте этот файл в качестве удалённого файлового ресурса, а затем укажите на него в токенизаторе с помощью параметра ` <code translate="no">extra_dict_file</code> `. Анализатор загрузит эти слова в свой словарь в дополнение к встроенному словарю.</p>
 <p>Файл представляет собой простой текст в кодировке UTF‑8, в котором каждый термин занимает отдельную строку. Например:</p>
 <pre><code translate="no" class="language-plaintext">结巴分词器
@@ -350,7 +356,7 @@ client = MilvusClient(
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;zh_terms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -365,7 +371,7 @@ client.add_file_resource(
 
 client.addFileResource(AddFileResourceReq.builder()
         .name(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-        .path(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+        .path(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
         .build());
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
@@ -386,7 +392,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     <span class="hljs-comment">// handle error</span>
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err.Error())
     <span class="hljs-comment">// handle error</span>
@@ -399,7 +405,7 @@ err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span cl
 
 client.<span class="hljs-title function_ invoke__">add_file_resource</span>(AddFileResourceRequest::<span class="hljs-title function_ invoke__">builder</span>()
     .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
     .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
@@ -415,7 +421,7 @@ milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localh
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.<span class="hljs-built_in">WithName</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>);
-add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>);
+add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>);
 status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_request);
 <span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
@@ -430,7 +436,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 
 <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">addFileResource</span>({
   <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;zh_terms&quot;</span>,
-  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
@@ -447,7 +453,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 <span class="hljs-keyword">await</span> client.AddFileResourceAsync(<span class="hljs-keyword">new</span> AddFileResourceReq
 {
     Name = <span class="hljs-string">&quot;zh_terms&quot;</span>,
-    Path = <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span> <span class="hljs-comment">// full S3 object key, including the rootPath prefix</span>
+    Path = <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span> <span class="hljs-comment">// complete object key: rootPath prefix + default file_resource directory</span>
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
@@ -457,10 +463,11 @@ curl --request POST \
   --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   --data-raw <span class="hljs-string">&#x27;{
     &quot;name&quot;: &quot;zh_terms&quot;,
-    &quot;path&quot;: &quot;file/zh_terms.txt&quot;
+    &quot;path&quot;: &quot;file/file_resource/zh_terms.txt&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Ссылка на зарегистрированный ресурс в токенизаторе с помощью <code translate="no">extra_dict_file</code>:</p>
+<p>Путь к регистрации должен представлять собой полный ключ объекта в подкаталоге по умолчанию <code translate="no">file_resource</code> вашего настроенного хранилища <code translate="no">rootPath</code>, а размер файла не должен превышать ограничение на регистрацию в 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Полные правила префиксов, ограничения по размеру и альтернативную форму <code translate="no">&quot;type&quot;: &quot;local&quot;</code> см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p>
+<p>Ссылайтесь на зарегистрированный ресурс в токенизаторе с помощью <code translate="no">extra_dict_file</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -654,7 +661,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>Тип ресурса. Используйте « <code translate="no">"remote"</code> » для файла, зарегистрированного с помощью « <code translate="no">add_file_resource</code> ». Информацию о варианте « <code translate="no">"local"</code> », используемом в самохостируемых развертываниях, см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
+     <td><p>Тип ресурса. Используйте « <code translate="no">"remote"</code> » для файла, зарегистрированного с помощью « <code translate="no">add_file_resource</code> ». Информацию о варианте « <code translate="no">"local"</code> », используемом в развертываниях с собственным хостингом, см. в разделе <a href="/docs/ru/manage-file-resources.md">«Управление файловыми ресурсами</a>».</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -662,7 +669,7 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"zh_terms.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/zh_terms.txt"</code>).</p></td>
+     <td><p>Часть пути к хранилищу объектов зарегистрированного ресурса, соответствующая имени файла (например, <code translate="no">"zh_terms.txt"</code>, если ресурс был зарегистрирован на сайте <code translate="no">path="file/file_resource/zh_terms.txt"</code>).</p></td>
    </tr>
 </table>
 <p>Слова, добавленные через <code translate="no">extra_dict_file</code>, объединяются со встроенным словарем, поэтому алгоритм сегментации jieba рассматривает их наряду с существующими записями. Появится ли какой-либо конкретный термин в качестве отдельного токена, зависит от выбора DAG с вероятностным взвешиванием в jieba — длинный пользовательский термин, такой как <code translate="no">向量数据库</code>, всё равно может быть разбит на <code translate="no">向量</code> + <code translate="no">数据库</code>, если эти более короткие записи имеют более высокую частотность во встроенном словаре.</p>
@@ -1003,6 +1010,6 @@ RunAnalyzerResp result = <span class="hljs-keyword">await</span> client.RunAnaly
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Для примера текста анализатор выдает следующие лексемы в указанном порядке. Объекты ответа SDK и формат вывода зависят от языка; ответ REST содержит эти лексемы по адресу <code translate="no">data.results[].tokens[].token</code>.</p>
+    </button></h3><p>Для примера текста анализатор выдает следующие токены в указанном порядке. Объекты ответа SDK и формат вывода зависят от языка; ответ REST содержит эти токены по адресу <code translate="no">data.results[].tokens[].token</code>.</p>
 <pre><code translate="no" class="language-plaintext">[&#x27;milvus&#x27;, &#x27;结巴分词器&#x27;, &#x27;中&#x27;, &#x27;文&#x27;, &#x27;测&#x27;, &#x27;试&#x27;]
 <button class="copy-code-btn"></button></code></pre>

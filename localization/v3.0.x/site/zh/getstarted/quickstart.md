@@ -37,7 +37,7 @@ title: 快速入门
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>请选择一种方式：使用 Milvus Lite 进行本地演示，或连接到您已部署的 Milvus 服务器。两种方式均可使用下文中的数据收集和查询示例。</p>
+    </button></h2><p>请选择一种方式：使用 Milvus Lite 进行本地示例，或连接到您已部署的 Milvus 服务器。两种方式均可使用下文中的 Collection 和查询示例。</p>
 <h3 id="Use-a-local-database" class="common-anchor-header">使用本地数据库<button data-href="#Use-a-local-database" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -54,10 +54,10 @@ title: 快速入门
         ></path>
       </svg>
     </button></h3><p>本指南使用 Milvus Lite，这是 PyMilvus Python SDK 的可选依赖项，可在本地运行。如需进行服务器部署，请参阅<a href="/docs/zh/install_standalone-docker.md">Docker</a>或<a href="/docs/zh/install_cluster-milvusoperator.md">Kubernetes</a>。</p>
-<p>在 macOS、Linux 或 Windows 系统上使用 Python 3.10 或更高版本，并确保 Milvus Lite 的依赖项（如<code translate="no">faiss-cpu</code> 和<code translate="no">pyarrow</code> ）的二进制 wheel 包已安装。示例中使用 PyMilvus 3.0.4 和 Milvus Lite 3.2.2。请显式安装这两个包：</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.4&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
+<p>在 macOS、Linux 或 Windows 系统上使用 Python 3.10 或更高版本，并确保 Milvus Lite 的依赖项（如<code translate="no">faiss-cpu</code> 和<code translate="no">pyarrow</code> ）有可用的二进制 wheel 包。示例中使用的是 PyMilvus 3.0.5 和 Milvus Lite 3.2.2。请显式安装这两个包：</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[milvus-lite]==3.0.5&quot;</span> <span class="hljs-string">&quot;milvus-lite==3.2.2&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>在 Windows 上，pip 会跳过 Milvus 3.0.4 中的<code translate="no">milvus-lite</code> 附加组件；上述命令明确指明了<code translate="no">milvus-lite</code> ，因此该本地路径在此处同样有效。有关仅安装 SDK 的要求，请参阅<a href="/docs/zh/install-pymilvus.md">《安装 Milvus Python SDK》</a>。</p>
+<p>在 Windows 上，pip 会跳过 Milvus 3.0.5 的<code translate="no">milvus-lite</code> 附加组件；上述命令明确指明了<code translate="no">milvus-lite</code> ，因此该本地路径在此处同样有效。有关仅安装 SDK 的要求，请参阅<a href="/docs/zh/install-pymilvus.md">《安装 Milvus Python SDK》</a>。</p>
 <div class="alert note">
 <blockquote>
 <p>如果您使用的是 Google Colab，为了启用刚安装的依赖项，可能需要<strong>重启运行时</strong>。（点击屏幕顶部的“Runtime”菜单，然后从下拉菜单中选择“Restart session”）。</p>
@@ -78,8 +78,8 @@ title: 快速入门
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>如果您已通过 Docker 或 Kubernetes 安装了 Milvus，或者拥有 Zilliz Cloud 端点，则只需安装 SDK 即可。PyMilvus 3.0.4 要求 Python 3.9 或更高版本；在此路径下，您无需本地 Lite 依赖项：</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.4&quot;</span>
+    </button></h3><p>如果您已通过 Docker 或 Kubernetes 安装了 Milvus，或者拥有 Zilliz Cloud 端点，则只需安装 SDK 即可。PyMilvus 3.0.5 要求 Python 3.9 或更高版本；在此路径下，您无需本地 Lite 依赖项：</p>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>请使用下一节中的服务器连接代码块，而非打开<code translate="no">.db</code> 路径。请确认 SDK 版本与您的服务器兼容；请参阅<a href="/docs/zh/release_notes.md">《发布说明》</a>。</p>
 <h2 id="Set-Up-Vector-Database" class="common-anchor-header">设置向量数据库<button data-href="#Set-Up-Vector-Database" class="anchor-icon" translate="no">
@@ -113,7 +113,7 @@ title: 快速入门
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>要创建本地 Milvus 向量数据库，请使用存储路径（例如<code translate="no">milvus_demo.db</code> ）实例化<code translate="no">MilvusClient</code> 。Milvus Lite 3.x 会在该路径下创建一个目录，即使其名称以<code translate="no">.db</code> 结尾也是如此。</p>
+    </button></h3><p>要创建本地 Milvus 向量数据库，请使用存储路径（例如<code translate="no">milvus_demo.db</code> ）实例化一个<code translate="no">MilvusClient</code> 。即使该路径名称以<code translate="no">.db</code> 结尾，Milvus Lite 3.x 仍会在该路径下创建一个目录。</p>
 <p>如果您有由 Milvus Lite 2.x 创建的数据库文件，请在迁移前使用旧版本将其导出。请勿直接使用 Milvus Lite 3.x 打开该文件。请参阅《<a href="/docs/zh/milvus_lite.md#Migrating-data-from-Milvus-Lite">从 Milvus Lite 迁移数据</a>》。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
@@ -139,7 +139,7 @@ client = MilvusClient(<span class="hljs-string">&quot;milvus_demo.db&quot;</span
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>, token=<span class="hljs-string">&quot;root:Milvus&quot;</span>)
 <button class="copy-code-btn"></button></code></pre>
-<p>若您已更改凭据，请使用新配置的凭据。下文示例均使用您选择的<code translate="no">client</code> ；这些示例无需单独的本地 Lite 数据库。</p>
+<p>若您已更改凭据，请使用已配置的凭据。下文示例均使用您选择的<code translate="no">client</code> ；无需单独的本地 Lite 数据库。</p>
 <h2 id="Create-a-Collection" class="common-anchor-header">创建Collection<button data-href="#Create-a-Collection" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -155,7 +155,7 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在 Milvus 中，我们需要一个 Collection 来存储向量及其关联的元数据。您可以将其视为传统 SQL 数据库中的表。创建 Collection 时，您可以定义 Schema 和索引参数来配置向量规格，例如维度、索引类型和距离度量。 此外，还有一些复杂的概念用于优化索引以提升向量搜索性能。目前，我们仅关注基础内容，并尽可能使用默认设置。至少，您只需设置Collection名称和Collection中向量字段的维度。</p>
+    </button></h2><p>在 Milvus 中，我们需要一个 Collection 来存储向量及其关联的元数据。您可以将其视为传统 SQL 数据库中的表。创建 Collection 时，您可以定义 Schema 和索引参数，以配置向量规格，例如维度、索引类型和距离度量。 此外，还有一些复杂的概念用于优化索引以提升向量搜索性能。目前，我们仅关注基础内容，并尽可能使用默认设置。至少，您只需设置Collection名称和Collection中向量字段的维度。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">if</span> client.has_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>):
     client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>)
 client.create_collection(
@@ -165,7 +165,7 @@ client.create_collection(
 <button class="copy-code-btn"></button></code></pre>
 <p>在上述配置中，</p>
 <ul>
-<li>主键和向量字段均使用默认名称（“id”和“向量”）。</li>
+<li>主键和向量字段均使用其默认名称（“id”和“向量”）。</li>
 <li>度量类型（向量距离定义）设置为默认值（<a href="https://milvus.io/docs/metric.md#Cosine-Similarity">COSINE</a>）。</li>
 <li>主键字段接受整数，且不自动递增（即不使用<a href="https://milvus.io/docs/schema.md">auto-id 功能</a>）。
 此外，您还可以按照此<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/create_schema.md">说明</a>正式定义 Collection 的 Schema。</li>
@@ -202,9 +202,9 @@ client.create_collection(
         ></path>
       </svg>
     </button></h2><p>首先，安装模型库。该包包含 PyTorch 等必要的机器学习工具。如果您的本地环境从未安装过 PyTorch，则下载该包可能需要一些时间。</p>
-<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.4&quot;</span>
+<pre><code translate="no" class="language-bash">python3 -m pip install <span class="hljs-string">&quot;pymilvus[model]==3.0.5&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>使用默认模型生成向量Embeddings。Milvus 要求数据以字典列表的形式输入，其中每个字典代表一条数据记录，称为实体。</p>
+<p>使用默认模型生成向量嵌入。Milvus 要求数据以字典列表的形式输入，其中每个字典代表一条数据记录，称为实体。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> model
 
 <span class="hljs-comment"># If connection to https://huggingface.co/ failed, uncomment the following path</span>
@@ -239,7 +239,7 @@ data = [
 Data has <span class="hljs-number">3</span> entities, <span class="hljs-keyword">each</span> <span class="hljs-keyword">with</span> fields:  dict_keys([<span class="hljs-string">&#x27;id&#x27;</span>, <span class="hljs-string">&#x27;vector&#x27;</span>, <span class="hljs-string">&#x27;text&#x27;</span>, <span class="hljs-string">&#x27;subject&#x27;</span>])
 Vector dim: <span class="hljs-number">768</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="Alternatively-Use-fake-representation-with-random-vectors" class="common-anchor-header">[替代方案] 使用随机向量作为模拟表示<button data-href="#Alternatively-Use-fake-representation-with-random-vectors" class="anchor-icon" translate="no">
+<h2 id="Alternatively-Use-fake-representation-with-random-vectors" class="common-anchor-header">[替代方案] 使用随机向量作为虚拟表示<button data-href="#Alternatively-Use-fake-representation-with-random-vectors" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -254,7 +254,7 @@ Vector dim: <span class="hljs-number">768</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>如果因网络问题无法下载模型，作为临时解决方案，您可以使用随机向量来表示文本，并仍可完成本示例。请注意，由于这些向量是虚拟的，因此搜索结果将无法反映语义相似性。</p>
+    </button></h2><p>若因网络问题无法下载模型，作为临时解决方案，您可以使用随机向量来表示文本，并仍可完成本示例。请注意，由于这些向量是虚拟的，因此搜索结果将无法反映语义相似性。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> random
 
 <span class="hljs-comment"># Text strings to search from.</span>
@@ -359,7 +359,7 @@ res = client.search(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no"><span class="hljs-keyword">data</span>: [<span class="hljs-string">&quot;[{&#x27;id&#x27;: 2, &#x27;distance&#x27;: 0.5859944820404053, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Born in Maida Vale, London, Turing was raised in southern England.&#x27;, &#x27;subject&#x27;: &#x27;history&#x27;}}, {&#x27;id&#x27;: 1, &#x27;distance&#x27;: 0.5118255615234375, &#x27;entity&#x27;: {&#x27;text&#x27;: &#x27;Alan Turing was the first person to conduct substantial research in AI.&#x27;, &#x27;subject&#x27;: &#x27;history&#x27;}}]&quot;</span>] , extra_info: {<span class="hljs-string">&#x27;cost&#x27;</span>: <span class="hljs-number">0</span>}
 <button class="copy-code-btn"></button></code></pre>
-<p>输出结果是一个结果列表，其中每一项都映射到一个向量搜索查询。每个查询包含一个结果列表，每个结果包含实体的主键、与查询向量的距离，以及通过指定的<code translate="no">output_fields</code> 获取的实体详细信息。</p>
+<p>输出结果是一个结果列表，其中每一项都映射到一个向量搜索查询。每个查询包含一个结果列表，每个结果包含实体的主键、与查询向量的距离，以及通过指定<code translate="no">output_fields</code> 获取的实体详细信息。</p>
 <h2 id="Vector-Search-with-Metadata-Filtering" class="common-anchor-header">带元数据过滤的向量搜索<button data-href="#Vector-Search-with-Metadata-Filtering" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -375,7 +375,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您还可以结合元数据值（在 Milvus 中称为“标量”字段，因为标量指非向量数据）进行向量搜索。这通过指定特定条件的过滤表达式来实现。让我们通过以下示例了解如何使用<code translate="no">subject</code> 字段进行搜索和过滤。</p>
+    </button></h2><p>您还可以结合元数据（在 Milvus 中称为“标量”字段，因为标量指非向量数据）的值进行向量搜索。这通过指定特定条件的过滤表达式来实现。让我们通过以下示例了解如何使用 `<code translate="no">subject</code> ` 字段进行搜索和过滤。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Insert more docs in another subject.</span>
 docs = [
     <span class="hljs-string">&quot;Machine learning has been used for drug design.&quot;</span>,
@@ -420,7 +420,7 @@ res = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>query() 是一项操作，用于检索所有符合特定条件（例如<a href="https://milvus.io/docs/boolean.md">筛选表达式</a>或特定 ID）的实体。</p>
+    </button></h3><p>query() 是一项操作，用于检索所有符合特定条件（例如<a href="https://milvus.io/docs/boolean.md">过滤表达式</a>或特定 ID）的实体。</p>
 <p>例如，检索所有标量字段具有特定值的实体：</p>
 <pre><code translate="no" class="language-python">res = client.query(
     collection_name=<span class="hljs-string">&quot;demo_collection&quot;</span>,
@@ -551,4 +551,4 @@ client.drop_collection(collection_name=<span class="hljs-string">&quot;demo_coll
         ></path>
       </svg>
     </button></h2><p>如果您正在使用 Claude Code 或 Cursor 等 AI 编码助手，可以安装<a href="https://github.com/zilliztech/milvus-skill">Milvus Skill</a>，以帮助您的 AI 工具编写正确的 Milvus 代码。</p>
-<p>有关更多代理工具（包括 MCP 服务器和精选提示词），请参阅《<a href="/docs/zh/milvus_for_agents.md">适用于 AI Agents 的 Milvus</a>》。</p>
+<p>有关更多智能 Agents 工具（包括 MCP 服务器和精选提示词），请参阅《<a href="/docs/zh/milvus_for_agents.md">适用于 AI Agents 的 Milvus</a>》。</p>

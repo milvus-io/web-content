@@ -20,7 +20,7 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h1><p>関数チェーンを使用して、<a href="/docs/ja/multi-vector-search.md">検索およびハイブリッド検索の</a>候補の融合、スコアリング、順序付け、および絞り込みの方法をカスタマイズします。このリファレンスでは、チェーンの構造、演算子、組み込み式、各ステージ固有の動作、最小バージョン要件、および互換性の制限について説明しています。</p>
-<p>実行可能な完全な手順については、<a href="/docs/ja/get-started-with-function-chain.md">「Function Chain のはじめに」を</a>参照してください。タスク別のガイドについては、<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">「Function Chain を使用したハイブリッド検索の再ランク付け</a>」、<a href="/docs/ja/rerank-with-xgboost.md">「XGBoost を使用した再ランク付け</a>」、および<a href="/docs/ja/choose-between-function-chain-and-rerank-functions.md">「Function Chain と再ランク付け関数の選択」</a>を参照してください。QueryNodes および Proxy 全体にわたる実行モデルについては、「<a href="/docs/ja/function-chain-overview.md">Function Chain の概要</a>」を参照してください。</p>
+<p>実行可能な完全な手順については、<a href="/docs/ja/get-started-with-function-chain.md">「Function Chain の入門」を</a>参照してください。タスク別のガイドについては、<a href="/docs/ja/rerank-hybrid-search-with-function-chain.md">「Function Chain を使用したハイブリッド検索の再ランク付け</a>」、<a href="/docs/ja/rerank-with-xgboost.md">「XGBoost を使用した再ランク付け</a>」、および<a href="/docs/ja/choose-between-function-chain-and-rerank-functions.md">「Function Chain と再ランク付け関数の選択」</a>を参照してください。QueryNodes および Proxy 全体にわたる実行モデルについては、「<a href="/docs/ja/function-chain-overview.md">Function Chain の概要</a>」を参照してください。</p>
 <h2 id="Version-requirements" class="common-anchor-header">バージョン要件<button data-href="#Version-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,12 +39,13 @@ beta: Milvus 3.0.0+
     </button></h2><p>機能ごとのサーバーの最小バージョン：</p>
 <table>
 <thead>
-<tr><th style="text-align:left">機能</th><th style="text-align:left">サーバーの最小バージョン</th></tr>
+<tr><th style="text-align:left">機能</th><th style="text-align:left">最小サーバーバージョン</th></tr>
 </thead>
 <tbody>
 <tr><td style="text-align:left">通常検索<code translate="no">L0_RERANK</code> および<code translate="no">L2_RERANK</code> （以下を含む）<code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">Milvus v3.0.0</td></tr>
 <tr><td style="text-align:left"><code translate="no">L1_RERANK</code> ステージ</td><td style="text-align:left">Milvus v3.0.1</td></tr>
 <tr><td style="text-align:left">ハイブリッド検索<code translate="no">merge</code> （トップレベル<code translate="no">L2_RERANK</code> およびサブ検索ごと<code translate="no">L0_RERANK</code> /<code translate="no">L1_RERANK</code></td><td style="text-align:left">Milvus v3.0.3</td></tr>
+<tr><td style="text-align:left">式入力としての動的フィールド (<code translate="no">$meta[...]</code>) パス</td><td style="text-align:left">Milvus v3.0.3</td></tr>
 </tbody>
 </table>
 <h2 id="Anatomy-of-a-function-chain" class="common-anchor-header">関数チェーンの構造<button data-href="#Anatomy-of-a-function-chain" class="anchor-icon" translate="no">
@@ -62,8 +63,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>関数チェーンは、実行<strong>段階</strong>、順序付けられた<strong>演算子の</strong>シーケンス、および<code translate="no">map</code> 演算子内で評価される<strong>式の</strong>3つの層で構成されています。</p>
-<p>以下の構造の抜粋では、式の引数は省略されています（<a href="#operators">「演算子」</a>および<a href="#built-in-expressions">「組み込み式</a>」の項で説明されています）：</p>
+    </button></h2><p>関数チェーンは、実行<strong>段階</strong>、順序付けられた<strong>演算子の</strong>シーケンス、および<code translate="no">map</code> 演算子内で評価される<strong>式の</strong>3 つの層で構成されています。</p>
+<p>以下の構造の抜粋では、式引数は省略されています（<a href="#operators">「演算子</a>」および<a href="#built-in-expressions">「組み込み式</a>」の項で説明されています）：</p>
 <pre><code translate="no" class="language-python">article_chain = (
 <span class="highlighted-wrapper-line">    FunctionChain(FunctionChainStage.L2_RERANK, name=<span class="hljs-string">&quot;article_ranking&quot;</span>)</span>
 <span class="highlighted-wrapper-line">    .<span class="hljs-built_in">map</span>(<span class="hljs-string">&quot;freshness&quot;</span>, fn.decay(...))  <span class="hljs-comment"># Derive a freshness score from published_at.</span></span>
@@ -83,7 +84,7 @@ beta: Milvus 3.0.0+
 <tr><td style="text-align:left"><strong>式</strong></td><td style="text-align:left"><code translate="no">map</code> 内で評価される計算：<code translate="no">fn.decay(...)</code> 、<code translate="no">fn.num_combine(...)</code> 、<code translate="no">fn.round_decimal(...)</code> 、<code translate="no">fn.rerank_model(...)</code> 、および<code translate="no">fn.xgboost(...)</code> 。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">search()</code> 、<code translate="no">hybrid_search()</code> 、または<code translate="no">AnnSearchRequest</code> 内の `<code translate="no">function_chains</code> ` に、1 つのチェーンまたはチェーンのリスト（各ステージにつき最大 1 つ）を渡します：</p>
+<p><code translate="no">search()</code> 、<code translate="no">hybrid_search()</code> 、または<code translate="no">AnnSearchRequest</code> 内の `<code translate="no">function_chains</code> ` 関数に、1 つのチェーンまたはチェーンのリスト（各ステージにつき最大 1 つ）を渡します：</p>
 <pre><code translate="no" class="language-python">results = client.search(
     ...,
 <span class="highlighted-wrapper-line">    function_chains=article_chain,</span>
@@ -148,10 +149,10 @@ results = client.hybrid_search(
 <p>サポートされている<code translate="no">merge</code> の戦略とパラメータ：</p>
 <table>
 <thead>
-<tr><th style="text-align:left">戦略</th><th style="text-align:left">許容されるパラメータ</th><th style="text-align:left">動作</th></tr>
+<tr><th style="text-align:left">戦略</th><th style="text-align:left">使用可能なパラメータ</th><th style="text-align:left">動作</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> （デフォルトは<code translate="no">60</code> 、<code translate="no">(0, 16384)</code> では有限）、オプションの<code translate="no">weights</code> （サブ検索ごとに<code translate="no">[0, 1]</code> に浮動小数点数 1 個）</td><td style="text-align:left">サブ検索間の相互ランク融合。<code translate="no">norm_score</code> を拒否する。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;rrf&quot;</code></td><td style="text-align:left"><code translate="no">k</code> （デフォルトは<code translate="no">60</code> 、<code translate="no">(0, 16384)</code> 内では有限）、オプションの<code translate="no">weights</code> （サブ検索ごとに<code translate="no">[0, 1]</code> に1つのfloat）</td><td style="text-align:left">サブ検索間の相互ランク融合。<code translate="no">norm_score</code> を拒否する。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">必須の<code translate="no">weights</code> （サブ検索ごとに<code translate="no">[0, 1]</code> に浮動小数点数1つ）、オプションの<code translate="no">norm_score</code> （PyMilvusではデフォルトで<code translate="no">True</code> 、省略された場合はサーバー上で<code translate="no">false</code> ）</td><td style="text-align:left">サブ検索スコアの重み付き線形結合。<code translate="no">k</code> は拒否されます。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">オプションの<code translate="no">norm_score</code> （PyMilvusではデフォルトで<code translate="no">True</code> 、省略した場合はサーバー上で<code translate="no">false</code> ）</td><td style="text-align:left">サブ検索全体で最大のスコアを保持します。<code translate="no">weights</code> および<code translate="no">k</code> を拒否します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;sum&quot;</code></td><td style="text-align:left">オプションの<code translate="no">norm_score</code> （PyMilvus ではデフォルトで<code translate="no">True</code> 、省略した場合はサーバー上で<code translate="no">false</code> ）</td><td style="text-align:left">サブ検索ごとのスコアを合計します。「<code translate="no">weights</code> 」および「<code translate="no">k</code> 」は拒否されます。</td></tr>
@@ -237,12 +238,12 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><th style="text-align:left">パラメータ</th><th style="text-align:left">目的</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">フィールド名、または既存のコレクションフィールド、システムフィールド、あるいは中間変数への<code translate="no">col(...)</code> 参照として、一次ソートキーを指定します。</td></tr>
-<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">一次ソート順：<code translate="no">True</code> （デフォルト）は大きい値を先に配置し、<code translate="no">False</code> は小さい値を先に配置します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">by</code></td><td style="text-align:left">フィールド名、または既存のコレクションフィールド、システムフィールド、中間変数への<code translate="no">col(...)</code> 参照として、一次ソートキーを指定します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">desc</code></td><td style="text-align:left">一次ソート順：<code translate="no">True</code> （デフォルト）は値の大きいものを先に配置し、<code translate="no">False</code> は値の小さいものを先に配置します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">tie_break_col</code></td><td style="text-align:left">オプションの二次キー（フィールド名または<code translate="no">col(...)</code> ）。一次キーの値が等しい場合に使用されます。常に昇順でソートされます。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">desc</code> は、値が大きい方が良いか小さい方が良いかによって選択します。元のベクトル検索スコアの<a href="/docs/ja/metric.md">「メトリックタイプ」</a>を参照するか、<code translate="no">map</code> の後に書き換えられたスコアの極性に合わせてください。<code translate="no">sort</code> は、計算式ではなくフィールド参照を受け入れます。派生値は、先行する<code translate="no">map</code> で先に計算してください。</p>
+<p><code translate="no">desc</code> は、値が大きい方が良いか小さい方が良いかによって選択してください。元のベクトル検索スコアについては<a href="/docs/ja/metric.md">「メトリックタイプ」</a>を参照するか、<code translate="no">map</code> による再計算後のスコアの極性に合わせてください。<code translate="no">sort</code> は、計算式ではなくフィールド参照を受け入れます。派生値は、先行する<code translate="no">map</code> で事前に計算しておいてください。</p>
 <h3 id="limit" class="common-anchor-header"><code translate="no">limit</code><button data-href="#limit" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -270,7 +271,7 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">結果を保持する前にスキップする上位候補の数。非負の整数でなければなりません。デフォルトは<code translate="no">0</code> です。</td></tr>
 </tbody>
 </table>
-<p>上位の候補者を選択する際、<code translate="no">sort</code> を<code translate="no">limit</code> の前に実行します。<code translate="no">limit</code> は上限値です。<code translate="no">offset</code> の後に残る候補者がこれより少ない場合、Milvusは利用可能な候補者のみを保持し、追加のエンティティを取得しません。</p>
+<p>上位の候補者を選択する際、<code translate="no">sort</code> を<code translate="no">limit</code> の前に実行します。<code translate="no">limit</code> は上限値です。<code translate="no">offset</code> の後に残る候補者がこれより少ない場合、Milvusは利用可能な候補者のみを保持し、追加のエンティティは取得しません。</p>
 <h2 id="Built-in-expressions" class="common-anchor-header">組み込み式<button data-href="#Built-in-expressions" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -286,14 +287,56 @@ article_chain.<span class="hljs-built_in">map</span>(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">map(output, expr)</code> に式を渡す際、<code translate="no">col(...)</code> を通じて、コレクション入力フィールド、システムフィールド（<code translate="no">$id</code> 、<code translate="no">$score</code> ）、または以前の中間変数を参照できます。</p>
-<p>組み込み式の概要：</p>
+    </button></h2><p><code translate="no">map(output, expr)</code> に式を渡して、コレクション入力フィールド、システムフィールド（<code translate="no">$id</code> 、<code translate="no">$score</code> ）、または<code translate="no">col(...)</code> を通じて以前の中間変数を参照します。</p>
+<h3 id="JSON-and-dynamic-field-inputs" class="common-anchor-header">JSONおよび動的フィールド入力<button data-href="#JSON-and-dynamic-field-inputs" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>式入力には、フィルタ式と同じ識別子構文を使用して、JSONフィールドや<a href="/docs/ja/enable-dynamic-field.md">動的フィールド</a>内にネストされた値を読み取る、角括弧で囲まれたパスを指定することもできます：</p>
+<pre><code translate="no" class="language-python">col(<span class="hljs-string">&#x27;metadata[&quot;price&quot;]&#x27;</span>)             <span class="hljs-comment"># Path inside a JSON field named metadata</span>
+col(<span class="hljs-string">&#x27;$meta[&quot;ctr&quot;]&#x27;</span>)                  <span class="hljs-comment"># Path inside the dynamic field</span>
+col(<span class="hljs-string">&#x27;metadata[&quot;product&quot;][&quot;price&quot;]&#x27;</span>)  <span class="hljs-comment"># Multi-level path</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Milvusは入力名を以下の順序で解決します。正確なスキーマフィールド名は当該フィールドに解決され、接頭辞がJSONフィールドである括弧付き参照はそのフィールド内のパスとして解決され、<code translate="no">$meta[...]</code> 参照は動的フィールド内のパスとして解決されます。それ以外はすべて拒否されます。</p>
 <table>
 <thead>
-<tr><th style="text-align:left">式</th><th style="text-align:left">サポートされるステージ</th><th style="text-align:left">入力フィールド</th><th style="text-align:left">出力型</th></tr>
+<tr><th style="text-align:left">入力参照</th><th style="text-align:left">解決</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0、L1、L2</td><td style="text-align:left">1つの数値フィールドまたは<code translate="no">TIMESTAMPTZ</code> フィールド</td><td style="text-align:left"><code translate="no">FLOAT</code> in<code translate="no">[0, 1]</code></td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ts&quot;)</code> — スキーマフィールドと一致する単純な名前</td><td style="text-align:left">コレクションフィールド。</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('metadata[&quot;price&quot;]')</code> — プレフィックスがJSONフィールドの場合</td><td style="text-align:left">そのJSONフィールド内のパス。</td></tr>
+<tr><td style="text-align:left"><code translate="no">col('$meta[&quot;ctr&quot;]')</code></td><td style="text-align:left">動的フィールド内のパス。</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;ctr&quot;)</code> — どのスキーマフィールドにも一致しない単純な名前</td><td style="text-align:left"><strong>拒否されました。</strong>動的フィールドへの入力には、明示的な `<code translate="no">$meta[...]</code> ` 構文を使用する必要があります。</td></tr>
+<tr><td style="text-align:left"><code translate="no">col(&quot;metadata&quot;)</code> または<code translate="no">col(&quot;$meta&quot;)</code> — JSON ルート全体</td><td style="text-align:left"><strong>無効です。</strong>代わりにパスを指定してください。</td></tr>
+</tbody>
+</table>
+<p>追加のルール：</p>
+<ul>
+<li>JSONルートおよびJSONパスは<code translate="no">map</code> の出力として使用できません。書き込み可能なのは、名前付き出力および<code translate="no">$score</code> のみです。</li>
+<li>JSON-path入力には、明示的な入力データ型が必要です。サポートされるヒントは、<code translate="no">BOOL</code> 、<code translate="no">INT64</code> 、<code translate="no">DOUBLE</code> 、および<code translate="no">VARCHAR</code> であり、ヒントは格納されるJSON値の型と一致する必要があります（<code translate="no">JSON</code> 自体は拒否されます）。プレーンフィールド入力ではオプションでヒントを指定できますが、そのヒントはフィールドのデータ型と互換性がある必要があります。</li>
+</ul>
+<p>データ型のヒントは、<code translate="no">map</code> 演算子ごとに、その演算子の<code translate="no">$input_data_types</code> パラメータを通じて指定されます。これは、式への入力ごとに1つずつ、入力順に並べられたデータ型の列挙値の配列であり、その長さは演算子の入力数と一致する必要があります。</p>
+<div class="alert note">
+<p><strong>SDKのサポート状況</strong>：Milvus v3.0.8と組み合わされたSDKリリース（pymilvus 3.0.5、Java SDK 3.0.15、Node.js SDK 3.0.12）の時点で、 どのSDKも専用の型ヒントパラメータを公開していません。pymilvusの<code translate="no">map()</code> および<code translate="no">fn.*</code> ビルダーは<code translate="no">$input_data_types</code> を渡さないため、pymilvusの公開APIを通じてJSON-pathおよびdynamic-path入力を使用することは現時点ではできません。お使いのSDKがヒントパラメータを公開するまでは、代わりに式内でプレーンスキーマフィールドを参照してください。</p>
+</div>
+<p>組み込み式の概要:</p>
+<table>
+<thead>
+<tr><th style="text-align:left">式</th><th style="text-align:left">サポートされているステージ</th><th style="text-align:left">入力フィールド</th><th style="text-align:left">出力型</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align:left"><code translate="no">fn.decay(...)</code></td><td style="text-align:left">L0、L1、L2</td><td style="text-align:left">1つの数値型または<code translate="no">TIMESTAMPTZ</code> 型フィールド</td><td style="text-align:left"><code translate="no">FLOAT</code> in<code translate="no">[0, 1]</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.num_combine(...)</code></td><td style="text-align:left">L0、L1、L2</td><td style="text-align:left">2つ以上の数値フィールド</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.round_decimal(...)</code></td><td style="text-align:left">L0、L1、L2</td><td style="text-align:left">1つの<code translate="no">FLOAT</code> フィールド</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
 <tr><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left">L2のみ</td><td style="text-align:left"><code translate="no">VARCHAR</code> フィールドが1つ</td><td style="text-align:left"><code translate="no">FLOAT</code></td></tr>
@@ -333,8 +376,8 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">はい</td><td style="text-align:left"><code translate="no">col(...)</code> 数値フィールドまたは<code translate="no">TIMESTAMPTZ</code> フィールドを参照します（評価単位はエポックマイクロ秒）。</td></tr>
 <tr><td style="text-align:left"><code translate="no">function</code></td><td style="text-align:left">はい</td><td style="text-align:left">減衰曲線：<code translate="no">&quot;gauss&quot;</code> 、<code translate="no">&quot;exp&quot;</code> 、または<code translate="no">&quot;linear&quot;</code> 。</td></tr>
 <tr><td style="text-align:left"><code translate="no">origin</code></td><td style="text-align:left">はい</td><td style="text-align:left">減衰スコアが<code translate="no">1.0</code> に等しくなる基準点。<code translate="no">value</code> と同じ単位を使用する必要があります。</td></tr>
-<tr><td style="text-align:left"><code translate="no">scale</code></td><td style="text-align:left">はい</td><td style="text-align:left">スコアが<code translate="no">decay</code> に達する、<code translate="no">origin</code> からの距離（<code translate="no">offset</code> より遠い側）。<code translate="no">&gt; 0</code> でなければなりません。</td></tr>
-<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">いいえ</td><td style="text-align:left"><code translate="no">origin</code> 周辺のゼロ減衰プラトー距離。値は<code translate="no">&gt;= 0</code> でなければなりません。デフォルトは<code translate="no">0</code> です。</td></tr>
+<tr><td style="text-align:left"><code translate="no">scale</code></td><td style="text-align:left">はい</td><td style="text-align:left">スコアが<code translate="no">decay</code> に達する、<code translate="no">origin</code> からの距離（<code translate="no">offset</code> より遠い位置）。<code translate="no">&gt; 0</code> でなければなりません。</td></tr>
+<tr><td style="text-align:left"><code translate="no">offset</code></td><td style="text-align:left">いいえ</td><td style="text-align:left"><code translate="no">origin</code> 周辺のゼロ減衰プラトー距離。<code translate="no">&gt;= 0</code> でなければなりません。デフォルトは<code translate="no">0</code> です。</td></tr>
 <tr><td style="text-align:left"><code translate="no">decay</code></td><td style="text-align:left">いいえ</td><td style="text-align:left">距離<code translate="no">origin ± (offset + scale)</code> における目標スコア。<code translate="no">0.001 &lt;= decay &lt;= 0.999</code> を満たす必要があります。デフォルトは<code translate="no">0.5</code> です。</td></tr>
 </tbody>
 </table>
@@ -375,10 +418,10 @@ article_chain.<span class="hljs-built_in">map</span>(
 <tr><td style="text-align:left"><code translate="no">&quot;min&quot;</code></td><td style="text-align:left">最小の入力値を選択します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;max&quot;</code></td><td style="text-align:left">入力値のうち最大の値を選択します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">&quot;avg&quot;</code></td><td style="text-align:left">すべての入力値の算術平均を算出します。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">各入力を「<code translate="no">weights</code> 」で指定された対応する重みで乗算し、その積を合計します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;weighted&quot;</code></td><td style="text-align:left">各入力を、<code translate="no">weights</code> 内の対応する重みで乗算し、その積を合計します。</td></tr>
 </tbody>
 </table>
-<p><code translate="no">weights</code> <code translate="no">mode=&quot;weighted&quot;</code> （入力ごとに 1 つの数値重みがあり、順序が一致している）の場合に必須であり、それ以外のモードでは拒否されます。重みは、入力範囲を正規化することなく相対的な重要度を表します。距離および類似度スコアの意味については、「<a href="/docs/ja/metric.md">メトリックタイプ」を</a>参照してください。</p>
+<p><code translate="no">weights</code> <code translate="no">mode=&quot;weighted&quot;</code> （入力ごとに 1 つの数値重みがあり、対応する順序で指定されている）の場合に必須であり、その他のモードでは拒否されます。重みは、入力範囲を正規化することなく相対的な重要度を表します。距離および類似度スコアのセマンティクスについては、<a href="/docs/ja/metric.md">「メトリックタイプ」</a>を参照してください。</p>
 <h3 id="fnrounddecimal" class="common-anchor-header"><code translate="no">fn.round_decimal</code><button data-href="#fnrounddecimal" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -439,8 +482,8 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 <tr><th style="text-align:left">パラメータ</th><th style="text-align:left">必須</th><th style="text-align:left">制約と動作</th></tr>
 </thead>
 <tbody>
-<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">はい</td><td style="text-align:left"><code translate="no">col(...)</code> 1 つの<code translate="no">VARCHAR</code> テキストフィールドを参照します。</td></tr>
-<tr><td style="text-align:left"><code translate="no">queries</code></td><td style="text-align:left">はいxml-ph-0000@deepl.internalのテキストフィールドを1つ参照します。</td><td style="text-align:left">空ではないクエリ文字列のリスト。リストの長さは、検索リクエスト内のクエリベクトル（<code translate="no">nq</code> ）の数と一致している必要があります。</td></tr>
+<tr><td style="text-align:left"><code translate="no">value</code></td><td style="text-align:left">はい</td><td style="text-align:left"><code translate="no">col(...)</code> 1つの<code translate="no">VARCHAR</code> テキストフィールドを参照します。</td></tr>
+<tr><td style="text-align:left"><code translate="no">queries</code></td><td style="text-align:left">はいxml-ph-0000@deepl.internal テキストフィールドを1つ参照します。</td><td style="text-align:left">空ではないクエリ文字列のリスト。リストの長さは、検索リクエスト内のクエリベクトル（<code translate="no">nq</code> ）の数と一致している必要があります。</td></tr>
 <tr><td style="text-align:left"><code translate="no">provider</code> およびプロバイダーのオプション</td><td style="text-align:left">はい</td><td style="text-align:left">設定されたプロバイダー（<code translate="no">vllm</code> 、<code translate="no">tei</code> 、<code translate="no">siliconflow</code> 、<code translate="no">cohere</code> 、<code translate="no">voyageai</code> 、<code translate="no">ali</code> 、または<code translate="no">huggingface</code> ）に転送される、外部再ランク付けプロバイダーのパラメータ。プロバイダーのオプションおよび認証情報については、「<a href="/docs/ja/model-ranker-overview.md">モデルランカーの概要」を</a>参照してください。</td></tr>
 </tbody>
 </table>
@@ -476,7 +519,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">*features</code></td><td style="text-align:left">はい</td><td style="text-align:left">学習済みのUBJモデルの特徴数および順序と一致する、1つ以上の位置指定型<code translate="no">col(...)</code> 数値特徴入力。リテラル引数はサポートされていません。</td></tr>
-<tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">はい</td><td style="text-align:left">UBJ XGBoost モデルを参照する、登録済みファイルリソースの空でない名前。</td></tr>
+<tr><td style="text-align:left"><code translate="no">model_resource</code></td><td style="text-align:left">はい</td><td style="text-align:left">UBJ XGBoostモデルを参照する、登録済みファイルリソースの空でない名前。</td></tr>
 <tr><td style="text-align:left"><code translate="no">output</code></td><td style="text-align:left">いいえ</td><td style="text-align:left"><code translate="no">&quot;default&quot;</code> （<code translate="no">binary:logistic</code> に対してシグモイドなどのサポートされているモデル目的関数変換を適用、デフォルト）または<code translate="no">&quot;raw&quot;</code> （生のツリーマージンを返す）。</td></tr>
 </tbody>
 </table>
@@ -519,7 +562,7 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left">通常の検索</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left"><code translate="no">$score</code> DESC、<code translate="no">$id</code> ASC による自動ソート。</td></tr>
-<tr><td style="text-align:left">通常の検索</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>、<code translate="no">sort</code> 、<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">すべての L1 演算終了後に、<code translate="no">$score</code> DESC、<code translate="no">$id</code> ASC による自動ソート。</td></tr>
+<tr><td style="text-align:left">通常の検索</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>、<code translate="no">sort</code> 、<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">すべてのL1演算終了後に、<code translate="no">$score</code> DESC、<code translate="no">$id</code> ASCによる自動ソート。</td></tr>
 <tr><td style="text-align:left">通常の検索</td><td style="text-align:left"><code translate="no">L2_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>、<code translate="no">sort</code> 、<code translate="no">limit</code></td><td style="text-align:left"><code translate="no">fn.rerank_model(...)</code></td><td style="text-align:left"><code translate="no">sort</code> または<code translate="no">limit</code> による自動ソートは行わない。</td></tr>
 <tr><td style="text-align:left">ハイブリッド検索（<code translate="no">AnnSearchRequest</code> による）</td><td style="text-align:left"><code translate="no">L0_RERANK</code></td><td style="text-align:left"><code translate="no">map</code></td><td style="text-align:left"><code translate="no">fn.xgboost(...)</code></td><td style="text-align:left">そのサブ検索内では、<code translate="no">$score</code> DESCによる自動ソート、<code translate="no">$id</code> ASCによる自動ソートが行われます。</td></tr>
 <tr><td style="text-align:left">ハイブリッド検索（<code translate="no">AnnSearchRequest</code> による）</td><td style="text-align:left"><code translate="no">L1_RERANK</code></td><td style="text-align:left"><code translate="no">map</code>、<code translate="no">sort</code> 、<code translate="no">limit</code></td><td style="text-align:left">—</td><td style="text-align:left">そのサブ検索内での<code translate="no">$score</code> DESC、<code translate="no">$id</code> ASCによる自動ソート。</td></tr>
@@ -542,9 +585,9 @@ rounding_chain.<span class="hljs-built_in">map</span>(
         ></path>
       </svg>
     </button></h3><ul>
-<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: ローカルなセグメント削減の前に、各QueryNode内でセグメントごとに実行される。MilvusはL0終了後、各セグメントの候補を<code translate="no">$score</code> の降順（同値の場合は<code translate="no">$id</code> の昇順で決着）で自動的にソートするため、<code translate="no">$score</code> を書き換えると、セグメント削減を生き残る候補が変わる。<code translate="no">sort</code> および<code translate="no">limit</code> はL0で却下される。</li>
-<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: ローカルなセグメント削減の後、候補を上流に返す前に、各QueryNode上で実行される。ユーザー定義の<code translate="no">sort</code> および<code translate="no">limit</code> は、そのQueryNode上でローカルに実行される（L1の<code translate="no">limit</code> によって削除された候補は、上流の削減やL2に到達できない）。その後、Milvusは、<code translate="no">$score</code> （降順）および<code translate="no">$id</code> （昇順）によって生き残った候補を正規化し、上流に返す。</li>
-<li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>：QueryNode間のリダクション（およびハイブリッド検索における<code translate="no">merge</code> の後）に、Proxyで実行されます。通常の検索では、Milvusは暗黙の<code translate="no">sort</code> や<code translate="no">limit</code> を追加しません。<code translate="no">$score</code> を書き換えた後、明示的な<code translate="no">sort</code> を追加し、書き換えられたスコアが応答順序を決定するようにします。</li>
+<li><strong>L0 (<code translate="no">L0_RERANK</code>)</strong>: ローカルなセグメント削減の前に、各QueryNode内でセグメントごとに実行される。MilvusはL0の後、各セグメントの候補を<code translate="no">$score</code> の降順（同順位の場合は<code translate="no">$id</code> の昇順で決定）で自動的にソートするため、<code translate="no">$score</code> を書き換えると、セグメント削減を生き残る候補が変わる。<code translate="no">sort</code> および<code translate="no">limit</code> はL0で却下される。</li>
+<li><strong>L1 (<code translate="no">L1_RERANK</code>)</strong>: ローカルなセグメント削減の後、候補を上流に返す前に、各QueryNode上で実行される。ユーザー定義の<code translate="no">sort</code> および<code translate="no">limit</code> は、そのQueryNode上でローカルに実行される（L1の<code translate="no">limit</code> によって削除された候補は、上流の削減やL2に到達できない）。その後、Milvusは、<code translate="no">$score</code> の降順および<code translate="no">$id</code> の昇順で生き残った候補を正規化し、上流に返す。</li>
+<li><strong>L2 (<code translate="no">L2_RERANK</code>)</strong>: クエリノード間のリダクション（およびハイブリッド検索における<code translate="no">merge</code> の実行後）に、プロキシ上で実行される。通常の検索では、Milvusは暗黙の<code translate="no">sort</code> や<code translate="no">limit</code> を追加しない。<code translate="no">$score</code> を書き換えた後、明示的な<code translate="no">sort</code> を追加し、書き換えられたスコアが応答順序を決定するようにする。</li>
 </ul>
 <p>中間変数のスコープは、それを作成したチェーンに厳密に限定されます。これらは、ステージ間（<code translate="no">L0 → L1 → L2</code> ）、ハイブリッド部分検索間、あるいは部分検索からトップレベルのハイブリッド L2 チェーンへは持ち越されません。</p>
 <h2 id="Compatibility-and-limits" class="common-anchor-header">互換性と制限<button data-href="#Compatibility-and-limits" class="anchor-icon" translate="no">
@@ -569,13 +612,13 @@ rounding_chain.<span class="hljs-built_in">map</span>(
 </thead>
 <tbody>
 <tr><td style="text-align:left">従来の<code translate="no">ranker</code> /<code translate="no">function_score</code> （通常の検索）</td><td style="text-align:left"><strong>互換性はありません。</strong>通常の検索では、<code translate="no">function_chains</code> と<code translate="no">ranker</code> の両方に合格したリクエストは拒否されます（<code translate="no">function_score</code> ）。</td></tr>
-<tr><td style="text-align:left">レガシー<code translate="no">ranker</code> /<code translate="no">function_score</code> （ハイブリッド検索）</td><td style="text-align:left"><strong>トップレベルでは相互に排他的です。</strong>トップレベルの<code translate="no">function_chains</code> は<strong>、</strong>レガシー形式の<code translate="no">ranker</code> や<code translate="no">function_score</code> と組み合わせることはできません。サブ検索ごとの L0/L1 チェーンは、レガシー形式のトップレベル<code translate="no">ranker</code> やトップレベルの L2<code translate="no">function_chains</code> とは共存できますが、トップレベルの<code translate="no">function_score</code> とは共存できません。</td></tr>
+<tr><td style="text-align:left">レガシー<code translate="no">ranker</code> /<code translate="no">function_score</code> （ハイブリッド検索）</td><td style="text-align:left"><strong>最上位レベルでは相互に排他的です。</strong>最上位レベルの<code translate="no">function_chains</code> は<strong>、</strong>レガシー形式の<code translate="no">ranker</code> や<code translate="no">function_score</code> と組み合わせることはできません。サブ検索ごとの L0/L1 チェーンは、レガシー形式の最上位レベル<code translate="no">ranker</code> や最上位レベルの L2<code translate="no">function_chains</code> とは共存できますが、最上位レベルの<code translate="no">function_score</code> とは共存できません。</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ja/with-iterators.md">検索イテレータ</a></td><td style="text-align:left"><strong>互換性なし。</strong>関数チェーンは検索イテレータ（<code translate="no">SearchIteratorV2</code> ）では使用できません。</td></tr>
 <tr><td style="text-align:left"><code translate="no">order_by</code></td><td style="text-align:left"><strong>互換性なし。</strong>リクエストでは、<code translate="no">order_by</code> と<code translate="no">function_chains</code> の両方を指定することはできません。</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ja/search-aggregation.md">検索集計</a></td><td style="text-align:left"><strong>L1 では互換性がありません。</strong> <code translate="no">L1_RERANK</code> チェーンは、<code translate="no">search_aggregation</code> と一緒に使用することはできません。</td></tr>
 <tr><td style="text-align:left"><a href="/docs/ja/grouping-search.md">グループ検索</a>(<code translate="no">group_by_field</code>)</td><td style="text-align:left"><strong>サポートされています。</strong>通常の検索では、L1およびL2チェーンは<code translate="no">group_by_field</code> を受け入れます。ハイブリッド検索では、各サブ検索でリクエストレベルの<code translate="no">group_by_field</code> が実行され、トップレベルのL2チェーンが<code translate="no">merge</code> 後の最終的な順序付けと整形を担当します。</td></tr>
 <tr><td style="text-align:left"><code translate="no">output_fields</code></td><td style="text-align:left"><strong>独立しています。</strong>Milvusは、チェーンによって参照されるコレクションフィールドを、レスポンスに追加することなく自動的に取得します。各エンティティには、<code translate="no">output_fields</code> にリストされているフィールドのみが含まれます。入力と出力のプロジェクションフローについては、「<a href="/docs/ja/function-chain-overview.md">関数チェーンの概要</a>」を参照してください。</td></tr>
-<tr><td style="text-align:left">システムフィールド</td><td style="text-align:left"><code translate="no">$id</code> は読み取り専用です。<code translate="no">$score</code> は読み取りおよび書き込みが可能です。<code translate="no">$</code> で始まるその他のシステム名の書き込みは拒否されます。</td></tr>
-<tr><td style="text-align:left">ステージのカーディナリティ</td><td style="text-align:left">リクエスト内の各ステージにつき、チェーンは最大1つまでです。重複するステージや空のチェーン（演算子が0個のチェーン）は拒否されます。</td></tr>
+<tr><td style="text-align:left">システムフィールド</td><td style="text-align:left"><code translate="no">$id</code> は読み取り専用です。<code translate="no">$score</code> は読み書き可能です。<code translate="no">$</code> で始まるその他のシステム名の書き込みは拒否されます。</td></tr>
+<tr><td style="text-align:left">ステージのカーディナリティ</td><td style="text-align:left">リクエスト内の各ステージにつき、チェーンは最大1つまでです。重複するステージや空のチェーン（演算子が0個）は拒否されます。</td></tr>
 </tbody>
 </table>

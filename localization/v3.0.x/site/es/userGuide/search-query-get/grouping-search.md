@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Una búsqueda por agrupación permite a Milvus agrupar los resultados de la búsqueda según los valores de un campo específico para agregar datos a un nivel superior. Por ejemplo, puedes utilizar una búsqueda básica de ANN para encontrar libros similares al que tienes entre manos, pero puedes utilizar una búsqueda por agrupación para encontrar las categorías de libros que puedan incluir los temas tratados en ese libro. En este tema se describe cómo utilizar la búsqueda por agrupación, junto con las consideraciones clave.</p>
+    </button></h1><p>Una búsqueda por grupos permite a Milvus agrupar los resultados de la búsqueda según los valores de un campo específico para agregar datos a un nivel superior. Por ejemplo, puedes utilizar una búsqueda básica de ANN para encontrar libros similares al que tienes entre manos, pero puedes utilizar una búsqueda por agrupación para encontrar las categorías de libros que puedan incluir los temas tratados en ese libro. En este tema se describe cómo utilizar la búsqueda por agrupación, junto con las consideraciones clave.</p>
 <h2 id="Overview" class="common-anchor-header">Descripción general<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -585,7 +585,86 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">group_size</code>: Especifica el número deseado de entidades que se deben devolver por grupo. Por ejemplo, establecer <code translate="no">group_size=2</code> significa que cada grupo (o cada <code translate="no">docId</code>) debería devolver, idealmente, dos de los párrafos (o <strong>fragmentos</strong>) más similares. Si no se establece <code translate="no">group_size</code>, el sistema devuelve por defecto un resultado por grupo.</p></li>
 <li><p><code translate="no">strict_group_size</code>: Este parámetro booleano controla si el sistema debe aplicar estrictamente el recuento establecido por <code translate="no">group_size</code>. Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará incluir el número exacto de entidades especificado por <code translate="no">group_size</code> en cada grupo (por ejemplo, dos párrafos), a menos que no haya datos suficientes en ese grupo. Por defecto (<code translate="no">strict_group_size=False</code>), el sistema da prioridad a cumplir el número de grupos especificado por el parámetro <code translate="no">limit</code>, en lugar de garantizar que cada grupo contenga <code translate="no">group_size</code> entidades. Este enfoque suele ser más eficiente en los casos en que la distribución de los datos es desigual.</p></li>
 </ul>
-<p>Para obtener más detalles sobre los parámetros, consulte <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
+<p>Para obtener más detalles sobre los parámetros, consulta <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">Agrupar por varios campos o rutas JSON<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Además de un único campo escalar, puede agrupar los resultados de la búsqueda mediante una combinación de campos escalares o mediante una ruta a un campo JSON. Utilice <code translate="no">group_by_fields</code> (una lista de nombres de campos) para agrupar por claves compuestas, y utilice una ruta entre corchetes como campo de agrupación para agrupar por un valor JSON.</p>
+<p>Para agrupar por varios campos escalares, pase los nombres de los campos juntos. El siguiente ejemplo agrupa los resultados por los valores combinados de <code translate="no">category</code> y <code translate="no">brand</code>, de modo que cada grupo represente un par único de categoría y marca:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Para agrupar por un valor anidado dentro de un campo JSON, pasa la ruta en lugar de un nombre de campo simple. La ruta puede hacer referencia a un campo JSON, como <code translate="no">metadata[&quot;category&quot;]</code> (incluidas rutas de varios niveles como <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>), o a una clave almacenada en el <a href="/docs/es/enable-dynamic-field.md">campo dinámico</a>, como <code translate="no">$meta[&quot;label&quot;]</code>. Milvus resuelve primero un campo de agrupación por el nombre exacto del campo del esquema; una referencia entre corchetes cuyo prefijo sea un campo JSON se trata como una ruta JSON, y cualquier otro nombre que no coincida se resuelve en función del campo dinámico.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Ten en cuenta las siguientes restricciones:</p>
+<ul>
+<li><strong>Las rutas JSON son de un solo campo.</strong> Una ruta JSON o de campo dinámico no se puede combinar con otros campos de agrupación en la misma solicitud. Entre los campos de agrupación, como máximo uno puede ser un campo JSON (con o sin ruta).</li>
+<li><strong>Resolución de rutas.</strong> El prefijo de la ruta debe ser un campo JSON del esquema o el campo dinámico. Un nombre que no coincida con ninguno de ellos generará un error si la colección no tiene ningún campo dinámico.</li>
+<li><strong>Tipos de datos agrupables.</strong> La búsqueda ANN puede agrupar por los campos <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code> y <code translate="no">JSON</code> (campo completo o ruta). La agrupación por campos de punto flotante, matriz o vector binario devuelve un error.</li>
+<li><strong>Formas en singular y plural.</strong> Si se proporcionan tanto <code translate="no">group_by_field</code> (singular) como <code translate="no">group_by_fields</code> (plural), Milvus utiliza el valor en singular e ignora la lista en plural. En la API RESTful, no se deben mezclar el nivel superior <code translate="no">groupingField</code> con <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> en <code translate="no">searchParams</code>; dichas solicitudes se rechazan por ambiguas.</li>
+<li><strong>La agregación de consultas escalares es diferente.</strong> La agrupación en <a href="/docs/es/get-and-scalar-query.md#Aggregate-Query-Results">consultas agregadas</a> (<code translate="no">query()</code> con <code translate="no">group_by_fields</code> y expresiones de agregación) admite varios campos, pero solo <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code> y <code translate="no">TIMESTAMPTZ</code>, y no acepta campos JSON ni rutas JSON.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Ordenar grupos por un campo escalar<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -601,7 +680,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Puede combinar la búsqueda por agrupación (Grouping Search) con la búsqueda por campo escalar ( <code translate="no">order_by_fields</code> ) para ordenar los grupos según un campo escalar. Esto resulta útil cuando se desean resultados diversos entre los grupos, pero se quiere que estos sigan un orden relevante para el negocio, como el precio o la valoración.</p>
+    </button></h2><p>Puede combinar la búsqueda por agrupación con <code translate="no">order_by_fields</code> para ordenar los grupos según un campo escalar. Esto resulta útil cuando se desean resultados diversos entre los distintos grupos, pero se quiere que estos sigan un orden relevante para el negocio, como el precio o la valoración.</p>
 <p>El siguiente ejemplo agrupa los resultados de la búsqueda por « <code translate="no">category</code> », devuelve hasta tres entidades por grupo y ordena los grupos devueltos por « <code translate="no">price</code> » de menor a mayor.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -772,7 +851,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>En la solicitud anterior, « <code translate="no">limit=20</code> » significa que Milvus selecciona hasta 20 grupos, no 20 entidades. Dado que « <code translate="no">group_size=3</code> », la lista plana de resultados puede contener hasta 60 entidades en total.</p>
-<p>Cuando se utiliza <code translate="no">order_by_fields</code> junto con <code translate="no">group_by_field</code>, Milvus ordena los grupos según el valor del campo escalar especificado de la entidad principal de cada grupo. Dentro de cada grupo, las entidades siguen ordenadas según su puntuación de similitud con el vector de consulta.</p>
+<p>Cuando se utiliza <code translate="no">order_by_fields</code> junto con <code translate="no">group_by_field</code>, Milvus ordena los grupos según el valor del campo escalar especificado de la entidad principal de cada grupo. Dentro de cada grupo, las entidades se mantienen ordenadas según su puntuación de similitud con el vector de consulta.</p>
 <h2 id="Considerations" class="common-anchor-header">Consideraciones<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -792,6 +871,6 @@ milvus::SearchResponse response;
 <li><p><strong>Indexación</strong>: Esta función de agrupación solo funciona para colecciones indexadas con los siguientes tipos de índice: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
 <li><p><strong>Número de grupos</strong>: El parámetro « <code translate="no">limit</code> » controla el número de grupos a partir de los cuales se devuelven los resultados de la búsqueda, en lugar del número específico de entidades dentro de cada grupo. Establecer un valor adecuado para « <code translate="no">limit</code> » ayuda a controlar la diversidad de la búsqueda y el rendimiento de la consulta. Reducir el valor de « <code translate="no">limit</code> » puede reducir los costes de cálculo si los datos están distribuidos de forma densa o si el rendimiento es una preocupación.</p></li>
 <li><p><strong>Entidades por grupo</strong>: El parámetro <code translate="no">group_size</code> controla el número de entidades devueltas por grupo. Ajustar <code translate="no">group_size</code> en función de su caso de uso puede aumentar la riqueza de los resultados de búsqueda. Sin embargo, si los datos están distribuidos de forma desigual, algunos grupos pueden devolver menos entidades de las especificadas por <code translate="no">group_size</code>, especialmente en escenarios con datos limitados.</p></li>
-<li><p><strong>Tamaño de grupo estricto</strong>: Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará devolver el número especificado de entidades (<code translate="no">group_size</code>) para cada grupo, a menos que no haya datos suficientes en dicho grupo. Esta configuración garantiza un recuento de entidades coherente por grupo, pero puede provocar una disminución del rendimiento si la distribución de los datos es desigual o los recursos son limitados. Si no se requiere un recuento estricto de entidades, establecer <code translate="no">strict_group_size=False</code> puede mejorar la velocidad de la consulta.</p></li>
+<li><p><strong>Tamaño de grupo estricto</strong>: Cuando se establece <code translate="no">strict_group_size=True</code>, el sistema intentará devolver el número especificado de entidades (<code translate="no">group_size</code>) para cada grupo, a menos que no haya datos suficientes en dicho grupo. Esta configuración garantiza un recuento coherente de entidades por grupo, pero puede provocar una disminución del rendimiento si la distribución de los datos es desigual o los recursos son limitados. Si no se requiere un recuento estricto de entidades, establecer <code translate="no">strict_group_size=False</code> puede mejorar la velocidad de la consulta.</p></li>
 <li><p>Si los vectores de consulta ya existen en la colección de destino, plantéate utilizar <code translate="no">ids</code> en lugar de recuperarlos antes de las búsquedas. Para obtener más detalles, consulta <a href="/docs/es/primary-key-search.md">«Búsqueda</a> por <a href="/docs/es/primary-key-search.md">clave primaria</a>».</p></li>
 </ul>

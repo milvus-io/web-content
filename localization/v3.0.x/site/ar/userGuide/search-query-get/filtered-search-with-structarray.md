@@ -46,13 +46,13 @@ summary: >-
 </thead>
 <tbody>
 <tr><td>التصفية حسب حقل قياسي من المستوى الأعلى، مثل <code translate="no">category</code>.</td><td>تعبير تصفية عادي.</td><td>يختار الكيانات الأصلية قبل البحث أو أثناءه.</td></tr>
-<tr><td>تقييد البحث المتجهي على مستوى العناصر على عناصر Struct التي تتطابق مع الشروط القياسية.</td><td><code translate="no">element_filter</code>.</td><td>يبحث فقط عن عناصر Struct المطابقة ويمكنه إرجاع إزاحات العناصر المطابقة.</td></tr>
-<tr><td>تحديد الكيانات بناءً على ما إذا كانت أي عناصر من نوع Struct أو جميعها أو عدد محدد منها تتطابق مع المسند.</td><td><code translate="no">MATCH_ANY</code>، <code translate="no">MATCH_ALL</code> ، <code translate="no">MATCH_LEAST</code> ، <code translate="no">MATCH_MOST</code> ، أو <code translate="no">MATCH_EXACT</code>.</td><td>التصفية على مستوى الصف. لا تُرجع هذه العوامل إزاحات بحد ذاتها.</td></tr>
+<tr><td>تقييد البحث المتجهي على مستوى العناصر ليقتصر على عناصر Struct التي تتطابق مع الشروط القياسية.</td><td><code translate="no">element_filter</code>.</td><td>يبحث فقط عن عناصر Struct المطابقة ويمكنه إرجاع إزاحات العناصر المطابقة.</td></tr>
+<tr><td>تحديد الكيانات بناءً على ما إذا كانت أي عناصر Struct أو جميعها أو عدد محدد منها تتطابق مع المسند.</td><td><code translate="no">MATCH_ANY</code>، <code translate="no">MATCH_ALL</code> ، <code translate="no">MATCH_LEAST</code> ، <code translate="no">MATCH_MOST</code> ، أو <code translate="no">MATCH_EXACT</code>.</td><td>التصفية على مستوى الصف. لا تُرجع هذه العوامل إزاحات بحد ذاتها.</td></tr>
 <tr><td>اختبار موضع عنصر واحد، أو حساب عدد عناصر Struct، أو التحقق من قيم الحقول الفرعية عبر العناصر دون استخدام <code translate="no">$[...]</code>.</td><td>مسارات StructArray على مستوى الصف، مثل <code translate="no">chunks[0][section]</code> أو <code translate="no">array_length(chunks)</code> أو <code translate="no">array_contains(chunks[section], ...)</code>.</td><td>التصفية على مستوى الصف. للاطلاع على قواعد الصياغة، راجع " <a href="/docs/ar/struct-array-operators.md">StructArray Operators</a>".</td></tr>
 </tbody>
 </table>
 <div class="alert note">
-<p>تشرح هذه الصفحة كيفية استخدام عوامل تصفية StructArray في سير عمل البحث. للاطلاع على قواعد بناء الجملة الكاملة وأنواع المسندات المدعومة ومصفوفة المسندات غير المدعومة، راجع " <a href="/docs/ar/struct-array-operators.md">عوامل StructArray</a>".</p>
+<p>تشرح هذه الصفحة كيفية استخدام مرشحات StructArray في سير عمل البحث. للاطلاع على قواعد بناء الجملة الكاملة وأنواع المسندات المدعومة ومصفوفة المسندات غير المدعومة، راجع " <a href="/docs/ar/struct-array-operators.md">عمليات StructArray</a>".</p>
 </div>
 <h2 id="Filter-by-top-level-fields" class="common-anchor-header">التصفية حسب الحقول ذات المستوى الأعلى<button data-href="#Filter-by-top-level-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -285,7 +285,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;category&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يعمل التصفية أعلاه على اختيار الكيانات التي يكون حقل « <code translate="no">category</code> » من المستوى الأعلى فيها هو « <code translate="no">&quot;search&quot;</code> » فقط. ولا يحدد عنصر Struct واحدًا مطابقًا.</p>
+<p>يعمل التصفية أعلاه على اختيار الكيانات التي يكون حقلها من المستوى الأعلى <code translate="no">category</code> هو <code translate="no">&quot;search&quot;</code> فقط. ولا يحدد عنصر Struct واحدًا مطابقًا.</p>
 <h2 id="Filter-element-level-vector-search" class="common-anchor-header">تصفية البحث المتجهي على مستوى العنصر<button data-href="#Filter-element-level-vector-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -301,7 +301,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>استخدم <code translate="no">element_filter(structArrayField, predicate)</code> عندما يجب أن تنطبق الشروط القياسية على نفس عنصر Struct الذي يشارك في البحث المتجهي على مستوى العنصر. داخل المسند، استخدم <code translate="no">$[subfield]</code> للإشارة إلى الحقول الفرعية القياسية لعنصر Struct الحالي.</p>
+    </button></h2><p>استخدم <code translate="no">element_filter(structArrayField, predicate)</code> عندما يجب أن تنطبق الشروط القياسية على نفس عنصر Struct الذي يشارك في البحث المتجه على مستوى العنصر. داخل المسند، استخدم <code translate="no">$[subfield]</code> للإشارة إلى الحقول الفرعية القياسية لعنصر Struct الحالي.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -521,7 +521,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[page]&quot;, &quot;chunks[quality_score]&quot;, &quot;chunks[has_code]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>في هذا المثال، يختار المسند ذو المستوى الأعلى <code translate="no">category == &quot;search&quot;</code> الكيانات المرشحة، ويقصر <code translate="no">element_filter</code> البحث المتجهي على مستوى العنصر على المجموعات التي تتطابق فيها <code translate="no">section</code> و <code translate="no">quality_score</code> و <code translate="no">has_code</code> جميعها في نفس عنصر Struct.</p>
+<p>في هذا المثال، يقوم المسند ذو المستوى الأعلى <code translate="no">category == &quot;search&quot;</code> باختيار الكيانات المرشحة، ويقوم <code translate="no">element_filter</code> بتقييد البحث المتجهي على مستوى العناصر ليقتصر على المجموعات التي تتطابق فيها <code translate="no">section</code> و <code translate="no">quality_score</code> و <code translate="no">has_code</code> جميعها في نفس عنصر Struct.</p>
 <div class="alert note">
 <p>تحذير</p>
 <p>عند دمج مسند من المستوى الأعلى مع <code translate="no">element_filter</code> ، ضع <code translate="no">element_filter</code> في نهاية التعبير. لا يمكن أن يحتوي تعبير التصفية إلا على <code translate="no">element_filter</code> واحد فقط، ولا يمكنك تضمين <code translate="no">element_filter</code> أو <code translate="no">MATCH_*</code> داخل عامل StructArray آخر.</p>
@@ -768,7 +768,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;category&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[quality_score]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>استخدم " <code translate="no">MATCH_ANY</code> " هنا لأن نتيجة البحث في EmbeddingList تكون على مستوى الكيان. يتطلب الفلتر أن تكون هناك قطعة واحدة على الأقل في الكيان من نوع " <code translate="no">&quot;index&quot;</code> " ذات جودة عالية، لكن نتيجة البحث نفسها لا تزال تمثل الكيان الأصلي.</p>
+<p>استخدم " <code translate="no">MATCH_ANY</code> " هنا لأن نتيجة البحث في EmbeddingList تكون على مستوى الكيان. يتطلب المرشح أن تكون هناك قطعة واحدة على الأقل في الكيان هي قطعة " <code translate="no">&quot;index&quot;</code> " ذات جودة عالية، لكن نتيجة البحث نفسها لا تزال تمثل الكيان الأصلي.</p>
 <h2 id="Use-filters-in-hybrid-search" class="common-anchor-header">استخدام المرشحات في البحث المختلط<button data-href="#Use-filters-in-hybrid-search" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1059,7 +1059,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;category&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[quality_score]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>يطبق كلا الطلبين الفرعيين <code translate="no">category == &quot;search&quot;</code>. كما يفرض التعبير <code translate="no">chunk_req</code> قيودًا على عناصر Struct التي تشارك في البحث المتجه الخاص به. للاطلاع على تركيبات البحث المختلط المدعومة والحدود الخاصة بكل إصدار، راجع <a href="/docs/ar/hybrid-search-with-structarray.md">البحث المختلط باستخدام StructArray</a> <a href="/docs/ar/structarray-limits.md">وحدود StructArray</a>.</p>
+<p>يطبق كلا الطلبين الفرعيين <code translate="no">category == &quot;search&quot;</code>. كما يفرض التعبير <code translate="no">chunk_req</code> قيودًا على عناصر Struct التي تشارك في البحث المتجه الخاص به. للاطلاع على تركيبات البحث الهجين المدعومة والحدود الخاصة بكل إصدار، راجع <a href="/docs/ar/hybrid-search-with-structarray.md">البحث الهجين باستخدام StructArray</a> <a href="/docs/ar/structarray-limits.md">وحدود StructArray</a>.</p>
 <h2 id="Predicate-support-summary" class="common-anchor-header">ملخص دعم المسندات<button data-href="#Predicate-support-summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1082,13 +1082,13 @@ curl --request POST \
 </thead>
 <tbody>
 <tr><td><code translate="no">BOOL</code></td><td><code translate="no">$[has_code] == true</code>، <code translate="no">!($[has_code] == true)</code></td></tr>
-<tr><td>أنواع الأعداد الصحيحة</td><td><code translate="no">$[page] &gt;= 2</code>، <code translate="no">$[page] in [1, 2, 3]</code></td></tr>
+<tr><td>أنواع الأعداد الصحيحة</td><td><code translate="no">$[page] &gt;= 2</code>, <code translate="no">$[page] in [1, 2, 3]</code></td></tr>
 <tr><td><code translate="no">FLOAT</code>، <code translate="no">DOUBLE</code></td><td><code translate="no">$[quality_score] &gt; 0.9</code>، <code translate="no">0.7 &lt; $[quality_score] &lt; 0.95</code></td></tr>
 <tr><td><code translate="no">VARCHAR</code></td><td><code translate="no">$[section] == &quot;index&quot;</code>، <code translate="no">$[text] like &quot;range%&quot;</code></td></tr>
 <tr><td>الحقول الفرعية للمتجهات</td><td>غير مدعومة كمدخلات للمسندات القياسية في <code translate="no">$[...]</code>. استخدم الحقول الفرعية للمتجهات من خلال البحث المتجهي بدلاً من ذلك.</td></tr>
 </tbody>
 </table>
-<p>بالنسبة للحالات غير المدعومة مثل مسارات JSON، ووظائف مطابقة النص، ووظائف الهندسة، وتعبيرات Timestamptz، واستدعاءات الوظائف العامة، وبالنسبة لوظائف حاويات المصفوفات والشرطيات الفارغة التي يدعمها <code translate="no">$[...]</code> بدءًا من Milvus 3.0.6، راجع <a href="/docs/ar/struct-array-operators.md">StructArray Operators</a>.</p>
+<p>بالنسبة للحالات غير المدعومة مثل مسارات JSON، ووظائف Geometry، وتعبيرات Timestamptz، واستدعاءات الوظائف العامة، وبالنسبة لوظائف حاويات المصفوفات والشرطيات الفارغة التي يدعمها <code translate="no">$[...]</code> بدءًا من Milvus 3.0.6، راجع <a href="/docs/ar/struct-array-operators.md">StructArray Operators</a>. في Milvus 3.0.8 والإصدارات الأحدث، يتم دعم دوال مطابقة النص في حقل فرعي سكالي من نوع <code translate="no">VARCHAR</code> مع تعيين علامات المحلل؛ راجع <a href="/docs/ar/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">مطابقة النص في الحقول الفرعية من نوع VARCHAR</a>.</p>
 <h2 id="Common-mistakes" class="common-anchor-header">الأخطاء الشائعة<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1108,7 +1108,7 @@ curl --request POST \
 <li><p>استخدام <code translate="no">$[subfield]</code> خارج <code translate="no">element_filter</code> أو <code translate="no">MATCH_*</code>.</p></li>
 <li><p>استخدام <code translate="no">chunks.section</code> بدلاً من صيغة مشغل StructArray مثل <code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code>.</p></li>
 <li><p>استخدام <code translate="no">element_filter</code> عندما تحتاج فقط إلى التصفية على مستوى الصفوف. استخدم <code translate="no">MATCH_ANY</code> بدلاً من ذلك إذا كنت تحتاج فقط إلى تحديد الكيانات.</p></li>
-<li><p>توقع أن تُرجع <code translate="no">MATCH_*</code> إزاحات العناصر. تختار هذه العوامل الكيانات ولا تحدد عنصرًا مطابقًا بمفردها.</p></li>
+<li><p>توقع أن تُرجع <code translate="no">MATCH_*</code> إزاحات العناصر. تختار هذه العوامل الكيانات ولا تحدد عنصرًا مطابقًا واحدًا بمفردها.</p></li>
 <li><p>كتابة المسندات المنطقية المجردة مثل <code translate="no">$[has_code]</code>. استخدم مقارنات صريحة مثل <code translate="no">$[has_code] == true</code>.</p></li>
 <li><p>وضع <code translate="no">element_filter</code> قبل مسند من المستوى الأعلى في نفس تعبير التصفية.</p></li>
 </ul>
@@ -1128,7 +1128,7 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><ol>
-<li><p>لمراجعة صيغة تصفية StructArray الكاملة، اقرأ <a href="/docs/ar/struct-array-operators.md">«مشغلات StructArray</a>».</p></li>
+<li><p>لمراجعة صيغة تصفية StructArray الكاملة، اقرأ <a href="/docs/ar/struct-array-operators.md">«عوامل StructArray</a>».</p></li>
 <li><p>لتشغيل عمليات البحث المتجهية غير المفلترة أولاً، اقرأ <a href="/docs/ar/basic-vector-search-with-structarray.md">«البحث المتجهي الأساسي باستخدام StructArray</a>».</p></li>
 <li><p>لإنشاء فهارس قياسية لمرشحات StructArray المستخدمة بشكل متكرر، اقرأ " <a href="/docs/ar/index-structarray-fields.md">فهرسة حقول StructArray</a>".</p></li>
 <li><p>للتحقق من حدود التصفية والبحث الخاصة بكل إصدار، اقرأ " <a href="/docs/ar/structarray-limits.md">حدود StructArray</a>".</p></li>

@@ -2,7 +2,7 @@
 id: lindera-tokenizer.md
 title: Lindera
 summary: >-
-  lindera 토큰화기는 사전 기반의 형태소 분석을 수행합니다. 이 토큰화기는 단어 사이에 공백이 없고, 문법적 표지(조사)가 단어에 직접
+  lindera 토큰화기는 사전 기반 형태소 분석을 수행합니다. 이 토큰화기는 단어 사이에 공백이 없고, 문법적 표지(조사)가 단어에 직접
   붙는 일본어와 한국어를 위해 설계되었습니다.
 ---
 <h1 id="Lindera" class="common-anchor-header">Lindera<button data-href="#Lindera" class="anchor-icon" translate="no">
@@ -39,14 +39,14 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>일본어와 한국어는 접합어입니다. 즉, ‘조사’라고 하는 문법적 표지가 명사에 직접 붙어 수많은 조합을 형성합니다. 예를 들어:</p>
+    </button></h2><p>일본어와 한국어는 접합어입니다. 즉, ‘조사’라고 하는 문법적 표지가 명사에 직접 붙어 다양한 조합을 형성합니다. 예를 들어:</p>
 <table>
    <tr>
      <th><p>언어</p></th>
      <th><p>어근</p></th>
      <th><p>+ 조사</p></th>
-     <th><p>= 복합형</p></th>
-     <th><p>뜻</p></th>
+     <th><p>= 합성형</p></th>
+     <th><p>의미</p></th>
    </tr>
    <tr>
      <td><p>한국어</p></td>
@@ -69,7 +69,7 @@ summary: >-
 <li><p>사전에서 가져온 품사(POS) 정보를<strong>각 토큰에 태그로 부여합니다</strong> </p></li>
 <li><p><strong>필터를 적용하여</strong> 원치 않는 토큰(예: 조사, 구두점)을 제거합니다</p></li>
 </ol>
-<p>분할에 이어 품사 기반 필터링을 수행하는 이 2단계 과정을 통해, 검색을 위해 색인화될 토큰을 정밀하게 제어할 수 있습니다.</p>
+<p>분할에 이어 품사 기반 필터링을 적용하는 이 2단계 과정을 통해, 검색을 위해 색인화될 토큰을 정밀하게 제어할 수 있습니다.</p>
 <h2 id="Prerequisites" class="common-anchor-header">필수 조건<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -286,11 +286,102 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">filter</code></p></td>
-     <td><p>구분 후 적용할 토큰화기 수준 필터 목록입니다. 각 필터는 다음을 포함하는 객체입니다:</p><ul><li><p><code translate="no">kind</code>: 필터 유형. 지원되는 값:</p><ul><li><p><code translate="no">korean_stop_tags</code>: 지정된 한국어 품사 태그와 일치하는 토큰을 제거합니다.</p></li><li><p><code translate="no">japanese_stop_tags</code>: 지정된 일본어 품사 태그와 일치하는 토큰을 제거합니다.</p></li></ul></li><li><p><code translate="no">tags</code>: 필터링할 품사 태그 목록. 사용 가능한 태그는 <code translate="no">kind</code> 에 따라 다릅니다:</p><ul><li><p><code translate="no">korean_stop_tags</code> 의 경우: 정확한 태그 코드를 사용합니다(예: <code translate="no">JKS</code>, <code translate="no">JKO</code>, <code translate="no">SF</code>). 한국어 태그는 정확한 일치가 필요합니다. 세종 태그셋을 기반으로 한 전체 목록은 <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 한국어 스톱 태그 소스</a> 코드를 참조하십시오.</p></li><li><p><code translate="no">japanese_stop_tags</code> 의 경우: 정확한 태그 코드를 사용하십시오(예: <code translate="no">助詞,格助詞</code>, <code translate="no">助詞,係助詞</code>, <code translate="no">助動詞</code>). 일본어 태그는 정확한 일치가 필요합니다. 전체 목록(IPADIC)은 <a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">일본어 POS 태그 참조를</a> 참조하십시오.</p></li></ul></li></ul></td>
+     <td><p>구분 후 적용할 토큰화기 수준 필터 목록입니다. 각 필터는 다음을 포함하는 객체입니다:</p><ul><li><p><code translate="no">kind</code>: 필터 유형. 지원되는 값:</p><ul><li><p><code translate="no">korean_stop_tags</code>: 지정된 한국어 품사 태그와 일치하는 토큰을 제거합니다.</p></li><li><p><code translate="no">japanese_stop_tags</code>: 지정된 일본어 품사 태그와 일치하는 토큰을 제거합니다.</p></li></ul></li><li><p><code translate="no">tags</code>: 필터링할 품사 태그 목록. 사용 가능한 태그는 <code translate="no">kind</code> 에 따라 다릅니다:</p><ul><li><p><code translate="no">korean_stop_tags</code> 의 경우: 정확한 태그 코드를 사용합니다(예: <code translate="no">JKS</code>, <code translate="no">JKO</code>, <code translate="no">SF</code>). 한국어 태그는 정확한 일치가 필요합니다. 세종 태그셋을 기반으로 한 전체 목록은 <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 한국어 스톱 태그 소스</a> 코드를 참조하십시오.</p></li><li><p><code translate="no">japanese_stop_tags</code> 의 경우: 정확한 태그 코드를 사용하십시오(예: <code translate="no">助詞,格助詞</code>, <code translate="no">助詞,係助詞</code>, <code translate="no">助動詞</code>). 일본어 태그는 정확한 일치가 필요합니다. 전체 목록(IPADIC)은 <a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">일본어 POS 태그 참조 문서를</a> 참조하십시오.</p></li></ul></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sentence_split_chars</code></p></td>
+     <td><p>형태소 분석 전에 입력 텍스트를 문장으로 분할하는 데 사용되는 선택적 단일 문자 목록입니다. 각 항목은 한 글자 문자열이며, 예를 들어 <code translate="no">["。", "！"]</code> 와 같습니다. 구분 기호는 유지되므로 토큰 오프셋은 입력과 정렬된 상태를 유지합니다. 생략할 경우 기본 세트인 <code translate="no">["。", "、", "\n", "\t"]</code> 가 적용됩니다. 이 목록에서 문자를 제거하면, 해당 문자가 포함된 사전 항목이 분할되지 않고 단일 토큰으로 매칭됩니다. 값은 반드시 한 글자 문자열의 배열이어야 하며, 여러 글자로 구성된 문자열은 허용되지 않습니다.</p></td>
    </tr>
 </table>
-<p><code translate="no">analyzer_params</code> 를 정의한 후에는 컬렉션 스키마를 정의할 때 <code translate="no">VARCHAR</code> 필드에 이를 적용할 수 있습니다. 이를 통해 Milvus는 해당 필드의 텍스트를 지정된 분석기를 사용하여 처리함으로써 효율적인 토큰화 및 필터링을 수행할 수 있습니다. 자세한 내용은 <a href="/docs/ko/analyzer-overview.md#Example-use">사용 예시를</a> 참조하십시오.</p>
-<h2 id="Examples" class="common-anchor-header">예시<button data-href="#Examples" class="anchor-icon" translate="no">
+<p>기본적으로 <code translate="no">lindera</code> 토큰화기는 입력 텍스트를 <code translate="no">。</code>, <code translate="no">、</code>, 줄바꿈(<code translate="no">\n</code>) 및 탭(<code translate="no">\t</code>) 문자로 문장 단위로 분할한 다음, 각 문장을 별도로 분석합니다. 기본 경계 설정이 데이터에 적합하지 않은 경우(예: 구두점을 사전 항목 내에 포함시켜야 하는 경우) <code translate="no">sentence_split_chars</code> 를 사용하십시오. 다음 구성은 일본어 문장 경계를 마침표와 느낌표로만 변경합니다:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+  analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+      put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>);
+      put(<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>);
+<span class="highlighted-comment-line">      put(<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>));</span>
+  }});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+      <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+          <span class="hljs-string">&quot;type&quot;</span>:      <span class="hljs-string">&quot;lindera&quot;</span>,
+          <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">          <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>},</span>
+      },
+  }
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> serde_json::json;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>},
+        {<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>},
+<span class="highlighted-comment-line">        {<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, {<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>}},</span>
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> System.Collections.Generic;
+
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;lindera&quot;</span>,
+        [<span class="hljs-string">&quot;dict_kind&quot;</span>] = <span class="hljs-string">&quot;ipadic&quot;</span>,
+        [<span class="hljs-string">&quot;sentence_split_chars&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span> }
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;analyzerParams&quot;: &quot;{\&quot;tokenizer\&quot;:{\&quot;type\&quot;:\&quot;lindera\&quot;,\&quot;dict_kind\&quot;:\&quot;ipadic\&quot;,\&quot;sentence_split_chars\&quot;:[\&quot;。\&quot;,\&quot;！\&quot;,\&quot;？\&quot;,\&quot;\\n\&quot;]}}&quot;,
+    &quot;text&quot;: [&quot;東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p><code translate="no">sentence_split_chars</code> 의 각 항목은 정확히 하나의 문자를 포함하는 문자열이어야 합니다. 배열이 아닌 값, 문자열이 아닌 항목 또는 여러 문자로 구성된 문자열은 분석기가 생성될 때 유효성 검사 오류와 함께 거부됩니다.</p>
+</div>
+<p><code translate="no">analyzer_params</code> 를 정의한 후에는 컬렉션 스키마를 정의할 때 <code translate="no">VARCHAR</code> 필드에 이를 적용할 수 있습니다. 이를 통해 Milvus는 지정된 분석기를 사용하여 해당 필드의 텍스트를 처리함으로써 효율적인 토큰화 및 필터링을 수행할 수 있습니다. 자세한 내용은 <a href="/docs/ko/analyzer-overview.md#Example-use">사용 예제를</a> 참조하십시오.</p>
+<h2 id="Examples" class="common-anchor-header">예제<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -868,4 +959,4 @@ curl --request POST \
 <p><strong>예상 출력:</strong></p>
 <pre><code translate="no" class="language-plaintext">[&#x27;東京&#x27;, &#x27;スカイ&#x27;, &#x27;ツリー&#x27;, &#x27;最寄り駅&#x27;, &#x27;とう&#x27;, &#x27;きょう&#x27;, &#x27;スカイ&#x27;, &#x27;ツリー&#x27;, &#x27;駅&#x27;]
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">japanese_stop_tags</code> 를 사용하지 않으면, 출력 결과에 <code translate="no">の</code> (소유격), <code translate="no">は</code> (주제 표시어), <code translate="no">です</code> (연결사)와 같은 입자가 포함될 것입니다.</p>
+<p><code translate="no">japanese_stop_tags</code> 를 사용하지 않으면, 출력 결과에 <code translate="no">の</code> (소유격), <code translate="no">は</code> (주제 표시자), <code translate="no">です</code> (연결사)와 같은 입자가 포함될 것입니다.</p>

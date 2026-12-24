@@ -827,6 +827,147 @@ curl -X POST <span class="hljs-string">&quot;http://localhost:19530/v2/vectordb/
 <span class="hljs-comment">#     }</span>
 <span class="hljs-comment"># }</span>
 <button class="copy-code-btn"></button></code></pre>
+<h2 id="Conditional-upserts" class="common-anchor-header">Conditional upserts<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.7+</span><button data-href="#Conditional-upserts" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><!-- Conditional upserts: milvus-io/milvus#55589 (shipped in Milvus v3.0.7, commit 8cc69fe18).
+     PyMilvus support: milvus-io/pymilvus#3952 (shipped in PyMilvus v3.0.4).
+     Go SDK support: milvus-io/milvus#56109 (on 3.0 branch; add Go tab once client/v3.0.2+ is tagged). -->
+<p>A conditional upsert is a partial update that writes each row only when the version value carried in the request passes a comparison against the stored version of that row. Use it to apply updates that can arrive out of order: a row carrying a stale business version is skipped instead of overwriting newer data.</p>
+<p>Adding a write condition to an upsert request turns it into a partial update: fields omitted from the request retain their stored values, so you do not need to set <code translate="no">partial_update</code> (REST: <code translate="no">partialUpdate</code>).</p>
+<table>
+<thead>
+<tr><th>Parameter</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">field</code></td><td>The version column to compare: an ordinary integer field (<code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, or <code translate="no">INT64</code>) that must be present in the request. The primary key, partition key, clustering key, dynamic field, and struct subfields are rejected.</td></tr>
+<tr><td><code translate="no">op</code></td><td><code translate="no">gt</code> writes the row when the incoming version is greater than the stored version. <code translate="no">gte</code> also accepts an equal version.</td></tr>
+<tr><td><code translate="no">on_missing</code> (REST: <code translate="no">onMissing</code>)</td><td>Policy for rows whose primary key does not exist: <code translate="no">insert</code> (default) inserts them as new entities, <code translate="no">skip</code> treats them as successful no-ops, and <code translate="no">error</code> fails the request.</td></tr>
+</tbody>
+</table>
+<p>Both <code translate="no">op</code> and <code translate="no">on_missing</code> values are case-insensitive.</p>
+<p>Outcome of the comparison for a row that exists:</p>
+<table>
+<thead>
+<tr><th>Stored version</th><th><code translate="no">gt</code></th><th><code translate="no">gte</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">NULL</code></td><td>Updated</td><td>Updated</td></tr>
+<tr><td>Lower than incoming</td><td>Updated</td><td>Updated</td></tr>
+<tr><td>Equal to incoming</td><td>Skipped</td><td>Updated</td></tr>
+<tr><td>Higher than incoming</td><td>Skipped</td><td>Skipped</td></tr>
+</tbody>
+</table>
+<p>Skipped rows are successful no-ops: they are never written and do not fail the request.</p>
+<p>Additional rules:</p>
+<ul>
+<li>An incoming version of <code translate="no">NULL</code> fails the request unless the field has a default value. A stored <code translate="no">NULL</code> version compares as older than any incoming version, so such rows are updated.</li>
+<li>The version column must be replaced as a whole: you cannot apply the <code translate="no">ARRAY_APPEND</code> or <code translate="no">ARRAY_REMOVE</code> operators to it. With <code translate="no">gte</code>, every field in the request must use <code translate="no">REPLACE</code>; with <code translate="no">gt</code>, the other fields may also use the operators described in <a href="/docs/ru/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a>.</li>
+<li>All rows in the request must carry the same set of fields, as in merge mode.</li>
+<li>Each request must contain unique primary keys.</li>
+<li>The comparison covers the partition that the request targets. Rows with the same primary key in other partitions are not protected.</li>
+<li>Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default <code translate="no">insert</code> policy, such a request recreates the deleted row; set <code translate="no">on_missing</code> to <code translate="no">skip</code> if deleted rows should stay deleted.</li>
+</ul>
+<p>The following example updates <code translate="no">my_collection</code>, which stores an integer <code translate="no">version</code> column. Before running it, the collection contains <code translate="no">id=1</code> with <code translate="no">version=3</code> and <code translate="no">id=2</code> with <code translate="no">version=9</code>. The row with <code translate="no">id=1</code> carries a newer version and is written; the row with <code translate="no">id=2</code> carries a stale version and is skipped.</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Requires PyMilvus v3.0.4 or later</span>
+data = [
+    {
+        <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-string">&quot;vector&quot;</span>: [<span class="hljs-number">0.1</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>],
+        <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;What Is Milvus&quot;</span>,
+        <span class="hljs-string">&quot;issue&quot;</span>: <span class="hljs-string">&quot;vol.15&quot;</span>,
+        <span class="hljs-string">&quot;version&quot;</span>: <span class="hljs-number">4</span>,
+    },
+    {
+        <span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-string">&quot;vector&quot;</span>: [<span class="hljs-number">0.2</span>, <span class="hljs-number">0.3</span>, <span class="hljs-number">0.4</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.6</span>],
+        <span class="hljs-string">&quot;title&quot;</span>: <span class="hljs-string">&quot;Hollow Man&quot;</span>,
+        <span class="hljs-string">&quot;issue&quot;</span>: <span class="hljs-string">&quot;vol.7&quot;</span>,
+        <span class="hljs-string">&quot;version&quot;</span>: <span class="hljs-number">2</span>,
+    },
+]
+
+res = client.upsert(
+    collection_name=<span class="hljs-string">&quot;my_collection&quot;</span>,
+    data=data,
+    write_condition={<span class="hljs-string">&quot;field&quot;</span>: <span class="hljs-string">&quot;version&quot;</span>, <span class="hljs-string">&quot;op&quot;</span>: <span class="hljs-string">&quot;gt&quot;</span>, <span class="hljs-string">&quot;on_missing&quot;</span>: <span class="hljs-string">&quot;insert&quot;</span>},
+)
+
+<span class="hljs-built_in">print</span>(res)
+
+<span class="hljs-comment"># Output</span>
+<span class="hljs-comment"># {&#x27;upsert_count&#x27;: 1, &#x27;ids&#x27;: [1], &#x27;succ_index&#x27;: [0]}</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+--header <span class="hljs-string">&quot;Request-Timeout: 10&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;my_collection&quot;,
+    &quot;data&quot;: [
+        {&quot;id&quot;: 1, &quot;vector&quot;: [0.1, 0.2, 0.3, 0.4, 0.5], &quot;title&quot;: &quot;What Is Milvus&quot;, &quot;issue&quot;: &quot;vol.15&quot;, &quot;version&quot;: 4},
+        {&quot;id&quot;: 2, &quot;vector&quot;: [0.2, 0.3, 0.4, 0.5, 0.6], &quot;title&quot;: &quot;Hollow Man&quot;, &quot;issue&quot;: &quot;vol.7&quot;, &quot;version&quot;: 2}
+    ],
+    &quot;writeCondition&quot;: {&quot;field&quot;: &quot;version&quot;, &quot;op&quot;: &quot;gt&quot;, &quot;onMissing&quot;: &quot;insert&quot;}
+}&#x27;</span>
+
+<span class="hljs-comment"># {</span>
+<span class="hljs-comment">#     &quot;code&quot;: 0,</span>
+<span class="hljs-comment">#     &quot;data&quot;: {</span>
+<span class="hljs-comment">#         &quot;succIndex&quot;: [</span>
+<span class="hljs-comment">#             0</span>
+<span class="hljs-comment">#         ],</span>
+<span class="hljs-comment">#         &quot;upsertCount&quot;: 1,</span>
+<span class="hljs-comment">#         &quot;upsertIds&quot;: [</span>
+<span class="hljs-comment">#             1</span>
+<span class="hljs-comment">#         ]</span>
+<span class="hljs-comment">#     }</span>
+<span class="hljs-comment"># }</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>The response reports only the written rows: <code translate="no">upsert_count</code> and <code translate="no">ids</code> (REST: <code translate="no">upsertCount</code> and <code translate="no">upsertIds</code>) count the entities actually written, and conditional requests add <code translate="no">succ_index</code> (REST: <code translate="no">succIndex</code>), which holds the original request indexes of those rows in ascending order. A request in which every row is skipped succeeds with a count of <code translate="no">0</code> and empty ID and index lists.</p>
+<h3 id="Failure-handling" class="common-anchor-header">Failure handling<button data-href="#Failure-handling" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><ul>
+<li>Invalid conditions fail before any write (client-side validation error in PyMilvus, or server code <code translate="no">1100</code> invalid parameter): unknown field, excluded or non-integer field, an incoming version of <code translate="no">NULL</code> without a default, a request without the version column, duplicate primary keys, or <code translate="no">on_missing</code> (REST: <code translate="no">onMissing</code>) set to <code translate="no">error</code> on a nonexistent primary key.</li>
+<li>Code <code translate="no">112</code> (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome.</li>
+</ul>
+<div class="alert warning">
+<p>Every serving Milvus proxy must support conditional upserts before you send them: a proxy older than Milvus 3.0.7 silently ignores the write condition and performs an unconditional upsert, which can overwrite newer data with older data. Do not send conditional upserts during a mixed-version upgrade, and stop sending them before downgrading.</p>
+<p>Client SDKs released before write-condition support are equally unsafe. PyMilvus requires <strong>v3.0.4 or later</strong>—releases through v3.0.3 accept and silently ignore a <code translate="no">write_condition</code> keyword argument and perform an unconditional upsert. For other SDKs that do not yet document write-condition support, use PyMilvus v3.0.4+ or RESTful v2 for conditional upserts and apply version checks client-side everywhere else.</p>
+</div>
 <h2 id="Upsert-ARRAY-fields-in-merge-mode" class="common-anchor-header">Upsert ARRAY fields in merge mode<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.17+</span><button data-href="#Upsert-ARRAY-fields-in-merge-mode" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

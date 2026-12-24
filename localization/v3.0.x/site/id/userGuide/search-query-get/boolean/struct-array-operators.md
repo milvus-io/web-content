@@ -56,7 +56,7 @@ summary: >-
 <tr><th>Tujuan</th><th>Gunakan</th></tr>
 </thead>
 <tbody>
-<tr><td>Batasi pencarian vektor tingkat elemen hanya pada elemen yang memenuhi kondisi skalar.</td><td><code translate="no">element_filter</code></td></tr>
+<tr><td>Batasi pencarian vektor tingkat elemen ke elemen yang memenuhi kondisi skalar.</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>Mencocokkan beberapa kondisi skalar dalam elemen Struct yang sama.</td><td><code translate="no">element_filter</code></td></tr>
 <tr><td>Hanya mengembalikan entitas di mana setidaknya satu elemen Struct memenuhi suatu predikat.</td><td><code translate="no">MATCH_ANY</code></td></tr>
 <tr><td>Hanya mengembalikan entitas di mana semua elemen Struct memenuhi suatu predikat.</td><td><code translate="no">MATCH_ALL</code></td></tr>
@@ -190,7 +190,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
 <tr><td><code translate="no">MATCH_EXACT(field, predicate, threshold=N)</code></td><td>Tepat <code translate="no">N</code> elemen Struct memenuhi predikat tersebut.</td></tr>
 </tbody>
 </table>
-<p><code translate="no">MATCH_ANY</code> dan <code translate="no">element_filter</code> sama-sama dapat menyatakan bahwa setidaknya satu elemen Struct memenuhi predikat. Gunakan <code translate="no">MATCH_ANY</code> jika Anda hanya memerlukan penyaringan tingkat baris. Gunakan <code translate="no">element_filter</code> jika Anda memerlukan batasan tingkat elemen, seperti penyaringan elemen Struct mana yang berpartisipasi dalam pencarian vektor tingkat elemen.</p>
+<p><code translate="no">MATCH_ANY</code> dan <code translate="no">element_filter</code> sama-sama dapat menyatakan bahwa setidaknya satu elemen Struct memenuhi predikat. Gunakan <code translate="no">MATCH_ANY</code> jika Anda hanya memerlukan penyaringan tingkat baris. Gunakan <code translate="no">element_filter</code> jika Anda memerlukan batasan tingkat elemen, seperti menyaring elemen Struct mana yang berpartisipasi dalam pencarian vektor tingkat elemen.</p>
 <h3 id="MATCHANY" class="common-anchor-header">MATCH_ANY<button data-href="#MATCHANY" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -356,7 +356,7 @@ chunks[0][page] in [1, 2, 3]
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">Mengakses subbidang array berdasarkan posisi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Mulai dari Milvus 3.0.6, jalur posisi juga dapat merujuk ke subbidang skalar <code translate="no">ARRAY</code>. <code translate="no">chunks[0][tags]</code> adalah array dalam dari elemen Struct pertama. Ia mendukung <code translate="no">==</code> dan <code translate="no">!=</code> dengan literal array, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code>, dan <code translate="no">array_length</code>. Operator perbandingan, <code translate="no">in</code>, <code translate="no">like</code>, dan operasi aritmatika pada jalur subbidang array secara keseluruhan ditolak.</p>
+    </button></h3><h4 id="Access-array-subfields-by-position" class="common-anchor-header">Mengakses subbidang array berdasarkan posisi<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.6</span></h4><p>Mulai dari Milvus 3.0.6, jalur posisi juga dapat merujuk ke subbidang skalar <code translate="no">ARRAY</code>. <code translate="no">chunks[0][tags]</code> adalah array dalam dari elemen Struct pertama. Ia mendukung <code translate="no">==</code> dan <code translate="no">!=</code> dengan literal array, <code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code>, dan <code translate="no">array_length</code>. Operator perbandingan, <code translate="no">in</code>, <code translate="no">like</code>, dan operasi aritmatika pada jalur subbidang array secara keseluruhan, seperti xml-ph- dan , ditolak.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># The first chunk is tagged &quot;tuning&quot;.</span>
 array_contains(chunks[<span class="hljs-number">0</span>][tags], <span class="hljs-string">&quot;tuning&quot;</span>)
 
@@ -439,13 +439,13 @@ chunks is not null
 <tr><th>Tipe subbidang</th><th>Dukungan predikat tingkat elemen</th></tr>
 </thead>
 <tbody>
-<tr><td><code translate="no">BOOL</code></td><td>Predikat skalar seperti ` <code translate="no">$[has_code] == true</code> ` atau ` <code translate="no">!($[has_code] == true)</code>`. Hindari ekspresi boolean tanpa penanda seperti ` <code translate="no">$[has_code]</code>`.</td></tr>
+<tr><td><code translate="no">BOOL</code></td><td>Predikat skalar seperti ` <code translate="no">$[has_code] == true</code> ` atau ` <code translate="no">!($[has_code] == true)</code>`. Hindari ekspresi boolean tanpa penekanan seperti ` <code translate="no">$[has_code]</code>`.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td>Perbandingan, rentang berantai, <code translate="no">in</code>, <code translate="no">not in</code>, ekspresi aritmatika dengan <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, <code translate="no">/</code>, atau <code translate="no">%</code> yang diikuti oleh perbandingan, serta kombinasi logika.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td>Perbandingan, rentang berantai, <code translate="no">in</code>, <code translate="no">not in</code>, ekspresi aritmatika dengan <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, atau <code translate="no">/</code> yang diikuti oleh perbandingan, serta kombinasi logika. Operator <code translate="no">%</code> tidak didukung untuk subbidang bilangan floating-point.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>Perbandingan string, rentang berantai, <code translate="no">in</code>, <code translate="no">not in</code>, <code translate="no">like</code>, <code translate="no">=~</code>, <code translate="no">!~</code>, dan kombinasi logis.</td></tr>
-<tr><td>Subbidang skalar <code translate="no">ARRAY</code> (Milvus 3.0.6 dan yang lebih baru)</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code>, dan <code translate="no">array_length</code> pada <code translate="no">$[tags]</code>, ditambah <code translate="no">$[tags] is null</code> dan <code translate="no">$[tags] is not null</code>. Operator perbandingan, <code translate="no">in</code>, dan <code translate="no">like</code> pada <code translate="no">$[tags]</code> ditolak.</td></tr>
-<tr><td>Setiap subbidang yang elemennya dapat bernilai null (Milvus 3.0.6 dan seterusnya)</td><td><code translate="no">$[subfield] is null</code> dan <code translate="no">$[subfield] is not null</code> menguji apakah nilai dalam elemen Struct saat ini bernilai null. Pada subfield yang tidak dapat menampung nilai null, <code translate="no">is null</code> selalu bernilai false.</td></tr>
-<tr><td>Subbidang vektor</td><td>Tidak didukung sebagai masukan predikat skalar ` <code translate="no">$[...]</code> `, kecuali ` <code translate="no">$[emb] is null</code> ` dan ` <code translate="no">$[emb] is not null</code> ` pada subbidang vektor yang dapat bernilai null pada elemen di Milvus 3.0.6 dan versi selanjutnya. Gunakan subbidang vektor melalui pencarian `EmbeddingList` atau pencarian vektor tingkat elemen sebagai gantinya.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>Perbandingan string, rentang berantai, ` <code translate="no">in</code>`, ` <code translate="no">not in</code>`, ` <code translate="no">like</code>`, ` <code translate="no">=~</code>`, ` <code translate="no">!~</code>`, kombinasi logis, dan fungsi pencocokan teks (`<code translate="no">TEXT_MATCH</code>`, ` <code translate="no">PHRASE_MATCH</code>`, ` <code translate="no">TEXT_MATCH_FUZZY</code>`) di Milvus 3.0.8 dan versi selanjutnya saat ` <code translate="no">enable_analyzer</code> ` dan ` <code translate="no">enable_match</code> ` diaktifkan pada subfield.</td></tr>
+<tr><td>Subbidang skalar <code translate="no">ARRAY</code> (Milvus 3.0.6 dan versi selanjutnya)</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code>, dan <code translate="no">array_length</code> pada <code translate="no">$[tags]</code>, ditambah <code translate="no">$[tags] is null</code> dan <code translate="no">$[tags] is not null</code>. Operator perbandingan, <code translate="no">in</code>, dan <code translate="no">like</code> pada <code translate="no">$[tags]</code> ditolak.</td></tr>
+<tr><td>Setiap subbidang yang elemennya dapat bernilai null (Milvus 3.0.6 dan yang lebih baru)</td><td><code translate="no">$[subfield] is null</code> dan <code translate="no">$[subfield] is not null</code> menguji apakah nilai dalam elemen Struct saat ini bernilai null. Pada subfield yang tidak dapat menyimpan nilai null, <code translate="no">is null</code> selalu bernilai false.</td></tr>
+<tr><td>Subbidang vektor</td><td>Tidak didukung sebagai masukan predikat skalar ` <code translate="no">$[...]</code> `, kecuali ` <code translate="no">$[emb] is null</code> ` dan ` <code translate="no">$[emb] is not null</code> ` pada subbidang vektor yang dapat bernilai null pada elemen di Milvus 3.0.6 dan versi selanjutnya. Gunakan subbidang vektor melalui pencarian EmbeddingList atau pencarian vektor tingkat elemen sebagai gantinya.</td></tr>
 </tbody>
 </table>
 <p>Operator logika seperti <code translate="no">&amp;&amp;</code>, <code translate="no">||</code>, dan <code translate="no">!</code> berlaku untuk ekspresi predikat. Misalnya, tulislah <code translate="no">!($[has_code] == true)</code> alih-alih <code translate="no">!$[has_code]</code>.</p>
@@ -499,10 +499,52 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
       </svg>
     </button></h3><p>Misalkan setiap produk menyimpan bagian-bagian deskripsinya dalam bidang StructArray bernama ` <code translate="no">chunks</code>`. Setiap bagian memiliki subbidang vektor bernama ` <code translate="no">embedding</code> ` yang mengizinkan nilai `NULL` jika vektornya hilang. Produk A memiliki dua bagian dan salah satunya kehilangan vektornya. Kedua bagian untuk produk B memiliki vektor.</p>
 <p>Untuk pengaturan skema, lihat <a href="/docs/id/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">Izinkan nilai NULL dalam elemen Struct</a>.</p>
-<p>Untuk menemukan produk yang setidaknya satu potongannya tidak memiliki vektor, gunakan filter ini pada ` <code translate="no">query()</code>`.</p>
+<p>Untuk menemukan produk yang setidaknya satu potongannya tidak memiliki vektor, berikan filter ini ke ` <code translate="no">query()</code>`.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">$[embedding]</code> merujuk pada vektor di chunk saat ini. ` <code translate="no">MATCH_ANY</code> ` memilih suatu produk jika setidaknya satu chunk-nya memiliki vektor NULL. Kueri ini mengembalikan produk A.</p>
+<p><code translate="no">$[embedding]</code> mengacu pada vektor di chunk saat ini. ` <code translate="no">MATCH_ANY</code> ` memilih suatu produk jika setidaknya satu chunk-nya memiliki vektor NULL. Kueri ini mengembalikan produk A.</p>
+<h2 id="Text-matching-on-VARCHAR-subfields" class="common-anchor-header">Pencocokan teks pada subbidang VARCHAR<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.8</span><button data-href="#Text-matching-on-VARCHAR-subfields" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Di Milvus v3.0.8 dan versi selanjutnya, subbidang skalar ` <code translate="no">VARCHAR</code> ` yang dikonfigurasi dengan ` <code translate="no">enable_analyzer=True</code> ` dan ` <code translate="no">enable_match=True</code> ` mendukung ` <code translate="no">TEXT_MATCH</code>`, ` <code translate="no">PHRASE_MATCH</code>`, dan ` <code translate="no">TEXT_MATCH_FUZZY</code> ` di dalam ` <code translate="no">element_filter</code> ` serta kelima kuantifier ` <code translate="no">MATCH_*</code> ` (<code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code>, dan <code translate="no">MATCH_EXACT</code>).</p>
+<p>Fungsi-fungsi ini menerima konfigurasi dan parameter penganalisis yang sama—seperti <code translate="no">minimum_should_match</code>, phrase <code translate="no">slop</code>, dan <code translate="no">max_edit_distance</code>, yang semuanya harus berupa bilangan bulat—seperti halnya bidang tingkat atas <code translate="no">VARCHAR</code>:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Keyword match with minimum_should_match</span>
+element_filter(chunks, TEXT_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, minimum_should_match=<span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># A review element must be English AND contain the exact phrase</span>
+MATCH_ANY(reviews, $[lang] == <span class="hljs-string">&quot;en&quot;</span> &amp;&amp; PHRASE_MATCH($[body], <span class="hljs-string">&quot;new york&quot;</span>))
+
+<span class="hljs-comment"># Phrase match with slop combined with another subfield predicate</span>
+MATCH_ANY(chunks, $[section] == <span class="hljs-string">&quot;index&quot;</span> &amp;&amp; PHRASE_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, <span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># Exact count of elements matching a phrase</span>
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], <span class="hljs-string">&quot;hybrid search&quot;</span>, <span class="hljs-number">1</span>), threshold=<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Fuzzy text match with max_edit_distance</span>
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], <span class="hljs-string">&quot;vectro&quot;</span>, max_edit_distance=<span class="hljs-number">1</span>))
+<button class="copy-code-btn"></button></code></pre>
+<p>Perhatikan perilaku dan batasan berikut ini:</p>
+<ul>
+<li><p><strong>Kondisi elemen yang sama</strong>: Ketika predikat <code translate="no">element_filter</code> atau <code translate="no">MATCH_*</code> menggabungkan beberapa kondisi subbidang dengan <code translate="no">&amp;&amp;</code>, semua kondisi harus dipenuhi oleh elemen Struct yang sama. <code translate="no">MATCH_ANY(reviews, $[lang] == &quot;en&quot; &amp;&amp; PHRASE_MATCH($[body], &quot;new york&quot;))</code> hanya memilih entitas jika satu elemen ulasan memiliki <code translate="no">lang</code> yang diatur ke <code translate="no">&quot;en&quot;</code> dan <code translate="no">body</code> -nya berisi frasa persis <code translate="no">&quot;new york&quot;</code>. Ulasan berbahasa Inggris dengan isi yang berbeda ditambah ulasan terpisah yang isinya mengandung frasa tersebut tidak akan cocok dengan filter.</p></li>
+<li><p><strong>Pengindeksan per-elemen dan isolasi frasa</strong>: Setiap elemen Struct diindeks sebagai dokumen tersendiri dalam urutan elemen-offset. Posisi frasa diisolasi di dalam elemen individu, sehingga sebuah frasa tidak dapat cocok melintasi dua elemen terpisah pada nilai slop apa pun. Misalnya, isi ulasan <code translate="no">&quot;new&quot;</code> dan <code translate="no">&quot;york&quot;</code> yang disimpan dalam dua elemen terpisah tidak pernah memenuhi <code translate="no">PHRASE_MATCH($[body], &quot;new york&quot;)</code>.</p></li>
+<li><p><strong>Semantik null dan array kosong</strong>: Nilai subbidang null mempertahankan posisi dan validitas elemennya, serta mengikuti aturan null tingkat elemen di atas: predikatnya tidak diketahui dan kuantifikator yang membungkusnya menghitung elemen tersebut sebagai miss (lihat <a href="#Null-values-in-element-level-predicates--Milvus-306">Nilai null dalam predikat tingkat elemen</a>). StructArray kosong menyumbangkan nol elemen, dan ` <code translate="no">MATCH_ANY</code> ` mengembalikan ` <code translate="no">false</code> ` sementara ` <code translate="no">MATCH_ALL</code> ` mengembalikan ` <code translate="no">true</code> ` untuknya.</p></li>
+<li><p><strong>Subbidang yang ditambahkan</strong>: Pencocokan teks juga berfungsi pada subbidang skalar ` <code translate="no">VARCHAR</code> ` yang ditambahkan ke koleksi yang sudah ada dengan bendera penganalisis yang disetel. Elemen Struct yang ada sebelum subbidang tersebut dibaca sebagai nilai null dan tidak pernah cocok dengan predikat teks.</p></li>
+<li><p><strong>Penganalisis</strong>: Konfigurasikan satu penganalisis dengan <code translate="no">analyzer_params</code>. <code translate="no">multi_analyzer_params</code> tidak didukung pada subbidang StructArray <code translate="no">VARCHAR</code>, dan penyorotan teks (<code translate="no">LexicalHighlighter</code>) juga tidak didukung pada subbidang tersebut.</p></li>
+<li><p><strong>Cakupan</strong>: Fungsi pencocokan teks hanya didukung pada subbidang skalar <code translate="no">VARCHAR</code> dari StructArray di dalam <code translate="no">element_filter</code> atau <code translate="no">MATCH_*</code>. Fungsi ini tidak didukung pada bidang tingkat atas <code translate="no">Array&lt;VARCHAR&gt;</code>, subbidang array bersarang, atau ekspresi <code translate="no">$[subfield]</code> di luar <code translate="no">element_filter</code> / <code translate="no">MATCH_*</code>.</p></li>
+<li><p><strong>Koleksi lama</strong>: subbidang <code translate="no">VARCHAR</code> yang dibuat pada versi Milvus sebelum dukungan pencocokan teks StructArray dan menyimpan <code translate="no">enable_analyzer</code> atau <code translate="no">enable_match</code> akan tetap tidak aktif setelah pembaruan.</p></li>
+</ul>
 <h2 id="Unsupported-predicates" class="common-anchor-header">Predikat yang tidak didukung<button data-href="#Unsupported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -520,7 +562,6 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
       </svg>
     </button></h2><p>Predikat <code translate="no">$[...]</code> tingkat elemen tidak mendukung:</p>
 <ul>
-<li><p>Fungsi pencocokan teks, seperti ` <code translate="no">text_match(field, &quot;...&quot;)</code> ` atau ` <code translate="no">phrase_match(field, &quot;...&quot;)</code>`.</p></li>
 <li><p>Sintaks jalur JSON, <code translate="no">exists</code> pada jalur JSON, atau fungsi JSON seperti <code translate="no">json_contains</code>, <code translate="no">json_contains_all</code>, atau <code translate="no">json_contains_any</code>.</p></li>
 <li><p>Fungsi wadah array seperti <code translate="no">array_contains</code>, <code translate="no">array_contains_all</code>, <code translate="no">array_contains_any</code>, atau <code translate="no">array_length</code> pada <code translate="no">$[subfield]</code> dari subbidang skalar. Gunakan fungsi-fungsi ini pada jalur subbidang seperti <code translate="no">chunks[section]</code> dalam predikat tingkat baris sebagai gantinya. Mulai dari Milvus 3.0.6, fungsi-fungsi ini didukung pada <code translate="no">$[tags]</code> untuk subbidang skalar <code translate="no">ARRAY</code>.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> atau <code translate="no">$[subfield] is not null</code> sebelum Milvus 3.0.6.</p></li>

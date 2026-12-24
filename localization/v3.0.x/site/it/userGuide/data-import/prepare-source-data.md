@@ -240,11 +240,44 @@ schema.verify()
 <li><p>Utilizzare nomi di sottocampi all’interno di ciascun elemento Struct, non percorsi come <code translate="no">chunks[text]</code>. Le colonne piatte o le chiavi denominate <code translate="no">chunks[text]</code> vengono rifiutate.</p></li>
 <li><p>Un elemento Struct non può essere nullo, ad esempio <code translate="no">[null, {...}]</code>. Un intero valore StructArray può essere nullo solo quando il campo StructArray è nullabile. Prima di Milvus 3.0.6, ogni elemento Struct deve fornire tutti i sottocampi.</p></li>
 <li><p>Le chiavi o gli elementi figli Parquet che non sono sottocampi della collezione, compresi i sottocampi omessi, vengono ignorati.</p></li>
-<li><p>A partire da Milvus 3.0.6, una chiave mancante o un valore ` <code translate="no">null</code> ` per un sottocampo in cui l’elemento è nullabile viene importato come valore nullo per quell’elemento Struct; pertanto, i file scritti prima dell’aggiunta di un sottocampo vengono importati senza di esso. Un valore " <code translate="no">null</code> " in qualsiasi altra posizione causa il fallimento dell'importazione. Per un sottocampo di tipo array, " <code translate="no">null</code> " corrisponde a un array interno nullo, mentre " <code translate="no">null</code> " all'interno dell'array interno è un valore interno nullo quando il sottocampo lo consente.</p></li>
-<li><p>A partire da Milvus 3.0.6, l’importazione da binlog, come il ripristino di un backup, e l’importazione da sorgente snapshot vengono rifiutate per le collezioni che presentano sottocampi con elementi nullabili o sottocampi di array scalari.</p></li>
+<li><p>A partire da Milvus 3.0.6, una chiave mancante o un valore ` <code translate="no">null</code> ` per un sottocampo in cui l’elemento è nullabile viene importato come valore nullo per quell’elemento Struct; pertanto, i file scritti prima dell’aggiunta di un sottocampo vengono importati senza di esso. Un valore ` <code translate="no">null</code> ` in qualsiasi altra posizione causa il fallimento dell’importazione. Per un sottocampo di tipo array, ` <code translate="no">null</code> ` è un array interno nullo, mentre ` <code translate="no">null</code> ` all’interno dell’array interno è un valore interno nullo quando il sottocampo lo consente.</p></li>
+<li><p>A partire da Milvus 3.0.8, l’importazione dal binlog (un ripristino da un backup) accetta collezioni che presentano sottocampi con elementi nullabili, sottocampi di array scalari e sottocampi aggiunti o rimossi. Vedere <a href="#Backup-restore-sources">Fonti di ripristino dal backup</a>.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> supporta le forme di StructArray sopra indicate in tutti i formati supportati, inclusi i sottocampi con elementi nullabili e i valori StructArray nullabili. Utilizzare le stesse forme di riga nelle chiamate ` <code translate="no">add_row()</code> ` del writer.</p>
-<p>Per i limiti relativi allo schema, consultare <a href="/docs/it/structarray-limits.md#Import-and-storage-limits">Limiti di StructArray</a>.</p>
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> supporta le forme StructArray sopra indicate in tutti i formati supportati, inclusi i sottocampi con elementi nullabili e i valori StructArray nullabili. Utilizzare le stesse forme di riga nelle chiamate ` <code translate="no">add_row()</code> ` del writer.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Fonti di ripristino da backup<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>L’importazione da binlog copia i dati dai segmenti archiviati invece di leggere i file di righe, quindi segue regole diverse rispetto ai formati di file sopra indicati. A partire da Milvus 3.0.8, l’importazione da binlog accetta collezioni che contengono sottocampi con elementi nullabili, sottocampi di array scalari e sottocampi aggiunti o rimossi.</p>
+<table>
+<thead>
+<tr><th>Origine</th><th>Sottocampi con elementi nullabili e sottocampi array scalari</th><th>Sottocampi aggiunti o rimossi</th><th>Eliminazioni nei dati di origine</th></tr>
+</thead>
+<tbody>
+<tr><td>Ripristino tramite binlog dei segmenti Storage V1</td><td>Supportato a partire dalla versione 3.0.8. I segmenti V1 non possono memorizzare questi sottocampi, ma è possibile ripristinare un backup V1 legacy in una raccolta di destinazione che li supporti.</td><td>Supportato a partire dalla versione 3.0.8, alle condizioni riportate di seguito</td><td>I record eliminati memorizzati nel backup vengono riprodotti; le eliminazioni più recenti (non ancora integrate nei file di dati di backup) non vengono riprodotte, pertanto alcune entità eliminate potrebbero riapparire</td></tr>
+<tr><td>Ripristino tramite binlog dei segmenti Storage V2</td><td>Supportato a partire dalla versione 3.0.8</td><td>Supportato a partire dalla versione 3.0.8, alle condizioni riportate di seguito</td><td>I record di eliminazione memorizzati con il backup vengono riprodotti; le eliminazioni più recenti (non ancora integrate nei file di dati di backup) non vengono riprodotte, pertanto alcune entità eliminate potrebbero riapparire</td></tr>
+</tbody>
+</table>
+<p>Quando si ripristina una raccolta di questo tipo, si applicano le seguenti condizioni:</p>
+<ul>
+<li><p><strong>Ricreare la destinazione utilizzando gli ID dei campi della sorgente.</strong> Entrambe le sorgenti identificano le colonne tramite l’ID fisico del campo memorizzato insieme ai dati, mai tramite il nome del campo. Gli strumenti di backup conservano gli ID dei campi originali quando ricreano la raccolta; in caso contrario, è necessario riprodurre la stessa sequenza di modifiche allo schema su uno schema iniziale identico.</p></li>
+<li><p><strong>Verificare cosa viene controllato prima della lettura.</strong> Il ripristino tramite binlog non confronta gli schemi con la destinazione: per i backup Storage V1 il controllo delle colonne mancanti viene eseguito in anticipo, mentre per i segmenti Storage V2 il controllo iniziale copre solo i campi vettoriali e una colonna scalare obbligatoria mancante viene segnalata come errore di lettura.</p></li>
+<li><p><strong>Aspettarsi valori null per i sottocampi aggiunti.</strong> I segmenti scritti prima dell’aggiunta di un sottocampo non memorizzano la relativa colonna. Quando il sottocampo mancante è di tipo «element-nullable», l’importazione ricostruisce ciascun elemento Struct con il numero di elementi di un sottocampo fratello memorizzato e inserisce altrettanti valori null — per un sottocampo array annidato, altrettanti array interni null. Un campo StructArray nullabile i cui sottocampi sono tutti assenti da un segmento viene ripristinato con valori null.</p></li>
+<li><p><strong>È importante sapere quando l’importazione viene rifiutata.</strong> L’importazione fallisce quando una colonna obbligatoria non ha dati di origine: un campo di destinazione che non è nullabile, non ha un valore predefinito e non è il campo dinamico — inclusi i campi di output delle funzioni, poiché le funzioni non vengono rieseguite durante un ripristino; una colonna vettore che non sia né nullabile né con elementi nullabili; oppure un campo StructArray i cui dati memorizzati non contengano un sottocampo che non sia con elementi nullabili. Un campo StructArray in cui nessuno dei sottocampi sia stato memorizzato viene rifiutato se il campo non è nullabile.</p></li>
+<li><p><strong>Tenere conto delle eliminazioni.</strong> Un ripristino del backup riproduce i record di eliminazione inclusi nel backup, ma non le eliminazioni più recenti che non erano ancora state integrate nei file di dati di backup; pertanto, le righe eliminate nell’origine potrebbero riapparire dopo il ripristino. Per ridurre questo intervallo, compattare l’origine prima di eseguire il backup.</p></li>
+</ul>
+<p>Per i limiti relativi allo schema, vedere <a href="/docs/it/structarray-limits.md#Import-and-storage-limits">Limiti di StructArray</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Configurazione di BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

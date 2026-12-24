@@ -2,7 +2,7 @@
 id: prerequisite-helm.md
 label: Install on Kubernetes
 related_key: Kubernetes
-summary: 了解在使用使用 Helm 安装 Milvus 之前需要做的准备工作。
+summary: 了解在使用使用 Helm 安装 Milvus 之前需要进行的必要准备工作。
 title: 在 Kubernetes 上运行 Milvus 的要求
 ---
 <h1 id="Requirements-for-running-Milvus-on-Kubernetes" class="common-anchor-header">在 Kubernetes 上运行 Milvus 的要求<button data-href="#Requirements-for-running-Milvus-on-Kubernetes" class="anchor-icon" translate="no">
@@ -41,8 +41,8 @@ title: 在 Kubernetes 上运行 Milvus 的要求
 <tr><th>组件</th><th>要求</th><th>建议</th><th>注</th></tr>
 </thead>
 <tbody>
-<tr><td>CPU</td><td><ul><li>英特尔第二代酷睿处理器或更高版本</li><li>Apple Silicon</li></ul></td><td><ul><li>独立模式：4核或以上</li><li>集群：8核或以上</li></ul></td><td></td></tr>
-<tr><td>CPU 指令集</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>在 Milvus 中进行向量相似性搜索和索引构建需要 CPU 支持单指令多数据（SIMD）扩展集。请确保 CPU 至少支持所列出的其中一种 SIMD 扩展。有关更多信息，请参阅<a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">“支持 AVX 的 CPU”</a>。</td></tr>
+<tr><td>CPU</td><td><ul><li>英特尔第二代酷睿处理器或更高版本</li><li>Apple Silicon</li></ul></td><td><ul><li>独立模式：4 核或以上</li><li>集群：8核或以上</li></ul></td><td></td></tr>
+<tr><td>CPU 指令集</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>在 Milvus 中进行向量相似性搜索和索引构建需要 CPU 支持单指令多数据（SIMD）扩展集。请确保 CPU 至少支持所列出的其中一种 SIMD 扩展。有关更多信息，请参阅<a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">支持 AVX 的 CPU</a>。</td></tr>
 <tr><td>内存</td><td><ul><li>独立服务器：8G</li><li>集群：32G</li></ul></td><td><ul><li>独立部署：16G</li><li>集群：128G</li></ul></td><td>RAM的大小取决于数据量。</td></tr>
 <tr><td>硬盘</td><td>SATA 3.0 SSD 或云存储</td><td>NVMe SSD 或更高规格</td><td>硬盘大小取决于数据量。</td></tr>
 </tbody>
@@ -63,14 +63,14 @@ title: 在 Kubernetes 上运行 Milvus 的要求
         ></path>
       </svg>
     </button></h2><p>建议在 Linux 平台上运行 Kubernetes 集群。</p>
-<p>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群小版本号相差不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</p>
+<p>kubectl 是 Kubernetes 的命令行工具。请使用与您的集群次版本差异不超过一个的 kubectl 版本。使用最新版本的 kubectl 有助于避免出现意料之外的问题。</p>
 <p>在本地运行 Kubernetes 集群时需要 minikube。minikube 依赖于 Docker。请确保在使用 Helm 安装 Milvus 之前已安装 Docker。有关更多信息，请参阅《<a href="https://docs.docker.com/get-docker">获取 Docker</a>》。</p>
 <table>
 <thead>
 <tr><th>操作系统</th><th>软件</th><th>注意</th></tr>
 </thead>
 <tbody>
-<tr><td>Linux 平台</td><td><ul><li>Kubernetes 1.16 或更高版本</li><li>kubectl</li><li>Helm 3.0.0 或更高版本</li><li>minikube（适用于 Milvus Standalone 部署）</li><li>Docker 19.03 或更高版本（适用于 Milvus Standalone）</li></ul></td><td>更多信息请参阅<a href="https://helm.sh/docs/">Helm 文档</a>。</td></tr>
+<tr><td>Linux 平台</td><td><ul><li>Kubernetes 1.16 或更高版本</li><li>kubectl</li><li>Helm 3.0.0 或更高版本</li><li>minikube（适用于 Milvus Standalone 部署）</li><li>Docker 19.03 或更高版本（适用于 Milvus Standalone 部署）</li></ul></td><td>更多信息请参阅<a href="https://helm.sh/docs/">Helm 文档</a>。</td></tr>
 </tbody>
 </table>
 <table>
@@ -80,11 +80,11 @@ title: 在 Kubernetes 上运行 Milvus 的要求
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>请参阅<a href="#Additional-disk-requirements">其他磁盘要求</a>。</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>以嵌入式模式与 Milvus 捆绑提供。若需在服务模式下使用 Milvus v3.0.7，请使用服务器镜像<code translate="no">v0.1.50</code> 。</td><td>默认消息队列。若要运行专用的 Woodpecker 服务，请将<code translate="no">woodpecker.image.tag</code> 设置为<a href="/docs/zh/woodpecker.md#Milvus-and-Woodpecker-versions">适用于您所用 Milvus 版本的推荐镜像</a>。</td></tr>
-<tr><td>Pulsar</td><td>2.8.2</td><td>可选 — 仅当您将消息队列切换为 Pulsar 时才需安装；默认未安装。</td></tr>
+<tr><td>Woodpecker</td><td>以嵌入式模式与 Milvus 捆绑提供。若需在服务模式下使用 Milvus v3.0.8，请使用服务器镜像<code translate="no">v0.1.50</code> 。</td><td>默认消息队列。若要运行专用的 Woodpecker 服务，请将<code translate="no">woodpecker.image.tag</code> 设置<a href="/docs/zh/woodpecker.md#Milvus-and-Woodpecker-versions">为与您的 Milvus 版本对应的推荐镜像</a>。</td></tr>
+<tr><td>Pulsar</td><td>2.8.2</td><td>可选 — 仅当您将消息队列切换为 Pulsar 时才需安装；默认不安装。</td></tr>
 </tbody>
 </table>
-<h3 id="Additional-disk-requirements" class="common-anchor-header">额外的磁盘要求<button data-href="#Additional-disk-requirements" class="anchor-icon" translate="no">
+<h3 id="Additional-disk-requirements" class="common-anchor-header">其他磁盘要求<button data-href="#Additional-disk-requirements" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -120,7 +120,7 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">如何在本地启动 K8s 集群进行测试？<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
+    </button></h2><h3 id="How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="common-anchor-header">如何在本地启动 K8s 集群用于测试？<button data-href="#How-can-I-start-a-K8s-cluster-locally-for-test-purposes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

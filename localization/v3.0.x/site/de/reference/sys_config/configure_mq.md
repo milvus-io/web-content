@@ -2,7 +2,7 @@
 id: configure_mq.md
 related_key: configure
 group: system_configuration.md
-summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
+summary: 'Erfahren Sie, wie Sie MQ für Milvus konfigurieren.'
 ---
 <h1 id="mq-related-Configurations" class="common-anchor-header">mq-bezogene Konfigurationen<button data-href="#mq-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -19,14 +19,14 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvus unterstützt vier MQ: rocksmq (basierend auf RockDB), Pulsar, Kafka und Woodpecker.</p>
-<p>Sie können Ihr MQ durch Setzen des Feldes mq.type ändern.</p>
-<p>Wenn Sie das Feld mq.type nicht als Standard einstellen, finden Sie in dieser Datei einen Hinweis zur Aktivierung der Priorität, wenn wir mehrere MQ konfigurieren.</p>
+    </button></h1><p>Milvus unterstützt vier Nachrichtenwarteschlangen (MQ): rocksmq (basierend auf RocksDB), Pulsar, Kafka und Woodpecker.</p>
+<p>Sie können die MQ ändern, indem Sie das Feld „mq.type“ festlegen.</p>
+<p>Ist das Feld „mq.type“ nicht gesetzt, gilt die folgende Prioritätenreihenfolge, wenn in dieser Datei mehrere MQs konfiguriert sind:</p>
 <ol>
-<li><p>Standalone(lokaler) Modus: rocksmq(Standard) &gt; Pulsar &gt; Kafka</p></li>
-<li><p>Clustermodus:  Pulsar(Standard) &gt; Kafka (rocksmq wird im Clustermodus nicht unterstützt)</p></li>
-<li><p>Woodpecker kann sowohl im Standalone- als auch im Clustermodus verwendet werden, indem mq.type auf woodpecker gesetzt wird.</p></li>
+<li><p>Standalone-Modus (lokal): rocksmq (Standard) &gt; Pulsar &gt; Kafka &gt; Woodpecker</p></li>
+<li><p>Cluster-Modus: Pulsar (Standard) &gt; Kafka (rocksmq wird im Cluster-Modus nicht unterstützt) &gt; Woodpecker</p></li>
 </ol>
+<p>Hinweis: Diese MQ-Prioritäten sind mit bestehenden Instanzen kompatibel. Für neue Instanzen wird empfohlen, explizit Woodpecker zu verwenden, um eine bessere Leistung, einfachere Bedienung und höhere Kosteneffizienz zu erzielen.</p>
 <h2 id="mqtype" class="common-anchor-header"><code translate="no">mq.type</code><button data-href="#mqtype" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -52,9 +52,9 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   <tbody>
     <tr>
       <td>
-        <li>Standardwert: "Standard"</li>      
+        <li>Standardwert: „default“</li>      
         <li>Gültige Werte: [default, pulsar, kafka, rocksmq, woodpecker]</li>      </td>
-      <td>Standardwert:</td>
+      <td>default</td>
     </tr>
   </tbody>
 </table>
@@ -82,8 +82,8 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Standardwert: "true"      </td>
-      <td>wahr</td>
+      <td>        Standardwert: „true“      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -111,7 +111,7 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Schwellenwert für den Übergang in den Verfolgungsmodus, in Sekunden      </td>
+      <td>        Schwellenwert für die Zeitverzögerung in Sekunden, ab der der Verfolgungsmodus aktiviert wird      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -140,7 +140,7 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Puffergröße des Verfolgungsmodus in Bytes     </td>
+      <td>        Puffergröße für den Verfolgungsmodus in Byte      </td>
       <td>8388608</td>
     </tr>
   </tbody>
@@ -198,7 +198,7 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Länge des MQ-Client-Verbraucherpuffers      </td>
+      <td>        Pufferlänge des MQ-Client-Consumers      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -227,8 +227,8 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        die Intervallzeit (in Sekunden), in der der Dispatcher prüft, ob eine Zusammenführung erfolgen soll    </td>
-      <td>1</td>
+      <td>        Das Zeitintervall (in Sekunden), in dem der Dispatcher prüft, ob eine Zusammenführung erfolgen soll      </td>
+      <td>0,1</td>
     </tr>
   </tbody>
 </table>
@@ -256,7 +256,7 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        die Länge des Kanalpuffers für die Zusammenführung      </td>
+      <td>        Die Länge des Kanalpuffers für das Ziel      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -285,95 +285,8 @@ summary: 'Erfahren Sie, wie Sie mq für Milvus konfigurieren.'
   </thead>
   <tbody>
     <tr>
-      <td>        Standardwert: "3", der Timeout (in Sekunden), den das Ziel sendet msgPack      </td>
+      <td>        Standardwert: „3“, die Zeitüberschreitung (in Sekunden), nach der das Ziel ein msgPack sendet      </td>
       <td>3</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="mqdispatchermaxDispatcherNumPerPchannel" class="common-anchor-header"><code translate="no">mq.dispatcher.maxDispatcherNumPerPchannel</code><button data-href="#mqdispatchermaxDispatcherNumPerPchannel" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="mq.dispatcher.maxDispatcherNumPerPchannel">
-  <thead>
-    <tr>
-      <th class="width80">Beschreibung</th>
-      <th class="width20">Standardwert</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Die maximale Anzahl der Dispatcher pro physischem Kanal, in erster Linie um die Anzahl der Verbraucher zu begrenzen und Leistungsprobleme zu vermeiden (z. B. während der Wiederherstellung, wenn eine große Anzahl von Kanälen überwacht wird).      </td>
-      <td>5</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="mqdispatcherretrySleep" class="common-anchor-header"><code translate="no">mq.dispatcher.retrySleep</code><button data-href="#mqdispatcherretrySleep" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="mq.dispatcher.retrySleep">
-  <thead>
-    <tr>
-      <th class="width80">Beschreibung</th>
-      <th class="width20">Voreinstellung Wert</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        register retry sleep time in Sekunden      </td>
-      <td>3</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="mqdispatcherretryTimeout" class="common-anchor-header"><code translate="no">mq.dispatcher.retryTimeout</code><button data-href="#mqdispatcherretryTimeout" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="mq.dispatcher.retryTimeout">
-  <thead>
-    <tr>
-      <th class="width80">Beschreibung</th>
-      <th class="width20">Standardwert</th> 
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        Zeitüberschreitung der Registerwiederholung in Sekunden      </td>
-      <td>60</td>
     </tr>
   </tbody>
 </table>

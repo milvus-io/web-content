@@ -60,7 +60,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSW membangun grafik berlapis-lapis di mana setiap simpul mewakili vektor dalam dataset. Dalam grafik ini, simpul-simpul dihubungkan berdasarkan kemiripannya, sehingga memungkinkan penelusuran cepat melalui ruang data. Struktur hierarkis ini memungkinkan algoritma pencarian untuk mempersempit kandidat tetangga, yang secara signifikan mempercepat proses pencarian di ruang berdimensi tinggi.</p>
+    </button></h3><p>HNSW membangun graf berlapis-lapis di mana setiap simpul mewakili vektor dalam kumpulan data. Dalam graf ini, simpul-simpul dihubungkan berdasarkan kemiripannya, sehingga memungkinkan penelusuran cepat melalui ruang data. Struktur hierarkis ini memungkinkan algoritma pencarian untuk mempersempit kandidat tetangga, yang secara signifikan mempercepat proses pencarian di ruang berdimensi tinggi.</p>
 <p>Untuk informasi lebih lanjut, lihat <a href="/docs/id/hnsw.md">HNSW</a>.</p>
 <h3 id="PRQ" class="common-anchor-header">PRQ<button data-href="#PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -87,9 +87,9 @@ summary: >-
  </span></p>
 <ol>
 <li><p><strong>Kuantisasi Produk (PQ)</strong></p>
-<p>Pada tahap ini, vektor asli dibagi menjadi sub-vektor yang lebih kecil, dan setiap sub-vektor dipetakan ke pusat terdekatnya dalam buku kode yang telah dipelajari. Pemetaan ini secara signifikan mengurangi ukuran data tetapi menimbulkan beberapa kesalahan pembulatan karena setiap sub-vektor diapproksimasi oleh satu pusat. Untuk detail lebih lanjut, lihat <a href="/docs/id/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
+<p>Pada tahap ini, vektor asli dibagi menjadi sub-vektor yang lebih kecil, dan setiap sub-vektor dipetakan ke pusat terdekatnya dalam buku kode yang dipelajari. Pemetaan ini secara signifikan mengurangi ukuran data tetapi menimbulkan beberapa kesalahan pembulatan karena setiap sub-vektor diapproksimasi oleh satu pusat. Untuk detail lebih lanjut, lihat <a href="/docs/id/ivf-pq.md#PQ">IVF_PQ</a>.</p></li>
 <li><p><strong>Kuantisasi Residual (RQ)</strong></p>
-<p>Setelah tahap PQ, RQ mengkuantisasi residu—selisih antara vektor asli dan aproksimasinya berdasarkan PQ—menggunakan buku kode tambahan. Karena residu ini umumnya jauh lebih kecil, residu tersebut dapat dikodekan dengan lebih presisi tanpa peningkatan penyimpanan yang signifikan.</p>
+<p>Setelah tahap PQ, RQ mengkuantisasi residu—selisih antara vektor asli dan aproksimasinya berdasarkan PQ—menggunakan buku kode tambahan. Karena residu ini biasanya jauh lebih kecil, residu tersebut dapat dikodekan dengan lebih presisi tanpa peningkatan kapasitas penyimpanan yang signifikan.</p>
 <p>Parameter ` <code translate="no">nrq</code> ` menentukan berapa kali residu ini dikuantisasi secara berulang, sehingga Anda dapat menyesuaikan keseimbangan antara efisiensi kompresi dan akurasi.</p></li>
 <li><p><strong>Representasi Kompresi Akhir</strong></p>
 <p>Setelah RQ selesai mengkuantisasi residual, kode bilangan bulat dari PQ dan RQ digabungkan menjadi satu indeks terkompresi. Dengan menangkap detail halus yang mungkin terlewatkan oleh PQ saja, RQ meningkatkan akurasi tanpa menyebabkan peningkatan kapasitas penyimpanan yang signifikan. Sinergi antara PQ dan RQ inilah yang mendefinisikan PRQ.</p></li>
@@ -113,7 +113,7 @@ summary: >-
 <ol>
 <li><p><strong>Kompresi Data:</strong> Setiap vektor pertama-tama diubah melalui PQ menjadi representasi kasar, kemudian residu dikuantisasi melalui RQ untuk penyempurnaan lebih lanjut. Hasilnya adalah sekumpulan kode ringkas yang mewakili setiap vektor.</p></li>
 <li><p><strong>Pembuatan Grafik:</strong> Vektor-vektor yang telah dikompresi (termasuk kode PQ dan RQ) menjadi dasar untuk membangun grafik HNSW. Karena data disimpan dalam bentuk yang ringkas, grafik ini membutuhkan lebih sedikit memori, dan navigasi di dalamnya menjadi lebih cepat.</p></li>
-<li><p><strong>Pencarian Kandidat:</strong> Selama pencarian, HNSW menggunakan representasi terkompresi untuk menjelajahi graf dan mengambil kumpulan kandidat. Hal ini secara drastis mengurangi jumlah vektor yang perlu dipertimbangkan.</p></li>
+<li><p><strong>Pengambilan Kandidat:</strong> Selama pencarian, HNSW menggunakan representasi terkompresi untuk menjelajahi graf dan mengambil kumpulan kandidat. Hal ini secara drastis mengurangi jumlah vektor yang perlu dipertimbangkan.</p></li>
 <li><p><strong>(Opsional) Penyempurnaan Hasil:</strong> Hasil kandidat awal dapat disempurnakan untuk akurasi yang lebih baik, berdasarkan parameter berikut:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Mengontrol apakah langkah penyempurnaan ini diaktifkan. Jika disetel ke " <code translate="no">true</code>", sistem akan menghitung ulang jarak menggunakan representasi dengan presisi lebih tinggi atau yang tidak terkompresi.</p></li>
@@ -161,7 +161,7 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>Dalam konfigurasi ini:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: Jenis indeks yang akan dibuat. Dalam contoh ini, tetapkan nilainya ke ` <code translate="no">HNSW_PQ</code>`.</p></li>
+<li><p><code translate="no">index_type</code>: Jenis indeks yang akan dibuat. Dalam contoh ini, tetapkan nilainya ke ` <code translate="no">HNSW_PRQ</code>`.</p></li>
 <li><p><code translate="no">metric_type</code>: Metode yang digunakan untuk menghitung jarak antar vektor. Nilai yang didukung meliputi <code translate="no">COSINE</code>, <code translate="no">L2</code>, dan <code translate="no">IP</code>. Untuk detailnya, lihat <a href="/docs/id/metric.md">Jenis Metrik</a>.</p></li>
 <li><p><code translate="no">params</code>: Opsi konfigurasi tambahan untuk membangun indeks. Untuk detailnya, lihat <a href="/docs/id/hnsw-prq.md#Index-building-params">Parameter Pembuatan Indeks</a>.</p></li>
 </ul>
@@ -232,7 +232,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">params</code> saat <a href="/docs/id/hnsw-prq.md#Build-index">membangun indeks</a>.</p>
+    </button></h3><p>Tabel berikut mencantumkan parameter yang dapat dikonfigurasi di <code translate="no">params</code> saat <a href="/docs/id/hnsw-prq.md#Build-index">membuat indeks</a>.</p>
 <table>
    <tr>
      <th></th>
@@ -249,8 +249,8 @@ Parameter ini secara langsung memengaruhi baik pembentukan indeks maupun pencari
      <td><p><strong>Tipe</strong>: Bilangan bulat
  <strong>Rentang</strong>: [2, 2048]</p>
 <p><strong>Nilai default</strong>: <code translate="no">30</code> (hingga 30 tepi keluar dan 30 tepi masuk per simpul)</p></td>
-     <td><p>Nilai <code translate="no">M</code> yang lebih besar umumnya menghasilkan <strong>akurasi</strong> yang <strong>lebih tinggi</strong>, tetapi <strong>meningkatkan beban memori</strong> dan <strong>memperlambat proses pembuatan indeks serta pencarian</strong>.
- Pertimbangkan untuk meningkatkan <code translate="no">M</code> untuk dataset berdimensi tinggi atau ketika tingkat recall yang tinggi sangat penting.</p>
+     <td><p>Nilai <code translate="no">M</code> yang lebih besar umumnya menghasilkan <strong>akurasi yang lebih tinggi</strong>, tetapi <strong>meningkatkan beban memori</strong> dan <strong>memperlambat proses pembuatan indeks serta pencarian</strong>.
+ Pertimbangkan untuk meningkatkan nilai <code translate="no">M</code> untuk dataset berdimensi tinggi atau ketika tingkat recall yang tinggi sangat penting.</p>
 <p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">M</code> ` jika penggunaan memori dan kecepatan pencarian menjadi prioritas utama.</p>
 <p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [5, 100].</p></td>
    </tr>
@@ -262,26 +262,27 @@ Kumpulan kandidat yang lebih besar dievaluasi untuk setiap elemen baru, tetapi j
      <td><p><strong>Tipe</strong>: Bilangan bulat
  <strong>Rentang</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Nilai default</strong>: <code translate="no">360</code></p></td>
-     <td><p>Nilai ` <code translate="no">efConstruction</code> ` yang lebih tinggi biasanya menghasilkan <strong>indeks</strong> yang <strong>lebih akurat</strong>, karena lebih banyak koneksi potensial dieksplorasi. Namun, hal ini juga menyebabkan <strong>waktu pengindeksan yang lebih lama dan peningkatan penggunaan memori</strong> selama proses pembuatan indeks.
-Pertimbangkan untuk meningkatkan ` <code translate="no">efConstruction</code> ` guna meningkatkan akurasi, terutama dalam skenario di mana waktu pengindeksan kurang kritis.</p>
+     <td><p>Nilai ` <code translate="no">efConstruction</code> ` yang lebih tinggi biasanya menghasilkan <strong>indeks</strong> yang <strong>lebih akurat</strong>, karena lebih banyak koneksi potensial dieksplorasi. Namun, hal ini juga menyebabkan <strong>waktu pembuatan indeks yang lebih lama dan penggunaan memori yang lebih tinggi</strong> selama proses pembuatan.
+Pertimbangkan untuk meningkatkan ` <code translate="no">efConstruction</code> ` guna meningkatkan akurasi, terutama dalam skenario di mana waktu pembuatan indeks tidak terlalu kritis.</p>
 <p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">efConstruction</code> ` guna mempercepat proses pembuatan indeks jika keterbatasan sumber daya menjadi masalah.</p>
 <p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang berikut: [50, 500].</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">m</code></p></td>
-     <td><p>Jumlah sub-vektor (yang digunakan untuk kuantisasi) yang akan membagi setiap vektor berdimensi tinggi selama proses kuantisasi.</p></td>
+     <td><p>Jumlah sub-vektor (yang digunakan untuk kuantisasi) untuk membagi setiap vektor berdimensi tinggi selama proses kuantisasi.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat
  <strong>Rentang</strong>: [1, 65536]</p>
 <p><strong>Nilai default</strong>: Tidak ada</p></td>
-     <td><p>Nilai <code translate="no">m</code> yang lebih tinggi dapat meningkatkan akurasi, tetapi juga meningkatkan kompleksitas komputasi dan penggunaan memori. <code translate="no">m</code> harus merupakan pembagi dari dimensi vektor (<em>D</em>) untuk memastikan dekomposisi yang tepat. Nilai yang umumnya direkomendasikan adalah <em>m = D/2</em>.</p>
+     <td><p>Nilai <code translate="no">m</code> yang lebih tinggi dapat meningkatkan akurasi, tetapi juga meningkatkan kompleksitas komputasi dan penggunaan memori.
+ <code translate="no">m</code> harus merupakan pembagi dari dimensi vektor (<em>D</em>) untuk memastikan dekomposisi yang tepat. Nilai yang umumnya direkomendasikan adalah <em>m = D/2</em>.</p>
 <p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini: [D/8, D].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
      <td><p>Jumlah bit yang digunakan untuk mewakili indeks pusat massa setiap sub-vektor dalam bentuk terkompresi. Hal ini secara langsung menentukan ukuran setiap buku kode.
- Setiap buku kode akan berisi<sup>2nbit</sup> indeks pusat. Misalnya, jik <code translate="no">nbits</code> diatur ke 8, setiap sub-vektor akan diwakili oleh indeks pusat 8-bit. Hal ini memungkinkan adanya<sup>2⁸</sup> (256) kemungkinan pusat dalam buku kode untuk sub-vektor tersebut.</p></td>
+ Setiap buku kode akan berisi<sup>2n bit</sup> indeks pusat. Misalnya, jik <code translate="no">nbits</code> diatur ke 8, setiap sub-vektor akan diwakili oleh indeks pusat 8-bit. Hal ini memungkinkan adanya<sup>2⁸</sup> (256) pusat yang mungkin dalam buku kode untuk sub-vektor tersebut.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat
  <strong>Rentang</strong>: [1, 24]</p>
 <p><strong>Nilai default</strong>: <code translate="no">8</code></p></td>
@@ -291,7 +292,7 @@ Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini
    <tr>
      <td></td>
      <td><p><code translate="no">nrq</code></p></td>
-     <td><p>Mengontrol berapa banyak subkuantisator residual yang digunakan pada tahap RQ. Semakin banyak subkuantisator, kompresi yang dicapai berpotensi semakin besar, tetapi mungkin menimbulkan kehilangan informasi yang lebih banyak.</p></td>
+     <td><p>Mengontrol berapa banyak subkuantisator residual yang digunakan pada tahap RQ. Semakin banyak subkuantisator, semakin besar kompresi yang dapat dicapai, tetapi mungkin juga menyebabkan kehilangan informasi yang lebih besar.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan bulat
  <strong>Rentang</strong>: [1, 16]</p>
 <p><strong>Nilai default</strong>: <code translate="no">2</code></p></td>
@@ -344,13 +345,13 @@ Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang ini
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">ef</code></p></td>
-     <td><p>Mengontrol cakupan pencarian selama proses pengambilan tetangga terdekat. Parameter ini menentukan berapa banyak simpul yang dikunjungi dan dievaluasi sebagai calon tetangga terdekat. 
+     <td><p>Mengontrol cakupan pencarian selama proses pengambilan tetangga terdekat. Parameter ini menentukan berapa banyak simpul yang dikunjungi dan dievaluasi sebagai tetangga terdekat potensial. 
  Parameter ini hanya memengaruhi proses pencarian dan berlaku secara eksklusif pada lapisan terbawah graf.</p></td>
      <td><p><strong>Tipe</strong>: Bilangan Bulat
  <strong>Rentang</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Nilai default</strong>: <em>limit</em> (TopK tetangga terdekat yang akan dikembalikan)</p></td>
-     <td><p>Nilai " <code translate="no">ef</code> " yang lebih besar umumnya menghasilkan <strong>akurasi pencarian yang lebih tinggi</strong> karena lebih banyak tetangga potensial yang dipertimbangkan. Namun, hal ini juga <strong>meningkatkan waktu pencarian</strong>.
- Pertimbangkan untuk meningkatkan " <code translate="no">ef</code> " ketika mencapai recall yang tinggi sangat penting dan kecepatan pencarian bukanlah prioritas utama.</p>
+     <td><p><code translate="no">ef</code> yang lebih besar umumnya menghasilkan <strong>akurasi pencarian yang lebih tinggi</strong> karena lebih banyak tetangga potensial yang dipertimbangkan. Namun, hal ini juga <strong>meningkatkan waktu pencarian</strong>.
+ Pertimbangkan untuk meningkatkan <code translate="no">ef</code> ketika mencapai recall yang tinggi sangat penting dan kecepatan pencarian bukanlah prioritas utama.</p>
 <p>Pertimbangkan untuk menurunkan nilai ` <code translate="no">ef</code> ` guna memprioritaskan pencarian yang lebih cepat, terutama dalam skenario di mana penurunan akurasi yang sedikit dapat diterima.</p>
 <p>Dalam kebanyakan kasus, kami menyarankan Anda menetapkan nilai dalam rentang berikut: [K, 10K].</p></td>
    </tr>

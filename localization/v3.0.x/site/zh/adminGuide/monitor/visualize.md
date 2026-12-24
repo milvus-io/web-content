@@ -21,8 +21,8 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
       </svg>
     </button></h1><p>本主题介绍如何使用 Grafana 可视化 Milvus 指标。</p>
 <p>如<a href="/docs/zh/monitor.md">监控指南</a>所述，指标包含有用的信息，例如特定 Milvus 组件占用的内存量。监控指标有助于您更好地了解 Milvus 的性能及其运行状态，从而及时调整资源分配。</p>
-<p>可视化是指通过图表展示资源使用情况随时间的变化趋势，这使您能够更轻松地快速查看并察觉资源使用情况的变化，尤其是在发生事件时。</p>
-<p>本教程使用 Grafana（一个用于时间序列分析的开源平台）来可视化部署在 Kubernetes（K8s）上的 Milvus 集群的各种性能指标。</p>
+<p>可视化是一种图表，用于展示资源使用情况随时间的变化趋势，这使您能够更轻松地快速查看并察觉资源使用情况的变化，尤其是在发生事件时。</p>
+<p>本教程使用 Grafana（一个用于时间序列分析的开源平台）来可视化部署在 Kubernetes（K8s）上的 Milvus 集群的各项性能指标。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先决条件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -73,7 +73,7 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
         ></path>
       </svg>
     </button></h3><p>从 JSON 文件下载并导入 Milvus 仪表盘。</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   
@@ -129,7 +129,7 @@ summary: 了解如何在 Grafana 中可视化 Milvus 指标。
 <ul>
 <li>了解如何<a href="/docs/zh/alert.md">为 Milvus 服务创建告警</a></li>
 <li>调整<a href="/docs/zh/allocate.md">资源分配</a></li>
-<li><a href="/docs/zh/scaleout.md">对 Milvus 集群进行横向扩展或缩减</a></li>
+<li><a href="/docs/zh/scaleout.md">对 Milvus 集群进行横向扩展或纵向缩减</a></li>
 </ul></li>
 <li>如果您有兴趣升级 Milvus 版本，
 <ul>

@@ -24,7 +24,7 @@ summary: >-
     </button></h1><p>Milvus utilizza una coda di messaggi per gestire i log delle modifiche recenti, generare log in streaming e fornire sottoscrizioni ai log. A partire dalla versione 3.0.x di Milvus, Woodpecker è la coda di messaggi predefinita consigliata; questa guida illustra come configurare Pulsar o Kafka con Docker Compose o Helm.</p>
 <p>È possibile configurare Pulsar con <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> o su K8s e configurare Kafka su K8s.</p>
 <div class="alert note">
-<p><strong>Limiti della coda di messaggi</strong>: quando si esegue l’aggiornamento a Milvus v3.0.7, è necessario mantenere la coda di messaggi attualmente in uso. Il passaggio da un sistema di coda di messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di coda di messaggi sarà disponibile nelle versioni future.</p>
+<p><strong>Limiti della coda di messaggi</strong>: quando si esegue l’aggiornamento a Milvus v3.0.8, è necessario mantenere la coda di messaggi attualmente in uso. Il passaggio da un sistema di coda di messaggi a un altro durante l’aggiornamento non è supportato. Il supporto per la modifica dei sistemi di coda di messaggi sarà disponibile nelle versioni future.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Configurazione di Pulsar con Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -74,7 +74,7 @@ summary: >-
       <span class="hljs-bullet">-</span> <span class="hljs-string">${DOCKER_VOLUME_DIRECTORY:-.}/volumes/milvus:/var/lib/milvus</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">/local/path/to/your/user.yaml:/milvus/configs/user.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Milvus legge <code translate="no">/milvus/configs/user.yaml</code> dopo <code translate="no">milvus.yaml</code>, pertanto i valori in <code translate="no">user.yaml</code> sovrascrivono quelli predefiniti. La variabile d'ambiente <code translate="no">MQ_TYPE</code> imposta <code translate="no">mq.type</code>, che seleziona la coda dei messaggi, e ha la precedenza sui file di configurazione.</p>
+<p>Milvus legge <code translate="no">/milvus/configs/user.yaml</code> dopo <code translate="no">milvus.yaml</code>, pertanto i valori in <code translate="no">user.yaml</code> sovrascrivono quelli predefiniti. La variabile d’ambiente <code translate="no">MQ_TYPE</code> imposta <code translate="no">mq.type</code>, che seleziona la coda dei messaggi, e ha la precedenza sui file di configurazione.</p>
 <p>Impostare la coda dei messaggi prima di avviare una nuova distribuzione per la prima volta. Milvus registra <code translate="no">mq.type</code> in etcd al primo avvio e non sovrascrive il valore registrato in seguito.</p>
 <p>Per ulteriori informazioni, consultare <a href="/docs/it/configure_pulsar.md">le configurazioni relative a Pulsar</a>.</p>
 <h3 id="2-Run-Milvus" class="common-anchor-header">2. Eseguire Milvus<button data-href="#2-Run-Milvus" class="anchor-icon" translate="no">
@@ -111,8 +111,8 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Pulsar nello stesso comando che avvia Milvus. In alternativa, è possibile configurare Pulsar utilizzando il file ` <code translate="no">values.yaml</code> ` presente nel percorso `/charts/milvus` del repository <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> prima di avviare Milvus.</p>
-<p>Per i dettagli su come configurare Milvus utilizzando Helm, consultare la sezione <a href="/docs/it/configure-helm.md">Configurare Milvus con Helm Charts</a>. Per i dettagli sulle voci di configurazione relative a Pulsar, consultare la sezione <a href="/docs/it/configure_pulsar.md">Configurazioni relative a Pulsar</a>.</p>
+    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Pulsar nello stesso comando che avvia Milvus. In alternativa, è possibile configurare Pulsar utilizzando il file ` <code translate="no">values.yaml</code> ` presente nel percorso `/charts/milvus` del repository ` <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> ` prima di avviare Milvus.</p>
+<p>Per i dettagli su come configurare Milvus utilizzando Helm, consultare <a href="/docs/it/configure-helm.md">Configurare Milvus con Helm Charts</a>. Per i dettagli sulle voci di configurazione relative a Pulsar, consultare <a href="/docs/it/configure_pulsar.md">Configurazioni relative a Pulsar</a>.</p>
 <p>Aggiungere il repository dei chart Helm di Milvus e aggiornare l’indice dei chart locale prima di installare Milvus con uno qualsiasi dei comandi Helm riportati in questa pagina:</p>
 <pre><code translate="no" class="language-shell">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update
@@ -165,7 +165,7 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Woodpecker con lo stesso comando utilizzato per avviare Milvus. In alternativa, è possibile configurare Woodpecker utilizzando il file <code translate="no">values.yaml</code> presente nel percorso /charts/milvus del repository <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> prima di avviare Milvus.</p>
+    </button></h2><p>Per i cluster Milvus su K8s, è possibile configurare Woodpecker con lo stesso comando che avvia Milvus. In alternativa, è possibile configurare Woodpecker utilizzando il file <code translate="no">values.yaml</code> presente nel percorso /charts/milvus del repository <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a> prima di avviare Milvus.</p>
 <p>Per i dettagli su come configurare Milvus utilizzando Helm, consultare <a href="/docs/it/configure-helm.md">Configurare Milvus con Helm Charts</a>. Per i dettagli sulle voci di configurazione relative a Woodpecker, consultare <a href="/docs/it/woodpecker.md">le configurazioni relative a Woodpecker</a>.</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">Utilizzo del file YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -260,7 +260,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li>Configurare la sezione <code translate="no">extraConfigFiles</code> nel file <code translate="no">values.yaml</code> se si desidera utilizzare Kafka come sistema di archiviazione dei messaggi.</li>
+<li>Configurare la sezione ` <code translate="no">extraConfigFiles</code> ` nel file ` <code translate="no">values.yaml</code> ` se si desidera utilizzare Kafka come sistema di archiviazione dei messaggi.</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -295,7 +295,7 @@ helm repo update
     </button></h2><p>RocksMQ era l’archivio messaggi predefinito in Milvus standalone fino alla versione 2.5.x; a partire dalla versione 2.6.x, l’impostazione predefinita è Woodpecker. Per i passaggi dettagliati su come configurare Milvus con Helm, consultare <a href="/docs/it/configure-helm.md">Configurare Milvus con Helm Charts</a>. Per i dettagli sulle voci di configurazione relative a RocksMQ, consultare <a href="/docs/it/configure_rocksmq.md">Configurazioni relative a RocksMQ</a>.</p>
 <ul>
 <li><p>Se si avvia Milvus con RocksMQ e si desidera modificarne le impostazioni, è possibile eseguire ` <code translate="no">helm upgrade -f</code> ` con le impostazioni modificate nel seguente file YAML.</p></li>
-<li><p>Se è stato installato Milvus in modalità standalone utilizzando Helm con un archivio messaggi diverso da RocksMQ e si desidera tornare a RocksMQ, eseguire ` <code translate="no">helm upgrade -f</code> ` con il seguente file YAML dopo aver svuotato tutte le collezioni e arrestato Milvus.</p></li>
+<li><p>Se è stato installato Milvus in modalità standalone utilizzando Helm con un archivio messaggi diverso da RocksMQ e si desidera ripristinare RocksMQ, eseguire il comando ` <code translate="no">helm upgrade -f</code> ` con il seguente file YAML dopo aver svuotato tutte le collezioni e arrestato Milvus.</p></li>
 </ul>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+

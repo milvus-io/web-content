@@ -98,7 +98,7 @@ title: Massenimport bei der CDC-Replikation
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Führen Sie alle Importaufrufe auf dem Primärcluster aus. Die importierten Daten und die Commit-Entscheidung werden automatisch auf den Standby-Cluster repliziert. Übermitteln oder committen Sie den Import daher nicht selbst auf dem Standby-Cluster.</p>
+    </button></h2><p>Führen Sie alle Importaufrufe auf dem Primärcluster aus. Die importierten Daten und die Commit-Entscheidung werden automatisch auf den Standby-Cluster repliziert. Sie müssen den Import daher nicht selbst auf dem Standby-Cluster übermitteln oder festschreiben.</p>
 <p>Jeder Cluster liest die Importdateien aus seinem eigenen Objektspeicher. Stellen Sie sicher, dass die zu importierenden Dateien sowohl im primären als auch im Standby-Objektspeicher vorhanden sind. Sie können die Dateien auf beide Cluster hochladen oder einen Objektspeicher verwenden, auf den beide Cluster zugreifen können. Fehlen die Dateien auf dem Standby-Cluster, schlägt der replizierte Import dort mit einem „Objekt nicht gefunden“-Fehler fehl.</p>
 <p>Im folgenden Beispiel werden die REST-basierten Import-Helfer von <code translate="no">pymilvus.bulk_writer</code> verwendet. Die Werte für „ <code translate="no">url</code> “ entsprechen denselben Milvus-Adressen, die Sie auch für andere API-Aufrufe verwenden.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> time
@@ -193,8 +193,44 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Nachdem der Job den Status „ <code translate="no">Completed</code> “ erreicht hat, sind die importierten Entitäten auf beiden Clustern sichtbar. Laden Sie die Sammlung auf dem Primärcluster und führen Sie eine Abfrage darauf durch. Führen Sie anschließend dieselbe Abfrage auf dem Standby-Cluster aus, ohne die Sammlung dort manuell zu laden, und vergewissern Sie sich, dass die importierten Entitäten auf beiden Clustern vorhanden sind.</p>
-<p>Der Standby-Cluster ist schreibgeschützt, solange er im Standby-Modus bleibt. Führen Sie keine Importe, Commits oder andere DDL- oder DCL-Operationen direkt auf dem Standby-Cluster durch. Führen Sie diese Operationen auf dem Primärcluster durch und lassen Sie sie durch die CDC-Replikation auf den Standby-Cluster anwenden.</p>
+    </button></h2><p>Nachdem der Job den Status „ <code translate="no">Completed</code> “ erreicht hat, sind die importierten Entitäten auf beiden Clustern sichtbar. Laden Sie die Sammlung auf dem Primärcluster und führen Sie eine Abfrage darauf durch; führen Sie anschließend dieselbe Abfrage auf dem Standby-Cluster aus, ohne die Sammlung dort manuell zu laden, und vergewissern Sie sich, dass die importierten Entitäten auf beiden Clustern vorhanden sind.</p>
+<p>Der Standby-Cluster ist schreibgeschützt, solange er sich im Standby-Modus befindet. Führen Sie keine Importe, Commits oder andere DDL- oder DCL-Operationen direkt auf dem Standby-Cluster durch. Führen Sie diese Operationen auf dem Primärcluster durch und lassen Sie sie durch die CDC-Replikation auf den Standby-Cluster anwenden.</p>
+<h2 id="Snapshot-sourced-imports-and-the-CDC-time-boundary" class="common-anchor-header">Importe aus Snapshots und die CDC-Zeitgrenze<button data-href="#Snapshot-sourced-imports-and-the-CDC-time-boundary" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Wenn Sie einen CDC-replizierenden Cluster durch <a href="/docs/de/manage-snapshots.md">Import aus einem Snapshot</a> anstelle von Parquet-Dateien initialisieren, tritt ein zusätzliches Grenzproblem auf: Ein Snapshot-Bundle wird unmittelbar nach dem Flush des Quellclusters eingefroren, kann jedoch Zeilen enthalten, die <em>nach</em> der Flush-Position geschrieben wurden, an der die CDC-Replikation verankert war. Wird das gesamte Bündel importiert, während die CDC-Replikation ab dieser Position fortgesetzt wird, entsteht auf dem Standby-Cluster eine Duplizierung des Endes des Snapshots.</p>
+<p>Übergeben Sie bei Importen aus Snapshots die Option „ <code translate="no">snapshot_pch_end_ts</code> “, um das Bündel am Flush-Punkt der Quelle abzuschneiden. Die Option ist in Milvus 3.0.8 und im Hotfix-Release 3.0.5 verfügbar:</p>
+<pre><code translate="no" class="language-python">resp = bulk_import(
+    url=primary_url,
+    collection_name=collection_name,
+    files=[[<span class="hljs-string">&quot;snapshots/demo_collection/metadata.json&quot;</span>]],  <span class="hljs-comment"># exact snapshot metadata path</span>
+    options={
+        <span class="hljs-string">&quot;backup&quot;</span>: <span class="hljs-string">&quot;true&quot;</span>,
+        <span class="hljs-string">&quot;source_type&quot;</span>: <span class="hljs-string">&quot;snapshot&quot;</span>,
+<span class="highlighted-wrapper-line">        <span class="hljs-string">&quot;snapshot_pch_end_ts&quot;</span>: <span class="hljs-string">&#x27;{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}&#x27;</span>,</span>
+    },
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>Der Wert ist ein JSON-Objekt, das jeden Schreibkanal der Quellsammlungen dem Zeitstempel der an diesen Kanal ausgegebenen Daten zuordnet, zum Beispiel <code translate="no">{&quot;by-dev-rootcoord-dml_0&quot;:&quot;4611686018427387904&quot;}</code>. Verhalten:</p>
+<ul>
+<li>Die Grenze ist <strong>inklusiv</strong>: Zeilen, deren Zeitstempel der Grenze entsprechen, werden importiert, und da sie der CDC-Deduplizierungsregel (<code translate="no">TimeTick &lt;= checkpoint</code>) entsprechen, werden sie nicht wiedergegeben. Zeilen, die über die Grenze hinausgehen, werden beim Import verworfen und der CDC-Wiedergabe überlassen.</li>
+<li>Jede Quelldatei wird bis zur Grenze des jeweiligen Kanals oder bis zum Bereich „ <code translate="no">end_ts</code> “ des Jobs gelesen, je nachdem, welcher Wert kleiner ist. Löschungen jenseits der Grenze werden ebenfalls der CDC-Wiedergabe überlassen, anstatt vorzeitig angewendet zu werden.</li>
+<li>Jeder Schreibkanal, der in den Snapshot-Daten vorkommt, muss in der Zuordnung benannt werden. Ein Job, dessen Zuordnung einen vom Snapshot verwendeten Kanal auslässt, schlägt bei der Erweiterung fehl, wodurch der stillschweigende Import eines ungeschnittenen Kanals verhindert wird.</li>
+<li>Die Option ist nur in Verbindung mit ` <code translate="no">source_type=snapshot</code>` gültig; jeder andere Import-Job, der sie enthält, wird abgelehnt. Der Wert muss ein JSON-Objekt sein, das Kanalnamen Zeitstempeln zuordnet, maximal 64 KiB groß ist und in dem jeder Kanal höchstens einmal genannt wird. Fehlerhafte Werte, eine leere Zuordnung und Kanalnamen, die nicht zu den Snapshot-Daten gehören, werden abgelehnt.</li>
+</ul>
+<p>Leiten Sie sowohl die Zuordnung als auch den CDC-Replikations-Checkpoint aus demselben „ <code translate="no">FlushAll</code> “-Aufruf auf dem Quellcluster ab: Ein „FlushAll“ leert jeden Schreibkanal an seiner eigenen Position und meldet diese Positionen in seiner Antwort; wenn Sie diese als Grenzen verwenden, bleibt der Import somit exakt auf den Checkpoint ausgerichtet. Eine Grenze unterhalb des Checkpoints führt stillschweigend zum Verlust von Zeilen in der Lücke zwischen den beiden; eine Grenze oberhalb des Checkpoints dupliziert die Überlappung. Halten Sie Importaufträge auf dem Quellcluster an, während der Snapshot erstellt wird und bis dessen Cut festgelegt ist, wie im Ablauf des Snapshot-Imports beschrieben.</p>
 <h2 id="FAQ" class="common-anchor-header">FAQ<button data-href="#FAQ" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -241,8 +277,8 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Nein. Durch das Committen auf dem Primärcluster wird das Commit als einzelner geordneter Fence auf den Standby-Cluster repliziert.</p>
-<h3 id="Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="common-anchor-header">Warum schlägt mein Import mit der Meldung „ <code translate="no">import in replicating cluster is not supported yet</code> “ fehl?<button data-href="#Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="anchor-icon" translate="no">
+    </button></h3><p>Nein. Durch das Commit auf dem Primärcluster wird das Commit als einzelner geordneter Fence auf den Standby-Cluster repliziert.</p>
+<h3 id="Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="common-anchor-header">Warum schlägt mein Import mit der Fehlermeldung „ <code translate="no">import in replicating cluster is not supported yet</code> “ fehl?<button data-href="#Why-does-my-import-fail-with-import-in-replicating-cluster-is-not-supported-yet" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -274,3 +310,19 @@ wait_for_state(standby_url, job_id, <span class="hljs-string">&quot;Completed&qu
         ></path>
       </svg>
     </button></h3><p>In einem replizierenden Cluster werden nur 2PC-Importe mit „ <code translate="no">auto_commit=false</code> “ akzeptiert. Setzen Sie bei der Importanforderung „ <code translate="no">options={&quot;auto_commit&quot;: &quot;false&quot;}</code> “.</p>
+<h3 id="Where-do-I-get-the-timestamps-for-snapshotpchendts" class="common-anchor-header">Wo erhalte ich die Zeitstempel für „ <code translate="no">snapshot_pch_end_ts</code> “?<button data-href="#Where-do-I-get-the-timestamps-for-snapshotpchendts" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Aus demselben „ <code translate="no">FlushAll</code> “-Aufruf des Quellclusters, der die CDC-Replikation verankert. „FlushAll“ leert jeden Schreibkanal an seiner eigenen Position und meldet die Positionen pro Kanal in seiner Antwort; verwenden Sie diese Werte als inklusive Grenzen und setzen Sie die Replikation ab dem Checkpoint fort, der aus derselben Antwort abgeleitet wurde. In der „ <code translate="no">FlushAll</code> “-Antwort sind die kanalbezogenen Positionen die Flush-Zeitstempel der Nachrichten in „ <code translate="no">flush_all_msgs</code> “, einer Zuordnung von physischen Kanälen zu geflushten Nachrichten; das veraltete Feld „ <code translate="no">flush_all_ts</code> “ gibt die maximale Position über alle Kanäle hinweg an.</p>

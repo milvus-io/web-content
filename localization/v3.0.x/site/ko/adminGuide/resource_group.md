@@ -37,7 +37,7 @@ title: 리소스 그룹 관리
       </svg>
     </button></h2><p>리소스 그룹은 Milvus 클러스터 내의 여러 쿼리 노드 또는 모든 쿼리 노드를 포함할 수 있습니다. 사용자에게 가장 적합한 방식에 따라 리소스 그룹 간에 쿼리 노드를 어떻게 할당할지 결정할 수 있습니다. 예를 들어, 다중 컬렉션 환경에서는 각 리소스 그룹에 적절한 수의 쿼리 노드를 할당하고 컬렉션을 서로 다른 리소스 그룹에 로드함으로써, 각 컬렉션 내의 작업이 다른 컬렉션의 작업과 물리적으로 독립적으로 처리되도록 할 수 있습니다.</p>
 <p>Milvus 인스턴스는 시작 시 모든 쿼리 노드를 포함하는 기본 리소스 그룹을 유지하며, 이를 <strong>__default_resource_group으로</strong> 명명합니다.</p>
-<p>버전 2.4.1부터 Milvus는 선언형 리소스 그룹 API를 제공하며, 기존 리소스 그룹 API는 더 이상 사용되지 않습니다. 새로운 선언형 API를 통해 사용자는 항등성을 확보할 수 있어, 클라우드 네이티브 환경에서 2차 개발을 보다 쉽게 수행할 수 있습니다.</p>
+<p>버전 2.4.1부터 Milvus는 선언형 리소스 그룹 API를 제공하며, 기존 리소스 그룹 API는 더 이상 사용되지 않습니다. 새로운 선언형 API를 통해 사용자는 항등성을 확보할 수 있어 클라우드 네이티브 환경에서 2차 개발을 보다 쉽게 수행할 수 있습니다.</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">리소스 그룹의 개념<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -93,10 +93,10 @@ title: 리소스 그룹 관리
 <p>Helm <a href="/docs/ko/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">배포 그룹을</a> 통해 <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 를 설정하려면 Milvus Helm 차트 <code translate="no">5.0.36</code> 이상이 필요합니다. 이전 버전의 차트는 <code translate="no">groups</code> 필드를 자동으로 무시합니다. 다른 Kubernetes 환경에서는 pod 사양에서 환경 변수를 직접 설정하십시오.</p>
 </div>
 <p>Kubernetes 배포 환경에서 QueryNode 및 StreamingNode의 배치를 안정적으로 유지하기 위한 권장 방법은 환경 변수를 통해 정적 리소스 그룹 레이블을 할당하는 것입니다. 파드에 <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 을 설정하면 Milvus는 해당 노드 세션을 <code translate="no">RESOURCE_GROUP</code> 서버 레이블로 등록합니다.</p>
-<p>쿼리 노드의 경우, Milvus는 이 서버 레이블을 노드의 리소스 그룹으로 사용합니다. 레이블이 지정된 쿼리 노드가 클러스터에 합류할 때 지정된 리소스 그룹이 존재하지 않으면, Milvus는 ` <code translate="no">requests.nodeNum</code> `를 ` <code translate="no">0</code> `로 설정하고 ` <code translate="no">limits.nodeNum</code> ` 값을 높게 지정하여 해당 리소스 그룹을 자동으로 생성합니다. 나중에 선언형 리소스 그룹 API를 사용하여 리소스 그룹 구성을 조정할 수도 있습니다.</p>
+<p>쿼리 노드의 경우, Milvus는 이 서버 레이블을 노드의 리소스 그룹으로 사용합니다. 레이블이 지정된 쿼리 노드가 클러스터에 합류할 때 지정된 리소스 그룹이 존재하지 않으면, Milvus는 ` <code translate="no">requests.nodeNum</code> `을 ` <code translate="no">0</code> `으로 설정하고 ` <code translate="no">limits.nodeNum</code> ` 값을 높게 지정하여 해당 리소스 그룹을 자동으로 생성합니다. 나중에 선언형 리소스 그룹 API를 사용하여 리소스 그룹 구성을 조정할 수도 있습니다.</p>
 <p>StreamingNode의 경우, 동일한 레이블이 StreamingNode 리소스 그룹을 식별합니다. 이는 <code translate="no">streaming.primaryResourceGroup</code> 및 <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> 을 포함한 스트리밍 관련 리소스 그룹 격리에 사용됩니다.</p>
 <p>리소스 그룹 멤버십이 파드(pod)의 정체성과 스케줄링 규칙을 따르기 때문에, 이 모델은 클라우드 네이티브 및 멀티-AZ 배포에 권장됩니다. 예를 들어, 특정 AZ에 속한 Deployment의 모든 파드가 동일한 리소스 그룹 환경 변수를 가지고 있다면, 교체된 파드는 수동 노드 이전 작업 없이도 동일한 Milvus 리소스 그룹에 다시 합류합니다.</p>
-<p>다음 Helm 값은 QueryNode와 StreamingNode를 두 개의 정적 리소스 그룹으로 분리합니다. Kubernetes 레이블과 <code translate="no">nodeSelector</code> 값은 배치 위치를 제어하는 반면, <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 는 Milvus 리소스 그룹 멤버십을 제어합니다.</p>
+<p>다음 Helm 값은 QueryNode와 StreamingNode를 두 개의 정적 리소스 그룹으로 분리합니다. Kubernetes 레이블과 <code translate="no">nodeSelector</code> 값은 배치를 제어하는 반면, <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 는 Milvus 리소스 그룹 멤버십을 제어합니다.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
   <span class="hljs-attr">groups:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rg-a-az1</span>
@@ -143,7 +143,7 @@ title: 리소스 그룹 관리
         <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">MILVUS_SERVER_LABEL_RESOURCE_GROUP</span>
           <span class="hljs-attr">value:</span> <span class="hljs-string">rg-b</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>포드가 실행된 후에는 etcd의 동적 구성을 통해 로드 플랜을 구성하십시오. <code translate="no">user.yaml</code> 는 Helm에 의해 렌더링되며 Milvus가 재시작된 후에만 적용되므로, 블루-그린(blue-green) 또는 런타임 로드 플랜 전환을 위해 <code translate="no">user.yaml</code> 를 사용하지 마십시오. 다음 명령어는 Milvus 루트 경로가 <code translate="no">by-dev</code> 라고 가정하며, 이는 Helm 설치의 기본값입니다. 릴리스에서 다른 루트 경로를 사용하는 경우, <code translate="no">by-dev</code> 을 구성한 루트 경로로 대체하십시오.</p>
+<p>포드가 실행된 후에는 etcd의 동적 구성을 통해 로드 플랜을 구성하십시오. <code translate="no">user.yaml</code> 는 Helm에 의해 렌더링되며 Milvus가 재시작된 후에만 적용되므로, 블루-그린 또는 런타임 로드 플랜 전환을 위해 <code translate="no">user.yaml</code> 를 사용하지 마십시오. 다음 명령어는 Milvus 루트 경로가 <code translate="no">by-dev</code> 라고 가정하며, 이는 Helm 설치의 기본값입니다. 릴리스에서 다른 루트 경로를 사용하는 경우, <code translate="no">by-dev</code> 을 구성한 루트 경로로 대체하십시오.</p>
 <pre><code translate="no" class="language-bash">ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/queryCoord.clusterLevelLoadReplicaNumber 2
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>이 페이지의 모든 코드 예제는 PyMilvus 3.0.4 버전입니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
+<p>이 페이지의 모든 코드 예제는 PyMilvus 3.0.5 버전입니다. 코드를 실행하기 전에 PyMilvus를 최신 버전으로 업그레이드하십시오.</p>
 </div>
 <ol>
 <li><p>리소스 그룹을 생성합니다.</p>
@@ -202,7 +202,7 @@ node_num = <span class="hljs-number">0</span>
 
 <span class="hljs-comment"># Resource group list: [&#x27;__default_resource_group&#x27;, &#x27;rg&#x27;]</span>
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>리소스 그룹 설명하기.</p>
+<li><p>리소스 그룹에 대한 설명을 확인합니다.</p>
 <p>다음과 같이 Milvus에 해당 리소스 그룹에 대한 정보를 조회하도록 요청할 수 있습니다:</p>
 <pre><code translate="no" class="language-python">info = milvus_client.describe_resource_group(name)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group description: <span class="hljs-subst">{info}</span>&quot;</span>)
@@ -219,7 +219,7 @@ node_num = <span class="hljs-number">0</span>
 <span class="hljs-comment">#   &lt;nodes:[]&gt;              // node detail info</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>리소스 그룹 간에 노드를 이동합니다.</p>
-<p>설명된 리소스 그룹에는 아직 쿼리 노드가 하나도 없다는 것을 알 수 있습니다. 다음과 같이 기본 리소스 그룹에서 생성한 리소스 그룹으로 일부 노드를 이동하십시오:
+<p>설명된 리소스 그룹에는 아직 쿼리 노드가 하나도 없다는 것을 알 수 있습니다. 다음과 같이 기본 리소스 그룹에서 생성한 리소스 그룹으로 일부 노드를 이동합니다:
 클러스터의 <strong>__default_resource_group에</strong> 현재 1개의 QueryNode가 있으며, 생성한 <strong>rg로</strong> 노드 하나를 이동한다고 가정합니다.<code translate="no">update_resource_groups</code> 는 여러 구성 변경에 대한 원자성을 보장하므로, Milvus에서는 중간 상태가 표시되지 않습니다.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
@@ -255,7 +255,7 @@ milvus_client.load_collection(collection_name, replica_number=<span class="hljs-
 resource_groups = [<span class="hljs-string">&#x27;rg&#x27;</span>]
 milvus_client.load_collection(collection_name, replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
-<p>또한, 리소스 그룹에 파티션 하나만 로드하고 그 복제본을 여러 리소스 그룹에 분산시킬 수도 있습니다. 다음 예제는 <code translate="no">Books</code> 이라는 컬렉션이 이미 존재하며, 이 컬렉션에 <code translate="no">Novels</code> 이라는 파티션이 있다고 가정합니다.</p>
+<p>또한, 리소스 그룹에 파티션 하나만 로드하고 그 복제본을 여러 리소스 그룹에 분산시킬 수도 있습니다. 다음 예제는 <code translate="no">Books</code> 라는 이름의 컬렉션이 이미 존재하며, 이 컬렉션에 <code translate="no">Novels</code> 라는 이름의 파티션이 있다고 가정합니다.</p>
 <pre><code translate="no" class="language-python">collection = <span class="hljs-string">&quot;Books&quot;</span>
 partition = <span class="hljs-string">&quot;Novels&quot;</span>
 
@@ -313,9 +313,12 @@ except Exception:
       </svg>
     </button></h2><p>현재 Milvus는 클라우드 네이티브 환경에서 독립적으로 확장 및 축소할 수 없습니다. 그러나 <strong>선언형 리소스 그룹 API를</strong> 컨테이너 오케스트레이션과 함께 사용하면 Milvus는 쿼리 노드에 대한 리소스 격리 및 관리를 쉽게 구현할 수 있습니다.
 다음은 클라우드 환경에서 쿼리 노드를 관리하기 위한 모범 사례입니다:</p>
+<div class="alert note">
+<p>로드된 컬렉션에 다른 복제본 수나 다른 호스트 리소스 그룹이 필요한 경우, ` <code translate="no">collection.replica.number</code> ` 및 ` <code translate="no">collection.resource_groups</code> ` 매개변수를 사용하여 ` <code translate="no">alter_collection_properties()</code> `를 호출하십시오. 그러면 Milvus는 컬렉션이 쿼리 처리를 계속하는 동안 그 자리에서 복제본의 크기를 조정하고 재배포합니다. 새로운 설정을 적용하기 위해 ` <code translate="no">load_collection()</code> `를 다시 호출하면 전체 로드 프로세스가 재실행되어 컬렉션이 다시 <strong>'Loading'</strong> 상태로 전환되고 진행 중인 쿼리가 중단됩니다. 자세한 내용은 <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md">alter_collection_properties()</a>를 참조하십시오.</p>
+</div>
 <ol>
-<li><p>기본적으로 Milvus는 <strong>__default_resource_group을</strong> 생성합니다. 이 리소스 그룹은 삭제할 수 없으며, 모든 컬렉션에 대한 기본 로딩 리소스 그룹 역할을 하며, 중복 QueryNodes는 항상 이 그룹에 할당됩니다. 따라서, 사용되지 않는 쿼리노드 리소스를 보관할 임시 리소스 그룹을 생성하여, 쿼리노드 리소스가 <strong>__default_resource_group에</strong> 의해 점유되는 것을 방지할 수 있습니다.</p>
-<p>또한, ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>` 제약 조건을 엄격하게 적용하면 클러스터 내 쿼리 노드의 할당을 정밀하게 제어할 수 있습니다. 현재 클러스터에 쿼리 노드가 단 하나만 있다고 가정하고 클러스터를 초기화해 보겠습니다.
+<li><p>기본적으로 Milvus는 <strong>__default_resource_group을</strong> 생성합니다. 이 리소스 그룹은 삭제할 수 없으며, 모든 컬렉션에 대한 기본 로딩 리소스 그룹 역할을 하며, 중복 QueryNode는 항상 이 그룹에 할당됩니다. 따라서, 사용되지 않는 QueryNode 리소스를 보관할 보류 중인 리소스 그룹을 생성하여 QueryNode 리소스가 <strong>__default_resource_group에</strong> 의해 점유되는 것을 방지할 수 있습니다.</p>
+<p>또한, ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>` 제약 조건을 엄격하게 적용하면 클러스터 내 QueryNode 할당을 정밀하게 제어할 수 있습니다. 현재 클러스터에 QueryNode가 단 하나만 있다고 가정하고 클러스터를 초기화해 보겠습니다.
 다음은 설정 예시입니다:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
@@ -413,7 +416,7 @@ scale_to(<span class="hljs-number">4</span>)
       </svg>
     </button></h2><ul>
 <li>단일 컬렉션의 복제본과 리소스 그룹은 N대 N 관계를 가집니다.</li>
-<li>단일 컬렉션의 여러 레플리카가 하나의 리소스 그룹에 로드되면, 해당 리소스 그룹의 쿼리 노드는 레플리카들 사이에 균등하게 분산되어 각 레플리카가 보유한 쿼리 노드 수의 차이가 1을 초과하지 않도록 보장합니다.</li>
+<li>단일 컬렉션의 여러 복제본이 하나의 리소스 그룹에 로드되면, 해당 리소스 그룹의 쿼리 노드는 복제본들 사이에 균등하게 분산되어 각 복제본이 보유한 쿼리 노드 수의 차이가 1을 초과하지 않도록 보장합니다.</li>
 </ul>
 <h1 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">
       <svg translate="no"

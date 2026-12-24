@@ -3,7 +3,7 @@ id: hnsw-prq.md
 title: HNSW_PRQ
 summary: >-
   HNSW_PRQは、階層的ナビゲータブル・スモールワールド（HNSW）グラフとプロダクト残差量子化（PRQ）を組み合わせたもので、インデックスのサイズと精度のトレードオフを微調整できる高度なベクトルインデックス手法を提供します。
-  PRQは、追加情報を捕捉するために残差量子化（RQ）ステップを導入することで、従来のProduct
+  PRQは、追加情報を捕捉するための残差量子化（RQ）ステップを導入することで、従来のProduct
   Quantization（PQ）を超越しており、純粋なPQベースの手法と比較して、より高い精度またはよりコンパクトなインデックスを実現します。ただし、これらの追加ステップにより、インデックスの構築や検索時の計算オーバーヘッドが増加する可能性があります。
 ---
 <h1 id="HNSWPRQ" class="common-anchor-header">HNSW_PRQ<button data-href="#HNSWPRQ" class="anchor-icon" translate="no">
@@ -53,7 +53,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>HNSWは、各ノードがデータセット内のベクトルに対応する多層グラフを構築します。このグラフでは、ノードは類似性に基づいて接続されており、データ空間を迅速に探索することが可能になります。階層構造により、検索アルゴリズムは候補となる近傍を絞り込むことができ、高次元空間での検索プロセスを大幅に高速化します。</p>
+    </button></h3><p>HNSWは、各ノードがデータセット内のベクトルに対応する多層グラフを構築します。このグラフでは、ノードは類似度に基づいて接続されており、データ空間を迅速に探索することが可能になります。階層構造により、検索アルゴリズムは候補となる近傍を絞り込むことができ、高次元空間での検索プロセスを大幅に高速化します。</p>
 <p>詳細については、<a href="/docs/ja/hnsw.md">HNSW</a>を参照してください。</p>
 <h3 id="PRQ" class="common-anchor-header">PRQ<button data-href="#PRQ" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -82,8 +82,8 @@ summary: >-
 <li><p><strong>製品量子化 (PQ)</strong></p>
 <p>この段階では、元のベクトルがより小さなサブベクトルに分割され、各サブベクトルは学習済みコードブック内の最も近い中心点にマッピングされます。このマッピングによりデータサイズは大幅に削減されますが、各サブベクトルが単一の中心点によって近似されるため、ある程度の丸め誤差が生じます。詳細については、<a href="/docs/ja/ivf-pq.md#PQ">IVF_PQ</a>を参照してください。</p></li>
 <li><p><strong>残差量子化（RQ）</strong></p>
-<p>PQ段階の後、RQでは、元のベクトルとPQに基づく近似値との差である残差を、追加のコードブックを用いて量子化します。この残差は通常、はるかに小さいため、ストレージ容量を大幅に増やすことなく、より高精度に符号化することができます。</p>
-<p>パラメータ<code translate="no">nrq</code> は、この残差が反復的に何回量子化されるかを決定し、圧縮効率と精度のバランスを微調整することを可能にします。</p></li>
+<p>PQ段階の後、RQでは、追加のコードブックを使用して、残差（元のベクトルとPQに基づく近似値との差）を量子化します。この残差は通常はるかに小さいため、ストレージ容量を大幅に増やすことなく、より高精度に符号化することができます。</p>
+<p>パラメータ<code translate="no">nrq</code> は、この残差が反復的に量子化される回数を決定し、圧縮効率と精度のバランスを微調整することを可能にします。</p></li>
 <li><p><strong>最終的な圧縮表現</strong></p>
 <p>RQが残差の量子化を完了すると、PQとRQの両方から得られた整数コードが1つの圧縮インデックスに統合されます。RQは、PQだけでは捉えきれない微細な詳細を捉えることで、ストレージ容量を大幅に増加させることなく精度を向上させます。このPQとRQの相乗効果こそが、PRQを特徴づけるものです。</p></li>
 </ol>
@@ -105,13 +105,13 @@ summary: >-
     </button></h3><p>HNSWとPRQを組み合わせた<strong>HNSW_PRQは</strong>、HNSWの高速なグラフベースの検索機能を維持しつつ、PRQの多段階圧縮の利点を活かしています。ワークフローは以下の通りです：</p>
 <ol>
 <li><p><strong>データ圧縮：</strong>各ベクトルはまずPQによって粗い表現に変換され、その後、RQを通じて残差が量子化され、さらに精緻化されます。その結果、各ベクトルを表す一連のコンパクトなコードが得られます。</p></li>
-<li><p><strong>グラフの構築：</strong>圧縮されたベクトル（PQコードとRQコードの両方を含む）が、HNSWグラフを構築するための基礎となります。データはコンパクトな形式で保存されるため、グラフに必要なメモリ量が少なくなり、グラフ内の探索が高速化されます。</p></li>
+<li><p><strong>グラフの構築：</strong>圧縮されたベクトル（PQコードとRQコードの両方を含む）が、HNSWグラフを構築するための基礎となります。データがコンパクトな形式で保存されるため、グラフに必要なメモリ量が削減され、グラフ内の探索が高速化されます。</p></li>
 <li><p><strong>候補の抽出：</strong>検索時、HNSWは圧縮された表現を用いてグラフを走査し、候補のプールを抽出します。これにより、検討が必要なベクトルの数が劇的に削減されます。</p></li>
 <li><p><strong>（オプション）結果の精緻化：</strong>初期の候補結果は、以下のパラメータに基づいて、精度を高めるために精緻化することができます：</p>
 <ul>
-<li><p><code translate="no">refine</code>: この精緻化ステップを有効にするかどうかを制御します。「<code translate="no">true</code> 」に設定すると、システムはより高精度または非圧縮の表現を使用して距離を再計算します。</p></li>
+<li><p><code translate="no">refine</code>: この精緻化ステップを有効にするかどうかを制御します。「<code translate="no">true</code> 」に設定すると、システムは高精度または非圧縮の表現を使用して距離を再計算します。</p></li>
 <li><p><code translate="no">refine_type</code>: 精緻化中に使用されるデータの精度レベルを指定します（例：SQ6、SQ8、BF16）。<code translate="no">FP32</code> のような高精度な選択肢は、より正確な結果をもたらしますが、より多くのメモリを必要とします。この値は、元の圧縮データセットの精度を<code translate="no">sq_type</code> 以上上回っている必要があります。</p></li>
-<li><p><code translate="no">refine_k</code>: 拡大倍率として機能します。例えば、トップ<em>k</em>が 100 で、<code translate="no">refine_k</code> が 2 の場合、システムは上位 200 件の候補を再ランク付けし、その中から最良の 100 件を返すことで、全体的な精度を向上させます。</p></li>
+<li><p><code translate="no">refine_k</code>: 拡大率として機能します。例えば、トップ<em>k</em>が 100 で、<code translate="no">refine_k</code> が 2 の場合、システムは上位 200 件の候補を再ランク付けし、その中から最良の 100 件を返すことで、全体的な精度を向上させます。</p></li>
 </ul></li>
 </ol>
 <p>パラメータおよび有効な値の完全な一覧については、「<a href="/docs/ja/hnsw-prq.md#Index-params">Index params</a>」を参照してください。</p>
@@ -130,7 +130,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvusのベクトルフィールド上に<code translate="no">HNSW_PRQ</code> インデックスを構築するには、<code translate="no">add_index()</code> メソッドを使用し、<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 、およびインデックス用の追加パラメータを指定します。</p>
+    </button></h2><p>Milvus のベクトルフィールド上に<code translate="no">HNSW_PRQ</code> インデックスを構築するには、<code translate="no">add_index()</code> メソッドを使用し、<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 、およびインデックスの追加パラメータを指定します。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -154,7 +154,7 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>この設定では：</p>
 <ul>
-<li><p><code translate="no">index_type</code>: 構築するインデックスのタイプ。この例では、値を<code translate="no">HNSW_PQ</code> に設定します。</p></li>
+<li><p><code translate="no">index_type</code>: 構築するインデックスのタイプ。この例では、値を<code translate="no">HNSW_PRQ</code> に設定します。</p></li>
 <li><p><code translate="no">metric_type</code>: ベクトル間の距離を計算するために使用されるメソッド。サポートされている値には、<code translate="no">COSINE</code> 、<code translate="no">L2</code> 、<code translate="no">IP</code> などがあります。詳細については、<a href="/docs/ja/metric.md">「メトリックタイプ</a>」を参照してください。</p></li>
 <li><p><code translate="no">params</code>: インデックスの構築に関する追加の設定オプション。詳細については、「<a href="/docs/ja/hnsw-prq.md#Index-building-params">インデックス構築パラメータ</a>」を参照してください。</p></li>
 </ul>
@@ -209,7 +209,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>このセクションでは、インデックスの構築およびインデックスでの検索に使用されるパラメータの概要を説明します。</p>
+    </button></h2><p>このセクションでは、インデックスの構築およびインデックスに対する検索に使用されるパラメータの概要を説明します。</p>
 <h3 id="Index-building-params" class="common-anchor-header">インデックス構築パラメータ<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -237,7 +237,7 @@ res = MilvusClient.search(
    <tr>
      <td><p>HNSW</p></td>
      <td><p><code translate="no">M</code></p></td>
-     <td><p>グラフ内の各ノードが持つことができる接続（またはエッジ）の最大数。発信エッジと受信エッジの両方を含みます。
+     <td><p>グラフ内の各ノードが持つことができる接続（またはエッジ）の最大数。これには、発信エッジと受信エッジの両方が含まれます。
 このパラメータは、インデックスの構築と検索の両方に直接影響します。</p></td>
      <td><p><strong>型</strong>：整数
 <strong>範囲</strong>：[2, 2048]</p>
@@ -256,7 +256,7 @@ res = MilvusClient.search(
 <strong>範囲</strong>: [1,<em>int_max</em>]</p>
 <p><strong>デフォルト値</strong>：<code translate="no">360</code></p></td>
      <td><p><code translate="no">efConstruction</code> の値を大きくすると、より多くの潜在的な接続が検討されるため、通常、<strong>より正確なインデックス</strong>が作成されます。ただし、これにより<strong>インデックス作成時間が長くなり、</strong>構築中の<strong>メモリ使用量も増加します。</strong>
- 特にインデックス作成時間がそれほど重要でないシナリオでは、精度を向上させるために<code translate="no">efConstruction</code> の値を増やすことを検討してください。</p>
+ 特にインデックス作成時間がそれほど重要ではないシナリオでは、精度を向上させるために<code translate="no">efConstruction</code> の値を増やすことを検討してください。</p>
 <p>リソースの制約が懸念される場合は、インデックスの構築を高速化するために、<code translate="no">efConstruction</code> の値を小さくすることを検討してください。</p>
 <p>ほとんどの場合、[50, 500] の範囲内の値を設定することをお勧めします。</p></td>
    </tr>
@@ -279,17 +279,17 @@ res = MilvusClient.search(
      <td><p><strong>型</strong>：整数
 <strong>範囲</strong>：[1, 24]</p>
 <p><strong>デフォルト値</strong>：<code translate="no">8</code></p></td>
-     <td><p><code translate="no">nbits</code> の値を大きくすると、より大きなコードブックが可能になり、元のベクトルをより正確に表現できる可能性があります。ただし、各インデックスを格納するためにより多くのビットを使用することになり、圧縮率が低下することにもなります。
+     <td><p><code translate="no">nbits</code> の値を大きくすると、より大きなコードブックが可能になり、元のベクトルをより正確に表現できる可能性があります。ただし、各インデックスを格納するために使用するビット数が増えるため、圧縮率は低下します。
  ほとんどの場合、この範囲 [1, 16] 内の値を設定することをお勧めします。</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">nrq</code></p></td>
-     <td><p>RQ ステージで使用される残差サブクオンタイザーの数を制御します。サブクオンタイザーの数を増やすと、より高い圧縮率が得られる可能性がありますが、情報損失も増える可能性があります。</p></td>
+     <td><p>RQステージで使用される残差サブクオンタイザーの数を制御します。サブクオンタイザーの数を増やすと、より高い圧縮率が得られる可能性がありますが、情報損失が増える恐れもあります。</p></td>
      <td><p><strong>型</strong>：整数
 <strong>範囲</strong>：[1, 16]</p>
 <p><strong>デフォルト値</strong>：<code translate="no">2</code></p></td>
-     <td><p><code translate="no">nrq</code> の値を高く設定すると、残差サブ量子化ステップが増加し、元のベクトルのより精密な再構成につながる可能性があります。ただし、より多くのサブ量子化器を保存・計算する必要があるため、インデックスサイズが大きくなり、計算オーバーヘッドも増加します。</p></td>
+     <td><p><code translate="no">nrq</code> の値を高く設定すると、残差サブ量子化ステップが増加し、元のベクトルのより正確な再構成につながる可能性があります。ただし、より多くのサブ量子化器を保存・計算する必要があるため、インデックスサイズが大きくなり、計算オーバーヘッドも増加します。</p></td>
    </tr>
    <tr>
      <td></td>
@@ -298,7 +298,7 @@ res = MilvusClient.search(
      <td><p><strong>型</strong>：ブール値
 <strong>範囲</strong>：[<code translate="no">true</code>,<code translate="no">false</code>]</p>
 <p><strong>デフォルト値</strong>：<code translate="no">false</code></p></td>
-     <td><p>高い精度が不可欠であり、検索時間が多少遅くなっても許容できる場合は、<code translate="no">true</code> に設定します。速度を優先し、精度のわずかな妥協が許容できる場合は、<code translate="no">false</code> を使用します。</p></td>
+     <td><p>高い精度が不可欠であり、検索時間が多少遅くなっても許容できる場合は、<code translate="no">true</code> に設定します。速度を優先し、精度のわずかな低下が許容できる場合は、<code translate="no">false</code> を使用します。</p></td>
    </tr>
    <tr>
      <td></td>
@@ -345,7 +345,7 @@ res = MilvusClient.search(
 <p><strong>デフォルト値</strong>：<em>limit</em>（返す上位K個の最近傍）</p></td>
      <td><p><code translate="no">ef</code> の値を大きくすると、より多くの潜在的な近傍が検討されるため、一般的に<strong>検索精度が向上</strong>します。ただし、これに伴い<strong>検索時間も増加します</strong>。
  高いリコール率の達成が重要であり、検索速度がそれほど問題にならない場合は、<code translate="no">ef</code> の値を大きくすることを検討してください。</p>
-<p>特に、精度が多少低下しても許容できるシナリオでは、検索速度を優先するために<code translate="no">ef</code> を減らすことを検討してください。</p>
+<p>特に、精度のわずかな低下が許容できるシナリオでは、検索速度を優先するために<code translate="no">ef</code> を減らすことを検討してください。</p>
 <p>ほとんどの場合、[K, 10K] の範囲内の値を設定することをお勧めします。</p></td>
    </tr>
    <tr>

@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>يقوم مرشح " <code translate="no">stop</code> " بإزالة الكلمات الممنوعة المحددة من النص الذي تم تقسيمه إلى رموز، مما يساعد على التخلص من الكلمات الشائعة والأقل دلالة. يمكنك تكوين قائمة الكلمات الممنوعة باستخدام المعلمة <code translate="no">stop_words</code>.</p>
+    </button></h1><p>يقوم مرشح الكلمات الممنوعة ( <code translate="no">stop</code> ) بإزالة الكلمات الممنوعة المحددة من النص الذي تم تقسيمه إلى رموز، مما يساعد على التخلص من الكلمات الشائعة والأقل دلالة. يمكنك تكوين قائمة الكلمات الممنوعة باستخدام المعلمة <code translate="no">stop_words</code>.</p>
 <h2 id="Configuration" class="common-anchor-header">التكوين<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -157,11 +157,11 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">stop_words</code></p></td>
-     <td><p>قائمة بالكلمات المراد إزالتها من عملية التقطيع إلى رموز. بشكل افتراضي، يستخدم المرشح قاموس " <code translate="no">_english_</code> " المدمج. يمكنك تجاوزه أو توسيعه بثلاث طرق:</p><ul><li><p><strong>القواميس المدمجة</strong> – أدخل أحد أسماء اللغات المستعارة التالية لاستخدام قاموس محدد مسبقًا:</p><p><code translate="no">"_arabic_"</code>، <code translate="no">"_english_"</code> ، <code translate="no">"_danish_"</code> ، <code translate="no">"_dutch_"</code> ، <code translate="no">"_finnish_"</code> ، <code translate="no">"_french_"</code> ، <code translate="no">"_german_"</code> ، <code translate="no">"_hungarian_"</code> ، <code translate="no">"_italian_"</code> ، <code translate="no">"_norwegian_"</code> ، <code translate="no">"_portuguese_"</code> ، <code translate="no">"_russian_"</code> ، <code translate="no">"_spanish_"</code> ، <code translate="no">"_swedish_"</code> ، <code translate="no">"_thai_"</code></p></li><li><p><strong>قائمة مخصصة</strong> – قم بتمرير مصفوفة من المصطلحات الخاصة بك، على سبيل المثال <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>قائمة مختلطة</strong> – اجمع بين الأسماء المستعارة والمصطلحات المخصصة، على سبيل المثال: <code translate="no">["of", "to", "_english_"]</code>.</p><p>للحصول على تفاصيل حول المحتوى الدقيق لكل قاموس محدد مسبقًا، راجع <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. لفحص القاموس العربي أو التايلاندي، راجع <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">قائمة الكلمات الممنوعة العربية</a> أو <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">قائمة الكلمات الممنوعة التايلاندية</a>.</p></li></ul></td>
+     <td><p>قائمة بالكلمات المراد إزالتها من عملية التقطيع إلى رموز. بشكل افتراضي، يستخدم المرشح قاموس <code translate="no">_english_</code> المدمج. يمكنك تجاوزه أو توسيعه بثلاث طرق:</p><ul><li><p><strong>القواميس المدمجة</strong> – أدخل أحد أسماء اللغات المستعارة التالية لاستخدام قاموس محدد مسبقًا:</p><p><code translate="no">"_arabic_"</code>، <code translate="no">"_english_"</code> ، <code translate="no">"_danish_"</code> ، <code translate="no">"_dutch_"</code> ، <code translate="no">"_finnish_"</code> ، <code translate="no">"_french_"</code> ، <code translate="no">"_german_"</code> ، <code translate="no">"_hungarian_"</code> ، <code translate="no">"_italian_"</code> ، <code translate="no">"_norwegian_"</code> ، <code translate="no">"_portuguese_"</code> ، <code translate="no">"_russian_"</code> ، <code translate="no">"_spanish_"</code> ، <code translate="no">"_swedish_"</code> ، <code translate="no">"_thai_"</code></p></li><li><p><strong>قائمة مخصصة</strong> – قم بتمرير مصفوفة من المصطلحات الخاصة بك، على سبيل المثال <code translate="no">["foo", "bar", "baz"]</code>.</p></li><li><p><strong>قائمة مختلطة</strong> – اجمع بين الأسماء المستعارة والمصطلحات المخصصة، على سبيل المثال: <code translate="no">["of", "to", "_english_"]</code>.</p><p>للحصول على تفاصيل حول المحتوى الدقيق لكل قاموس محدد مسبقًا، راجع <a href="https://github.com/milvus-io/milvus/blob/master/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words.rs">stop_words</a>. لفحص القاموس العربي أو التايلاندي، راجع <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/arabic.txt">قائمة الكلمات الممنوعة العربية</a> أو <a href="https://github.com/milvus-io/milvus/blob/1945ba399b4552fd0fd0b131f7c735ddde21e71c/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_words/thai.txt">قائمة الكلمات الممنوعة التايلاندية</a>.</p></li></ul></td>
    </tr>
 </table>
-<p>يعمل مرشح <code translate="no">stop</code> على المصطلحات التي تم إنشاؤها بواسطة أداة التقطيع، لذا يجب استخدامه بالاقتران مع أداة التقطيع. للحصول على قائمة بأدوات التقطيع المتاحة في Milvus، راجع <a href="/docs/ar/standard-tokenizer.md">أداة التقطيع القياسية</a> والصفحات المرتبطة بها.</p>
-<p>بعد تعريف «الكلمات الممنوعة» ( <code translate="no">analyzer_params</code>)، يمكنك تطبيقها على حقل «المصطلح» ( <code translate="no">VARCHAR</code> ) عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص الموجود في هذا الحقل باستخدام أداة التحليل المحددة من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">«مثال على الاستخدام</a>».</p>
+<p>يعمل مرشح <code translate="no">stop</code> على المصطلحات التي تم إنشاؤها بواسطة أداة التقطيع، لذا يجب استخدامه مع أداة التقطيع. للحصول على قائمة بأدوات التقطيع المتاحة في Milvus، راجع <a href="/docs/ar/standard-tokenizer.md">أداة التقطيع القياسية</a> والصفحات المرتبطة بها.</p>
+<p>بعد تعريف « <code translate="no">analyzer_params</code> »، يمكنك تطبيقها على حقل « <code translate="no">VARCHAR</code> » عند تعريف مخطط المجموعة. وهذا يسمح لـ Milvus بمعالجة النص الموجود في هذا الحقل باستخدام أداة التحليل المحددة من أجل التقطيع والتصفية بكفاءة. لمزيد من التفاصيل، راجع <a href="/docs/ar/analyzer-overview.md#Example-use">«مثال على الاستخدام</a>».</p>
 <h3 id="Load-stop-words-from-a-file-resource" class="common-anchor-header">تحميل الكلمات الممنوعة من مورد ملف<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-stop-words-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -177,7 +177,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>بالنسبة لقوائم كلمات الإيقاف المخصصة الكبيرة — مثل القوائم الخاصة بلغة معينة، أو مفردات المجال، أو القوائم التي ترغب في مشاركتها عبر العديد من المجموعات — قم بتخزين الكلمات في ملف وتسجيل الملف كمورد ملف بعيد، ثم قم بالإشارة إليه من المرشح عبر المعلمة <code translate="no">stop_words_file</code>. يمكنك استخدام المعلمة « <code translate="no">stop_words_file</code> » بمفردها أو جنبًا إلى جنب مع المعلمة المضمنة « <code translate="no">stop_words</code> »؛ وعند تعيينهما معًا، يقوم المرشح بدمج المصدرين في قائمة كلمات توقف واحدة.</p>
+    </button></h3><p>بالنسبة لقوائم كلمات التوقف المخصصة الكبيرة — مثل القوائم الخاصة بلغة معينة، أو مفردات المجال، أو القوائم التي ترغب في مشاركتها عبر العديد من المجموعات — قم بتخزين الكلمات في ملف وتسجيل الملف كمورد ملف بعيد، ثم قم بالإشارة إليه من المرشح عبر المعلمة <code translate="no">stop_words_file</code>. يمكنك استخدام المعلمة « <code translate="no">stop_words_file</code> » بمفردها أو جنبًا إلى جنب مع المعلمة المضمنة « <code translate="no">stop_words</code> »؛ وعند تعيينهما معًا، يقوم المرشح بدمج المصدرين في قائمة كلمات توقف واحدة.</p>
 <p>الملف عبارة عن نص عادي بتنسيق UTF‑8 يحتوي على <strong>كلمة محظورة واحدة في كل سطر</strong>. على سبيل المثال:</p>
 <pre><code translate="no" class="language-plaintext">the
 of
@@ -191,10 +191,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;en_stop_words&quot;</span>,
-    path=<span class="hljs-string">&quot;file/stop_words.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/stop_words.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>أشر إلى المورد المسجل في المرشح عبر <code translate="no">stop_words_file</code>:</p>
+<p>يجب أن يكون مسار التسجيل مفتاح كائن كامل ضمن الدليل الفرعي الافتراضي <code translate="no">file_resource</code> الخاص بـ <code translate="no">rootPath</code> الذي تم تكوينه، ويجب ألا يتجاوز حجم الملف الحد الأقصى للتسجيل البالغ 64 ميغابايت (<code translate="no">common.fileResource.maxFileSize</code>). للاطلاع على قواعد البادئة الكاملة والنموذج البديل <code translate="no">&quot;type&quot;: &quot;local&quot;</code> ، راجع <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>.</p>
+<p>قم بالإشارة إلى المورد المسجل في المرشح عبر <code translate="no">stop_words_file</code>:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -207,7 +208,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>يقبل المعلمة <code translate="no">stop_words_file</code> كائنًا يحتوي على الحقول التالية:</p>
+<p>تقبل المعلمة <code translate="no">stop_words_file</code> كائنًا يحتوي على الحقول التالية:</p>
 <table>
    <tr>
      <th><p><strong>الحقل</strong></p></th>
@@ -215,7 +216,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>نوع المورد. استخدم <code translate="no">"remote"</code> لملف مسجل عبر <code translate="no">add_file_resource</code>. بالنسبة لمتغير <code translate="no">"local"</code> المستخدم في عمليات النشر ذاتية الاستضافة، راجع <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>.</p></td>
+     <td><p>نوع المورد. استخدم <code translate="no">"remote"</code> لملف مسجل عبر <code translate="no">add_file_resource</code>. للاطلاع على البديل <code translate="no">"local"</code> المستخدم في عمليات النشر ذاتية الاستضافة، راجع " <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>".</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -223,7 +224,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>جزء اسم الملف من مسار مخزن الكائنات للمورد المسجل (على سبيل المثال، <code translate="no">"stop_words.txt"</code> إذا تم تسجيل المورد عبر <code translate="no">path="file/stop_words.txt"</code>).</p></td>
+     <td><p>جزء اسم الملف من مسار مخزن الكائنات للمورد المسجل (على سبيل المثال، <code translate="no">"stop_words.txt"</code> إذا تم تسجيل المورد عبر <code translate="no">path="file/file_resource/stop_words.txt"</code>).</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">أمثلة<button data-href="#Examples" class="anchor-icon" translate="no">

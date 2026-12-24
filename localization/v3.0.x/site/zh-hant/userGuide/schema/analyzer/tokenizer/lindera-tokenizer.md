@@ -1,7 +1,7 @@
 ---
 id: lindera-tokenizer.md
 title: Lindera
-summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日語和韓語設計——這兩種語言的單詞之間沒有空格分隔，且語法標記（助詞）會直接附著於單詞之上。
+summary: lindera 詞形分析器執行基於字典的形態學分析。它專為日語和韓語設計——這兩種語言的單詞之間沒有空格分隔，且語法標記（助詞）會直接附著於單詞之上。
 ---
 <h1 id="Lindera" class="common-anchor-header">Lindera<button data-href="#Lindera" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -64,10 +64,10 @@ summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日
 <p><code translate="no">lindera</code> 分詞器：</p>
 <ol>
 <li><p><strong>將文字分割</strong>為個別的語素（單字與助詞）</p></li>
-<li><p>根據字典資訊<strong>為每個詞元標記</strong>詞性（POS）</p></li>
-<li><p><strong>套用篩選器</strong>以移除不需要的語素（例如：助詞、標點符號）</p></li>
+<li><p><strong>根據</strong>字典中的資訊，<strong>為每個詞元標記</strong>詞性（POS）</p></li>
+<li><p><strong>套用篩選器</strong>以移除不需要的詞元（例如：助詞、標點符號）</p></li>
 </ol>
-<p>這個兩階段的流程——先進行分段，再依據詞性進行篩選——能精確控制哪些詞元會被納入索引以供搜尋。</p>
+<p>這個兩階段的流程——先進行分段，再依據詞性（POS）進行篩選——能精確控制哪些詞元會被納入索引以供搜尋。</p>
 <h2 id="Prerequisites" class="common-anchor-header">先決條件<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -83,9 +83,9 @@ summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus 2.6 及後續版本已將所有字典預先編譯至官方發行版中。</p>
+    </button></h2><p>Milvus 2.6 及後續版本已將所有詞典預先編譯至官方發行版中。</p>
 <p><details>
-<summary>Milvus 2.5.x：編譯 Milvus 並包含字典</summary></p>
+<summary>Milvus 2.5.x：使用詞典編譯 Milvus</summary></p>
 <p>對於 Milvus 2.5.x，您需要啟用特定詞典來編譯 Milvus。所有詞典都必須在編譯過程中明確包含。</p>
 <p>若要啟用特定詞典，請將其納入編譯指令中：</p>
 <pre><code translate="no" class="language-bash">make milvus TANTIVY_FEATURES=lindera-ipadic,lindera-ko-dic
@@ -95,7 +95,7 @@ summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日
    <tr>
      <th><p><strong>詞典</strong></p></th>
      <th><p><strong>語言</strong></p></th>
-     <th><p><strong>描述</strong></p></th>
+     <th><p><strong>說明</strong></p></th>
    </tr>
    <tr>
      <td><p>lindera-ko-dic</p></td>
@@ -105,11 +105,11 @@ summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日
    <tr>
      <td><p>lindera-ipadic</p></td>
      <td><p>日語</p></td>
-     <td><p>標準形態學詞典（<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>）</p></td>
+     <td><p>標準形態學辭典 (<a href="https://taku910.github.io/mecab/">MeCab IPADIC</a>)</p></td>
    </tr>
    <tr>
      <td><p>lindera-ipadic-neologd</p></td>
-     <td><p>日語</p></td>
+     <td><p>日文</p></td>
      <td><p>包含新詞與專有名詞的擴充詞典 (<a href="https://github.com/neologd/mecab-ipadic-neologd">IPADIC NEologd</a>)</p></td>
    </tr>
    <tr>
@@ -142,7 +142,7 @@ summary: Lindera 詞形分析器執行基於字典的詞形分析。它專為日
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>若要使用<code translate="no">lindera</code> 分詞器來配置分析器，請將<code translate="no">tokenizer.type</code> 設定為<code translate="no">lindera</code> ，透過<code translate="no">dict_kind</code> 選擇字典，並可選擇性地套用篩選器。</p>
+    </button></h2><p>若要使用<code translate="no">lindera</code> 分詞器來設定分析器，請將<code translate="no">tokenizer.type</code> 設為<code translate="no">lindera</code> ，透過<code translate="no">dict_kind</code> 選擇字典，並可選擇性地套用篩選器。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -284,10 +284,101 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">filter</code></p></td>
-     <td><p>一段落後應套用的詞元化層級篩選器清單。每個篩選器皆為一物件，包含：</p><ul><li><p><code translate="no">kind</code>: 過濾器類型。支援的值：</p><ul><li><p><code translate="no">korean_stop_tags</code>: 移除與指定韓語詞性標籤相符的詞元。</p></li><li><p><code translate="no">japanese_stop_tags</code>: 移除與指定日語詞性標籤相符的詞元。</p></li></ul></li><li><p><code translate="no">tags</code>: 需過濾的詞性標籤清單。可用標籤取決於<code translate="no">kind</code>:</p><ul><li><p>針對<code translate="no">korean_stop_tags</code> ：使用精確的標籤代碼（例如：<code translate="no">JKS</code> 、<code translate="no">JKO</code> 、<code translate="no">SF</code> ）。韓語標籤需精確匹配。如需基於世宗標籤集的完整清單，請參閱<a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 韓語停用詞標籤原始碼</a>。</p></li><li><p>關於<code translate="no">japanese_stop_tags</code> ：請使用精確的標籤代碼（例如：<code translate="no">助詞,格助詞</code> 、<code translate="no">助詞,係助詞</code> 、<code translate="no">助動詞</code> ）。日文標籤必須精確匹配。完整清單（IPADIC）請參<a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">閱日文詞性標籤參考</a>。</p></li></ul></li></ul></td>
+     <td><p>一段落後需套用的詞元化器層級篩選器清單。每個篩選器皆為一物件，包含：</p><ul><li><p><code translate="no">kind</code>: 過濾器類型。支援的值：</p><ul><li><p><code translate="no">korean_stop_tags</code>: 移除與指定韓語詞性標籤相符的詞元。</p></li><li><p><code translate="no">japanese_stop_tags</code>: 移除與指定日語詞性標籤相符的詞元。</p></li></ul></li><li><p><code translate="no">tags</code>: 需過濾的詞性標籤清單。可用標籤取決於<code translate="no">kind</code>:</p><ul><li><p>針對<code translate="no">korean_stop_tags</code> ：使用精確的標籤代碼（例如：<code translate="no">JKS</code> 、<code translate="no">JKO</code> 、<code translate="no">SF</code> ）。韓語標籤需精確匹配。如需基於世宗標籤集的完整清單，請參閱<a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera 韓語停用詞標籤原始碼</a>。</p></li><li><p>針對<code translate="no">japanese_stop_tags</code> ：請使用精確的標籤代碼（例如：<code translate="no">助詞,格助詞</code> 、<code translate="no">助詞,係助詞</code> 、<code translate="no">助動詞</code> ）。日文標籤需精確匹配。完整清單（IPADIC）請參<a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">閱日文詞性標籤參考</a>。</p></li></ul></li></ul></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sentence_split_chars</code></p></td>
+     <td><p>一組可選的單一字元清單，用於在形態分析前將輸入文字分割成句子。每個條目皆為單字元字串，例如<code translate="no">["。", "！"]</code> 。分隔符號將被保留，因此詞元偏移量仍與輸入內容保持對齊。若省略此參數，則適用預設集<code translate="no">["。", "、", "\n", "\t"]</code> 。 從此清單中移除某個字元，可讓包含該字元的字典條目被視為單一詞元進行匹配，而非被分割。值必須為單字元字串的陣列；多字元字串將被拒絕。</p></td>
    </tr>
 </table>
-<p>定義<code translate="no">analyzer_params</code> 後，您可在定義集合架構時將其套用至<code translate="no">VARCHAR</code> 欄位。這使 Milvus 能使用指定的分析器處理該欄位中的文字，以實現高效的詞元化與篩選。詳情請參閱<a href="/docs/zh-hant/analyzer-overview.md#Example-use">「使用範例</a>」。</p>
+<p>預設情況下，<code translate="no">lindera</code> 標記器會根據<code translate="no">。</code> 、<code translate="no">、</code> 、換行符 (<code translate="no">\n</code>) 及制表符 (<code translate="no">\t</code>) 將輸入文字分割成句子，然後分別分析每個句子。當預設分界符不適合您的資料時（例如，為了將標點符號保留在字典條目內），請使用<code translate="no">sentence_split_chars</code> 。以下配置將日文句子的分界符僅改為句點和驚嘆號：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+  analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+      put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>);
+      put(<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>);
+<span class="highlighted-comment-line">      put(<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, Arrays.asList(<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>));</span>
+  }});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+      <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-keyword">interface</span>{}{
+          <span class="hljs-string">&quot;type&quot;</span>:      <span class="hljs-string">&quot;lindera&quot;</span>,
+          <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">          <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: []<span class="hljs-type">string</span>{<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>},</span>
+      },
+  }
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> serde_json::json;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;lindera&quot;</span>},
+        {<span class="hljs-string">&quot;dict_kind&quot;</span>, <span class="hljs-string">&quot;ipadic&quot;</span>},
+<span class="highlighted-comment-line">        {<span class="hljs-string">&quot;sentence_split_chars&quot;</span>, {<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>}},</span>
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;lindera&quot;</span>,
+        <span class="hljs-string">&quot;dict_kind&quot;</span>: <span class="hljs-string">&quot;ipadic&quot;</span>,
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;sentence_split_chars&quot;</span>: [<span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span>],</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> System.Collections.Generic;
+
+Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;lindera&quot;</span>,
+        [<span class="hljs-string">&quot;dict_kind&quot;</span>] = <span class="hljs-string">&quot;ipadic&quot;</span>,
+        [<span class="hljs-string">&quot;sentence_split_chars&quot;</span>] = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">object</span>&gt; { <span class="hljs-string">&quot;。&quot;</span>, <span class="hljs-string">&quot;！&quot;</span>, <span class="hljs-string">&quot;？&quot;</span>, <span class="hljs-string">&quot;\n&quot;</span> }
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-built_in">export</span> CLUSTER_ENDPOINT=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>
+<span class="hljs-built_in">export</span> TOKEN=<span class="hljs-string">&quot;root:Milvus&quot;</span>
+
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/common/run_analyzer&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;analyzerParams&quot;: &quot;{\&quot;tokenizer\&quot;:{\&quot;type\&quot;:\&quot;lindera\&quot;,\&quot;dict_kind\&quot;:\&quot;ipadic\&quot;,\&quot;sentence_split_chars\&quot;:[\&quot;。\&quot;,\&quot;！\&quot;,\&quot;？\&quot;,\&quot;\\n\&quot;]}}&quot;,
+    &quot;text&quot;: [&quot;東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p><code translate="no">sentence_split_chars</code> 中的每個條目都必須是僅包含一個字元的字串。若為非陣列值、非字串條目或多字元字串，則在建立分析器時會因驗證錯誤而被拒絕。</p>
+</div>
+<p>定義<code translate="no">analyzer_params</code> 後，您可在定義集合模式時將其套用至<code translate="no">VARCHAR</code> 欄位。這使 Milvus 能使用指定的分析器處理該欄位中的文字，以實現高效的詞元化與過濾。詳細資訊請參閱<a href="/docs/zh-hant/analyzer-overview.md#Example-use">「使用範例</a>」。</p>
 <h2 id="Examples" class="common-anchor-header">範例<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -303,7 +394,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>在將分析器設定套用至您的集合架構之前，請先使用<code translate="no">run_analyzer</code> 方法驗證其運作行為。</p>
+    </button></h2><p>在將分析器設定套用至您的集合架構之前，請先使用 `<code translate="no">run_analyzer</code> ` 方法驗證其行為。</p>
 <h3 id="Korean-example" class="common-anchor-header">韓文範例<button data-href="#Korean-example" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

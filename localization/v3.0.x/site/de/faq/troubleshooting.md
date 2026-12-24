@@ -20,7 +20,7 @@ title: Fehlerbehebung
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Auf dieser Seite werden häufige Probleme aufgeführt, die bei der Bereitstellung und dem Betrieb von Milvus auftreten, zusammen mit Diagnosebefehlen, überprüften Konfigurationsschlüsseln und Referenzen zu Fehlercodes. Die auf dieser Seite aufgeführten Probleme lassen sich in folgende Kategorien einteilen:</p>
+    </button></h1><p>Auf dieser Seite werden häufige Probleme aufgeführt, die bei der Bereitstellung und dem Betrieb von Milvus auftreten können, zusammen mit Diagnosebefehlen, überprüften Konfigurationsschlüsseln und Referenzen zu Fehlercodes. Die auf dieser Seite aufgeführten Probleme lassen sich in folgende Kategorien einteilen:</p>
 <ul>
 <li><a href="#boot-issues">Startprobleme</a></li>
 <li><a href="#woodpecker-wal-and-streamingnode-issues">Probleme mit Woodpecker WAL und StreamingNode</a></li>
@@ -29,7 +29,7 @@ title: Fehlerbehebung
 <li><a href="#runtime-issues">Laufzeitprobleme</a></li>
 <li><a href="#api-issues">API-Probleme</a></li>
 <li><a href="#etcd-crash-issues">Probleme mit etcd-Abstürzen</a></li>
-<li><a href="#minio-and-object-storage-connectivity">MinIO und Konnektivität zum Objektspeicher</a></li>
+<li><a href="#minio-and-object-storage-connectivity">MinIO und Konnektivität mit Objektspeichern</a></li>
 <li><a href="#common-error-codes">Häufige Fehlercodes</a></li>
 </ul>
 <h2 id="Boot-issues" class="common-anchor-header">Probleme beim Systemstart<button data-href="#Boot-issues" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>So beheben Sie Fehler bei den Volume-Berechtigungen:</p>
 <ol>
 <li><p>Gewähren Sie bei Docker-Bind-Mounts vor dem Start von Milvus Eigentumsrechte oder Schreibberechtigungen für die Host-Datenverzeichnisse:</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
@@ -101,7 +101,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>So beheben Sie dieses Problem:</p>
 <ul>
 <li>Wenn Ihr externer etcd-Cluster keine Authentifizierung erzwingt, setzen Sie „ <code translate="no">etcd.auth.enabled: false</code> “ in „ <code translate="no">user.yaml</code> “ oder „ <code translate="no">milvus.yaml</code> “.</li>
-<li>Wenn Ihr externer etcd-Cluster eine Authentifizierung erzwingt, konfigurieren Sie übereinstimmende Werte für <code translate="no">etcd.auth.userName</code> und <code translate="no">etcd.auth.password</code> (oder die Umgebungsvariablen <code translate="no">etcd_auth_userName</code> und <code translate="no">etcd_auth_password</code>).</li>
+<li>Wenn Ihr externer etcd-Cluster eine Authentifizierung erzwingt, konfigurieren Sie übereinstimmende Werte für „ <code translate="no">etcd.auth.userName</code> “ und „ <code translate="no">etcd.auth.password</code> “ (oder die Umgebungsvariablen „ <code translate="no">etcd_auth_userName</code> “ und „ <code translate="no">etcd_auth_password</code> “).</li>
 <li>Das eingebettete etcd (<code translate="no">etcd.use.embed: true</code>) unterstützt keine Authentifizierung; Milvus deaktiviert <code translate="no">etcd.auth.enabled</code> automatisch und gibt dabei eine Warnmeldung im Protokoll aus, wenn das eingebettete etcd aktiv ist.</li>
 </ul>
 <h2 id="Woodpecker-WAL-and-StreamingNode-issues" class="common-anchor-header">Probleme mit Woodpecker WAL und StreamingNode<button data-href="#Woodpecker-WAL-and-StreamingNode-issues" class="anchor-icon" translate="no">
@@ -135,13 +135,13 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Verteilte (Cluster-)Bereitstellungen können kein lokales Dateisystem knotenübergreifend gemeinsam nutzen. Der Start einer Cluster-Bereitstellung mit „ <code translate="no">woodpecker.storage.type: local</code> “ führt beim Start zu einem Panic mit folgender Meldung:</p>
+    </button></h3><p>Verteilte (Cluster-)Bereitstellungen können kein lokales Dateisystem über mehrere Knoten hinweg gemeinsam nutzen. Der Start einer Cluster-Bereitstellung mit „ <code translate="no">woodpecker.storage.type: local</code> “ führt beim Start zu einem Panic mit folgender Meldung:</p>
 <pre><code translate="no" class="language-text">woodpecker with local storage is not supported in cluster mode, set woodpecker.storage.forceLocalStorage to true to override
 <button class="copy-code-btn"></button></code></pre>
 <p>So beheben Sie diesen Fehler:</p>
 <ul>
 <li>Legen Sie für verteilte Bereitstellungen entweder „ <code translate="no">woodpecker.storage.type: minio</code> “ (Standard, basierend auf S3/MinIO-Objektspeicher) oder „ <code translate="no">woodpecker.storage.type: service</code> “ (dedizierte Woodpecker-Logstore-Pods) fest.</li>
-<li>Bei eigenständigen Bereitstellungen mit „ <code translate="no">woodpecker.storage.type: local</code> “ lassen Sie „ <code translate="no">woodpecker.storage.rootPath: default</code> “ (das auf „ <code translate="no">&lt;localStorage.path&gt;/wp</code> “ verweist) unverändert oder erstellen Sie vor dem Start ein beliebiges benutzerdefiniertes Verzeichnis.</li>
+<li>Bei eigenständigen Bereitstellungen mit „ <code translate="no">woodpecker.storage.type: local</code> “ lassen Sie „ <code translate="no">woodpecker.storage.rootPath: default</code> “ (das auf „ <code translate="no">&lt;localStorage.path&gt;/wp</code> “ verweist) unverändert oder legen Sie vor dem Start ein beliebiges benutzerdefiniertes Verzeichnis an.</li>
 </ul>
 <h3 id="Woodpecker-write-timeouts-and-message-size-limits" class="common-anchor-header">Woodpecker-Schreib-Timeouts und Beschränkungen der Nachrichtengröße<button data-href="#Woodpecker-write-timeouts-and-message-size-limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -428,7 +428,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <li><strong><code translate="no">minio.address</code> sowie unter <code translate="no">minio.port</code>:</strong> <code translate="no">minio.address</code> ist standardmäßig auf <code translate="no">localhost:9000</code> gesetzt (wird durch die Umgebungsvariable <code translate="no">MINIO_ADDRESS</code> überschrieben). Überprüfen Sie die DNS-Auflösung und die Erreichbarkeit des Ports von jedem DataNode-, QueryNode- und StreamingNode-Pod aus.</li>
 <li><strong>Anmeldedaten und IAM:</strong> Überprüfen Sie <code translate="no">minio.accessKeyID</code> / <code translate="no">minio.secretAccessKey</code> (oder <code translate="no">MINIO_ACCESS_KEY_ID</code> / <code translate="no">MINIO_SECRET_ACCESS_KEY</code>) oder legen Sie <code translate="no">minio.useIAM: true</code> mit dem entsprechenden <code translate="no">minio.cloudProvider</code> (<code translate="no">aws</code>, <code translate="no">gcp</code> oder <code translate="no">aliyun</code>) fest.</li>
 <li><strong>TLS und Bucket:</strong> Stellen Sie sicher, dass <code translate="no">minio.useSSL</code> (Standard: <code translate="no">false</code>) und <code translate="no">minio.ssl.tlsCACert</code> mit Ihrem Object-Store-Endpunkt übereinstimmen, und überprüfen Sie, ob <code translate="no">minio.bucketName</code> (Standard: <code translate="no">a-bucket</code>) existiert und mit den konfigurierten Anmeldedaten beschreibbar ist.</li>
-<li><strong>Zeitüberschreitungen:</strong> Wenn beim Hochladen großer Segmente oder bei „ <code translate="no">ListObjects</code> “-Aufrufen unter hoher Latenz eine Zeitüberschreitung auftritt, überprüfen Sie <code translate="no">minio.requestTimeoutMs</code> (Standardwert: <code translate="no">10000</code> ms).</li>
+<li><strong>Zeitüberschreitungen:</strong> Wenn das Hochladen großer Segmente oder „ <code translate="no">ListObjects</code> “-Aufrufe bei hoher Latenz eine Zeitüberschreitung verursachen, überprüfen Sie <code translate="no">minio.requestTimeoutMs</code> (Standardwert: <code translate="no">10000</code> ms).</li>
 </ul>
 <h2 id="Common-error-codes" class="common-anchor-header">Häufige Fehlercodes<button data-href="#Common-error-codes" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -460,7 +460,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">8</code></td><td><code translate="no">ErrServiceRateLimit</code></td><td style="text-align:center">Ja</td><td>Anfrage durch Quota/Ratenbegrenzer gedrosselt; Backoff durchführen und Einstellungen unter „ <code translate="no">quotaAndLimits.*</code> “ überprüfen.</td></tr>
 <tr><td style="text-align:right"><code translate="no">9</code></td><td><code translate="no">ErrServiceQuotaExceeded</code></td><td style="text-align:center">Nein</td><td>Harte Quote oder „Force-Deny“-Grenze erreicht (z. B. Speicher-Hochwassermarkierung oder Festplattenquote); überprüfen Sie „ <code translate="no">quotaAndLimits.*</code> “.</td></tr>
 <tr><td style="text-align:right"><code translate="no">11</code></td><td><code translate="no">ErrServiceTimeTickLongDelay</code></td><td style="text-align:center">Nein</td><td>WAL-Zeit-Tick-Verzögerung überschritten <code translate="no">quotaAndLimits.limitWriting.ttProtection.maxTimeTickDelay</code> (Standardwert: <code translate="no">1200</code> s); überprüfen Sie den Betriebszustand von Woodpecker/MQ und StreamingNode.</td></tr>
-<tr><td style="text-align:right"><code translate="no">12</code></td><td><code translate="no">ErrServiceResourceInsufficient</code></td><td style="text-align:center">Ja</td><td>Unzureichende Cluster-Ressourcen für den angeforderten Vorgang; skalieren Sie die Worker-Knoten oder wiederholen Sie den Versuch, sobald die Auslastung sinkt.</td></tr>
+<tr><td style="text-align:right"><code translate="no">12</code></td><td><code translate="no">ErrServiceResourceInsufficient</code></td><td style="text-align:center">Ja</td><td>Unzureichende Cluster-Ressourcen für den angeforderten Vorgang; skalieren Sie die Worker-Knoten oder versuchen Sie es erneut, sobald die Auslastung sinkt.</td></tr>
 <tr><td style="text-align:right"><code translate="no">100</code></td><td><code translate="no">ErrCollectionNotFound</code></td><td style="text-align:center">Nein</td><td>Die Sammlung existiert in der ausgewählten Datenbank nicht; überprüfen Sie die Namen der Sammlung und der Datenbank.</td></tr>
 <tr><td style="text-align:right"><code translate="no">101</code></td><td><code translate="no">ErrCollectionNotLoaded</code></td><td style="text-align:center">Nein</td><td>Die Sammlung wurde nicht in den Arbeitsspeicher geladen; rufen Sie vor der Suche oder Abfrage „ <code translate="no">load_collection()</code> “ auf.</td></tr>
 <tr><td style="text-align:right"><code translate="no">102</code></td><td><code translate="no">ErrCollectionNumLimitExceeded</code></td><td style="text-align:center">Nein</td><td>Das Limit für die Anzahl der Sammlungen wurde überschritten; löschen Sie nicht verwendete Sammlungen oder passen Sie die Limits an.</td></tr>
@@ -492,7 +492,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">2101</code></td><td><code translate="no">ErrImportSysFailed</code></td><td style="text-align:center">Nein</td><td>Fehler bei der serverseitigen Koordination des Massenimports oder beim Speichern; überprüfen Sie die DataCoord-/DataNode-Protokolle und den Zustand des Objektspeichers.</td></tr>
 <tr><td style="text-align:right"><code translate="no">2400</code></td><td><code translate="no">ErrFunctionFailed</code></td><td style="text-align:center">Nein</td><td>Der integrierte oder externe Funktionsausführer (BM25, Einbettung, Rerank, Analyzer oder PyUDF) ist fehlgeschlagen; überprüfen Sie die Anmeldedaten des Funktionsanbieters und die Protokolle.</td></tr>
 <tr><td style="text-align:right"><code translate="no">10000</code></td><td><code translate="no">CanceledCode</code></td><td style="text-align:center">Nein</td><td>Der Anforderungskontext wurde vom Client oder einem vorgelagerten Proxy abgebrochen.</td></tr>
-<tr><td style="text-align:right"><code translate="no">10001</code></td><td><code translate="no">TimeoutCode</code></td><td style="text-align:center">Nein</td><td>Die Anfrage hat die Zeitüberschreitung überschritten (<code translate="no">context.DeadlineExceeded</code>); erhöhen Sie das Client-Timeout oder überprüfen Sie die Server-Latenz, bevor Sie es erneut versuchen.</td></tr>
+<tr><td style="text-align:right"><code translate="no">10001</code></td><td><code translate="no">TimeoutCode</code></td><td style="text-align:center">Nein</td><td>Die Anfrage hat die Zeitüberschreitung überschritten (<code translate="no">context.DeadlineExceeded</code>); erhöhen Sie das Client-Timeout oder überprüfen Sie die Server-Latenz, bevor Sie einen erneuten Versuch unternehmen.</td></tr>
 </tbody>
 </table>
 <h2 id="Get-additional-help" class="common-anchor-header">Weitere Hilfe erhalten<button data-href="#Get-additional-help" class="anchor-icon" translate="no">

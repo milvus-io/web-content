@@ -83,7 +83,80 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>El tokenizador « <code translate="no">thai</code> » no tiene parámetros configurables.</p>
+<p>A partir de Milvus 3.0.8, el tokenizador <code translate="no">thai</code> acepta un parámetro opcional <code translate="no">position_mode</code> a través de la forma de objeto de <code translate="no">tokenizer</code>. Valores posibles:</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (por defecto): El recuento de posiciones de tokens incluye los caracteres Unicode, incluidos los espacios en blanco y los signos de puntuación que el tokenizador omite en su salida. Por lo tanto, la coincidencia de frases y de proximidad se comporta como si los caracteres omitidos ocuparan sus posiciones en el texto.</li>
+<li><code translate="no">&quot;token&quot;</code>: Las posiciones de los tokens solo cuentan los tokens de palabra emitidos. Los espacios en blanco y los signos de puntuación omitidos no generan tokens ni ocupan posiciones.</li>
+</ul>
+<p>Cualquier otro valor falla la validación del esquema.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
 <p>El tokenizador puede funcionar con uno o más filtros. Por ejemplo, la siguiente configuración utiliza el tokenizador « <code translate="no">thai</code> » con el <a href="/docs/es/lowercase-filter.md"><code translate="no">lowercase</code></a> y <a href="/docs/es/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -139,16 +212,16 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Esta cadena de procesamiento personalizada no es equivalente al analizador integrado « <code translate="no">thai</code> », ya que no incluye el diccionario de palabras vacías integrado « <code translate="no">_thai_</code> ». Para obtener la cadena de procesamiento predefinida completa, utiliza <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
+<p>Este proceso personalizado no es equivalente al analizador integrado « <code translate="no">thai</code> », ya que no incluye el diccionario de palabras vacías integrado « <code translate="no">_thai_</code> ». Para obtener el proceso predefinido completo, utiliza « <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code> ».</p>
 <p>El tokenizador aplica el siguiente comportamiento:</p>
 <ul>
 <li><strong>Segmentación del tailandés</strong>: segmenta el texto en tailandés en tokens de palabras sin basarse en los espacios en blanco.</li>
 <li><strong>Filtrado de espacios en blanco y signos de puntuación</strong>: filtra los segmentos que contienen únicamente espacios en blanco y signos de puntuación. Esto difiere del <a href="/docs/es/icu-tokenizer.md"><code translate="no">icu</code></a> tokenizador, que puede conservar la puntuación y los espacios como tokens.</li>
-<li><strong>Texto con escritura mixta</strong>: genera tokens de palabras en alfabeto latino en textos que mezclan tailandés e inglés.</li>
+<li><strong>Texto con escritura mixta</strong>: genera tokens de palabras en alfabeto latino en textos mixtos de tailandés e inglés.</li>
 <li><strong>Solo tokenizador</strong>: no convierte los tokens a minúsculas, no normaliza los dígitos Unicode ni elimina las palabras vacías. Añade filtros o utiliza el <a href="/docs/es/thai-analyzer.md"><code translate="no">thai</code></a> analizador integrado para esos pasos.</li>
-<li><strong>Semántica de posición</strong>: utiliza posiciones de tokens basadas en caracteres que incluyen los espacios en blanco y los signos de puntuación omitidos, lo que mantiene el comportamiento de coincidencia de frases y proximidad coherente con otros tokenizadores no latinos.</li>
+<li><strong>Semántica de posición</strong>: utiliza posiciones de tokens basadas en caracteres que incluyen, por defecto, los espacios en blanco y la puntuación omitidos, lo que mantiene el comportamiento de coincidencia de frases y proximidad coherente con otros tokenizadores no latinos. Establece <code translate="no">position_mode</code> en <code translate="no">&quot;token&quot;</code> para contar tokens de palabras en su lugar; consulta <a href="#Configuration">Configuración</a>.</li>
 </ul>
-<p>Tras definir un analizad <code translate="no">analyzer_params</code>, puede aplicar el analizador a un campo <code translate="no">VARCHAR</code> al definir un esquema de colección. Para obtener más detalles, consulte <a href="/docs/es/analyzer-overview.md#Example-use">el ejemplo de uso</a>.</p>
+<p>Tras definir <code translate="no">analyzer_params</code>, puede aplicar el analizador a un campo <code translate="no">VARCHAR</code> al definir un esquema de colección. Para obtener más detalles, consulte <a href="/docs/es/analyzer-overview.md#Example-use">Ejemplo</a> de <a href="/docs/es/analyzer-overview.md#Example-use">uso</a>.</p>
 <h2 id="Examples" class="common-anchor-header">Ejemplos<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -164,7 +237,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Antes de aplicar la configuración del analizador a su esquema de colección, compruebe su comportamiento mediante el método ` <code translate="no">run_analyzer</code> `.</p>
+    </button></h2><p>Antes de aplicar la configuración del analizador a su esquema de colección, compruebe su comportamiento utilizando el método ` <code translate="no">run_analyzer</code> `.</p>
 <h3 id="Analyzer-configuration" class="common-anchor-header">Configuración del analizador<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

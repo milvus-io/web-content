@@ -177,18 +177,18 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Una vez que el pod de Milvus Operator esté en ejecución, puedes implementar un clúster de Milvus de la siguiente manera.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>El comando anterior implementa un clúster de Milvus con <strong>Woodpecker</strong> como cola de mensajes (recomendado para la versión 3.0.7) y todos los nuevos componentes arquitectónicos, incluido el nodo de streaming.</p>
+<p>El comando anterior implementa un clúster de Milvus con <strong>Woodpecker</strong> como cola de mensajes (recomendado para la versión 3.0.8) y todos los nuevos componentes arquitectónicos, incluido el nodo de streaming.</p>
 <p><strong>Aspectos destacados de la arquitectura en esta implementación:</strong></p>
 <ul>
 <li><strong>Cola de mensajes</strong>: <a href="/docs/es/woodpecker.md">utiliza Woodpecker</a> (reduce el mantenimiento de la infraestructura)</li>
 <li><strong>Nodo de streaming</strong>: habilitado para un procesamiento de datos mejorado</li>
-<li><strong>Coordinador Mix</strong>: componentes de coordinación consolidados para una mayor eficiencia</li>
+<li><strong>Coordinador Mix</strong>: componentes del coordinador consolidados para una mayor eficiencia</li>
 </ul>
 <p>Para personalizar estos ajustes, te recomendamos que utilices la <a href="https://milvus.io/tools/sizing">herramienta de dimensionamiento de Milvus</a> para ajustar las configuraciones en función del tamaño real de tus datos y, a continuación, descargues el archivo YAML correspondiente. Para obtener más información sobre los parámetros de configuración, consulta <a href="https://milvus.io/docs/system_configuration.md">la lista de comprobación de configuraciones del sistema Milvus</a>.</p>
 <div class="alert note">
 <ul>
 <li>El nombre de la versión solo debe contener letras, números y guiones. No se permiten puntos en el nombre de la versión.</li>
-<li><code translate="no">kubectl create -f</code> Esto evita la actualización progresiva involuntaria de un clúster existente de <code translate="no">my-release</code> (se devuelve el error «<code translate="no">AlreadyExists</code> » en caso de colisión de nombres). Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.7</code>), descargue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> y establezca <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.7</code> antes de ejecutar <code translate="no">kubectl create -f</code>.</li>
+<li><code translate="no">kubectl create -f</code> Esto evita la actualización progresiva involuntaria de un clúster existente de <code translate="no">my-release</code> (se devuelve el error «<code translate="no">AlreadyExists</code> » en caso de colisión de nombres). Para implementar una versión específica de Milvus (por ejemplo, <code translate="no">v3.0.8</code>), descargue <code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> y establezca <code translate="no">spec.components.image</code> en <code translate="no">milvusdb/milvus:v3.0.8</code> antes de ejecutar <code translate="no">kubectl create -f</code>.</li>
 <li>También puede implementar una instancia de Milvus en modo autónomo, en el que todos sus componentes se encuentran dentro de un único pod. Para ello, cambie la URL del archivo de configuración en el comando anterior por <code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -210,7 +210,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Ejecute el siguiente comando para comprobar el estado del clúster de Milvus</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl get milvus my-release -o yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Una vez que tu clúster de Milvus esté listo, el resultado del comando anterior debería ser similar al siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », tu clúster de Milvus aún se está creando.</p>
+<p>Una vez que tu clúster de Milvus esté listo, la salida del comando anterior debería ser similar a la siguiente. Si el campo « <code translate="no">status.status</code> » sigue indicando « <code translate="no">Unhealthy</code> », tu clúster de Milvus aún se está creando.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">milvus.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Milvus</span>
 <span class="hljs-attr">metadata:</span>
@@ -281,7 +281,7 @@ my-release-minio-3                               1/1     Running   0          2m
 Forwarding from 127.0.0.1:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
 <p>Si lo prefieres, puedes utilizar <code translate="no">:19530</code> en lugar de <code translate="no">27017:19530</code> en el comando anterior para que <code translate="no">kubectl</code> te asigne un puerto local y así no tengas que gestionar conflictos de puertos.</p>
-<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas ellas. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina anfitriona.</p>
+<p>Por defecto, el reenvío de puertos de kubectl solo escucha en <code translate="no">localhost</code>. Utiliza el indicador <code translate="no">address</code> si quieres que Milvus escuche en la dirección IP seleccionada o en todas ellas. El siguiente comando hace que el reenvío de puertos escuche en todas las direcciones IP de la máquina host.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27017:19530</span>
 Forwarding from 0.0.0.0:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
@@ -330,7 +330,7 @@ Forwarding from 0.0.0.0:27017 -&gt; 19530
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus incluye una herramienta GUI integrada llamada Milvus WebUI a la que puede acceder a través de su navegador. Milvus WebUI mejora la observabilidad del sistema con una interfaz sencilla e intuitiva. Puede utilizar Milvus WebUI para observar las estadísticas y métricas de los componentes y dependencias de Milvus, comprobar los detalles de la base de datos y la recopilación de datos, y ver una lista detallada de las configuraciones de Milvus. Para obtener más información sobre Milvus WebUI, consulta <a href="/docs/es/milvus-webui.md">Milvus WebUI</a></p>
+    </button></h2><p>Milvus incluye una herramienta GUI integrada llamada Milvus WebUI a la que puede acceder a través de su navegador. Milvus WebUI mejora la observabilidad del sistema con una interfaz sencilla e intuitiva. Puede utilizar Milvus WebUI para observar las estadísticas y métricas de los componentes y dependencias de Milvus, comprobar los detalles de la base de datos y la recopilación de datos, y ver una lista detallada de las configuraciones de Milvus. Para obtener más información sobre la interfaz de usuario web de Milvus, consulta <a href="/docs/es/milvus-webui.md">Interfaz de usuario web de Milvus</a></p>
 <p>Para habilitar el acceso a Milvus WebUI, es necesario redirigir el puerto del pod proxy a un puerto local.</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl port-forward --address 0.0.0.0 service/my-release-milvus 27018:9091</span>
 Forwarding from 0.0.0.0:27018 -&gt; 9091

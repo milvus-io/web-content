@@ -19,8 +19,8 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>推薦與學習排序（learning-to-rank）流程通常會根據向量相似度調取候選項目，然後透過表格式梯度增強決策樹模型，依據價格、點擊率或人氣等標量商業特徵對其進行評分。 透過 Function Chain，Milvus 能在搜尋過程中直接於 QueryNode 內評估您已訓練好的 XGBoost 模型，從而避免外部重新查詢與重新排序的往返流程。</p>
-<p>本指南將說明如何將 XGBoost 模型以 UBJ 格式匯出、註冊為<a href="/docs/zh-hant/manage-file-resources.md">檔案資源</a>，並運用其對搜尋候選項目進行重新排序。</p>
+    </button></h1><p>推薦與學習排序（learning-to-rank）流程通常會根據向量相似度調取候選項目，然後透過表格式梯度增強決策樹模型，依據價格、點擊率或人氣等標量商業特徵對其進行評分。 透過「函式鏈」（Function Chain），Milvus 能在搜尋過程中直接於 QueryNode 內評估您已訓練好的 XGBoost 模型，從而避免外部重新查詢與重新排序所產生的往返流程。</p>
+<p>本指南將說明如何將 XGBoost 模型匯出為 UBJ 格式、將其註冊為<a href="/docs/zh-hant/manage-file-resources.md">檔案資源</a>，並運用該模型對搜尋候選項目進行重新排序。</p>
 <h2 id="Limits" class="common-anchor-header">限制<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -39,7 +39,7 @@ beta: Milvus 3.0.0+
     </button></h2><p>在將 XGBoost 模型部署至 Function Chain 進行重新排序之前，請確認您的模型和資料結構符合以下限制：</p>
 <ul>
 <li><strong>模型格式</strong>：僅支援通用二進位 JSON（<strong>UBJ</strong>，<code translate="no">.ubj</code> ）。不支援 JSON 及舊版二進位 XGBoost 格式。</li>
-<li><strong>增強器與決策樹</strong>：僅支援<code translate="no">gbtree</code> ，且僅限使用<code translate="no">num_parallel_tree=1</code> 及數值型特徵分割。分類型分割、<code translate="no">gblinear</code> 以及<code translate="no">dart</code> 均不被接受。</li>
+<li><strong>增強器與決策樹</strong>：僅支援<code translate="no">gbtree</code> ，且僅限使用<code translate="no">num_parallel_tree=1</code> 及數值型特徵分割。類別型分割、<code translate="no">gblinear</code> 以及<code translate="no">dart</code> 均不被接受。</li>
 <li><strong>支援的目標函數</strong>：僅支援<code translate="no">reg:squarederror</code> 及<code translate="no">binary:logistic</code> 。</li>
 <li><strong>特徵欄位</strong>：僅限位置型數值標量欄位（<code translate="no">INT8</code> 、<code translate="no">INT16</code> 、<code translate="no">INT32</code> 、<code translate="no">INT64</code> 、<code translate="no">FLOAT</code> 、<code translate="no">DOUBLE</code> ）。參數數量與順序必須與訓練好的模型相符。不支援字面參數。<code translate="no">NULL</code> 特徵值將被視為缺失值（<code translate="no">NaN</code> ），並遵循各節點訓練好的預設分割方向。</li>
 <li><strong>階段可用性</strong>：<code translate="no">fn.xgboost(...)</code> 可在<code translate="no">L0_RERANK</code> 執行（於 QueryNode 進行分段評分），但在<code translate="no">L2_RERANK</code> 不可用，因為 Proxy 不會同步檔案資源。若您對 L0、L1 和 L2 階段尚不熟悉，請參閱<a href="/docs/zh-hant/function-chain-overview.md">《函式鏈概覽》</a>。</li>
@@ -132,7 +132,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p>將<code translate="no">product_ranker.ubj</code> 上傳至 Milvus 所使用的物件儲存桶，然後透過<code translate="no">add_file_resource()</code> 註冊該物件金鑰。</p>
-<p>請將 MinIO 端點、憑證、儲存桶名稱以及<code translate="no">remote_path</code> 前綴（<code translate="no">file/...</code> ）替換為符合您部署環境中物件儲存配置的內容（有關物件金鑰前綴規則，請參閱<a href="/docs/zh-hant/manage-file-resources.md">《管理檔案資源</a>》）：</p>
+<p>請將 MinIO 端點、憑證、儲存桶名稱及<code translate="no">remote_path</code> 前綴替換為符合您部署環境中物件儲存設定的內容。物件金鑰必須是完整的金鑰，且以您所設定的<code translate="no">rootPath</code> 中的<code translate="no">file_resource</code> 子目錄開頭 — 例如，若部署環境為<code translate="no">rootPath: file</code> ，則應為<code translate="no">file/file_resource/...</code> — 且模型檔案大小不得超過 64 MiB 的註冊上限（<code translate="no">common.fileResource.maxFileSize</code> ）。 有關完整的物件金鑰前綴規則，請參閱《<a href="/docs/zh-hant/manage-file-resources.md">管理檔案資源</a>》：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -145,7 +145,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -161,7 +161,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> 會同步驗證該物件是否存在於<code translate="no">remote_path</code> 所屬的已配置儲存桶中。當 QueryNodes 接收到第一個引用<code translate="no">product_xgb_ranker</code> 的搜尋請求時，會延遲載入 UBJ 模型至記憶體快取中。</p>
+<p><code translate="no">add_file_resource()</code> 會同步驗證物件是否存在於<code translate="no">remote_path</code> 所屬的已配置儲存桶中。當首次搜尋請求引用<code translate="no">product_xgb_ranker</code> 時，QueryNodes 會延遲載入 UBJ 模型至記憶體中的快取中。</p>
 <h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">執行 L0 重新排序時，請使用<code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -177,7 +177,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>假設有一個包含四項產品的目錄，其中產品<code translate="no">1</code> (<code translate="no">Budget cable</code>) 雖與查詢向量<code translate="no">[1.0, 0.0]</code> 完全匹配，但其<code translate="no">price_score</code> (<code translate="no">0.15</code>) 和<code translate="no">popularity</code> (<code translate="no">0.20</code>) 分數較低；而產品<code translate="no">2</code> (<code translate="no">Flagship headphones</code>) 和<code translate="no">4</code> (<code translate="no">Studio microphone</code>) 的特徵分數則高得多，產品<code translate="no">3</code> (<code translate="no">Travel adapter</code>) 則介於兩者之間。</p>
+    </button></h2><p>假設有一個包含四項產品的目錄，其中產品<code translate="no">1</code> (<code translate="no">Budget cable</code>) 雖與查詢向量<code translate="no">[1.0, 0.0]</code> 完全匹配，但其<code translate="no">price_score</code> (<code translate="no">0.15</code>) 和<code translate="no">popularity</code> (<code translate="no">0.20</code>) 較低；而產品<code translate="no">2</code> (<code translate="no">Flagship headphones</code>) 和<code translate="no">4</code> (<code translate="no">Studio microphone</code>) 的特徵分數則高得多，產品<code translate="no">3</code> (<code translate="no">Travel adapter</code>) 則介於兩者之間。</p>
 <p>建立集合、插入這四項產品，並在<code translate="no">L0_RERANK</code> 重新對已檢索出的候選項目進行排序：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -236,7 +236,7 @@ results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>預期輸出（與<code translate="no">binary:logistic</code> 的本地機率相符）：</p>
+<p>預期輸出（與<code translate="no">binary:logistic</code> 上的局部機率相符）：</p>
 <pre><code translate="no" class="language-plaintext">2 0.7982 Flagship headphones
 4 0.7754 Studio microphone
 3 0.4066 Travel adapter
@@ -271,10 +271,10 @@ results = client.search(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (預設)</td><td style="text-align:left">套用 sigmoid 轉換，並在<code translate="no">(0, 1)</code> 中傳回機率值。</td><td style="text-align:left">回傳原始的迴歸預測值。</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">回傳經 sigmoid 轉換前的原始對數機率邊際值。</td><td style="text-align:left">回傳原始的迴歸預測值。</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">回傳經 sigmoid 轉換前的原始對數機率邊際值。</td><td style="text-align:left">返回原始回歸預測值。</td></tr>
 </tbody>
 </table>
-<p>若要檢視原始樹邊界而非 sigmoid 機率，請設定<code translate="no">output=&quot;raw&quot;</code> ：</p>
+<p>若要檢視原始樹邊界而非 sigmoid 機率，請設定 `<code translate="no">output=&quot;raw&quot;</code>`：</p>
 <pre><code translate="no" class="language-python">xgb_raw_chain = FunctionChain(FunctionChainStage.L0_RERANK, name=<span class="hljs-string">&quot;xgb_raw_margin&quot;</span>).<span class="hljs-built_in">map</span>(
     <span class="hljs-string">&quot;$score&quot;</span>,
     fn.xgboost(
@@ -298,13 +298,13 @@ raw_results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> raw_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>預期輸出（施加 sigmoid 變換前的原始對數 odds 邊際值）：</p>
+<p>預期輸出（施加 sigmoid 轉換前的原始對數 odds 邊際值）：</p>
 <pre><code translate="no" class="language-plaintext">2 1.3752 Flagship headphones
 4 1.2390 Studio microphone
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>由於 sigmoid 函數具有單調性，因此排名順序保持不變，而回傳的分數則反映原始對數 odds 邊界（排名較高的產品為正值，排名較低的產品為負值）。</p>
+<p>由於 sigmoid 函數具有單調性，因此排名順序保持不變，而回傳的分數則反映原始對數 odds 邊際值（排名較高的產品為正值，排名較低的產品為負值）。</p>
 <h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">更新或移除模型資源<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -320,7 +320,7 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>若要部署重新訓練過的 UBJ 模型而不需重新啟動 QueryNodes，請將新的 `<code translate="no">.ubj</code> ` 物件上傳至新的物件金鑰，並以新的 `<code translate="no">model_resource</code> ` 名稱進行註冊（或移除並重新新增該資源名稱）。當檔案資源同步時，QueryNodes 會自動清除過期的快取模型句柄。</p>
+    </button></h2><p>若要在不重新啟動 QueryNodes 的情況下部署重新訓練過的 UBJ 模型，請將新的 `<code translate="no">.ubj</code> ` 物件上傳至新的物件金鑰，並以新的 `<code translate="no">model_resource</code> ` 名稱進行註冊（或移除並重新新增該資源名稱）。當檔案資源同步時，QueryNodes 會自動清除過期的快取模型句柄。</p>
 <p>在沒有任何活躍搜尋引用該模型資源後，請移除該模型資源：</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>

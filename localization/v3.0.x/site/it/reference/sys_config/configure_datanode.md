@@ -77,7 +77,7 @@ summary: Scopri come configurare dataNode per Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodedataSyncmaxParallelSyncMgrTasks" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasks</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasks" class="anchor-icon" translate="no">
+<h2 id="dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +92,7 @@ summary: Scopri come configurare dataNode per Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasks">
+    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore">
   <thead>
     <tr>
       <th class="width80">Descrizione</th>
@@ -101,8 +101,8 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Numero massimo di attività di sincronizzazione simultanee del gestore di sincronizzazione dei datanode a livello globale      </td>
-      <td>256</td>
+      <td>        Numero massimo di attività di sincronizzazione simultanee del gestore di sincronizzazione dei datanode per core della CPU      </td>
+      <td>16</td>
     </tr>
   </tbody>
 </table>
@@ -130,7 +130,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Supporta il salto di alcuni messaggi di timetick per ridurre l'utilizzo della CPU      </td>
+      <td>        Supporta il salto di alcuni messaggi di tick temporale per ridurre l'utilizzo della CPU      </td>
       <td>true</td>
     </tr>
   </tbody>
@@ -159,7 +159,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Ne consuma uno ogni n record saltati      </td>
+      <td>        Consuma uno per ogni n record saltati      </td>
       <td>4</td>
     </tr>
   </tbody>
@@ -193,6 +193,35 @@ summary: Scopri come configurare dataNode per Milvus.
     </tr>
   </tbody>
 </table>
+<h2 id="dataNodedataSyncioConcurrency" class="common-anchor-header"><code translate="no">dataNode.dataSync.ioConcurrency</code><button data-href="#dataNodedataSyncioConcurrency" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.dataSync.ioConcurrency">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Concorrenza del pool di I/O dell'object storage del datanode (download/upload per attività di compattazione e statistiche). 0 o un valore negativo indicano l'impostazione automatica (CPU*2).      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="dataNodesegmentinsertBufSize" class="common-anchor-header"><code translate="no">dataNode.segment.insertBufSize</code><button data-href="#dataNodesegmentinsertBufSize" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -218,9 +247,9 @@ summary: Scopri come configurare dataNode per Milvus.
   <tbody>
     <tr>
       <td>
-        <li>La dimensione massima di ciascun file binlog in un segmento memorizzato nella memoria. I file binlog la cui dimensione supera questo valore vengono quindi scaricati su MinIO o sul servizio S3.</li>      
+        <li>La dimensione massima di ciascun file binlog in un segmento memorizzato in buffer in memoria. I file binlog la cui dimensione supera questo valore vengono quindi scaricati su MinIO o sul servizio S3.</li>      
         <li>Unità: byte</li>      
-        <li>Impostare un valore troppo basso per questo parametro fa sì che il sistema memorizzi una piccola quantità di dati con troppa frequenza. Impostare un valore troppo alto aumenta il fabbisogno di memoria del sistema.</li>      </td>
+        <li>Impostando un valore troppo basso per questo parametro, il sistema memorizza una piccola quantità di dati con troppa frequenza. Impostando un valore troppo alto, aumenta il fabbisogno di memoria del sistema.</li>      </td>
       <td>16777216</td>
     </tr>
   </tbody>
@@ -278,7 +307,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Intervallo di sincronizzazione dei segmenti se il buffer non è vuoto.      </td>
+      <td>        Intervallo di tempo per la sincronizzazione dei segmenti se il buffer non è vuoto.      </td>
       <td>600</td>
     </tr>
   </tbody>
@@ -365,7 +394,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Intervallo di tempo per il controllo dell'utilizzo della memoria del datanode, in millisecondi      </td>
+      <td>        Intervallo di controllo dell'utilizzo della memoria del datanode, in millisecondi      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -394,7 +423,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        soglia di memoria per la versione standalone; al raggiungimento di tale soglia, i segmenti verranno sincronizzati.      </td>
+      <td>        soglia di memoria per la modalità standalone; al raggiungimento di tale soglia, i segmenti verranno sincronizzati.      </td>
       <td>0,5</td>
     </tr>
   </tbody>
@@ -578,7 +607,7 @@ summary: Scopri come configurare dataNode per Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxConcurrentTaskNum" class="common-anchor-header"><code translate="no">dataNode.import.maxConcurrentTaskNum</code><button data-href="#dataNodeimportmaxConcurrentTaskNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportconcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.import.concurrencyPerCPUCore</code><button data-href="#dataNodeimportconcurrencyPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,7 +622,7 @@ summary: Scopri come configurare dataNode per Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxConcurrentTaskNum">
+    </button></h2><table id="dataNode.import.concurrencyPerCPUCore">
   <thead>
     <tr>
       <th class="width80">Descrizione</th>
@@ -602,8 +631,8 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Il numero massimo di attività di importazione/pre-importazione che possono essere eseguite contemporaneamente su un nodo dati.      </td>
-      <td>16</td>
+      <td>        L'unità di concorrenza di esecuzione per le attività di importazione/pre-importazione per ogni core della CPU.      </td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -631,7 +660,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Dimensione massima (in GB) di un file di importazione, dove per file di importazione si intende un file basato su righe o un insieme di file basati su colonne.      </td>
+      <td>        Dimensione massima del file (in GB) per un file di importazione, dove per file di importazione si intende un file basato su righe o un insieme di file basati su colonne.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -660,12 +689,12 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        La dimensione del blocco di dati (in MB) letta dal chunk manager dal datanode durante l'importazione.      </td>
+      <td>        Dimensione di base del buffer di inserimento (in MB) durante l'importazione. La dimensione effettiva del buffer verrà calcolata dinamicamente in base al numero di shard.      </td>
       <td>16</td>
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxTaskSlotNum" class="common-anchor-header"><code translate="no">dataNode.import.maxTaskSlotNum</code><button data-href="#dataNodeimportmaxTaskSlotNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportreadDeleteBufferSizeInMB" class="common-anchor-header"><code translate="no">dataNode.import.readDeleteBufferSizeInMB</code><button data-href="#dataNodeimportreadDeleteBufferSizeInMB" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -680,7 +709,7 @@ summary: Scopri come configurare dataNode per Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxTaskSlotNum">
+    </button></h2><table id="dataNode.import.readDeleteBufferSizeInMB">
   <thead>
     <tr>
       <th class="width80">Descrizione</th>
@@ -689,8 +718,192 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Il numero massimo di slot occupati da ciascuna attività di importazione/pre-importazione.      </td>
-      <td>16</td>
+      <td>        Il budget di memoria per l'eliminazione (in MB) utilizzato per la stima dello slot di importazione L0 legacy e per le mappe di eliminazione degli snapshot tipizzati. Le attività di snapshot L0 condivise utilizzano batch di eliminazione limitati e raggruppano le quote di eliminazione per lettore per le bitmap in entrambe le fasi; l'ammissione riserva inoltre buffer di riga e richiede una quota di memoria di importazione superiore al doppio di questo budget.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportreshardSpillMaxStreams" class="common-anchor-header"><code translate="no">dataNode.import.reshardSpillMaxStreams</code><button data-href="#dataNodeimportreshardSpillMaxStreams" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.reshardSpillMaxStreams">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Numero massimo di file di spill (flussi IPC Arrow) che un'esecuzione di resharding di ImportTaskV3 mantiene aperti. I bucket vengono mappati agli flussi tramite un hash fisso, quindi ogni intervallo di un bucket risiede esattamente in un file e un'esecuzione con più bucket rispetto agli flussi non apre mai più file di questo limite. Un file di flusso viene rimosso non appena tutti i suoi intervalli sono stati consumati; il conteggio effettivo dei flussi è pari al minimo tra il numero di bucket e questo valore. Deve essere almeno 1.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportmemoryLimitPercentage" class="common-anchor-header"><code translate="no">dataNode.import.memoryLimitPercentage</code><button data-href="#dataNodeimportmemoryLimitPercentage" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.memoryLimitPercentage">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        La percentuale del limite di memoria per le attività di importazione/pre-importazione.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportcopyObjectTimeout" class="common-anchor-header"><code translate="no">dataNode.import.copyObjectTimeout</code><button data-href="#dataNodeimportcopyObjectTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.copyObjectTimeout">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Timeout in secondi per la copia di un oggetto durante il ripristino di uno snapshot, compresi i tentativi.      </td>
+      <td>3600</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryInitialInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryInitialInterval</code><button data-href="#dataNodeimportwriteRetryInitialInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryInitialInterval">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Intervallo di backoff iniziale in secondi per il tentativo di scrittura dell'importazione. Deve essere un numero intero positivo;</li>      
+        <li>un valore non positivo o non analizzabile ricade sul valore predefinito.</li>      </td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryMaxInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryMaxInterval</code><button data-href="#dataNodeimportwriteRetryMaxInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryMaxInterval">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Intervallo massimo di backoff in secondi per il ritentativo di scrittura durante l'importazione. Deve essere un numero intero positivo;</li>      
+        <li>un valore non positivo o non analizzabile viene sostituito dal valore predefinito. Impostarlo ad almeno il doppio di</li>      
+        <li>writeRetryInitialInterval; in caso contrario, il limite effettivo viene aumentato al doppio dell’intervallo iniziale.</li>      </td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodesnapshotcopyConcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.snapshot.copyConcurrencyPerCPUCore</code><button data-href="#dataNodesnapshotcopyConcurrencyPerCPUCore" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.snapshot.copyConcurrencyPerCPUCore">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Permessi di copia simultanea per l'esportazione/ripristino di snapshot a livello di nodo per ogni core della CPU: ogni DataNode consente fino a core della CPU × questo valore di copie di file simultanee.</li>
+        <li>Il pool di autorizzazioni è condiviso dalle attività di esportazione e ripristino degli snapshot sul nodo.</li>
+        <li>La dimensione del pool viene definita una sola volta all'avvio del DataNode, pertanto la modifica di questo valore richiede un riavvio.</li>
+        <li>Questo sostituisce il parametro deprecato ` <code translate="no">dataCoord.snapshot.exportCopyConcurrency</code>`, che non ha più alcun effetto.</li>
+      </td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -747,7 +960,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        La dimensione massima del batch si riferisce al numero massimo di segmenti L1/L2 in un batch durante l'esecuzione della compattazione di livello zero. Il valore predefinito è -1; qualsiasi valore inferiore a 1 indica l'assenza di limiti. Intervallo valido: &gt;= 1.      </td>
+      <td>        La dimensione massima del batch si riferisce al numero massimo di segmenti L1/L2 in un batch durante l'esecuzione della compattazione di livello 0. Il valore predefinito è -1; qualsiasi valore inferiore a 1 indica l'assenza di limiti. Intervallo valido: &gt;= 1.      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -776,8 +989,8 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Se abilitare la modalità mergeSort durante l'esecuzione di mixCompaction.      </td>
-      <td>false</td>
+      <td>        Indica se abilitare la modalità mergeSort durante l'esecuzione della compattazione mista (mixCompaction).      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -829,13 +1042,133 @@ summary: Scopri come configurare dataNode per Milvus.
   <thead>
     <tr>
       <th class="width80">Descrizione</th>
-      <th class="width20">Valore predefinito</th>
+      <th class="width20">Valore predefinito</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        La soglia relativa alla percentuale di spazio inutilizzato nei file LOB esistenti per i campi TEXT. Durante la compattazione, se tale percentuale è inferiore alla soglia, Milvus riutilizza i file LOB esistenti. Se tale percentuale è maggiore o uguale alla soglia, Milvus riscrive i dati LOB rimanenti in nuovi file LOB per recuperare spazio.      </td>
+      <td>        Soglia del rapporto di vuoti per la compattazione delle colonne TEXT. Se hole_ratio è maggiore o uguale alla soglia, i file LOB vengono riscritti; in caso contrario, vengono riutilizzati i file LOB esistenti.      </td>
       <td>0,3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodecompactionenableDeferredBloomFilter" class="common-anchor-header"><code translate="no">dataNode.compaction.enableDeferredBloomFilter</code><button data-href="#dataNodecompactionenableDeferredBloomFilter" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.compaction.enableDeferredBloomFilter">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>Indica se rinviare il dimensionamento del filtro Bloom bloccato della chiave primaria nelle compattazioni miste che si stima producano più segmenti di output. DataCoord legge questa impostazione e la trasmette a DataNode nel piano di compattazione.</li>
+        <li>Quando è abilitata, Milvus crea il filtro dopo la compattazione e ne determina le dimensioni in base al numero effettivo di righe scritte in ciascun segmento di output anziché a una stima iniziale; la capacità stimata funge quindi solo da indicazione per la cache hash iniziale. Ciò evita un'eccessiva allocazione di memoria quando la stima è troppo alta, e una stima imprecisa influisce solo sull'utilizzo della memoria, non sulla correttezza.</li>
+        <li>Le compattazioni miste che si stima producano un singolo segmento di output utilizzano sempre il percorso di dimensionamento esistente. Questa impostazione non ha alcun effetto sul tipo di filtro Bloom di base.</li>
+      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.inlineThreshold">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        I valori TEXT inferiori a questa soglia (in byte) vengono memorizzati in linea anziché in file LOB.      </td>
+      <td>65536</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.maxLobFileBytes">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Dimensione massima di un singolo file LOB per l'archiviazione delle colonne TEXT (in byte).      </td>
+      <td>67108864</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.flushThresholdBytes">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Soglia di svuotamento per il buffer di scrittura della colonna TEXT (in byte).      </td>
+      <td>16.777.216</td>
     </tr>
   </tbody>
 </table>
@@ -863,7 +1196,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        secondi. Arresto forzato del nodo senza arresto graduale      </td>
+      <td>        secondi. Forza l'arresto del nodo senza arresto graduale      </td>
       <td>1800</td>
     </tr>
   </tbody>
@@ -950,7 +1283,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Dimensione del pool di worker per un singolo processo di compattazione in cluster.      </td>
+      <td>        Dimensione del pool di worker per un singolo processo di compattazione a cluster.      </td>
       <td>8</td>
     </tr>
   </tbody>
@@ -979,8 +1312,37 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Fattore di parallelizzazione da applicare al filtro Bloom per la chiave primaria; il valore predefinito è 4*CPU_CORE_NUM      </td>
-      <td>4</td>
+      <td>        Fattore di parallelizzazione da applicare al filtro Bloom per il primario (pk); il valore predefinito è 2*CPU_CORE_NUM      </td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodestorageformat" class="common-anchor-header"><code translate="no">dataNode.storage.format</code><button data-href="#dataNodestorageformat" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.storage.format">
+  <thead>
+    <tr>
+      <th class="width80">Descrizione</th>
+      <th class="width20">Valore predefinito</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        Formato di archiviazione per l'inserimento dei dati; opzioni: [parquet, vortex]      </td>
+      <td>parquet</td>
     </tr>
   </tbody>
 </table>
@@ -1008,95 +1370,8 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Formato deltalog, opzioni: [json, parquet]      </td>
+      <td>        formato deltalog, opzioni: [json, parquet]      </td>
       <td>json</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.inlineThreshold">
-  <thead>
-    <tr>
-      <th class="width80">Descrizione</th>
-      <th class="width20">Valore predefinito</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        La soglia di dimensione, in byte, utilizzata per scegliere il percorso di archiviazione per il valore di un campo TEXT. I valori inferiori a questa soglia vengono memorizzati direttamente nei dati del campo. I valori superiori o uguali a questa soglia vengono memorizzati separatamente come payload LOB, mentre i dati del campo conservano un riferimento interno.      </td>
-      <td>65536</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.maxLobFileBytes">
-  <thead>
-    <tr>
-      <th class="width80">Descrizione</th>
-      <th class="width20">Valore predefinito</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        La dimensione massima, in byte, di un singolo file LOB che memorizza payload TEXT. Quando un file LOB raggiunge questa dimensione, Milvus scrive i payload TEXT LOB successivi in un altro file LOB.      </td>
-      <td>67108864</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.flushThresholdBytes">
-  <thead>
-    <tr>
-      <th class="width80">Descrizione</th>
-      <th class="width20">Valore predefinito</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        La soglia della dimensione del buffer, in byte, che induce Milvus a scaricare i payload TEXT LOB memorizzati nel buffer da un segmento in crescita verso l’archivio.      </td>
-      <td>16777216</td>
     </tr>
   </tbody>
 </table>
@@ -1124,7 +1399,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Indirizzo TCP/IP del dataNode. Se non specificato, viene utilizzato il primo indirizzo unicastabile      </td>
+      <td>        Indirizzo TCP/IP del dataNode. Se non specificato, utilizzare il primo indirizzo unicastabile      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1153,7 +1428,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Porta TCP del dataNode      </td>
+      <td>        Porta TCP di dataNode      </td>
       <td>21124</td>
     </tr>
   </tbody>
@@ -1182,7 +1457,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Dimensione massima di ciascuna richiesta RPC che il dataNode può inviare, unità: byte      </td>
+      <td>        La dimensione massima di ciascuna richiesta RPC che il dataNode può inviare, unità: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>
@@ -1269,7 +1544,7 @@ summary: Scopri come configurare dataNode per Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        La dimensione massima di ciascuna richiesta RPC che i client su dataNode possono ricevere, unità: byte      </td>
+      <td>        Dimensione massima di ciascuna richiesta RPC che i client su dataNode possono ricevere, unità: byte      </td>
       <td>536870912</td>
     </tr>
   </tbody>

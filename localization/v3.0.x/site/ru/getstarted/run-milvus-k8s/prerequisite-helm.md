@@ -82,7 +82,7 @@ title: Требования к запуску Milvus в Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>См. <a href="#Additional-disk-requirements">дополнительные требования к дисковому пространству</a>.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Поставляется в комплекте с Milvus в встроенном режиме. Используйте образ сервера <code translate="no">v0.1.50</code> с Milvus v3.0.7 в режиме службы.</td><td>Очередь сообщений по умолчанию. Для выделенного сервиса Woodpecker установите <code translate="no">woodpecker.image.tag</code> в качестве <a href="/docs/ru/woodpecker.md#Milvus-and-Woodpecker-versions">рекомендуемого образа для вашего выпуска Milvus</a>.</td></tr>
+<tr><td>Woodpecker</td><td>Поставляется в комплекте с Milvus в встроенном режиме. Используйте образ сервера <code translate="no">v0.1.50</code> с Milvus v3.0.8 в режиме службы.</td><td>Очередь сообщений по умолчанию. Для выделенного сервиса Woodpecker установите <code translate="no">woodpecker.image.tag</code> в качестве <a href="/docs/ru/woodpecker.md#Milvus-and-Woodpecker-versions">рекомендуемого образа для вашего выпуска Milvus</a>.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Необязательно — только если вы переключаете очередь сообщений на Pulsar; по умолчанию не устанавливается.</td></tr>
 </tbody>
 </table>

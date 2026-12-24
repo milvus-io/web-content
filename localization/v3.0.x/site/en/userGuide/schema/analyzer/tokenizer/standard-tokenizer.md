@@ -3,7 +3,8 @@ id: standard-tokenizer.md
 title: Standard Tokenizer
 summary: >-
   The standard tokenizer in Milvus groups consecutive Unicode letters and
-  numeric characters into tokens, splitting at other characters.
+  numeric characters into tokens, splitting at other characters, with an opt-in
+  Unicode UAX #29 mode.
 ---
 <h1 id="Standard-Tokenizer" class="common-anchor-header">Standard Tokenizer<button data-href="#Standard-Tokenizer" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -66,6 +67,33 @@ summary: >-
 <tr><td><code translate="no">Hello,World!</code></td><td><code translate="no">[&quot;Hello&quot;, &quot;World&quot;]</code></td></tr>
 </tbody>
 </table>
+<h3 id="Optional-UAX-29-word-segmentation" class="common-anchor-header">Optional UAX #29 word segmentation<button data-href="#Optional-UAX-29-word-segmentation" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Starting with Milvus 3.0.8, the <code translate="no">standard</code> tokenizer accepts a <code translate="no">uax29</code> flag that switches token boundaries to the word boundaries defined in <a href="https://www.unicode.org/reports/tr29/">Unicode Standard Annex #29</a>. The flag is disabled by default, so configurations written before 3.0.8 keep the boundaries described above.</p>
+<table>
+<thead>
+<tr><th>Configuration</th><th>Input</th><th>Output tokens</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: &quot;standard&quot;}</code> (default)</td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog&quot;, &quot;s&quot;, &quot;32&quot;, &quot;3&quot;]</code></td></tr>
+<tr><td><code translate="no">{&quot;tokenizer&quot;: {&quot;type&quot;: &quot;standard&quot;, &quot;uax29&quot;: true}}</code></td><td><code translate="no">dog's 32.3</code></td><td><code translate="no">[&quot;dog's&quot;, &quot;32.3&quot;]</code></td></tr>
+</tbody>
+</table>
+<p>UAX #29 mode keeps sequences such as contractions (<code translate="no">dog's</code>) and decimal numbers (<code translate="no">32.3</code>) as single tokens. Token boundaries determine token positions, which in turn affect phrase and proximity matching. Analyzer settings are fixed when the field is created, so choose the mode before you ingest data. <code translate="no">uax29</code> must be a boolean; any other value fails schema validation.</p>
+<p>This parameter applies to the <code translate="no">standard</code> tokenizer in a custom analyzer configuration. The built-in <a href="/docs/standard-analyzer.md"><code translate="no">standard</code> analyzer</a> always uses the default boundaries.</p>
 <h2 id="Configuration" class="common-anchor-header">Configuration<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -126,6 +154,75 @@ Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
 analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;standard&quot;
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>The example above uses the shorthand string form, which always uses the default boundaries. To enable UAX #29 word segmentation, pass the tokenizer as an object with <code translate="no">type</code> set to <code translate="no">standard</code> and <code translate="no">uax29</code> set to <code translate="no">true</code>:</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">True</span>
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>);
+    put(<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:  <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;standard&quot;</span>},
+        {<span class="hljs-string">&quot;uax29&quot;</span>, <span class="hljs-literal">true</span>}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
+        <span class="hljs-string">&quot;uax29&quot;</span>: <span class="hljs-literal">true</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;standard&quot;</span>,
+        [<span class="hljs-string">&quot;uax29&quot;</span>] = <span class="hljs-literal">true</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;standard&quot;,
+    &quot;uax29&quot;: true
+  }
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>The <code translate="no">standard</code> tokenizer can work in conjunction with one or more filters. For example, the following code defines an analyzer that uses the <code translate="no">standard</code> tokenizer and <code translate="no">lowercase</code> filter:</p>

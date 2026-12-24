@@ -1,6 +1,6 @@
 ---
 id: visualize.md
-title: 指標の可視化
+title: 指標を可視化する
 related_key: 'monitor, alert'
 summary: Grafana で Milvus のメトリクスを可視化する方法について学びましょう。
 ---
@@ -40,7 +40,7 @@ summary: Grafana で Milvus のメトリクスを可視化する方法につい�
       </svg>
     </button></h2><ul>
 <li><a href="/docs/ja/install_cluster-helm.md">K8s上にMilvusクラスタをインストール</a>済みであること<a href="/docs/ja/install_cluster-helm.md">。</a></li>
-<li>Grafana を使用してメトリクスを可視化する前に、<a href="/docs/ja/monitor.md">Prometheus を設定して</a>メトリクスの監視と<a href="/docs/ja/monitor.md">収集を行う</a>必要があります。設定が正常に完了すると、<code translate="no">http://localhost:3000</code> から Grafana にアクセスできます。また、Grafana のデフォルト URL である<code translate="no">user:password</code> または<code translate="no">admin:admin</code> からも Grafana にアクセスできます。</li>
+<li>Grafana を使用してメトリクスを可視化する前に、<a href="/docs/ja/monitor.md">Prometheus を設定して</a>メトリクスの監視と<a href="/docs/ja/monitor.md">収集を行う</a>必要があります。設定が正常に完了すると、<code translate="no">http://localhost:3000</code> から Grafana にアクセスできます。また、Grafana のデフォルトの URL である<code translate="no">user:password</code> または<code translate="no">admin:admin</code> からも Grafana にアクセスできます。</li>
 </ul>
 <h2 id="Visualize-metrics-using-Grafana" class="common-anchor-header">Grafana を使用したメトリクスの可視化<button data-href="#Visualize-metrics-using-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: Grafana で Milvus のメトリクスを可視化する方法につい�
         ></path>
       </svg>
     </button></h3><p>JSONファイルからMilvusダッシュボードをダウンロードしてインポートします。</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   
@@ -128,7 +128,7 @@ summary: Grafana で Milvus のメトリクスを可視化する方法につい�
 <li>Grafana で Milvus のメトリクスを可視化する設定を行った場合は、以下の操作も行うことをお勧めします：
 <ul>
 <li><a href="/docs/ja/alert.md">Milvus サービスのアラート作成</a>方法<a href="/docs/ja/alert.md">について</a>学ぶ</li>
-<li><a href="/docs/ja/allocate.md">リソース割り当て</a>の調整</li>
+<li><a href="/docs/ja/allocate.md">リソースの割り当て</a>を調整する</li>
 <li><a href="/docs/ja/scaleout.md">Milvusクラスタのスケールアウトまたはスケールイン</a></li>
 </ul></li>
 <li>Milvusのバージョンアップにご興味がある場合は、

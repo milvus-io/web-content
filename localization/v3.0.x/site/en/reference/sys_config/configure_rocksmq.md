@@ -37,7 +37,15 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
+<p>producer:</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
 <p>readTimeout: 10</p>
+<p>queuedmaxkbytes: 100000</p>
 <h2 id="rocksmqpath" class="common-anchor-header"><code translate="no">rocksmq.path</code><button data-href="#rocksmqpath" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -41,7 +41,7 @@ beta: Milvus 2.5.11+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">icu</code> トークナイザーを使用してアナライザーを設定するには、<code translate="no">analyzer_params</code> 内で<code translate="no">tokenizer</code> を<code translate="no">icu</code> に設定します。</p>
+    </button></h2><p><code translate="no">icu</code> トークナイザーを使用してアナライザーを設定するには、<code translate="no">analyzer_params</code> で<code translate="no">tokenizer</code> を<code translate="no">icu</code> に設定します。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -78,7 +78,106 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;icu&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">icu</code> トークナイザーは、1つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは、<code translate="no">icu</code> トークナイザーと<a href="/docs/ja/removepunct-filter.md">remove punct フィルター</a>を使用するアナライザーを定義しています:</p>
+<p>Milvus 3.0.8 以降、<code translate="no">icu</code> トークナイザーは、<code translate="no">tokenizer</code> のオブジェクト形式を通じてオプションのパラメータを受け付けます。これらを使用するには、<code translate="no">tokenizer</code> を、<code translate="no">type</code> が<code translate="no">icu</code> に設定されたオブジェクトに設定し、以下に挙げるパラメータを追加してください。</p>
+<table>
+   <tr>
+     <th><p>パラメータ</p></th>
+     <th><p>説明</p></th>
+     <th><p>デフォルト値</p></th>
+   </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>トークンの位置のカウント方法。フレーズマッチングおよび近接マッチングに影響します。可能な値：</p><ul><li><p><code translate="no">"char"</code>: 位置は Unicode 文字をカウントします。各トークンは、その文字数と同じ数の位置にまたがり、区切りトークンはテキスト内で覆っている位置を占有します。</p></li><li><p><code translate="no">"token"</code>: 位置は出力されたトークンでカウントされます。句読点やスペースなどの区切りトークンを含む各トークンは、正確に1つの位置を占めます。</p></li></ul><p>それ以外の値はスキーマ検証に失敗します。</p></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">skip_none</code></p></td>
+     <td><p>ブール値のフラグ。<code translate="no">true</code> の場合、文字、数字、絵文字のいずれでもないセグメント（空白や単独の句読点など）は、フィルタが実行される前に削除され、出力において位置を占有しません。<a href="/docs/ja/removepunct-filter.md">これはremovepunctフィルタの</a>代替となります。</p></td>
+     <td><p><code translate="no">false</code></p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">keep_types</code></p></td>
+     <td><p>保持するトークンタイプの非空リスト。それ以外のタイプのセグメントは削除されます。可能な値：<code translate="no">"letter"</code> 、<code translate="no">"number"</code> 、<code translate="no">"emoji"</code> 、<code translate="no">"none"</code> 。<code translate="no">skip_none</code> とは異なり、<code translate="no">keep_types</code> によって削除されたトークンは依然としてその位置を占有するため、残ったトークンはフィルタが適用されなかった場合と同じ位置を保持します。空のリスト、または文字列のリストではない値は、スキーマ検証に失敗します。</p></td>
+     <td><p>Unset（すべての型を保持）</p></td>
+   </tr>
+</table>
+<p><code translate="no">position_mode</code> が<code translate="no">&quot;char&quot;</code> （デフォルト）に設定されている場合、トークンの位置は入力内の文字オフセットとなります。<code translate="no">&quot;Привет! Как дела?&quot;</code> の場合、出力されるトークンは<code translate="no">0</code> 、<code translate="no">6</code> 、<code translate="no">7</code> 、<code translate="no">8</code> 、<code translate="no">11</code> 、<code translate="no">12</code> 、および<code translate="no">16</code> の位置を占めます。これらは各トークンの開始文字オフセットです。<code translate="no">position_mode</code> が<code translate="no">&quot;token&quot;</code> に設定されている場合、同じトークンが<code translate="no">0</code> から<code translate="no">6</code> までの連続した位置を占めます。どちらのモードでも出力されるトークンは同じで、位置のみが異なります。</p>
+<p>次の例では、これらのパラメータを組み合わせています。区切り文字を削除し、文字のみを残し、トークン内の位置をカウントしています：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">True</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+  put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>);
+  put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+  put(<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>);
+  put(<span class="hljs-string">&quot;keep_types&quot;</span>, Collections.singletonList(<span class="hljs-string">&quot;letter&quot;</span>));
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+  <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;icu&quot;</span>,
+    <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    <span class="hljs-string">&quot;skip_none&quot;</span>:     <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&quot;keep_types&quot;</span>:    []any{<span class="hljs-string">&quot;letter&quot;</span>},
+  },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-string">&quot;skip_none&quot;</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&quot;keep_types&quot;</span>: [<span class="hljs-string">&quot;letter&quot;</span>]
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;icu&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+        {<span class="hljs-string">&quot;skip_none&quot;</span>, <span class="hljs-literal">true</span>},
+        {<span class="hljs-string">&quot;keep_types&quot;</span>, {<span class="hljs-string">&quot;letter&quot;</span>}}
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-attr">tokenizer</span>: {
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&quot;icu&quot;</span>,
+        <span class="hljs-attr">position_mode</span>: <span class="hljs-string">&quot;token&quot;</span>,
+        <span class="hljs-attr">skip_none</span>: <span class="hljs-literal">true</span>,
+        <span class="hljs-attr">keep_types</span>: [<span class="hljs-string">&quot;letter&quot;</span>],
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;icu&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;,
+    &quot;skip_none&quot;: true,
+    &quot;keep_types&quot;: [&quot;letter&quot;]
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>入力「<code translate="no">&quot;hello, 123 world!&quot;</code> 」に対して、この設定では位置<code translate="no">0</code> で「<code translate="no">hello</code> 」を、位置<code translate="no">2</code> で「<code translate="no">world</code> 」を出力します：<code translate="no">skip_none</code> は位置を占有せずにコンマとスペースを削除しますが、<code translate="no">123</code> は<code translate="no">keep_types</code> によって除外されるものの、依然として位置<code translate="no">1</code> を占有します。</p>
+<p><code translate="no">icu</code> トークナイザーは、最初の文字が Unicode の<code translate="no">Emoji</code> または<code translate="no">Extended_Pictographic</code> プロパティを持つセグメントを、フラグシーケンス、キーキャップ、およびバリエーションセレクタやゼロ幅ジョイナーで結合されたマルチコードポイントシーケンスを含め、<code translate="no">emoji</code> トークンとして分類します。 曖昧な基底（数字の<code translate="no">0</code>-<code translate="no">9</code> 、<code translate="no">#</code> 、<code translate="no">*</code> 、および文字の<code translate="no">©</code> 、<code translate="no">®</code> 、<code translate="no">™</code> 、<code translate="no">〰</code> 、<code translate="no">〽</code> ）は、その後にバリエーションセレクタ（<code translate="no">U+FE0F</code> ）またはキーキャップ（<code translate="no">U+20E3</code> ）が続く場合にのみ、<code translate="no">emoji</code> として扱われます。それ以外の場合は、数字の場合は<code translate="no">number</code> など、通常の単語タイプに基づいて分類されます。文字や数字とは独立して<code translate="no">emoji</code> を保持または削除するには、<code translate="no">keep_types</code> を使用してください。</p>
+<p><code translate="no">icu</code> トークナイザーは、1つ以上のフィルターと組み合わせて使用できます。たとえば、次のコードは、<code translate="no">icu</code> トークナイザーと<a href="/docs/ja/removepunct-filter.md">「punctuation」フィルターを使用する</a>アナライザーを定義しています：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -139,8 +238,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>アナライザの設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
-<h3 id="Analyzer-configuration" class="common-anchor-header">アナライザの設定<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
+    </button></h2><p>アナライザ設定をコレクションスキーマに適用する前に、<code translate="no">run_analyzer</code> メソッドを使用してその動作を確認してください。</p>
+<h3 id="Analyzer-configuration" class="common-anchor-header">アナライザ設定<button data-href="#Analyzer-configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -191,7 +290,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;icu&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<h3 id="Verification-using-runanalyzer" class="common-anchor-header">以下のツールを使用した検証<code translate="no">run_analyzer</code><button data-href="#Verification-using-runanalyzer" class="anchor-icon" translate="no">
+<h3 id="Verification-using-runanalyzer" class="common-anchor-header">以下の方法による検証<code translate="no">run_analyzer</code><button data-href="#Verification-using-runanalyzer" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

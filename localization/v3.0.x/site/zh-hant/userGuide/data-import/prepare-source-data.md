@@ -35,7 +35,7 @@ summary: 本頁說明在開始將資料批量插入您的集合之前，您應�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>目標集合需要將來源資料映射至其資料結構。下圖顯示了符合要求的來源資料如何映射至目標集合的資料結構。</p>
+    </button></h2><p>目標集合需要將來源資料映射至其資料結構。下圖展示如何將符合要求的來源資料映射至目標集合的資料結構。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/map-data-to-schema.png" alt="Map data to schema" class="doc-image" id="map-data-to-schema" /> 
@@ -47,7 +47,7 @@ summary: 本頁說明在開始將資料批量插入您的集合之前，您應�
 <p>設計資料結構時，還有兩點需要考慮：</p>
 <ul>
 <li><p><strong>是否啟用 AutoID</strong></p>
-<p><strong>id</strong>欄位是集合的主要欄位。若要讓主要欄位自動遞增，您可以在資料結構中啟用<strong>AutoID</strong>。在此情況下，您應將來源資料中各列的<strong>id</strong>欄位排除在外。</p></li>
+<p><strong>id</strong>欄位作為集合的主欄位。若要讓主欄位自動遞增，可在資料結構中啟用<strong>AutoID</strong>。在此情況下，您應將來源資料中各列的<strong>id</strong>欄位排除在外。</p></li>
 <li><p><strong>是否啟用動態欄位</strong></p>
 <p>若模式啟用了動態欄位，目標集合亦可儲存未包含在其預定義模式中的欄位。<strong>$meta</strong>欄位是一個預留的 JSON 欄位，用於以鍵值對的形式儲存動態欄位及其值。在上圖中，欄位<strong>dynamic_field_1</strong>和<strong>dynamic_field_2</strong>及其值將以鍵值對的形式儲存於<strong>$meta</strong>欄位中。</p></li>
 </ul>
@@ -228,7 +228,7 @@ schema.verify()
 </thead>
 <tbody>
 <tr><td>JSON、JSONL</td><td>該欄位值為一組物件清單，每個 Struct 元素對應一個物件，並以子欄位名稱作為鍵值：<code translate="no">&quot;chunks&quot;: [{&quot;text&quot;: &quot;...&quot;, &quot;section&quot;: &quot;index&quot;, &quot;emb&quot;: [0.1, 0.2]}, ...]</code> 。</td></tr>
-<tr><td>CSV</td><td>該儲存格包含與 JSON 格式相同的 JSON 文字。針對匯入工作所設定的 `<code translate="no">nullkey</code> `，或 JSON 中的 `<code translate="no">null</code> `，皆標示為 StructArray 的 null 值。</td></tr>
+<tr><td>CSV</td><td>該儲存格包含與 JSON 格式相同的 JSON 文字。針對匯入工作所設定的<code translate="no">nullkey</code> ，或 JSON 中的<code translate="no">null</code> ，皆標示為 StructArray 的 null 值。</td></tr>
 <tr><td>Parquet</td><td>每個 StructArray 欄位對應一欄，資料型別為<code translate="no">list&lt;struct&lt;...&gt;&gt;</code> ，每個子欄位對應一個 struct 子節點。標量子欄位為標量子節點；向量子欄位為其元素型別的清單（例如<code translate="no">list&lt;float32&gt;</code> ）；而陣列子欄位（Milvus 3.0.6 及後續版本）則為<code translate="no">list&lt;T&gt;</code> 子節點。</td></tr>
 <tr><td>NumPy</td><td>不支援。NumPy 檔案會針對每個頂層欄位儲存一個檔案，且無法表示 StructArray 欄位。若集合包含 StructArray 欄位，請使用 JSON、CSV 或 Parquet 檔案。</td></tr>
 </tbody>
@@ -238,11 +238,44 @@ schema.verify()
 <li><p>在每個 Struct 元素內請使用子欄位名稱，而非路徑（例如<code translate="no">chunks[text]</code> ）。名稱格式為<code translate="no">chunks[text]</code> 的扁平欄位或鍵將被拒絕。</p></li>
 <li><p>Struct 元素本身不得為 null，例如<code translate="no">[null, {...}]</code> 。只有當 StructArray 欄位為可為 null 時，整個 StructArray 值才可為 null。在 Milvus 3.0.6 之前，每個 Struct 元素都必須提供所有子欄位。</p></li>
 <li><p>非集合子欄位的鍵或 Parquet 子元素（包括已刪除的子欄位）將被忽略。</p></li>
-<li><p>自 Milvus 3.0.6 起，若某個元素可為 null 的子欄位缺少鍵值，或其<code translate="no">null</code> 值為 null，則會將其匯入為該 Struct 元素的 null 值；因此，在該子欄位新增之前所寫入的檔案，匯入時將省略該子欄位。 若在其他位置出現 `<code translate="no">null</code> `，則會導致匯入失敗。對於陣列子欄位，若子欄位允許，則 `<code translate="no">null</code> ` 為空的內層陣列，而內層陣列中的 `<code translate="no">null</code> ` 則為空的內層值。</p></li>
-<li><p>自 Milvus 3.0.6 起，對於具有元素可為空子欄位或標量陣列子欄位的集合，系統將拒絕二進位日誌匯入（例如備份還原）以及快照來源匯入。</p></li>
+<li><p>自 Milvus 3.0.6 起，若某個元素可為 null 的子欄位缺少鍵值，或其<code translate="no">null</code> 值為 null，則會將其導入為該 Struct 元素的 null 值；因此，在該子欄位新增之前所寫入的檔案，在導入時將省略該子欄位。 若在其他位置出現 `<code translate="no">null</code> `，匯入將失敗。對於陣列子欄位，若子欄位允許，則 `<code translate="no">null</code> ` 為空的內層陣列，而內層陣列中的 `<code translate="no">null</code> ` 則為空的內層值。</p></li>
+<li><p>自 Milvus 3.0.8 起，二進位日誌匯入（從備份還原）已支援包含元素可為空子欄位、標量陣列子欄位，以及新增或刪除子欄位的集合。請參閱<a href="#Backup-restore-sources">「備份還原來源</a>」。</p></li>
 </ul>
-<p>pymilvus<a href="#Set-up-BulkWriter">BulkWriter</a>在所有受支援的格式中皆支援上述 StructArray 結構，包括元素可為空的子欄位及可為空的 StructArray 值。請在寫入器的 `<code translate="no">add_row()</code> ` 呼叫中使用相同的列結構。</p>
-<p>有關模式端的限制，請參閱<a href="/docs/zh-hant/structarray-limits.md#Import-and-storage-limits">StructArray 限制</a>。</p>
+<p>pymilvus<a href="#Set-up-BulkWriter">BulkWriter</a>在所有受支援的格式中均支援上述 StructArray 結構，包括元素可為空的子欄位以及可為空的 StructArray 值。請在寫入器的 `<code translate="no">add_row()</code> ` 呼叫中使用相同的列結構。</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">備份還原來源<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>二進位日誌匯入（Binlog import）是從儲存的區段中複製資料，而非讀取列檔案，因此其規則與上述檔案格式不同。自 Milvus 3.0.8 起，二進位日誌匯入接受具有元素可為空子欄位、標量陣列子欄位，以及新增或刪除子欄位的集合。</p>
+<table>
+<thead>
+<tr><th>來源</th><th>可為空元素與標量陣列子欄位</th><th>新增或刪除的子欄位</th><th>來源資料中的刪除操作</th></tr>
+</thead>
+<tbody>
+<tr><td>Storage V1 分段的二進位日誌還原</td><td>自 3.0.8 起支援。V1 分段無法儲存這些子欄位，但可將舊版 V1 備份還原至包含這些子欄位的目標集合中。</td><td>自 3.0.8 起支援，但須符合以下條件</td><td>備份中儲存的刪除記錄會被重播；但最近的刪除記錄（尚未合併至備份資料檔中）則不會被重播，因此部分已刪除的實體可能會重新出現</td></tr>
+<tr><td>Storage V2 分段的二進位日誌還原</td><td>自 3.0.8 起支援</td><td>自 3.0.8 起支援，但須符合以下條件</td><td>與備份一同儲存的刪除記錄會被重播；但最近的刪除操作（尚未合併至備份資料檔中）則不會，因此某些已刪除的實體可能會再次出現</td></tr>
+</tbody>
+</table>
+<p>還原此類集合時，須符合以下條件：</p>
+<ul>
+<li><p><strong>請使用來源的欄位 ID 重新建立目標。</strong>兩個來源皆透過與資料一同儲存的實體欄位 ID 來識別欄位，絕不使用欄位名稱。備份工具在重新建立集合時會保留原始欄位 ID；否則，請在相同的初始架構上重播相同的架構變更序列。</p></li>
+<li><p><strong>請先了解讀取前的檢查機制。</strong>二進位日誌還原不會<strong>將</strong>模式與目標進行比對：對於 Storage V1 備份，缺失欄位檢查會在前期執行；而對於 Storage V2 區段，前期檢查僅涵蓋向量欄位，若缺失必填的標量欄位，則會觸發讀取失敗。</p></li>
+<li><p><strong>預期新增子欄位會被填入 null 值。</strong>在子欄位新增之前寫入的區段不會儲存該欄位。當缺失的子欄位為元素可為 null 時，匯入過程會根據已儲存的同級子欄位的元素數量，重新建構每個 Struct 元素，並填入相應數量的 null 值——對於嵌套陣列子欄位，則會填入相應數量的 null 內層陣列。 若某個可為空的 StructArray 欄位，其所有子欄位在區段中皆不存在，則還原時將填入 null 值。</p></li>
+<li><p><strong>請注意何時會導致匯入被拒絕。</strong>當必填欄位缺乏來源資料時，匯入即會失敗：目標欄位若不可為 null、無預設值且非動態欄位（包含函式輸出欄位，因為還原過程中函式不會重新執行）； 當向量欄位既不可為空，其元素亦不可為空時；或當 StructArray 欄位的儲存資料缺少某個不可為空的子欄位時。若 StructArray 欄位的所有子欄位均未被儲存，且該欄位不可為空，則該欄位將被拒絕。</p></li>
+<li><p><strong>請考量刪除操作。</strong>備份還原會重播備份中包含的刪除記錄，但不會重播尚未合併至備份資料檔中的最新刪除操作，因此來源端已刪除的資料列在還原後可能會重新出現。若要縮短此時間差，請在執行備份前對來源資料進行壓縮。</p></li>
+</ul>
+<p>有關架構層面的限制，請參閱《<a href="/docs/zh-hant/structarray-limits.md#Import-and-storage-limits">StructArray 限制</a>》。</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">設定 BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -258,7 +291,7 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriter</strong>是一款專為將原始資料集轉換為適合透過 RESTful 匯入 API 匯入的格式而設計的工具。它提供兩種類型的寫入器：</p>
+    </button></h2><p><strong>BulkWriter</strong>是一款專為將原始資料集轉換為適合透過 RESTful 匯入 API 匯入的格式而設計的工具。它提供兩種寫入器類型：</p>
 <ul>
 <li><strong>LocalBulkWriter</strong>：讀取指定的資料集，並將其轉換為易於使用的格式。</li>
 <li><strong>RemoteBulkWriter</strong>：執行與 LocalBulkWriter 相同的任務，但會額外將轉換後的資料檔案傳輸至指定的遠端物件儲存桶。</li>
@@ -677,7 +710,7 @@ remoteBulkWriter.getBatchFiles();
     e.printStackTrace();
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>BulkWriter</strong>會產生一個 UUID，並利用該 UUID 在指定的輸出目錄中建立子資料夾，將所有產生的檔案放置於該子資料夾內。<a href="https://assets.zilliz.com/bulk_writer.zip">點擊此處</a>下載已準備好的範例資料。</p>
+<p><strong>BulkWriter</strong>會產生一個 UUID，並利用該 UUID 在指定的輸出目錄中建立子資料夾，將所有生成的檔案放置於該子資料夾內。<a href="https://assets.zilliz.com/bulk_writer.zip">點擊此處</a>下載已準備好的範例資料。</p>
 <p>可能的資料夾結構如下：</p>
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder

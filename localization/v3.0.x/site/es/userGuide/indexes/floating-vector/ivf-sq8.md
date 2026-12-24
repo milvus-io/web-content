@@ -65,7 +65,7 @@ summary: >-
 <li><p><strong>Agrupación en clústeres:</strong> Tu conjunto de datos de vectores se divide en un número determinado de clústeres, utilizando un algoritmo de agrupación como el de k-medias. Cada clúster tiene un centroide (un vector representativo del clúster).</p></li>
 <li><p><strong>Asignación:</strong> cada vector se asigna al clúster cuyo centroide sea el más cercano a él.</p></li>
 <li><p><strong>Índice invertido:</strong> Se crea un índice que asocia cada centroide de clúster a la lista de vectores asignados a ese clúster.</p></li>
-<li><p><strong>Búsqueda:</strong> cuando se buscan los vecinos más cercanos, el algoritmo de búsqueda compara el vector de consulta con los centroides de los clústeres y selecciona el clúster o clústeres más prometedores. A continuación, la búsqueda se limita a los vectores que se encuentran dentro de esos clústeres seleccionados.</p></li>
+<li><p><strong>Búsqueda:</strong> cuando se buscan los vecinos más cercanos, el algoritmo de búsqueda compara el vector de consulta con los centroides de los clústeres y selecciona el clúster o clústeres más prometedores. A continuación, la búsqueda se limita a los vectores dentro de esos clústeres seleccionados.</p></li>
 </ol>
 <p>Para obtener más información sobre sus detalles técnicos, consulta <a href="/docs/es/ivf-flat.md">IVF_FLAT</a>.</p>
 <h3 id="SQ8" class="common-anchor-header">SQ8<button data-href="#SQ8" class="anchor-icon" translate="no">
@@ -83,14 +83,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La cuantificación escalar (SQ) es una técnica utilizada para reducir el tamaño de vectores de alta dimensión sustituyendo sus valores por representaciones más pequeñas y compactas. La variante <strong>SQ8</strong> utiliza números enteros de 8 bits en lugar de los habituales números de coma flotante de 32 bits para almacenar cada valor dimensional de un vector. Esto reduce considerablemente la cantidad de memoria necesaria para almacenar los datos.</p>
+    </button></h3><p>La cuantificación escalar (SQ) es una técnica utilizada para reducir el tamaño de vectores de alta dimensión sustituyendo sus valores por representaciones más pequeñas y compactas. La variante <strong>SQ8</strong> utiliza enteros de 8 bits en lugar de los habituales números de coma flotante de 32 bits para almacenar cada valor dimensional de un vector. Esto reduce considerablemente la cantidad de memoria necesaria para almacenar los datos.</p>
+<p>Milvus aplica la variante de 8 bits de forma predeterminada. Si la memoria es extremadamente limitada, el parámetro de creación de índices « <code translate="no">sq_type</code> » también permite cambiar a las variantes más ligeras « <code translate="no">SQ6</code> » o « <code translate="no">SQ4</code> », con cierta pérdida de precisión. Para obtener más detalles, consulta <a href="/docs/es/ivf-sq8.md#Index-building-params">«Parámetros de creación de índices</a>».</p>
 <p>Así es como funciona SQ8:</p>
 <ol>
-<li><p><strong>Identificación del rango:</strong> en primer lugar, se identifican los valores mínimo y máximo del vector. Este rango define los límites de la cuantización.</p></li>
-<li><p><strong>Normalización:</strong> Se normalizan los valores del vector a un rango comprendido entre 0 y 1 utilizando la fórmula:</p>
+<li><p><strong>Identificación del rango:</strong> en primer lugar, se identifican los valores mínimo y máximo del vector. Este rango define los límites de la cuantificación.</p></li>
+<li><p><strong>Normalización:</strong> Normaliza los valores del vector a un rango comprendido entre 0 y 1 utilizando la fórmula:</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>normalized_value</mtext><mo>=</mo><mfrac><mrow><mtext>value</mtext><mo>−</mo><mtext>min</mtext></mrow><mrow><mtext>max</mtext><mo>−</mo><mtext>min</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{normalized\_value} = \frac{\text{value} - \text{min}}{\text{max} - \text{min}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">normalized_value</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">max</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">value</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>Esto garantiza que todos los valores se asignen proporcionalmente dentro de un rango estandarizado, preparándolos para la compresión.</p></li>
-<li><p><strong>Compresión a 8 bits:</strong> Se multiplica el valor normalizado por 255 (el valor máximo de un entero de 8 bits) y se redondea el resultado al entero más cercano. De este modo, cada valor se comprime eficazmente en una representación de 8 bits.</p></li>
+<li><p><strong>Compresión a 8 bits:</strong> Multiplica el valor normalizado por 255 (el valor máximo para un entero de 8 bits) y redondea el resultado al entero más cercano. Esto comprime eficazmente cada valor a una representación de 8 bits.</p></li>
 </ol>
 <p>Supongamos que tienes un valor de dimensión de 1,2, con un valor mínimo de -1,7 y un valor máximo de 2,3. La siguiente figura muestra cómo se aplica SQ8 para convertir un valor float32 en un entero int8.</p>
 <p><span class="img-wrapper">
@@ -159,7 +160,7 @@ index_params.add_index(
 <ul>
 <li><code translate="no">nlist</code>: Número de clústeres que se crearán mediante el algoritmo k-means durante la creación del índice.</li>
 </ul>
-<p>Para obtener más información sobre los parámetros de creación disponibles para el índice <code translate="no">IVF_SQ8</code>, consulta <a href="/docs/es/ivf-sq8.md#Index-building-params">«Parámetros de creación</a> de <a href="/docs/es/ivf-sq8.md#Index-building-params">índices</a>».</p></li>
+<p>Para obtener más información sobre los parámetros de creación disponibles para el índice « <code translate="no">IVF_SQ8</code> », consulta <a href="/docs/es/ivf-sq8.md#Index-building-params">«Parámetros de creación</a> de <a href="/docs/es/ivf-sq8.md#Index-building-params">índices</a>».</p></li>
 </ul>
 <p>Una vez configurados los parámetros del índice, puede crear el índice utilizando directamente el método ` <code translate="no">create_index()</code> ` o pasando los parámetros del índice en el método ` <code translate="no">create_collection</code> `. Para obtener más información, consulte <a href="/docs/es/create-collection.md">«Crear colección</a>».</p>
 <h2 id="Search-on-index" class="common-anchor-header">Búsqueda en el índice<button data-href="#Search-on-index" class="anchor-icon" translate="no">
@@ -247,10 +248,38 @@ res = MilvusClient.search(
      <td><p><strong>Tipo</strong>: Entero
  <strong>Rango</strong>: [1, 65536]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">128</code></p></td>
-     <td><p>Los valores más altos de « <code translate="no">nlist</code> » mejoran la recuperación al crear clústeres más refinados, pero aumentan el tiempo de creación del índice. Optimiza el valor en función del tamaño del conjunto de datos y de los recursos disponibles.
+     <td><p>Los valores más altos de « <code translate="no">nlist</code> » mejoran la recuperación al crear clústeres más precisos, pero aumentan el tiempo de creación del índice. Optimiza el valor en función del tamaño del conjunto de datos y de los recursos disponibles.
 En la mayoría de los casos, te recomendamos que establezcas un valor dentro de este rango: [32, 4096].</p></td>
    </tr>
+   <tr>
+     <td rowspan="3"><p>SQ</p></td>
+     <td><p><code translate="no">sq_type</code></p></td>
+     <td><p>La variante de cuantificación escalar utilizada para comprimir vectores. « <code translate="no">SQ8</code> » almacena cada valor de dimensión como un entero de 8 bits; « <code translate="no">SQ6</code> » y « <code translate="no">SQ4</code> » almacenan códigos de 6 y 4 bits, respectivamente, para reducir el consumo de memoria a costa de la precisión.</p></td>
+     <td><p><strong>Tipo</strong>: Cadena
+ <strong>Rango</strong>: [<code translate="no">SQ4</code>, <code translate="no">SQ6</code>, <code translate="no">SQ8</code>]</p>
+<p><strong>Valor por defecto</strong>: <code translate="no">SQ8</code></p></td>
+     <td><p>El valor predeterminado <code translate="no">SQ8</code> ofrece un equilibrio entre el uso de memoria y la precisión.
+ Elija <code translate="no">SQ6</code> o <code translate="no">SQ4</code> solo cuando la presión sobre la memoria sea grave y sea aceptable una pequeña pérdida de precisión.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>Un indicador booleano que controla si se aplica un paso de refinamiento durante la búsqueda. El refinamiento consiste en volver a clasificar los resultados iniciales calculando las distancias exactas entre el vector de consulta y los candidatos.</p></td>
+     <td><p><strong>Tipo</strong>: Booleano
+ <strong>Rango</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>Valor por defecto</strong>: <code translate="no">false</code></p></td>
+     <td><p>Establezca el valor en <code translate="no">true</code> si es esencial una alta precisión y puede tolerar tiempos de búsqueda ligeramente más lentos. Utilice <code translate="no">false</code> si la velocidad es una prioridad y se acepta una pequeña merma en la precisión.</p>
+<p>Cuando <code translate="no">refine</code> se establece en <code translate="no">true</code>, también debe establecerse <code translate="no">refine_type</code>; de lo contrario, no se realiza ningún refinamiento.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_type</code></p></td>
+     <td><p>Determina la precisión de los datos utilizados durante el proceso de refinamiento. Esta precisión debe ser mayor que la de los vectores comprimidos (tal y como se establece mediante el parámetro <code translate="no">sq_type</code> ). Es obligatorio cuando <code translate="no">refine</code> se establece en <code translate="no">true</code>.</p></td>
+     <td><p><strong>Tipo</strong>: Cadena
+ <strong>Rango</strong>: [<code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code>, <code translate="no">FLAT</code>]</p>
+<p><strong>Valor por defecto</strong>: Ninguno</p></td>
+     <td><p>Utiliza <code translate="no">FP32</code> o <code translate="no">FLAT</code> para obtener la máxima precisión a costa de un mayor consumo de memoria, o <code translate="no">SQ6</code>/<code translate="no">SQ8</code> para una mejor compresión. <code translate="no">BF16</code> y <code translate="no">FP16</code> ofrecen una alternativa equilibrada.</p></td>
+   </tr>
 </table>
+<p>Por defecto, IVF_SQ8 entrena el agrupamiento k-means que crea las particiones « <code translate="no">nlist</code> » utilizando <strong>SuperKMeans</strong>, una implementación optimizada de k-means (<code translate="no">use_super_kmeans</code>; el valor por defecto es <code translate="no">true</code>). Cuando la dimensión del vector es inferior a 32, la creación del índice recurre automáticamente al agrupamiento k-means estándar. Para desactivar SuperKMeans, configura <code translate="no">use_super_kmeans</code> en <code translate="no">false</code> en el archivo de configuración de creación de índices <code translate="no">params</code>.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">Parámetros de búsqueda específicos del índice<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -283,7 +312,16 @@ En la mayoría de los casos, te recomendamos que establezcas un valor dentro de 
  <strong>Rango</strong>: [1, <em>nlist</em>]</p>
 <p><strong>Valor por defecto</strong>: <code translate="no">8</code></p></td>
      <td><p>Los valores más altos permiten buscar en más clústeres, lo que mejora la recuperación al ampliar el alcance de la búsqueda, pero a costa de una mayor latencia de la consulta.
-Establece <code translate="no">nprobe</code> de forma proporcional a <code translate="no">nlist</code> para equilibrar la velocidad y la precisión.</p>
+Establece <code translate="no">nprobe</code> proporcionalmente a <code translate="no">nlist</code> para equilibrar velocidad y precisión.</p>
 <p>En la mayoría de los casos, recomendamos establecer un valor dentro de este rango: [1, nlist].</p></td>
+   </tr>
+   <tr>
+     <td><p>SQ</p></td>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>El factor de ampliación que controla cuántos candidatos adicionales se examinan durante la fase de refinamiento (reclasificación), en relación con los K primeros resultados solicitados. Solo se aplica cuando el índice se crea con <code translate="no">refine</code> establecido en <code translate="no">true</code>.</p></td>
+     <td><p><strong>Tipo</strong>: Float
+ <strong>Rango</strong>: [1, <em>float_max</em>)</p>
+<p><strong>Valor por defecto</strong>: <code translate="no">1</code></p></td>
+     <td><p>Unos valores más altos de « <code translate="no">refine_k</code> » pueden mejorar la recuperación y la precisión, pero también aumentarán el tiempo de búsqueda y el consumo de recursos. Un valor de 1 significa que el proceso de refinamiento solo tiene en cuenta los primeros K resultados iniciales.</p></td>
    </tr>
 </table>

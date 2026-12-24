@@ -266,6 +266,40 @@ client.list_users()
     <span class="hljs-attr">adminAuthEnabled:</span> <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>With this setting, health probes and metrics scrapes remain open. Requests that carry neither an <code translate="no">Origin</code> header nor Fetch Metadata headers must include the <code translate="no">X-Milvus-Admin-Request: true</code> header. Update the clients that call these endpoints, such as graceful shutdown and profiling scripts, before you turn the setting on. The metrics port still uses plain HTTP, so expose it only on a trusted network or behind a TLS proxy. This setting cannot be changed through <code translate="no">/management/config/alter</code>.</p>
+<h2 id="Cluster-diagnostics-authorization" class="common-anchor-header">Cluster diagnostics authorization<button data-href="#Cluster-diagnostics-authorization" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Some endpoints on the metrics port, the <code translate="no">GetMetrics</code> gRPC operation, and a RESTful quota endpoint report data about the whole cluster: node addresses and hardware, segments, tasks, and the size and row count of every collection in every database.</p>
+<table>
+<thead>
+<tr><th>Endpoint or operation</th><th>What it returns</th></tr>
+</thead>
+<tbody>
+<tr><td><code translate="no">GetMetrics</code> (gRPC), including the <code translate="no">system_info</code> metric</td><td>Cluster and node information reported through the metrics framework</td></tr>
+<tr><td><code translate="no">POST /v2/vectordb/quotacenter/describe</code> (RESTful; the server backs it with an internal <code translate="no">GetQuotaMetrics</code> RPC)</td><td>Cluster quota and rate-limiting metrics</td></tr>
+<tr><td>Web console diagnostics routes on the metrics port, under <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>QueryCoord, QueryNode, DataCoord, and DataNode distributions, targets, replicas, resource groups, segments, tasks, and indexes</td></tr>
+</tbody>
+</table>
+<p>When <code translate="no">common.security.authorizationEnabled</code> is <code translate="no">true</code>, all of the above require cluster-admin privileges. A caller passes with any of the following:</p>
+<ul>
+<li>The <code translate="no">root</code> user.</li>
+<li>Membership in the built-in <code translate="no">ClusterAdmin</code> privilege group, which carries the <code translate="no">ManageOwnership</code> privilege.</li>
+<li>Any role granted <code translate="no">ManageOwnership</code> globally.</li>
+</ul>
+<p>This check runs even when <code translate="no">adminAuthEnabled</code> is <code translate="no">false</code>. With the management gate off, the metrics port authenticates any configured user: a request that carries no valid user credentials is refused with HTTP 401 at the port’s authentication layer, and a request that authenticates but does not hold the cluster-admin grant is refused with HTTP 403 by this check. With <code translate="no">adminAuthEnabled</code> on, only <code translate="no">root</code> passes the management gate in the first place, and such requests then pass this check. When authorization is disabled, nothing changes.</p>
+<p>The web console diagnostics are separate from Prometheus scraping: health probes and metrics scrapes of the metrics port remain open regardless of this setting.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitations<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

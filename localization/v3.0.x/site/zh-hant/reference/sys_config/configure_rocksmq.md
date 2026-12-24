@@ -2,9 +2,9 @@
 id: configure_rocksmq.md
 related_key: configure
 group: system_configuration.md
-summary: 學習如何為 Milvus 配置 rocksmq。
+summary: 瞭解如何為 Milvus 設定 RocksMQ。
 ---
-<h1 id="rocksmq-related-Configurations" class="common-anchor-header">rocksmq相關設定<button data-href="#rocksmq-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="rocksmq-related-Configurations" class="common-anchor-header">與 RocksMQ 相關的設定<button data-href="#rocksmq-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,14 +19,14 @@ summary: 學習如何為 Milvus 配置 rocksmq。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>如果要啟用 kafka，需要註解 pulsar 配置</p>
+    </button></h1><p>若要啟用 Kafka，需將 Pulsar 的設定註解掉</p>
 <p>kafka：</p>
 <p>brokerList: localhost:9092</p>
-<p>saslUsername：</p>
-<p>saslPassword：</p>
-<p>saslMechanisms：</p>
-<p>securityProtocol：</p>
-<p>ssl：</p>
+<p>saslUsername:</p>
+<p>saslPassword:</p>
+<p>saslMechanisms:</p>
+<p>安全性協定:</p>
+<p>ssl:</p>
 <pre><code translate="no">enabled: false # whether to enable ssl mode
 
 tlsCert:  # path to client's public key (PEM) used for authentication
@@ -37,7 +37,15 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
-<p>readTimeout：10</p>
+<p>發送方：</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
+<p>讀取超時：10</p>
+<p>佇列最大大小 (kbytes)：100000</p>
 <h2 id="rocksmqpath" class="common-anchor-header"><code translate="no">rocksmq.path</code><button data-href="#rocksmqpath" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -63,10 +71,10 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   <tbody>
     <tr>
       <td>
-        <li>Milvus 在 RocksMQ 中儲存資料的 key 的前綴。</li>      
-        <li>注意：在使用 Milvus 一段時間後更改此參數會影響您對舊資料的存取。</li>      
-        <li>建議在第一次啟動 Milvus 之前更改這個參數。</li>      
-        <li>如果 etcd 服務已經存在，為 Milvus 設定一個容易識別的 root key 前綴。</li>      </td>
+        <li>Milvus 在 RocksMQ 中儲存資料時，鍵的前綴。</li>      
+        <li>注意：在使用 Milvus 一段時間後變更此參數，將影響您對舊資料的存取。</li>      
+        <li>建議在首次啟動 Milvus 之前變更此參數。</li>      
+        <li>若 etcd 服務已存在，請為 Milvus 設定一個易於辨識的根金鑰前綴。</li>      </td>
       <td>/var/lib/milvus/rdb_data</td>
     </tr>
   </tbody>
@@ -95,7 +103,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        rocksdb 快取記憶體比率      </td>
+      <td>        rocksdb 快取記憶體比例      </td>
       <td>0.06</td>
     </tr>
   </tbody>
@@ -124,7 +132,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        RocksMQ 每頁中訊息的最大大小。RocksMQ 中的訊息會根據這個參數進行批次檢查和清除（當過期時）。單位：Byte.      </td>
+      <td>        RocksMQ 中每頁訊息的最大大小。RocksMQ 中的訊息會根據此參數以批次方式進行檢查及清除（過期時）。單位：位元組。      </td>
       <td>67108864</td>
     </tr>
   </tbody>
@@ -153,7 +161,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        RocksMQ 中已接收訊息的最長保留時間。在 RocksMQ 中，acked 訊息會保留指定的時間，然後被清除。單位：分鐘。      </td>
+      <td>        RocksMQ 中已確認訊息的最大保留時間。RocksMQ 中的已確認訊息會保留指定時間後再被清除。單位：分鐘。      </td>
       <td>4320</td>
     </tr>
   </tbody>
@@ -182,7 +190,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        RocksMQ 中每個主題中已接收訊息的最大保留大小。如果每個主題的已接收訊息的大小超過此參數，則會被清除。單位：MB.      </td>
+      <td>        RocksMQ 中每個主題已確認訊息的最大保留大小。若每個主題中已確認訊息的大小超過此參數，則會被清除。單位：MB。      </td>
       <td>8192</td>
     </tr>
   </tbody>
@@ -211,7 +219,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        觸發 rocksdb compaction 以移除刪除資料的時間間隔。單位：秒   </td>
+      <td>        觸發 rocksdb 壓縮以移除已刪除資料的時間間隔。單位：秒      </td>
       <td>86400</td>
     </tr>
   </tbody>
@@ -240,7 +248,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
   </thead>
   <tbody>
     <tr>
-      <td>        compaction 壓縮類型，僅支援使用 0、7。0 表示不壓縮，7 表示使用 zstd。類型的長度代表 rocksdb 層級的數目。      </td>
+      <td>        壓縮類型，僅支援 0 或 7。0 表示不壓縮，7 則使用 zstd。類型長度代表 rocksdb 的層級數。      </td>
       <td>0,0,7,7,7</td>
     </tr>
   </tbody>

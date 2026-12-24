@@ -41,7 +41,7 @@ title: Kubernetes에서 Milvus를 실행하기 위한 요구 사항
 <tr><th>구성 요소</th><th>요구 사항</th><th>권장 사항</th><th>참고</th></tr>
 </thead>
 <tbody>
-<tr><td>CPU</td><td><ul><li>인텔 2세대 코어 CPU 이상</li><li>Apple Silicon</li></ul></td><td><ul><li>단독 시스템: 4코어 이상</li><li>클러스터: 8코어 이상</li></ul></td><td></td></tr>
+<tr><td>CPU</td><td><ul><li>인텔 2세대 코어 CPU 이상</li><li>Apple Silicon</li></ul></td><td><ul><li>단독: 4코어 이상</li><li>클러스터: 8코어 이상</li></ul></td><td></td></tr>
 <tr><td>CPU 명령어 세트</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>Milvus 내에서 벡터 유사도 검색 및 인덱스 생성을 수행하려면 CPU가 단일 명령어 다중 데이터(SIMD) 확장 세트를 지원해야 합니다. CPU가 나열된 SIMD 확장 중 적어도 하나를 지원하는지 확인하십시오. 자세한 내용은 <a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">AVX를 지원하는 CPU를</a> 참조하십시오.</td></tr>
 <tr><td>RAM</td><td><ul><li>단독 시스템: 8G</li><li>클러스터: 32G</li></ul></td><td><ul><li>단독 시스템: 16G</li><li>클러스터: 128G</li></ul></td><td>RAM 용량은 데이터 양에 따라 달라집니다.</td></tr>
 <tr><td>하드 드라이브</td><td>SATA 3.0 SSD 또는 클라우드 스토리지</td><td>NVMe SSD 이상</td><td>하드 드라이브의 용량은 데이터 양에 따라 다릅니다.</td></tr>
@@ -80,8 +80,8 @@ title: Kubernetes에서 Milvus를 실행하기 위한 요구 사항
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td><a href="#Additional-disk-requirements">추가 디스크 요구 사항을</a> 참조하십시오.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>임베디드 모드에서 Milvus와 번들로 제공됩니다. 서비스 모드에서 Milvus v3.0.7과 함께 서버 이미지 <code translate="no">v0.1.50</code> 를 사용하십시오.</td><td>기본 메시지 큐입니다. 전용 Woodpecker 서비스를 사용하려면 <code translate="no">woodpecker.image.tag</code> 을 <a href="/docs/ko/woodpecker.md#Milvus-and-Woodpecker-versions">해당 Milvus 릴리스에 권장되는 이미지로</a> 설정하십시오.</td></tr>
-<tr><td>Pulsar</td><td>2.8.2</td><td>선택 사항 — 메시지 큐를 Pulsar로 전환하는 경우에만 해당되며, 기본적으로 설치되지 않습니다.</td></tr>
+<tr><td>Woodpecker</td><td>임베디드 모드에서 Milvus와 번들로 제공됩니다. 서비스 모드에서 Milvus v3.0.8과 함께 <code translate="no">v0.1.50</code> 서버 이미지를 사용하십시오.</td><td>기본 메시지 큐입니다. 전용 Woodpecker 서비스를 사용하려면 <code translate="no">woodpecker.image.tag</code> 을 <a href="/docs/ko/woodpecker.md#Milvus-and-Woodpecker-versions">해당 Milvus 릴리스에 권장되는 이미지로</a> 설정하십시오.</td></tr>
+<tr><td>Pulsar</td><td>2.8.2</td><td>선택 사항 — 메시지 큐를 Pulsar로 전환하는 경우에만 해당하며, 기본적으로 설치되지 않습니다.</td></tr>
 </tbody>
 </table>
 <h3 id="Additional-disk-requirements" class="common-anchor-header">추가 디스크 요구 사항<button data-href="#Additional-disk-requirements" class="anchor-icon" translate="no">

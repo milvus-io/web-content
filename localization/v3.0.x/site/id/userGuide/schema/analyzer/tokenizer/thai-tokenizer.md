@@ -82,8 +82,81 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Tokenizer <code translate="no">thai</code> tidak memiliki parameter yang dapat dikonfigurasi.</p>
-<p>Tokenizer ini dapat bekerja dengan satu atau lebih filter. Misalnya, konfigurasi berikut menggunakan tokenizer <code translate="no">thai</code> dengan <a href="/docs/id/lowercase-filter.md"><code translate="no">lowercase</code></a> dan <a href="/docs/id/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> filters:</p>
+<p>Mulai dari Milvus 3.0.8, tokenizer <code translate="no">thai</code> menerima parameter opsional <code translate="no">position_mode</code> melalui bentuk objek <code translate="no">tokenizer</code>. Nilai yang mungkin:</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (default): Posisi token menghitung karakter Unicode, termasuk spasi kosong dan tanda baca yang dilewati oleh tokenizer dari hasilnya. Oleh karena itu, pencocokan frasa dan kedekatan berperilaku seolah-olah karakter yang dilewati menempati posisinya dalam teks.</li>
+<li><code translate="no">&quot;token&quot;</code>: Posisi token hanya menghitung token kata yang dihasilkan. Spasi kosong dan tanda baca yang dilewati tidak menghasilkan token maupun menempati posisi.</li>
+</ul>
+<p>Nilai lain apa pun akan gagal dalam validasi skema.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Tokenizer dapat bekerja dengan satu atau lebih filter. Misalnya, konfigurasi berikut menggunakan tokenizer <code translate="no">thai</code> dengan <a href="/docs/id/lowercase-filter.md"><code translate="no">lowercase</code></a> dan <a href="/docs/id/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> :</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -138,16 +211,16 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Pipa kustom ini tidak setara dengan penganalisis bawaan ` <code translate="no">thai</code> ` karena tidak menyertakan kamus kata-kata penghalang (stop-word) bawaan ` <code translate="no">_thai_</code> `. Untuk pipa yang telah ditentukan sebelumnya secara lengkap, gunakan ` <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>`.</p>
+<p>Pipa kerja khusus ini tidak sama dengan penganalisis bawaan <code translate="no">thai</code> karena tidak menyertakan kamus kata-kata penghambat bawaan <code translate="no">_thai_</code>. Untuk pipa kerja yang telah ditentukan sebelumnya secara lengkap, gunakan <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
 <p>Tokenizer menerapkan perilaku berikut:</p>
 <ul>
 <li><strong>Segmentasi bahasa Thailand</strong>: Menyegmentasikan teks bahasa Thailand menjadi token kata tanpa bergantung pada spasi.</li>
 <li><strong>Penyaringan spasi kosong dan tanda baca</strong>: Menyaring segmen yang hanya berisi spasi kosong dan tanda baca. Hal ini berbeda dari <a href="/docs/id/icu-tokenizer.md"><code translate="no">icu</code></a> tokenizer, yang dapat mempertahankan tanda baca dan spasi sebagai token.</li>
 <li><strong>Teks campuran aksara</strong>: Menghasilkan token kata Latin dalam teks campuran bahasa Thailand/Inggris.</li>
 <li><strong>Hanya tokenizer</strong>: Tidak mengubah huruf besar menjadi huruf kecil, menormalkan angka Unicode, atau menghapus kata-kata pengisi. Tambahkan filter atau gunakan <a href="/docs/id/thai-analyzer.md"><code translate="no">thai</code></a> untuk langkah-langkah tersebut.</li>
-<li><strong>Semantik posisi</strong>: Menggunakan posisi token berbasis karakter yang mencakup spasi kosong dan tanda baca yang dilewati, yang menjaga perilaku pencocokan frasa dan kedekatan tetap konsisten dengan tokenizer non-Latin lainnya.</li>
+<li><strong>Semantik posisi</strong>: Menggunakan posisi token berbasis karakter yang secara default mencakup spasi kosong dan tanda baca yang dilewati, yang menjaga perilaku pencocokan frasa dan kedekatan tetap konsisten dengan tokenizer non-Latin lainnya. Atur ` <code translate="no">position_mode</code> ` menjadi ` <code translate="no">&quot;token&quot;</code> ` untuk menghitung token kata sebagai gantinya; lihat <a href="#Configuration">Konfigurasi</a>.</li>
 </ul>
-<p>Setelah mendefinisik <code translate="no">analyzer_params</code>, Anda dapat menerapkan penganalisis ke bidang <code translate="no">VARCHAR</code> saat mendefinisikan skema koleksi. Untuk detailnya, lihat <a href="/docs/id/analyzer-overview.md#Example-use">Contoh penggunaan</a>.</p>
+<p>Setelah mendefinisikan ` <code translate="no">analyzer_params</code>`, Anda dapat menerapkan penganalisis ke bidang ` <code translate="no">VARCHAR</code> ` saat mendefinisikan skema koleksi. Untuk detailnya, lihat <a href="/docs/id/analyzer-overview.md#Example-use">Contoh penggunaan</a>.</p>
 <h2 id="Examples" class="common-anchor-header">Contoh<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -18,8 +18,8 @@ summary: 使用「拆分複合詞」篩選器，透過內嵌字典或已登錄�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>「<code translate="no">decompounder</code> 」篩選器會根據指定的字典，將複合詞拆分為個別組成部分，使搜尋複合詞的各部分更加容易。此篩選器對於經常使用複合詞的語言（例如德語）特別有用。</p>
-<p>組成部分字典可透過 `<code translate="no">word_list</code> ` 參數直接提供，或透過 `<code translate="no">word_list_file</code> ` 參數從<a href="/docs/zh-hant/manage-file-resources.md">已註冊的檔案資源中</a>載入。</p>
+    </button></h1><p><code translate="no">decompounder</code> 篩選器會根據指定的字典，將複合詞拆分為個別組成部分，使搜尋複合詞的各部分更加容易。此篩選器對於經常使用複合詞的語言（例如德語）特別有用。</p>
+<p>可透過 `<code translate="no">word_list</code> ` 參數直接提供組成部分字典，或透過 `<code translate="no">word_list_file</code> ` 參數從<a href="/docs/zh-hant/manage-file-resources.md">已註冊的檔案資源中</a>載入。</p>
 <h2 id="Configuration" class="common-anchor-header">設定<button data-href="#Configuration" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -188,7 +188,7 @@ brot
 backen
 automat
 <button class="copy-code-btn"></button></code></pre>
-<p>將檔案上傳至您的 Milvus 叢集所設定使用的物件儲存庫，然後進行註冊：</p>
+<p>將檔案上傳至您的 Milvus 叢集所配置的物件儲存空間，然後進行註冊：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530&quot;</span>)
@@ -196,10 +196,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>透過 `<code translate="no">word_list_file</code>` 在篩選器中引用已註冊的資源：</p>
+<p>註冊路徑必須是您所配置的<code translate="no">rootPath</code> 預設<code translate="no">file_resource</code> 子目錄下的完整物件金鑰，且檔案大小不得超過 64 MiB 的註冊上限（<code translate="no">common.fileResource.maxFileSize</code> ）。有關完整的前綴規則以及替代的<code translate="no">&quot;type&quot;: &quot;local&quot;</code> 格式，請參閱<a href="/docs/zh-hant/manage-file-resources.md">《管理檔案資源》</a>。</p>
+<p>請透過 `<code translate="no">word_list_file</code>` 在篩選器中引用已註冊的資源：</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -212,7 +213,7 @@ client.add_file_resource(
     }],
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">word_list_file</code> 參數接受具有以下欄位的物件：</p>
+<p><code translate="no">word_list_file</code> 參數接受一個包含以下欄位的物件：</p>
 <table>
    <tr>
      <th><p><strong>欄位</strong></p></th>
@@ -220,7 +221,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>資源類型。若要註冊透過<code translate="no">add_file_resource</code> 註冊的檔案，請使用<code translate="no">"remote"</code> 。至於自託管部署中使用的<code translate="no">"local"</code> 變體，請參閱《<a href="/docs/zh-hant/manage-file-resources.md">管理檔案資源</a>》。</p></td>
+     <td><p>資源類型。若要使用透過<code translate="no">add_file_resource</code> 註冊的檔案，請使用<code translate="no">"remote"</code> 。關於自託管部署中使用的<code translate="no">"local"</code> 變體，請參閱《<a href="/docs/zh-hant/manage-file-resources.md">管理檔案資源</a>》。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -228,7 +229,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>已註冊資源的物件儲存路徑中的檔案名稱部分（例如，若資源是透過<code translate="no">path="file/decompounder.txt"</code> 註冊的，則為<code translate="no">"decompounder.txt"</code> ）。</p></td>
+     <td><p>已註冊資源的物件儲存路徑中的檔案名稱部分（例如，若資源是透過<code translate="no">path="file/file_resource/decompounder.txt"</code> 註冊的，則為<code translate="no">"decompounder.txt"</code> ）。</p></td>
    </tr>
 </table>
 <h2 id="Examples" class="common-anchor-header">範例<button data-href="#Examples" class="anchor-icon" translate="no">

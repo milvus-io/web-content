@@ -73,7 +73,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>要解决卷权限错误：</p>
 <ol>
 <li><p>对于 Docker 绑定挂载，请在启动 Milvus 之前授予主机数据目录的所有权或写入权限：</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
@@ -158,9 +158,9 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>如果在 WAL 追加过程中写入超时或失败：</p>
+    </button></h3><p>如果 WAL 追加过程中写入超时或失败：</p>
 <ul>
-<li>请检查客户端侧的组提交限制：<code translate="no">woodpecker.client.segmentAppend.maxBatchBytes</code> （默认值为<code translate="no">2000000</code> 字节 / 2 MB）限制单个合并 WAL 追加批处理的总有效载荷，而<code translate="no">woodpecker.client.segmentAppend.maxBatchEntries</code> （默认值为<code translate="no">1000</code> ）限制该批处理可能包含的追加操作数量。一旦任一限制被达到，该批处理将作为单个请求被刷新。</li>
+<li>请检查客户端侧的组提交限制：<code translate="no">woodpecker.client.segmentAppend.maxBatchBytes</code> （默认值为<code translate="no">2000000</code> 字节 / 2 MB）限制单个合并 WAL 追加批次的总有效载荷，而<code translate="no">woodpecker.client.segmentAppend.maxBatchEntries</code> （默认值为<code translate="no">1000</code> ）限制该批次可能包含的追加操作数量。一旦达到任一限制，该批次将作为单个请求进行刷新。</li>
 <li>在服务模式下，请检查 Woodpecker 日志存储 pod 的健康状态、etcd 的可达性（<code translate="no">woodpecker.meta.type: etcd</code> ）以及客户端超时设置（<code translate="no">woodpecker.client.segmentAppend.sendTimeout</code> ，默认值<code translate="no">2s</code> ；<code translate="no">woodpecker.client.quorum.selectNodesTimeout</code> ，默认值<code translate="no">2s</code> ；<code translate="no">woodpecker.client.quorum.quorumSelectStrategy.replicas</code> ，默认值<code translate="no">3</code> ）。</li>
 <li>若存储空间持续增长或压缩操作失败，请检查日志存储库的压缩压力（<code translate="no">woodpecker.logstore.segmentCompactionPolicy.timeout</code> ，默认值<code translate="no">300s</code> ；<code translate="no">woodpecker.logstore.segmentCompactionPolicy.memoryHighWatermark</code> ，默认值<code translate="no">0.7</code> ）。</li>
 </ul>
@@ -246,7 +246,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
     </button></h3><p>在 Milvus 3.0 中，<code translate="no">quotaAndLimits.enabled</code> 和<code translate="no">quotaAndLimits.limitWriting.memProtection.enabled</code> 的默认值为<code translate="no">true</code> （参见与<a href="/docs/zh/configure_quotaandlimits.md">quotaAndLimits 相关的配置</a>）：</p>
 <ul>
 <li>当 DataNode 或 QueryNode 的内存利用率超过<code translate="no">0.85</code> （<code translate="no">dataNodeMemoryLowWaterLevel</code> /<code translate="no">queryNodeMemoryLowWaterLevel</code> ）时，写入操作将被限流；当超过<code translate="no">0.95</code> （<code translate="no">dataNodeMemoryHighWaterLevel</code> /<code translate="no">queryNodeMemoryHighWaterLevel</code> ）时，写入请求将被拒绝，并返回代码<code translate="no">3</code> 或<code translate="no">9</code> 。</li>
-<li>单个插入或更新请求若超过<code translate="no">quotaAndLimits.limits.maxInsertSize</code> （默认值为<code translate="no">-1</code> ，即无大小限制；<a href="/docs/zh/configure_quotaandlimits.md">参见quotaAndLimits相关的配置</a>）或<code translate="no">proxy.grpc.serverMaxRecvSize</code> （默认值为<code translate="no">134217728</code> 字节/128 MiB；<a href="/docs/zh/configure_proxy.md">参见代理相关的配置</a>），将被拒绝。 在默认的 Milvus 3.0 部署中，<code translate="no">proxy.grpc.serverMaxRecvSize</code> 是每请求的有效上限。请将大型上传文件拆分为较小的批次，或使用批量导入功能。</li>
+<li>单个插入或更新请求若超过<code translate="no">quotaAndLimits.limits.maxInsertSize</code> （默认值为<code translate="no">-1</code> ，即无大小限制；参见与<a href="/docs/zh/configure_quotaandlimits.md">quotaAndLimits 相关的配置</a>）或<code translate="no">proxy.grpc.serverMaxRecvSize</code> （默认值为<code translate="no">134217728</code> 字节 / 128 MiB；<a href="/docs/zh/configure_proxy.md">参见与代理相关的配置</a>），将被拒绝。 在默认的 Milvus 3.0 部署中，<code translate="no">proxy.grpc.serverMaxRecvSize</code> 是每请求的有效上限。请将大型上传文件拆分为较小的批次，或使用批量导入功能。</li>
 </ul>
 <h2 id="Authentication-and-RBAC-issues" class="common-anchor-header">身份验证和 RBAC 问题<button data-href="#Authentication-and-RBAC-issues" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -452,7 +452,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 </thead>
 <tbody>
 <tr><td style="text-align:right"><code translate="no">0</code></td><td><code translate="no">Success</code></td><td style="text-align:center">否</td><td>操作已成功完成。</td></tr>
-<tr><td style="text-align:right"><code translate="no">1</code></td><td><code translate="no">ErrServiceNotReady</code></td><td style="text-align:center">是</td><td>服务仍在初始化中；请等待就绪探测，然后重试。</td></tr>
+<tr><td style="text-align:right"><code translate="no">1</code></td><td><code translate="no">ErrServiceNotReady</code></td><td style="text-align:center">是</td><td>服务仍在初始化中；请等待就绪探测并重试。</td></tr>
 <tr><td style="text-align:right"><code translate="no">2</code></td><td><code translate="no">ErrServiceUnavailable</code></td><td style="text-align:center">是</td><td>目标组件暂时无法访问；请检查 Pod 健康状态并重试。</td></tr>
 <tr><td style="text-align:right"><code translate="no">3</code></td><td><code translate="no">ErrServiceMemoryLimitExceeded</code></td><td style="text-align:center">否</td><td>DataNode 或 QueryNode 内存限制已超限；请启用 mmap、释放未使用的 Collections，或扩展内存。</td></tr>
 <tr><td style="text-align:right"><code translate="no">4</code></td><td><code translate="no">ErrServiceTooManyRequests</code></td><td style="text-align:center">是</td><td>并发请求队列已满；请对客户端应用退避策略，或扩展 Proxy/QueryNode 的副本数量。</td></tr>
@@ -464,20 +464,20 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">100</code></td><td><code translate="no">ErrCollectionNotFound</code></td><td style="text-align:center">否</td><td>所选数据库中不存在该Collection；请验证Collection和数据库名称。</td></tr>
 <tr><td style="text-align:right"><code translate="no">101</code></td><td><code translate="no">ErrCollectionNotLoaded</code></td><td style="text-align:center">否</td><td>Collection未加载到内存中；在搜索或查询前请调用<code translate="no">load_collection()</code> 。</td></tr>
 <tr><td style="text-align:right"><code translate="no">102</code></td><td><code translate="no">ErrCollectionNumLimitExceeded</code></td><td style="text-align:center">否</td><td>超出了 Collection 数量限制；请删除未使用的 Collection 或调整限制。</td></tr>
-<tr><td style="text-align:right"><code translate="no">103</code></td><td><code translate="no">ErrCollectionNotFullyLoaded</code></td><td style="text-align:center">是</td><td>Collection加载仍在进行中或部分受损；请等待加载完成并重试。</td></tr>
+<tr><td style="text-align:right"><code translate="no">103</code></td><td><code translate="no">ErrCollectionNotFullyLoaded</code></td><td style="text-align:center">是</td><td>Collection加载仍在进行中或部分受限；请等待加载完成并重试。</td></tr>
 <tr><td style="text-align:right"><code translate="no">105</code></td><td><code translate="no">ErrCollectionIllegalSchema</code></td><td style="text-align:center">否</td><td>Schema定义无效（例如超过<code translate="no">proxy.maxFieldNum</code> 的默认值<code translate="no">256</code> 或<code translate="no">proxy.maxVectorFieldNum</code> 的默认值<code translate="no">10</code> ）。</td></tr>
-<tr><td style="text-align:right"><code translate="no">109</code></td><td><code translate="no">ErrCollectionSchemaMismatch</code></td><td style="text-align:center">否</td><td>输入数据与Collection Schema不匹配；请调整字段名称、类型和维度。</td></tr>
+<tr><td style="text-align:right"><code translate="no">109</code></td><td><code translate="no">ErrCollectionSchemaMismatch</code></td><td style="text-align:center">否</td><td>输入数据与Collection Schema 不匹配；请调整字段名称、类型和维度。</td></tr>
 <tr><td style="text-align:right"><code translate="no">200</code></td><td><code translate="no">ErrPartitionNotFound</code></td><td style="text-align:center">否</td><td>该分区在Collection中不存在；请验证分区名称。</td></tr>
 <tr><td style="text-align:right"><code translate="no">300</code></td><td><code translate="no">ErrResourceGroupNotFound</code></td><td style="text-align:center">否</td><td>指定的资源组不存在；请创建该资源组或检查其名称。</td></tr>
 <tr><td style="text-align:right"><code translate="no">503</code></td><td><code translate="no">ErrChannelNotAvailable</code></td><td style="text-align:center">否</td><td>StreamingNode/QueryNode 上无法使用该通道；请检查 StreamingNode 和 WAL 的运行状态。</td></tr>
 <tr><td style="text-align:right"><code translate="no">505</code></td><td><code translate="no">ErrChannelTSafeStalled</code></td><td style="text-align:center">是</td><td>通道<code translate="no">tSafe</code> 停止推进；检查 StreamingNode 和 WAL 消耗延迟。</td></tr>
-<tr><td style="text-align:right"><code translate="no">604</code></td><td><code translate="no">ErrSegmentLoadFailed</code></td><td style="text-align:center">否</td><td>QueryNode 无法加载某个分段；请检查 QueryNode 日志中是否存在对象存储或索引损坏错误。</td></tr>
+<tr><td style="text-align:right"><code translate="no">604</code></td><td><code translate="no">ErrSegmentLoadFailed</code></td><td style="text-align:center">否</td><td>QueryNode 无法加载某个分段；请检查 QueryNode 日志，查看是否存在对象存储或索引损坏错误。</td></tr>
 <tr><td style="text-align:right"><code translate="no">605</code></td><td><code translate="no">ErrSegmentRequestResourceFailed</code></td><td style="text-align:center">否</td><td>QueryNode 缺乏加载分段所需的内存、磁盘或 GPU 资源；请启用 mmap 或增加容量。</td></tr>
 <tr><td style="text-align:right"><code translate="no">700</code></td><td><code translate="no">ErrIndexNotFound</code></td><td style="text-align:center">否</td><td>请求的索引不存在；请在加载或描述该索引之前先创建它。</td></tr>
 <tr><td style="text-align:right"><code translate="no">800</code></td><td><code translate="no">ErrDatabaseNotFound</code></td><td style="text-align:center">否</td><td>目标数据库不存在；请验证<code translate="no">db_name</code> 。</td></tr>
 <tr><td style="text-align:right"><code translate="no">902</code></td><td><code translate="no">ErrNodeOffline</code></td><td style="text-align:center">否</td><td>工作节点已离线；请检查 Pod 重启情况、OOM 事件以及 etcd 会话健康状态。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1001</code></td><td><code translate="no">ErrIoFailed</code></td><td style="text-align:center">否</td><td>对象存储 I/O 失败；请检查 MinIO/S3 连接状况及<code translate="no">minio.*</code> 的配置。</td></tr>
-<tr><td style="text-align:right"><code translate="no">1005</code></td><td><code translate="no">ErrIoPermissionDenied</code></td><td style="text-align:center">否</td><td>对象存储访问被拒绝；请检查存储桶策略、IAM角色或凭据。</td></tr>
+<tr><td style="text-align:right"><code translate="no">1005</code></td><td><code translate="no">ErrIoPermissionDenied</code></td><td style="text-align:center">否</td><td>对象存储访问被拒绝；请检查存储桶策略、IAM 角色或凭据。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1006</code></td><td><code translate="no">ErrIoBucketNotFound</code></td><td style="text-align:center">否</td><td>配置的<code translate="no">minio.bucketName</code> 不存在；请创建该存储桶或修复<code translate="no">minio.bucketName</code> 。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1007</code></td><td><code translate="no">ErrIoInvalidCredentials</code></td><td style="text-align:center">否</td><td>对象存储拒绝了凭据；请验证<code translate="no">minio.accessKeyID</code> 和<code translate="no">minio.secretAccessKey</code> 。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1012</code></td><td><code translate="no">ErrIoEntityTooLarge</code></td><td style="text-align:center">否</td><td>单个有效负载超过存储/请求限制；请减少批处理大小。</td></tr>
@@ -486,7 +486,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">1102</code></td><td><code translate="no">ErrParameterTooLarge</code></td><td style="text-align:center">否</td><td>请求或批次超出了大小限制（例如<code translate="no">quotaAndLimits.limits.maxInsertSize</code> ，默认值为<code translate="no">-1</code> 表示无限制，或<code translate="no">proxy.grpc.serverMaxRecvSize</code> ，默认值为 128 MiB）；请将请求拆分为较小的批次。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1400</code></td><td><code translate="no">ErrPrivilegeNotAuthenticated</code></td><td style="text-align:center">否</td><td>客户端未通过身份验证；请提供有效的<code translate="no">token</code> 凭据。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1401</code></td><td><code translate="no">ErrPrivilegeNotPermitted</code></td><td style="text-align:center">否简体中文（大陆）</td><td>已认证用户缺乏执行此操作所需的 RBAC 权限。</td></tr>
-<tr><td style="text-align:right"><code translate="no">1700</code></td><td><code translate="no">ErrFieldNotFound</code></td><td style="text-align:center">否</td><td>Collection Schema中不存在所引用的字段。</td></tr>
+<tr><td style="text-align:right"><code translate="no">1700</code></td><td><code translate="no">ErrFieldNotFound</code></td><td style="text-align:center">否</td><td>Collection模式中不存在所引用的字段。</td></tr>
 <tr><td style="text-align:right"><code translate="no">1800</code></td><td><code translate="no">ErrNeedAuthenticate</code></td><td style="text-align:center">否</td><td>RESTful API 请求缺少有效的身份验证凭据。</td></tr>
 <tr><td style="text-align:right"><code translate="no">2100</code></td><td><code translate="no">ErrImportFailed</code></td><td style="text-align:center">否</td><td>由于输入文件格式错误或Schema不匹配，批量导入失败；请检查导入任务的详细信息。</td></tr>
 <tr><td style="text-align:right"><code translate="no">2101</code></td><td><code translate="no">ErrImportSysFailed</code></td><td style="text-align:center">否</td><td>服务器端批量导入协调或存储故障；请检查 DataCoord/DataNode 日志及对象存储健康状况。</td></tr>

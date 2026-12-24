@@ -584,6 +584,85 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">strict_group_size</code>: 이 부울 매개변수는 시스템이 <code translate="no">group_size</code> 로 설정된 개수를 엄격하게 적용할지 여부를 제어합니다. <code translate="no">strict_group_size=True</code> 인 경우, 해당 그룹에 충분한 데이터가 없는 경우를 제외하고 시스템은 각 그룹에 <code translate="no">group_size</code> 로 지정된 정확한 개수(예: 두 개의 단락)의 엔티티를 포함하도록 시도합니다. 기본값(<code translate="no">strict_group_size=False</code>)에서는 시스템이 각 그룹에 <code translate="no">group_size</code> 개체를 포함하도록 보장하기보다는, <code translate="no">limit</code> 매개변수로 지정된 그룹 수를 충족하는 것을 우선시합니다. 이 방식은 데이터 분포가 고르지 않은 경우 일반적으로 더 효율적입니다.</p></li>
 </ul>
 <p>매개변수에 대한 자세한 내용은 <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search를</a> 참조하십시오.</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">여러 필드 또는 JSON 경로를 기준으로 그룹화<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>단일 스칼라 필드 외에도, 여러 스칼라 필드의 조합이나 JSON 필드 내의 경로를 기준으로 검색 결과를 그룹화할 수 있습니다. 복합 키를 기준으로 그룹화하려면 ` <code translate="no">group_by_fields</code> `(필드 이름 목록)을 사용하고, JSON 값을 기준으로 그룹화하려면 괄호로 묶은 경로를 그룹화 필드로 사용하십시오.</p>
+<p>여러 스칼라 필드로 그룹화하려면 필드 이름을 함께 전달하십시오. 다음 예제는 <code translate="no">category</code> 와 <code translate="no">brand</code> 의 결합된 값을 기준으로 결과를 그룹화하여, 각 그룹이 고유한 카테고리-브랜드 쌍을 나타내도록 합니다:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>JSON 필드 내부에 중첩된 값을 기준으로 그룹화하려면, 일반 필드 이름 대신 경로를 전달하십시오. 이 경로는 <code translate="no">metadata[&quot;category&quot;]</code> ( <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code> 와 같은 다단계 경로 포함)과 같은 JSON 필드나, <code translate="no">$meta[&quot;label&quot;]</code> 와 같이 <a href="/docs/ko/enable-dynamic-field.md">동적 필드에</a> 저장된 키를 참조할 수 있습니다. Milvus는 먼저 정확한 스키마 필드 이름으로 그룹화 필드를 확인합니다. 접두사가 JSON 필드인 괄호로 묶인 참조는 JSON 경로로 처리되며, 일치하지 않는 나머지 이름은 동적 필드를 기준으로 확인됩니다.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>다음 제약 사항을 유의하십시오:</p>
+<ul>
+<li><strong>JSON 경로는 단일 필드만 허용됩니다.</strong> JSON 또는 동적 필드 경로는 동일한 요청 내의 다른 그룹화 필드와 결합할 수 없습니다. 그룹화 필드 중 최대 하나만 JSON 필드(경로 유무에 관계없이)일 수 있습니다.</li>
+<li><strong>경로 해결.</strong> 경로 접두사는 스키마의 JSON 필드이거나 동적 필드여야 합니다. 둘 중 어느 것과도 일치하지 않는 이름은 컬렉션에 동적 필드가 없는 경우 오류가 발생합니다.</li>
+<li><strong>그룹화 가능한 데이터 유형.</strong> ANN 검색은 <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code> 및 <code translate="no">JSON</code> 필드(전체 필드 또는 경로)를 기준으로 그룹화할 수 있습니다. 부동 소수점, 배열 또는 이진 벡터 필드를 기준으로 그룹화하면 오류가 발생합니다.</li>
+<li><strong>단수형과 복수형 표기.</strong> <code translate="no">group_by_field</code> (단수형)과 <code translate="no">group_by_fields</code> (복수형)이 모두 제공된 경우, Milvus는 단수형 값을 사용하고 복수형 목록은 무시합니다. RESTful API에서는 최상위 <code translate="no">groupingField</code> 와 <code translate="no">searchParams</code> 내의 <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> 를 혼용하지 마십시오. 이러한 요청은 모호하다는 이유로 거부됩니다.</li>
+<li><strong>스칼라 쿼리 집계는 다릅니다.</strong> <a href="/docs/ko/get-and-scalar-query.md#Aggregate-Query-Results">집계 쿼리</a> (<code translate="no">query()</code> 에 <code translate="no">group_by_fields</code> 및 집계 표현식을 결합한 형태)의 그룹화는 여러 필드를 지원하지만, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code> 만 허용하며, JSON 필드나 JSON 경로는 허용하지 않습니다.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">스칼라 필드별로 그룹 정렬<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,8 +678,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>그룹화 검색(Grouping Search)을 그룹화 결과 정렬( <code translate="no">order_by_fields</code> )과 결합하여 스칼라 필드별로 그룹을 정렬할 수 있습니다. 이는 그룹 간에 다양한 결과를 원하지만, 그룹이 가격이나 평점과 같은 비즈니스 관련 순서를 따르도록 하고자 할 때 유용합니다.</p>
-<p>다음 예제는 검색 결과를 ‘ <code translate="no">category</code> ’ 기준으로 그룹화하고, 그룹당 최대 3개의 엔티티를 반환하며, 반환된 그룹을 ‘ <code translate="no">price</code> ’ 순서대로 낮은 값에서 높은 값 순으로 정렬합니다.</p>
+    </button></h2><p>그룹화 검색(Grouping Search)을 그룹별 정렬( <code translate="no">order_by_fields</code> )과 결합하여 스칼라 필드 기준으로 그룹을 정렬할 수 있습니다. 이는 그룹 간에 다양한 결과를 얻으면서도, 그룹이 가격이나 평점과 같은 비즈니스 관련 순서를 따르도록 하고자 할 때 유용합니다.</p>
+<p>다음 예제는 검색 결과를 ‘ <code translate="no">category</code> ’ 기준으로 그룹화하고, 그룹당 최대 3개의 엔티티를 반환하며, 반환된 그룹을 ‘ <code translate="no">price</code> ’ 순서대로 낮은 값부터 높은 값 순으로 정렬합니다.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -770,7 +849,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>위의 요청에서 ` <code translate="no">limit=20</code> `는 Milvus가 20개의 엔티티가 아닌 최대 20개의 그룹을 선택함을 의미합니다. ` <code translate="no">group_size=3</code>`이므로, 평면 결과 목록에는 총 60개의 엔티티가 포함될 수 있습니다.</p>
-<p><code translate="no">order_by_fields</code> 를 <code translate="no">group_by_field</code> 와 함께 사용할 경우, Milvus는 각 그룹의 최상위 엔티티에 지정된 스칼라 필드 값을 기준으로 그룹을 정렬합니다. 각 그룹 내에서는 엔티티가 쿼리 벡터와의 유사도 점수 순서대로 정렬된 상태를 유지합니다.</p>
+<p><code translate="no">order_by_fields</code> 를 <code translate="no">group_by_field</code> 와 함께 사용할 경우, Milvus는 각 그룹의 최상위 엔티티에 지정된 스칼라 필드 값을 기준으로 그룹을 정렬합니다. 각 그룹 내에서는 엔티티가 쿼리 벡터와의 유사도 점수 순서대로 정렬됩니다.</p>
 <h2 id="Considerations" class="common-anchor-header">고려 사항<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -791,5 +870,5 @@ milvus::SearchResponse response;
 <li><p><strong>그룹 수</strong>: ` <code translate="no">limit</code> ` 매개변수는 각 그룹 내 엔티티의 구체적인 개수가 아니라, 검색 결과가 반환되는 그룹의 수를 제어합니다. 적절한 ` <code translate="no">limit</code> ` 값을 설정하면 검색의 다양성과 쿼리 성능을 조절하는 데 도움이 됩니다. 데이터가 밀집되어 있거나 성능이 중요한 경우, ` <code translate="no">limit</code> ` 값을 줄이면 계산 비용을 절감할 수 있습니다.</p></li>
 <li><p><strong>그룹당 엔티티</strong> 수: <code translate="no">group_size</code> 매개변수는 그룹당 반환되는 엔티티의 수를 제어합니다. 사용 사례에 따라 <code translate="no">group_size</code> 를 조정하면 검색 결과의 풍부함을 높일 수 있습니다. 그러나 데이터가 고르지 않게 분포되어 있는 경우, 특히 데이터가 제한적인 시나리오에서는 일부 그룹이 <code translate="no">group_size</code> 에서 지정한 수보다 적은 엔티티를 반환할 수 있습니다.</p></li>
 <li><p><strong>엄격한 그룹 크기</strong>: <code translate="no">strict_group_size=True</code> 가 설정된 경우, 해당 그룹에 충분한 데이터가 없는 경우를 제외하고 시스템은 각 그룹에 대해 지정된 개체 수(<code translate="no">group_size</code>)를 반환하려고 시도합니다. 이 설정은 그룹별 개체 수를 일관되게 유지해 주지만, 데이터 분포가 고르지 않거나 리소스가 제한적인 경우 성능 저하를 초래할 수 있습니다. 엄격한 개체 수 유지가 필요하지 않은 경우, <code translate="no">strict_group_size=False</code> 를 설정하면 쿼리 속도를 향상시킬 수 있습니다.</p></li>
-<li><p>쿼리 벡터가 대상 컬렉션에 이미 존재하는 경우, 검색 전에 이를 다시 가져오는 대신 <code translate="no">ids</code> 를 사용하는 것을 고려해 보십시오. 자세한 내용은 <a href="/docs/ko/primary-key-search.md">기본 키 검색을</a> 참조하십시오.</p></li>
+<li><p>쿼리 벡터가 대상 컬렉션에 이미 존재하는 경우, 검색 전에 이를 다시 가져오는 대신 <code translate="no">ids</code> 를 사용하는 것을 고려해 보십시오. 자세한 내용은 <a href="/docs/ko/primary-key-search.md">‘기본 키 검색’을</a> 참조하십시오.</p></li>
 </ul>

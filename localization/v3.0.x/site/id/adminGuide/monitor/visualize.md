@@ -73,7 +73,7 @@ summary: Pelajari cara menampilkan metrik Milvus di Grafana.
         ></path>
       </svg>
     </button></h3><p>Unduh dan impor dasbor Milvus dari berkas JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   
@@ -131,7 +131,7 @@ summary: Pelajari cara menampilkan metrik Milvus di Grafana.
 <li>Menyesuaikan <a href="/docs/id/allocate.md">alokasi sumber daya</a></li>
 <li><a href="/docs/id/scaleout.md">Memperluas atau memperkecil kluster Milvus</a></li>
 </ul></li>
-<li>Jika Anda tertarik untuk meningkatkan versi Milvus,
+<li>Jika Anda tertarik untuk meng-upgrade versi Milvus,
 <ul>
 <li>Baca <a href="/docs/id/upgrade_milvus_cluster-operator.md">panduan untuk meng-upgrade kluster Milvus</a> dan <a href="/docs/id/upgrade_milvus_standalone-operator.md">panduan untuk meng-upgrade Milvus standalone</a>.</li>
 </ul></li>

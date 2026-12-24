@@ -20,7 +20,7 @@ summary: Узнайте о конфигурации системы Milvus.
         ></path>
       </svg>
     </button></h1><p>В этом разделе представлены общие разделы системных настроек в Milvus.</p>
-<p>В Milvus предусмотрено значительное количество параметров, определяющих настройки системы. Каждый параметр имеет значение по умолчанию, которое можно использовать сразу. Вы можете гибко изменять эти параметры, чтобы Milvus лучше соответствовал потребностям вашего приложения. Дополнительную информацию см. в разделе <a href="/docs/ru/configure-docker.md">«Настройка Milvus</a> ».</p>
+<p>В Milvus предусмотрено значительное количество параметров, определяющих настройки системы. Каждый параметр имеет значение по умолчанию, которое можно использовать напрямую. Вы можете гибко изменять эти параметры, чтобы Milvus лучше соответствовал потребностям вашего приложения. Дополнительную информацию см. в разделе <a href="/docs/ru/configure-docker.md">«Настройка Milvus</a> ».</p>
 <div class="alert note">
 В текущей версии все параметры вступают в силу только после их настройки при запуске Milvus.
 </div>
@@ -39,7 +39,7 @@ summary: Узнайте о конфигурации системы Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Для удобства обслуживания Milvus классифицирует свои настройки по разделам в зависимости от компонентов, зависимостей и общего назначения.</p>
+    </button></h2><p>Для удобства обслуживания Milvus классифицирует свои настройки на 32 раздела в зависимости от компонентов, зависимостей и общего назначения.</p>
 <h3 id="etcd" class="common-anchor-header"><code translate="no">etcd</code><button data-href="#etcd" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -56,7 +56,7 @@ summary: Узнайте о конфигурации системы Milvus.
         ></path>
       </svg>
     </button></h3><p>Связанные настройки etcd, используемые для хранения метаданных Milvus и обнаружения сервисов.</p>
-<p>См. раздел <a href="/docs/ru/configure_etcd.md">«Настройки, связанные с etcd»</a> для получения подробного описания каждого параметра в этом разделе.</p>
+<p>См. раздел <a href="/docs/ru/configure_etcd.md">«Настройки, связанные с etcd»</a> для подробного описания каждого параметра в этом разделе.</p>
 <h3 id="metastore" class="common-anchor-header"><code translate="no">metastore</code><button data-href="#metastore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -88,7 +88,7 @@ summary: Узнайте о конфигурации системы Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Соответствующая конфигурация tikv, используемая для хранения метаданных Milvus.</p>
+    </button></h3><p>Связанная конфигурация tikv, используемая для хранения метаданных Milvus.</p>
 <p>Обратите внимание: даже если для метахранилища включен TiKV, для обнаружения сервисов по-прежнему требуется etcd.</p>
 <p>TiKV — хороший вариант, когда размер метаданных требует лучшей горизонтальной масштабируемости.</p>
 <p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_tikv.md">«Настройки, связанные с tikv</a> ».</p>
@@ -141,15 +141,32 @@ summary: Узнайте о конфигурации системы Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus поддерживает четыре MQ: rocksmq (на базе RockDB), Pulsar, Kafka и Woodpecker.</p>
-<p>Вы можете изменить систему обмена сообщениями, установив значение поля mq.type.</p>
-<p>Если вы не зададите значение для поля `mq.type`, в этом файле будет примечание о включении приоритета при настройке нескольких систем обмена сообщениями.</p>
+    </button></h3><p>Milvus поддерживает четыре очереди сообщений (MQ): rocksmq (на основе RocksDB), Pulsar, Kafka и Woodpecker.</p>
+<p>Вы можете изменить MQ, установив значение поля mq.type.</p>
+<p>Если поле mq.type не задано, при наличии нескольких MQ, настроенных в этом файле, используется следующий порядок приоритета:</p>
 <ol>
-<li><p>Автономный (локальный) режим: rocksmq (по умолчанию) &gt; Pulsar &gt; Kafka</p></li>
-<li><p>кластерный режим: Pulsar (по умолчанию) &gt; Kafka (rocksmq не поддерживается в кластерном режиме)</p></li>
-<li><p>Woodpecker можно использовать как в автономном, так и в кластерном режиме, установив для параметра mq.type значение woodpecker.</p></li>
+<li><p>автономный (локальный) режим: rocksmq (по умолчанию) &gt; Pulsar &gt; Kafka &gt; Woodpecker</p></li>
+<li><p>кластерный режим: Pulsar (по умолчанию) &gt; Kafka (rocksmq не поддерживается в кластерном режиме) &gt; Woodpecker</p></li>
 </ol>
-<p>См. раздел <a href="/docs/ru/configure_mq.md">«Настройки, связанные с mq»</a> для получения подробного описания каждого параметра в этом разделе.</p>
+<p>Примечание: эти приоритеты MQ совместимы с существующими экземплярами. Для новых экземпляров рекомендуется явно использовать Woodpecker для обеспечения более высокой производительности, простоты эксплуатации и экономической эффективности.</p>
+<p>См. раздел <a href="/docs/ru/configure_mq.md">«Настройки, связанные с MQ</a> » для подробного описания каждого параметра в этом разделе.</p>
+<h3 id="woodpecker" class="common-anchor-header"><code translate="no">woodpecker</code><button data-href="#woodpecker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Связанные настройки Woodpecker, используемые для управления журналами Milvus, отражающими недавние операции изменения данных, потоковым выводом журналов, а также для обеспечения последовательного чтения и записи встроенных журналов.</p>
+<p>См. раздел <a href="/docs/ru/configure_woodpecker.md">«Настройки, связанные с Woodpecker</a> » для подробного описания каждого параметра в этом разделе.</p>
 <h3 id="pulsar" class="common-anchor-header"><code translate="no">pulsar</code><button data-href="#pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -165,8 +182,8 @@ summary: Узнайте о конфигурации системы Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Соответствующие настройки Pulsar, используемые для управления журналами Milvus, отражающими недавние операции изменения данных, потоковым выводом журналов, а также для предоставления услуг публикации и подписки на журналы.</p>
-<p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_pulsar.md">«Настройки, связанные с Pulsar</a> ».</p>
+    </button></h3><p>Соответствующая конфигурация pulsar, используемая для управления журналами Milvus недавних операций мутации, потоковым журналом вывода и предоставления услуг публикации-подписки журналов.</p>
+<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_pulsar.md">конфигурациях, связанных с pulsar</a>.</p>
 <h3 id="rocksmq" class="common-anchor-header"><code translate="no">rocksmq</code><button data-href="#rocksmq" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -182,7 +199,7 @@ summary: Узнайте о конфигурации системы Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Если вы хотите включить Kafka, необходимо закомментировать настройки Pulsar</p>
+    </button></h3><p>Если вы хотите включить Kafka, необходимо закомментировать конфигурации Pulsar</p>
 <p>kafka:</p>
 <p>brokerList: localhost:9092</p>
 <p>saslUsername:</p>
@@ -200,8 +217,33 @@ tlsCaCert:  # file or directory path to CA certificate(s) for verifying the brok
 
 tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_ssl_cert(), if any
 </code></pre>
-<p>timeout_чтения: 10</p>
-<p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_rocksmq.md">«Настройки, связанные с rocksmq</a> ».</p>
+<p>producer:</p>
+<pre><code translate="no">message:
+
+  max:
+
+    bytes: 10485760 # Maximum size of a Kafka producer message in bytes. Requires a restart to take effect.
+</code></pre>
+<p>таймаут чтения: 10</p>
+<p>максимальный размер очереди в кбайтах: 100000</p>
+<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_rocksmq.md">конфигурациях, связанных с rocksmq</a>.</p>
+<h3 id="mixCoord" class="common-anchor-header"><code translate="no">mixCoord</code><button data-href="#mixCoord" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Связанные настройки mixCoord</p>
+<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_mixcoord.md">конфигурациях, связанных с mixCoord</a>.</p>
 <h3 id="rootCoord" class="common-anchor-header"><code translate="no">rootCoord</code><button data-href="#rootCoord" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -218,7 +260,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Связанные настройки rootCoord, используемые для обработки запросов языка определения данных (DDL) и языка управления данными (DCL)</p>
-<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_rootcoord.md">конфигурациях, связанных с rootCoord</a>.</p>
+<p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_rootcoord.md">«Настройки, связанные с rootCoord</a> ».</p>
 <h3 id="proxy" class="common-anchor-header"><code translate="no">proxy</code><button data-href="#proxy" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -235,7 +277,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Связанные настройки proxy, используемые для проверки запросов клиентов и фильтрации возвращаемых результатов.</p>
-<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_proxy.md">конфигурациях, связанных с proxy</a>.</p>
+<p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_proxy.md">«Настройки, связанные с proxy</a> ».</p>
 <h3 id="queryCoord" class="common-anchor-header"><code translate="no">queryCoord</code><button data-href="#queryCoord" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -251,7 +293,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Связанные настройки queryCoord, используемые для управления топологией и балансировкой нагрузки на узлах запросов, а также для передачи от растущих сегментов к запечатанным сегментам.</p>
+    </button></h3><p>Связанные настройки queryCoord, используемые для управления топологией и балансировкой нагрузки узлов запросов, а также для передачи от растущих сегментов к запечатанным сегментам.</p>
 <p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_querycoord.md">конфигурациях, связанных с queryCoord</a>.</p>
 <h3 id="queryNode" class="common-anchor-header"><code translate="no">queryNode</code><button data-href="#queryNode" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -268,7 +310,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Соответствующие настройки queryNode, используемые для выполнения гибридного поиска по векторным и скалярным данным.</p>
+    </button></h3><p>Соответствующие настройки queryNode, используемые для выполнения гибридного поиска среди векторных и скалярных данных.</p>
 <p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_querynode.md">«Настройки, связанные с queryNode</a> ».</p>
 <h3 id="indexCoord" class="common-anchor-header"><code translate="no">indexCoord</code><button data-href="#indexCoord" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -349,7 +391,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>В данном разделе представлены настройки Milvus, связанные с каналом сообщений.</p>
+    </button></h3><p>В данном разделе представлены настройки Milvus, связанные с каналами сообщений.</p>
 <p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_msgchannel.md">«Настройки, связанные с msgChannel</a> ».</p>
 <h3 id="log" class="common-anchor-header"><code translate="no">log</code><button data-href="#log" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -367,7 +409,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Настраивает вывод системного журнала.</p>
-<p>Подробное описание каждого параметра в данном разделе см. в разделе <a href="/docs/ru/configure_log.md">«Настройки, связанные с log</a> ».</p>
+<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_log.md">конфигурациях, связанных с log</a>.</p>
 <h3 id="grpc" class="common-anchor-header"><code translate="no">grpc</code><button data-href="#grpc" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -400,7 +442,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>Настройка внешнего TLS.</p>
-<p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_tls.md">«Настройки, связанные с tls</a> ».</p>
+<p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_tls.md">конфигурациях, связанных с tls</a>.</p>
 <h3 id="internaltls" class="common-anchor-header"><code translate="no">internaltls</code><button data-href="#internaltls" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -433,7 +475,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Подробное описание каждого параметра в этом разделе см. в <a href="/docs/ru/configure_common.md">конфигурациях, связанных с common</a>.</p>
+    </button></h3><p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_common.md">«Настройки, связанные с common</a> ».</p>
 <h3 id="quotaAndLimits" class="common-anchor-header"><code translate="no">quotaAndLimits</code><button data-href="#quotaAndLimits" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -450,11 +492,11 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>QuotaConfig — настройки квот и ограничений Milvus.</p>
-<p>По умолчанию мы включаем:</p>
+<p>По умолчанию включены:</p>
 <ol>
 <li><p>защита TT;</p></li>
-<li><p>защита памяти;</p></li>
-<li><p>защита дисковых квот.</p></li>
+<li><p>защиту памяти;</p></li>
+<li><p>защита дисковой квоты.</p></li>
 </ol>
 <p>Вы можете включить:</p>
 <ol>
@@ -464,7 +506,7 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
 <li><p>защиту скорости выдачи результатов DQL;</p></li>
 </ol>
 <p>При необходимости вы также можете вручную принудительно отклонять запросы на чтение и запись (RW).</p>
-<p>См. раздел <a href="/docs/ru/configure_quotaandlimits.md">«Настройки, связанные с quotaAndLimits»</a> для получения подробного описания каждого параметра в этом разделе.</p>
+<p>См. раздел <a href="/docs/ru/configure_quotaandlimits.md">«Настройки, связанные с quotaAndLimits»</a> для получения подробного описания каждого параметра в данном разделе.</p>
 <h3 id="trace" class="common-anchor-header"><code translate="no">trace</code><button data-href="#trace" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -497,9 +539,9 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
         ></path>
       </svg>
     </button></h3><p>#При использовании индексирования на GPU Milvus будет использовать пул памяти, чтобы избежать частых операций выделения и освобождения памяти.</p>
-<p>#Здесь можно установить размер памяти, занимаемой пулом памяти, в МБ.</p>
+<p>#Здесь можно установить размер памяти, занимаемой пулом памяти; единица измерения — МБ.</p>
 <p>#Обратите внимание, что существует вероятность сбоя Milvus, если фактическая потребность в памяти превысит значение, установленное параметром maxMemSize.</p>
-<p>#если initMemSize и MaxMemSize оба установлены в ноль,</p>
+<p>#если initMemSize и MaxMemSize установлены в ноль,</p>
 <p>#Milvus автоматически инициализирует половину доступной памяти GPU,</p>
 <p>#а maxMemSize — всю доступную память GPU.</p>
 <p>См. раздел <a href="/docs/ru/configure_gpu.md">«Настройки, связанные с GPU</a> » для подробного описания каждого параметра в этом разделе.</p>
@@ -554,3 +596,46 @@ tlsKeyPassword:  # private key passphrase for use with ssl.key.location and set_
       </svg>
     </button></h3><p>Любые настройки, связанные с векторной поисковой системой knowhere</p>
 <p>Подробное описание каждого параметра в этом разделе см. в разделе <a href="/docs/ru/configure_knowhere.md">«Настройки, связанные с knowhere</a> ».</p>
+<h3 id="credential" class="common-anchor-header"><code translate="no">credential</code><button data-href="#credential" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Настройки учетных данных, поддержка apikey, AKSK, учетных данных GCP</p>
+<p>Примеры:</p>
+<p>учетные данные:</p>
+<p>имя_ваших_учетных_данных_apikey:</p>
+<p>apikey:  # Ваши учетные данные apikey</p>
+<p>имя_ваших_учетных_данных_AKSK:</p>
+<p>access_key_id:</p>
+<p>secret_access_key:</p>
+<p>имя_ваших_учетных_данных_gcp:</p>
+<p>credential_json:</p>
+<p>См. раздел <a href="/docs/ru/configure_credential.md">«Настройки, связанные с учетными данными</a> » для получения подробного описания каждого параметра в этом разделе.</p>
+<h3 id="function" class="common-anchor-header"><code translate="no">function</code><button data-href="#function" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Любые настройки, связанные с функциями</p>
+<p>См. раздел <a href="/docs/ru/configure_function.md">«Настройки, связанные с функциями»</a> для получения подробного описания каждого параметра в этом разделе.</p>

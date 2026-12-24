@@ -283,7 +283,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">collection.ttl.seconds</code></p></td>
-     <td><p>Se i dati di una collezione devono essere eliminati dopo un determinato periodo, è consigliabile impostare il Time-To-Live (TTL) in secondi. Una volta scaduto il TTL, Milvus elimina tutte le entità dalla collezione. </p><p>L'eliminazione è asincrona, il che significa che è ancora possibile effettuare ricerche e query prima che l'eliminazione sia completata.</p><p>Per ulteriori dettagli, consultare la sezione <a href="/docs/it/set-collection-ttl.md">"Impostazione del TTL della raccolta</a>".</p></td>
+     <td><p>Se i dati di una raccolta devono essere eliminati dopo un determinato periodo, è consigliabile impostare il Time-To-Live (TTL) in secondi. Una volta scaduto il TTL, Milvus elimina tutte le entità dalla raccolta. </p><p>L'eliminazione è asincrona, il che significa che è ancora possibile effettuare ricerche e query prima che l'eliminazione sia completata.</p><p>Per ulteriori dettagli, consultare la sezione <a href="/docs/it/set-collection-ttl.md">"Impostazione del TTL della collezione</a>".</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
@@ -291,7 +291,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
-     <td><p>La mappatura di memoria (Mmap) consente l’accesso diretto alla memoria per file di grandi dimensioni su disco, permettendo a Milvus di memorizzare indici e dati sia in memoria che su disco rigido. Questo approccio aiuta a ottimizzare la politica di collocazione dei dati in base alla frequenza di accesso, ampliando la capacità di archiviazione delle collezioni senza influire sulle prestazioni di ricerca.</p><p>Per ulteriori dettagli, consultare la sezione " <a href="/docs/it/mmap.md">Utilizzo di mmap</a>".</p></td>
+     <td><p>La mappatura di memoria (Mmap) consente l’accesso diretto alla memoria per file di grandi dimensioni su disco, permettendo a Milvus di memorizzare indici e dati sia in memoria che su dischi rigidi. Questo approccio aiuta a ottimizzare la politica di collocazione dei dati in base alla frequenza di accesso, ampliando la capacità di archiviazione delle collezioni senza influire sulle prestazioni di ricerca.</p><p>Per ulteriori dettagli, consultare la sezione " <a href="/docs/it/mmap.md">Utilizzo di mmap</a>".</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
@@ -307,11 +307,19 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
-     <td><p>Specifica il fuso orario predefinito per questa raccolta durante la gestione di operazioni sensibili al tempo, in particolare nei campi " <code translate="no">TIMESTAMPTZ</code> ". I timestamp vengono memorizzati internamente in UTC e Milvus converte i valori per la visualizzazione e il confronto in base a questa impostazione. Se impostato, il fuso orario della raccolta ha la precedenza sul fuso orario predefinito del database; il parametro del fuso orario di una query può temporaneamente sovrascrivere entrambi. Il valore deve essere un <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">identificatore di fuso orario IANA</a> valido (ad esempio, <strong>Asia/Shanghai</strong>, <strong>America/Chicago</strong> o <strong>UTC</strong>). Per i dettagli su come utilizzare un campo <code translate="no">TIMESTAMPTZ</code>, consultare <a href="/docs/it/timestamptz-field.md">il campo TIMESTAMPTZ</a>.</p></td>
+     <td><p>Specifica il fuso orario predefinito per questa collezione durante la gestione di operazioni sensibili al tempo, in particolare nei campi " <code translate="no">TIMESTAMPTZ</code> ". I timestamp vengono memorizzati internamente in UTC e Milvus converte i valori per la visualizzazione e il confronto in base a questa impostazione. Se impostato, il fuso orario della collezione ha la precedenza sul fuso orario predefinito del database; il parametro del fuso orario di una query può temporaneamente sovrascrivere entrambi. Il valore deve essere un <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">identificatore di fuso orario IANA</a> valido (ad esempio, <strong>Asia/Shanghai</strong>, <strong>America/Chicago</strong> o <strong>UTC</strong>). Per i dettagli su come utilizzare un campo <code translate="no">TIMESTAMPTZ</code>, consultare <a href="/docs/it/timestamptz-field.md">il campo TIMESTAMPTZ</a>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
      <td><p>Modifica il livello di coerenza della raccolta. Il nuovo livello si applica alle ricerche e alle query successive su questa raccolta che non specificano un proprio livello di coerenza; le impostazioni per singola richiesta mantengono comunque la precedenza. Il valore deve essere uno tra <strong>Strong</strong>, <strong>Session</strong>, <strong>Bounded</strong> (impostazione predefinita) o <strong>Eventually</strong>. La modifica di questa proprietà non richiede il rilascio della raccolta. Per ulteriori dettagli, consultare <a href="/docs/it/tune_consistency.md">Livello</a> di <a href="/docs/it/tune_consistency.md">coerenza</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>Il numero di repliche della collezione. Milvus utilizza questo valore come numero predefinito di repliche quando si carica la collezione; modificarlo su una collezione già caricata ridimensiona le repliche in loco, senza rilasciare e ricaricare la collezione. Per ulteriori dettagli, consultare <a href="/docs/it/resource_group.md">Gestione dei gruppi di risorse</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>I gruppi di risorse che ospitano le repliche della raccolta, formattati come stringa separata da virgole senza spazi (ad esempio, <strong>rg1,rg2</strong>). Milvus carica le repliche in questi gruppi di risorse e la modifica di questa proprietà su una raccolta già caricata ridistribuisce le repliche tra i gruppi di risorse specificati senza necessità di rilasciare la raccolta. Per ulteriori dettagli, consultare <a href="/docs/it/resource_group.md">Gestione dei gruppi di risorse</a>.</p></td>
    </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Esempio 1: Impostazione del TTL a livello di raccolta<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
@@ -844,8 +852,8 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>La proprietà ` <code translate="no">allow_insert_auto_id</code> ` consente a una collezione con AutoID abilitato di accettare valori di chiave primaria forniti dall'utente durante l'inserimento, l'upsert e l'importazione in blocco. Se impostata su <strong>"true"</strong>, Milvus utilizza il valore della chiave primaria fornito dall'utente, se presente; in caso contrario, lo genera automaticamente. Il valore predefinito è <strong>"false".</strong></p>
-<p>L'esempio seguente mostra come abilitare ` <code translate="no">allow_insert_auto_id</code>`:</p>
+    </button></h3><p>La proprietà <code translate="no">allow_insert_auto_id</code> consente a una collezione con AutoID abilitato di accettare valori di chiave primaria forniti dall'utente durante l'inserimento, l'upsert e l'importazione in blocco. Se impostata su <strong>“true”</strong>, Milvus utilizza il valore della chiave primaria fornito dall'utente, se presente; in caso contrario, lo genera automaticamente. Il valore predefinito è <strong>“false”.</strong></p>
+<p>L'esempio seguente mostra come abilitare <code translate="no">allow_insert_auto_id</code>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -948,7 +956,7 @@ curl --request POST \
       </svg>
     </button></h3><p>È possibile impostare un fuso orario predefinito per la propria raccolta utilizzando la proprietà ` <code translate="no">timezone</code> `. Ciò determina il modo in cui i dati relativi al tempo vengono interpretati e visualizzati per tutte le operazioni all’interno della raccolta, inclusi l’inserimento dei dati, l’esecuzione di query e la presentazione dei risultati.</p>
 <p>Il valore di ` <code translate="no">timezone</code> ` deve essere un <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">identificatore di fuso orario IANA</a> valido, ad esempio ` <code translate="no">Asia/Shanghai</code>`, ` <code translate="no">America/Chicago</code>` o ` <code translate="no">UTC</code>`. L'utilizzo di un valore non valido o non standard causerà un errore durante la modifica della proprietà della raccolta.</p>
-<p>L'esempio seguente mostra come impostare il fuso orario della raccolta su <strong>Asia/Shanghai</strong>:</p>
+<p>L'esempio riportato di seguito mostra come impostare il fuso orario della raccolta su <strong>Asia/Shanghai</strong>:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -1048,7 +1056,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Il seguente frammento di codice modifica il livello di coerenza di una raccolta esistente impostandolo <strong>su Eventually</strong>. Il nuovo livello si applica alle ricerche e alle query successive su questa raccolta che non impostano esplicitamente un livello di coerenza; le impostazioni per singola richiesta continuano ad avere la precedenza. Per ulteriori dettagli, consultare <a href="/docs/it/tune_consistency.md">Livello di coerenza</a>.</p>
+    </button></h3><p>Il seguente frammento di codice modifica il livello di coerenza di una raccolta esistente impostandolo su <strong>"Eventually"</strong>. Il nuovo livello si applica alle ricerche e alle query successive su questa raccolta che non impostano esplicitamente un livello di coerenza; le impostazioni per singola richiesta mantengono comunque la precedenza. Per ulteriori dettagli, consultare <a href="/docs/it/tune_consistency.md">Livello di coerenza</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

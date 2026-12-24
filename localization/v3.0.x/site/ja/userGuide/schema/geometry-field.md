@@ -2,7 +2,7 @@
 id: geometry-field.md
 title: 幾何フィールドCompatible with Milvus 2.6.4+
 summary: >-
-  地理情報システム（GIS）、地図作成ツール、位置情報サービスなどのアプリケーションを構築する際には、幾何データを保存・検索する必要がよくあります。MilvusのGEOMETRYデータ型は、柔軟な幾何データをネイティブに保存・検索する手段を提供することで、この課題を解決します。
+  地理情報システム（GIS）、地図作成ツール、位置情報サービスなどのアプリケーションを構築する際には、幾何データを保存・検索する必要がよくあります。Milvusの「GEOMETRY」データ型は、柔軟な幾何データをネイティブに保存・検索する手段を提供することで、この課題を解決します。
 beta: Milvus 2.6.4+
 ---
 <h1 id="Geometry-Field" class="common-anchor-header">幾何フィールド<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.4+</span><button data-href="#Geometry-Field" class="anchor-icon" translate="no">
@@ -20,7 +20,7 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>地理情報システム（GIS）、マッピングツール、位置情報サービスなどのアプリケーションを構築する際、幾何データの保存やクエリ実行が必要になることがよくあります。Milvusの<code translate="no">GEOMETRY</code> データ型は、柔軟な幾何データをネイティブに保存・クエリする手段を提供することで、この課題を解決します。</p>
+    </button></h1><p>地理情報システム（GIS）、地図作成ツール、位置情報サービスなどのアプリケーションを構築する際、幾何データの保存やクエリ実行が必要になることがよくあります。Milvusの<code translate="no">GEOMETRY</code> データ型は、柔軟な幾何データをネイティブに保存・クエリする手段を提供することで、この課題を解決します。</p>
 <p>ベクトル間の類似性と空間的な制約を組み合わせる必要がある場合は、GEOMETRYフィールドを使用します。例えば、次のような場合です。</p>
 <ul>
 <li><p>位置情報サービス（LBS）：「この<strong>街区内で</strong>類似するPOIを検索する」</p></li>
@@ -45,7 +45,7 @@ beta: Milvus 2.6.4+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>GEOMETRYフィールドとは、Milvusにおけるスキーマ定義のデータ型（<code translate="no">DataType.GEOMETRY</code> ）であり、幾何データを格納します。GEOMETRYフィールドを扱う際は、データの挿入とクエリの両方に使用される、人間が読みやすい表現形式<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">であるWell-Known Text（WKT）</a>形式を使用してデータとやり取りします。 内部的には、Milvusは効率的な保存と処理のためにWKT<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">をWell-Known Binary（WKB）</a>に変換しますが、WKBを直接扱う必要はありません。</p>
+    </button></h2><p>GEOMETRYフィールドとは、Milvusにおけるスキーマ定義のデータ型（<code translate="no">DataType.GEOMETRY</code> ）であり、幾何データを格納します。GEOMETRYフィールドを扱う際は、データの挿入とクエリの両方に使用される、人間が読み取り可能な表現形式<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry">であるWell-Known Text（WKT）</a>形式を使用してデータとやり取りします。 内部的には、Milvusは効率的な保存と処理のためにWKT<a href="https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry#Well-known_binary">をWell-Known Binary（WKB）</a>に変換しますが、WKBを直接扱う必要はありません。</p>
 <p><code translate="no">GEOMETRY</code> データ型は、以下の幾何オブジェクトをサポートしています：</p>
 <ul>
 <li><p><strong>POINT</strong>:<code translate="no">POINT (x y)</code>; 例：<code translate="no">POINT (13.403683 52.520711)</code> （ここで、<code translate="no">x</code> = 経度、<code translate="no">y</code> = 緯度）</p></li>
@@ -1346,7 +1346,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>いいえ、ダイナミックフィールドにはジオメトリデータを挿入することはできません。ジオメトリデータを挿入する前に、コレクションスキーマで<code translate="no">GEOMETRY</code> フィールドが明示的に定義されていることを確認してください。</p>
+    </button></h3><p>いいえ、動的フィールドにはジオメトリデータを挿入することはできません。ジオメトリデータを挿入する前に、コレクションスキーマで<code translate="no">GEOMETRY</code> フィールドが明示的に定義されていることを確認してください。</p>
 <h3 id="Does-the-GEOMETRY-field-support-the-mmap-feature" class="common-anchor-header">GEOMETRY フィールドは mmap 機能をサポートしていますか？<button data-href="#Does-the-GEOMETRY-field-support-the-mmap-feature" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1362,7 +1362,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>はい、<code translate="no">GEOMETRY</code> フィールドはmmapをサポートしています。詳細については、「<a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">mmapの使用</a>」を参照してください。</p>
+    </button></h3><p>はい、<code translate="no">GEOMETRY</code> フィールドはmmapをサポートしています。詳細については、「<a href="/docs/ja/mmap.md">mmapの使用</a>」を参照してください。</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">GEOMETRYフィールドをNULL許可に定義したり、デフォルト値を設定したりできますか？<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

@@ -5,9 +5,9 @@ summary: >-
   HNSW_PRQ nutzt HNSW-Graphen (Hierarchical Navigable Small World) in
   Kombination mit der Produkt-Residual-Quantisierung (PRQ) und bietet damit eine
   fortschrittliche Methode zur Vektorindizierung, mit der Sie den Kompromiss
-  zwischen Indexgröße und Genauigkeit feinabstimmen können. PRQ geht über die
+  zwischen Indexgröße und Genauigkeit fein abstimmen können. PRQ geht über die
   herkömmliche Produktquantisierung (PQ) hinaus, indem es einen
-  Restquantisierungsschritt (RQ) einführt, um zusätzliche Informationen zu
+  Residualquantisierungsschritt (RQ) einführt, um zusätzliche Informationen zu
   erfassen. Dies führt im Vergleich zu rein PQ-basierten Methoden zu einer
   höheren Genauigkeit oder kompakteren Indizes. Die zusätzlichen Schritte können
   jedoch zu einem höheren Rechenaufwand beim Erstellen der Indizes und bei der
@@ -28,7 +28,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p><strong>HNSW_PRQ</strong> nutzt Hierarchical Navigable Small World (HNSW)-Graphen in Verbindung mit Product Residual Quantization (PRQ) und bietet damit eine fortschrittliche Vektorindizierungsmethode, mit der Sie den Kompromiss zwischen Indexgröße und Genauigkeit feinabstimmen können. PRQ geht über die herkömmliche Produktquantisierung (PQ) hinaus, indem es einen Restquantisierungsschritt (RQ) einführt, um zusätzliche Informationen zu erfassen, was im Vergleich zu rein PQ-basierten Methoden zu einer höheren Genauigkeit oder kompakteren Indizes führt. Die zusätzlichen Schritte können jedoch zu einem höheren Rechenaufwand beim Erstellen des Indexes und bei der Suche führen.</p>
+    </button></h1><p><strong>HNSW_PRQ</strong> nutzt Hierarchical Navigable Small World (HNSW)-Graphen in Verbindung mit Product Residual Quantization (PRQ) und bietet damit eine fortschrittliche Vektorindizierungsmethode, mit der Sie den Kompromiss zwischen Indexgröße und Genauigkeit feinabstimmen können. PRQ geht über die herkömmliche Produktquantisierung (PQ) hinaus, indem es einen Restquantisierungsschritt (RQ) einführt, um zusätzliche Informationen zu erfassen, was im Vergleich zu rein PQ-basierten Methoden zu einer höheren Genauigkeit oder kompakteren Indizes führt. Die zusätzlichen Schritte können jedoch zu einem höheren Rechenaufwand beim Erstellen und Durchsuchen von Indizes führen.</p>
 <h2 id="Overview" class="common-anchor-header">Übersicht<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -109,16 +109,16 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Durch die Kombination von HNSW mit PRQ behält <strong>HNSW_PRQ</strong> die schnelle, graphbasierte Suche von HNSW bei und nutzt gleichzeitig die Vorteile der mehrstufigen Komprimierung von PRQ. Der Arbeitsablauf sieht wie folgt aus:</p>
+    </button></h3><p>Durch die Kombination von HNSW mit PRQ behält <strong>HNSW_PRQ</strong> die schnelle, graphbasierte Suche von HNSW bei und nutzt gleichzeitig die mehrstufige Komprimierung von PRQ. Der Arbeitsablauf sieht wie folgt aus:</p>
 <ol>
-<li><p><strong>Datenkomprimierung:</strong> Jeder Vektor wird zunächst mittels PQ in eine grobe Darstellung umgewandelt, anschließend werden die Residuen durch RQ quantisiert, um eine weitere Verfeinerung zu erzielen. Das Ergebnis ist eine Menge kompakter Codes, die jeden Vektor repräsentieren.</p></li>
+<li><p><strong>Datenkomprimierung:</strong> Jeder Vektor wird zunächst mittels PQ in eine grobe Darstellung umgewandelt, anschließend werden die Residuen durch RQ quantisiert, um die Darstellung weiter zu verfeinern. Das Ergebnis ist eine Menge kompakter Codes, die jeden Vektor repräsentieren.</p></li>
 <li><p><strong>Graphkonstruktion:</strong> Die komprimierten Vektoren (einschließlich der PQ- und RQ-Codes) bilden die Grundlage für den Aufbau des HNSW-Graphs. Da die Daten in kompakter Form gespeichert sind, benötigt der Graph weniger Speicherplatz, und die Navigation durch ihn wird beschleunigt.</p></li>
 <li><p><strong>Kandidatenabruf:</strong> Während der Suche nutzt HNSW die komprimierten Darstellungen, um den Graphen zu durchlaufen und eine Gruppe von Kandidaten abzurufen. Dies reduziert die Anzahl der zu berücksichtigenden Vektoren drastisch.</p></li>
 <li><p><strong>(Optional) Ergebnisverfeinerung:</strong> Die anfänglichen Kandidatenergebnisse können zur Verbesserung der Genauigkeit anhand der folgenden Parameter verfeinert werden:</p>
 <ul>
 <li><p><code translate="no">refine</code>: Legt fest, ob dieser Verfeinerungsschritt aktiviert ist. Bei der Einstellung „ <code translate="no">true</code> “ berechnet das System die Abstände neu, wobei Darstellungen mit höherer Präzision oder unkomprimierte Darstellungen verwendet werden.</p></li>
 <li><p><code translate="no">refine_type</code>: Legt die Präzisionsstufe der bei der Verfeinerung verwendeten Daten fest (z. B. SQ6, SQ8, BF16). Eine Wahl mit höherer Präzision wie „ <code translate="no">FP32</code> “ kann genauere Ergebnisse liefern, erfordert jedoch mehr Speicherplatz. Diese muss die Präzision des ursprünglichen komprimierten Datensatzes um „ <code translate="no">sq_type</code> “ übersteigen.</p></li>
-<li><p><code translate="no">refine_k</code>: Dient als Vergrößerungsfaktor. Wenn beispielsweise Ihr „top <em>k“</em> 100 und „ <code translate="no">refine_k</code> “ 2 beträgt, führt das System eine Neureihung der 200 besten Kandidaten durch und gibt die besten 100 zurück, wodurch die Gesamtgenauigkeit verbessert wird.</p></li>
+<li><p><code translate="no">refine_k</code>: Dient als Vergrößerungsfaktor. Wenn beispielsweise Ihr „top <em>k“</em> 100 beträgt und „ <code translate="no">refine_k</code> “ auf 2 gesetzt ist, führt das System eine Neureihung der besten 200 Kandidaten durch und gibt die besten 100 zurück, wodurch die Gesamtgenauigkeit verbessert wird.</p></li>
 </ul></li>
 </ol>
 <p>Eine vollständige Liste der Parameter und gültigen Werte finden Sie unter <a href="/docs/de/hnsw-prq.md#Index-params">„Index-Parameter</a>“.</p>
@@ -161,9 +161,9 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>In dieser Konfiguration:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: Der Typ des zu erstellenden Index. Setzen Sie den Wert in diesem Beispiel auf „ <code translate="no">HNSW_PQ</code> “.</p></li>
+<li><p><code translate="no">index_type</code>: Der Typ des zu erstellenden Index. Setzen Sie den Wert in diesem Beispiel auf „ <code translate="no">HNSW_PRQ</code> “.</p></li>
 <li><p><code translate="no">metric_type</code>: Die Methode zur Berechnung des Abstands zwischen Vektoren. Zu den unterstützten Werten gehören „ <code translate="no">COSINE</code> “, „ <code translate="no">L2</code> “ und „ <code translate="no">IP</code> “. Weitere Informationen finden Sie unter <a href="/docs/de/metric.md">„Metriktypen</a>“.</p></li>
-<li><p><code translate="no">params</code>: Zusätzliche Konfigurationsoptionen für die Erstellung des Index. Weitere Informationen finden Sie unter <a href="/docs/de/hnsw-prq.md#Index-building-params">„Parameter für die Indexerstellung</a>“.</p></li>
+<li><p><code translate="no">params</code>: Zusätzliche Konfigurationsoptionen für die Indexerstellung. Weitere Informationen finden Sie unter <a href="/docs/de/hnsw-prq.md#Index-building-params">„Parameter für die Indexerstellung</a>“.</p></li>
 </ul>
 <p>Sobald die Indexparameter konfiguriert sind, können Sie den Index erstellen, indem Sie die Methode „ <code translate="no">create_index()</code> “ direkt aufrufen oder die Indexparameter an die Methode „ <code translate="no">create_collection</code> “ übergeben. Weitere Informationen finden Sie unter <a href="/docs/de/create-collection.md">„Sammlung erstellen</a>“.</p>
 <h2 id="Search-on-index" class="common-anchor-header">Suche im Index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
@@ -232,14 +232,14 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Die folgende Tabelle listet die Parameter auf, die bei <a href="/docs/de/hnsw-prq.md#Build-index">der Erstellung eines Indexes</a> in „ <code translate="no">params</code> “ konfiguriert werden können.</p>
+    </button></h3><p>Die folgende Tabelle listet die Parameter auf, die in „ <code translate="no">params</code> “ beim <a href="/docs/de/hnsw-prq.md#Build-index">Erstellen eines Indexes</a> konfiguriert werden können.</p>
 <table>
    <tr>
      <th></th>
      <th><p>Parameter</p></th>
      <th><p>Beschreibung</p></th>
      <th><p>Wertebereich</p></th>
-     <th><p>Empfehlung zur Optimierung</p></th>
+     <th><p>Optimierungsempfehlung</p></th>
    </tr>
    <tr>
      <td><p>HNSW</p></td>
@@ -250,7 +250,7 @@ Dieser Parameter wirkt sich direkt sowohl auf die Indexerstellung als auch auf d
  <strong>Bereich</strong>: [2, 2048]</p>
 <p><strong>Standardwert</strong>: <code translate="no">30</code> (bis zu 30 ausgehende und 30 eingehende Kanten pro Knoten)</p></td>
      <td><p>Ein größerer Wert für „ <code translate="no">M</code> “ führt im Allgemeinen zu <strong>einer höheren Genauigkeit</strong>, <strong>erhöht</strong> jedoch <strong>den Speicherbedarf</strong> und <strong>verlangsamt sowohl die Indexerstellung als auch die Suche</strong>.
-Erwägen Sie eine Erhöhung von „ <code translate="no">M</code> “ für Datensätze mit hoher Dimensionalität oder wenn eine hohe Wiederauffindbarkeit entscheidend ist.</p>
+Erwägen Sie eine Erhöhung von „ <code translate="no">M</code> “ für Datensätze mit hoher Dimensionalität oder wenn ein hoher Recall entscheidend ist.</p>
 <p>Erwägen Sie eine Verringerung von ` <code translate="no">M</code> `, wenn Speicherverbrauch und Suchgeschwindigkeit im Vordergrund stehen.</p>
 <p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [5, 100].</p></td>
    </tr>
@@ -292,7 +292,7 @@ Erwägen Sie eine Erhöhung von „ <code translate="no">efConstruction</code> �
    <tr>
      <td></td>
      <td><p><code translate="no">nrq</code></p></td>
-     <td><p>Steuert, wie viele Rest-Subquantisierer in der RQ-Stufe verwendet werden. Mehr Subquantisierer ermöglichen potenziell eine stärkere Komprimierung, können jedoch zu einem höheren Informationsverlust führen.</p></td>
+     <td><p>Steuert, wie viele Rest-Subquantisierer in der RQ-Stufe verwendet werden. Mehr Subquantisierer ermöglichen potenziell eine höhere Kompression, können jedoch zu einem größeren Informationsverlust führen.</p></td>
      <td><p><strong>Typ</strong>: Ganzzahl
  <strong>Bereich</strong>: [1, 16]</p>
 <p><strong>Standardwert</strong>: <code translate="no">2</code></p></td>
@@ -301,7 +301,7 @@ Erwägen Sie eine Erhöhung von „ <code translate="no">efConstruction</code> �
    <tr>
      <td></td>
      <td><p><code translate="no">refine</code></p></td>
-     <td><p>Ein boolesches Flag, das steuert, ob während der Suche ein Verfeinerungsschritt angewendet wird. Bei der Verfeinerung werden die ursprünglichen Ergebnisse neu geordnet, indem die exakten Abstände zwischen dem Abfragevektor und den Kandidaten berechnet werden.</p></td>
+     <td><p>Ein boolesches Flag, das steuert, ob während der Suche ein Verfeinerungsschritt angewendet wird. Bei der Verfeinerung werden die anfänglichen Ergebnisse neu geordnet, indem die exakten Abstände zwischen dem Abfragevektor und den Kandidaten berechnet werden.</p></td>
      <td><p><strong>Typ</strong>: Boolesch
  <strong>Bereich</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
 <p><strong>Standardwert</strong>: <code translate="no">false</code></p></td>
@@ -312,7 +312,7 @@ Erwägen Sie eine Erhöhung von „ <code translate="no">efConstruction</code> �
      <td><p><code translate="no">refine_type</code></p></td>
      <td><p>Legt die Genauigkeit der Daten fest, die während des Verfeinerungsprozesses verwendet werden.
  Diese Genauigkeit muss höher sein als die der komprimierten Vektoren (wie durch die Parameter „ <code translate="no">m</code> “ und „ <code translate="no">nbits</code> “ festgelegt).</p></td>
-     <td><p><strong>Typ</strong>: Zeichenfolge
+     <td><p><strong>Typ</strong>: Zeichenkette
  <strong>Bereich</strong>: [ <code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code> ]</p>
 <p><strong>Standardwert</strong>: Keiner</p></td>
      <td><p>Verwenden Sie <code translate="no">FP32</code> für maximale Genauigkeit bei höherem Speicherbedarf oder <code translate="no">SQ6</code>/<code translate="no">SQ8</code> für eine bessere Komprimierung. <code translate="no">BF16</code> und <code translate="no">FP16</code> bieten eine ausgewogene Alternative.</p></td>
@@ -350,9 +350,9 @@ Erwägen Sie eine Erhöhung von „ <code translate="no">efConstruction</code> �
      <td><p><strong>Typ</strong>: Ganzzahl
  <strong>Bereich</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Standardwert</strong>: <em>limit</em> (anzuzeigende TopK-Nächste-Nachbarn)</p></td>
-     <td><p>Ein größerer „ <code translate="no">ef</code> “-Wert führt im Allgemeinen zu <strong>einer höheren Suchgenauigkeit</strong>, da mehr potenzielle Nachbarn berücksichtigt werden. Dies <strong>verlängert</strong> jedoch auch <strong>die Suchzeit</strong>.
+     <td><p>Ein größerer Wert für „ <code translate="no">ef</code> “ führt im Allgemeinen zu <strong>einer höheren Suchgenauigkeit</strong>, da mehr potenzielle Nachbarn berücksichtigt werden. Dies <strong>verlängert</strong> jedoch auch <strong>die Suchzeit</strong>.
 Erwägen Sie eine Erhöhung von „ <code translate="no">ef</code> “, wenn es entscheidend ist, einen hohen Recall zu erzielen, und die Suchgeschwindigkeit weniger wichtig ist.</p>
-<p>Erwägen Sie eine Verringerung von „ <code translate="no">ef</code> “, um einer schnelleren Suche Vorrang zu geben, insbesondere in Szenarien, in denen eine leichte Verringerung der Genauigkeit akzeptabel ist.</p>
+<p>Erwägen Sie eine Verringerung von „ <code translate="no">ef</code> “, um schnellere Suchvorgänge zu priorisieren, insbesondere in Szenarien, in denen eine leichte Verringerung der Genauigkeit akzeptabel ist.</p>
 <p>In den meisten Fällen empfehlen wir, einen Wert innerhalb dieses Bereichs festzulegen: [K, 10K].</p></td>
    </tr>
    <tr>
@@ -362,6 +362,6 @@ Erwägen Sie eine Erhöhung von „ <code translate="no">ef</code> “, wenn es 
      <td><p><strong>Typ</strong>: Float
  <strong>Bereich</strong>: [1, <em>float_max</em>)</p>
 <p><strong>Standardwert</strong>: 1</p></td>
-     <td><p>Höhere Werte für „ <code translate="no">refine_k</code> “ können den Recall und die Genauigkeit verbessern, erhöhen jedoch auch die Suchzeit und den Ressourcenverbrauch. Ein Wert von 1 bedeutet, dass der Verfeinerungsprozess nur die ursprünglichen Top-K-Ergebnisse berücksichtigt.</p></td>
+     <td><p>Höhere Werte für „ <code translate="no">refine_k</code> “ können den Recall und die Genauigkeit verbessern, erhöhen jedoch auch die Suchzeit und den Ressourcenverbrauch. Ein Wert von 1 bedeutet, dass der Verfeinerungsprozess nur die anfänglichen Top-K-Ergebnisse berücksichtigt.</p></td>
    </tr>
 </table>

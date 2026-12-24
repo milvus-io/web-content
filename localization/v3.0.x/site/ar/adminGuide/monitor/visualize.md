@@ -4,7 +4,7 @@ title: تصور المقاييس
 related_key: 'monitor, alert'
 summary: تعرف على كيفية عرض مؤشرات Milvus في Grafana.
 ---
-<h1 id="Visualize-Milvus-Metrics-in-Grafana" class="common-anchor-header">تصور مقاييس Milvus في Grafana<button data-href="#Visualize-Milvus-Metrics-in-Grafana" class="anchor-icon" translate="no">
+<h1 id="Visualize-Milvus-Metrics-in-Grafana" class="common-anchor-header">عرض مقاييس Milvus في Grafana<button data-href="#Visualize-Milvus-Metrics-in-Grafana" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -21,7 +21,7 @@ summary: تعرف على كيفية عرض مؤشرات Milvus في Grafana.
       </svg>
     </button></h1><p>يصف هذا الموضوع كيفية عرض مقاييس Milvus باستخدام Grafana.</p>
 <p>كما هو موضح في <a href="/docs/ar/monitor.md">دليل المراقبة،</a> تحتوي المقاييس على معلومات مفيدة مثل مقدار الذاكرة التي يستخدمها مكون Milvus معين. تساعدك مراقبة المقاييس على فهم أداء Milvus وحالة تشغيله بشكل أفضل، بحيث يمكنك تعديل تخصيص الموارد في الوقت المناسب.</p>
-<p>التصور هو رسم بياني يوضح التغير في استخدام الموارد بمرور الوقت، مما يسهل عليك رؤية التغيرات في استخدام الموارد وملاحظتها بسرعة، خاصةً عند وقوع حدث ما.</p>
+<p>التصور هو مخطط يوضح التغير في استخدام الموارد بمرور الوقت، مما يسهل عليك رؤية التغيرات في استخدام الموارد وملاحظتها بسرعة، خاصةً عند وقوع حدث ما.</p>
 <p>يستخدم هذا البرنامج التعليمي Grafana، وهي منصة مفتوحة المصدر لتحليلات السلاسل الزمنية، لتصور مختلف مقاييس الأداء لمجموعة Milvus التي تم نشرها على Kubernetes (K8s).</p>
 <h2 id="Prerequisites" class="common-anchor-header">المتطلبات المسبقة<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -73,7 +73,7 @@ summary: تعرف على كيفية عرض مؤشرات Milvus في Grafana.
         ></path>
       </svg>
     </button></h3><p>قم بتنزيل واستيراد لوحة معلومات Milvus من ملف JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

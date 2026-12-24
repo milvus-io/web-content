@@ -2,8 +2,8 @@
 id: scann.md
 title: SCANN
 summary: >-
-  Milvus 中的 SCANN 索引由谷歌的 ScaNN
-  库提供支持，旨在解决向量相似性搜索的扩展难题，在速度和准确性之间取得平衡，即使在传统上会给大多数搜索算法带来挑战的大型数据集上也是如此。
+  Milvus 中的 SCANN 索引基于 Google 的 ScaNN
+  库构建，旨在解决向量相似性搜索的扩展性难题，即使在传统上对大多数搜索算法都构成挑战的大型数据集上，也能在速度与准确性之间取得平衡。
 ---
 <h1 id="SCANN" class="common-anchor-header">SCANN<button data-href="#SCANN" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -20,7 +20,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>在谷歌<a href="https://github.com/google-research/google-research/blob/master/scann%2FREADME.md">ScaNN</a>库的支持下，Milvus 中的<code translate="no">SCANN</code> 索引旨在应对向量相似性搜索的扩展挑战，在速度和准确性之间取得平衡，即使是在传统上会给大多数搜索算法带来挑战的大型数据集上也是如此。</p>
+    </button></h1><p>Milvus 中的<code translate="no">SCANN</code> 索引基于 Google 的<a href="https://github.com/google-research/google-research/blob/master/scann%2FREADME.md">ScaNN</a>库构建，旨在解决向量相似度搜索的可扩展性难题，即使面对传统搜索算法难以处理的大型数据集，也能在速度与准确性之间取得平衡。</p>
 <h2 id="Overview" class="common-anchor-header">概述<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -36,23 +36,25 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>ScaNN 是为解决向量搜索中最大的挑战之一而设计的：即使数据集越来越大、越来越复杂，也能在高维空间中高效地找到最相关的向量。它的架构将向量搜索过程分解为不同的阶段：</p>
-<p>
+    </button></h2><p>ScaNN旨在解决向量搜索中最大的挑战之一：即使在数据集规模不断扩大、复杂度不断提升的情况下，也能在高维空间中高效地找到最相关的向量。其架构将向量搜索过程分解为几个明确的阶段：</p>
+<p><span class="img-wrapper">
   
-   <span class="img-wrapper"> <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/scann.png" alt="Scann" class="doc-image" id="scann" />
-   </span> <span class="img-wrapper"> <span>扫描</span> </span></p>
+   <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/scann.png" alt="Scann" class="doc-image" id="scann" /> 
+   <span>Scann</span>
+  
+ </span></p>
 <ol>
-<li><p><strong>分区</strong>：将数据集划分为簇。这种方法只关注相关数据子集，而不是扫描整个数据集，从而缩小了搜索空间，节省了时间和处理资源。ScaNN 通常使用<a href="https://zilliz.com/blog/k-means-clustering">k-means</a> 等聚类算法来识别聚类，从而更高效地执行相似性搜索。</p></li>
-<li><p><strong>量化</strong>：ScaNN 在分区后采用一种称为<a href="https://arxiv.org/abs/1908.10396">各向异性向量量化的量化</a>过程。传统的量化侧重于最小化原始向量和压缩向量之间的整体距离，这对于<a href="https://papers.nips.cc/paper/5329-asymmetric-lsh-alsh-for-sublinear-time-maximum-inner-product-search-mips.pdf">最大内积搜索（MIPS）</a>等任务来说并不理想，因为在这类任务中，相似性是由向量的内积而非直接距离决定的。各向异性量化则优先保留向量之间的平行分量，或对计算精确内积最重要的部分。通过这种方法，ScaNN 可以仔细地将压缩向量与查询对齐，从而保持较高的 MIPS 精度，实现更快、更精确的相似性搜索。</p></li>
-<li><p><strong>重新排序</strong>：重新排序阶段是最后一步，ScaNN 在此阶段对分区和量化阶段的搜索结果进行微调。这种重新排序会对排名靠前的候选向量进行精确的内积计算，确保最终结果高度准确。重新排序在高速推荐引擎或图像搜索应用中至关重要，在这些应用中，最初的过滤和聚类是粗略的一层，而最后阶段则确保只向用户返回最相关的结果。</p></li>
+<li><p><strong>分区</strong>：将数据集划分为簇。该方法通过仅关注相关数据子集而非扫描整个数据集，从而缩小搜索空间，节省时间和处理资源。ScaNN通常<a href="https://zilliz.com/blog/k-means-clustering">使用k-means等</a>聚类算法来识别簇，从而更高效地执行相似度搜索。</p></li>
+<li><p><strong>量化</strong>：分区完成后，ScaNN 应用一种称为<a href="https://arxiv.org/abs/1908.10396">各向异性向量量化的</a>过程。传统量化侧重于最小化原始向量与压缩向量之间的总体距离，但这对于<a href="https://papers.nips.cc/paper/5329-asymmetric-lsh-alsh-for-sublinear-time-maximum-inner-product-search-mips.pdf">最大内积搜索（MIPS）</a>等任务并不理想——在这些任务中，相似性由向量的内积决定，而非直接距离。 而各向异性量化则优先保留向量之间的平行分量，即对计算精确内积至关重要的部分。这种方法使 ScaNN 能够通过将压缩向量与查询向量精确对齐，从而保持较高的 MIPS 准确率，实现更快、更精确的相似性搜索。</p></li>
+<li><p><strong>重新排序</strong>：重新排序阶段是最后一步，ScaNN 会在此阶段对分区和量化阶段得到的搜索结果进行微调。该重新排序过程会对排名前列的候选向量应用精确的内积计算，确保最终结果具有极高的准确性。 在高速推荐引擎或图像搜索应用中，重新排序至关重要——初始过滤和聚类作为粗略筛选层，而最后阶段则确保仅将最相关的结果返回给用户。</p></li>
 </ol>
-<p><code translate="no">SCANN</code> 的性能由两个关键参数控制，您可以对速度和准确性之间的平衡进行微调：</p>
+<p><code translate="no">SCANN</code> 的性能由两个关键参数控制，这些参数可让您在速度与准确性之间进行精细调整：</p>
 <ul>
-<li><p><code translate="no">with_raw_data</code>:控制原始向量数据是否与量化表示同时存储。启用该参数可提高重新排序时的准确性，但会增加存储需求。</p></li>
-<li><p><code translate="no">reorder_k</code>:确定在重新排序的最后阶段对多少候选对象进行细化。数值越大，准确率越高，但搜索延迟也会增加。</p></li>
+<li><p><code translate="no">with_raw_data</code>: 控制是否在量化表示旁存储原始向量数据。启用此参数可在重新排序过程中提高准确性，但会增加存储需求。</p></li>
+<li><p><code translate="no">reorder_k</code>: 决定在最终重新排序阶段将候选结果精简为多少个。数值越高，准确性越高，但搜索延迟也会增加。</p></li>
 </ul>
-<p>有关针对特定用例优化这些参数的详细指导，请参阅<a href="/docs/zh/scann.md#Index-params">索引参数</a>。</p>
-<h2 id="Build-index" class="common-anchor-header">建立索引<button data-href="#Build-index" class="anchor-icon" translate="no">
+<p>有关针对具体用例优化这些参数的详细指南，请参阅<a href="/docs/zh/scann.md#Index-params">索引参数</a>。</p>
+<h2 id="Build-index" class="common-anchor-header">构建索引<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -67,7 +69,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>要在 Milvus 中的向量场上建立<code translate="no">SCANN</code> 索引，请使用<code translate="no">add_index()</code> 方法，指定<code translate="no">index_type</code>,<code translate="no">metric_type</code>, 以及索引的附加参数。</p>
+    </button></h2><p>要在 Milvus 的向量字段上构建<code translate="no">SCANN</code> 索引，请使用<code translate="no">add_index()</code> 方法，并指定<code translate="no">index_type</code> 、<code translate="no">metric_type</code> 以及索引的其他参数。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -83,18 +85,18 @@ index_params.add_index(
     } <span class="hljs-comment"># Index building params</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>在此配置中</p>
+<p>在此配置中：</p>
 <ul>
-<li><p><code translate="no">index_type</code>:要建立的索引类型。在本例中，将值设为<code translate="no">SCANN</code> 。</p></li>
-<li><p><code translate="no">metric_type</code>:用于计算向量间距离的方法。支持的值包括<code translate="no">COSINE</code>,<code translate="no">L2</code>, 和<code translate="no">IP</code> 。有关详情，请参阅<a href="/docs/zh/metric.md">公制类型</a>。</p></li>
-<li><p><code translate="no">params</code>:用于建立索引的附加配置选项。</p>
+<li><p><code translate="no">index_type</code>: 要构建的索引类型。在此示例中，将值设置为<code translate="no">SCANN</code> 。</p></li>
+<li><p><code translate="no">metric_type</code>: 用于计算向量之间距离的方法。支持的值包括<code translate="no">COSINE</code> 、<code translate="no">L2</code> 和<code translate="no">IP</code> 。详情请参阅<a href="/docs/zh/metric.md">“度量类型”</a>。</p></li>
+<li><p><code translate="no">params</code>: 构建索引的其他配置选项。</p>
 <ul>
-<li><code translate="no">with_raw_data</code>:是否在存储量化表示的同时存储原始向量数据。</li>
+<li><code translate="no">with_raw_data</code>: 是否在存储量化表示的同时也存储原始向量数据。</li>
 </ul>
-<p>要了解<code translate="no">SCANN</code> 索引可用的更多构建<a href="/docs/zh/scann.md#Index-building-params">参数</a>，请参阅<a href="/docs/zh/scann.md#Index-building-params">索引构建参数</a>。</p></li>
+<p>要了解<code translate="no">SCANN</code> 索引可用的更多构建参数，请参阅“<a href="/docs/zh/scann.md#Index-building-params">索引构建参数</a>”。</p></li>
 </ul>
-<p>配置好索引参数后，可直接使用<code translate="no">create_index()</code> 方法或在<code translate="no">create_collection</code> 方法中传递索引参数来创建索引。有关详情，请参阅<a href="/docs/zh/create-collection.md">创建 Collections</a>。</p>
-<h2 id="Search-on-index" class="common-anchor-header">在索引上搜索<button data-href="#Search-on-index" class="anchor-icon" translate="no">
+<p>配置好索引参数后，您可以直接使用<code translate="no">create_index()</code> 方法创建索引，或在<code translate="no">create_collection</code> 方法中传入索引参数。有关详细信息，请参阅<a href="/docs/zh/create-collection.md">“创建 Collection”</a>。</p>
+<h2 id="Search-on-index" class="common-anchor-header">在索引上进行搜索<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -109,7 +111,7 @@ index_params.add_index(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>建立索引并插入实体后，就可以在索引上执行相似性搜索。</p>
+    </button></h2><p>索引构建完成且实体插入后，即可对索引执行相似度搜索。</p>
 <pre><code translate="no" class="language-python">search_params = {
     <span class="hljs-string">&quot;params&quot;</span>: {
         <span class="hljs-string">&quot;reorder_k&quot;</span>: <span class="hljs-number">10</span>, <span class="hljs-comment"># Number of candidates to refine</span>
@@ -125,14 +127,14 @@ res = MilvusClient.search(
     search_params=search_params
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>在此配置中</p>
+<p>在此配置中：</p>
 <ul>
-<li><p><code translate="no">params</code>:在索引上搜索的其他配置选项。</p>
+<li><p><code translate="no">params</code>：针对索引搜索的附加配置选项。</p>
 <ul>
-<li><code translate="no">reorder_k</code>:在重新排序阶段要细化的候选实体数量。</li>
-<li><code translate="no">nprobe</code>:要搜索的聚类数量。</li>
+<li><code translate="no">reorder_k</code>: 在重新排序阶段用于进一步筛选的候选项数量。</li>
+<li><code translate="no">nprobe</code>: 要搜索的聚类数量。</li>
 </ul>
-<p>要了解<code translate="no">SCANN</code> 索引可用的更多搜索<a href="/docs/zh/scann.md#Index-specific-search-params">参数</a>，请参阅<a href="/docs/zh/scann.md#Index-specific-search-params">特定于索引的搜索参数</a>。</p></li>
+<p>如需了解<code translate="no">SCANN</code> 索引支持的更多搜索参数，请参阅<a href="/docs/zh/scann.md#Index-specific-search-params">“索引特定搜索参数</a>”。</p></li>
 </ul>
 <h2 id="Index-params" class="common-anchor-header">索引参数<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -149,8 +151,8 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>本节概述了用于建立索引和在索引上执行搜索的参数。</p>
-<h3 id="Index-building-params" class="common-anchor-header">索引建立参数<button data-href="#Index-building-params" class="anchor-icon" translate="no">
+    </button></h2><p>本节概述了用于构建索引以及在索引上执行搜索的参数。</p>
+<h3 id="Index-building-params" class="common-anchor-header">索引构建参数<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -165,28 +167,41 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下表列出了<a href="/docs/zh/scann.md#Build-index">建立索引</a>时可在<code translate="no">params</code> 中配置的参数。</p>
+    </button></h3><p>下表列出了在<code translate="no">params</code> 中<a href="/docs/zh/scann.md#Build-index">构建索引</a>时可配置的参数。</p>
 <table>
    <tr>
      <th><p>参数</p></th>
-     <th><p>说明</p></th>
+     <th><p>描述</p></th>
      <th><p>值范围</p></th>
-     <th><p>调整建议</p></th>
+     <th><p>调优建议</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">nlist</code></p></td>
-     <td><p>群组单位数</p></td>
+     <td><p>集群单元数</p></td>
      <td><p>[1, 65536]</p></td>
-     <td><p>较高的<em>nlist</em>会提高剪枝效率，通常会加快粗搜索速度，但分区可能会变小，从而降低召回率；较低的<em>nlist</em>会扫描较大的簇，提高召回率，但会减慢搜索速度。</p></td>
+     <td><p>较大的<em>nlist</em>值可提高剪枝效率，通常能加快粗略搜索的速度，但分区可能变得过小，从而降低召回率；较小的<em>nlist</em>值会扫描更大的聚类，虽然能提高召回率，但会减慢搜索速度。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">use_super_kmeans</code></p></td>
+     <td><p>是否使用 SuperKMeans（一种优化的 k-means 实现）来训练基于 IVF 的粗略量化器，该量化器在索引构建过程中生成<code translate="no">nlist</code> 分区。</p></td>
+     <td><p><strong>类型</strong>：布尔型</p><p><strong>范围</strong>：<code translate="no">true</code> ，<code translate="no">false</code></p><p><strong>默认值</strong>：<code translate="no">true</code></p></td>
+     <td><p>在大多数情况下，请保留默认值<code translate="no">true</code> 。当向量维度小于32时，无论此设置如何，索引构建都会自动回退到标准k-means聚类。</p><p>仅当您需要复现早期 Milvus 版本的训练行为，或在默认设置下观察到训练问题时，才将其设置为<code translate="no">false</code> 。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>是否在量化表示的同时存储原始向量数据。启用后，在重新排序阶段，可以使用原始向量而不是量化近似值来进行更精确的相似性计算。</p></td>
-     <td><p><strong>类型</strong>：布尔布尔</p><p><strong>范围</strong> <code translate="no">true</code>,<code translate="no">false</code></p><p><strong>默认值</strong>：<code translate="no">true</code></p></td>
-     <td><p>设置为<code translate="no">true</code> 以获得<strong>更高的搜索精度</strong>，并且存储空间不是首要考虑因素。原始向量数据可在重新排序时进行更精确的相似性计算。</p><p>设置为<code translate="no">false</code> 可<strong>减少存储开销</strong>和内存使用，尤其是对于大型数据集。不过，由于重新排序阶段将使用量化向量，这可能会导致搜索精度略微降低。</p><p><strong>建议</strong>使用：对于准确性要求较高的生产应用，请使用<code translate="no">true</code> 。</p></td>
+     <td><p>是否在量化表示旁存储原始向量数据。启用此选项后，在重新排序阶段将使用原始向量而非量化近似值，从而实现更精确的相似度计算。</p></td>
+     <td><p><strong>类型</strong>：布尔值</p><p><strong>范围</strong>：<code translate="no">true</code> ，<code translate="no">false</code></p><p><strong>默认值</strong>：<code translate="no">true</code></p></td>
+     <td><p>若<strong>搜索精度要求较高</strong>且存储空间不是主要考虑因素，请设置为<code translate="no">true</code> 。原始向量数据可在重新排序阶段实现更精确的相似度计算。</p><p>设置为<code translate="no">false</code> 可<strong>降低存储开销</strong>和内存占用，尤其适用于大型数据集。但这可能会导致搜索精度略有降低，因为重新排序阶段将使用量化向量。</p><p><strong>推荐</strong>：在精度至关重要的生产环境中，请使用<code translate="no">true</code> 。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">sub_dim</code></p></td>
+     <td><p>量化阶段中每个子空间的维度。子量化器的数量等于向量维度除以<code translate="no">sub_dim</code> 。向量维度（<em>dim</em>）必须是<code translate="no">sub_dim</code> 的倍数；否则索引构建将失败。</p></td>
+     <td><p><strong>类型</strong>：整数</p><p><strong>范围</strong>：[1, 65536]</p><p><strong>默认值</strong>：<code translate="no">2</code></p></td>
+     <td><p>在大多数情况下，请保留默认值<code translate="no">2</code> 。较大的<code translate="no">sub_dim</code> 会减少子量化器的数量，从而降低索引大小和搜索精度；较小的<code translate="no">sub_dim</code> 可提高量化粒度，但会以索引变大、搜索变慢为代价。</p><p>确保向量维度是<code translate="no">sub_dim</code> 的倍数。</p></td>
    </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">特定索引搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<p>默认情况下，SCANN 会训练基于 IVF 的粗量化器，该量化器使用<strong>SuperKMeans</strong>（一种优化的 k-means 实现，<code translate="no">use_super_kmeans</code> 的默认值为<code translate="no">true</code> ）来创建<code translate="no">nlist</code> 个分区。当向量维度小于 32 时，索引构建会自动回退到标准的 k-means 聚类。 若要禁用 SuperKMeans，请在索引构建配置文件<code translate="no">params</code> 中将<code translate="no">use_super_kmeans</code> 设置为<code translate="no">false</code> 。</p>
+<h3 id="Index-specific-search-params" class="common-anchor-header">索引特定搜索参数<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -201,24 +216,24 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下表列出了<a href="/docs/zh/scann.md#Search-on-index">在索引上搜索</a>时可在<code translate="no">search_params.params</code> 中配置的参数。</p>
+    </button></h3><p>下表列出了在<code translate="no">search_params.params</code> 中<a href="/docs/zh/scann.md#Search-on-index">针对该索引进行搜索</a>时可配置的参数。</p>
 <table>
    <tr>
      <th><p>参数</p></th>
-     <th><p>说明</p></th>
+     <th><p>描述</p></th>
      <th><p>值范围</p></th>
-     <th><p>调整建议</p></th>
+     <th><p>调优建议</p></th>
    </tr>
    <tr>
      <td><p><code translate="no">reorder_k</code></p></td>
-     <td><p>控制在重新排序阶段精炼的候选向量数量。该参数决定了使用更精确的相似性计算方法重新评估初始分区和量化阶段的前几名候选向量的数量。</p></td>
-     <td><p><strong>类型</strong>：整数</p><p><strong>范围</strong>： [1, int_max[1，<em>int_max］</em></p><p><strong>默认值</strong>：无无</p></td>
-     <td><p><code translate="no">reorder_k</code> 越大，<strong>搜索精度越高</strong>，因为在最后的细化阶段会考虑更多的候选项。不过，这也会因为额外的计算而<strong>增加搜索时间</strong>。</p><p>如果实现高召回率至关重要，而搜索速度又不是那么重要，那么可以考虑提高<code translate="no">reorder_k</code> 。一个好的起点是 2-5 倍于所需的<code translate="no">limit</code> （返回的前 K 个结果）。</p><p>考虑降低<code translate="no">reorder_k</code> 以优先加快搜索速度，尤其是在可以接受准确率略有下降的情况下。</p><p>在大多数情况下，我们建议您在此范围内设置一个值：<em>[limit</em>，<em>limit</em>* 5]。</p></td>
+     <td><p>控制在重新排序阶段进行细化的候选向量数量。该参数决定了从初始分区和量化阶段中，有多少个顶级候选项将使用更精确的相似度计算进行重新评估。如果未设置，<code translate="no">reorder_k</code> 将默认使用<em>limit</em>（请求的 TopK 结果数量）。</p></td>
+     <td><p><strong>类型</strong>：整数</p><p><strong>范围</strong>：[1,<em>int_max</em>]</p><p><strong>默认值</strong>：<em>limit</em></p></td>
+     <td><p>通常，较大的<code translate="no">reorder_k</code> 值会<strong>提高搜索精度</strong>，因为在最终优化阶段会考虑更多的候选向量。但是，由于计算量增加，这也会<strong>延长搜索时间</strong>。</p><p>其值必须大于或等于<em>limit</em>；否则搜索将返回错误。</p><p>当实现高召回率至关重要，而搜索速度并非首要考虑因素时，可考虑增加<code translate="no">reorder_k</code> 的值。一个不错的起始点是目标<code translate="no">limit</code> （要返回的TopK结果）的2-5倍。</p><p>若需优先保证搜索速度，特别是当允许精度略有降低时，请考虑降低<code translate="no">reorder_k</code> 。</p><p>在大多数情况下，我们建议您将该值设置在此范围内：[<em>limit</em>,<em>limit</em>* 5]。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">nprobe</code></p></td>
-     <td><p>搜索候选集群的数量。</p></td>
-     <td><p><strong>类型</strong>：整数</p><p><strong>范围</strong>： [1, nlist[1，<em>nlist］</em></p><p><strong>默认值</strong>：<code translate="no">8</code></p></td>
-     <td><p>较高的值允许搜索更多的群集，通过扩大搜索范围提高召回率，但代价是增加查询延迟。</p><p>设置<code translate="no">nprobe</code> 与<code translate="no">nlist</code> 成比例，以平衡速度和准确性。</p><p>在大多数情况下，我们建议您在此范围内设置值：[1，nlist]。</p></td>
+     <td><p>用于搜索候选人的聚类数量。</p></td>
+     <td><p><strong>类型</strong>：整数</p><p><strong>范围</strong>：[1,<em>nlist</em>]</p><p><strong>默认值</strong>：<code translate="no">8</code></p></td>
+     <td><p>较大的数值允许搜索更多的聚类，通过扩大搜索范围来提高召回率，但会以增加查询延迟为代价。</p><p>请将<code translate="no">nprobe</code> 的值与<code translate="no">nlist</code> 成比例设置，以平衡速度与准确性。</p><p>在大多数情况下，建议您将该值设置在此范围内：[1, nlist]。</p></td>
    </tr>
 </table>

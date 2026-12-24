@@ -62,7 +62,7 @@ title: Kubernetes上でMilvusを実行するための要件
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Kubernetes クラスタは、Linux プラットフォーム上で実行することを推奨します。</p>
+    </button></h2><p>Kubernetes クラスタは Linux プラットフォーム上で実行することを推奨します。</p>
 <p>kubectl は Kubernetes 用のコマンドラインツールです。クラスターとマイナーバージョンが 1 つ以内の違いにある kubectl バージョンを使用してください。kubectl の最新バージョンを使用することで、予期せぬ問題を回避できます。</p>
 <p>Kubernetes クラスタをローカルで実行する場合は、minikube が必要です。minikube には Docker が依存関係として必要です。Helm を使用して Milvus をインストールする前に、Docker をインストールしてください。詳細については、<a href="https://docs.docker.com/get-docker">「Docker の入手方法</a>」を参照してください。</p>
 <table>
@@ -80,7 +80,7 @@ title: Kubernetes上でMilvusを実行するための要件
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td><a href="#Additional-disk-requirements">追加のディスク要件を</a>参照してください。</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>組み込みモードの Milvus にバンドルされています。サービスモードの Milvus v3.0.7 では、サーバーイメージ<code translate="no">v0.1.50</code> を使用してください。</td><td>デフォルトのメッセージキュー。Woodpecker 専用サービスの場合は、<code translate="no">woodpecker.image.tag</code> を、<a href="/docs/ja/woodpecker.md#Milvus-and-Woodpecker-versions">お使いの Milvus リリースに推奨されるイメージ</a>に設定してください。</td></tr>
+<tr><td>Woodpecker</td><td>組み込みモードの Milvus にバンドルされています。サービスモードの Milvus v3.0.8 では、サーバーイメージ<code translate="no">v0.1.50</code> を使用してください。</td><td>デフォルトのメッセージキュー。専用の Woodpecker サービスを使用する場合は、<code translate="no">woodpecker.image.tag</code> を、<a href="/docs/ja/woodpecker.md#Milvus-and-Woodpecker-versions">お使いの Milvus リリースに推奨されるイメージ</a>に設定してください。</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>オプション — メッセージキューをPulsarに切り替える場合のみ。デフォルトではインストールされません。</td></tr>
 </tbody>
 </table>
@@ -99,7 +99,7 @@ title: Kubernetes上でMilvusを実行するための要件
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>ディスクのパフォーマンスは etcd にとって極めて重要です。ローカルの NVMe SSD を使用することを強く推奨します。ディスクの応答が遅いと、クラスタの選出が頻繁に行われ、最終的に etcd サービスのパフォーマンスが低下する原因となります。</p>
+    </button></h3><p>ディスクのパフォーマンスは etcd にとって極めて重要です。ローカルの NVMe SSD を使用することを強く推奨します。ディスクの応答が遅いと、クラスタのエレクトションが頻繁に発生し、最終的には etcd サービスのパフォーマンスが低下する可能性があります。</p>
 <p>ディスクが要件を満たしているかどうかをテストするには、<a href="https://github.com/axboe/fio">fio</a> を使用してください。</p>
 <pre><code translate="no" class="language-bash"><span class="hljs-built_in">mkdir</span> test-data
 fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 --directory=test-data --size=2200m --bs=2300 --name=mytest
@@ -139,14 +139,14 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
 <ol>
 <li>minikubeのダウンロード</li>
 </ol>
-<p><a href="https://minikube.sigs.k8s.io/docs/start/">「Get Started</a>」ページにアクセスし、<strong>「What you’ll need」</strong>セクションに記載されている条件を満たしているか確認した後、対象プラットフォームに対応するボタンをクリックし、バイナリをダウンロードしてインストールするためのコマンドをコピーしてください。</p>
+<p><a href="https://minikube.sigs.k8s.io/docs/start/">「Get Started</a>」ページにアクセスし、<strong>「What you’ll need」</strong>セクションに記載されている条件を満たしているか確認した後、対象のプラットフォームに対応するボタンをクリックし、バイナリをダウンロードしてインストールするためのコマンドをコピーしてください。</p>
 <ol start="2">
 <li>minikube を使用して K8s クラスターを起動する</li>
 </ol>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">minikube start</span>
 <button class="copy-code-btn"></button></code></pre>
 <ol start="3">
-<li>K8sクラスタのステータスを確認する</li>
+<li>K8sクラスタの状態を確認する</li>
 </ol>
 <p>以下のコマンドを使用して、インストールされた K8s クラスタの状態を確認できます。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl cluster-info</span>

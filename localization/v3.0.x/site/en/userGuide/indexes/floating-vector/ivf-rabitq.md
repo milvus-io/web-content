@@ -2,11 +2,11 @@
 id: ivf-rabitq.md
 title: IVF_RABITQ
 summary: >-
-  The IVF_RABITQ index is a binary quantization-based indexing algorithm that
-  quantizes FP32 vectors into binary representations. It provides a highly
-  configurable compression ratio with optional refinement for improved recall
-  rates, making it suitable for applications requiring significant storage
-  optimization.
+  The IVF_RABITQ index is a quantization-based indexing algorithm that quantizes
+  FP32 vectors into RaBitQ representations with a configurable bit width (1 to 9
+  bits per dimension). It provides a highly configurable compression ratio with
+  optional refinement for improved recall rates, making it suitable for
+  applications requiring significant storage optimization.
 beta: Milvus 2.6.x
 ---
 <h1 id="IVFRABITQ" class="common-anchor-header">IVF_RABITQ<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.x</span><button data-href="#IVFRABITQ" class="anchor-icon" translate="no">
@@ -24,7 +24,7 @@ beta: Milvus 2.6.x
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>The <strong>IVF_RABITQ</strong> index is a <strong>binary quantization-based</strong> indexing algorithm that quantizes FP32 vectors into binary representations. This index offers exceptional storage efficiency with a 1-to-32 compression ratio while maintaining relatively good recall rates. It supports optional refinement to achieve higher recall at the cost of additional storage, making it a versatile replacement for <a href="/docs/ivf-sq8.md">IVF_SQ8</a> and <a href="/docs/ivf-flat.md">IVF_FLAT</a> in memory-constrained scenarios.</p>
+    </button></h1><p>The <strong>IVF_RABITQ</strong> index is a <strong>quantization-based</strong> indexing algorithm that quantizes FP32 vectors into RaBitQ representations, from 1-bit binary codes up to 9-bit multi-bit codes per dimension. This index offers exceptional storage efficiency with a 1-to-32 compression ratio at the default 1-bit encoding while maintaining relatively good recall rates. It supports optional refinement to achieve higher recall at the cost of additional storage, making it a versatile replacement for <a href="/docs/ivf-sq8.md">IVF_SQ8</a> and <a href="/docs/ivf-flat.md">IVF_FLAT</a> in memory-constrained scenarios.</p>
 <h2 id="Overview" class="common-anchor-header">Overview<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -107,7 +107,7 @@ beta: Milvus 2.6.x
     </button></h3><p>The <strong>IVF_RABITQ</strong> index combines IVF’s efficient clustering with RaBitQ’s advanced binary quantization:</p>
 <ol>
 <li><p><strong>Coarse Filtering</strong>: IVF partitions the vector space into clusters, significantly reducing the search scope by focusing on the most relevant cluster regions.</p></li>
-<li><p><strong>Binary Quantization</strong>: Within each cluster, RaBitQ compresses vectors into binary representations while preserving essential distance relationships through theoretical guarantees.</p></li>
+<li><p><strong>RaBitQ Quantization</strong>: Within each cluster, RaBitQ compresses vectors into compact per-dimension codes—1-bit binary codes by default, or multi-bit codes when <code translate="no">rbq_bits</code> is raised—while preserving essential distance relationships through theoretical guarantees.</p></li>
 <li><p><strong>Optional Refinement</strong>: When enabled, the index stores additional refined data using higher precision formats (SQ6, SQ8, FP16, BF16, or FP32) to improve recall rates at the cost of increased storage.</p></li>
 </ol>
 <p>Milvus implements IVF_RABITQ using the following FAISS factory strings:</p>
@@ -115,6 +115,9 @@ beta: Milvus 2.6.x
 <li>With refinement: <code translate="no">&quot;RR({dim}),IVF{nlist},RaBitQ,Refine({refine_index})&quot;</code></li>
 <li>Without refinement: <code translate="no">&quot;RR({dim}),IVF{nlist},RaBitQ&quot;</code></li>
 </ul>
+<div class="alert note">
+<p>The dedicated <a href="/docs/ivf-rabitq-fastscan.md">IVF_RABITQ_FASTSCAN</a> variant always uses a fixed 1-bit database encoding and does not accept <code translate="no">rbq_bits</code>. To build indexes with multi-bit database encodings, use a regular <code translate="no">IVF_RABITQ</code> index as described on this page.</p>
+</div>
 <h2 id="Build-index" class="common-anchor-header">Build index<button data-href="#Build-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -143,6 +146,7 @@ index_params.add_index(
     metric_type=<span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-comment"># Metric type used to measure similarity</span>
 <span class="highlighted-comment-line">    params={</span>
 <span class="highlighted-comment-line">        <span class="hljs-string">&quot;nlist&quot;</span>: <span class="hljs-number">1024</span>, <span class="hljs-comment"># Number of clusters for the index</span></span>
+<span class="highlighted-comment-line">        <span class="hljs-string">&quot;rbq_bits&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-comment"># Bits per dimension for database vector encoding</span></span>
 <span class="highlighted-comment-line">        <span class="hljs-string">&quot;refine&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-comment"># Enable refinement for higher recall</span></span>
 <span class="highlighted-comment-line">        <span class="hljs-string">&quot;refine_type&quot;</span>: <span class="hljs-string">&quot;SQ8&quot;</span> <span class="hljs-comment"># Refinement data format</span></span>
 <span class="highlighted-comment-line">    } <span class="hljs-comment"># Index building params</span></span>
@@ -152,8 +156,25 @@ index_params.add_index(
 <ul>
 <li><p><code translate="no">index_type</code>: The type of index to be built. In this example, set the value to <code translate="no">IVF_RABITQ</code>.</p></li>
 <li><p><code translate="no">metric_type</code>: The method used to calculate the distance between vectors. Supported values include <code translate="no">COSINE</code>, <code translate="no">L2</code>, and <code translate="no">IP</code>. For details, refer to <a href="/docs/metric.md">Metric Types</a>.</p></li>
-<li><p><code translate="no">params</code>: Additional configuration options for building the index. For details, refer to <a href="/docs/ivf-rabitq.md#Index-building-params">Index building params</a>.</p></li>
+<li><p><code translate="no">params</code>: Additional configuration options for building the index. For details, refer to <a href="/docs/ivf-rabitq.md#Index-building-params">Index building params</a>.</p>
+<ul>
+<li><code translate="no">rbq_bits</code>: Number of bits each dimension of the database vectors is encoded with. The default <code translate="no">1</code> uses baseline RaBitQ binary codes; values from <code translate="no">2</code> to <code translate="no">9</code> use multi-bit codes that preserve more information per dimension.</li>
+</ul></li>
 </ul>
+<p>To trade additional storage for higher recall, raise <code translate="no">rbq_bits</code>. For example, to build the index with a 4-bit database encoding:</p>
+<pre><code translate="no" class="language-python">index_params.add_index(
+    field_name=<span class="hljs-string">&quot;your_vector_field_name&quot;</span>, <span class="hljs-comment"># Name of the vector field to be indexed</span>
+    index_type=<span class="hljs-string">&quot;IVF_RABITQ&quot;</span>, <span class="hljs-comment"># Type of the index to create</span>
+    index_name=<span class="hljs-string">&quot;vector_index&quot;</span>, <span class="hljs-comment"># Name of the index to create</span>
+    metric_type=<span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-comment"># Metric type used to measure similarity</span>
+    params={
+        <span class="hljs-string">&quot;nlist&quot;</span>: <span class="hljs-number">1024</span>, <span class="hljs-comment"># Number of clusters for the index</span>
+        <span class="hljs-string">&quot;rbq_bits&quot;</span>: <span class="hljs-number">4</span>, <span class="hljs-comment"># 4-bit encoding for database vectors</span>
+        <span class="hljs-string">&quot;refine&quot;</span>: <span class="hljs-literal">True</span>, <span class="hljs-comment"># Enable refinement for higher recall</span>
+        <span class="hljs-string">&quot;refine_type&quot;</span>: <span class="hljs-string">&quot;SQ8&quot;</span> <span class="hljs-comment"># Refinement data format</span>
+    } <span class="hljs-comment"># Index building params</span>
+)
+<button class="copy-code-btn"></button></code></pre>
 <p>Once the index parameters are configured, you can create the index by using the <code translate="no">create_index()</code> method directly or passing the index params in the <code translate="no">create_collection</code> method. For details, refer to <a href="/docs/create-collection.md">Create Collection</a>.</p>
 <h2 id="Search-on-index" class="common-anchor-header">Search on index<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -243,6 +264,12 @@ res = MilvusClient.search(
    </tr>
    <tr>
      <td rowspan="3"><p>RaBitQ</p></td>
+     <td><p><code translate="no">rbq_bits</code></p></td>
+     <td><p>The number of bits per dimension used to encode database vectors. <code translate="no">1</code> is the baseline RaBitQ binary encoding; values from <code translate="no">2</code> to <code translate="no">9</code> use multi-bit codes that preserve more information per dimension. This setting is independent of the query-side precision (<code translate="no">rbq_bits_query</code>), which is configured at search time.</p></td>
+     <td><p><strong>Type</strong>: Integer<br><strong>Range</strong>: [1, 9]<br><strong>Default value</strong>: <code translate="no">1</code></p></td>
+     <td><p>Higher values improve recall but increase index size roughly linearly. Keep <code translate="no">1</code> for maximum compression, and raise it (for example, <code translate="no">4</code>) when recall falls short and refinement alone does not close the gap.</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">refine</code></p></td>
      <td><p>Enables the refine process and stores the refined data.</p></td>
      <td><p><strong>Type</strong>: Boolean<br><strong>Range</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]<br><strong>Default value</strong>: <code translate="no">false</code></p></td>

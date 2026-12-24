@@ -81,14 +81,15 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>التكمية القياسية (SQ) هي تقنية تُستخدم لتقليل حجم المتجهات عالية الأبعاد عن طريق استبدال قيمها بتمثيلات أصغر حجمًا وأكثر إيجازًا. يستخدم متغير <strong>SQ8</strong> أعدادًا صحيحة ذات 8 بت بدلاً من الأرقام العائمة النموذجية ذات 32 بت لتخزين قيمة كل بُعد من أبعاد المتجه. وهذا يقلل بشكل كبير من مقدار الذاكرة المطلوبة لتخزين البيانات.</p>
+    </button></h3><p>التكمية القياسية (SQ) هي تقنية تُستخدم لتقليل حجم المتجهات عالية الأبعاد عن طريق استبدال قيمها بتمثيلات أصغر حجمًا وأكثر إيجازًا. يستخدم متغير <strong>SQ8</strong> أعدادًا صحيحة ذات 8 بت بدلاً من الأرقام العائمة النموذجية ذات 32 بت لتخزين قيمة كل بُعد في المتجه. وهذا يقلل بشكل كبير من مقدار الذاكرة المطلوبة لتخزين البيانات.</p>
+<p>يُطبق Milvus النسخة ذات 8 بت بشكل افتراضي. إذا كانت الذاكرة محدودة للغاية، فإن معلمة إنشاء الفهرس « <code translate="no">sq_type</code> » تتيح لك أيضًا التبديل إلى النسخ الأقل حجمًا « <code translate="no">SQ6</code> » أو « <code translate="no">SQ4</code> » مع بعض التنازلات في الدقة. لمزيد من التفاصيل، راجع <a href="/docs/ar/ivf-sq8.md#Index-building-params">معلمات إنشاء الفهرس</a>.</p>
 <p>فيما يلي كيفية عمل SQ8:</p>
 <ol>
-<li><p><strong>تحديد النطاق:</strong> أولاً، يتم تحديد القيم الدنيا والقصوى داخل المتجه. ويحدد هذا النطاق حدود التكمية.</p></li>
-<li><p><strong>التطبيع:</strong> يتم تطبيع قيم المتجه إلى نطاق يتراوح بين 0 و1 باستخدام الصيغة:</p>
+<li><p><strong>تحديد النطاق:</strong> أولاً، حدد القيم الدنيا والقصوى داخل المتجه. يحدد هذا النطاق حدود التكمية.</p></li>
+<li><p><strong>التطبيع:</strong> قم بتطبيع قيم المتجه إلى نطاق يتراوح بين 0 و1 باستخدام الصيغة:</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>normalized_value</mtext><mo>=</mo><mfrac><mrow><mtext>value</mtext><mo>−</mo><mtext>min</mtext></mrow><mrow><mtext>max</mtext><mo>−</mo><mtext>min</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{normalized\_value} = \frac{\text{value} - \text{min}}{\text{max} - \text{min}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0044em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">normalized_value</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">max</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">value</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">min</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>يضمن ذلك تعيين جميع القيم بشكل متناسب ضمن نطاق موحد، مما يجعلها جاهزة للضغط.</p></li>
-<li><p><strong>الضغط إلى 8 بت:</strong> اضرب القيمة المعيارية في 255 (القيمة القصوى لعدد صحيح من 8 بت) وقرب النتيجة إلى أقرب عدد صحيح. يؤدي ذلك فعليًّا إلى ضغط كل قيمة إلى تمثيل من 8 بت.</p></li>
+<li><p><strong>الضغط بـ 8 بت:</strong> اضرب القيمة المعيارية في 255 (القيمة القصوى لعدد صحيح من 8 بت) وقرب النتيجة إلى أقرب عدد صحيح. يؤدي هذا فعليًّا إلى ضغط كل قيمة إلى تمثيل من 8 بت.</p></li>
 </ol>
 <p>لنفترض أن لديك قيمة بُعد تبلغ 1.2، مع قيمة دنيا تبلغ -1.7 وقيمة قصوى تبلغ 2.3. يوضح الشكل التالي كيفية تطبيق SQ8 لتحويل قيمة float32 إلى عدد صحيح من نوع int8.</p>
 <p><span class="img-wrapper">
@@ -157,9 +158,9 @@ index_params.add_index(
 <ul>
 <li><code translate="no">nlist</code>: عدد المجموعات المراد إنشاؤها باستخدام خوارزمية k-means أثناء إنشاء الفهرس.</li>
 </ul>
-<p>لمعرفة المزيد عن معلمات الإنشاء المتاحة لمؤشر <code translate="no">IVF_SQ8</code> ، راجع <a href="/docs/ar/ivf-sq8.md#Index-building-params">معلمات إنشاء المؤشر</a>.</p></li>
+<p>لمعرفة المزيد عن معلمات الإنشاء المتاحة لفهرس <code translate="no">IVF_SQ8</code> ، راجع <a href="/docs/ar/ivf-sq8.md#Index-building-params">معلمات إنشاء الفهرس</a>.</p></li>
 </ul>
-<p>بمجرد تكوين معلمات الفهرس، يمكنك إنشاء الفهرس باستخدام طريقة <code translate="no">create_index()</code> مباشرةً أو عن طريق تمرير معلمات الفهرس في طريقة <code translate="no">create_collection</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-collection.md">إنشاء المجموعة</a>.</p>
+<p>بمجرد تكوين معلمات الفهرس، يمكنك إنشاء الفهرس باستخدام طريقة <code translate="no">create_index()</code> مباشرةً أو عن طريق تمرير معلمات الفهرس في طريقة <code translate="no">create_collection</code>. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-collection.md">إنشاء مجموعة</a>.</p>
 <h2 id="Search-on-index" class="common-anchor-header">البحث في الفهرس<button data-href="#Search-on-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -248,7 +249,35 @@ res = MilvusClient.search(
      <td><p>تؤدي القيم الأكبر لـ <code translate="no">nlist</code> إلى تحسين معدل الاسترجاع من خلال إنشاء مجموعات أكثر دقة، ولكنها تزيد من وقت إنشاء الفهرس. قم بالتحسين بناءً على حجم مجموعة البيانات والموارد المتاحة.
 في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [32، 4096].</p></td>
    </tr>
+   <tr>
+     <td rowspan="3"><p>SQ</p></td>
+     <td><p><code translate="no">sq_type</code></p></td>
+     <td><p>نوع التكمية القياسية المستخدم لضغط المتجهات. يقوم « <code translate="no">SQ8</code> » بتخزين كل قيمة بُعد كعدد صحيح مكون من 8 بت؛ بينما يقوم « <code translate="no">SQ6</code> » و« <code translate="no">SQ4</code> » بتخزين رموز مكونة من 6 و4 بت على التوالي لتقليل حجم الذاكرة المستخدمة على حساب الدقة.</p></td>
+     <td><p><strong>النوع</strong>: سلسلة
+ <strong>النطاق</strong>: [<code translate="no">SQ4</code> ، <code translate="no">SQ6</code> ، <code translate="no">SQ8</code>]</p>
+<p><strong>القيمة الافتراضية</strong>: <code translate="no">SQ8</code></p></td>
+     <td><p>يوفر الخيار الافتراضي <code translate="no">SQ8</code> توازنًا بين استخدام الذاكرة والدقة.
+اختر <code translate="no">SQ6</code> أو <code translate="no">SQ4</code> فقط عندما يكون الضغط على الذاكرة شديدًا ويكون فقدان بسيط للدقة مقبولًا.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine</code></p></td>
+     <td><p>علامة منطقية تتحكم في ما إذا كان سيتم تطبيق خطوة التحسين أثناء البحث. يتضمن التحسين إعادة ترتيب النتائج الأولية عن طريق حساب المسافات الدقيقة بين متجه الاستعلام والمرشحين.</p></td>
+     <td><p><strong>النوع</strong>: منطقي
+ <strong>النطاق</strong>: [<code translate="no">true</code>, <code translate="no">false</code>]</p>
+<p><strong>القيمة الافتراضية</strong>: <code translate="no">false</code></p></td>
+     <td><p>اضبطه على <code translate="no">true</code> إذا كانت الدقة العالية أمرًا ضروريًا ويمكنك تحمل أوقات بحث أبطأ قليلاً. استخدم <code translate="no">false</code> إذا كانت السرعة أولوية وكان من المقبول التنازل قليلاً عن الدقة.</p>
+<p>عند تعيين <code translate="no">refine</code> إلى <code translate="no">true</code> ، يجب أيضًا تعيين <code translate="no">refine_type</code> ؛ وإلا فلن يتم إجراء أي تحسين.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">refine_type</code></p></td>
+     <td><p>يحدد دقة البيانات المستخدمة أثناء عملية التحسين. يجب أن تكون هذه الدقة أعلى من دقة المتجهات المضغوطة (كما هو محدد بواسطة المعلمة <code translate="no">sq_type</code> ). مطلوب عندما يتم تعيين <code translate="no">refine</code> إلى <code translate="no">true</code>.</p></td>
+     <td><p><strong>النوع</strong>: سلسلة
+ <strong>النطاق</strong>: [<code translate="no">SQ6</code>, <code translate="no">SQ8</code>, <code translate="no">BF16</code>, <code translate="no">FP16</code>, <code translate="no">FP32</code>, <code translate="no">FLAT</code>]</p>
+<p><strong>القيمة الافتراضية</strong>: لا شيء</p></td>
+     <td><p>استخدم <code translate="no">FP32</code> أو <code translate="no">FLAT</code> للحصول على أقصى دقة بتكلفة ذاكرة أعلى، أو <code translate="no">SQ6</code>/<code translate="no">SQ8</code> للحصول على ضغط أفضل. يوفر <code translate="no">BF16</code> و <code translate="no">FP16</code> بديلاً متوازناً.</p></td>
+   </tr>
 </table>
+<p>بشكل افتراضي، يقوم IVF_SQ8 بتدريب تجميع k-means الذي ينشئ أقسام <code translate="no">nlist</code> باستخدام <strong>SuperKMeans،</strong> وهو تطبيق محسّن لـ k-means (<code translate="no">use_super_kmeans</code> ، والقيمة الافتراضية هي <code translate="no">true</code>). عندما يكون بُعد المتجه أقل من 32، يعود بناء الفهرس تلقائيًا إلى تجميع k-means القياسي. لتعطيل SuperKMeans، قم بتعيين <code translate="no">use_super_kmeans</code> إلى <code translate="no">false</code> في ملف <code translate="no">params</code> الخاص بإنشاء الفهرس.</p>
 <h3 id="Index-specific-search-params" class="common-anchor-header">معلمات البحث الخاصة بالفهرس<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -270,7 +299,7 @@ res = MilvusClient.search(
      <th></th>
      <th><p>المعلمة</p></th>
      <th><p>الوصف</p></th>
-     <th><p>نطاق القيم</p></th>
+     <th><p>نطاق القيمة</p></th>
      <th><p>اقتراح الضبط</p></th>
    </tr>
    <tr>
@@ -282,6 +311,15 @@ res = MilvusClient.search(
 <p><strong>القيمة الافتراضية</strong>: <code translate="no">8</code></p></td>
      <td><p>تسمح القيم الأعلى بالبحث في المزيد من المجموعات، مما يحسن معدل الاسترجاع من خلال توسيع نطاق البحث، ولكن على حساب زيادة زمن استجابة الاستعلام.
 اضبط <code translate="no">nprobe</code> بشكل متناسب مع <code translate="no">nlist</code> لتحقيق التوازن بين السرعة والدقة.</p>
-<p>في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [1, nlist].</p></td>
+<p>في معظم الحالات، نوصي بتعيين قيمة ضمن هذا النطاق: [1، nlist].</p></td>
+   </tr>
+   <tr>
+     <td><p>SQ</p></td>
+     <td><p><code translate="no">refine_k</code></p></td>
+     <td><p>عامل التكبير الذي يتحكم في عدد المرشحين الإضافيين الذين يتم فحصهم خلال مرحلة التحسين (إعادة الترتيب)، بالنسبة إلى أفضل K نتائج مطلوبة. ينطبق فقط عندما يتم إنشاء الفهرس مع تعيين <code translate="no">refine</code> على <code translate="no">true</code>.</p></td>
+     <td><p><strong>النوع</strong>: عدد عائم
+ <strong>النطاق</strong>: [1, <em>float_max</em>)</p>
+<p><strong>القيمة الافتراضية</strong>: <code translate="no">1</code></p></td>
+     <td><p>يمكن أن تؤدي القيم الأعلى لـ <code translate="no">refine_k</code> إلى تحسين معدل الاسترجاع والدقة، ولكنها ستؤدي أيضًا إلى زيادة وقت البحث واستهلاك الموارد. تعني القيمة 1 أن عملية التحسين تأخذ في الاعتبار النتائج K الأولى فقط.</p></td>
    </tr>
 </table>

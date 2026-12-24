@@ -80,7 +80,7 @@ title: Persyaratan untuk menjalankan Milvus di Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>Lihat <a href="#Additional-disk-requirements">persyaratan disk tambahan</a>.</td></tr>
 <tr><td>MinIO</td><td>RELEASE.2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>Disertakan bersama Milvus dalam mode tertanam. Gunakan gambar server <code translate="no">v0.1.50</code> dengan Milvus v3.0.7 dalam mode layanan.</td><td>Antrian pesan default. Untuk layanan Woodpecker khusus, atur <code translate="no">woodpecker.image.tag</code> ke <a href="/docs/id/woodpecker.md#Milvus-and-Woodpecker-versions">gambar yang direkomendasikan untuk rilis Milvus Anda</a>.</td></tr>
+<tr><td>Woodpecker</td><td>Disertakan bersama Milvus dalam mode tertanam. Gunakan gambar server <code translate="no">v0.1.50</code> dengan Milvus v3.0.8 dalam mode layanan.</td><td>Antrian pesan default. Untuk layanan Woodpecker khusus, atur <code translate="no">woodpecker.image.tag</code> ke <a href="/docs/id/woodpecker.md#Milvus-and-Woodpecker-versions">gambar yang direkomendasikan untuk rilis Milvus Anda</a>.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>Opsional — hanya jika Anda mengalihkan antrian pesan ke Pulsar; tidak diinstal secara default.</td></tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ fio --rw=write --ioengine=<span class="hljs-built_in">sync</span> --fdatasync=1 
 <ol>
 <li>Unduh minikube</li>
 </ol>
-<p>Buka halaman <a href="https://minikube.sigs.k8s.io/docs/start/">Memulai</a>, periksa apakah Anda telah memenuhi persyaratan yang tercantum di bagian <strong>Yang Anda perlukan</strong>, klik tombol yang sesuai dengan platform target Anda, lalu salin perintah untuk mengunduh dan menginstal file biner.</p>
+<p>Buka halaman <a href="https://minikube.sigs.k8s.io/docs/start/">Memulai</a>, periksa apakah Anda telah memenuhi persyaratan yang tercantum di bagian <strong>Yang Anda perlukan</strong>, klik tombol yang sesuai dengan platform target Anda, lalu salin perintah untuk mengunduh dan menginstal binari.</p>
 <ol start="2">
 <li>Jalankan kluster K8s menggunakan minikube</li>
 </ol>

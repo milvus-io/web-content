@@ -22,7 +22,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Les pipelines de recommandation et d’apprentissage du classement sélectionnent souvent les candidats en fonction de la similarité de leurs vecteurs, puis les notent à l’aide d’un modèle d’arbre de décision tabulaire à gradient boosté, sur la base de caractéristiques métier scalaires telles que le prix, le taux de clics ou la popularité. Grâce à Function Chain, Milvus évalue votre modèle XGBoost entraîné directement au sein de QueryNode pendant la recherche, évitant ainsi une nouvelle requête externe et un aller-retour pour le reclassement.</p>
+    </button></h1><p>Les pipelines de recommandation et d’apprentissage du classement sélectionnent souvent des candidats en fonction de la similarité de leurs vecteurs, puis les notent à l’aide d’un modèle d’arbre de décision tabulaire à gradient boosté, sur la base de caractéristiques métier scalaires telles que le prix, le taux de clics ou la popularité. Grâce à Function Chain, Milvus évalue votre modèle XGBoost entraîné directement au sein de QueryNode pendant la recherche, évitant ainsi une nouvelle requête externe et un aller-retour pour le reclassement.</p>
 <p>Ce guide explique comment exporter un modèle XGBoost au format UBJ, l’enregistrer en tant que <a href="/docs/fr/manage-file-resources.md">ressource de fichier</a> et l’utiliser pour reclasser les résultats de recherche.</p>
 <h2 id="Limits" class="common-anchor-header">Contraintes<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -84,7 +84,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Entraînez un petit modèle XGBoost d’ <code translate="no">binary:logistic</code> sur deux caractéristiques numériques (<code translate="no">price_score</code> et <code translate="no">popularity</code>) et enregistrez-le au format « <code translate="no">.ubj</code> ». L’ordre des caractéristiques utilisé pendant l’entraînement (<code translate="no">[price_score, popularity]</code>) définit l’ordre de position exact que vous transmettez à <code translate="no">fn.xgboost(...)</code> au moment de la recherche :</p>
+    </button></h2><p>Entraînez un petit modèle XGBoost d’ <code translate="no">binary:logistic</code> sur deux caractéristiques numériques (<code translate="no">price_score</code> et <code translate="no">popularity</code>) et enregistrez-le au format <code translate="no">.ubj</code>. L’ordre des caractéristiques utilisé pendant l’entraînement (<code translate="no">[price_score, popularity]</code>) définit l’ordre de position exact que vous transmettez à <code translate="no">fn.xgboost(...)</code> au moment de la recherche :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -135,7 +135,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p>Téléversez <code translate="no">product_ranker.ubj</code> dans le compartiment de stockage d’objets utilisé par Milvus, puis enregistrez la clé de l’objet à l’adresse <code translate="no">add_file_resource()</code>.</p>
-<p>Remplacez le point de terminaison MinIO, les identifiants, le nom du compartiment et le préfixe <code translate="no">remote_path</code> (<code translate="no">file/...</code>) afin qu’ils correspondent à la configuration de stockage d’objets de votre déploiement (voir <a href="/docs/fr/manage-file-resources.md">Gérer les ressources de fichiers</a> pour les règles relatives au préfixe des clés d’objet) :</p>
+<p>Remplacez le point de terminaison MinIO, les identifiants, le nom du compartiment et le préfixe <code translate="no">remote_path</code> afin qu’ils correspondent à la configuration de stockage d’objets de votre déploiement. La clé d’objet doit être une clé complète commençant par le sous-répertoire <code translate="no">file_resource</code> de votre <code translate="no">rootPath</code> configuré — pour un déploiement avec <code translate="no">rootPath: file</code>, cela signifie <code translate="no">file/file_resource/...</code> — et le fichier de modèle ne doit pas dépasser la limite d’enregistrement de 64 Mio (<code translate="no">common.fileResource.maxFileSize</code>). Consultez la section « <a href="/docs/fr/manage-file-resources.md">Gérer les ressources de fichiers</a> » pour connaître l’ensemble des règles relatives aux préfixes des clés d’objet :</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -148,7 +148,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -164,7 +164,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> vérifie de manière synchrone que l’objet existe à l’adresse <code translate="no">remote_path</code> dans le compartiment configuré. QueryNodes charge le modèle UBJ de manière différée dans un cache en mémoire lors de la première requête de recherche faisant référence à <code translate="no">product_xgb_ranker</code>.</p>
+<p><code translate="no">add_file_resource()</code> vérifie de manière synchrone que l’objet existe à l’adresse <code translate="no">remote_path</code> dans le compartiment configuré. Les nœuds de requête chargent le modèle UBJ de manière différée dans un cache en mémoire lors de la première requête de recherche faisant référence à <code translate="no">product_xgb_ranker</code>.</p>
 <h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Exécutez le reclassement L0 avec <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,7 +180,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Considérons un catalogue de quatre produits où le produit <code translate="no">1</code> (<code translate="no">Budget cable</code>) correspond exactement au vecteur de requête <code translate="no">[1.0, 0.0]</code> mais présente des scores de caractéristiques faibles <code translate="no">price_score</code> (<code translate="no">0.15</code>) et <code translate="no">popularity</code> (<code translate="no">0.20</code>), tandis que les produits <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) et <code translate="no">4</code> (<code translate="no">Studio microphone</code>) ont des scores de caractéristiques bien plus élevés et que le produit <code translate="no">3</code> (<code translate="no">Travel adapter</code>) se situe entre les deux.</p>
+    </button></h2><p>Considérons un catalogue de quatre produits où le produit <code translate="no">1</code> (<code translate="no">Budget cable</code>) correspond exactement au vecteur de requête <code translate="no">[1.0, 0.0]</code> mais présente des scores de caractéristiques faibles : <code translate="no">price_score</code> (<code translate="no">0.15</code>) et <code translate="no">popularity</code> (<code translate="no">0.20</code>), tandis que les produits <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) et <code translate="no">4</code> (<code translate="no">Studio microphone</code>) ont des scores de caractéristiques bien plus élevés et que le produit <code translate="no">3</code> (<code translate="no">Travel adapter</code>) se situe entre les deux.</p>
 <p>Créez la collection, insérez les quatre produits, puis reclassez les candidats sélectionnés sur <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -246,7 +246,7 @@ results = client.search(
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
 <p>Le produit <code translate="no">1</code> passe de la première place (sur la base de la seule similarité vectorielle) à la quatrième, tandis que les produits <code translate="no">2</code> et <code translate="no">4</code> se hissent aux deux premières places en fonction de leurs probabilités prédites par <code translate="no">binary:logistic</code>.</p>
-<p>Comme <code translate="no">xgb_chain</code> s’exécute à l’adresse <code translate="no">L0_RERANK</code>, Milvus trie automatiquement les candidats de chaque segment par ordre décroissant de la probabilité d’ <code translate="no">$score</code> prédite par XGBoost (en utilisant la probabilité d’ <code translate="no">$id</code> par ordre croissant en cas d’égalité) avant la réduction des segments. Vous n’ajoutez pas d’opérateur <code translate="no">sort</code> au niveau L0.</p>
+<p>Comme <code translate="no">xgb_chain</code> s’exécute à l’adresse <code translate="no">L0_RERANK</code>, Milvus trie automatiquement les candidats de chaque segment par ordre décroissant de la probabilité d’ <code translate="no">$score</code> prédite par XGBoost (en utilisant la probabilité d’ <code translate="no">$id</code> par ordre croissant en cas d’égalité) avant la réduction des segments. Vous n’ajoutez pas d’opérateur « <code translate="no">sort</code> » au niveau L0.</p>
 <div class="alert note">
 <blockquote>
 <p>Vous pouvez également transmettre <code translate="no">col(&quot;$score&quot;)</code> comme l’une des caractéristiques positionnelles à <code translate="no">fn.xgboost(...)</code> si votre modèle a été entraîné avec le score de similarité vectorielle comme caractéristique d’entrée. Conservez la position exacte de la caractéristique utilisée lors de l’entraînement.</p>
@@ -274,7 +274,7 @@ results = client.search(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (par défaut)</td><td style="text-align:left">Applique la transformation sigmoïde et renvoie une probabilité au format « <code translate="no">(0, 1)</code> ».</td><td style="text-align:left">Renvoie la prédiction de régression brute.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Renvoie la marge log-odds brute avant la transformation sigmoïde.</td><td style="text-align:left">Renvoie la prédiction de régression brute.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">Renvoie la marge log-odds brute avant application de la fonction sigmoïde.</td><td style="text-align:left">Renvoie la prédiction de régression brute.</td></tr>
 </tbody>
 </table>
 <p>Pour examiner les marges brutes de l'arbre plutôt que les probabilités sigmoïdes, définissez <code translate="no">output=&quot;raw&quot;</code>:</p>
@@ -301,7 +301,7 @@ raw_results = client.search(
 <span class="hljs-keyword">for</span> hit <span class="hljs-keyword">in</span> raw_results[<span class="hljs-number">0</span>]:
     <span class="hljs-built_in">print</span>(hit[<span class="hljs-string">&quot;id&quot;</span>], <span class="hljs-string">f&#x27;<span class="hljs-subst">{hit[<span class="hljs-string">&quot;distance&quot;</span>]:<span class="hljs-number">.4</span>f}</span>&#x27;</span>, hit[<span class="hljs-string">&quot;entity&quot;</span>][<span class="hljs-string">&quot;title&quot;</span>])
 <button class="copy-code-btn"></button></code></pre>
-<p>Résultat attendu (marges log-odds brutes avant application de la fonction sigmoïde) :</p>
+<p>Résultat attendu (marges log-odds brutes avant la transformation sigmoïde) :</p>
 <pre><code translate="no" class="language-plaintext">2 1.3752 Flagship headphones
 4 1.2390 Studio microphone
 3 -0.3780 Travel adapter
@@ -323,7 +323,7 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Pour déployer un modèle UBJ réentraîné sans redémarrer les QueryNodes, téléchargez le nouvel objet « <code translate="no">.ubj</code> » vers une nouvelle clé d’objet et enregistrez-le sous un nouveau nom de ressource « <code translate="no">model_resource</code> » (ou supprimez puis rajoutez le nom de la ressource). Les QueryNodes suppriment automatiquement les descripteurs de modèle obsolètes mis en cache lorsque les ressources de fichiers se synchronisent.</p>
+    </button></h2><p>Pour déployer un modèle UBJ réentraîné sans redémarrer les QueryNodes, téléchargez le nouvel objet « <code translate="no">.ubj</code> » sous une nouvelle clé d’objet et enregistrez-le sous un nouveau nom de ressource « <code translate="no">model_resource</code> » (ou supprimez puis rajoutez le nom de la ressource). Les QueryNodes suppriment automatiquement les descripteurs de modèle obsolètes mis en cache lorsque les ressources de fichiers se synchronisent.</p>
 <p>Supprimez une ressource de modèle dès qu’aucune recherche active ne la référence :</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>
@@ -362,7 +362,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>Passez en revue tous les paramètres d’ <code translate="no">fn.xgboost</code> s et les règles de phase dans <a href="/docs/fr/function-chain-reference.md">la référence sur les chaînes de fonctions</a>.</li>
+<li>Passez en revue tous les paramètres d’ <code translate="no">fn.xgboost</code> s et les règles de phase dans <a href="/docs/fr/function-chain-reference.md">la référence Function Chain</a>.</li>
 <li>Combinez le scoring L0 XGBoost avec la fusion de haut niveau dans « <a href="/docs/fr/rerank-hybrid-search-with-function-chain.md">Réclassement de la recherche hybride avec la chaîne de fonctions</a> ».</li>
 <li>Gérez les ressources de fichiers distants pour tous les déploiements dans la section « <a href="/docs/fr/manage-file-resources.md">Gérer les ressources de fichiers</a> ».</li>
 </ul>

@@ -4,8 +4,8 @@ title: Explication de l'index
 summary: >-
   Un index est une structure supplémentaire construite par-dessus les données.
   Sa structure interne dépend de l’algorithme de recherche du plus proche voisin
-  utilisé. Un index accélère la recherche, mais entraîne un surcoût en temps de
-  prétraitement, en espace disque et en mémoire vive pendant la recherche. De
+  utilisé. Un index accélère la recherche, mais entraîne un surcroît de temps de
+  prétraitement, d’espace disque et de mémoire vive pendant la recherche. De
   plus, l’utilisation d’un index réduit généralement le taux de rappel (même si
   cet effet est négligeable, il n’en reste pas moins important). C'est pourquoi
   cet article explique comment minimiser les coûts liés à l'utilisation d'un
@@ -26,7 +26,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Un index est une structure supplémentaire construite par-dessus les données. Sa structure interne dépend de l’algorithme de recherche du plus proche voisin utilisé. Un index accélère la recherche, mais entraîne un surcoût en temps de prétraitement, en espace et en mémoire vive pendant la recherche. De plus, l’utilisation d’un index réduit généralement le taux de rappel (même si cet effet est négligeable, il n’en reste pas moins important). C’est pourquoi cet article explique comment minimiser les coûts liés à l’utilisation d’un index tout en maximisant ses avantages.</p>
+    </button></h1><p>Un index est une structure supplémentaire construite par-dessus les données. Sa structure interne dépend de l’algorithme de recherche du plus proche voisin utilisé. Un index accélère la recherche, mais entraîne un surcroît de temps de prétraitement, d’espace disque et de mémoire vive pendant la recherche. De plus, l’utilisation d’un index réduit généralement le taux de rappel (même si cet effet est négligeable, il n’en reste pas moins important). C'est pourquoi cet article explique comment minimiser les coûts liés à l'utilisation d'un index tout en maximisant ses avantages.</p>
 <h2 id="Overview" class="common-anchor-header">Présentation<button data-href="#Overview" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -47,11 +47,11 @@ summary: >-
 <table>
    <tr>
      <th><p>Type de données du champ</p></th>
-     <th><p>Types d’index applicables</p></th>
+     <th><p>Types d'index applicables</p></th>
    </tr>
    <tr>
      <td><p>FLOAT_VECTOR</p></td>
-     <td><ul><li><p>FLAT</p></li><li><p>IVF_FLAT</p></li><li><p>IVF_SQ8</p></li><li><p>IVF_PQ</p></li><li><p>IVF_RABITQ</p></li><li><p>IVF_RABITQ_FASTSCAN</p></li><li><p>HNSW</p></li><li><p>HNSW_SQ</p></li><li><p>HNSW_PQ</p></li><li><p>HNSW_PRQ</p></li><li><p>DISKANN</p></li><li><p>SCANN</p></li><li><p>AISAQ</p></li><li><p>FAISS</p></li><li><p>GPU_CAGRA</p></li><li><p>GPU_IVF_FLAT</p></li><li><p>GPU_IVF_PQ</p></li><li><p>GPU_BRUTE_FORCE</p></li></ul></td>
+     <td><ul><li><p>FLAT</p></li><li><p>IVF_FLAT</p></li><li><p>IVF_SQ8</p></li><li><p>IVF_PQ</p></li><li><p>IVF_RABITQ</p></li><li><p>IVF_RABITQ_FASTSCAN</p></li><li><p>HNSW</p></li><li><p>HNSW_SQ</p></li><li><p>HNSW_PQ</p></li><li><p>HNSW_PRQ</p></li><li><p>HNSW_RABITQ</p></li><li><p>DISKANN</p></li><li><p>SCANN</p></li><li><p>AISAQ</p></li><li><p>FAISS</p></li><li><p>GPU_CAGRA</p></li><li><p>GPU_IVF_FLAT</p></li><li><p>GPU_IVF_PQ</p></li><li><p>GPU_BRUTE_FORCE</p></li></ul></td>
    </tr>
    <tr>
      <td><ul><li><p>FLOAT16_VECTOR</p></li><li><p>BFLOAT16_VECTOR</p></li><li><p>INT8_VECTOR</p></li></ul></td>
@@ -63,11 +63,11 @@ summary: >-
    </tr>
    <tr>
      <td><p>SPARSE_FLOAT_VECTOR</p></td>
-     <td><p>SPARSE_INVERTED_INDEX</p></td>
+     <td><ul><li><p>SPARSE_INVERTED_INDEX</p></li><li><p>SPARSE_WAND <sup>(obsolète depuis Milvus 2.5.4 ; toujours accepté pour des raisons de compatibilité ascendante)</sup></p></li></ul></td>
    </tr>
    <tr>
      <td><p>VARCHAR</p></td>
-     <td><ul><li><p>INVERTÉ (recommandé)</p></li><li><p>BITMAP</p></li><li><p>Trie</p></li></ul></td>
+     <td><ul><li><p>INVERTED (recommandé)</p></li><li><p>BITMAP</p></li><li><p>Trie</p></li></ul></td>
    </tr>
    <tr>
      <td><p>BOOL</p></td>
@@ -141,7 +141,7 @@ summary: >-
 <p>Ce type de structure de données d’index est idéal pour les ensembles de données à grande échelle nécessitant un débit élevé.</p></li>
 <li><p><strong>Structure basée sur un graphe</strong></p>
 <p>Une structure de données basée sur un graphe pour la recherche vectorielle, telle que Hierarchical Navigable Small World (<a href="https://arxiv.org/abs/1603.09320">HNSW</a>), construit un graphe en couches où chaque vecteur est connecté à ses voisins les plus proches. Les requêtes parcourent cette hiérarchie, en partant des couches supérieures plus grossières pour descendre vers les couches inférieures, ce qui permet une complexité de recherche logarithmique efficace.</p>
-<p>Ce type de structure de données indexée excelle dans les espaces à haute dimension et les scénarios exigeant des requêtes à faible latence.</p></li>
+<p>Ce type de structure de données indexée excelle dans les espaces de haute dimension et les scénarios exigeant des requêtes à faible latence.</p></li>
 </ul>
 <h3 id="Quantization" class="common-anchor-header">Quantification<button data-href="#Quantization" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -265,7 +265,7 @@ summary: >-
 <li><p>Si le taux de filtrage est supérieur à 98 %, utilisez la méthode Brute-Force (FLAT) pour obtenir les résultats de recherche les plus précis.</p></li>
 </ul>
 <div class="alert note">
-<p>Les recommandations ci-dessus ne sont pas toujours valables. Il est conseillé d’ajuster le rappel en testant différents types d’index afin de déterminer celui qui fonctionne le mieux.</p>
+<p>Les recommandations ci-dessus ne sont pas toujours valables. Il est conseillé d’ajuster le rappel avec différents types d’index afin de déterminer lequel fonctionne le mieux.</p>
 </div>
 <h3 id="Performance" class="common-anchor-header">Performances<button data-href="#Performance" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -282,7 +282,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Les performances d’une recherche sont généralement évaluées en fonction du « top-K », qui désigne le nombre d’enregistrements renvoyés par la recherche. En matière de performances, tenez compte des éléments suivants :</p>
+    </button></h3><p>Les performances d’une recherche dépendent généralement du « top-K », qui désigne le nombre d’enregistrements renvoyés par la recherche. En matière de performances, tenez compte des éléments suivants :</p>
 <ul>
 <li><p>Pour une recherche avec un top-K faible (par exemple, 2 000) nécessitant un taux de rappel élevé, les types d’index basés sur des graphes sont plus performants que les variantes IVF.</p></li>
 <li><p>Pour une recherche avec un top-K élevé (par rapport au nombre total d’embeddings vectoriels), les variantes IVF constituent un meilleur choix que les types d’index basés sur des graphes.</p></li>
@@ -312,7 +312,7 @@ summary: >-
    </tr>
    <tr>
      <td><p>Les données brutes tiennent en mémoire</p></td>
-     <td><p>HNSW, IVF + affinement</p></td>
+     <td><p>HNSW, IVF + affinage</p></td>
      <td><p>Utilisez HNSW pour un faible taux de « low-<code translate="no">k</code> » et un taux de rappel élevé.</p></td>
    </tr>
    <tr>
@@ -359,7 +359,7 @@ summary: >-
     </button></h2><div class="alert note">
 <p>Cette section est consacrée au calcul de la consommation de mémoire d’un type d’index spécifique et comporte de nombreux détails techniques. Vous pouvez sans crainte passer cette section si elle ne correspond pas à vos centres d’intérêt.</p>
 </div>
-<p>La consommation de mémoire d’un index dépend de sa structure de données, de son taux de compression par quantification et du « refiner » utilisé. De manière générale, les index basés sur des graphes ont tendance à avoir une empreinte mémoire plus importante en raison de la structure du graphe (par exemple, <strong>HNSW</strong>), ce qui implique généralement une surcharge notable par espace vectoriel. En revanche, l’IVF et ses variantes sont plus économes en mémoire car elles entraînent moins de surcoût par espace vectoriel. Cependant, des techniques avancées telles que <strong>DiskANN</strong> permettent à certaines parties de l’index, comme le graphe ou le raffineur, de résider sur le disque, ce qui réduit la charge mémoire tout en conservant les performances.</p>
+<p>La consommation de mémoire d’un index dépend de sa structure de données, de son taux de compression par quantification et du « refiner » utilisé. De manière générale, les index basés sur des graphes ont tendance à avoir une empreinte mémoire plus importante en raison de la structure du graphe (par exemple, <strong>HNSW</strong>), ce qui implique généralement une surcharge notable par espace vectoriel. En revanche, l’IVF et ses variantes sont plus économes en mémoire, car la surcharge par espace vectoriel est moindre. Cependant, des techniques avancées telles que <strong>DiskANN</strong> permettent à certaines parties de l’index, comme le graphe ou le raffineur, de résider sur le disque, ce qui réduit la charge mémoire tout en conservant les performances.</p>
 <p>Plus précisément, l’utilisation de mémoire d’un index peut être calculée comme suit :</p>
 <h3 id="IVF-index-memory-usage" class="common-anchor-header">Utilisation de la mémoire par les index IVF<button data-href="#IVF-index-memory-usage" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -404,7 +404,7 @@ summary: >-
 <th><p>Mémoire totale</p></th>
 </tr>
 <tr>
-<td><p>IVF-PQ (sans raffinement)</p></td>
+<td><p>IVF-PQ (sans affinement)</p></td>
 <td><p>1,0 Mo + 2,0 Mo + 8,0 Mo</p></td>
 <td><p>11,0 Mo</p></td>
 </tr>
@@ -425,7 +425,7 @@ summary: >-
 </tr>
 </table></p></li>
 <li><p><strong>Calculer la surcharge liée au raffinement.</strong></p>
-<p>Les variantes d’IVF sont souvent associées à un raffinateur pour reclasser les candidats. Pour une recherche renvoyant les 10 premiers résultats avec un taux d’expansion de 5, la surcharge liée au raffinement peut être estimée comme suit :</p>
+<p>Les variantes d’IVF s’associent souvent à un raffinateur pour reclasser les candidats. Pour une recherche renvoyant les 10 premiers résultats avec un taux d’expansion de 5, la surcharge liée au raffinement peut être estimée comme suit :</p>
 <pre><code translate="no" class="language-plaintext">10 (topK) x 5 (expansion rate) = 50 candidates
 50 candidates x 128 dimensions x 4 bytes = 25.6 KB
 <button class="copy-code-btn"></button></code></pre></li>
@@ -460,7 +460,7 @@ summary: >-
 <p>La quantification réduit la taille des vecteurs. Par exemple, l’utilisation de PQ avec 8 sous-quantificateurs (8 octets par vecteur) entraîne une compression drastique. La mémoire consommée par les vecteurs d’embeddement compressés peut être calculée comme suit :</p>
 <pre><code translate="no" class="language-plaintext">1,000,000 vectors × 8 bytes = 8 MB
 <button class="copy-code-btn"></button></code></pre>
-<p>On obtient ainsi un taux de compression de 64 fois par rapport aux représentations vectorielles brutes, et la mémoire totale utilisée par le type d’index <strong>HNSWPQ</strong> serait de <strong>128 Mo (graphe) + 8 Mo (vecteurs compressés) = 136 Mo</strong>.</p></li>
+<p>On obtient ainsi un taux de compression de 64 par rapport aux représentations vectorielles brutes, et la mémoire totale utilisée par le type d’index <strong>HNSWPQ</strong> serait de <strong>128 Mo (graphe) + 8 Mo (vecteurs compressés) = 136 Mo</strong>.</p></li>
 <li><p><strong>Calculer la surcharge liée au raffinement.</strong></p>
 <p>Les opérations de raffinement, telles que le reclassement à l’aide de vecteurs bruts, chargent temporairement des données de haute précision en mémoire. Pour une recherche renvoyant les 10 premiers résultats avec un taux d’expansion de 5, la surcharge liée au raffinement peut être estimée comme suit :</p>
 <pre><code translate="no" class="language-plaintext">10 (topK) x 5 (expansion rate) = 50 candidates
@@ -486,4 +486,4 @@ summary: >-
 <h4 id="DiskANN" class="common-anchor-header">DiskANN</h4><p>DiskANN est un index Vamana basé sur un graphe qui relie les points de données pour une navigation efficace pendant la recherche, tout en appliquant la quantification par probabilité (PQ) afin de réduire la taille des vecteurs et de permettre un calcul rapide et approximatif de la distance entre les vecteurs.</p>
 <p>Le graphe Vamana est stocké sur disque, ce qui permet à DiskANN de traiter de grands ensembles de données qui seraient autrement trop volumineux pour tenir en mémoire. Cela s’avère particulièrement utile pour les ensembles de données comportant des milliards de points.</p>
 <h4 id="Memory-mapped-files-mmap" class="common-anchor-header">Fichiers mappés en mémoire (mmap)</h4><p>Le mappage en mémoire (mmap) permet un accès direct en mémoire à des fichiers volumineux stockés sur disque, ce qui permet à Milvus de stocker les index et les données à la fois en mémoire et sur les disques durs. Cette approche contribue à optimiser les opérations d’E/S en réduisant la surcharge liée aux appels d’E/S en fonction de la fréquence d’accès, augmentant ainsi la capacité de stockage des collections sans impact significatif sur les performances de recherche.</p>
-<p>Plus précisément, vous pouvez configurer Milvus pour qu’il effectue un mappage en mémoire des données brutes de certains champs au lieu de les charger entièrement en mémoire. De cette manière, vous bénéficiez d’un accès direct en mémoire à ces champs sans vous soucier des problèmes de mémoire, tout en augmentant la capacité de la collection.</p>
+<p>Plus précisément, vous pouvez configurer Milvus pour qu’il effectue un mappage en mémoire des données brutes de certains champs au lieu de les charger intégralement en mémoire. De cette manière, vous bénéficiez d’un accès direct en mémoire à ces champs sans vous soucier des problèmes de mémoire, tout en augmentant la capacité de la collection.</p>

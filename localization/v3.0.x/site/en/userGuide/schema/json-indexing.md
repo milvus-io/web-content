@@ -22,6 +22,37 @@ summary: >-
       </svg>
     </button></h1><p>JSON path indexes accelerate filters on selected keys in a <a href="/docs/json-field-overview.md">JSON field</a>. This guide covers the path and cast settings, supported combinations, and creation steps specific to JSON. For general index selection and automatic-selection rules, see <a href="/docs/scalar_index.md">Scalar Index</a>.</p>
 <p>For documents with diverse query paths, consider <a href="/docs/json-shredding.md">JSON Shredding</a>.</p>
+<h2 id="Legacy-JSON-flat-index-definitions" class="common-anchor-header">Legacy JSON flat index definitions<button data-href="#Legacy-JSON-flat-index-definitions" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Milvus versions before 3.0.8 could build a single flat index over an entire JSON field by setting <code translate="no">json_cast_type</code> to <code translate="no">JSON</code> with no <code translate="no">json_path</code> (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this kind, but it keeps old definitions working:</p>
+<ul>
+<li>Existing <code translate="no">json_cast_type=JSON</code> definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.</li>
+<li>Index descriptions still report these definitions as <code translate="no">Finished</code> with <code translate="no">indexed_rows</code> equal to <code translate="no">total_rows</code> and <code translate="no">pending_index_rows</code> of <code translate="no">0</code>. For legacy flat definitions, completion only means the request required no build — it is <strong>not</strong> evidence that a loadable index artifact exists.</li>
+<li>Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or <a href="/docs/json-shredding.md">JSON Shredding</a> where enabled, and otherwise a scan of the raw JSON.</li>
+</ul>
+<p>If your collection carries legacy <code translate="no">json_cast_type=JSON</code> definitions, migrate the paths you actually filter on:</p>
+<ol>
+<li>List the index definitions on the JSON field and identify entries whose <code translate="no">json_cast_type</code> is <code translate="no">JSON</code>.</li>
+<li>Collect the JSON paths your query filters use and the value type stored at each path.</li>
+<li>Create strongly typed path indexes for those paths, following <a href="#Before-you-create-an-index">Before you create an index</a>. Use the cast that matches the stored values, and a cast function such as <code translate="no">STRING_TO_DOUBLE</code> where values need conversion at index time.</li>
+<li>Verify each new index builds normally: <code translate="no">indexed_rows</code> increases until it reaches <code translate="no">total_rows</code>, and <code translate="no">pending_index_rows</code> returns to <code translate="no">0</code>.</li>
+<li>When filters touch many distinct or unpredictable paths, evaluate <a href="/docs/json-shredding.md">JSON Shredding</a> instead of maintaining one index per path.</li>
+<li>Optionally drop legacy flat definitions that no path relies on. This removes the misleading <code translate="no">Finished</code> report and does not affect typed path indexes on the same field.</li>
+</ol>
+<p>Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.</p>
 <p><a id="Index-type-overview"></a></p>
 <h2 id="Before-you-create-an-index" class="common-anchor-header">Before you create an index<button data-href="#Before-you-create-an-index" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1443,7 +1474,7 @@ status = client-&gt;<span class="hljs-built_in">DescribeIndex</span>(describe_re
   <span class="hljs-attr">&quot;state&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Finished&quot;</span>
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Once <code translate="no">state</code> reports <code translate="no">Finished</code>, the index is available to queries with compatible filters.</p>
+<p>Once <code translate="no">state</code> reports <code translate="no">Finished</code>, the index is available to queries with compatible filters. For legacy <code translate="no">json_cast_type=JSON</code> definitions, a <code translate="no">Finished</code> report does not indicate a physical index; see <a href="#Legacy-JSON-flat-index-definitions">Legacy JSON flat index definitions</a>.</p>
 <p>For <code translate="no">AUTOINDEX</code> entries, the <code translate="no">index_type</code> field in this response is reported as <code translate="no">AUTOINDEX</code>. The response does not identify the underlying index layout. For the selection rules, see <a href="/docs/scalar_index.md#AUTOINDEX-behavior">AUTOINDEX behavior</a>; the <a href="#Index-requirements">path and cast requirements</a> still apply.</p>
 <p><a id="FAQ"></a></p>
 <p><details id="How-do-I-tune-AUTOINDEXs-BITMAP-vs-STLSORT-threshold">

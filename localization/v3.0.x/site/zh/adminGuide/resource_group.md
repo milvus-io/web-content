@@ -35,7 +35,7 @@ title: 管理资源组
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>一个资源组可以包含 Milvus 集群中的部分或全部查询节点。 您可以根据自身需求，灵活决定如何在资源组之间分配查询节点。例如，在多集合场景中，您可以将适当数量的查询节点分配给每个资源组，并将 Collections 加载到不同的资源组中，从而使每个 Collection 内的操作在物理上与其他 Collection 的操作相互独立。</p>
+    </button></h2><p>一个资源组可以包含 Milvus 集群中的部分或全部查询节点。 您可以根据自身需求，灵活决定如何在资源组之间分配查询节点。例如，在多集合场景中，您可以为每个资源组分配适当数量的查询节点，并将Collection加载到不同的资源组中，从而使每个Collection内的操作在物理上与其他Collection中的操作相互独立。</p>
 <p>请注意，Milvus 实例在启动时会维护一个默认资源组来容纳所有查询节点，并将其命名为<strong>__default_resource_group</strong>。</p>
 <p>从 2.4.1 版本开始，Milvus 提供了声明式资源组 API，而旧版资源组 API 已被废弃。新的声明式 API 使用户能够实现幂等性，从而更轻松地在云原生环境中进行二次开发。</p>
 <h2 id="Concepts-of-resource-group" class="common-anchor-header">资源组的概念<button data-href="#Concepts-of-resource-group" class="anchor-icon" translate="no">
@@ -92,10 +92,10 @@ title: 管理资源组
     </button></h2><div class="alert note">
 <p>通过 Helm<a href="/docs/zh/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">部署组</a>设置<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 需要使用 Milvus Helm Chart<code translate="no">5.0.36</code> 或更高版本。较早版本的 Chart 会默认忽略<code translate="no">groups</code> 字段。在其他 Kubernetes 环境中，请直接在 Pod 规范中设置该环境变量。</p>
 </div>
-<p>在 Kubernetes 部署中，保持 QueryNode 和 StreamingNode 放置稳定的推荐方法是通过环境变量分配一个静态资源组标签。在 Pod 上设置<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ，Milvus 便会将节点会话注册到带有<code translate="no">RESOURCE_GROUP</code> 服务器标签的节点上。</p>
+<p>在 Kubernetes 部署中，保持 QueryNode 和 StreamingNode 放置稳定的推荐方法是通过环境变量分配一个静态资源组标签。在 Pod 上设置<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ，Milvus 便会将节点会话注册到<code translate="no">RESOURCE_GROUP</code> 服务器标签下。</p>
 <p>对于 QueryNodes，Milvus 将此服务器标签用作节点的资源组。如果带标签的 QueryNode 加入集群时指定的资源组不存在，Milvus 会自动创建该资源组，并将<code translate="no">requests.nodeNum</code> 设置为<code translate="no">0</code> ，同时赋予较高的<code translate="no">limits.nodeNum</code> 值。您仍可后续使用声明式资源组 API 调整资源组配置。</p>
 <p>对于 StreamingNode，相同的标签用于标识其所属的资源组。该标签用于流式处理相关的资源组隔离机制，包括<code translate="no">streaming.primaryResourceGroup</code> 和<code translate="no">streaming.strictResourceGroupIsolation.enabled</code> 。</p>
-<p>对于云原生和多可用区（multi-AZ）部署，推荐采用此模型，因为资源组的成员资格遵循 Pod 身份和调度规则。例如，如果某个特定于可用区的 Deployment 中的所有 Pod 都携带相同的资源组环境变量，则替换 Pod 将自动重新加入相同的 Milvus 资源组，而无需手动执行节点迁移操作。</p>
+<p>对于云原生和多可用区（multi-AZ）部署，这种模型更为推荐，因为资源组的成员资格遵循 Pod 身份和调度规则。例如，如果某个特定于可用区的 Deployment 中的所有 Pod 都携带相同的资源组环境变量，则替换 Pod 会自动重新加入相同的 Milvus 资源组，而无需手动执行节点迁移操作。</p>
 <p>以下 Helm 值将 QueryNode 和 StreamingNode 划分为两个静态资源组。Kubernetes 标签和<code translate="no">nodeSelector</code> 值控制部署位置，而<code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> 则控制 Milvus 资源组的成员关系。</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
   <span class="hljs-attr">groups:</span>
@@ -155,7 +155,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
   by-dev/config/streaming.strictResourceGroupIsolation.enabled <span class="hljs-literal">true</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>在此示例中，Milvus 加载了两个查询副本，并将其部署在<code translate="no">rg-a</code> 和<code translate="no">rg-b</code> 上。StreamingNode 的分配也会根据资源组进行隔离。如果<code translate="no">streaming.strictResourceGroupIsolation.enabled</code> 设置为<code translate="no">true</code> ，则其资源组中没有匹配的 StreamingNode 资源组的副本将无法获得 StreamingNode 分配，直到有匹配的 StreamingNodes 可用为止。</p>
+<p>在此示例中，Milvus 加载了两个查询副本，并将其部署在<code translate="no">rg-a</code> 和<code translate="no">rg-b</code> 上。StreamingNode 的分配也通过资源组进行隔离。如果<code translate="no">streaming.strictResourceGroupIsolation.enabled</code> 设置为<code translate="no">true</code> ，则其资源组中没有匹配的 StreamingNode 资源组的副本将无法获得 StreamingNode 分配，直到有匹配的 StreamingNodes 可用为止。</p>
 <p>有关更多 Helm 示例（包括多个 Deployment 以及蓝绿资源组切换），请参阅《<a href="/docs/zh/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">配置多个 Deployment 和严格的资源组隔离</a>》。</p>
 <h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">使用声明式 API 管理资源组<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>本页面上的所有代码示例均基于 PyMilvus 3.0.4。运行前请先升级您的 PyMilvus 安装版本。</p>
+<p>本页面上的所有代码示例均基于 PyMilvus 3.0.5。运行前请先升级您的 PyMilvus 安装版本。</p>
 </div>
 <ol>
 <li><p>创建资源组。</p>
@@ -196,7 +196,7 @@ node_num = <span class="hljs-number">0</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>列出资源组。</p>
 <p>创建资源组后，您可以在资源组列表中看到它。</p>
-<p>要查看 Milvus 实例中的资源组列表，请按以下步骤操作：</p>
+<p>要查看 Milvus 实例中的资源组列表，请执行以下操作：</p>
 <pre><code translate="no" class="language-python">rgs = milvus_client.list_resource_groups()
 <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Resource group list: <span class="hljs-subst">{rgs}</span>&quot;</span>)
 
@@ -220,7 +220,7 @@ node_num = <span class="hljs-number">0</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>在资源组之间迁移节点。</p>
 <p>您可能会注意到，该资源组目前尚无任何查询节点。请按以下步骤将部分节点从默认资源组迁移到您创建的资源组中：
-假设集群的<strong>__default_resource_group</strong>中目前有 1 个 QueryNode，我们希望将其中一个节点迁移到新创建的<strong>资源组中</strong>。<code translate="no">update_resource_groups</code> 确保了多个配置更改的原子性，因此 Milvus 不会看到任何中间状态。</p>
+假设集群的<strong>__default_resource_group</strong>中目前有 1 个 QueryNode，我们希望将其中一个节点转移到新创建的<strong>资源组中</strong>。<code translate="no">update_resource_groups</code> 确保了多个配置更改的原子性，因此 Milvus 不会看到任何中间状态。</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -244,7 +244,7 @@ expected_num_nodes_in_rg = <span class="hljs-number">1</span>
 <span class="hljs-comment"># After a while, succeeded in moving 1 node(s) from __default_resource_group to rg.</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>将Collection和分区加载到资源组中。</p>
-<p>一旦资源组中存在查询节点，即可将Collection加载到该资源组中。以下代码片段假设已存在一个名为<code translate="no">demo</code> 的Collection。</p>
+<p>一旦资源组中存在查询节点，即可将Collection加载到该资源组中。以下代码片段假设名为<code translate="no">demo</code> 的Collection已存在。</p>
 <pre><code translate="no" class="language-python">collection_name = <span class="hljs-string">&quot;demo&quot;</span>
 
 <span class="hljs-comment"># Milvus loads the collection to the default resource group.</span>
@@ -262,8 +262,8 @@ partition = <span class="hljs-string">&quot;Novels&quot;</span>
 <span class="hljs-comment"># Use the load method of a collection to load one of its partition</span>
 milvus_client.load_partitions(collection, [partition], replica_number=<span class="hljs-number">2</span>, _resource_groups=resource_groups)
 <button class="copy-code-btn"></button></code></pre>
-<p>请注意，<code translate="no">_resource_groups</code> 是一个可选参数，若未指定，Milvus 会将副本加载到默认资源组中的查询节点上。</p>
-<p>若要让 Milvus 将 Collection 的每个副本加载到不同的资源组中，请确保资源组的数量等于副本的数量。</p></li>
+<p>请注意，<code translate="no">_resource_groups</code> 是可选参数，若未指定，Milvus 会将副本加载到默认资源组中的查询节点上。</p>
+<p>若要让 Milvus 将 Collections 的每个副本加载到不同的资源组中，请确保资源组的数量等于副本的数量。</p></li>
 <li><p>在资源组之间转移副本。</p>
 <p>Milvus 利用<a href="/docs/zh/replica.md">副本</a>在分布于多个查询节点<a href="/docs/zh/glossary.md#Segment">的分段之间</a>实现负载均衡。您可以按照以下步骤将 Collection 的某些副本从一个资源组移动到另一个资源组：</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
@@ -311,11 +311,14 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>目前，Milvus 无法在云原生环境中独立进行弹性扩展和缩减。但是，通过结合使用<strong>声明式资源组 API</strong>和容器编排，Milvus 可以轻松实现对查询节点的资源隔离和管理。
+    </button></h2><p>目前，Milvus 无法在云原生环境中独立进行扩展和缩减。但是，通过结合使用<strong>声明式资源组 API</strong>和容器编排，Milvus 可以轻松实现对查询节点的资源隔离和管理。
 以下是在云环境中管理查询节点的最佳实践：</p>
+<div class="alert note">
+<p>如果已加载的 Collection 需要不同的副本数量或不同的主机资源组，请调用 `<code translate="no">alter_collection_properties()</code> ` 并传入 `<code translate="no">collection.replica.number</code> ` 和 `<code translate="no">collection.resource_groups</code> ` —— Milvus 将在不影响 Collection 持续处理查询的情况下，就地调整副本规模并重新分配副本。若再次调用 `<code translate="no">load_collection()</code> ` 应用新设置，将重新运行整个加载过程，导致 Collection 恢复到<strong>“加载中”</strong>状态，并中断正在进行的查询。 有关详细信息，请参阅<a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md">alter_collection_properties()</a>。</p>
+</div>
 <ol>
-<li><p>默认情况下，Milvus 会创建一个<strong>__default_resource_group</strong>。该资源组无法被删除，同时也是所有 Collections 的默认加载资源组，冗余的 QueryNodes 始终会被分配到该资源组中。 因此，我们可以创建一个待处理资源组来存放闲置的 QueryNode 资源，从而防止这些资源被<strong>__default_resource_group</strong> 占用。</p>
-<p>此外，如果严格执行约束条件 `<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`，我们可以精确控制集群中 QueryNodes 的分配。假设当前集群中仅有一个 QueryNode，并初始化该集群。
+<li><p>默认情况下，Milvus 会创建一个<strong>__default_resource_group</strong>。该资源组无法被删除，同时作为所有 Collections 的默认加载资源组，冗余的 QueryNode 总是被分配到该资源组中。 因此，我们可以创建一个待处理资源组来存放闲置的 QueryNode 资源，从而防止这些资源被<strong>__default_resource_group</strong> 占用。</p>
+<p>此外，如果严格执行约束条件 `<code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`，我们可以精确控制集群中 QueryNode 的分配。假设当前集群中仅有一个 QueryNode，并初始化该集群。
 以下是一个示例配置：</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 

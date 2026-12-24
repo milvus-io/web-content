@@ -41,7 +41,7 @@ summary: >-
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/ann-search.png" alt="Ann Search" class="doc-image" id="ann-search" /> 
-   <span>Поиск Ann</span>
+   <span>Поиск по Ann</span>
   
  </span></p>
 <p>При выполнении поиска по методу приближенного ближайшего соседа (ANN) в такой коллекции результаты поиска могут включать несколько абзацев из одного и того же документа, что потенциально может привести к игнорированию других документов, что может не соответствовать предполагаемому сценарию использования.</p>
@@ -53,7 +53,7 @@ summary: >-
  </span></p>
 <p>Чтобы повысить разнообразие результатов поиска, в запрос на поиск можно добавить параметр « <code translate="no">group_by_field</code> » для включения группового поиска. Как показано на схеме, можно установить значение параметра « <code translate="no">group_by_field</code> » равным « <code translate="no">docId</code> ». Получив такой запрос, Milvus:</p>
 <ul>
-<li><p>Выполнит поиск с использованием нейронной сети (ANN) на основе предоставленного вектора запроса, чтобы найти все объекты, наиболее похожие на запрос.</p></li>
+<li><p>Выполнит поиск с помощью нейронной сети (ANN) на основе предоставленного вектора запроса, чтобы найти все объекты, наиболее похожие на запрос.</p></li>
 <li><p>Сгруппирует результаты поиска по указанному параметру « <code translate="no">group_by_field</code> », например <code translate="no">docId</code>.</p></li>
 <li><p>Вернет лучшие результаты для каждой группы, как определено параметром <code translate="no">limit</code>, с наиболее похожим объектом из каждой группы.</p></li>
 </ul>
@@ -585,7 +585,86 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">group_size</code>: Указывает желаемое количество объектов, которые должны возвращаться в каждой группе. Например, установка значения <code translate="no">group_size=2</code> означает, что каждая группа (или каждый <code translate="no">docId</code>) в идеале должна возвращать два наиболее похожих абзаца (или <strong>фрагмента</strong>). Если параметр <code translate="no">group_size</code> не задан, система по умолчанию возвращает один результат в каждой группе.</p></li>
 <li><p><code translate="no">strict_group_size</code>: Этот булевый параметр определяет, должна ли система строго соблюдать количество, заданное параметром <code translate="no">group_size</code>. При значении <code translate="no">strict_group_size=True</code> система будет пытаться включить в каждую группу точное количество элементов, указанное параметром <code translate="no">group_size</code> (например, два абзаца), за исключением случаев, когда в данной группе недостаточно данных. По умолчанию (<code translate="no">strict_group_size=False</code>) система уделяет приоритетное внимание соблюдению количества групп, указанного параметром <code translate="no">limit</code>, а не обеспечению того, чтобы каждая группа содержала <code translate="no">group_size</code> элементов. Такой подход, как правило, более эффективен в случаях, когда распределение данных неравномерно.</p></li>
 </ul>
-<p>Дополнительные сведения о параметрах см. в разделе <a href="https://docs.zilliz.com/reference/python/python/Vector-search">«search</a>».</p>
+<p>Дополнительные сведения о параметрах см. в разделе <a href="https://docs.zilliz.com/reference/python/python/Vector-search">«Поиск</a>».</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">Группировка по нескольким полям или путям JSON<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Помимо одного скалярного поля, результаты поиска можно группировать по комбинации скалярных полей или по пути к полю JSON. Для группировки по составным ключам используйте <code translate="no">group_by_fields</code> (список имен полей), а для группировки по значению JSON — путь в скобках в качестве поля группировки.</p>
+<p>Чтобы сгруппировать по нескольким скалярным полям, передайте имена полей вместе. В следующем примере результаты группируются по комбинированным значениям <code translate="no">category</code> и <code translate="no">brand</code>, так что каждая группа представляет собой уникальную пару «категория-бренд»:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Чтобы сгруппировать по значению, вложенному в поле JSON, передайте путь вместо простого имени поля. Путь может ссылаться на поле JSON, например <code translate="no">metadata[&quot;category&quot;]</code> (включая многоуровневые пути, такие как <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>), или на ключ, хранящийся в <a href="/docs/ru/enable-dynamic-field.md">динамическом поле</a>, например <code translate="no">$meta[&quot;label&quot;]</code>. Milvus сначала определяет поле группировки по точному имени поля схемы; ссылка в скобках, префикс которой является полем JSON, обрабатывается как путь JSON, а любое другое несоответствующее имя сопоставляется с динамическим полем.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Обратите внимание на следующие ограничения:</p>
+<ul>
+<li><strong>Пути JSON могут содержать только одно поле.</strong> Путь к полю JSON или динамическому полю нельзя комбинировать с другими полями группировки в одном запросе. Среди полей группировки не более одного может быть полем JSON (с путем или без него).</li>
+<li><strong>Разрешение пути.</strong> Префикс пути должен быть полем JSON в схеме или динамическим полем. Имя, не совпадающее ни с тем, ни с другим, вызывает ошибку, если в коллекции нет динамического поля.</li>
+<li><strong>Типы данных, поддающиеся группировке.</strong> Поиск ANN может группировать по полям <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code> и <code translate="no">JSON</code> (целое поле или путь). Группировка по полям с плавающей запятой, массивам или бинарным векторам возвращает ошибку.</li>
+<li><strong>Одинковые и множественные формы.</strong> Если указаны как <code translate="no">group_by_field</code> (единственное число), так и <code translate="no">group_by_fields</code> (множественное число), Milvus использует значение единственного числа и игнорирует список множественного числа. В RESTful API не следует смешивать верхний уровень <code translate="no">groupingField</code> с <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> в <code translate="no">searchParams</code>; такие запросы отклоняются как неоднозначные.</li>
+<li><strong>Агрегация в скалярных запросах работает иначе.</strong> Группировка в <a href="/docs/ru/get-and-scalar-query.md#Aggregate-Query-Results">агрегатных запросах</a> (<code translate="no">query()</code> с <code translate="no">group_by_fields</code> и выражениями агрегации) поддерживает несколько полей, но только <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code> и <code translate="no">TIMESTAMPTZ</code>, и не принимает поля JSON или пути JSON.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Сортировка групп по скалярному полю<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -601,8 +680,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Вы можете совместить «Групповой поиск» (Grouping Search) с «Сортировкой по скалярному полю» ( <code translate="no">order_by_fields</code> ), чтобы отсортировать группы по скалярному полю. Это полезно, когда вам нужны разнообразные результаты в разных группах, но при этом вы хотите, чтобы группы следовали порядку, значимому для бизнеса, например, по цене или рейтингу.</p>
-<p>В следующем примере результаты поиска сгруппированы по параметру « <code translate="no">category</code> », в каждую группу входит не более трёх объектов, а возвращённые группы отсортированы по параметру « <code translate="no">price</code> » от наименьшего к наибольшему значению.</p>
+    </button></h2><p>Вы можете совместить «Групповой поиск» с « <code translate="no">order_by_fields</code> », чтобы упорядочить группы по скалярному полю. Это полезно, когда вам нужны разнообразные результаты в разных группах, но при этом вы хотите, чтобы группы следовали порядку, значимому для бизнеса, например, по цене или рейтингу.</p>
+<p>В следующем примере результаты поиска группируются по параметру « <code translate="no">category</code> », возвращается до трёх объектов в каждой группе, а возвращённые группы сортируются по параметру « <code translate="no">price</code> » от наименьшего к наибольшему значению.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -790,7 +869,7 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>Индексирование</strong>: Эта функция группировки работает только для коллекций, индексированных с использованием следующих типов индексов: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
-<li><p><strong>Количество групп</strong>: Параметр ` <code translate="no">limit</code> ` определяет количество групп, из которых возвращаются результаты поиска, а не конкретное количество объектов в каждой группе. Установка подходящего значения ` <code translate="no">limit</code> ` помогает контролировать разнообразие результатов поиска и производительность запроса. Уменьшение значения ` <code translate="no">limit</code> ` может снизить вычислительные затраты, если данные распределены плотно или существует озабоченность по поводу производительности.</p></li>
+<li><p><strong>Количество групп</strong>: Параметр ` <code translate="no">limit</code> ` определяет количество групп, из которых возвращаются результаты поиска, а не конкретное количество объектов в каждой группе. Установка подходящего значения ` <code translate="no">limit</code> ` помогает контролировать разнообразие результатов поиска и производительность запроса. Уменьшение значения ` <code translate="no">limit</code> ` может снизить вычислительные затраты, если данные распределены плотно или существует проблема с производительностью.</p></li>
 <li><p><strong>Количество объектов в группе</strong>: Параметр <code translate="no">group_size</code> управляет количеством объектов, возвращаемых в каждой группе. Настройка параметра <code translate="no">group_size</code> в соответствии с вашим сценарием использования может повысить насыщенность результатов поиска. Однако при неравномерном распределении данных некоторые группы могут возвращать меньшее количество объектов, чем указано в параметре <code translate="no">group_size</code>, особенно в условиях ограниченного объема данных.</p></li>
 <li><p><strong>Строгий размер группы</strong>: при значении <code translate="no">strict_group_size=True</code> система будет пытаться вернуть указанное количество сущностей (<code translate="no">group_size</code>) для каждой группы, за исключением случаев, когда в данной группе недостаточно данных. Этот параметр обеспечивает постоянное количество сущностей в каждой группе, но может привести к снижению производительности при неравномерном распределении данных или ограниченных ресурсах. Если строгое количество сущностей не требуется, установка значения <code translate="no">strict_group_size=False</code> может повысить скорость выполнения запросов.</p></li>
 <li><p>Если векторы запроса уже существуют в целевой коллекции, рассмотрите возможность использования параметра ` <code translate="no">ids</code> ` вместо их извлечения перед поиском. Подробности см. в разделе <a href="/docs/ru/primary-key-search.md">«Поиск по первичному ключу</a>».</p></li>

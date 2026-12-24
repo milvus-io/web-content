@@ -50,7 +50,7 @@ summary: >-
 <div class="alert note">
 <ul>
 <li><p>Cada instância do Milvus utiliza exatamente uma fila de mensagens.</p></li>
-<li><p><strong>Limitações da fila de mensagens</strong>: Ao atualizar para o Milvus v3.0.7, deve manter a sua escolha atual de fila de mensagens. A alternância entre diferentes sistemas de filas de mensagens durante a atualização não é suportada. O suporte à alteração de sistemas de filas de mensagens estará disponível em versões futuras.</p></li>
+<li><p><strong>Limitações da fila de mensagens</strong>: Ao atualizar para o Milvus v3.0.8, deve manter a sua escolha atual de fila de mensagens. Não é suportada a mudança entre diferentes sistemas de filas de mensagens durante a atualização. O suporte à alteração de sistemas de filas de mensagens estará disponível em versões futuras.</p></li>
 <li><p>Para alterar a fila de mensagens de uma instância em execução, consulte <a href="/docs/pt/switch-mq-type.md">«Alterar fila de mensagens</a>». A funcionalidade «Alterar MQ» está disponível no <strong>Milvus 3.0 e versões posteriores</strong> — atualize primeiro para o Milvus 3.0 ou uma versão posterior.</p></li>
 </ul>
 </div>

@@ -175,7 +175,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
     </button></h3><p>Milvus OperatorのPodが実行されている状態になったら、次のようにMilvusクラスタをデプロイできます。</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl create -f https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_cluster_woodpecker_3_0.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>上記のコマンドは、メッセージキューとして<strong>Woodpecker</strong>（v3.0.7で推奨）を使用し、Streaming Nodeを含むすべての新しいアーキテクチャコンポーネントを備えたMilvusクラスタをデプロイします。</p>
+<p>上記のコマンドは、メッセージキューとして<strong>Woodpecker</strong>（v3.0.8で推奨）を使用し、Streaming Nodeを含むすべての新しいアーキテクチャコンポーネントを備えたMilvusクラスタをデプロイします。</p>
 <p><strong>このデプロイにおけるアーキテクチャの主な特徴:</strong></p>
 <ul>
 <li><strong>メッセージキュー</strong>：<a href="/docs/ja/woodpecker.md">Woodpecker を使用</a>（インフラのメンテナンス負担を軽減）</li>
@@ -186,7 +186,7 @@ milvus-operator-5fd77b87dc-msrk4   1/1     Running   0          46s
 <div class="alert note">
 <ul>
 <li>リリース名には、英字、数字、ハイフンのみを含めることができます。リリース名にドットを使用することはできません。</li>
-<li><code translate="no">kubectl create -f</code> これにより、既存の<code translate="no">my-release</code> クラスタが意図せずローリングアップグレードされるのを防ぎます（名前が重複している場合、<code translate="no">AlreadyExists</code> が返されます）。特定のMilvusリリース（例：<code translate="no">v3.0.7</code> ）をデプロイするには、<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> をダウンロードし、<code translate="no">kubectl create -f</code> を実行する前に<code translate="no">spec.components.image</code> を<code translate="no">milvusdb/milvus:v3.0.7</code> に設定してください。</li>
+<li><code translate="no">kubectl create -f</code> これにより、既存の<code translate="no">my-release</code> クラスタが意図せずローリングアップグレードされるのを防ぎます（名前が重複している場合、<code translate="no">AlreadyExists</code> が返されます）。特定のMilvusリリース（例：<code translate="no">v3.0.8</code> ）をデプロイするには、<code translate="no">milvus_cluster_woodpecker_3_0.yaml</code> をダウンロードし、<code translate="no">kubectl create -f</code> を実行する前に<code translate="no">spec.components.image</code> を<code translate="no">milvusdb/milvus:v3.0.8</code> に設定してください。</li>
 <li>また、すべてのコンポーネントが単一のポッド内に収まるスタンドアロンモードで Milvus インスタンスをデプロイすることも可能です。その場合は、上記のコマンド内の設定ファイルの URL を次のように変更してください。<code translate="no">https://raw.githubusercontent.com/zilliztech/milvus-operator/main/config/samples/milvus_default.yaml</code></li>
 </ul>
 </div>
@@ -284,7 +284,7 @@ Forwarding from 127.0.0.1:27017 -&gt; 19530
 Forwarding from 0.0.0.0:27017 -&gt; 19530
 <button class="copy-code-btn"></button></code></pre>
 <p>これで、転送されたポートを使用してMilvusに接続できるようになります。</p>
-<h2 id="Optional-Update-Milvus-configurations" class="common-anchor-header">（オプション）Milvusの設定を更新する<button data-href="#Optional-Update-Milvus-configurations" class="anchor-icon" translate="no">
+<h2 id="Optional-Update-Milvus-configurations" class="common-anchor-header">(オプション) Milvus の設定を更新する<button data-href="#Optional-Update-Milvus-configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -373,7 +373,7 @@ Forwarding from 0.0.0.0:27018 -&gt; 9091
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus Operator をアンインストールする方法も 2 つあります。</p>
+    </button></h2><p>Milvus Operator をアンインストールするには、2つの方法があります。</p>
 <ul>
 <li><a href="#Uninstall-with-Helm">Helm を使用したアンインストール</a></li>
 <li><a href="#Uninstall-with-kubectl">kubectl を使用したアンインストール</a></li>

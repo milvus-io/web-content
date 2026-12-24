@@ -77,7 +77,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodedataSyncmaxParallelSyncMgrTasks" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasks</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasks" class="anchor-icon" translate="no">
+<h2 id="dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore</code><button data-href="#dataNodedataSyncmaxParallelSyncMgrTasksPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -92,7 +92,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasks">
+    </button></h2><table id="dataNode.dataSync.maxParallelSyncMgrTasksPerCPUCore">
   <thead>
     <tr>
       <th class="width80">الوصف</th>
@@ -101,8 +101,8 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لعدد مهام المزامنة المتزامنة لمدير مزامنة عقدة البيانات على مستوى النظام بشكل عام      </td>
-      <td>256</td>
+      <td>        الحد الأقصى لعدد مهام المزامنة المتزامنة لمدير مزامنة عقدة البيانات لكل نواة وحدة المعالجة المركزية (CPU)      </td>
+      <td>16</td>
     </tr>
   </tbody>
 </table>
@@ -193,6 +193,35 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
     </tr>
   </tbody>
 </table>
+<h2 id="dataNodedataSyncioConcurrency" class="common-anchor-header"><code translate="no">dataNode.dataSync.ioConcurrency</code><button data-href="#dataNodedataSyncioConcurrency" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.dataSync.ioConcurrency">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        التزامن لمجمع عمليات الإدخال/الإخراج لتخزين كائنات datanode (التنزيل/التحميل لمهام الضغط والإحصائيات). 0 أو قيمة سالبة تعني التلقائي (CPU*2).      </td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
 <h2 id="dataNodesegmentinsertBufSize" class="common-anchor-header"><code translate="no">dataNode.segment.insertBufSize</code><button data-href="#dataNodesegmentinsertBufSize" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -220,7 +249,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
       <td>
         <li>الحجم الأقصى لكل ملف سجل ثنائي (binlog) في مقطع مخزن مؤقتًا في الذاكرة. يتم بعد ذلك تفريغ ملفات سجل ثنائي التي يتجاوز حجمها هذه القيمة إلى خدمة MinIO أو S3.</li>      
         <li>الوحدة: بايت</li>      
-        <li>يؤدي تعيين قيمة صغيرة جدًا لهذه المعلمة إلى قيام النظام بتخزين كمية صغيرة من البيانات بشكل متكرر للغاية. أما تعيين قيمة كبيرة جدًا لها فيؤدي إلى زيادة احتياج النظام للذاكرة.</li>      </td>
+        <li>يؤدي تعيين قيمة صغيرة جدًا لهذه المعلمة إلى قيام النظام بتخزين كمية صغيرة من البيانات بشكل متكرر جدًا. أما تعيين قيمة كبيرة جدًا لها فيؤدي إلى زيادة احتياج النظام للذاكرة.</li>      </td>
       <td>16777216</td>
     </tr>
   </tbody>
@@ -307,7 +336,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        اضبط القيمة على "صحيح" لفرض المزامنة إذا كان استخدام الذاكرة مرتفعًا جدًا      </td>
+      <td>        اضبط القيمة على "صحيح" لفرض المزامنة إذا كان استخدام الذاكرة مرتفعًا جدًّا      </td>
       <td>صحيح</td>
     </tr>
   </tbody>
@@ -365,7 +394,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الفاصل الزمني للتحقق من استخدام ذاكرة عقدة البيانات، بالمللي ثانية      </td>
+      <td>        المعلمة الداخلية للتحقق من استخدام ذاكرة عقدة البيانات، بالمللي ثانية      </td>
       <td>3000</td>
     </tr>
   </tbody>
@@ -425,8 +454,8 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
     <tr>
       <td>
         <li>تحديد حجم مجموعة العمل الشاملة لجميع القنوات</li>      
-        <li>إذا كانت هذه المعلمة &lt;= 0، فسيتم تعيينها على أنها الحد الأقصى لعدد وحدات المعالجة المركزية (CPUs) التي يمكنها التنفيذ</li>      
-        <li>يُنصح بزيادة هذه القيمة عند وجود أعداد كبيرة من المجموعات لتجنب الحجب</li>      </td>
+        <li>إذا كانت هذه المعلمة &lt;= 0، فسيتم تعيينها على أنها الحد الأقصى لعدد وحدات المعالجة المركزية (CPU) التي يمكنها التنفيذ</li>      
+        <li>يُنصح بزيادة هذه القيمة في حالة وجود عدد كبير من المجموعات لتجنب حدوث حجب</li>      </td>
       <td>-1</td>
     </tr>
   </tbody>
@@ -456,7 +485,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   <tbody>
     <tr>
       <td>
-        <li>تحديد حجم مجموعة العمل العامة لتحديث نقطة فحص القناة</li>      
+        <li>تحديد حجم مجموعة العمل العامة لتحديث نقاط فحص القناة</li>      
         <li>إذا كانت هذه المعلمة &lt;= 0، فسيتم تعيينها على 10</li>      </td>
       <td>10</td>
     </tr>
@@ -573,12 +602,12 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الوتيرة، بالثواني، التي يقوم بها مُحدّث نقاط تفتيش القناة بتنفيذ التحديثات.      </td>
+      <td>        الوتيرة، بالثواني، التي ينفذ بها مُحدّث نقاط تفتيش القناة عمليات التحديث.      </td>
       <td>10</td>
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxConcurrentTaskNum" class="common-anchor-header"><code translate="no">dataNode.import.maxConcurrentTaskNum</code><button data-href="#dataNodeimportmaxConcurrentTaskNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportconcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.import.concurrencyPerCPUCore</code><button data-href="#dataNodeimportconcurrencyPerCPUCore" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -593,7 +622,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxConcurrentTaskNum">
+    </button></h2><table id="dataNode.import.concurrencyPerCPUCore">
   <thead>
     <tr>
       <th class="width80">الوصف</th>
@@ -602,8 +631,8 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لعدد مهام الاستيراد/ما قبل الاستيراد المسموح بتشغيلها بشكل متزامن على عقدة البيانات.      </td>
-      <td>16</td>
+      <td>        وحدة التزامن في التنفيذ لمهام الاستيراد/ما قبل الاستيراد لكل نواة وحدة معالجة مركزية (CPU).      </td>
+      <td>4</td>
     </tr>
   </tbody>
 </table>
@@ -631,7 +660,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لحجم ملف الاستيراد (بالجيجابايت)، حيث يشير ملف الاستيراد إما إلى ملف قائم على الصفوف أو مجموعة من الملفات القائمة على الأعمدة.      </td>
+      <td>        الحجم الأقصى للملف (بالجيجابايت) لملف الاستيراد، حيث يشير ملف الاستيراد إما إلى ملف قائم على الصفوف أو مجموعة من الملفات القائمة على الأعمدة.      </td>
       <td>16</td>
     </tr>
   </tbody>
@@ -660,12 +689,12 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        حجم كتلة البيانات (بالميغابايت) التي يقرأها عقدة البيانات من مدير الأجزاء أثناء الاستيراد.      </td>
+      <td>        حجم المخزن المؤقت الأساسي للإدراج (بالميغابايت) أثناء الاستيراد. سيتم حساب الحجم الفعلي للمخزن المؤقت ديناميكيًا بناءً على عدد الشظايا.      </td>
       <td>16</td>
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodeimportmaxTaskSlotNum" class="common-anchor-header"><code translate="no">dataNode.import.maxTaskSlotNum</code><button data-href="#dataNodeimportmaxTaskSlotNum" class="anchor-icon" translate="no">
+<h2 id="dataNodeimportreadDeleteBufferSizeInMB" class="common-anchor-header"><code translate="no">dataNode.import.readDeleteBufferSizeInMB</code><button data-href="#dataNodeimportreadDeleteBufferSizeInMB" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -680,7 +709,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><table id="dataNode.import.maxTaskSlotNum">
+    </button></h2><table id="dataNode.import.readDeleteBufferSizeInMB">
   <thead>
     <tr>
       <th class="width80">الوصف</th>
@@ -689,8 +718,192 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأقصى لعدد الخانات التي تشغلها كل مهمة استيراد/ما قبل الاستيراد.      </td>
-      <td>16</td>
+      <td>        ميزانية الذاكرة المخصصة للحذف (بالميغابايت) المستخدمة لتقدير فتحة الاستيراد L0 القديمة وخرائط حذف اللقطات المحددة النوع. تستخدم مهام اللقطات L0 المشتركة دفعات حذف محدودة وتجمع مخصصات الحذف لكل قارئ للصور النقطية في كلتا المرحلتين؛ كما يحجز القبول مخازن الصفوف ويتطلب مخصصات ذاكرة استيراد أكبر من ضعف هذه الميزانية.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportreshardSpillMaxStreams" class="common-anchor-header"><code translate="no">dataNode.import.reshardSpillMaxStreams</code><button data-href="#dataNodeimportreshardSpillMaxStreams" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.reshardSpillMaxStreams">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        الحد الأقصى لعدد ملفات التسرب (تدفقات Arrow IPC) التي تبقى مفتوحة في كل عملية إعادة تقسيم ImportTaskV3. يتم تعيين المجموعات إلى التدفقات بواسطة تجزئة ثابتة، لذا فإن كل نطاق من نطاقات المجموعة الواحدة يوجد في ملف واحد بالضبط، ولا تفتح العملية التي تحتوي على مجموعات أكثر من عدد التدفقات ملفات أكثر من هذا الحد الأقصى. يتم إزالة ملف التدفق بمجرد استهلاك جميع نطاقاته؛ ويكون العدد الفعلي للتدفقات هو min(buckets, this value). يجب أن يكون 1 على الأقل.      </td>
+      <td>128</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportmemoryLimitPercentage" class="common-anchor-header"><code translate="no">dataNode.import.memoryLimitPercentage</code><button data-href="#dataNodeimportmemoryLimitPercentage" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.memoryLimitPercentage">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        النسبة المئوية لحد الذاكرة لمهام الاستيراد/ما قبل الاستيراد.      </td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportcopyObjectTimeout" class="common-anchor-header"><code translate="no">dataNode.import.copyObjectTimeout</code><button data-href="#dataNodeimportcopyObjectTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.copyObjectTimeout">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        مهلة الانتظار بالثواني لنسخ كائن واحد أثناء استعادة اللقطة، بما في ذلك محاولات الإعادة.      </td>
+      <td>3600</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryInitialInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryInitialInterval</code><button data-href="#dataNodeimportwriteRetryInitialInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryInitialInterval">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>الفاصل الزمني الأولي للتراجع بالثواني لمحاولة إعادة الكتابة عند الاستيراد. يجب أن يكون عددًا صحيحًا موجبًا؛</li>      
+        <li>فإن القيمة غير الموجبة أو التي يتعذر تحليلها تعود إلى القيمة الافتراضية.</li>      </td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodeimportwriteRetryMaxInterval" class="common-anchor-header"><code translate="no">dataNode.import.writeRetryMaxInterval</code><button data-href="#dataNodeimportwriteRetryMaxInterval" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.import.writeRetryMaxInterval">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>الحد الأقصى لفترة التراجع بالثواني لإعادة محاولة الكتابة عند الاستيراد. يجب أن يكون عددًا صحيحًا موجبًا؛</li>      
+        <li>في حالة وجود قيمة غير موجبة أو غير قابلة للتحليل، يتم الرجوع إلى القيمة الافتراضية. اضبطها على ضعف</li>      
+        <li>writeRetryInitialInterval، وإلا فسيتم رفع الحد الأقصى الفعلي إلى ضعف الفاصل الزمني الأولي.</li>      </td>
+      <td>60</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodesnapshotcopyConcurrencyPerCPUCore" class="common-anchor-header"><code translate="no">dataNode.snapshot.copyConcurrencyPerCPUCore</code><button data-href="#dataNodesnapshotcopyConcurrencyPerCPUCore" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.snapshot.copyConcurrencyPerCPUCore">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>تصاريح النسخ المتزامنة لتصدير/استعادة اللقطات على مستوى العقدة لكل نواة وحدة المعالجة المركزية: تسمح كل DataNode بما يصل إلى عدد النوى × هذه القيمة من عمليات النسخ المتزامنة للملفات.</li>
+        <li>يتم مشاركة مجموعة الأذونات بين مهام نسخ تصدير اللقطات ومهام نسخ استعادة اللقطات على العقدة.</li>
+        <li>يتم تحديد حجم المجموعة مرة واحدة عند بدء تشغيل DataNode، لذا يتطلب تغيير هذه القيمة إعادة التشغيل.</li>
+        <li>يحل هذا محل الخيار <code translate="no">dataCoord.snapshot.exportCopyConcurrency</code> الذي تم إهماله، والذي لم يعد له أي تأثير.</li>
+      </td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -718,7 +931,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأدنى لنسبة الذاكرة الحرة لضغط المستوى صفر الذي يتم تنفيذه في الوضع الدفعي      </td>
+      <td>        نسبة الحد الأدنى للذاكرة الحرة لعملية الضغط من المستوى صفر التي يتم تنفيذها في الوضع الدفعي      </td>
       <td>0.5</td>
     </tr>
   </tbody>
@@ -776,8 +989,8 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        ما إذا كان سيتم تمكين وضع mergeSort عند إجراء عملية mixCompaction.      </td>
-      <td>false</td>
+      <td>        تحديد ما إذا كان سيتم تمكين وضع mergeSort عند تنفيذ عملية mixCompaction.      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -829,13 +1042,133 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   <thead>
     <tr>
       <th class="width80">الوصف</th>
-      <th class="width20">القيمة الافتراضية</th>
+      <th class="width20">القيمة الافتراضية</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        الحد الأدنى لنسبة المساحة غير المستخدمة في ملفات LOB الحالية لحقول TEXT. أثناء عملية الضغط، إذا كانت هذه النسبة أقل من الحد الأدنى، فإن Milvus يعيد استخدام ملفات LOB الحالية. إذا كانت هذه النسبة أكبر من أو تساوي الحد الأدنى، فإن Milvus يعيد كتابة حمولات LOB المتبقية في ملفات LOB جديدة لاستعادة المساحة.      </td>
+      <td>        عتبة نسبة الفجوات لضغط عمود TEXT. إذا كانت نسبة الفجوات (hole_ratio) أكبر أو تساوي العتبة، تتم إعادة كتابة ملفات LOB؛ وإلا يتم إعادة استخدام ملفات LOB الموجودة.      </td>
       <td>0.3</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodecompactionenableDeferredBloomFilter" class="common-anchor-header"><code translate="no">dataNode.compaction.enableDeferredBloomFilter</code><button data-href="#dataNodecompactionenableDeferredBloomFilter" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.compaction.enableDeferredBloomFilter">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <li>تحديد ما إذا كان سيتم تأجيل تحديد حجم مرشح بلوم المحجوب للمفتاح الأساسي في عمليات الضغط المختلطة التي يُتوقع أن تنتج شرائح إخراج متعددة. يقرأ DataCoord هذا الإعداد ويمرره إلى DataNode في خطة الضغط.</li>
+        <li>عند التمكين، يقوم Milvus بإنشاء المرشح بعد الضغط وتحديد حجمه بناءً على العدد الفعلي للصفوف المكتوبة في كل مقطع إخراج بدلاً من التقدير المسبق؛ وتكون السعة المقدرة عندئذ مجرد تلميح لذاكرة التخزين المؤقتة الأولية للتجزئة. وهذا يتجنب التخصيص الزائد للذاكرة عندما يكون التقدير مرتفعًا جدًّا، كما أن التقدير غير الدقيق يؤثر على استخدام الذاكرة فقط، وليس على صحة النتائج.</li>
+        <li>تستخدم عمليات الضغط المختلطة التي يُقدَّر أنها ستنتج شريحة إخراج واحدة دائمًا مسار تحديد الحجم الحالي. لا يؤثر هذا الإعداد على نوع مرشح بلوم الأساسي.</li>
+      </td>
+      <td>false</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.inlineThreshold">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        يتم تخزين قيم TEXT الأصغر من هذا الحد (بالبايت) بشكل مضمن بدلاً من ملفات LOB.      </td>
+      <td>65536</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.maxLobFileBytes">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        الحجم الأقصى لملف LOB واحد لتخزين عمود TEXT (بالبايت).      </td>
+      <td>67108864</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.text.flushThresholdBytes">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        عتبة التفريغ لمخزن مؤقت كاتب عمود TEXT (بالبايت).      </td>
+      <td>16777216</td>
     </tr>
   </tbody>
 </table>
@@ -979,8 +1312,37 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        معامل التوازي عند تطبيق مفتاح أساسي (pk) على مرشح بلوم، والقيمة الافتراضية هي 4*CPU_CORE_NUM      </td>
-      <td>4</td>
+      <td>        معامل التوازي عند تطبيق مفتاح أساسي (pk) على مرشح بلوم، والقيمة الافتراضية هي 2*CPU_CORE_NUM      </td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="dataNodestorageformat" class="common-anchor-header"><code translate="no">dataNode.storage.format</code><button data-href="#dataNodestorageformat" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="dataNode.storage.format">
+  <thead>
+    <tr>
+      <th class="width80">الوصف</th>
+      <th class="width20">القيمة الافتراضية</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        تنسيق التخزين لإدراج البيانات، الخيارات: [parquet، vortex]      </td>
+      <td>parquet</td>
     </tr>
   </tbody>
 </table>
@@ -1013,93 +1375,6 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
     </tr>
   </tbody>
 </table>
-<h2 id="dataNodetextinlineThreshold" class="common-anchor-header"><code translate="no">dataNode.text.inlineThreshold</code><button data-href="#dataNodetextinlineThreshold" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.inlineThreshold">
-  <thead>
-    <tr>
-      <th class="width80">الوصف</th>
-      <th class="width20">القيمة الافتراضية</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        حد الحجم، بالبايت، المستخدم لاختيار مسار التخزين لقيمة حقل TEXT. يتم تخزين القيم الأصغر من هذا الحد بشكل مضمن في بيانات الحقل. يتم تخزين القيم الأكبر من هذا الحد أو المساوية له بشكل منفصل كحمولات LOB، ويخزن حقل البيانات مرجعًا داخليًا.      </td>
-      <td>65536</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextmaxLobFileBytes" class="common-anchor-header"><code translate="no">dataNode.text.maxLobFileBytes</code><button data-href="#dataNodetextmaxLobFileBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.maxLobFileBytes">
-  <thead>
-    <tr>
-      <th class="width80">الوصف</th>
-      <th class="width20">القيمة الافتراضية</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        الحجم الأقصى، بالبايت، لملف LOB واحد يخزن حمولات TEXT. عندما يصل ملف LOB إلى هذا الحجم، يقوم Milvus بكتابة حمولات TEXT LOB اللاحقة إلى ملف LOB آخر.      </td>
-      <td>67108864</td>
-    </tr>
-  </tbody>
-</table>
-<h2 id="dataNodetextflushThresholdBytes" class="common-anchor-header"><code translate="no">dataNode.text.flushThresholdBytes</code><button data-href="#dataNodetextflushThresholdBytes" class="anchor-icon" translate="no">
-      <svg translate="no"
-        aria-hidden="true"
-        focusable="false"
-        height="20"
-        version="1.1"
-        viewBox="0 0 16 16"
-        width="16"
-      >
-        <path
-          fill="#0092E4"
-          fill-rule="evenodd"
-          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
-        ></path>
-      </svg>
-    </button></h2><table id="dataNode.text.flushThresholdBytes">
-  <thead>
-    <tr>
-      <th class="width80">الوصف</th>
-      <th class="width20">القيمة الافتراضية</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>        عتبة حجم المخزن المؤقت، بالبايت، التي تدفع Milvus إلى تفريغ حمولات TEXT LOB المخزنة مؤقتًا من مقطع متزايد إلى التخزين.      </td>
-      <td>16777216</td>
-    </tr>
-  </tbody>
-</table>
 <h2 id="dataNodeip" class="common-anchor-header"><code translate="no">dataNode.ip</code><button data-href="#dataNodeip" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1124,7 +1399,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        عنوان TCP/IP الخاص بـ dataNode. إذا لم يتم تحديده، فاستخدم أول عنوان قابل للبث الأحادي      </td>
+      <td>        عنوان TCP/IP الخاص بـ dataNode. إذا لم يتم تحديده، فاستخدم أول عنوان قابل للإرسال أحادي      </td>
       <td></td>
     </tr>
   </tbody>
@@ -1211,7 +1486,7 @@ summary: تعرف على كيفية تكوين dataNode لـ Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        الحجم الأقصى لكل طلب RPC الذي يمكن لـ dataNode استلامه، الوحدة: بايت      </td>
+      <td>        الحجم الأقصى لكل طلب RPC يمكن لـ dataNode استلامه، الوحدة: بايت      </td>
       <td>268435456</td>
     </tr>
   </tbody>

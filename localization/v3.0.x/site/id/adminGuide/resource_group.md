@@ -1,7 +1,7 @@
 ---
 id: resource_group.md
 related_key: Manage Resource Groups
-summary: Pelajari cara mengelola kelompok sumber daya.
+summary: Pelajari cara mengelola grup sumber daya.
 title: Mengelola Grup Sumber Daya
 ---
 <h1 id="Manage-Resource-Groups" class="common-anchor-header">Mengelola Grup Sumber Daya<button data-href="#Manage-Resource-Groups" class="anchor-icon" translate="no">
@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Semua contoh kode di halaman ini menggunakan PyMilvus 3.0.4. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
+<p>Semua contoh kode di halaman ini menggunakan PyMilvus 3.0.5. Perbarui instalasi PyMilvus Anda sebelum menjalankannya.</p>
 </div>
 <ol>
 <li><p>Buat grup sumber daya.</p>
@@ -313,10 +313,13 @@ except Exception:
       </svg>
     </button></h2><p>Saat ini, Milvus tidak dapat melakukan penskalaan masuk dan keluar secara mandiri di lingkungan cloud-native. Namun, dengan menggunakan <strong>API Kelompok Sumber Daya Deklaratif</strong> bersama dengan orkestrasi kontainer, Milvus dapat dengan mudah mencapai isolasi dan pengelolaan sumber daya untuk QueryNodes.
 Berikut adalah praktik terbaik untuk mengelola QueryNodes di lingkungan cloud:</p>
+<div class="alert note">
+<p>Jika koleksi yang sedang dimuat memerlukan jumlah replika yang berbeda atau grup sumber daya host yang berbeda, panggil ` <code translate="no">alter_collection_properties()</code> ` dengan ` <code translate="no">collection.replica.number</code> ` dan ` <code translate="no">collection.resource_groups</code> ` — Milvus akan menyesuaikan ukuran dan mendistribusikan ulang replika di tempat sementara koleksi tetap melayani kueri. Memanggil kembali ` <code translate="no">load_collection()</code> ` untuk menerapkan pengaturan baru akan menjalankan ulang seluruh proses pemuatan, mengembalikan koleksi ke status <strong>"Loading"</strong>, dan menghentikan kueri yang sedang berjalan. Untuk detailnya, lihat <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md">alter_collection_properties()</a>.</p>
+</div>
 <ol>
-<li><p>Secara default, Milvus membuat <strong>__default_resource_group</strong>. Grup sumber daya ini tidak dapat dihapus dan juga berfungsi sebagai grup sumber daya pemuatan default untuk semua koleksi, serta QueryNodes redundan selalu ditugaskan ke dalamnya. Oleh karena itu, kita dapat membuat grup sumber daya "pending" untuk menampung sumber daya QueryNode yang tidak terpakai, sehingga mencegah sumber daya QueryNode tersebut ditempati oleh grup <strong> sumber daya __default_resource_group</strong>.</p>
-<p>Selain itu, jika kita menerapkan batasan <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code> secara ketat, kita dapat mengontrol penugasan QueryNodes di dalam kluster dengan tepat. Mari kita asumsikan saat ini hanya ada satu QueryNode di dalam kluster dan kita inisialisasi kluster tersebut.
-Berikut adalah contoh konfigurasi:</p>
+<li><p>Secara default, Milvus membuat <strong>__default_resource_group</strong>. Grup sumber daya ini tidak dapat dihapus dan juga berfungsi sebagai grup sumber daya pemuatan default untuk semua koleksi, serta QueryNodes yang berlebih selalu ditugaskan ke dalamnya. Oleh karena itu, kita dapat membuat grup sumber daya "pending" untuk menampung sumber daya QueryNode yang tidak terpakai, sehingga mencegah sumber daya QueryNode tersebut diduduki oleh <strong>__default_resource_group</strong>.</p>
+<p>Selain itu, jika kita menerapkan batasan ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>` secara ketat, kita dapat mengontrol penugasan QueryNodes di dalam kluster dengan tepat. Mari kita asumsikan saat ini hanya ada satu QueryNode di dalam kluster dan inisialisasi kluster tersebut.
+Berikut adalah contoh pengaturan:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 
 _PENDING_NODES_RESOURCE_GROUP=<span class="hljs-string">&quot;__pending_nodes&quot;</span>

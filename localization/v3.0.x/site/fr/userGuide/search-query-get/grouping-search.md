@@ -587,6 +587,85 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">strict_group_size</code>: Ce paramètre booléen détermine si le système doit respecter strictement le nombre défini par <code translate="no">group_size</code>. Lorsque <code translate="no">strict_group_size=True</code> est activé, le système tentera d’inclure le nombre exact d’entités spécifié par <code translate="no">group_size</code> dans chaque groupe (par exemple, deux paragraphes), sauf si ce groupe ne contient pas suffisamment de données. Par défaut (<code translate="no">strict_group_size=False</code>), le système privilégie le respect du nombre de groupes spécifié par le paramètre <code translate="no">limit</code>, plutôt que de s’assurer que chaque groupe contienne <code translate="no">group_size</code> entités. Cette approche est généralement plus efficace lorsque la répartition des données est inégale.</p></li>
 </ul>
 <p>Pour plus de détails sur les paramètres, consultez la section « <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a> ».</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">Regroupement par plusieurs champs ou chemins JSON<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Outre un champ scalaire unique, vous pouvez regrouper les résultats de recherche selon une combinaison de champs scalaires ou selon un chemin d’accès à un champ JSON. Utilisez <code translate="no">group_by_fields</code> (une liste de noms de champs) pour regrouper selon des clés composites, et utilisez un chemin d’accès entre crochets comme champ de regroupement pour regrouper selon une valeur JSON.</p>
+<p>Pour regrouper selon plusieurs champs scalaires, transmettez les noms de champs ensemble. L’exemple suivant regroupe les résultats selon les valeurs combinées de ` <code translate="no">category</code> ` et ` <code translate="no">brand</code>`, de sorte que chaque groupe représente une paire catégorie-marque unique :</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Pour regrouper selon une valeur imbriquée dans un champ JSON, transmettez le chemin d’accès à la place d’un simple nom de champ. Le chemin d’accès peut faire référence à un champ JSON, tel que <code translate="no">metadata[&quot;category&quot;]</code> (y compris des chemins à plusieurs niveaux tels que <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>), ou à une clé stockée dans le <a href="/docs/fr/enable-dynamic-field.md">champ dynamique</a>, telle que <code translate="no">$meta[&quot;label&quot;]</code>. Milvus résout d’abord un champ de regroupement en fonction du nom exact du champ du schéma ; une référence entre crochets dont le préfixe est un champ JSON est traitée comme un chemin JSON, et tout autre nom non correspondant est résolu par rapport au champ dynamique.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Notez les contraintes suivantes :</p>
+<ul>
+<li><strong>Les chemins JSON ne peuvent porter que sur un seul champ.</strong> Un chemin JSON ou de champ dynamique ne peut pas être combiné avec d’autres champs de regroupement dans la même requête. Parmi les champs de regroupement, un seul au maximum peut être un champ JSON (avec ou sans chemin).</li>
+<li><strong>Résolution du chemin.</strong> Le préfixe du chemin doit être un champ JSON du schéma ou le champ dynamique. Un nom ne correspondant à aucun des deux génère une erreur lorsque la collection ne comporte pas de champ dynamique.</li>
+<li><strong>Types de données regroupables.</strong> La recherche ANN peut regrouper selon les champs <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code> et <code translate="no">JSON</code> (champ entier ou chemin). Le regroupement selon des champs à virgule flottante, de type tableau ou de vecteur binaire renvoie une erreur.</li>
+<li><strong>Orthographe au singulier et au pluriel.</strong> Si <code translate="no">group_by_field</code> (singulier) et <code translate="no">group_by_fields</code> (pluriel) sont tous deux fournis, Milvus utilise la valeur au singulier et ignore la liste au pluriel. Dans l’API RESTful, ne mélangez pas le champ de premier niveau <code translate="no">groupingField</code> avec <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> dans <code translate="no">searchParams</code>; de telles requêtes sont rejetées car ambiguës.</li>
+<li><strong>L’agrégation par requête scalaire fonctionne différemment.</strong> Le regroupement dans <a href="/docs/fr/get-and-scalar-query.md#Aggregate-Query-Results">les requêtes d’agrégation</a> (<code translate="no">query()</code> avec <code translate="no">group_by_fields</code> et les expressions d’agrégation) prend en charge plusieurs champs, mais uniquement <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code> et <code translate="no">TIMESTAMPTZ</code>, et n’accepte ni les champs JSON ni les chemins JSON.</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Trier les groupes selon un champ scalaire<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -602,8 +681,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Vous pouvez combiner la recherche par regroupement (Grouping Search) avec la recherche par champ scalaire ( <code translate="no">order_by_fields</code> ) pour trier les groupes selon un champ scalaire. Cela s’avère utile lorsque vous souhaitez obtenir des résultats variés entre les groupes, tout en veillant à ce que ceux-ci respectent un ordre pertinent pour l’activité, tel que le prix ou la note.</p>
-<p>L’exemple suivant regroupe les résultats de recherche par « <code translate="no">category</code> », renvoie jusqu’à trois entités par groupe et classe les groupes renvoyés par « <code translate="no">price</code> » de la valeur la plus faible à la plus élevée.</p>
+    </button></h2><p>Vous pouvez combiner la recherche par regroupement avec <code translate="no">order_by_fields</code> pour trier les groupes selon un champ scalaire. Cela s’avère utile lorsque vous souhaitez obtenir des résultats variés entre les groupes, tout en veillant à ce que ceux-ci respectent un ordre pertinent pour votre activité, tel que le prix ou la note.</p>
+<p>L'exemple suivant regroupe les résultats de recherche par « <code translate="no">category</code> », renvoie jusqu’à trois entités par groupe et classe les groupes renvoyés par « <code translate="no">price</code> » de la valeur la plus faible à la plus élevée.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -793,6 +872,6 @@ milvus::SearchResponse response;
 <li><p><strong>Indexation</strong>: Cette fonctionnalité de regroupement ne fonctionne que pour les collections indexées avec les types d’index suivants : <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
 <li><p><strong>Nombre de groupes</strong>: le paramètre ` <code translate="no">limit</code> ` contrôle le nombre de groupes à partir desquels les résultats de recherche sont renvoyés, plutôt que le nombre spécifique d’entités au sein de chaque groupe. Définir une valeur appropriée pour ` <code translate="no">limit</code> ` permet de contrôler la diversité des résultats et les performances de la requête. Réduire la valeur de ` <code translate="no">limit</code> ` peut diminuer les coûts de calcul si les données sont densément réparties ou si les performances constituent un enjeu.</p></li>
 <li><p><strong>Entités par groupe</strong>: le paramètre <code translate="no">group_size</code> contrôle le nombre d’entités renvoyées par groupe. Ajuster la valeur de <code translate="no">group_size</code> en fonction de votre cas d’utilisation peut enrichir les résultats de recherche. Cependant, si les données sont réparties de manière inégale, certains groupes peuvent renvoyer moins d’entités que ce qui est spécifié par <code translate="no">group_size</code>, en particulier dans les scénarios où les données sont limitées.</p></li>
-<li><p><strong>Taille de groupe stricte</strong>: lorsque <code translate="no">strict_group_size=True</code> est activé, le système tentera de renvoyer le nombre d’entités spécifié (<code translate="no">group_size</code>) pour chaque groupe, sauf si ce groupe ne contient pas suffisamment de données. Ce paramètre garantit un nombre d’entités constant par groupe, mais peut entraîner une dégradation des performances en cas de répartition inégale des données ou de ressources limitées. Si un nombre strict d’entités n’est pas requis, la configuration de <code translate="no">strict_group_size=False</code> peut améliorer la vitesse des requêtes.</p></li>
+<li><p><strong>Taille de groupe stricte</strong>: lorsque <code translate="no">strict_group_size=True</code> est activé, le système tentera de renvoyer le nombre d’entités spécifié (<code translate="no">group_size</code>) pour chaque groupe, sauf si ce groupe ne contient pas suffisamment de données. Ce paramètre garantit un nombre d’entités constant par groupe, mais peut entraîner une dégradation des performances en cas de répartition inégale des données ou de ressources limitées. Si un nombre strict d’entités n’est pas requis, la configuration de <code translate="no">strict_group_size=False</code> peut améliorer la vitesse d’exécution des requêtes.</p></li>
 <li><p>Si les vecteurs de requête existent déjà dans la collection cible, envisagez d’utiliser <code translate="no">ids</code> au lieu de les récupérer avant les recherches. Pour plus de détails, reportez-vous à la section « <a href="/docs/fr/primary-key-search.md">Recherche par clé primaire</a> ».</p></li>
 </ul>

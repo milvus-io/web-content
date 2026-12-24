@@ -134,7 +134,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p>Upload <code translate="no">product_ranker.ubj</code> to the object store bucket used by Milvus, then register the object key with <code translate="no">add_file_resource()</code>.</p>
-<p>Replace the MinIO endpoint, credentials, bucket name, and <code translate="no">remote_path</code> prefix (<code translate="no">file/...</code>) to match your deployment’s object-storage configuration (see <a href="/docs/manage-file-resources.md">Manage File Resources</a> for object-key prefix rules):</p>
+<p>Replace the MinIO endpoint, credentials, bucket name, and <code translate="no">remote_path</code> prefix to match your deployment’s object-storage configuration. The object key must be a complete key starting with the <code translate="no">file_resource</code> subdirectory of your configured <code translate="no">rootPath</code> — for a deployment with <code translate="no">rootPath: file</code>, that means <code translate="no">file/file_resource/...</code> — and the model file must not exceed the 64 MiB registration cap (<code translate="no">common.fileResource.maxFileSize</code>). See <a href="/docs/manage-file-resources.md">Manage File Resources</a> for the full object-key prefix rules:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -147,7 +147,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 

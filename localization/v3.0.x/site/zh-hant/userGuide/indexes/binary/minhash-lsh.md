@@ -58,7 +58,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
     </button></h3><p>雅卡德相似度用以衡量兩個集合 A 和 B 之間的重疊程度，其正式定義如下：</p>
 <p><span class="katex-display" translate="no"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mo>∪</mo><mi>B</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(A, B) = \frac{|A \cap B|}{|A \cup B|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∪</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <p>其數值範圍介於 0（完全不相交）至 1（完全相同）之間。</p>
-<p>然而，在大規模資料集中對所有文件對精確計算雅卡德相似度，會造成極高的運算負擔——當<strong>n</strong>值較大時，時間與記憶體複雜度皆為<strong>O(n²)</strong>。這使得該演算法無法應用於大型語言模型（LLM）訓練語料庫清理或網路規模文件分析等使用情境。</p>
+<p>然而，在大規模資料集中對所有文件對精確計算雅卡德相似度，運算成本極高——當<strong>n 值</strong>較大時，時間與記憶體複雜度皆為<strong>O(n²)</strong>。這使得該方法無法應用於大型語言模型（LLM）訓練語料庫清理或網路規模文件分析等使用情境。</p>
 <h3 id="MinHash-signatures-Approximate-Jaccard-similarity" class="common-anchor-header">MinHash 簽名：賈卡德相似度的近似估算<button data-href="#MinHash-signatures-Approximate-Jaccard-similarity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -74,7 +74,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>是一種機率性技術，能提供估算雅卡德相似度的有效方法。其運作原理是將每個集合轉換為緊湊的<strong>簽名向量</strong>，同時保留足夠的資訊以高效地近似集合相似度。</p>
+    </button></h3><p><a href="https://en.wikipedia.org/wiki/MinHash">MinHash</a>是一種機率性技術，能提供估算雅卡德相似度的有效方法。其運作原理是將每個集合轉換為緊湊的<strong>簽名向量</strong>，同時保留足夠的資訊以有效估算集合相似度。</p>
 <p><strong>核心概念</strong>：</p>
 <p>兩個集合越相似，其 MinHash 簽名在相同位置匹配的可能性就越高。此特性使 MinHash 能夠近似計算集合之間的雅卡德相似度。</p>
 <p>此特性使 MinHash 無需直接比較完整集合，<strong>即可近似計算</strong>集合之間的<strong>雅卡德相似度</strong>。</p>
@@ -117,7 +117,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
 <p>將<em>n 維的</em> MinHash 簽名劃分為<em>b 個</em>頻帶。每個頻帶包含<em>r 個</em>連續的雜湊值，因此簽名的總長度滿足：<em>n = b × r</em>。</p>
 <p>舉例來說，若有一組 128 維的 MinHash 簽名（<em>n = 128</em>），並將其劃分為 32 個區段（<em>b = 32</em>），則每個區段包含 4 個雜湊值（<em>r = 4</em>）。</p></li>
 <li><p><strong>區段級哈希運算：</strong></p>
-<p>分割後，每個頻帶會透過標準雜湊函數獨立處理，並將其分配至特定桶位。若兩個簽名在同一個頻帶內產生相同的雜湊值——也就是說，它們落入同一個桶位——則被視為潛在匹配。</p></li>
+<p>分割後，每個頻帶會透過標準雜湊函數獨立處理，並將其分配至一個桶位。若兩個簽名在同一個頻帶內產生相同的雜湊值——也就是說，它們落入同一個桶位——則被視為潛在匹配。</p></li>
 <li><p><strong>候選項篩選：</strong></p>
 <p>在至少一個頻段中發生碰撞的配對，將被選為相似性候選項。</p></li>
 </ol>
@@ -153,7 +153,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
   
  </span></p>
 <div class="alert note">
-<p>頻帶的數量由<code translate="no">mh_lsh_band</code> 參數控制。如需更多資訊，請參閱<a href="/docs/zh-hant/minhash-lsh.md#Index-building-params">索引建置參數</a>。</p>
+<p>頻帶數量由<code translate="no">mh_lsh_band</code> 參數控制。如需更多資訊，請參閱<a href="/docs/zh-hant/minhash-lsh.md#Index-building-params">索引建置參數</a>。</p>
 </div>
 <h3 id="MHJACCARD-Comparing-MinHash-signatures" class="common-anchor-header">MHJACCARD：比較 MinHash 簽名<button data-href="#MHJACCARD-Comparing-MinHash-signatures" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -170,7 +170,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>MinHash 簽名是透過固定長度的二進位向量來近似表示集合間的 Jaccard 相似度。然而，由於這些簽名並未保留原始集合的結構，因此無法直接套用標準指標（如<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 或<code translate="no">COSINE</code> ）來進行比較。</p>
+    </button></h3><p>MinHash 簽名是透過固定長度的二進位向量來近似表示集合間的 Jaccard 相似度。然而，由於這些簽名無法保留原始集合的特性，因此無法直接套用標準指標（如<code translate="no">JACCARD</code> 、<code translate="no">L2</code> 或<code translate="no">COSINE</code> ）來進行比較。</p>
 <p>為解決此問題，Milvus 引入了一種名為<code translate="no">MHJACCARD</code> 的專用度量類型，專門用於比較 MinHash 簽名。</p>
 <p>在 Milvus 中使用 MinHash 時：</p>
 <ul>
@@ -195,7 +195,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>由 MinHash LSH 驅動的去重流程，使 Milvus 能夠在將近似重複的文字或結構化記錄插入集合之前，高效地識別並過濾掉它們。</p>
+    </button></h3><p>由 MinHash LSH 驅動的去重流程，使 Milvus 能夠在將近似重複的文字或結構化記錄插入集合之前，高效地識別並過濾出這些記錄。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="/docs/v3.0.x/assets/it9wwbcfwhft0rbwosacgltzneb.png" alt="It9wwbcfwhft0rbwosacgltzneb" class="doc-image" id="it9wwbcfwhft0rbwosacgltzneb" /> 
@@ -288,7 +288,7 @@ summary: 使用 MinHash LSH 索引，以加快在大型文字資料集上進行�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>我們將產生 256 維的 MinHash 簽名，每個雜湊值以 64 位元整數表示。這符合<code translate="no">MINHASH_LSH</code> 所預期的向量格式。</p>
+    </button></h3><p>我們將產生 256 維的 MinHash 簽名，每個雜湊值以 64 位元整數表示。這符合<code translate="no">MINHASH_LSH</code> 預期的向量格式。</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> datasketch <span class="hljs-keyword">import</span> MinHash
 <span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 
@@ -344,7 +344,7 @@ HASH_BIT_WIDTH = <span class="hljs-number">64</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>一旦您的 MinHash 向量和原始詞元集準備就緒，即可使用 Milvus 搭配<code translate="no">MINHASH_LSH</code> 來儲存、建立索引及進行搜尋。</p>
+    </button></h2><p>一旦您的 MinHash 向量和原始詞元集準備就緒，即可透過 Milvus 搭配<code translate="no">MINHASH_LSH</code> 進行儲存、建立索引及搜尋。</p>
 <h3 id="Connect-to-your-cluster" class="common-anchor-header">連線至您的叢集<button data-href="#Connect-to-your-cluster" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -963,7 +963,7 @@ curl --request POST \
     </button></h3><p>Milvus 支援兩種使用 MinHash LSH 進行相似度搜尋的模式：</p>
 <ul>
 <li><p><strong>近似搜尋</strong>— 僅使用 MinHash 簽名與 LSH，可提供快速但具機率性的結果。</p></li>
-<li><p><strong>精確搜尋</strong>— 透過原始標記集重新計算雅卡德相似度，以提升準確性。</p></li>
+<li><p><strong>精確搜尋</strong>— 透過原始標記集重新計算 Jaccard 相似度，以提升準確性。</p></li>
 </ul>
 <h4 id="51-Prepare-the-query" class="common-anchor-header">5.1 準備查詢</h4><p>要執行相似度搜尋，請為查詢文件產生一個 MinHash 簽名。此簽名必須與資料插入時所使用的維度及編碼格式相符。</p>
 <div class="multipleCode">
@@ -1395,31 +1395,43 @@ curl --request POST \
      <td><p><code translate="no">mh_element_bit_width</code></p></td>
      <td><p>MinHash 簽名中每個雜湊值的位元寬度。必須能被 8 整除。</p></td>
      <td><p>8、16、32、64</p></td>
-     <td><p>若需在效能與精確度之間取得平衡，請使用 `<code translate="no">32</code> `。若需在較大的資料集上獲得更高精確度，請使用 `<code translate="no">64</code> `。若需在可接受的精確度損失下節省記憶體，請使用 `<code translate="no">16</code> `。</p></td>
+     <td><p>若需在效能與精確度之間取得平衡，請使用 `<code translate="no">32</code> `。若需在較大的資料集上獲得更高精確度，請使用 `<code translate="no">64</code> `。若需節省記憶體並可接受一定程度的精確度損失，請使用 `<code translate="no">16</code> `。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_band</code></p></td>
      <td><p>用於 LSH 的 MinHash 簽名分段數。此參數控制召回率與效能之間的權衡。</p></td>
-     <td><p>[1,<em>簽名長度</em>]</p></td>
+     <td><p>[1,<em>signature_length</em>]</p></td>
      <td><p>針對 128 維的簽名：建議從 32 個頻段（每頻段 4 個值）開始。若需更高召回率，可增加至 64；若需更佳效能，可減少至 16。必須將簽名長度均勻劃分為各頻段。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_code_in_mem</code></p></td>
-     <td><p>是否將 LSH 雜湊碼儲存於匿名記憶體中（<code translate="no">true</code> ），或使用記憶體映射（<code translate="no">false</code> ）。</p></td>
+     <td><p>是否將 LSH 雜湊碼儲存於匿名記憶體（<code translate="no">true</code> ）或使用記憶體映射（<code translate="no">false</code> ）。</p></td>
      <td><p>true, false</p></td>
      <td><p>針對大型資料集（&gt;100 萬組）請使用<code translate="no">false</code> 以減少記憶體使用量。針對需要最高搜尋速度的小型資料集，請使用<code translate="no">true</code> 。</p></td>
    </tr>
    <tr>
+     <td><p><code translate="no">mh_lsh_shared_bloom_filter</code></p></td>
+     <td><p>所有 LSH 頻帶是否共用單一布魯姆濾波器（<code translate="no">true</code> ），而非每個頻帶各使用一個布魯姆濾波器（<code translate="no">false</code> ）。共用一個濾波器可按頻帶數量比例減少布魯姆濾波器所佔用的記憶體。此設定於載入索引時生效。</p></td>
+     <td><p>true, false<p><strong>預設值</strong>：<code translate="no">false</code></p></td>
+     <td><p>對於具有大量頻帶的大型資料集，請設定為<code translate="no">true</code> 以減少布隆篩選器所佔用的記憶體。針對較小的資料集，請維持預設值<code translate="no">false</code> 以降低查詢開銷。</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">mh_lsh_aligned_block_size</code></p></td>
+     <td><p>用於在寫入索引檔案時組織 LSH 頻段資料的區塊大小（以位元組為單位）。此參數決定索引在磁碟上的資料格式。</p></td>
+     <td><p>[4096,<em>int_max</em>]<p><strong>預設值</strong>：<code translate="no">4096</code></p></td>
+     <td><p>請保留預設值<code translate="no">4096</code> ，此設定會將索引檔案對齊至 4 KB 的儲存頁面大小。較大的數值雖可能減少部分頁面讀取，但代價是索引檔案會變大。</p></td>
+   </tr>
+   <tr>
      <td><p><code translate="no">with_raw_data</code></p></td>
-     <td><p>是否將原始 MinHash 簽名與 LSH 碼一併儲存，以便進行精細化。</p></td>
-     <td><p>true、false</p></td>
-     <td><p>當需要高精度且儲存成本可接受時，請使用<code translate="no">true</code> 。若需在略微降低精度的情況下將儲存開銷降至最低，請使用<code translate="no">false</code> 。</p></td>
+     <td><p>是否在 LSH 碼旁儲存原始 MinHash 簽名，以供精細化使用。</p></td>
+     <td><p>true, false</p></td>
+     <td><p>當需要高精度且儲存成本可接受時，請使用<code translate="no">true</code> 。若需在略微降低精度的前提下將儲存開銷降至最低，請使用<code translate="no">false</code> 。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_bloom_false_positive_prob</code></p></td>
-     <td><p>用於 LSH 桶優化之布隆濾波器的假陽性機率。</p></td>
-     <td><p>[0.001, 0.1]</p></td>
-     <td><p>若需平衡記憶體使用量與精確度，請使用<code translate="no">0.01</code> 。較低的數值（<code translate="no">0.001</code> ）可降低誤報率，但會增加記憶體佔用；較高的數值（<code translate="no">0.05</code> ）則可節省記憶體，但可能會降低精確度。</p></td>
+     <td><p>用於 LSH 桶優化之布隆篩（Bloom filter）的假陽性機率。</p></td>
+     <td><p>[0.0, 1.0]<p><strong>預設值</strong>：<code translate="no">0.01</code></p></td>
+     <td><p>若需在記憶體使用量與精確度之間取得平衡，請使用<code translate="no">0.01</code> 。較低的數值（<code translate="no">0.001</code> ）可降低誤報率，但會增加記憶體使用量；較高的數值（<code translate="no">0.05</code> ）則可節省記憶體，但可能會降低精確度。</p></td>
    </tr>
 </table>
 <h3 id="Index-specific-search-params" class="common-anchor-header">索引專用的搜尋參數<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
@@ -1437,7 +1449,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>下表列出了<a href="/docs/zh-hant/minhash-lsh.md#Perform-similarity-search">在索引上進行搜尋</a>時，可於 `<code translate="no">search_params.params</code> ` 中設定的參數。</p>
+    </button></h3><p>下表列出了<a href="/docs/zh-hant/minhash-lsh.md#Perform-similarity-search">在索引上進行搜尋</a>時，可於<code translate="no">search_params.params</code> 中設定的參數。</p>
 <table>
    <tr>
      <th><p>參數</p></th>
@@ -1449,18 +1461,18 @@ curl --request POST \
      <td><p><code translate="no">mh_search_with_jaccard</code></p></td>
      <td><p>是否對候選結果執行精確的雅卡德相似度計算，以進行結果精細化。</p></td>
      <td><p>true、false</p></td>
-     <td><p>對於需要高精度的應用（例如去重），請使用 `<code translate="no">true</code> `。若可接受輕微的準確度損失，並希望加快近似搜尋速度，請使用 `<code translate="no">false</code> `。</p></td>
+     <td><p>對於需要高精度的應用（例如去重），請使用<code translate="no">true</code> 。若可接受輕微的準確度損失，並希望加快近似搜尋速度，請使用<code translate="no">false</code> 。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>在執行 Jaccard 精細化之前要檢索的候選結果數量。僅在<code translate="no">mh_search_with_jaccard</code> 設定為<code translate="no">true</code> 時才生效。</p></td>
-     <td><p>[<em>top_k</em>,<em>top_k &amp;ast; 10</em>]</p></td>
-     <td><p>設定為目標<em>top_k</em>的 2 至 5 倍，可獲得良好的召回率與效能平衡。較高的數值可提升召回率，但會增加運算成本。</p></td>
+     <td><p>在進行 Jaccard 精細化之前要檢索的候選結果數量。僅在<code translate="no">mh_search_with_jaccard</code> 設定為<code translate="no">true</code> 時才生效。</p></td>
+     <td><p>[1,<em>int_max</em>]<p><strong>預設值</strong>：<code translate="no">1</code></p></td>
+     <td><p>設定為目標<em>top_k</em>的 2 至 5 倍，可獲得召回率與效能之間的良好平衡。較高的數值可提升召回率，但會增加運算成本。</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mh_lsh_batch_search</code></p></td>
      <td><p>是否啟用批次優化以處理多個同時查詢。</p></td>
      <td><p>true, false</p></td>
-     <td><p>在同時執行多個查詢時，請使用<code translate="no">true</code> 以獲得更好的吞吐量。在單一查詢情境下，請使用<code translate="no">false</code> 以減少記憶體開銷。</p></td>
+     <td><p>在同時執行多個查詢時，請使用 `<code translate="no">true</code> ` 以獲得更好的吞吐量。在單一查詢情境下，請使用 `<code translate="no">false</code> ` 以減少記憶體開銷。</p></td>
    </tr>
 </table>

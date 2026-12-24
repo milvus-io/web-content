@@ -38,8 +38,8 @@ summary: >-
       </svg>
     </button></h2><p><strong>DISKANN</strong>結合了兩種關鍵技術，以實現高效的向量搜尋：</p>
 <ul>
-<li><p><strong>Vamana Graph</strong>–<strong>一種基於磁碟</strong>、<strong>以圖為基礎的</strong>索引，透過連接資料點（或向量）來實現搜尋過程中的高效導航。</p></li>
-<li><p><strong>產品量化（PQ）</strong>—— 一種<strong>記憶體內</strong>壓縮方法，可縮小向量大小，從而實現向量間快速的近似距離計算。</p></li>
+<li><p><strong>Vamana Graph</strong>– 一種<strong>基於磁碟</strong> <strong>與圖結構的</strong>索引，透過連接資料點（或向量）來實現搜尋過程中的高效導航。</p></li>
+<li><p><strong>產品量化（PQ）</strong>—— 一種<strong>記憶體內壓縮</strong>方法，可縮小向量大小，從而實現向量間的快速近似距離計算。自 Milvus v3.0.6 起，您亦可選擇 RaBitQ 作為這些記憶體內導航程式碼；請參閱<a href="/docs/zh-hant/diskann.md#RaBitQ-navigation-codes">RaBitQ 導航程式碼</a>。</p></li>
 </ul>
 <h3 id="Index-construction" class="common-anchor-header">索引建構<button data-href="#Index-construction" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -56,7 +56,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><h4 id="Vamana-graph" class="common-anchor-header">Vamana 圖</h4><p>Vamana 圖是 DISKANN 磁碟導向策略的核心。由於在建構過程中或建構完成後無需完全駐留於記憶體中，因此能夠處理極大規模的資料集。</p>
+    </button></h3><h4 id="Vamana-graph" class="common-anchor-header">Vamana 圖</h4><p>Vamana 圖是 DISKANN 磁碟型策略的核心。由於其在建構過程中或建構完成後無需完全駐留於記憶體中，因此能夠處理極大規模的資料集。</p>
 <p>下圖展示了 Vamana 圖的建構方式。</p>
 <p><span class="img-wrapper">
   
@@ -71,7 +71,7 @@ summary: >-
 <li><p><strong>修剪冗餘邊：</strong>演算法根據節點間的距離，刪除不必要的連接。此步驟會優先保留品質較高的邊。</p>
 <p><code translate="no">max_degree</code> 參數限制了每個節點的最大邊數。較高的<code translate="no">max_degree</code> 值會導致圖更為密集，雖可能找到更多相關的鄰居（更高召回率），但也會增加記憶體使用量和搜尋時間。</p></li>
 <li><p><strong>新增策略性捷徑：</strong>Vamana 引入長程邊，連接向量空間中相距甚遠的資料點。這些捷徑使搜尋能快速跨越圖，繞過中間節點，並顯著加快導航速度。</p>
-<p><code translate="no">search_list_size</code> 參數決定圖精細化過程的廣度。較高的<code translate="no">search_list_size</code> 值會在建構過程中擴大鄰居的搜尋範圍，並能提升最終準確度，但會增加索引建構時間。</p></li>
+<p><code translate="no">search_list_size</code> 參數決定圖精細化過程的廣度。較高的<code translate="no">search_list_size</code> 會在建構過程中擴展鄰居的搜尋範圍，並能提升最終準確度，但會增加索引建構時間。</p></li>
 </ul></li>
 </ol>
 <p>如需進一步了解參數調整，請參閱<a href="/docs/zh-hant/diskann.md#DISKANN-params">DISKANN 參數</a>說明。</p>
@@ -85,6 +85,27 @@ summary: >-
 <li><p><code translate="no">pq_code_budget_gb_ratio</code> 為使用者自定義的比例，代表總資料大小中預留給 PQ 碼的占比。此參數可讓您在搜尋精度與記憶體資源之間取得平衡。有關參數調校的更多資訊，請參閱<a href="/docs/zh-hant/diskann.md#Configure-DISKANN">DISKANN 配置</a>。</p></li>
 </ul>
 <p>有關底層 PQ 方法的技術細節，請參閱<a href="/docs/zh-hant/ivf-pq.md#PQ">IVF_PQ</a>。</p>
+<h4 id="RaBitQ-navigation-codes" class="common-anchor-header">RaBitQ 導航編碼</h4><p>自 Milvus v3.0.6 起，DISKANN 可在評估圖形導航的內存代碼中使用 RaBitQ 取代 PQ。請在索引建置參數中將 `<code translate="no">quant_type</code> ` 設定為 `<code translate="no">&quot;RABITQ&quot;</code> `；若省略此參數，DISKANN 將建置 PQ 導航代碼。</p>
+<p>導航編碼的配置與儲存於 SSD 上的壓縮向量是分開設定的：</p>
+<ul>
+<li><code translate="no">quant_type</code> 且<code translate="no">rbq_bits</code> 僅控制在遍歷 Vamana 圖時，用於估算查詢節點與鄰居節點之間距離的記憶體內編碼。<code translate="no">rbq_bits</code> 設定這些 RaBitQ 編碼的每維度位元數（1 至 9，若省略則預設為<code translate="no">1</code> ）。</li>
+<li>儲存於 SSD 上的向量不受影響：它們可以保持未壓縮狀態以獲得最高的最終評分準確度，或使用 PQ 進行壓縮以節省磁碟空間。 在搜尋過程中，DISKANN 會使用 RaBitQ 導航碼對候選項進行排序，並重新計算最終結果與從 SSD 讀取的向量之間的距離，因此導航編碼不會影響最終評分精度。</li>
+</ul>
+<p>例如，若要建立使用 4 位元 RaBitQ 導航碼的 DISKANN 索引：</p>
+<pre><code translate="no" class="language-python">index_params.add_index(
+    field_name=<span class="hljs-string">&quot;your_vector_field_name&quot;</span>, <span class="hljs-comment"># Name of the vector field to be indexed</span>
+    index_type=<span class="hljs-string">&quot;DISKANN&quot;</span>, <span class="hljs-comment"># Type of the index to create</span>
+    index_name=<span class="hljs-string">&quot;vector_index&quot;</span>, <span class="hljs-comment"># Name of the index to create</span>
+    metric_type=<span class="hljs-string">&quot;L2&quot;</span>, <span class="hljs-comment"># Metric type used to measure similarity</span>
+    params={
+        <span class="hljs-string">&quot;quant_type&quot;</span>: <span class="hljs-string">&quot;RABITQ&quot;</span>, <span class="hljs-comment"># Use RaBitQ codes for graph navigation</span>
+        <span class="hljs-string">&quot;rbq_bits&quot;</span>: <span class="hljs-number">4</span> <span class="hljs-comment"># Bits per dimension for the RaBitQ navigation codes</span>
+    } <span class="hljs-comment"># Index building params</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<div class="alert note">
+<p>RaBitQ 導航碼需要 FP32 向量（<code translate="no">FLOAT_VECTOR</code> 欄位）。唯一受支援的導航編解碼器為<code translate="no">PQ</code> 和<code translate="no">RABITQ</code> （區分大小寫）。</p>
+</div>
 <h3 id="Search-process" class="common-anchor-header">搜尋流程<button data-href="#Search-process" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -108,7 +129,7 @@ summary: >-
   
  </span></p>
 <ol>
-<li><p><strong>查詢與起始點：</strong>提供一個查詢向量以定位其最近鄰。DISKANN 從 Vamana 圖中選定的起始點開始，通常是資料集全域質心附近的節點。全域質心代表所有向量的平均值，有助於將遍歷圖中尋找目標鄰居的距離最小化。</p></li>
+<li><p><strong>查詢與起始點：</strong>提供一個查詢向量以定位其最近鄰。DISKANN 從 Vamana 圖中選定的起始點開始，通常是資料集全域質心附近的節點。全域質心代表所有向量的平均值，有助於將遍歷圖中尋找目標最近鄰的距離最小化。</p></li>
 <li><p><strong>鄰域探索：</strong>該演算法利用記憶體中的 PQ 碼，從當前節點的邊上收集潛在的鄰居候選者（圖中紅色圓圈），以近似計算這些候選者與查詢向量之間的距離。這些潛在的鄰居候選者，是透過 Vamana 圖中的邊與選定的起始點直接相連的節點。</p></li>
 <li><p><strong>選取節點以進行精確距離計算：</strong>從近似結果中，選取最具潛力的鄰居子集（圖中綠色圓圈），並使用其原始未壓縮向量進行精確距離評估。此過程需從磁碟讀取資料，可能耗費較多時間。DISKANN 透過兩個參數來控制精確度與速度之間的微妙平衡：</p>
 <ul>
@@ -133,7 +154,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>預設情況下，Milvus 會停用<strong>DISKANN，</strong>以優先確保能輕鬆容納於 RAM 中的資料集能享有記憶體內索引的速度優勢。然而，若您正在處理龐大的資料集，或希望善用<strong>DISKANN 的</strong>可擴展性與 SSD 優化功能，則可輕鬆啟用此功能。</p>
+    </button></h2><p>預設情況下，Milvus 會停用<strong>DISKANN</strong>，以優先確保能輕鬆容納於 RAM 中的資料集能享有記憶體內索引的速度優勢。然而，若您正在處理龐大的資料集，或希望利用<strong>DISKANN 的</strong>可擴展性與 SSD 優化功能，您可以輕鬆啟用此功能。</p>
 <p>以下是在 Milvus 中啟用 DISKANN 的步驟：</p>
 <ol>
 <li><p><strong>更新 Milvus 配置檔案</strong></p>
@@ -146,7 +167,7 @@ summary: >-
 </ol></li>
 <li><p><strong>針對 DISKANN 優化儲存空間</strong></p></li>
 </ol>
-<p>為確保 DISKANN 發揮最佳效能，建議將 Milvus 資料儲存於高速 NVMe SSD 上。以下是針對 Milvus 獨立執行及叢集部署的設定方法：</p>
+<p>為確保 DISKANN 發揮最佳效能，建議將 Milvus 資料儲存於高速的 NVMe SSD 上。以下是針對 Milvus 獨立執行及叢集部署的設定方法：</p>
 <ul>
 <li><p><strong>Milvus 獨立執行</strong></p>
 <ul>
@@ -162,7 +183,7 @@ summary: >-
 <li><p>透過在兩種節點類型中將資料掛載至 NVMe SSD，可確保搜尋與索引操作皆能享有快速的讀寫速度。</p></li>
 </ul></li>
 </ul>
-<p>完成這些變更後，請重新啟動 Milvus 實例以使設定生效。現在，Milvus 將利用 DISKANN 的功能來處理大型資料集，提供高效且可擴展的向量搜尋。</p>
+<p>完成這些變更後，請重新啟動 Milvus 實例以使設定生效。現在，Milvus 將運用 DISKANN 的功能來處理大型資料集，提供高效且可擴展的向量搜尋。</p>
 <h2 id="Configure-DISKANN" class="common-anchor-header">設定 DISKANN<button data-href="#Configure-DISKANN" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -220,9 +241,10 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>這些參數會影響 DISKANN 索引的建構方式。調整這些參數可能會影響索引大小、建構時間以及搜尋品質。</p>
+    </button></h3><p>這些參數會影響 DISKANN 索引的建置方式。調整這些參數可能會影響索引大小、建置時間以及搜尋品質。</p>
 <div class="alert note">
-<p>下列清單中的所有索引建置參數，僅能透過您的 Milvus 配置檔（<code translate="no">milvus.yaml</code> ）進行設定</p>
+<p><code translate="no">MaxDegree</code>下列清單中的 ,<code translate="no">SearchListSize</code>,<code translate="no">PQCodeBudgetGBRatio</code> 以及<code translate="no">SearchCacheBudgetGBRatio</code> 僅能透過您的 Milvus 設定檔 (<code translate="no">milvus.yaml</code>) 進行設定</p>
+<p><code translate="no">accelerate_build</code>，<code translate="no">disk_pq_dims</code> ，以及導航參數（<code translate="no">quant_type</code> 和<code translate="no">rbq_bits</code> ）則需在索引建置參數中設定，如<a href="/docs/zh-hant/diskann.md#RaBitQ-navigation-codes">RaBitQ 導航程式碼</a>所示。</p>
 </div>
 <table>
    <tr>
@@ -245,7 +267,7 @@ summary: >-
    <tr>
      <td></td>
      <td><p><code translate="no">SearchListSize</code></p></td>
-     <td><p>在建立索引期間，此參數定義了用於為每個節點搜尋最近鄰時所使用的候選池大小。對於每個新增至圖中的節點，演算法會維護一份迄今為止找到的<code translate="no">search_list_size</code> 最佳候選節點清單。 當此清單無法再優化時，鄰居搜尋即告終止。從這個最終候選池中，會選取排名前<code translate="no">max_degree</code> 的節點來形成最終的邊。</p></td>
+     <td><p>在建立索引期間，此參數定義了用於為每個節點搜尋最近鄰時所使用的候選池大小。對於每個新增至圖中的節點，演算法會維護一份迄今為止找到的<code translate="no">search_list_size</code> 最佳候選節點清單。 當此清單無法再優化時，鄰居搜尋即告終止。從這個最終候選集合中，會選取排名前<code translate="no">max_degree</code> 的節點來形成最終的邊。</p></td>
      <td><p><strong>類型</strong>：整數
 <strong>範圍</strong>：[1,<em>int_max</em>]</p>
 <p><strong>預設值</strong>：<code translate="no">100</code></p></td>
@@ -262,18 +284,46 @@ summary: >-
 在大多數情況下，我們建議您將數值設定在此範圍內：[0.0, 0.3)。</p></td>
    </tr>
    <tr>
+     <td></td>
+     <td><p><code translate="no">accelerate_build</code></p></td>
+     <td><p>跳過 Vamana 圖建構的第二輪精細化，以加快索引建構速度，但會導致回溯率略微下降（建構速度約提升 30%，回溯率約下降 1%）。</p></td>
+     <td><p><strong>類型</strong>：布林值<br><strong>範圍</strong>：[<code translate="no">true</code>,<code translate="no">false</code>]<br><strong>預設值</strong>：<code translate="no">false</code></p></td>
+     <td><p>當索引建置時間比回溯率的最後一個百分點更重要時（例如頻繁進行完整重建或建置時限緊迫），請設定為<code translate="no">true</code> 。若要獲得最高回溯率，請維持預設值<code translate="no">false</code> 。</p></td>
+   </tr>
+   <tr>
      <td><p>PQ</p></td>
      <td><p><code translate="no">PQCodeBudgetGBRatio</code></p></td>
-     <td><p>控制 PQ 碼（資料點的壓縮表示形式）的大小與未壓縮資料大小的比例。</p></td>
+     <td><p>控制 PQ 碼（資料點的壓縮表示形式）的大小，相對於未壓縮資料的大小。</p></td>
      <td><p><strong>類型</strong>：浮點數
 <strong>範圍</strong>：(0.0, 0.25]</p>
 <p><strong>預設值</strong>：<code translate="no">0.125</code></p></td>
-     <td><p>較高的比率會為 PQ 碼分配更大的記憶體比例，從而儲存更多關於原始向量的資訊，進而產生更精確的搜尋結果。然而，這會消耗更多記憶體，限制了處理大型資料集的能力。
+     <td><p>較高的比率會為 PQ 碼分配更大的記憶體比例，從而儲存更多關於原始向量的資訊，進而產生更精確的搜尋結果。然而，這需要更多的記憶體，會限制處理大型資料集的能力。
  較低的比率可減少記憶體使用量，但可能會犧牲準確性，因為較小的 PQ 碼所保留的資訊較少。此方法適用於需考量記憶體限制的情境，並可能使索引更大規模的資料集成為可能。</p>
 <p>在大多數情況下，我們建議您將數值設定在此範圍內：(0.0625, 0.25]</p></td>
    </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">disk_pq_dims</code></p></td>
+     <td><p>用於壓縮儲存於 SSD 上的向量的 PQ 維度數。<code translate="no">0</code> 會將未壓縮的向量儲存於 SSD 上，這使最終的重新評分能達到精確準確度。 正數值會將 PQ 壓縮後的向量儲存於 SSD 上，藉此節省磁碟空間，但會以召回率為代價。啟用壓縮時，請將此數值設定為大於記憶體中 PQ 碼所佔用的位元組數。</p></td>
+     <td><p><strong>類型</strong>：整數<br><strong>預設值</strong>：<code translate="no">0</code> （將未壓縮向量儲存於 SSD）</p></td>
+     <td><p>為獲得最佳召回率，請保留預設值<code translate="no">0</code> 。僅當 SSD 容量成為限制條件時，才應設定正數；較高的數值雖能保留更高精度，但會消耗更多磁碟空間。</p></td>
+   </tr>
+   <tr>
+     <td><p>導航 (RaBitQ)</p></td>
+     <td><p><code translate="no">quant_type</code></p></td>
+     <td><p>用於對圖導航進行評分的內存中編碼所採用的編解碼器。<code translate="no">PQ</code> 會建立 PQ 導航編碼；<code translate="no">RABITQ</code> 會建立 RaBitQ 導航編碼（自 Milvus v3.0.6 起提供，僅限 FP32 向量場）。此設定與儲存於 SSD 上的壓縮向量無關。 適用於索引建置；請在索引建置參數中設定此選項。</p></td>
+     <td><p><strong>類型</strong>：字串<br><strong>範圍</strong>：[<code translate="no">PQ</code>,<code translate="no">RABITQ</code>]<br><strong>預設值</strong>：<code translate="no">PQ</code> （若未指定則採用此值）</p></td>
+     <td><p>除非您特別需要基於 RaBitQ 的導航評分，否則請保留預設值<code translate="no">PQ</code> 。若設定為<code translate="no">RABITQ</code> ，記憶體中的程式碼大小將與<code translate="no">rbq_bits</code> 呈線性增長，因此預設值<code translate="no">1</code> 可將導航佔用空間降至最低。</p></td>
+   </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">rbq_bits</code></p></td>
+     <td><p>用於編碼 RaBitQ 導航碼的每維度位元數。僅在<code translate="no">quant_type</code> 設定為<code translate="no">RABITQ</code> 時適用。較高的數值可改善導航估計精度，但會增加記憶體儲存空間的使用。此設定適用於索引建置；請在索引建置參數中進行設定。</p></td>
+     <td><p><strong>類型</strong>：整數<br><strong>範圍</strong>：[1, 9]<br><strong>預設值</strong>：<code translate="no">1</code> （若未指定則套用此值）</p></td>
+     <td><p>當檢索率不足且搜尋延遲允許時，請提高此數值（例如<code translate="no">4</code> ）。查詢端的精度可於搜尋時透過<code translate="no">rbq_bits_query</code> 另行設定。</p></td>
+   </tr>
 </table>
-<h3 id="Index-specific-search-params" class="common-anchor-header">索引專用的搜尋參數<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
+<h3 id="Index-specific-search-params" class="common-anchor-header">索引專屬搜尋參數<button data-href="#Index-specific-search-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -288,18 +338,19 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>這些參數會影響 DISKANN 的搜尋表現。調整這些參數可能會影響搜尋速度、延遲以及資源使用量。</p>
+    </button></h3><p>這些參數會影響 DISKANN 的搜尋表現。調整這些參數可能會影響搜尋速度、延遲及資源使用量。</p>
 <div class="alert note">
-<p>下列清單中的「<code translate="no">BeamWidthRatio</code> 」僅能透過您的 Milvus 設定檔進行配置（<code translate="no">milvus.yaml</code> ）</p>
+<p>下列清單中的 `<code translate="no">BeamWidthRatio</code> ` 僅能透過您的 Milvus 配置檔案（<code translate="no">milvus.yaml</code> ）進行設定</p>
 <p>下列清單中的<code translate="no">search_list</code> 僅能透過 SDK 中的搜尋參數進行設定。</p>
+<p>下列清單中的「<code translate="no">rbq_bits_query</code> 」僅能透過 SDK 中的搜尋參數進行設定，且僅適用於使用<code translate="no">quant_type="RABITQ"</code> 建立的索引。</p>
 </div>
 <table>
    <tr>
      <th></th>
      <th><p>參數</p></th>
      <th><p>說明</p></th>
-     <th><p>數值範圍</p></th>
-     <th><p>調校建議</p></th>
+     <th><p>值範圍</p></th>
+     <th><p>調優建議</p></th>
    </tr>
    <tr>
      <td><p>Vamana</p></td>
@@ -317,7 +368,23 @@ summary: >-
      <td><p>在搜尋操作期間，此參數決定演算法在遍歷圖時所維護的候選集合大小。較大的數值會提高找到真正最近鄰的機率（更高召回率），但也會增加搜尋延遲。</p></td>
      <td><p><strong>類型</strong>：整數
 <strong>範圍</strong>：[1,<em>int_max</em>]</p>
-<p><strong>預設值</strong>：<code translate="no">100</code></p></td>
-     <td><p>為了在效能與準確度之間取得良好平衡，建議將此值設定為等於或略大於您想要擷取的結果數量（top_k）。</p></td>
+<p><strong>預設值</strong>：<code translate="no">max(limit, 16)</code> 。顯式設定的數值必須大於或等於<code translate="no">limit</code> 。</p></td>
+     <td><p>為了在效能與準確度之間取得良好平衡，建議將此值設定為等於或略大於您想要檢索的結果數量（top_k）。</p></td>
+   </tr>
+   <tr>
+     <td></td>
+     <td><p><code translate="no">filter_threshold</code></p></td>
+     <td><p>此閾值決定何時將篩選搜尋切換為 PQ + Refine 策略，其依據為篩選後剩餘資料集的比例：一旦匹配比例達到此閾值，候選項將使用 PQ 碼進行評分，並針對從 SSD 讀取的向量進行精細篩選。若設定為負值，則閾值將根據<code translate="no">limit</code> 動態決定。</p></td>
+     <td><p><strong>類型</strong>：浮點數<br><strong>範圍</strong>：[-1.0, 1.0]<br><strong>預設值</strong>：<code translate="no">-1.0</code> （動態閾值）</p></td>
+     <td><p>除非過濾後搜尋的延遲表現不佳，否則請保留預設值<code translate="no">-1.0</code> 。僅在您了解篩選器的選擇性特徵時才進行調整：較低的數值會更早切換至 PQ + Refine 模式，以提升速度；數值越接近<code translate="no">1.0</code> ，則會維持圖遍歷，直到篩選器使大部分資料集保持符合資格為止，以提升準確度。</p></td>
+   </tr>
+   <tr>
+     <td><p>導航 (RaBitQ)</p></td>
+     <td><p><code translate="no">rbq_bits_query</code></p></td>
+     <td><p>用於對 RaBitQ 導航距離估算的查詢向量進行量化的位元數。僅適用於使用<code translate="no">quant_type="RABITQ"</code> 建立的索引。若將其設定為<code translate="no">0</code> ，則會使用未量化的 (FP32) 查詢。這僅影響導航評分；最終結果的距離仍會根據從 SSD 讀取的向量重新計算。</p></td>
+     <td><p><strong>類型</strong>：整數
+<strong>範圍</strong>：[0, 8]</p>
+<p><strong>預設值</strong>：<code translate="no">4</code></p></td>
+     <td><p>預設的<code translate="no">4</code> 值可在導航速度與估算精確度之間取得平衡。當召回率尚有提升空間時，可降低此值以加快圖遍歷速度；當召回率不足且延遲允許時，則將其設定為<code translate="no">0</code> 。</p></td>
    </tr>
 </table>

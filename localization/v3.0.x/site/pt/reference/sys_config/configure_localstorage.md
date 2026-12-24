@@ -44,9 +44,11 @@ summary: Saiba como configurar o localStorage para o Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Caminho local para onde os dados do vetor são armazenados durante uma pesquisa ou uma consulta para evitar o acesso repetitivo ao serviço MinIO ou S3.</li>      
-        <li>Cuidado: A alteração deste parâmetro depois de utilizar o Milvus durante um período de tempo afectará o acesso a dados antigos.</li>      
-        <li>Recomenda-se que este parâmetro seja alterado antes de iniciar o Milvus pela primeira vez.</li>      </td>
+        <li>Caminho local para onde os dados vetoriais são armazenados durante uma pesquisa ou consulta, para evitar o acesso repetitivo ao serviço MinIO ou S3.</li>      
+        <li>Deve ser um caminho absoluto no sistema de ficheiros. O Milvus recusa-se a iniciar se este valor for relativo ou estiver vazio.</li>      
+        <li>A migração de dados gravados utilizando um caminho relativo em versões anteriores não é suportada.</li>      
+        <li>Atenção: Alterar este parâmetro após utilizar o Milvus durante algum tempo afetará o seu acesso a dados antigos.</li>      
+        <li>Recomenda-se alterar este parâmetro antes de iniciar o Milvus pela primeira vez.</li>      </td>
       <td>/var/lib/milvus/data/</td>
     </tr>
   </tbody>

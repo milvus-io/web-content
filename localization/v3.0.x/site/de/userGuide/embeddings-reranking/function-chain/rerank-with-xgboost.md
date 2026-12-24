@@ -4,7 +4,7 @@ title: Neubewertung mit XGBoostCompatible with Milvus 3.0.0+
 summary: >-
   Registrieren Sie ein trainiertes UBJ-XGBoost-Modell als Dateiressource und
   verwenden Sie es in einer Funktionskette, um Suchkandidaten auf dem QueryNode
-  neu zu bewerten.
+  neu zu ordnen.
 beta: Milvus 3.0.0+
 ---
 <h1 id="Rerank-with-XGBoost" class="common-anchor-header">Neubewertung mit XGBoost<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.0+</span><button data-href="#Rerank-with-XGBoost" class="anchor-icon" translate="no">
@@ -22,7 +22,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Empfehlungs- und „Learning-to-Rank“-Pipelines rufen Kandidaten häufig anhand der Vektorähnlichkeit ab und bewerten sie anschließend mit einem tabellarischen, gradientengestützten Entscheidungsbaummodell anhand skalarer Geschäftsmerkmale wie Preis, Klickrate oder Beliebtheit. Mit „Function Chain“ wertet Milvus Ihr trainiertes XGBoost-Modell während der Suche direkt im „QueryNode“ aus und vermeidet so eine externe erneute Abfrage und den Hin- und Rückweg für die Neureihung.</p>
+    </button></h1><p>Empfehlungs- und „Learning-to-Rank“-Pipelines rufen Kandidaten häufig anhand der Vektorähnlichkeit ab und bewerten sie anschließend mit einem tabularen, gradient-boosted Entscheidungsbaum-Modell anhand skalarer Geschäftsmerkmale wie Preis, Klickrate oder Beliebtheit. Mit „Function Chain“ wertet Milvus Ihr trainiertes XGBoost-Modell während der Suche direkt im „QueryNode“ aus, wodurch eine externe erneute Abfrage und ein Hin- und Rücklauf für die Neureihung vermieden werden.</p>
 <p>Diese Anleitung zeigt, wie Sie ein XGBoost-Modell im UBJ-Format exportieren, als <a href="/docs/de/manage-file-resources.md">Dateiressource</a> registrieren und zur Neureihung von Suchkandidaten verwenden können.</p>
 <h2 id="Limits" class="common-anchor-header">Einschränkungen<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -84,7 +84,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Trainieren Sie ein kleines XGBoost-Modell von <code translate="no">binary:logistic</code> anhand von zwei numerischen Merkmalen (<code translate="no">price_score</code> und <code translate="no">popularity</code>) und speichern Sie es im Format „ <code translate="no">.ubj</code> “. Die beim Training verwendete Reihenfolge der Merkmale (<code translate="no">[price_score, popularity]</code>) legt die genaue Reihenfolge fest, die Sie bei der Suche an <code translate="no">fn.xgboost(...)</code> übergeben:</p>
+    </button></h2><p>Trainieren Sie ein kleines XGBoost-Modell von <code translate="no">binary:logistic</code> anhand von zwei numerischen Merkmalen (<code translate="no">price_score</code> und <code translate="no">popularity</code>) und speichern Sie es im <code translate="no">.ubj</code> -Format. Die beim Training verwendete Reihenfolge der Merkmale (<code translate="no">[price_score, popularity]</code>) legt die genaue Reihenfolge fest, die Sie bei der Suche an <code translate="no">fn.xgboost(...)</code> übergeben:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -134,8 +134,8 @@ booster = xgb.train(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Laden Sie „ <code translate="no">product_ranker.ubj</code> “ in den von Milvus verwendeten Object-Store-Bucket hoch und registrieren Sie anschließend den Objekt-Schlüssel unter <code translate="no">add_file_resource()</code>.</p>
-<p>Ersetzen Sie den MinIO-Endpunkt, die Anmeldedaten, den Bucket-Namen und das Präfix von <code translate="no">remote_path</code> (<code translate="no">file/...</code>) entsprechend der Objektspeicherkonfiguration Ihrer Bereitstellung (siehe <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten“</a> für Regeln zum Objekt-Schlüssel-Präfix):</p>
+    </button></h2><p>Laden Sie „ <code translate="no">product_ranker.ubj</code> “ in den von Milvus verwendeten Objekt-Speicher-Bucket hoch und registrieren Sie anschließend den Objektschlüssel unter <code translate="no">add_file_resource()</code>.</p>
+<p>Ersetzen Sie den MinIO-Endpunkt, die Anmeldedaten, den Bucket-Namen und das Präfix „ <code translate="no">remote_path</code> “ entsprechend der Objektspeicherkonfiguration Ihrer Bereitstellung. Der Objektschlüssel muss ein vollständiger Schlüssel sein, der mit dem Unterverzeichnis „ <code translate="no">file_resource</code> “ Ihres konfigurierten <code translate="no">rootPath</code> beginnt – bei einer Bereitstellung mit <code translate="no">rootPath: file</code> bedeutet dies <code translate="no">file/file_resource/...</code> – und die Modelldatei darf die Registrierungsgrenze von 64 MiB nicht überschreiten (<code translate="no">common.fileResource.maxFileSize</code>). Die vollständigen Regeln für das Präfix des Objektschlüssels finden Sie unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a> “:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -148,7 +148,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -164,7 +164,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> überprüft synchron, ob das Objekt unter <code translate="no">remote_path</code> im konfigurierten Bucket vorhanden ist. QueryNodes laden das UBJ-Modell erst bei der ersten Suchanfrage, die auf <code translate="no">product_xgb_ranker</code> verweist, verzögert in einen In-Memory-Cache.</p>
+<p><code translate="no">add_file_resource()</code> Es wird synchron überprüft, ob das Objekt unter <code translate="no">remote_path</code> im konfigurierten Bucket vorhanden ist. QueryNodes laden das UBJ-Modell erst bei der ersten Suchanfrage, die auf <code translate="no">product_xgb_ranker</code> verweist, verzögert in einen In-Memory-Cache.</p>
 <h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Führen Sie das L0-Reranking mit <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -180,8 +180,8 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Betrachten Sie einen Katalog mit vier Produkten, bei dem das Produkt <code translate="no">1</code> (<code translate="no">Budget cable</code>) exakt mit dem Abfragevektor <code translate="no">[1.0, 0.0]</code> übereinstimmt, jedoch niedrige Merkmalswerte für „ <code translate="no">price_score</code> “ (<code translate="no">0.15</code>) und „ <code translate="no">popularity</code> “ (<code translate="no">0.20</code>) aufweist, während die Produkte <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) und <code translate="no">4</code> (<code translate="no">Studio microphone</code>) deutlich höhere Merkmalswerte haben und das Produkt <code translate="no">3</code> (<code translate="no">Travel adapter</code>) dazwischen liegt.</p>
-<p>Erstellen Sie die Sammlung, fügen Sie die vier Produkte ein und ordnen Sie die abgerufenen Kandidaten unter <code translate="no">L0_RERANK</code> neu:</p>
+    </button></h2><p>Betrachten Sie einen Katalog mit vier Produkten, in dem das Produkt <code translate="no">1</code> (<code translate="no">Budget cable</code>) exakt mit dem Abfragevektor <code translate="no">[1.0, 0.0]</code> übereinstimmt, jedoch niedrige Merkmalswerte für „ <code translate="no">price_score</code> “ (<code translate="no">0.15</code>) und „ <code translate="no">popularity</code> “ (<code translate="no">0.20</code>) aufweist, während die Produkte <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) und <code translate="no">4</code> (<code translate="no">Studio microphone</code>) deutlich höhere Merkmalswerte haben und das Produkt <code translate="no">3</code> (<code translate="no">Travel adapter</code>) dazwischen liegt.</p>
+<p>Erstellen Sie die Sammlung, fügen Sie die vier Produkte ein und führen Sie unter <code translate="no">L0_RERANK</code> eine Neureihung der abgerufenen Kandidaten durch:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
 
@@ -245,11 +245,11 @@ results = client.search(
 3 0.4066 Travel adapter
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>Das Produkt <code translate="no">1</code> fällt vom ersten Platz (basierend auf reiner Vektorähnlichkeit) auf den vierten Platz zurück, während die Produkte <code translate="no">2</code> und <code translate="no">4</code> aufgrund ihrer vorhergesagten <code translate="no">binary:logistic</code> -Wahrscheinlichkeiten auf die ersten beiden Plätze vorrücken.</p>
-<p>Da „ <code translate="no">xgb_chain</code> “ unter <code translate="no">L0_RERANK</code> ausgeführt wird, sortiert Milvus die Kandidaten jedes Segments vor der Segmentreduktion automatisch nach den von XGBoost vorhergesagten „ <code translate="no">$score</code> “-Werten in absteigender Reihenfolge (mit „ <code translate="no">$id</code> “-Werten in aufsteigender Reihenfolge als Tie-Breaker). Sie fügen auf L0 keinen „ <code translate="no">sort</code> “-Operator hinzu.</p>
+<p>Das Produkt <code translate="no">1</code> fällt vom ersten Platz (basierend auf der reinen Vektorähnlichkeit) auf den vierten Platz zurück, während die Produkte <code translate="no">2</code> und <code translate="no">4</code> aufgrund ihrer vorhergesagten <code translate="no">binary:logistic</code> -Wahrscheinlichkeiten auf die ersten beiden Plätze vorrücken.</p>
+<p>Da „ <code translate="no">xgb_chain</code> “ unter <code translate="no">L0_RERANK</code> ausgeführt wird, sortiert Milvus die Kandidaten jedes Segments vor der Segmentreduktion automatisch nach der von XGBoost vorhergesagten „ <code translate="no">$score</code> “ in absteigender Reihenfolge (mit „ <code translate="no">$id</code> “ in aufsteigender Reihenfolge als Tie-Breaker). Sie fügen auf L0 keinen „ <code translate="no">sort</code> “-Operator hinzu.</p>
 <div class="alert note">
 <blockquote>
-<p>Sie können außerdem „ <code translate="no">col(&quot;$score&quot;)</code> “ als eines der Positionsmerkmale an „ <code translate="no">fn.xgboost(...)</code> “ übergeben, wenn Ihr Modell mit dem Vektorähnlichkeitswert als Eingabemerkmal trainiert wurde. Behalten Sie dabei die genaue Merkmalsposition bei, die während des Trainings verwendet wurde.</p>
+<p>Sie können außerdem „ <code translate="no">col(&quot;$score&quot;)</code> “ als eines der Positionsmerkmale an „ <code translate="no">fn.xgboost(...)</code> “ übergeben, wenn Ihr Modell mit dem Vektor-Ähnlichkeitswert als Eingabemerkmal trainiert wurde. Behalten Sie dabei die genaue Merkmalsposition bei, die während des Trainings verwendet wurde.</p>
 </blockquote>
 </div>
 <h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">Wählen Sie zwischen der Ausgabe von „ <code translate="no">default</code> “ und „ <code translate="no">raw</code> “<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
@@ -362,7 +362,7 @@ client.remove_file_resource(name=resource_name)
         ></path>
       </svg>
     </button></h2><ul>
-<li>Überprüfen Sie alle „ <code translate="no">fn.xgboost</code> “-Parameter und „Stage“-Regeln in <a href="/docs/de/function-chain-reference.md">der „Function Chain Reference</a>“.</li>
+<li>Überprüfen Sie alle „ <code translate="no">fn.xgboost</code> “-Parameter und Staging-Regeln in <a href="/docs/de/function-chain-reference.md">der „Function Chain Reference</a>“.</li>
 <li>Kombinieren Sie die L0-XGBoost-Bewertung mit der Top-Level-Fusion in <a href="/docs/de/rerank-hybrid-search-with-function-chain.md">„Rerank Hybrid Search with Function Chain</a>“.</li>
 <li>Verwalten Sie Remote-Dateiressourcen über verschiedene Bereitstellungen hinweg unter <a href="/docs/de/manage-file-resources.md">„Dateiressourcen verwalten</a>“.</li>
 </ul>

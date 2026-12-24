@@ -287,15 +287,15 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">ttl_field</code></p></td>
-     <td><p>Nama bidang " <code translate="no">TIMESTAMPTZ</code> " yang menyimpan cap waktu kedaluwarsa absolut setiap entitas (TTL tingkat entitas). Setiap entitas kedaluwarsa ketika waktu jam dinding mencapai nilai yang disimpan dalam bidang ini; nilai " <code translate="no">NULL</code> " dalam bidang ini berarti entitas tersebut tidak pernah kedaluwarsa. Bidang ini saling eksklusif dengan " <code translate="no">collection.ttl.seconds</code>".</p><p>Untuk detailnya, lihat <a href="/docs/id/set-collection-ttl.md">Tetapkan TTL tingkat entitas</a>.</p></td>
+     <td><p>Nama bidang " <code translate="no">TIMESTAMPTZ</code> " yang menyimpan cap waktu kedaluwarsa absolut setiap entitas (TTL tingkat entitas). Setiap entitas kedaluwarsa ketika waktu jam dinding mencapai nilai yang disimpan dalam bidang ini; nilai " <code translate="no">NULL</code> " dalam bidang ini berarti entitas tersebut tidak pernah kedaluwarsa. Saling eksklusif dengan " <code translate="no">collection.ttl.seconds</code>".</p><p>Untuk detailnya, lihat <a href="/docs/id/set-collection-ttl.md">Set entity-level TTL</a>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">mmap.enabled</code></p></td>
-     <td><p>Pemetaan memori (Mmap) memungkinkan akses memori langsung ke file besar di disk, sehingga Milvus dapat menyimpan indeks dan data baik di memori maupun di hard drive. Pendekatan ini membantu mengoptimalkan kebijakan penempatan data berdasarkan frekuensi akses, memperluas kapasitas penyimpanan untuk koleksi tanpa memengaruhi kinerja pencarian.</p><p>Untuk detailnya, lihat " <a href="/docs/id/mmap.md">Gunakan mmap</a>".</p></td>
+     <td><p>Pemetaan memori (Mmap) memungkinkan akses memori langsung ke file besar di disk, sehingga Milvus dapat menyimpan indeks dan data baik di memori maupun di hard drive. Pendekatan ini membantu mengoptimalkan kebijakan penempatan data berdasarkan frekuensi akses, memperluas kapasitas penyimpanan untuk koleksi tanpa memengaruhi kinerja pencarian.</p><p>Untuk detailnya, lihat <a href="/docs/id/mmap.md">Gunakan mmap</a>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">partitionkey.isolation</code></p></td>
-     <td><p>Dengan Partition Key Isolation diaktifkan, Milvus mengelompokkan entitas berdasarkan nilai Partition Key dan membuat indeks terpisah untuk masing-masing kelompok tersebut. Saat menerima permintaan pencarian, Milvus menemukan indeks berdasarkan nilai Partition Key yang ditentukan dalam kondisi penyaringan dan membatasi cakupan pencarian hanya pada entitas yang termasuk dalam indeks tersebut, sehingga menghindari pemindaian entitas yang tidak relevan selama pencarian dan secara signifikan meningkatkan kinerja pencarian.</p><p>Untuk detailnya, lihat <a href="/docs/id/use-partition-key.md#Use-Partition-Key-Isolation">Gunakan Isolasi Kunci Partisi</a>.</p></td>
+     <td><p>Dengan Partition Key Isolation diaktifkan, Milvus mengelompokkan entitas berdasarkan nilai Partition Key dan membuat indeks terpisah untuk masing-masing kelompok tersebut. Saat menerima permintaan pencarian, Milvus menemukan indeks berdasarkan nilai Kunci Partisi yang ditentukan dalam kondisi penyaringan dan membatasi cakupan pencarian hanya pada entitas yang termasuk dalam indeks tersebut, sehingga menghindari pemindaian entitas yang tidak relevan selama pencarian dan secara signifikan meningkatkan kinerja pencarian.</p><p>Untuk detailnya, lihat <a href="/docs/id/use-partition-key.md#Use-Partition-Key-Isolation">Gunakan Isolasi Kunci Partisi</a>.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">dynamicfield.enabled</code></p></td>
@@ -303,7 +303,7 @@ curl --request POST \
    </tr>
    <tr>
      <td><p><code translate="no">allow_insert_auto_id</code></p></td>
-     <td><p>Menentukan apakah koleksi diperbolehkan menerima nilai kunci utama yang disediakan pengguna saat AutoID telah diaktifkan untuk koleksi tersebut.</p><ul><li><p>Jika diatur ke <strong>"true"</strong>: Penambahan, pembaruan, dan impor massal menggunakan kunci utama yang disediakan pengguna jika ada; jika tidak, nilai kunci utama dihasilkan secara otomatis.</p></li><li><p>Jika disetel ke <strong>"false"</strong>: Nilai kunci utama yang disediakan pengguna akan ditolak atau diabaikan, dan nilai kunci utama selalu dihasilkan secara otomatis. Nilai defaultnya adalah <strong>"false"</strong>.</p></li></ul></td>
+     <td><p>Menentukan apakah koleksi diperbolehkan menerima nilai kunci utama yang disediakan pengguna saat AutoID telah diaktifkan untuk koleksi tersebut.</p><ul><li><p>Jika disetel ke <strong>"true"</strong>: Penyisipan, upsert, dan impor massal menggunakan kunci utama yang disediakan pengguna jika ada; jika tidak, nilai kunci utama dihasilkan secara otomatis.</p></li><li><p>Jika disetel ke <strong>"false"</strong>: Nilai kunci utama yang disediakan pengguna akan ditolak atau diabaikan, dan nilai kunci utama selalu dihasilkan secara otomatis. Nilai defaultnya adalah <strong>"false"</strong>.</p></li></ul></td>
    </tr>
    <tr>
      <td><p><code translate="no">timezone</code></p></td>
@@ -312,6 +312,14 @@ curl --request POST \
    <tr>
      <td><p><code translate="no">consistency_level</code></p></td>
      <td><p>Mengubah tingkat konsistensi koleksi. Tingkat baru ini berlaku untuk pencarian dan kueri berikutnya pada koleksi ini yang tidak menentukan tingkat konsistensi sendiri; pengaturan per-permintaan tetap memiliki prioritas. Nilai harus salah satu dari <strong>Strong</strong>, <strong>Session</strong>, <strong>Bounded</strong> (default), atau <strong>Eventually</strong>. Mengubah properti ini tidak memerlukan pelepasan koleksi. Untuk detailnya, lihat <a href="/docs/id/tune_consistency.md">Tingkat Konsistensi</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.replica.number</code></p></td>
+     <td><p>Jumlah replika koleksi. Milvus menggunakan nilai ini sebagai jumlah replika default saat Anda memuat koleksi, dan mengubahnya pada koleksi yang sudah dimuat akan menyesuaikan ukuran replika secara langsung, tanpa perlu melepaskan dan memuat ulang koleksi. Untuk detailnya, lihat <a href="/docs/id/resource_group.md">Kelola Grup Sumber Daya</a>.</p></td>
+   </tr>
+   <tr>
+     <td><p><code translate="no">collection.resource_groups</code></p></td>
+     <td><p>Grup sumber daya yang menampung replika koleksi, diformat sebagai string yang dipisahkan koma tanpa spasi (misalnya, <strong>rg1,rg2</strong>). Milvus memuat replika ke dalam grup sumber daya ini, dan mengubah properti ini pada koleksi yang sudah dimuat akan mendistribusikan ulang replika ke seluruh grup sumber daya yang ditentukan secara langsung. Untuk detailnya, lihat <a href="/docs/id/resource_group.md">Mengelola Grup Sumber Daya</a>.</p></td>
    </tr>
 </table>
 <h3 id="Example-1-Set-collection-level-TTL" class="common-anchor-header">Contoh 1: Menetapkan TTL tingkat koleksi<button data-href="#Example-1-Set-collection-level-TTL" class="anchor-icon" translate="no">
@@ -433,7 +441,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Potongan kode berikut menetapkan bidang yang sudah ada di <code translate="no">TIMESTAMPTZ</code> (<code translate="no">expire_at</code>) sebagai bidang TTL untuk TTL tingkat entitas. Koleksi tersebut harus sudah mengandung bidang <code translate="no">TIMESTAMPTZ</code> dengan nama tersebut, dan <code translate="no">collection.ttl.seconds</code> tidak boleh diatur — kedua mode TTL ini saling eksklusif.</p>
+    </button></h3><p>Potongan kode berikut menetapkan bidang yang sudah ada di <code translate="no">TIMESTAMPTZ</code> (<code translate="no">expire_at</code>) sebagai bidang TTL untuk TTL tingkat entitas. Koleksi tersebut harus sudah memiliki bidang <code translate="no">TIMESTAMPTZ</code> dengan nama tersebut, dan <code translate="no">collection.ttl.seconds</code> tidak boleh diatur — kedua mode TTL ini saling eksklusif.</p>
 <p>Untuk alur kerja TTL tingkat entitas secara lengkap (pengaturan skema, penyisipan, kueri, penyegaran, penghapusan), lihat <a href="/docs/id/set-collection-ttl.md">Menetapkan TTL tingkat entitas</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -640,7 +648,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Potongan kode berikut menunjukkan cara mengaktifkan kunci partisi.</p>
+    </button></h3><p>Potongan kode berikut ini menunjukkan cara mengaktifkan kunci partisi.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -742,7 +750,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Potongan kode berikut menunjukkan cara mengaktifkan bidang dinamis.</p>
+    </button></h3><p>Potongan kode berikut ini menunjukkan cara mengaktifkan bidang dinamis.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -844,7 +852,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Properti ` <code translate="no">allow_insert_auto_id</code> ` memungkinkan koleksi dengan AutoID yang diaktifkan untuk menerima nilai kunci utama yang disediakan pengguna selama proses insert, upsert, dan impor massal. Jika disetel ke <strong>“true”</strong>, Milvus akan menggunakan nilai kunci utama yang disediakan pengguna jika ada; jika tidak, Milvus akan menghasilkannya secara otomatis. Nilai defaultnya adalah <strong>“false”.</strong></p>
+    </button></h3><p>Properti ` <code translate="no">allow_insert_auto_id</code> ` memungkinkan koleksi dengan AutoID yang diaktifkan untuk menerima nilai kunci utama yang disediakan pengguna selama proses insert, upsert, dan impor massal. Jika disetel ke <strong>“true”</strong>, Milvus menggunakan nilai kunci utama yang disediakan pengguna jika ada; jika tidak, Milvus akan menghasilkannya secara otomatis. Nilai defaultnya adalah <strong>“false”.</strong></p>
 <p>Contoh di bawah ini menunjukkan cara mengaktifkan ` <code translate="no">allow_insert_auto_id</code>`:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -946,7 +954,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Anda dapat mengatur zona waktu default untuk koleksi Anda menggunakan properti ` <code translate="no">timezone</code> `. Ini menentukan bagaimana data yang berkaitan dengan waktu ditafsirkan dan ditampilkan untuk semua operasi dalam koleksi, termasuk penyisipan data, kueri, dan penyajian hasil.</p>
+    </button></h3><p>Anda dapat mengatur zona waktu default untuk koleksi Anda menggunakan properti ` <code translate="no">timezone</code> `. Hal ini menentukan cara data yang berkaitan dengan waktu ditafsirkan dan ditampilkan untuk semua operasi dalam koleksi, termasuk penyisipan data, kueri, dan penyajian hasil.</p>
 <p>Nilai <code translate="no">timezone</code> harus berupa <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">pengenal zona waktu IANA</a> yang valid, seperti <code translate="no">Asia/Shanghai</code>, <code translate="no">America/Chicago</code>, atau <code translate="no">UTC</code>. Penggunaan nilai yang tidak valid atau tidak standar akan mengakibatkan kesalahan saat memodifikasi properti koleksi.</p>
 <p>Contoh di bawah ini menunjukkan cara mengatur zona waktu koleksi menjadi <strong>Asia/Shanghai</strong>:</p>
 <div class="multipleCode">
@@ -1048,7 +1056,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Potongan kode berikut mengubah tingkat konsistensi koleksi yang sudah ada menjadi <strong>"Eventually"</strong>. Tingkat baru ini berlaku untuk pencarian dan kueri selanjutnya pada koleksi ini yang tidak secara eksplisit menetapkan tingkat konsistensi; pengaturan per-permintaan tetap diutamakan. Untuk detailnya, lihat <a href="/docs/id/tune_consistency.md">Tingkat Konsistensi</a>.</p>
+    </button></h3><p>Potongan kode berikut mengubah tingkat konsistensi koleksi yang sudah ada menjadi <strong>Eventually</strong>. Tingkat baru ini berlaku untuk pencarian dan kueri selanjutnya pada koleksi ini yang tidak secara eksplisit menetapkan tingkat konsistensi; pengaturan per-permintaan tetap diutamakan. Untuk detailnya, lihat <a href="/docs/id/tune_consistency.md">Tingkat Konsistensi</a>.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>

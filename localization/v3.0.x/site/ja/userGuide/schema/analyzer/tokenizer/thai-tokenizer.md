@@ -80,8 +80,81 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">thai</code> トークナイザーには、設定可能なパラメータはありません。</p>
-<p>このトークナイザーは、1つまたは複数のフィルターと組み合わせて使用できます。たとえば、以下の設定では、<code translate="no">thai</code> トークナイザーを <a href="/docs/ja/lowercase-filter.md"><code translate="no">lowercase</code></a> および <a href="/docs/ja/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> フィルターを組み合わせて使用しています：</p>
+<p>Milvus 3.0.8 以降、<code translate="no">thai</code> トークナイザーは、<code translate="no">tokenizer</code> のオブジェクト形式を通じて、オプションの<code translate="no">position_mode</code> パラメータを受け付けます。可能な値：</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (デフォルト): トークンの位置は、トークナイザーが出力からスキップする空白や句読点を含む、Unicode 文字をカウントします。したがって、フレーズマッチングおよび近接マッチングは、スキップされた文字がテキスト内のその位置を占めているかのように動作します。</li>
+<li><code translate="no">&quot;token&quot;</code>: トークンの位置は、出力された単語トークンのみをカウントします。スキップされた空白や句読点のセグメントは、トークンを生成せず、位置も占めません。</li>
+</ul>
+<p>その他の値を設定すると、スキーマ検証に失敗します。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>トークナイザーは、1つまたは複数のフィルターと組み合わせて使用できます。たとえば、以下の設定では、<code translate="no">thai</code> トークナイザーを <a href="/docs/ja/lowercase-filter.md"><code translate="no">lowercase</code></a> および <a href="/docs/ja/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> フィルターを組み合わせて使用しています：</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -136,14 +209,14 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>このカスタムパイプラインは、組み込みの<code translate="no">_thai_</code> ストップワード辞書が含まれていないため、組み込みの<code translate="no">thai</code> アナライザーとは同等ではありません。完全な事前定義済みパイプラインを使用するには、<code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code> をご利用ください。</p>
+<p><code translate="no">thai</code> このカスタムパイプラインは、組み込みの「<code translate="no">_thai_</code> 」アナライザとは同等ではありません。これは、組み込みの ストップワード辞書が含まれていないためです。完全な事前定義済みパイプラインを使用するには、<code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code> をご利用ください。</p>
 <p>トークナイザーは以下の動作を行います：</p>
 <ul>
 <li><strong>タイ語のセグメンテーション</strong>：空白に依存することなく、タイ語のテキストを単語トークンに分割します。</li>
 <li><strong>空白および句読点のフィルタリング</strong>：空白や句読点のみで構成されるセグメントを除外します。これは、 <a href="/docs/ja/icu-tokenizer.md"><code translate="no">icu</code></a> トークナイザーとは異なり、後者は句読点やスペースをトークンとして保持することができます。</li>
 <li><strong>混合スクリプトのテキスト</strong>：タイ語と英語が混在するテキストにおいて、ラテン文字の単語トークンを出力します。</li>
-<li><strong>トークナイザーのみ</strong>：トークンの小文字化、Unicode 数字の正規化、ストップワードの除去は行いません。これらの処理には、フィルタを追加するか、組み込みの <a href="/docs/ja/thai-analyzer.md"><code translate="no">thai</code></a> アナライザーを使用してください。</li>
-<li><strong>位置セマンティクス</strong>：スキップされた空白や句読点を含む、文字ベースのトークン位置を使用します。これにより、フレーズマッチングや近接マッチングの挙動が、他の非ラテン文字用トークナイザーと一貫性を保つようになります。</li>
+<li><strong>トークナイザーのみ</strong>：トークンの小文字化、Unicode 数字の正規化、ストップワードの除去は行いません。これらの処理には、フィルターを追加するか、組み込みの <a href="/docs/ja/thai-analyzer.md"><code translate="no">thai</code></a> アナライザーを使用してください。</li>
+<li><strong>位置セマンティクス</strong>：デフォルトでは、スキップされた空白や句読点を含む文字ベースのトークン位置を使用します。これにより、フレーズマッチングや近接マッチングの挙動が、他の非ラテン文字用トークナイザーと一貫性を保ちます。代わりに単語トークンをカウントするには、<code translate="no">position_mode</code> を<code translate="no">&quot;token&quot;</code> に設定してください。詳細は「<a href="#Configuration">構成</a>」を参照してください。</li>
 </ul>
 <p><code translate="no">analyzer_params</code> を定義した後、コレクションスキーマを定義する際に、<code translate="no">VARCHAR</code> フィールドにこのアナライザーを適用できます。詳細については、<a href="/docs/ja/analyzer-overview.md#Example-use">「使用例</a>」を参照してください。</p>
 <h2 id="Examples" class="common-anchor-header">例<button data-href="#Examples" class="anchor-icon" translate="no">

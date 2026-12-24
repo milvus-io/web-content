@@ -586,7 +586,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <li><p><code translate="no">strict_group_size</code>: Parameter boolean ini mengontrol apakah sistem harus secara ketat menerapkan jumlah yang ditetapkan oleh <code translate="no">group_size</code>. Saat <code translate="no">strict_group_size=True</code>, sistem akan berusaha memasukkan jumlah entitas yang tepat sesuai dengan yang ditentukan oleh <code translate="no">group_size</code> dalam setiap grup (misalnya, dua paragraf), kecuali jika data dalam grup tersebut tidak mencukupi. Secara default (<code translate="no">strict_group_size=False</code>), sistem memprioritaskan pemenuhan jumlah grup yang ditentukan oleh parameter <code translate="no">limit</code>, daripada memastikan setiap grup berisi <code translate="no">group_size</code> entitas. Pendekatan ini umumnya lebih efisien dalam kasus di mana distribusi data tidak merata.</p></li>
 </ul>
 <p>Untuk detail parameter tambahan, lihat <a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>.</p>
-<h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Mengurutkan kelompok berdasarkan bidang skalar<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">Kelompokkan berdasarkan beberapa bidang atau jalur JSON<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -601,7 +601,86 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Anda dapat menggabungkan Pencarian Pengelompokan (Grouping Search) dengan Pengelompokan Berdasarkan Bidang Skalar ( <code translate="no">order_by_fields</code> ) untuk mengurutkan kelompok berdasarkan bidang skalar. Hal ini berguna ketika Anda menginginkan hasil yang beragam di seluruh kelompok, namun tetap ingin kelompok-kelompok tersebut mengikuti urutan yang relevan secara bisnis, seperti harga atau peringkat.</p>
+    </button></h2><p>Selain satu bidang skalar, Anda dapat mengelompokkan hasil pencarian berdasarkan kombinasi bidang skalar atau berdasarkan jalur ke dalam bidang JSON. Gunakan ` <code translate="no">group_by_fields</code> ` (daftar nama bidang) untuk mengelompokkan berdasarkan kunci gabungan, dan gunakan jalur yang diapit kurung siku sebagai bidang pengelompokan untuk mengelompokkan berdasarkan nilai JSON.</p>
+<p>Untuk mengelompokkan berdasarkan beberapa bidang skalar, masukkan nama-nama bidang tersebut secara bersamaan. Contoh berikut mengelompokkan hasil berdasarkan nilai gabungan dari ` <code translate="no">category</code> ` dan ` <code translate="no">brand</code>`, sehingga setiap kelompok mewakili pasangan kategori-merek yang unik:</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Untuk mengelompokkan berdasarkan nilai yang bersarang di dalam bidang JSON, masukkan jalur alih-alih nama bidang biasa. Jalur tersebut dapat merujuk ke bidang JSON, seperti <code translate="no">metadata[&quot;category&quot;]</code> (termasuk jalur multi-level seperti <code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code>), atau kunci yang disimpan dalam <a href="/docs/id/enable-dynamic-field.md">bidang dinamis</a>, seperti <code translate="no">$meta[&quot;label&quot;]</code>. Milvus akan menyelesaikan bidang pengelompokan berdasarkan nama bidang skema yang tepat terlebih dahulu; referensi dalam tanda kurung yang awalan-nya berupa bidang JSON akan diperlakukan sebagai jalur JSON, dan nama lain yang tidak cocok akan diselesaikan berdasarkan bidang dinamis.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Perhatikan batasan berikut:</p>
+<ul>
+<li><strong>Jalur JSON hanya boleh berupa satu bidang.</strong> Jalur JSON atau bidang dinamis tidak dapat digabungkan dengan bidang pengelompokan lain dalam permintaan yang sama. Di antara bidang-bidang pengelompokan, paling banyak satu yang dapat berupa bidang JSON (dengan atau tanpa jalur).</li>
+<li><strong>Penyelesaian jalur.</strong> Awalan jalur harus berupa bidang JSON dalam skema atau bidang dinamis. Nama yang tidak cocok dengan keduanya akan menimbulkan kesalahan jika koleksi tidak memiliki bidang dinamis.</li>
+<li><strong>Tipe data yang dapat dikelompokkan.</strong> Pencarian ANN dapat mengelompokkan berdasarkan bidang <code translate="no">BOOL</code>, <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, <code translate="no">TIMESTAMPTZ</code>, dan <code translate="no">JSON</code> (bidang utuh atau jalur). Pengelompokan berdasarkan bidang bilangan floating-point, array, atau vektor biner akan menghasilkan kesalahan.</li>
+<li><strong>Ejaan tunggal dan jamak.</strong> Jika baik <code translate="no">group_by_field</code> (tunggal) maupun <code translate="no">group_by_fields</code> (jamak) disediakan, Milvus menggunakan nilai tunggal dan mengabaikan daftar jamak. Dalam RESTful API, jangan mencampurkan tingkat atas <code translate="no">groupingField</code> dengan <code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> dalam <code translate="no">searchParams</code>; permintaan semacam itu ditolak karena ambigu.</li>
+<li><strong>Agregasi kueri skalar berbeda.</strong> Pengelompokan dalam <a href="/docs/id/get-and-scalar-query.md#Aggregate-Query-Results">kueri agregat</a> (<code translate="no">query()</code> dengan <code translate="no">group_by_fields</code> dan ekspresi agregasi) mendukung beberapa bidang tetapi hanya <code translate="no">INT8</code>–<code translate="no">INT64</code>, <code translate="no">VARCHAR</code>, dan <code translate="no">TIMESTAMPTZ</code>, serta tidak menerima bidang JSON atau jalur JSON.</li>
+</ul>
+<h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">Mengurutkan grup berdasarkan bidang skalar<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>Anda dapat menggabungkan Pencarian Pengelompokan dengan <code translate="no">order_by_fields</code> untuk mengurutkan kelompok berdasarkan bidang skalar. Hal ini berguna ketika Anda menginginkan hasil yang beragam di seluruh kelompok, namun tetap ingin kelompok-kelompok tersebut mengikuti urutan yang relevan secara bisnis, seperti harga atau peringkat.</p>
 <p>Contoh berikut mengelompokkan hasil pencarian berdasarkan ` <code translate="no">category</code>`, mengembalikan hingga tiga entitas per kelompok, dan mengurutkan kelompok yang dikembalikan berdasarkan ` <code translate="no">price</code> ` dari yang terendah ke tertinggi.</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
@@ -772,7 +851,7 @@ milvus::SearchResponse response;
 }
 <button class="copy-code-btn"></button></code></pre>
 <p>Dalam permintaan di atas, ` <code translate="no">limit=20</code> ` berarti Milvus memilih hingga 20 grup, bukan 20 entitas. Karena ` <code translate="no">group_size=3</code>`, daftar hasil datar dapat berisi hingga 60 entitas secara total.</p>
-<p>Saat Anda menggunakan ` <code translate="no">order_by_fields</code> ` dengan ` <code translate="no">group_by_field</code>`, Milvus mengurutkan grup berdasarkan nilai bidang skalar yang ditentukan dari entitas teratas setiap grup. Di dalam setiap grup, entitas tetap diurutkan berdasarkan skor kemiripannya dengan vektor kueri.</p>
+<p>Saat Anda menggunakan ` <code translate="no">order_by_fields</code> ` dengan ` <code translate="no">group_by_field</code>`, Milvus mengurutkan grup berdasarkan nilai bidang skalar yang ditentukan dari entitas teratas di setiap grup. Di dalam setiap grup, entitas tetap diurutkan berdasarkan skor kemiripannya dengan vektor kueri.</p>
 <h2 id="Considerations" class="common-anchor-header">Pertimbangan<button data-href="#Considerations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -790,7 +869,7 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>Pengindeksan</strong>: Fitur pengelompokan ini hanya berfungsi untuk koleksi yang diindeks dengan jenis indeks berikut: <strong>FLAT</strong>, <strong>IVF_FLAT</strong>, <strong>IVF_SQ8</strong>, <strong>HNSW</strong>, <strong>HNSW_PQ</strong>, <strong>HNSW_PRQ</strong>, <strong>HNSW_SQ</strong>, <strong>DISKANN</strong>, <strong>SPARSE_INVERTED_INDEX</strong>.</p></li>
-<li><p><strong>Jumlah kelompok</strong>: Parameter ` <code translate="no">limit</code> ` mengontrol jumlah kelompok yang digunakan untuk mengembalikan hasil pencarian, bukan jumlah entitas spesifik di dalam setiap kelompok. Menetapkan nilai ` <code translate="no">limit</code> ` yang tepat membantu mengontrol keragaman hasil pencarian dan kinerja kueri. Mengurangi nilai ` <code translate="no">limit</code> ` dapat mengurangi biaya komputasi jika data terdistribusi secara padat atau kinerja menjadi pertimbangan.</p></li>
+<li><p><strong>Jumlah kelompok</strong>: Parameter ` <code translate="no">limit</code> ` mengontrol jumlah kelompok yang digunakan untuk mengembalikan hasil pencarian, bukan jumlah entitas spesifik di dalam setiap kelompok. Menetapkan nilai ` <code translate="no">limit</code> ` yang tepat membantu mengontrol keragaman hasil pencarian dan kinerja kueri. Mengurangi ` <code translate="no">limit</code> ` dapat mengurangi biaya komputasi jika data terdistribusi secara padat atau kinerja menjadi perhatian.</p></li>
 <li><p><strong>Entitas per grup</strong>: Parameter <code translate="no">group_size</code> mengontrol jumlah entitas yang dikembalikan per grup. Menyesuaikan <code translate="no">group_size</code> berdasarkan kasus penggunaan Anda dapat meningkatkan kekayaan hasil pencarian. Namun, jika data terdistribusi secara tidak merata, beberapa grup mungkin mengembalikan entitas lebih sedikit daripada yang ditentukan oleh <code translate="no">group_size</code>, terutama dalam skenario data terbatas.</p></li>
 <li><p><strong>Ukuran grup yang ketat</strong>: Saat <code translate="no">strict_group_size=True</code>, sistem akan berusaha mengembalikan jumlah entitas yang ditentukan (<code translate="no">group_size</code>) untuk setiap grup, kecuali jika data dalam grup tersebut tidak mencukupi. Pengaturan ini memastikan jumlah entitas yang konsisten per grup, tetapi dapat menyebabkan penurunan kinerja jika distribusi data tidak merata atau sumber daya terbatas. Jika jumlah entitas yang ketat tidak diperlukan, mengatur <code translate="no">strict_group_size=False</code> dapat meningkatkan kecepatan kueri.</p></li>
 <li><p>Jika vektor kueri sudah ada di koleksi tujuan, pertimbangkan untuk menggunakan ` <code translate="no">ids</code> ` alih-alih mengambilnya sebelum melakukan pencarian. Untuk detailnya, lihat <a href="/docs/id/primary-key-search.md">Pencarian Kunci Utama</a>.</p></li>

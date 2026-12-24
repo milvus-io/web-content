@@ -43,14 +43,14 @@ beta: Milvus 3.0.0+
         ></path>
       </svg>
     </button></h2><ul>
-<li><p><code translate="no">FAISS</code> unterstützt die Felder „ <code translate="no">FLOAT_VECTOR</code> “ und „ <code translate="no">BINARY_VECTOR</code> “. Die Felder „ <code translate="no">FLOAT16_VECTOR</code> “, „ <code translate="no">BFLOAT16_VECTOR</code> “, „ <code translate="no">INT8_VECTOR</code> “ und „ <code translate="no">SPARSE_FLOAT_VECTOR</code> “ werden nicht unterstützt.</p></li>
+<li><p><code translate="no">FAISS</code> unterstützt die Felder „ <code translate="no">FLOAT_VECTOR</code> “ und „ <code translate="no">BINARY_VECTOR</code> “. Es unterstützt keine Felder vom Typ „ <code translate="no">FLOAT16_VECTOR</code> “, „ <code translate="no">BFLOAT16_VECTOR</code> “, „ <code translate="no">INT8_VECTOR</code> “ oder „ <code translate="no">SPARSE_FLOAT_VECTOR</code> “.</p></li>
 <li><p>Der generische „ <code translate="no">FAISS</code> “-Adapter läuft auf der CPU. Es handelt sich nicht um einen Faiss-GPU-Indextyp.</p></li>
 <li><p>Der Build-Parameter „ <code translate="no">faiss_index_name</code> “ ist erforderlich. Milvus übergibt dessen Wert an Faiss, ohne das Rezept in einen dedizierten Milvus-Indextyp zu konvertieren.</p></li>
 <li><p>Build- und Suchparameter sind fabrikspezifisch. Ein von einer Fabrik unterstützter Parameter kann von einer anderen abgelehnt werden.</p></li>
-<li><p>Für die skalare Filterung muss der zugrunde liegende Faiss-Index einen ID-Selektor unterstützen. Die Tests von Milvus 3.0.0 decken die gefilterte Suche mit den Float-Fabriken „ <code translate="no">Flat</code> “, „ <code translate="no">IVF64,Flat</code> “ und „ <code translate="no">HNSW16,Flat</code> “ ab. Gehen Sie nicht davon aus, dass jede Fabrik Filter unterstützt oder dass binäre „ <code translate="no">FAISS</code> “-Indizes die skalare Filterung unterstützen.</p></li>
+<li><p>Für die skalare Filterung muss der zugrunde liegende Faiss-Index einen ID-Selektor unterstützen. Die Milvus-3.0.0-Tests decken die gefilterte Suche mit den Float-Fabriken „ <code translate="no">Flat</code> “, „ <code translate="no">IVF64,Flat</code> “ und „ <code translate="no">HNSW16,Flat</code> “ ab. Gehen Sie nicht davon aus, dass jede Fabrik Filter unterstützt oder dass binäre „ <code translate="no">FAISS</code> “-Indizes die skalare Filterung unterstützen.</p></li>
 <li><p>Such-Iteratoren werden nicht unterstützt.</p></li>
 <li><p>Der Adapter bietet keine Raw-Vektor-Abfrage.</p></li>
-<li><p>Die Unterstützung für die Bereichssuche hängt von der Factory ab. „Float <code translate="no">Flat</code> “ ist in der aktuellen Version enthalten. Verwenden Sie keine Bereichssuche mit binären „ <code translate="no">FAISS</code> “-Indizes.</p></li>
+<li><p>Die Unterstützung der Bereichssuche hängt von der Factory ab. „Float <code translate="no">Flat</code> “ ist in der aktuellen Version enthalten. Verwenden Sie keine Bereichssuche mit binären „ <code translate="no">FAISS</code> “-Indizes.</p></li>
 <li><p>Eine Factory kann erfolgreich erstellt werden, lehnt jedoch möglicherweise einige Milvus-Suchoperationen ab. Beispielsweise lehnt der eigenständige „ <code translate="no">PQ8x4</code> “ den von der skalargefilterten Suche verwendeten Selektor ab. Überprüfen Sie die ungefilterte Verwendung separat.</p></li>
 <li><p>In Milvus 3.0.0 sollten Sie nach einem Neuladen des Index die „ <code translate="no">COSINE</code> “-Scores und die Schwellenwerte für die Bereichssuche überprüfen. Knowhere v3.0.6 stellt den Zustand der Kosinus-Normalisierung des „ <code translate="no">FAISS</code> “-Adapters während der Deserialisierung nicht wieder her.</p></li>
 </ul>
@@ -75,8 +75,8 @@ beta: Milvus 3.0.0+
    <span>FAISS-Index-Passthrough-Workflow</span>
   
  </span></p>
-<p>Beim Erstellen des Indexes leitet Milvus „ <code translate="no">faiss_index_name</code> “, den Vektorfeldtyp, die Metrik und weitere Erstellungsparameter an den Knowhere-FAISS-Adapter weiter. Der Adapter ruft „ <code translate="no">faiss::index_factory()</code> “ für „ <code translate="no">FLOAT_VECTOR</code> “-Felder oder „ <code translate="no">faiss::index_binary_factory()</code> “ für „ <code translate="no">BINARY_VECTOR</code> “-Felder auf. Das resultierende Objekt ist ein nativer FAISS-Index, der über den normalen Milvus-Index-Lebenszyklus verwaltet wird.</p>
-<p>Für die Suche wandelt der Adapter die übergebenen herstellerspezifischen Parameter in das entsprechende Faiss- <code translate="no">SearchParameters</code> -Objekt um. Bei unterstützten Float-Herstellern übergibt er zudem das Milvus-Filter-Bitset als Faiss-Selektor. Die Selektorunterstützung ist fabrikspezifisch, und die veröffentlichten Tests stellen keine skalare Filterung für „binary <code translate="no">FAISS</code> “-Indizes her. Aus diesem Grund kann ein Rezept in einem eigenständigen Faiss gültig sein, aber eine vom Milvus-Suchpfad geforderte Operation ablehnen.</p>
+<p>Zum Erstellen des Indexes leitet Milvus „ <code translate="no">faiss_index_name</code> “, den Vektorfeldtyp, die Metrik und weitere Erstellungsparameter an den Knowhere-FAISS-Adapter weiter. Der Adapter ruft „ <code translate="no">faiss::index_factory()</code> “ für „ <code translate="no">FLOAT_VECTOR</code> “-Felder oder „ <code translate="no">faiss::index_binary_factory()</code> “ für „ <code translate="no">BINARY_VECTOR</code> “-Felder auf. Das resultierende Objekt ist ein nativer FAISS-Index, der über den normalen Milvus-Index-Lebenszyklus verwaltet wird.</p>
+<p>Für die Suche wandelt der Adapter die bereitgestellten herstellerspezifischen Parameter in das entsprechende Faiss- <code translate="no">SearchParameters</code> -Objekt um. Bei unterstützten Float-Herstellern übergibt er zudem das Milvus-Filter-Bitset als Faiss-Selektor. Die Selektorunterstützung ist fabrikspezifisch, und die veröffentlichten Tests stellen keine skalare Filterung für „binary <code translate="no">FAISS</code> “-Indizes her. Aus diesem Grund kann ein Rezept in einem eigenständigen Faiss gültig sein, aber eine vom Milvus-Suchpfad geforderte Operation ablehnen.</p>
 <h2 id="Prerequisites" class="common-anchor-header">Voraussetzungen<button data-href="#Prerequisites" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -113,7 +113,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Ein Factory-String beschreibt einen Faiss-Index als Folge von Komponenten. Die folgenden Beispiele wurden mit Milvus 3.0.0 im Release-Test getestet. Diese Liste erhebt keinen Anspruch auf Vollständigkeit.</p>
+    </button></h2><p>Ein Factory-String beschreibt einen Faiss-Index als Folge von Komponenten. Die folgenden Beispiele wurden im Rahmen der Release-Tests von Milvus 3.0.0 geprüft. Diese Liste erhebt keinen Anspruch auf Vollständigkeit.</p>
 <table>
 <thead>
 <tr><th>Factory-String</th><th>Feldtyp</th><th>In den Release-Tests getestete Metriken</th><th>Suchparameter</th><th>Anmerkungen</th></tr>
@@ -126,7 +126,7 @@ beta: Milvus 3.0.0+
 <tr><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td><code translate="no">nprobe</code>, <code translate="no">k_factor</code></td><td>Verwendet nach der PQ-Kandidatenauswahl einen „Flat Refiner“.</td></tr>
 <tr><td><code translate="no">PQ8x4</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code></td><td>Keine</td><td>Integriert Release-Tests. Die skalargefilterte Suche schlägt fehl, da der Index den Selektor ablehnt; überprüfen Sie die ungefilterte Verwendung separat.</td></tr>
 <tr><td><code translate="no">BFlat</code></td><td><code translate="no">BINARY_VECTOR</code></td><td><code translate="no">HAMMING</code></td><td>Keine</td><td>Exakte Suche nach binären Vektoren.</td></tr>
-<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>SVS-Vamana-Graph-Index mit LeanVec-Komprimierung. Erfordert einen Milvus-Build mit aktiviertem SVS und eine Intel-CPU für den LeanVec-Speicher. Siehe <a href="/docs/de/search_with_svs_vamana.md">„Suche mit SVS Vamana und Milvus</a>“.</td></tr>
+<tr><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td><code translate="no">FLOAT_VECTOR</code></td><td><code translate="no">L2</code>, <code translate="no">IP</code>, <code translate="no">COSINE</code></td><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td>SVS-Vamana-Graph-Index mit LeanVec-Komprimierung. Erfordert einen Milvus-Build mit aktiviertem SVS und eine Intel-CPU für den LeanVec-Speicher. Siehe <a href="/docs/de/../../integrations/search_with_svs_vamana.md">„Suche mit SVS Vamana und Milvus</a>“.</td></tr>
 </tbody>
 </table>
 <p>Die Einträge „ <code translate="no">COSINE</code> “ geben die Abdeckung durch Build- und Such-Smoke-Tests an. Bei Milvus 3.0.0 gewährleisten sie nach einem Neuladen des Indexes keine Korrektheit der Bewertung oder der Bereichssuche. Siehe <a href="#limits">„Einschränkungen</a>“.</p>
@@ -245,7 +245,7 @@ results = client.search(
         <span class="hljs-built_in">print</span>(hit)
 <button class="copy-code-btn"></button></code></pre>
 <p>Die Abfrage verwendet ` <code translate="no">nprobe=8</code>`, sodass Faiss 8 der 64 invertierten Listen durchsucht. Der Filter beschränkt die Ergebnisse auf Entitäten, deren ` <code translate="no">category</code> `-Wert ` <code translate="no">reference</code>` ist.</p>
-<h2 id="Build-and-search-a-binary-index" class="common-anchor-header">Erstellen und Durchsuchen eines Binärindexes<button data-href="#Build-and-search-a-binary-index" class="anchor-icon" translate="no">
+<h2 id="Build-and-search-a-binary-index" class="common-anchor-header">Erstellen und Durchsuchen eines binären Index<button data-href="#Build-and-search-a-binary-index" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -362,7 +362,7 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Der Indextyp „ <code translate="no">FAISS</code> “ verfügt über einen erforderlichen Pass-Through-Build-Parameter.</p>
+    </button></h2><p>Der Indextyp „ <code translate="no">FAISS</code> “ verfügt über einen erforderlichen Passthrough-Build-Parameter.</p>
 <table>
 <thead>
 <tr><th>Parameter</th><th>Speicherort</th><th>Beschreibung</th></tr>
@@ -380,10 +380,10 @@ results = client.search(
 <tr><td><code translate="no">nprobe</code></td><td><code translate="no">IVF64,Flat</code></td><td>Anzahl der zu durchsuchenden invertierten Listen.</td></tr>
 <tr><td><code translate="no">efSearch</code></td><td><code translate="no">HNSW16,Flat</code></td><td>Größe der HNSW-Suchkandidatenliste.</td></tr>
 <tr><td><code translate="no">k_factor</code></td><td><code translate="no">IVF64,PQ8x4,RFlat</code></td><td>Anzahl der an den Refiner übergebenen Kandidaten im Verhältnis zum angeforderten Top-K.</td></tr>
-<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Größe des SVS-Vamana-Suchfensters und Pufferkapazität. Siehe <a href="/docs/de/search_with_svs_vamana.md">„Suche mit SVS Vamana und Milvus</a>“.</td></tr>
+<tr><td><code translate="no">search_window_size</code>, <code translate="no">search_buffer_capacity</code></td><td><code translate="no">SVSVamana64,LeanVec4x8</code></td><td>Größe des SVS-Vamana-Suchfensters und Pufferkapazität. Siehe <a href="/docs/de/../../integrations/search_with_svs_vamana.md">„Suche mit SVS Vamana und Milvus</a>“.</td></tr>
 </tbody>
 </table>
-<p>Milvus leitet nur vom Adapter erkannte zusätzliche Parameter weiter. Unbekannte Build-Schlüssel und Suchschlüssel, die von der jeweiligen Factory-Familie nicht unterstützt werden, werden abgelehnt. Milvus unterhält kein universelles Parameterschema für jede mögliche Factory. Überprüfen Sie die Faiss-Dokumentation für die ausgewählte Factory und validieren Sie anschließend den gesamten Build- und Suchablauf anhand der genauen Milvus-Version und des Images, die Sie einsetzen möchten.</p>
+<p>Milvus leitet nur vom Adapter erkannte zusätzliche Parameter weiter. Unbekannte Build-Schlüssel und Suchschlüssel, die von der jeweiligen Factory-Familie nicht unterstützt werden, werden abgelehnt. Milvus unterhält kein universelles Parameterschema für jede mögliche Factory. Prüfen Sie die Faiss-Dokumentation für die ausgewählte Factory und validieren Sie anschließend den gesamten Build- und Suchablauf anhand der genauen Milvus-Version und des Images, die Sie einsetzen möchten.</p>
 <h2 id="Handle-errors-and-unsupported-operations" class="common-anchor-header">Behandlung von Fehlern und nicht unterstützten Vorgängen<button data-href="#Handle-errors-and-unsupported-operations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

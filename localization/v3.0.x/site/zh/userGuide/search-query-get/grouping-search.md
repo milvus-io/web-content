@@ -42,7 +42,7 @@ summary: 使用分组搜索功能，根据字段值汇总 ANN 搜索结果，并
    <span>Ann 搜索</span>
   
  </span></p>
-<p>当对这样的Collection执行近似最近邻（ANN）搜索时，搜索结果可能会包含来自同一文档的多个段落，这可能会导致其他文档被忽略，从而与预期用例不符。</p>
+<p>当对这样的Collection执行近似最近邻（ANN）搜索时，搜索结果可能包含来自同一文档的多个段落，这可能会导致其他文档被忽略，从而与预期用例不符。</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/grouping-search.png" alt="Grouping Search" class="doc-image" id="grouping-search" /> 
@@ -88,7 +88,7 @@ summary: 使用分组搜索功能，根据字段值汇总 ANN 搜索结果，并
 ]
 
 <button class="copy-code-btn"></button></code></pre>
-<p>在搜索请求中，将<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 均设置为<code translate="no">docId</code> 。Milvus将按指定字段对结果进行分组，并从每个组中返回最相似的实体，同时为每个返回的实体提供其<code translate="no">docId</code> 的值。</p>
+<p>在搜索请求中，将<code translate="no">group_by_field</code> 和<code translate="no">output_fields</code> 均设置为<code translate="no">docId</code> 。Milvus 将按指定字段对结果进行分组，并从每个组中返回最相似的实体，同时为每个返回的实体提供其<code translate="no">docId</code> 的值。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -334,7 +334,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
     }
 }
 <button class="copy-code-btn"></button></code></pre>
-<p>在上述请求中，<code translate="no">limit=3</code> 表示系统将返回来自三个组别的搜索结果，每个组别包含一个与查询向量最相似的实体。</p>
+<p>在上述请求中，<code translate="no">limit=3</code> 表示系统将返回来自三个分组的搜索结果，每个分组包含与查询向量最相似的单一实体。</p>
 <h2 id="Configure-group-size" class="common-anchor-header">配置分组大小<button data-href="#Configure-group-size" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -350,7 +350,7 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>默认情况下，分组搜索每个组仅返回一个实体。若需每个组返回多个结果，请调整<code translate="no">group_size</code> 和<code translate="no">strict_group_size</code> 参数。</p>
+    </button></h2><p>默认情况下，分组搜索每个组仅返回一个实体。若希望每个组返回多个结果，请调整<code translate="no">group_size</code> 和<code translate="no">strict_group_size</code> 参数。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -580,10 +580,89 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
 <button class="copy-code-btn"></button></code></pre>
 <p>在上例中：</p>
 <ul>
-<li><p><code translate="no">group_size</code>: 指定每个分组中期望返回的实体数量。例如，将<code translate="no">group_size=2</code> 设置为2意味着每个分组（或每个<code translate="no">docId</code> ）理想情况下应返回两个最相似的段落（或<strong>片段</strong>）。如果未设置<code translate="no">group_size</code> ，系统默认每个分组返回一个结果。</p></li>
+<li><p><code translate="no">group_size</code>: 指定每个分组希望返回的实体数量。例如，将<code translate="no">group_size=2</code> 设置为2意味着每个分组（或每个<code translate="no">docId</code> ）理想情况下应返回两个最相似的段落（或<strong>片段</strong>）。如果未设置<code translate="no">group_size</code> ，系统默认每个分组返回一个结果。</p></li>
 <li><p><code translate="no">strict_group_size</code>: 此布尔参数控制系统是否应严格执行由<code translate="no">group_size</code> 设定的数量。当<code translate="no">strict_group_size=True</code> 时，系统将尝试在每个组中包含<code translate="no">group_size</code> 指定的精确数量的实体（例如两个段落），除非该组中的数据不足。 默认情况下（<code translate="no">strict_group_size=False</code> ），系统会优先满足由<code translate="no">limit</code> 参数指定的组数，而非确保每个组包含<code translate="no">group_size</code> 个实体。在数据分布不均匀的情况下，这种方法通常更高效。</p></li>
 </ul>
 <p>有关参数的更多详细信息，请参阅<a href="https://docs.zilliz.com/reference/python/python/Vector-search">search</a>。</p>
+<h2 id="Group-by-multiple-fields-or-JSON-paths" class="common-anchor-header">按多个字段或 JSON 路径分组<button data-href="#Group-by-multiple-fields-or-JSON-paths" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>除了单个标量字段外，您还可以通过标量字段的组合或 JSON 字段中的路径对搜索结果进行分组。使用<code translate="no">group_by_fields</code> （字段名称列表）按复合键分组，并使用带方括号的路径作为分组字段来按 JSON 值分组。</p>
+<p>要按多个标量字段分组，请将字段名称组合在一起传入。以下示例根据<code translate="no">category</code> 和<code translate="no">brand</code> 的组合值对结果进行分组，使得每个组代表一个唯一的类别-品牌对：</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>],</span>
+    output_fields=[<span class="hljs-string">&quot;category&quot;</span>, <span class="hljs-string">&quot;brand&quot;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_fields&quot;: &quot;category,brand&quot;},
+    &quot;outputFields&quot;: [&quot;category&quot;, &quot;brand&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>若要按嵌套在 JSON 字段内的值进行分组，请传递路径而非单纯的字段名称。该路径可以引用 JSON 字段（例如<code translate="no">metadata[&quot;category&quot;]</code> ，包括<code translate="no">metadata[&quot;product&quot;][&quot;category&quot;]</code> 这样的多级路径），也可以引用存储在<a href="/docs/zh/enable-dynamic-field.md">Dynamic Field</a> 中的键（例如<code translate="no">$meta[&quot;label&quot;]</code> ）。 Milvus 会首先根据精确的 Schema 字段名称解析分组字段；前缀为 JSON 字段的方括号引用将被视为 JSON 路径，而任何其他未匹配的名称将根据 Dynamic Field 进行解析。</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Group by a path inside a JSON field</span>
+res = client.search(
+    collection_name=<span class="hljs-string">&quot;product_catalog&quot;</span>,
+    data=query_vectors,
+    anns_field=<span class="hljs-string">&quot;embedding&quot;</span>,
+    limit=<span class="hljs-number">10</span>,
+<span class="highlighted-comment-line">    group_by_field=<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>,</span>
+    output_fields=[<span class="hljs-string">&#x27;metadata[&quot;category&quot;]&#x27;</span>]
+)
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/search&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;product_catalog&quot;,
+    &quot;data&quot;: [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    &quot;annsField&quot;: &quot;embedding&quot;,
+    &quot;limit&quot;: 10,
+    &quot;searchParams&quot;: {&quot;group_by_field&quot;: &quot;metadata[\&quot;category\&quot;]&quot;},
+    &quot;outputFields&quot;: [&quot;metadata[\&quot;category\&quot;]&quot;]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>请注意以下限制：</p>
+<ul>
+<li><strong>JSON 路径仅支持单字段。</strong>同一请求中，JSON 或 Dynamic Field 路径不能与其他分组字段组合使用。在所有分组字段中，最多只能有一个是 JSON 字段（无论是否包含路径）。</li>
+<li><strong>路径解析。</strong>路径前缀必须是 Schema 中 JSON 字段或 Dynamic Field。若名称与两者均不匹配，且 Collection 中不存在 Dynamic Field 时，将引发错误。</li>
+<li><strong>可分组的数据类型。</strong>ANN 搜索可按<code translate="no">BOOL</code> 、<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 、<code translate="no">TIMESTAMPTZ</code> 以及<code translate="no">JSON</code> 字段（整个字段或路径）进行分组。按浮点数、数组或二进制向量字段进行分组将返回错误。</li>
+<li><strong>单数和复数形式。</strong>如果同时提供了<code translate="no">group_by_field</code> （单数）和<code translate="no">group_by_fields</code> （复数），Milvus 将使用单数值并忽略复数列表。在 RESTful API 中，请勿在<code translate="no">searchParams</code> 中将顶级<code translate="no">groupingField</code> 与<code translate="no">group_by_field</code>/<code translate="no">group_by_fields</code> 混用；此类请求因含义模糊而被拒绝。</li>
+<li><strong>标量查询的聚合方式有所不同。</strong> <a href="/docs/zh/get-and-scalar-query.md#Aggregate-Query-Results">聚合查询</a>中的分组（<code translate="no">query()</code> 配合<code translate="no">group_by_fields</code> 和聚合表达式）支持多个字段，但仅支持<code translate="no">INT8</code>–<code translate="no">INT64</code> 、<code translate="no">VARCHAR</code> 和<code translate="no">TIMESTAMPTZ</code> ，且不接受 JSON 字段或 JSON 路径。</li>
+</ul>
 <h2 id="Order-groups-by-a-scalar-field" class="common-anchor-header">按标量字段对组进行排序<button data-href="#Order-groups-by-a-scalar-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -599,8 +678,8 @@ status = client-&gt;<span class="hljs-built_in">Search</span>(request, response)
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>您可以将分组搜索与<code translate="no">order_by_fields</code> 结合使用，按标量字段对组进行排序。当您希望各组的结果各不相同，但仍希望组遵循与业务相关的排序（如价格或评分）时，此方法非常有用。</p>
-<p>以下示例按<code translate="no">category</code> 对搜索结果进行分组，每个组最多返回三个实体，并按<code translate="no">price</code> 从低到高对返回的组进行排序。</p>
+    </button></h2><p>您可以将分组搜索与<code translate="no">order_by_fields</code> 结合使用，按标量字段对分组进行排序。当您希望各分组的结果各不相同，但仍希望分组遵循价格或评分等与业务相关的排序规则时，此方法非常有用。</p>
+<p>以下示例按“<code translate="no">category</code> ”对搜索结果进行分组，每个组最多返回三个实体，并按“<code translate="no">price</code> ”从低到高对返回的组进行排序。</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -788,7 +867,7 @@ milvus::SearchResponse response;
       </svg>
     </button></h2><ul>
 <li><p><strong>索引</strong>： 此分组功能仅适用于使用以下索引类型进行索引的 Collections：<strong>FLAT</strong>、<strong>IVF_FLAT</strong>、<strong>IVF_SQ8</strong>、<strong>HNSW</strong>、<strong>HNSW_PQ</strong>、<strong>HNSW_PRQ</strong>、<strong>HNSW_SQ</strong>、<strong>DISKANN</strong>、<strong>SPARSE_INVERTED_INDEX</strong>。</p></li>
-<li><p><strong>分组数量</strong>：<code translate="no">limit</code> 参数控制返回搜索结果的分组数量，而非每个分组中实体的具体数量。设置适当的<code translate="no">limit</code> 有助于控制搜索多样性并优化查询性能。若数据分布密集或需关注性能，降低<code translate="no">limit</code> 可减少计算开销。</p></li>
+<li><p><strong>分组数量</strong>：<code translate="no">limit</code> 参数控制返回搜索结果的分组数量，而非每个分组中实体的具体数量。设置适当的<code translate="no">limit</code> 有助于控制搜索多样性和查询性能。如果数据分布密集或需要关注性能，减少<code translate="no">limit</code> 可以降低计算成本。</p></li>
 <li><p><strong>每组实体数</strong>：<code translate="no">group_size</code> 参数控制每组返回的实体数量。根据具体使用场景调整<code translate="no">group_size</code> 可增加搜索结果的丰富度。但是，如果数据分布不均，某些组返回的实体数可能会少于<code translate="no">group_size</code> 指定的数量，特别是在数据有限的情况下。</p></li>
 <li><p><strong>严格分组大小</strong>：当启用<code translate="no">strict_group_size=True</code> 时，系统将尝试为每个分组返回指定数量的实体（<code translate="no">group_size</code> ），除非该分组中的数据不足。此设置可确保每个分组的实体数量保持一致，但在数据分布不均或资源有限的情况下，可能会导致性能下降。如果不需要严格的实体数量，设置<code translate="no">strict_group_size=False</code> 可以提高查询速度。</p></li>
 <li><p>如果查询向量已在目标Collection中存在，请考虑使用<code translate="no">ids</code> ，而不是在搜索前先检索它们。有关详细信息，请参阅《<a href="/docs/zh/primary-key-search.md">主键搜索</a>》。</p></li>

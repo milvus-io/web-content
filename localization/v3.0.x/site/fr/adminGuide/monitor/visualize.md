@@ -19,8 +19,8 @@ summary: Découvrez comment visualiser les métriques Milvus dans Grafana.
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Cette rubrique explique comment visualiser les métriques Milvus à l'aide de Grafana.</p>
-<p>Comme indiqué dans le <a href="/docs/fr/monitor.md">guide de surveillance</a>, les métriques contiennent des informations utiles, telles que la quantité de mémoire utilisée par un composant Milvus spécifique. La surveillance des métriques vous aide à mieux comprendre les performances de Milvus et son état de fonctionnement, ce qui vous permet d'ajuster l'allocation des ressources en temps opportun.</p>
+    </button></h1><p>Cette rubrique décrit comment visualiser les métriques Milvus à l'aide de Grafana.</p>
+<p>Comme indiqué dans le <a href="/docs/fr/monitor.md">guide de surveillance</a>, les métriques contiennent des informations utiles, telles que la quantité de mémoire utilisée par un composant Milvus spécifique. La surveillance des métriques vous aide à mieux comprendre les performances de Milvus et son état de fonctionnement, ce qui vous permet d’ajuster l’allocation des ressources en temps opportun.</p>
 <p>La visualisation consiste en un graphique illustrant l’évolution de l’utilisation des ressources au fil du temps, ce qui vous permet de repérer plus facilement et rapidement les changements dans l’utilisation des ressources, en particulier lorsqu’un événement se produit.</p>
 <p>Ce tutoriel utilise Grafana, une plateforme open source dédiée à l’analyse de séries chronologiques, pour visualiser diverses métriques de performances d’un cluster Milvus déployé sur Kubernetes (K8s).</p>
 <h2 id="Prerequisites" class="common-anchor-header">Prérequis<button data-href="#Prerequisites" class="anchor-icon" translate="no">
@@ -73,7 +73,7 @@ summary: Découvrez comment visualiser les métriques Milvus dans Grafana.
         ></path>
       </svg>
     </button></h3><p>Téléchargez et importez le tableau de bord Milvus à partir du fichier JSON.</p>
-<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/deployments/monitor/grafana/milvus-dashboard.json
+<pre><code translate="no" class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/deployments/monitor/grafana/milvus-dashboard.json
 <button class="copy-code-btn"></button></code></pre>
 <p><span class="img-wrapper">
   

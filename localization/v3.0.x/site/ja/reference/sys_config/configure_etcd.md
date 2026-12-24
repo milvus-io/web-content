@@ -2,9 +2,9 @@
 id: configure_etcd.md
 related_key: configure
 group: system_configuration.md
-summary: Milvus用のetcdの設定方法について説明します。
+summary: Milvus用にetcdを設定する方法について学びましょう。
 ---
-<h1 id="etcd-related-Configurations" class="common-anchor-header">etcd関連設定<button data-href="#etcd-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="etcd-related-Configurations" class="common-anchor-header">etcd に関連する設定<button data-href="#etcd-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -19,7 +19,7 @@ summary: Milvus用のetcdの設定方法について説明します。
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Milvusのメタデータの保存とサービスディスカバリに使用されるetcdの関連設定。</p>
+    </button></h1><p>Milvusのメタデータおよびサービスディスカバリの保存に使用される、etcdの関連設定。</p>
 <h2 id="etcdendpoints" class="common-anchor-header"><code translate="no">etcd.endpoints</code><button data-href="#etcdendpoints" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -45,9 +45,9 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>etcdサービスにアクセスするためのエンドポイント。このパラメータはetcdクラスタのエンドポイントとして変更することができます。</li>      
-        <li>環境変数ETCD_ENDPOINTS</li>      
-        <li>etcdはMilvus起動時に環境変数ETCD_ENDPOINTSから有効なアドレスを優先的に取得します。</li>      </td>
+        <li>etcd サービスへのアクセスに使用するエンドポイント。このパラメータを、ご自身の etcd クラスタのエンドポイントに変更することができます。</li>      
+        <li>環境変数: ETCD_ENDPOINTS</li>      
+        <li>Milvusの起動時、etcdは環境変数ETCD_ENDPOINTSから有効なアドレスを優先的に取得します。</li>      </td>
       <td>localhost:2379</td>
     </tr>
   </tbody>
@@ -77,12 +77,12 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>Milvusがetcdにデータを保存するキーのルート接頭辞。</li>      
-        <li>Milvusを初めて起動する前にこのパラメータを変更することをお勧めします。</li>      
-        <li>複数のMilvusインスタンス間でetcdインスタンスを共有する場合は、Milvusインスタンスを起動する前に、インスタンスごとに異なる値に変更することを検討してください。</li>      
-        <li>etcdサービスがすでに存在する場合、Milvusのルートパスをわかりやすく設定する。</li>      
-        <li>既に稼働しているMilvusインスタンスに対してこれを変更すると、レガシーデータの読み込みに失敗する可能性があります。</li>      </td>
-      <td>バイデブ</td>
+        <li>Milvus が etcd にデータを保存する際のキーのルートプレフィックス。</li>      
+        <li>Milvus を初めて起動する前に、このパラメータを変更することをお勧めします。</li>      
+        <li>複数の Milvus インスタンスで 1 つの etcd インスタンスを共有する場合は、各 Milvus インスタンスを起動する前に、このパラメータをインスタンスごとに異なる値に変更することを検討してください。</li>      
+        <li>etcd サービスがすでに存在している場合は、Milvus 用に識別しやすいルートパスを設定してください。</li>      
+        <li>すでに実行中の Milvus インスタンスでこの設定を変更すると、レガシーデータの読み取りに失敗する可能性があります。</li>      </td>
+      <td>by-dev</td>
     </tr>
   </tbody>
 </table>
@@ -111,10 +111,10 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>Milvusがetcdのメタデータ関連情報を保存するキーのサブプレフィックス。</li>      
-        <li>注意Milvusを一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響します。</li>      
-        <li>Milvusを初めて起動する前にこのパラメータを変更することをお勧めします。</li>      </td>
-      <td>メタ</td>
+        <li>Milvus が etcd にメタデータ関連情報を保存するキーのサブプレフィックス。</li>      
+        <li>注意: Milvus を一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響が出ます。</li>      
+        <li>このパラメータは、Milvus を初めて起動する前に変更することをお勧めします。</li>      </td>
+      <td>meta</td>
     </tr>
   </tbody>
 </table>
@@ -143,9 +143,9 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>Milvusがetcdにタイムスタンプを保存するキーのサブプレフィックス。</li>      
-        <li>注意Milvusを一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響します。</li>      
-        <li>特に理由がない場合は、このパラメータを変更しないことをお勧めします。</li>      </td>
+        <li>Milvus が etcd にタイムスタンプを保存するキーのサブプレフィックス。</li>      
+        <li>注意：Milvus を一定期間使用した後にこのパラメータを変更すると、古いデータへのアクセスに影響が出ます。</li>      
+        <li>特別な理由がない限り、このパラメータを変更しないことをお勧めします。</li>      </td>
       <td>kv</td>
     </tr>
   </tbody>
@@ -174,7 +174,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        debug、info、warn、error、panic、fatal のみサポート。デフォルトは「info」である。      </td>
+      <td>        debug、info、warn、error、panic、fatal のみをサポートしています。デフォルトは「info」です。      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -204,13 +204,13 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>パスは以下のいずれか：</li>      
-        <li>- "default "をos.Stderrとして指定します、</li>      
-        <li>- "stderr "をos.Stderrとする、</li>      
-        <li>- "stdout "をos.Stdoutとします、</li>      
-        <li>- サーバログを追加するファイルパス。</li>      
-        <li>組み込みMilvusで調整してください: /tmp/milvus/logs/etcd.log</li>      </td>
-      <td>標準出力</td>
+        <li>path は以下のいずれかです:</li>      
+        <li> - os.Stderr としての「default」、</li>      
+        <li> - "stderr"（os.Stderrとして）、</li>      
+        <li> - os.Stdout として "stdout"、</li>      
+        <li> - サーバーログを追加するファイルのパス。</li>      
+        <li>組み込み版のMilvusでは、以下のように設定してください：/tmp/milvus/logs/etcd.log</li>      </td>
+      <td>stdout</td>
     </tr>
   </tbody>
 </table>
@@ -238,7 +238,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        ETCDセキュア接続モードをサポートするかどうか      </td>
+      <td>        ETCD のセキュア接続モードをサポートするかどうか      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -268,7 +268,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>        証明書ファイルへのパス      </td>
-      <td>/パス/to/etcd-client.pem</td>
+      <td>/etcd-client.pemへのパス</td>
     </tr>
   </tbody>
 </table>
@@ -296,8 +296,8 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        鍵ファイルへのパス      </td>
-      <td>/パス/to/etcd-client-key.pem</td>
+      <td>        キーファイルへのパス      </td>
+      <td>/etcd-client-key.pemへのパス</td>
     </tr>
   </tbody>
 </table>
@@ -325,8 +325,8 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        CACertファイルへのパス      </td>
-      <td>/パス/to/ca.pem</td>
+      <td>        CACert ファイルへのパス      </td>
+      <td>/ca.pemへのパス</td>
     </tr>
   </tbody>
 </table>
@@ -355,9 +355,9 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>
-        <li>TLS最小バージョン</li>      
-        <li>オプションの値：1.0, 1.1, 1.2, 1.3。</li>      
-        <li>バージョン1.2以上の使用を推奨。</li>      </td>
+        <li>TLS の最小バージョン</li>      
+        <li>指定可能な値：1.0、1.1、1.2、1.3。</li>      
+        <li>バージョン 1.2 以降の使用を推奨します。</li>      </td>
       <td>1.3</td>
     </tr>
   </tbody>
@@ -386,8 +386,95 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        Etcd 操作タイムアウト（ミリ秒単位      </td>
+      <td>        Etcd の操作タイムアウト（ミリ秒単位）      </td>
       <td>10000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialTimeout" class="common-anchor-header"><code translate="no">etcd.dialTimeout</code><button data-href="#etcddialTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialTimeout">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        etcd エンドポイントへの初期接続を確立するためのタイムアウト（ミリ秒単位）。ノードのスケールアウト中に一時的なネットワーク遅延が発生すると予想される環境では、この値を大きくしてください。      </td>
+      <td>5000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialKeepAliveTime" class="common-anchor-header"><code translate="no">etcd.dialKeepAliveTime</code><button data-href="#etcddialKeepAliveTime" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialKeepAliveTime">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        etcdエンドポイントに送信されるgRPCダイアルのキープアライブpingの間隔（ミリ秒単位）。      </td>
+      <td>3000</td>
+    </tr>
+  </tbody>
+</table>
+<h2 id="etcddialKeepAliveTimeout" class="common-anchor-header"><code translate="no">etcd.dialKeepAliveTimeout</code><button data-href="#etcddialKeepAliveTimeout" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><table id="etcd.dialKeepAliveTimeout">
+  <thead>
+    <tr>
+      <th class="width80">説明</th>
+      <th class="width20">デフォルト値</th> 
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>        接続を「不健全」と判定する前に、キープアライブ応答を待機するタイムアウト（ミリ秒単位）。      </td>
+      <td>2000</td>
     </tr>
   </tbody>
 </table>
@@ -415,7 +502,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        組み込み Etcd（プロセス内 EtcdServer）を有効にするかどうか。      </td>
+      <td>        組み込み Etcd（インプロセス EtcdServer）を有効にするかどうか。      </td>
       <td>false</td>
     </tr>
   </tbody>
@@ -444,8 +531,8 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        組み込みEtcdのみ。組み込みMilvusで調整してください: /tmp/milvus/etcdData/      </td>
-      <td>デフォルトetcd</td>
+      <td>        Embedded Etcd のみ。Embedded Milvus 内で設定を調整してください: /tmp/milvus/etcdData/      </td>
+      <td>default.etcd</td>
     </tr>
   </tbody>
 </table>
@@ -474,7 +561,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>        認証を有効にするかどうか      </td>
-      <td>false</td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>
@@ -503,7 +590,7 @@ summary: Milvus用のetcdの設定方法について説明します。
   <tbody>
     <tr>
       <td>        etcd 認証用のユーザー名      </td>
-      <td></td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>
@@ -531,8 +618,8 @@ summary: Milvus用のetcdの設定方法について説明します。
   </thead>
   <tbody>
     <tr>
-      <td>        etcd 認証用パスワード      </td>
-      <td></td>
+      <td>        etcd 認証用のパスワード      </td>
+      <td>etcdadmin</td>
     </tr>
   </tbody>
 </table>

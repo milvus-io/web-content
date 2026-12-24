@@ -76,15 +76,15 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>قم بالتنزيل <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> وحفظه باسم docker-compose.yml يدويًّا، أو باستخدام الأمر التالي.</p>
-<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
+    </button></h3><p>قم بالتنزيل <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose-gpu.yaml"><code translate="no">milvus-standalone-docker-compose-gpu.yaml</code></a> وحفظه باسم docker-compose.yml يدويًّا، أو باستخدام الأمر التالي.</p>
+<pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose-gpu.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>للتحقق من التنزيل، قارن ناتج الأمر التالي مع ملخص <code translate="no">sha256</code> المدرج لـ <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> في <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.7">صفحة الإصدار</a>:</p>
+<p>للتحقق من التنزيل، قارن ناتج الأمر التالي مع ملخص <code translate="no">sha256</code> المدرج لـ <code translate="no">milvus-standalone-docker-compose-gpu.yaml</code> في <a href="https://github.com/milvus-io/milvus/releases/tag/v3.0.8">صفحة الإصدار</a>:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sha256sum</span> docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>يمكنك تغيير أجهزة GPU المخصصة لـ Milvus في قسم <code translate="no">deploy</code> الخاص بخدمة <code translate="no">standalone</code> في ملف YAML على النحو التالي:</p>
 <ul>
-<li>لتخصيص جهاز GPU معين لـ Milvus، حدد موقع الحقل <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> في تعريف خدمة <code translate="no">standalone</code> واستبدل قيمته بمعرف GPU المطلوب. يمكنك استخدام أداة <code translate="no">nvidia-smi</code> ، المضمنة في برامج تشغيل شاشات NVIDIA GPU، لتحديد معرف جهاز GPU. يدعم Milvus أجهزة GPU متعددة.</li>
+<li>لتخصيص جهاز GPU معين لـ Milvus، حدد موقع الحقل <code translate="no">deploy.resources.reservations.devices[0].device_ids</code> في تعريف خدمة <code translate="no">standalone</code> واستبدل قيمته بمعرف GPU المطلوب. يمكنك استخدام أداة <code translate="no">nvidia-smi</code> ، المضمنة في برامج تشغيل شاشة NVIDIA GPU، لتحديد معرف جهاز GPU. يدعم Milvus أجهزة GPU متعددة.</li>
 </ul>
 <p>تعيين جهاز GPU واحد لـ Milvus:</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-string">...</span>
@@ -145,13 +145,13 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
 <p>تقوم خدمة « <code translate="no">standalone</code> » بتعيين « <code translate="no">security_opt: seccomp:unconfined</code> »، بحيث تعمل حاوية Milvus بدون ملف تعريف seccomp الافتراضي لـ Docker.</p>
 <div class="alert warning">
 <blockquote>
-<p>ينشر ملف Compose هذه المنافذ بدون عنوان IP للمضيف، لذا يقوم Docker بربطها بجميع واجهات الشبكة الخاصة بالمضيف، ويمكن للأجهزة الأخرى التي يمكنها الوصول إلى هذا المضيف الاتصال بـ Milvus و MinIO. يستخدم MinIO مفتاح الوصول والمفتاح السري <code translate="no">minioadmin</code> ، اللذين تم تعيينهما في ملف Compose. لنشر المنافذ على عنوان loopback فقط، أضف <code translate="no">127.0.0.1:</code> إلى إدخالات <code translate="no">ports</code> لخدمات <code translate="no">minio</code> و <code translate="no">standalone</code> في <code translate="no">docker-compose.yml</code> ، على سبيل المثال <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code> ، وقم بتشغيل <code translate="no">sudo docker compose up -d</code> مرة أخرى. للحصول على التفاصيل، راجع <a href="https://docs.docker.com/engine/network/port-publishing/">نشر المنافذ وتعيينها</a>. لاستخدام بيانات اعتماد MinIO أخرى، قم بتغيير <code translate="no">MINIO_ACCESS_KEY</code> و <code translate="no">MINIO_SECRET_KEY</code> لخدمة <code translate="no">minio</code> ، وقم بتعيين نفس القيم في <code translate="no">minio.accessKeyID</code> و <code translate="no">minio.secretAccessKey</code> في تكوين Milvus. لفرض اسم مستخدم وكلمة مرور لاتصالات العميل بـ Milvus، راجع <a href="/docs/ar/authenticate.md">مصادقة وصول المستخدم</a>.</p>
+<p>ينشر ملف Compose هذه المنافذ بدون عنوان IP للمضيف، لذا يقوم Docker بربطها بجميع واجهات الشبكة الخاصة بالمضيف، ويمكن للأجهزة الأخرى التي يمكنها الوصول إلى هذا المضيف الاتصال بـ Milvus و MinIO. يستخدم MinIO مفتاح الوصول والمفتاح السري <code translate="no">minioadmin</code> ، اللذين تم تعيينهما في ملف Compose. لنشر المنافذ على عنوان loopback فقط، أضف <code translate="no">127.0.0.1:</code> إلى إدخالات <code translate="no">ports</code> الخاصة بخدمتي <code translate="no">minio</code> و <code translate="no">standalone</code> في <code translate="no">docker-compose.yml</code> ، على سبيل المثال <code translate="no">&quot;127.0.0.1:19530:19530&quot;</code> ، وقم بتشغيل <code translate="no">sudo docker compose up -d</code> مرة أخرى. للحصول على التفاصيل، راجع <a href="https://docs.docker.com/engine/network/port-publishing/">نشر المنافذ وتعيينها</a>. لاستخدام بيانات اعتماد MinIO أخرى، قم بتغيير <code translate="no">MINIO_ACCESS_KEY</code> و <code translate="no">MINIO_SECRET_KEY</code> لخدمة <code translate="no">minio</code> ، وقم بتعيين نفس القيم في <code translate="no">minio.accessKeyID</code> و <code translate="no">minio.secretAccessKey</code> في تكوين Milvus. لفرض اسم مستخدم وكلمة مرور لاتصالات العميل بـ Milvus، راجع <a href="/docs/ar/authenticate.md">مصادقة وصول المستخدم</a>.</p>
 </blockquote>
 </div>
 <p>يمكنك التحقق مما إذا كانت الحاويات قيد التشغيل باستخدام الأمر التالي:</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose ps</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>بشكل افتراضي، يعرض الأمر الحاويات قيد التشغيل فقط. تأكد من أن النتيجة تضم الحاويات <strong>milvus-etcd</strong> <strong>وmilvus-minio</strong> <strong>وmilvus-standalone،</strong> وأن عمود « <code translate="no">STATUS</code> » لكل منها يبدأ بـ <code translate="no">Up</code>.</p>
+<p>بشكل افتراضي، يعرض الأمر الحاويات قيد التشغيل فقط. تأكد من أن النتيجة تعرض الحاويات <strong>milvus-etcd</strong> <strong>وmilvus-minio</strong> <strong>وmilvus-standalone،</strong> وأن عمود « <code translate="no">STATUS</code> » لكل منها يبدأ بـ <code translate="no">Up</code>.</p>
 <p>يمكنك أيضًا الوصول إلى واجهة المستخدم على الويب لـ Milvus (Milvus WebUI) على <code translate="no">http://127.0.0.1:9091/webui/</code> لمعرفة المزيد عن مثيل Milvus الخاص بك. لمزيد من التفاصيل، راجع <a href="/docs/ar/milvus-webui.md">واجهة المستخدم على الويب</a> لـ <a href="/docs/ar/milvus-webui.md">Milvus (Milvus WebUI)</a>.</p>
 <p>لتغيير أجهزة GPU التي يستخدمها Milvus بعد بدء تشغيله، قم بتحرير الحقل <code translate="no">device_ids</code> الموجود ضمن <code translate="no">deploy.resources.reservations.devices</code> الخاص بخدمة <code translate="no">standalone</code> في ملف docker-compose.yml كما هو موضح في الخطوة 1، ثم قم بتشغيل الأمر التالي. ونظرًا لتغيير تكوين الخدمة، يتوقف <code translate="no">docker compose up</code> ويقوم بإعادة إنشاء حاوية <strong>milvus-standalone</strong>. للحصول على التفاصيل، راجع <a href="https://docs.docker.com/compose/how-tos/gpu-support/">«تشغيل خدمات Docker Compose مع الوصول إلى وحدة معالجة الرسومات (GPU)</a>».</p>
 <pre><code translate="no" class="language-shell"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
@@ -229,7 +229,7 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
       </svg>
     </button></h2><p>بعد تثبيت Milvus في Docker، يمكنك:</p>
 <ul>
-<li><p>راجع «البدء السريع» ( <a href="/docs/ar/quickstart.md">Quickstart</a> ) لمعرفة ما يمكن لـ Milvus القيام به.</p></li>
+<li><p>راجع <a href="/docs/ar/quickstart.md">"البدء السريع</a> " لمعرفة ما يمكن أن يفعله Milvus.</p></li>
 <li><p>راجع <a href="/docs/ar/milvus-webui.md">واجهة المستخدم على الويب لـ Milvus</a> لمعرفة المزيد عن مثيل Milvus.</p></li>
 <li><p>تعلم العمليات الأساسية لـ Milvus:</p>
 <ul>
@@ -240,8 +240,8 @@ title: تشغيل Milvus مع دعم وحدة معالجة الرسومات (GPU
 <li><a href="/docs/ar/single-vector-search.md">البحث أحادي المتجه</a></li>
 <li><a href="/docs/ar/multi-vector-search.md">البحث المختلط</a></li>
 </ul></li>
-<li><p><a href="/docs/ar/upgrade_milvus_standalone-docker.md">قم بترقية Milvus Standalone باستخدام Docker Compose</a>. تعرض تلك الصفحة علامة صورة وحدة المعالجة المركزية (CPU). بالنسبة لنشر وحدة معالجة الرسومات (GPU) هذا، احتفظ باللاحقة <code translate="no">-gpu</code> (<code translate="no">milvusdb/milvus:v3.0.7-gpu</code>) واحتفظ بإعدادات <code translate="no">deploy</code> و <code translate="no">user.yaml</code>.</p></li>
-<li><p><a href="/docs/ar/scaleout.md">قم بتوسيع نطاق مجموعة Milvus</a> على Kubernetes. يستخدم هذا الإجراء Helm ولا ينطبق على عملية النشر هذه باستخدام Docker.</p></li>
+<li><p><a href="/docs/ar/upgrade_milvus_standalone-docker.md">قم بترقية Milvus Standalone باستخدام Docker Compose</a>. تعرض تلك الصفحة علامة صورة وحدة المعالجة المركزية (CPU). بالنسبة لنشر وحدة معالجة الرسومات (GPU) هذا، احتفظ باللاحقة <code translate="no">-gpu</code> (<code translate="no">milvusdb/milvus:v3.0.8-gpu</code>) واحتفظ بإعدادات <code translate="no">deploy</code> و <code translate="no">user.yaml</code>.</p></li>
+<li><p><a href="/docs/ar/scaleout.md">قم بتوسيع نطاق مجموعة Milvus</a> على Kubernetes. يستخدم هذا الإجراء Helm ولا ينطبق على نشر Docker هذا.</p></li>
 <li><p>نشر مجموعة Milvus الخاصة بك على السحابة:</p>
 <ul>
 <li><a href="/docs/ar/eks.md">Amazon EKS</a></li>

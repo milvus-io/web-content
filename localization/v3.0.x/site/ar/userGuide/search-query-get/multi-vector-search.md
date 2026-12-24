@@ -9,7 +9,7 @@ summary: >-
   الجمع بين عمليات البحث عبر هذه الحقول المتنوعة. يدعم Milvus ذلك من خلال السماح
   بالبحث في حقول متجهة متعددة، وإجراء عدة عمليات بحث تقريبية لأقرب جار (ANN) في
   وقت واحد. يُعد البحث الهجين متعدد المتجهات مفيدًا بشكل خاص إذا كنت ترغب في
-  البحث عن النصوص والصور معًا، أو عن حقول نصية متعددة تصف نفس الكائن، أو عن
+  البحث في كل من النصوص والصور، أو في حقول نصية متعددة تصف نفس الكائن، أو في
   متجهات كثيفة ومتفرقة لتحسين جودة البحث.
 ---
 <h1 id="Multi-Vector-Hybrid-Search" class="common-anchor-header">Multi-Vector Hybrid Search<button data-href="#Multi-Vector-Hybrid-Search" class="anchor-icon" translate="no">
@@ -995,8 +995,32 @@ milvus::InsertResponse response;
     </button></h3><p>Hybrid Search is implemented by creating multiple <code translate="no">AnnSearchRequest</code> in the <code translate="no">hybrid_search()</code> function, where each <code translate="no">AnnSearchRequest</code> represents a basic ANN search request for a specific vector field. Therefore, before conducting a Hybrid Search, it is necessary to create an <code translate="no">AnnSearchRequest</code> for each vector field.</p>
 <p>In addition, by configuring the <code translate="no">expr</code> parameter in an <code translate="no">AnnSearchRequest</code>, you can set the filtering conditions for your hybrid search. Please refer to <a href="/docs/ar/filtered-search.md">Filtered Search</a> and <a href="/docs/ar/boolean.md">Filtering Explained</a>.</p>
 <div class="alert note">
-<p>In Hybrid Search, each <code translate="no">AnnSearchRequest</code> supports only one query data.</p>
+<p>In Hybrid Search, each <code translate="no">AnnSearchRequest</code> can contain one or more queries. All <code translate="no">AnnSearchRequest</code> objects in the same hybrid search must contain the same number of queries. Milvus pairs the queries across requests by position and returns the merged results separately for each position. It does not validate the query order, so list the queries in the same order in every request; a mismatched order pairs different logical queries and mixes their merged results.</p>
 </div>
+<p>The following example builds two <code translate="no">AnnSearchRequest</code> objects, each carrying two queries:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> AnnSearchRequest
+
+query_dense_vectors = [generate_dense_vector(<span class="hljs-number">768</span>), generate_dense_vector(<span class="hljs-number">768</span>)]
+query_texts = [<span class="hljs-string">&quot;noise-cancelling over-ear headphones&quot;</span>, <span class="hljs-string">&quot;portable bluetooth speaker&quot;</span>]
+
+<span class="hljs-comment"># text semantic search (dense): two queries in one request</span>
+search_param_1 = {
+    <span class="hljs-string">&quot;data&quot;</span>: query_dense_vectors,
+    <span class="hljs-string">&quot;anns_field&quot;</span>: <span class="hljs-string">&quot;text_dense&quot;</span>,
+    <span class="hljs-string">&quot;param&quot;</span>: {<span class="hljs-string">&quot;nprobe&quot;</span>: <span class="hljs-number">10</span>},
+    <span class="hljs-string">&quot;limit&quot;</span>: <span class="hljs-number">2</span>
+}
+request_1 = AnnSearchRequest(**search_param_1)
+
+<span class="hljs-comment"># full-text search (sparse): also two queries, matching the first request</span>
+search_param_2 = {
+    <span class="hljs-string">&quot;data&quot;</span>: query_texts,
+    <span class="hljs-string">&quot;anns_field&quot;</span>: <span class="hljs-string">&quot;text_sparse&quot;</span>,
+    <span class="hljs-string">&quot;param&quot;</span>: {},
+    <span class="hljs-string">&quot;limit&quot;</span>: <span class="hljs-number">2</span>
+}
+request_2 = AnnSearchRequest(**search_param_2)
+<button class="copy-code-btn"></button></code></pre>
 <p>To demonstrate the capabilities of various search vector fields, we will construct three <code translate="no">AnnSearchRequest</code> search requests using a sample query. We will also use its pre-computed dense vectors for this process. The search requests will target the following vector fields:</p>
 <ul>
 <li><p><code translate="no">text_dense</code> for semantic text search, allowing for contextual understanding and retrieval based on meaning rather than direct keyword matching.</p></li>

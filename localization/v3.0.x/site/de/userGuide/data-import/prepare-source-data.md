@@ -37,7 +37,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Für die Zielsammlung ist eine Zuordnung der Quelldaten zu ihrem Schema erforderlich. Das folgende Diagramm zeigt, wie zulässige Quelldaten dem Schema einer Zielsammlung zugeordnet werden.</p>
+    </button></h2><p>Für die Zielsammlung müssen die Quelldaten ihrem Schema zugeordnet werden. Das folgende Diagramm zeigt, wie zulässige Quelldaten dem Schema einer Zielsammlung zugeordnet werden.</p>
 <p><span class="img-wrapper">
   
    <img translate="no" src="https://milvus-docs.s3.us-west-2.amazonaws.com/assets/map-data-to-schema.png" alt="Map data to schema" class="doc-image" id="map-data-to-schema" /> 
@@ -237,15 +237,48 @@ schema.verify()
 </table>
 <p>Für StructArray-Werte gelten in allen unterstützten Formaten die folgenden Regeln:</p>
 <ul>
-<li><p>Verwenden Sie innerhalb jedes Struct-Elements Unterfeldnamen und keine Pfade wie „ <code translate="no">chunks[text]</code> “. Flache Spalten oder Schlüssel mit dem Namen „ <code translate="no">chunks[text]</code> “ werden abgelehnt.</p></li>
+<li><p>Verwenden Sie innerhalb jedes Struct-Elements Unterfeldnamen und keine Pfade wie <code translate="no">chunks[text]</code>. Flache Spalten oder Schlüssel mit dem Namen <code translate="no">chunks[text]</code> werden abgelehnt.</p></li>
 <li><p>Ein „Struct“-Element selbst darf nicht null sein, wie z. B. „ <code translate="no">[null, {...}]</code> “. Ein gesamter „StructArray“-Wert darf nur dann null sein, wenn das „StructArray“-Feld nullfähig ist. Vor Milvus 3.0.6 musste jedes „Struct“-Element jedes Unterfeld bereitstellen.</p></li>
 <li><p>Schlüssel oder Parquet-Unterelemente, die keine Unterfelder der Sammlung sind – einschließlich entfernter Unterfelder –, werden ignoriert.</p></li>
 <li><p>Ab Milvus 3.0.6 wird ein fehlender Schlüssel oder ein Wert vom Typ „ <code translate="no">null</code> “ für ein element-nullfähiges Unterfeld als Nullwert für dieses Struct-Element importiert, sodass Dateien, die vor dem Hinzufügen eines Unterfelds geschrieben wurden, ohne dieses importiert werden. Ein „ <code translate="no">null</code> “ an einer anderen Stelle führt zum Fehlschlagen des Imports. Bei einem Array-Unterfeld ist „ <code translate="no">null</code> “ ein inneres Null-Array, und „ <code translate="no">null</code> “ innerhalb des inneren Arrays ist ein innerer Null-Wert, sofern das Unterfeld dies zulässt.</p></li>
-<li><p>Ab Milvus 3.0.6 werden der Binlog-Import (z. B. bei der Wiederherstellung aus einem Backup) und der Import aus einer Snapshot-Quelle für Sammlungen abgelehnt, die Unterfelder mit nullfähigen Elementen oder skalare Array-Unterfelder enthalten.</p></li>
+<li><p>Ab Milvus 3.0.8 akzeptiert der Binlog-Import (eine Wiederherstellung aus einem Backup) Sammlungen, die Unterfelder mit nullbaren Elementen, skalare Array-Unterfelder sowie hinzugefügte oder entfernte Unterfelder enthalten. Siehe <a href="#Backup-restore-sources">„Backup-Wiederherstellungsquellen</a>“.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> unterstützt die oben genannten StructArray-Formate in jedem unterstützten Format, einschließlich Unterfeldern mit nullfähigen Elementen und nullfähigen StructArray-Werten. Verwenden Sie dieselben Zeilenformate in den „ <code translate="no">add_row()</code> “-Aufrufen des Writers.</p>
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> unterstützt die oben genannten StructArray-Formate in jedem unterstützten Format, einschließlich Unterfeldern mit nullbaren Elementen und nullbaren StructArray-Werten. Verwenden Sie dieselben Zeilenformate in den „ <code translate="no">add_row()</code> “-Aufrufen des Writers.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Quellen für die Sicherung und Wiederherstellung<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Der Binlog-Import kopiert Daten aus gespeicherten Segmenten, anstatt Zeilendateien zu lesen, und folgt daher anderen Regeln als die oben genannten Dateiformate. Ab Milvus 3.0.8 akzeptiert der Binlog-Import Sammlungen, die Unterfelder mit nullfähigen Elementen, skalare Array-Unterfelder sowie hinzugefügte oder entfernte Unterfelder enthalten.</p>
+<table>
+<thead>
+<tr><th>Quelle</th><th>Nullfähige Elemente und skalare Array-Unterfelder</th><th>Hinzugefügte oder entfernte Unterfelder</th><th>Löschungen in den Quelldaten</th></tr>
+</thead>
+<tbody>
+<tr><td>Binlog-Wiederherstellung von Storage-V1-Segmenten</td><td>Unterstützt seit 3.0.8. V1-Segmente können diese Unterfelder nicht speichern, aber ein älteres V1-Backup kann in eine Zielsammlung wiederhergestellt werden, die diese Unterfelder enthält.</td><td>Unterstützt seit Version 3.0.8 unter den folgenden Bedingungen</td><td>Mit dem Backup gespeicherte Löschdatensätze werden wiederhergestellt; die jüngsten Löschungen (die noch nicht in die gesicherten Datendateien übernommen wurden) hingegen nicht, sodass einige gelöschte Entitäten wieder erscheinen können</td></tr>
+<tr><td>Binlog-Wiederherstellung von Storage-V2-Segmenten</td><td>Unterstützt seit Version 3.0.8</td><td>Unterstützt seit 3.0.8 unter den folgenden Bedingungen</td><td>Mit dem Backup gespeicherte Löschdatensätze werden wiederhergestellt; die jüngsten Löschungen (die noch nicht in die gesicherten Datendateien übernommen wurden) hingegen nicht, sodass einige gelöschte Entitäten wieder erscheinen können</td></tr>
+</tbody>
+</table>
+<p>Bei der Wiederherstellung einer solchen Sammlung gelten die folgenden Bedingungen:</p>
+<ul>
+<li><p><strong>Erstellen Sie das Ziel mit den Feld-IDs der Quelle neu.</strong> Beide Quellen identifizieren Spalten anhand der physischen Feld-ID, die zusammen mit den Daten gespeichert ist, niemals anhand des Feldnamens. Sicherungswerkzeuge behalten die ursprünglichen Feld-IDs bei, wenn sie die Sammlung neu erstellen; andernfalls führen Sie dieselbe Abfolge von Schemaänderungen auf einem identischen Ausgangsschema durch.</p></li>
+<li><p><strong>Informieren Sie sich vor dem Lesevorgang darüber, was überprüft wird.</strong> Bei der Wiederherstellung aus dem Binlog werden die Schemata nicht mit dem Ziel verglichen: Bei Storage-V1-Sicherungen erfolgt die Überprüfung auf fehlende Spalten im Vorfeld, während bei Storage-V2-Segmenten die Vorabprüfung nur Vektorfelder abdeckt und eine fehlende erforderliche Skalarspalte als Lesefehler auftritt.</p></li>
+<li><p><strong>Rechnen Sie mit Null-Füllungen für hinzugefügte Unterfelder.</strong> Segmente, die vor dem Hinzufügen eines Unterfelds geschrieben wurden, speichern dessen Spalte nicht. Wenn das fehlende Unterfeld elementweise nullfähig ist, baut der Import jedes Struct-Element mit der Elementanzahl eines gespeicherten gleichrangigen Unterfelds neu auf und füllt so viele Nullwerte ein – bei einem verschachtelten Array-Unterfeld so viele innere Null-Arrays. Ein nullfähiges „StructArray“-Feld, dessen Unterfelder in einem Segment alle fehlen, wird als Nullwerte wiederhergestellt.</p></li>
+<li><p><strong>Wissen, wann der Import abgelehnt wird.</strong> Der Import schlägt fehl, wenn eine erforderliche Spalte keine Quelldaten enthält: ein Zielfeld, das nicht nullfähig ist, keinen Standardwert hat und kein dynamisches Feld ist – einschließlich Funktionsausgabefeldern, da Funktionen während einer Wiederherstellung nicht erneut ausgeführt werden; eine Vektorspalte, die weder nullfähig noch elementnullfähig ist; oder ein StructArray-Feld, dessen gespeicherte Daten ein Unterfeld vermissen lassen, das nicht elementnullfähig ist. Ein StructArray-Feld, bei dem keines seiner Unterfelder gespeichert ist, wird abgelehnt, wenn das Feld nicht nullfähig ist.</p></li>
+<li><p><strong>Berücksichtigen Sie Löschungen.</strong> Bei einer Wiederherstellung aus einer Sicherung werden die in der Sicherung enthaltenen Löschdatensätze wiederhergestellt, nicht jedoch die jüngsten Löschungen, die noch nicht in die gesicherten Datendateien übernommen wurden; daher können Zeilen, die an der Quelle gelöscht wurden, nach der Wiederherstellung wieder erscheinen. Um dieses Zeitfenster zu verkürzen, komprimieren Sie die Quelle, bevor Sie die Sicherung erstellen.</p></li>
+</ul>
 <p>Informationen zu den schemaseitigen Beschränkungen finden Sie unter <a href="/docs/de/structarray-limits.md#Import-and-storage-limits">„StructArray-Beschränkungen</a>“.</p>
-<h2 id="Set-up-BulkWriter" class="common-anchor-header">Einrichten von BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
+<h2 id="Set-up-BulkWriter" class="common-anchor-header">BulkWriter einrichten<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -312,7 +345,7 @@ writer = LocalBulkWriter(
 <button class="copy-code-btn"></button></code></pre>
 <p>Konfigurieren Sie beim Erstellen eines <strong>LocalBulkWriter</strong> die folgenden Parameter:</p>
 <ul>
-<li><strong>Python</strong>: Verweisen Sie auf das erstellte Schema unter „ <code translate="no">schema</code> “, legen Sie „ <code translate="no">local_path</code> “ als Ausgabeverzeichnis fest, legen Sie „ <code translate="no">file_type</code> “ als Ausgabedateityp fest und legen Sie optional „ <code translate="no">segment_size</code> “ fest, um große Datensätze zu segmentieren. Weitere Informationen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">„LocalBulkWriter“</a> in der SDK-Referenz.</li>
+<li><strong>Python</strong>: Verweisen Sie auf das erstellte Schema unter <code translate="no">schema</code>, legen Sie <code translate="no">local_path</code> als Ausgabeverzeichnis fest, legen Sie <code translate="no">file_type</code> als Ausgabedateityp fest und legen Sie optional <code translate="no">segment_size</code> fest, um große Datensätze zu segmentieren. Weitere Informationen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">„LocalBulkWriter“</a> in der SDK-Referenz.</li>
 <li><strong>Java</strong>: Verweisen Sie in „ <code translate="no">CollectionSchema()</code> “ auf das erstellte Schema, legen Sie das Ausgabeverzeichnis in „ <code translate="no">withLocalPath()</code> “ fest, legen Sie den Ausgabedateityp in „ <code translate="no">withFileType()</code> “ fest und legen Sie optional „ <code translate="no">withChunkSize()</code> “ fest, um große Datensätze zu segmentieren.</li>
 </ul>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">RemoteBulkWriter einrichten<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
@@ -412,10 +445,10 @@ writer = RemoteBulkWriter(
 <span class="hljs-type">RemoteBulkWriter</span> <span class="hljs-variable">remoteBulkWriter</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">RemoteBulkWriter</span>(remoteBulkWriterParam);
 <button class="copy-code-btn"></button></code></pre>
 <div class="language-python">
-<p>Die Parameter zum Erstellen eines <strong>RemoteBulkWriter</strong> sind fast identisch mit denen für einen <strong>LocalBulkWriter</strong>, mit Ausnahme von ` <code translate="no">connect_param</code>`. Weitere Informationen zu den Parametereinstellungen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/RemoteBulkWriter.md">„RemoteBulkWriter“</a> und <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/S3ConnectParam.md">„ConnectParam“</a> in der SDK-Referenz.</p>
+<p>Die Parameter zum Erstellen eines <strong>RemoteBulkWriter</strong> sind fast identisch mit denen für einen <strong>LocalBulkWriter</strong>, mit Ausnahme von ` <code translate="no">connect_param</code>`. Einzelheiten zu den Parametereinstellungen finden Sie unter <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/RemoteBulkWriter.md">„RemoteBulkWriter“</a> und <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/RemoteBulkWriter/S3ConnectParam.md">„ConnectParam“</a> in der SDK-Referenz.</p>
 </div>
 <div class="language-java">
-<p>Die Parameter zum Erstellen eines <strong>„RemoteBulkWriter“</strong> entsprechen weitgehend denen eines <strong>„LocalBulkWriter“</strong>, mit Ausnahme von „ <code translate="no">StorageConnectParam</code> “. Einzelheiten zu den Parametereinstellungen finden Sie unter „RemoteBulkWriter“ und „StorageConnectParam“ in der SDK-Referenz.</p>
+<p>Die Parameter zum Erstellen eines <strong>„RemoteBulkWriter“</strong> entsprechen weitgehend denen für einen <strong>„LocalBulkWriter“</strong>, mit Ausnahme von „ <code translate="no">StorageConnectParam</code> “. Einzelheiten zu den Parametereinstellungen finden Sie unter „RemoteBulkWriter“ und „StorageConnectParam“ in der SDK-Referenz.</p>
 </div>
 <h2 id="Start-writing" class="common-anchor-header">Schreiben starten<button data-href="#Start-writing" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -679,7 +712,7 @@ remoteBulkWriter.getBatchFiles();
     e.printStackTrace();
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>BulkWriter</strong> generiert eine UUID, erstellt mithilfe der UUID einen Unterordner im angegebenen Ausgabeverzeichnis und legt alle generierten Dateien in diesem Unterordner ab. <a href="https://assets.zilliz.com/bulk_writer.zip">Klicken Sie hier</a>, um die vorbereiteten Beispieldaten herunterzuladen.</p>
+<p><strong>BulkWriter</strong> generiert eine UUID, erstellt mithilfe dieser UUID einen Unterordner im angegebenen Ausgabeverzeichnis und legt alle generierten Dateien in diesem Unterordner ab. <a href="https://assets.zilliz.com/bulk_writer.zip">Klicken Sie hier</a>, um die vorbereiteten Beispieldaten herunterzuladen.</p>
 <p>Mögliche Ordnerstrukturen sind wie folgt:</p>
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder

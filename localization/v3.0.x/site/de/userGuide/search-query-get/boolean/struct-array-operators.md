@@ -249,7 +249,7 @@ element_filter(chunks, $[quality_score] &gt; 0.9) &amp;&amp; category == &quot;i
     </button></h3><p><code translate="no">MATCH_LEAST</code> ergibt „ <code translate="no">true</code> “, wenn die Anzahl der Elemente, die das Prädikat erfüllen, größer oder gleich „ <code translate="no">threshold</code> “ ist.</p>
 <pre><code translate="no" class="language-text">MATCH_LEAST(chunks, $[quality_score] &gt; 0.9, threshold=2)
 <button class="copy-code-btn"></button></code></pre>
-<p>Nur Entität B entspricht den Kriterien: Entität A hat keine qualifizierten Elemente, Entität B hingegen drei.</p>
+<p>Nur Entität B entspricht den Kriterien: Entität A hat keine qualifizierten Elemente, Entität B hat drei.</p>
 <p>Für „ <code translate="no">MATCH_LEAST</code> “ muss „ <code translate="no">threshold</code> “ eine positive ganze Zahl sein.</p>
 <h3 id="MATCHMOST" class="common-anchor-header">MATCH_MOST<button data-href="#MATCHMOST" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -374,7 +374,7 @@ array_length(chunks) &gt;= 3
 # Articles with exactly one chunk.
 array_length(chunks) == 1
 <button class="copy-code-btn"></button></code></pre>
-<p>Die Prädikate zur Anzahl der übergeordneten Felder treffen bei „ <code translate="no">&gt;= 3</code> “ auf beide Entitäten zu, bei „ <code translate="no">== 1</code> “ hingegen auf keine. Sie können Werte auch entlang eines Unterfeldpfads zählen:</p>
+<p>Die Prädikate zur Anzahl der übergeordneten Felder treffen bei „ <code translate="no">&gt;= 3</code> “ auf beide Entitäten zu, bei „ <code translate="no">== 1</code> “ hingegen auf keine. Sie können Werte auch auf einem Unterfeldpfad zählen:</p>
 <pre><code translate="no" class="language-text">ARRAY_LENGTH(chunks[quality_score]) == 3
 <button class="copy-code-btn"></button></code></pre>
 <p>Nur Entität B entspricht den Kriterien, da ihr Unterfeld „ <code translate="no">quality_score</code> “ drei Werte enthält.</p>
@@ -417,7 +417,7 @@ chunks is null
 # Entities that have a chunks value.
 chunks is not null
 <button class="copy-code-btn"></button></code></pre>
-<p>Informationen zur Anwendbarkeit finden Sie unter <a href="/docs/de/structarray-limits.md#Nullable-and-dynamic-schema-limits">„Einschränkungen für nullfähige und dynamische Schemata</a>“. Entität A und Entität B weisen beide nicht-NULL-Werte für „StructArray“ auf.</p>
+<p>Informationen zur Anwendbarkeit finden Sie unter <a href="/docs/de/structarray-limits.md#Nullable-and-dynamic-schema-limits">„Einschränkungen für nullfähige und dynamische Schemata</a>“. Entität A und Entität B weisen beide nicht-NULL-Werte für StructArray auf.</p>
 <h2 id="Supported-predicates" class="common-anchor-header">Unterstützte Prädikate<button data-href="#Supported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -442,10 +442,10 @@ chunks is not null
 <tr><td><code translate="no">BOOL</code></td><td>Skalare Prädikate wie „ <code translate="no">$[has_code] == true</code> “ oder „ <code translate="no">!($[has_code] == true)</code> “. Vermeiden Sie einfache boolesche Ausdrücke wie „ <code translate="no">$[has_code]</code> “.</td></tr>
 <tr><td><code translate="no">INT8</code>, <code translate="no">INT16</code>, <code translate="no">INT32</code>, <code translate="no">INT64</code></td><td>Vergleiche, verkettete Bereichsausdrücke, <code translate="no">in</code>, <code translate="no">not in</code>, arithmetische Ausdrücke mit <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code>, <code translate="no">/</code> oder <code translate="no">%</code>, gefolgt von einem Vergleich, sowie logische Kombinationen.</td></tr>
 <tr><td><code translate="no">FLOAT</code>, <code translate="no">DOUBLE</code></td><td>Vergleich, verketteter Bereich, <code translate="no">in</code>, <code translate="no">not in</code>, arithmetische Ausdrücke mit <code translate="no">+</code>, <code translate="no">-</code>, <code translate="no">*</code> oder <code translate="no">/</code>, gefolgt von einem Vergleich, sowie logische Kombinationen. Der Operator <code translate="no">%</code> wird für Gleitkomma-Unterfelder nicht unterstützt.</td></tr>
-<tr><td><code translate="no">VARCHAR</code></td><td>Zeichenfolgenvergleich, verkettete Bereiche, „ <code translate="no">in</code> “, „ <code translate="no">not in</code> “, „ <code translate="no">like</code> “, „ <code translate="no">=~</code> “, „ <code translate="no">!~</code> “ sowie logische Verknüpfungen.</td></tr>
+<tr><td><code translate="no">VARCHAR</code></td><td>Zeichenfolgenvergleiche, verkettete Bereiche, „ <code translate="no">in</code> “, „ <code translate="no">not in</code> “, „ <code translate="no">like</code> “, „ <code translate="no">=~</code> “, „ <code translate="no">!~</code> “, logische Verknüpfungen und Textabgleichfunktionen („<code translate="no">TEXT_MATCH</code> “, „ <code translate="no">PHRASE_MATCH</code> “, „ <code translate="no">TEXT_MATCH_FUZZY</code> “) in Milvus 3.0.8 und höher, sofern „ <code translate="no">enable_analyzer</code> “ und „ <code translate="no">enable_match</code> “ für das Unterfeld aktiviert sind.</td></tr>
 <tr><td>Skalare „ <code translate="no">ARRAY</code> “-Unterfelder (Milvus 3.0.6 und höher)</td><td><code translate="no">array_contains</code>, <code translate="no">array_contains_any</code>, <code translate="no">array_contains_all</code> und <code translate="no">array_length</code> auf <code translate="no">$[tags]</code> sowie <code translate="no">$[tags] is null</code> und <code translate="no">$[tags] is not null</code>. Vergleichsoperatoren wie <code translate="no">in</code> und <code translate="no">like</code> auf <code translate="no">$[tags]</code> werden abgelehnt.</td></tr>
 <tr><td>Jedes auf null setzbare Unterfeld (Milvus 3.0.6 und höher)</td><td><code translate="no">$[subfield] is null</code> sowie <code translate="no">$[subfield] is not null</code> prüfen, ob der Wert im aktuellen Struct-Element null ist. Bei einem Unterfeld, das keine null-Werte enthalten darf, ist <code translate="no">is null</code> immer falsch.</td></tr>
-<tr><td>Vektor-Unterfelder</td><td>Werden nicht als skalare Prädikate für „ <code translate="no">$[...]</code> “ unterstützt, mit Ausnahme von „ <code translate="no">$[emb] is null</code> “ und „ <code translate="no">$[emb] is not null</code> “ bei einem Vektor-Unterfeld, das Nullwerte zulässt, in Milvus 3.0.6 und höher. Verwenden Sie stattdessen Vektor-Unterfelder über die „EmbeddingList“-Suche oder die Vektorsuche auf Elementebene.</td></tr>
+<tr><td>Vektor-Unterfelder</td><td>Werden nicht als skalare Prädikateingaben für „ <code translate="no">$[...]</code> “ unterstützt, mit Ausnahme von „ <code translate="no">$[emb] is null</code> “ und „ <code translate="no">$[emb] is not null</code> “ bei einem Vektor-Unterfeld, das Nullwerte zulässt, in Milvus 3.0.6 und höher. Verwenden Sie stattdessen Vektor-Unterfelder über die „EmbeddingList“-Suche oder die Vektorsuche auf Elementebene.</td></tr>
 </tbody>
 </table>
 <p>Logische Operatoren wie „ <code translate="no">&amp;&amp;</code> “, „ <code translate="no">||</code> “ und „ <code translate="no">!</code> “ gelten für Prädikatsausdrücke. Schreiben Sie beispielsweise „ <code translate="no">!($[has_code] == true)</code> “ anstelle von „ <code translate="no">!$[has_code]</code> “.</p>
@@ -470,7 +470,7 @@ chunks is not null
 <li><p><code translate="no">element_filter</code> Behält nur Struct-Elemente bei, deren Prädikat wahr ist. Unbekannte Elemente werden nicht abgeglichen.</p></li>
 <li><p><code translate="no">MATCH_*</code> Zählt ein unbekanntes Element als Fehltreffer. <code translate="no">MATCH_ALL</code> ist falsch, wenn ein beliebiges Element unbekannt ist, während ein leeres StructArray weiterhin <code translate="no">MATCH_ALL</code> erfüllt.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> und „ <code translate="no">$[subfield] is not null</code> “ sind immer wahr oder falsch. Sie lesen die Gültigkeit des aktuellen Elements aus, sodass „ <code translate="no">$[lang] is null</code> “ genau die Elemente abgleicht, deren Wert „ <code translate="no">lang</code> “ null ist.</p></li>
-<li><p>Bei einem Array-Unterfeld überspringt „ <code translate="no">array_contains*</code> “ bei „ <code translate="no">$[tags]</code> “ innere Nullwerte und passt niemals auf ein inneres Null-Array, „ <code translate="no">array_length($[tags])</code> “ zählt innere Nullwerte, und „ <code translate="no">$[tags] is null</code> “ ist nur für ein inneres Null-Array wahr.</p></li>
+<li><p>Bei einem Array-Unterfeld überspringt „ <code translate="no">array_contains*</code> “ bei „ <code translate="no">$[tags]</code> “ innere Nullwerte und findet niemals Übereinstimmungen mit einem inneren Null-Array, „ <code translate="no">array_length($[tags])</code> “ zählt innere Nullwerte, und „ <code translate="no">$[tags] is null</code> “ ist nur für ein inneres Null-Array wahr.</p></li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-comment"># Chunks whose language is unknown.</span>
 element_filter(chunks, $[lang] <span class="hljs-keyword">is</span> null)
@@ -497,12 +497,54 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Angenommen, jedes Produkt speichert Teile seiner Beschreibung in einem StructArray-Feld namens „ <code translate="no">chunks</code> “. Jeder Block verfügt über ein Vektor-Unterfeld namens „ <code translate="no">embedding</code> “, das den Wert „NULL“ zulässt, wenn der zugehörige Vektor fehlt. Produkt A hat zwei Blöcke, bei einem fehlt der Vektor. Beide Blöcke für Produkt B verfügen über Vektoren.</p>
+    </button></h3><p>Angenommen, jedes Produkt speichert Teile seiner Beschreibung in einem StructArray-Feld namens „ <code translate="no">chunks</code> “. Jeder Block verfügt über ein Vektor-Unterfeld namens „ <code translate="no">embedding</code> “, das den Wert NULL zulässt, wenn der zugehörige Vektor fehlt. Produkt A hat zwei Blöcke, bei einem fehlt der Vektor. Beide Blöcke für Produkt B verfügen über Vektoren.</p>
 <p>Informationen zur Schemaeinrichtung finden Sie unter <a href="/docs/de/create-structarray-field.md#Allow-null-values-in-Struct-elements--Milvus-306">„Nullwerte in Struct-Elementen zulassen</a>“.</p>
 <p>Um Produkte zu finden, bei denen mindestens einem Teil der Vektor fehlt, übergeben Sie diesen Filter an „ <code translate="no">query()</code> “.</p>
 <pre><code translate="no" class="language-text">MATCH_ANY(chunks, $[embedding] IS NULL)
 <button class="copy-code-btn"></button></code></pre>
 <p><code translate="no">$[embedding]</code> bezieht sich auf den Vektor im aktuellen Chunk. „ <code translate="no">MATCH_ANY</code> “ wählt ein Produkt aus, wenn mindestens einer seiner Chunks einen NULL-Vektor aufweist. Die Abfrage gibt Produkt A zurück.</p>
+<h2 id="Text-matching-on-VARCHAR-subfields" class="common-anchor-header">Textabgleich bei VARCHAR-Unterfeldern<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.8</span><button data-href="#Text-matching-on-VARCHAR-subfields" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p>In Milvus v3.0.8 und höher unterstützt ein skalares „ <code translate="no">VARCHAR</code> “-Unterfeld, das sowohl mit „ <code translate="no">enable_analyzer=True</code> “ als auch mit „ <code translate="no">enable_match=True</code> “ konfiguriert ist, „ <code translate="no">TEXT_MATCH</code> “, „ <code translate="no">PHRASE_MATCH</code> “ und „ <code translate="no">TEXT_MATCH_FUZZY</code> “ innerhalb von „ <code translate="no">element_filter</code> “ sowie alle fünf „ <code translate="no">MATCH_*</code> “-Quantoren („<code translate="no">MATCH_ANY</code> “, „ <code translate="no">MATCH_ALL</code> “, „ <code translate="no">MATCH_LEAST</code> “, „ <code translate="no">MATCH_MOST</code> “ und „ <code translate="no">MATCH_EXACT</code> “).</p>
+<p>Diese Funktionen akzeptieren dieselbe Analysator-Konfiguration und dieselben Parameter – wie beispielsweise „ <code translate="no">minimum_should_match</code> “, „phrase <code translate="no">slop</code> “ und „ <code translate="no">max_edit_distance</code> “, die alle Ganzzahlen sein müssen – wie die Felder der obersten Ebene „ <code translate="no">VARCHAR</code> “:</p>
+<pre><code translate="no" class="language-python"><span class="hljs-comment"># Keyword match with minimum_should_match</span>
+element_filter(chunks, TEXT_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, minimum_should_match=<span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># A review element must be English AND contain the exact phrase</span>
+MATCH_ANY(reviews, $[lang] == <span class="hljs-string">&quot;en&quot;</span> &amp;&amp; PHRASE_MATCH($[body], <span class="hljs-string">&quot;new york&quot;</span>))
+
+<span class="hljs-comment"># Phrase match with slop combined with another subfield predicate</span>
+MATCH_ANY(chunks, $[section] == <span class="hljs-string">&quot;index&quot;</span> &amp;&amp; PHRASE_MATCH($[text], <span class="hljs-string">&quot;vector index&quot;</span>, <span class="hljs-number">2</span>))
+
+<span class="hljs-comment"># Exact count of elements matching a phrase</span>
+MATCH_EXACT(chunks, PHRASE_MATCH($[text], <span class="hljs-string">&quot;hybrid search&quot;</span>, <span class="hljs-number">1</span>), threshold=<span class="hljs-number">1</span>)
+
+<span class="hljs-comment"># Fuzzy text match with max_edit_distance</span>
+MATCH_ANY(chunks, TEXT_MATCH_FUZZY($[text], <span class="hljs-string">&quot;vectro&quot;</span>, max_edit_distance=<span class="hljs-number">1</span>))
+<button class="copy-code-btn"></button></code></pre>
+<p>Beachten Sie die folgenden Verhaltensweisen und Einschränkungen:</p>
+<ul>
+<li><p><strong>Bedingungen für dasselbe Element</strong>: Wenn ein Prädikat vom Typ „ <code translate="no">element_filter</code> “ oder „ <code translate="no">MATCH_*</code> “ mehrere Unterfeldbedingungen mit „ <code translate="no">&amp;&amp;</code> “ kombiniert, müssen alle Bedingungen von demselben „Struct“-Element erfüllt werden. „ <code translate="no">MATCH_ANY(reviews, $[lang] == &quot;en&quot; &amp;&amp; PHRASE_MATCH($[body], &quot;new york&quot;))</code> “ wählt eine Entität nur dann aus, wenn bei einem Bewertungselement „ <code translate="no">lang</code> “ auf „ <code translate="no">&quot;en&quot;</code> “ gesetzt ist und dessen „ <code translate="no">body</code> “ genau die Phrase „ <code translate="no">&quot;new york&quot;</code> “ enthält. Eine englische Bewertung mit einem anderen Text sowie eine separate Bewertung, deren Text die Phrase enthält, entsprechen nicht dem Filter.</p></li>
+<li><p><strong>Indizierung pro Element und Isolierung von Phrasen</strong>: Jedes Struct-Element wird als eigenes Dokument in der Reihenfolge der Element-Offsets indiziert. Phrasenpositionen werden innerhalb einzelner Elemente isoliert, sodass eine Phrase bei keinem Slop-Wert über zwei separate Elemente hinweg übereinstimmen kann. Beispielsweise erfüllen die in zwei separaten Elementen gespeicherten Bewertungstexte „ <code translate="no">&quot;new&quot;</code> “ und „ <code translate="no">&quot;york&quot;</code> “ niemals die Bedingung „ <code translate="no">PHRASE_MATCH($[body], &quot;new york&quot;)</code> “.</p></li>
+<li><p><strong>Semantik von Nullwerten und leeren Arrays</strong>: Ein Nullwert in einem Unterfeld behält seine Elementposition und Gültigkeit bei und folgt den oben genannten Nullregeln auf Elementebene: Das Prädikat ist unbekannt, und der umschließende Quantor zählt das Element als Fehltreffer (siehe <a href="#Null-values-in-element-level-predicates--Milvus-306">„Nullwerte in Prädikaten auf Elementebene“</a>). Ein leeres „StructArray“ liefert null Elemente, und „ <code translate="no">MATCH_ANY</code> “ gibt „ <code translate="no">false</code> “ zurück, während „ <code translate="no">MATCH_ALL</code> “ in diesem Fall „ <code translate="no">true</code> “ zurückgibt.</p></li>
+<li><p><strong>Hinzugefügte Unterfelder</strong>: Die Textübereinstimmung funktioniert auch bei einem skalaren „ <code translate="no">VARCHAR</code> “-Unterfeld, das einer bestehenden Sammlung mit gesetzten Analysator-Flags hinzugefügt wurde. Struct-Elemente, die vor dem Unterfeld liegen, werden als Nullwerte gelesen und stimmen niemals mit einem Textprädikat überein.</p></li>
+<li><p><strong>Analysatoren</strong>: Konfigurieren Sie einen einzelnen Analysator mit „ <code translate="no">analyzer_params</code> “. „ <code translate="no">multi_analyzer_params</code> “ wird bei „StructArray“-Unterfeldern ( <code translate="no">VARCHAR</code> ) nicht unterstützt, ebenso wenig wie die Textmarkierung (<code translate="no">LexicalHighlighter</code>).</p></li>
+<li><p><strong>Gültigkeitsbereich</strong>: Textabgleichsfunktionen werden nur für skalare „ <code translate="no">VARCHAR</code> “-Unterfelder eines StructArray innerhalb von „ <code translate="no">element_filter</code> “ oder „ <code translate="no">MATCH_*</code> “ unterstützt. Sie werden nicht für Felder der obersten Ebene ( <code translate="no">Array&lt;VARCHAR&gt;</code> ), verschachtelte Array-Unterfelder oder „ <code translate="no">$[subfield]</code> “-Ausdrücke außerhalb von „ <code translate="no">element_filter</code> “ / „ <code translate="no">MATCH_*</code> “ unterstützt.</p></li>
+<li><p><strong>Ältere Sammlungen</strong>: „ <code translate="no">VARCHAR</code> “-Unterfelder, die in Milvus-Versionen vor der Unterstützung von „text-match“ für „StructArray“ erstellt wurden und in denen „ <code translate="no">enable_analyzer</code> “ oder „ <code translate="no">enable_match</code> “ gespeichert waren, bleiben nach dem Upgrade inaktiv.</p></li>
+</ul>
 <h2 id="Unsupported-predicates" class="common-anchor-header">Nicht unterstützte Prädikate<button data-href="#Unsupported-predicates" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -518,10 +560,9 @@ MATCH_ANY(chunks, array_contains($[tags], <span class="hljs-string">&quot;tuning
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Prädikate auf Elementebene für „ <code translate="no">$[...]</code> “ unterstützen Folgendes nicht:</p>
+    </button></h2><p><code translate="no">$[...]</code> -Prädikate auf Elementebene unterstützen nicht:</p>
 <ul>
-<li><p>Textabgleichsfunktionen wie „ <code translate="no">text_match(field, &quot;...&quot;)</code> “ oder „ <code translate="no">phrase_match(field, &quot;...&quot;)</code> “.</p></li>
-<li><p>JSON-Pfad-Syntax, „ <code translate="no">exists</code> “ auf JSON-Pfaden oder JSON-Funktionen wie „ <code translate="no">json_contains</code> “, „ <code translate="no">json_contains_all</code> “ oder „ <code translate="no">json_contains_any</code> “.</p></li>
+<li><p>JSON-Pfadsyntax, „ <code translate="no">exists</code> “ auf JSON-Pfaden oder JSON-Funktionen wie „ <code translate="no">json_contains</code> “, „ <code translate="no">json_contains_all</code> “ oder „ <code translate="no">json_contains_any</code> “.</p></li>
 <li><p>Array-Container-Funktionen wie <code translate="no">array_contains</code>, <code translate="no">array_contains_all</code>, <code translate="no">array_contains_any</code> oder <code translate="no">array_length</code> auf <code translate="no">$[subfield]</code> eines skalaren Unterfelds. Verwenden Sie diese Funktionen stattdessen auf einem Unterfeldpfad wie <code translate="no">chunks[section]</code> in einem Prädikat auf Zeilenebene. Ab Milvus 3.0.6 werden sie auf <code translate="no">$[tags]</code> für skalare <code translate="no">ARRAY</code> -Unterfelder unterstützt.</p></li>
 <li><p><code translate="no">$[subfield] is null</code> oder <code translate="no">$[subfield] is not null</code> vor Milvus 3.0.6.</p></li>
 </ul>

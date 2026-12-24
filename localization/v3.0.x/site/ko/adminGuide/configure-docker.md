@@ -22,7 +22,7 @@ title: Docker Compose를 사용하여 Milvus 구성하기
       </svg>
     </button></h1><p>이 항목에서는 Docker Compose를 사용하여 Milvus 구성 요소 및 타사 종속성을 구성하는 방법을 설명합니다.</p>
 <div class="alert note">
-일부 매개변수는 Milvus가 실행 중인 상태에서도 변경할 수 있습니다. 자세한 내용은 <a href="/docs/ko/dynamic_config.md">‘실행 중 Milvus 구성’을</a> 참조하십시오. 다른 매개변수에 변경 사항을 적용하려면 Milvus를 다시 시작하십시오.
+일부 매개변수는 Milvus가 실행 중인 상태에서도 변경할 수 있습니다. 자세한 내용은 <a href="/docs/ko/dynamic_config.md">'실행 중 Milvus 구성'을</a> 참조하십시오. 다른 매개변수에 대한 변경 사항을 적용하려면 Milvus를 다시 시작하십시오.
 </div>
 <h2 id="Download-a-configuration-file" class="common-anchor-header">구성 파일 다운로드<button data-href="#Download-a-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,8 +39,8 @@ title: Docker Compose를 사용하여 Milvus 구성하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><code translate="no">milvus.yaml</code> 를 직접 다운로드하거나 다음 명령어를 사용하여<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml">다운로드하십시오</a>.</p>
-<pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.7/configs/milvus.yaml</span>
+    </button></h2><p><code translate="no">milvus.yaml</code> 를 직접 다운로드하거나 다음 명령어를 사용하여<a href="https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/configs/milvus.yaml">다운로드하십시오</a>.</p>
+<pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://raw.githubusercontent.com/milvus-io/milvus/v3.0.8/configs/milvus.yaml</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Modify-the-configuration-file" class="common-anchor-header">구성 파일 수정<button data-href="#Modify-the-configuration-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -135,7 +135,7 @@ title: Docker Compose를 사용하여 Milvus 구성하기
     </td>
   </tr>
   <tr>
-    <td>데이터 및 메타데이터</td>
+    <td>데이터 및 메타</td>
     <td>
         <ul>
             <li><a href="/docs/ko/configure_rocksmq.md#rocksmqretentionTimeInMinutes"><code translate="no">rocksmq.retentionTimeInMinutes</code></a></li>
@@ -208,10 +208,10 @@ title: Docker Compose를 사용하여 Milvus 구성하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml">독립형</a> 버전의 설치 파일을 다운로드하여 <code translate="no">docker-compose.yml</code> 로 저장하십시오.</p>
+    </button></h2><p>Milvus <a href="https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml">독립 실행형</a>용 설치 파일을 다운로드하여 <code translate="no">docker-compose.yml</code> 로 저장하십시오.</p>
 <p>다음 명령을 실행해도 됩니다.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_"># </span><span class="language-bash">For Milvus standalone</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.7/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">wget https://github.com/milvus-io/milvus/releases/download/v3.0.8/milvus-standalone-docker-compose.yaml -O docker-compose.yml</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Modify-the-installation-file" class="common-anchor-header">설치 파일 수정<button data-href="#Modify-the-installation-file" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -253,7 +253,7 @@ title: Docker Compose를 사용하여 Milvus 구성하기
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>구성 파일과 설치 파일 수정을 완료한 후 Milvus를 시작할 수 있습니다.</p>
+    </button></h2><p>구성 파일과 설치 파일 수정을 완료했다면 Milvus를 시작할 수 있습니다.</p>
 <pre><code translate="no"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> docker compose up -d</span>
 <button class="copy-code-btn"></button></code></pre>
 <h2 id="Whats-next" class="common-anchor-header">다음 단계<button data-href="#Whats-next" class="anchor-icon" translate="no">

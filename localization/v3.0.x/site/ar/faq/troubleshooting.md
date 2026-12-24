@@ -74,7 +74,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>لحل أخطاء أذونات وحدة التخزين:</p>
 <ol>
 <li><p>بالنسبة لعمليات التثبيت المرتبطة في Docker، امنح الملكية أو أذونات الكتابة على دلائل بيانات المضيف قبل بدء تشغيل Milvus:</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
@@ -102,7 +102,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>لحل هذه المشكلة:</p>
 <ul>
 <li>إذا كانت مجموعة etcd الخارجية لا تفرض المصادقة، فقم بتعيين <code translate="no">etcd.auth.enabled: false</code> في <code translate="no">user.yaml</code> أو <code translate="no">milvus.yaml</code>.</li>
-<li>إذا كانت مجموعة etcd الخارجية تفرض المصادقة، فقم بتكوين قيم <code translate="no">etcd.auth.userName</code> و <code translate="no">etcd.auth.password</code> المتطابقة (أو متغيرات البيئة <code translate="no">etcd_auth_userName</code> و <code translate="no">etcd_auth_password</code>).</li>
+<li>إذا كانت مجموعة etcd الخارجية تفرض المصادقة، فقم بتكوين قيم متطابقة لـ <code translate="no">etcd.auth.userName</code> و <code translate="no">etcd.auth.password</code> (أو متغيرات البيئة <code translate="no">etcd_auth_userName</code> و <code translate="no">etcd_auth_password</code>).</li>
 <li>لا يدعم etcd المدمج (<code translate="no">etcd.use.embed: true</code>) المصادقة؛ يقوم Milvus تلقائيًا بتعطيل <code translate="no">etcd.auth.enabled</code> مع تسجيل تحذير في السجل عندما يكون etcd المدمج نشطًا.</li>
 </ul>
 <h2 id="Woodpecker-WAL-and-StreamingNode-issues" class="common-anchor-header">مشكلات Woodpecker WAL وStreamingNode<button data-href="#Woodpecker-WAL-and-StreamingNode-issues" class="anchor-icon" translate="no">
@@ -120,7 +120,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يستخدم Milvus 3.x <a href="/docs/ar/woodpecker.md">Woodpecker</a> كسجل الكتابة المسبقة (WAL) الافتراضي الخاص بالسحابة، و <code translate="no">streamingNode</code> لتقديم عمليات القراءة الإضافية وقراءة النهاية. راجع <a href="/docs/ar/mqtype-overview.md">نظرة عامة على قائمة انتظار الرسائل</a> <a href="/docs/ar/configure_streamingnode.md">والتكوينات المتعلقة بـ streamingNode</a> للحصول على تفاصيل حول البنية والمعلمات.</p>
+    </button></h2><p>يستخدم Milvus 3.x <a href="/docs/ar/woodpecker.md">Woodpecker</a> كسجل الكتابة المسبقة (WAL) الافتراضي الخاص بالسحابة، و <code translate="no">streamingNode</code> لتقديم عمليات القراءة الإضافية وقراءة النهاية. راجع <a href="/docs/ar/mqtype-overview.md">نظرة عامة على قائمة انتظار الرسائل</a> <a href="/docs/ar/configure_streamingnode.md">والتكوينات المتعلقة بـ streamingNode</a> للحصول على تفاصيل البنية والمعلمات.</p>
 <h3 id="Woodpecker-local-storage-rejected-in-cluster-mode" class="common-anchor-header">رفض التخزين المحلي لـ Woodpecker في وضع الكتلة<button data-href="#Woodpecker-local-storage-rejected-in-cluster-mode" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -141,7 +141,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <button class="copy-code-btn"></button></code></pre>
 <p>لإصلاح هذا الخطأ:</p>
 <ul>
-<li>قم بتعيين <code translate="no">woodpecker.storage.type: minio</code> (الافتراضي، المدعوم بتخزين الكائنات S3/MinIO) أو <code translate="no">woodpecker.storage.type: service</code> (وحدات pod مخصصة لتخزين سجلات Woodpecker) لعمليات النشر الموزعة.</li>
+<li>قم بتعيين <code translate="no">woodpecker.storage.type: minio</code> (الافتراضي، المدعوم بتخزين الكائنات S3/MinIO) أو <code translate="no">woodpecker.storage.type: service</code> (حاويات تخزين سجلات Woodpecker المخصصة) لعمليات النشر الموزعة.</li>
 <li>بالنسبة لعمليات النشر المستقلة التي تستخدم <code translate="no">woodpecker.storage.type: local</code> ، اترك <code translate="no">woodpecker.storage.rootPath: default</code> (الذي يُحل إلى <code translate="no">&lt;localStorage.path&gt;/wp</code>) أو قم بإنشاء أي دليل مخصص مسبقًا قبل بدء التشغيل.</li>
 </ul>
 <h3 id="Woodpecker-write-timeouts-and-message-size-limits" class="common-anchor-header">مهلة الكتابة في Woodpecker وحدود حجم الرسائل<button data-href="#Woodpecker-write-timeouts-and-message-size-limits" class="anchor-icon" translate="no">
@@ -180,10 +180,10 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>تشير الأخطاء مثل الرمز <code translate="no">11</code> (<code translate="no">time tick long delay</code>) أو <code translate="no">505</code> (<code translate="no">channel tsafe stalled</code>) إلى أن <code translate="no">streamingNode</code> لا يمكنه الإضافة إلى WAL أو تقدم طوابع وقت القناة:</p>
+    </button></h3><p>تشير الأخطاء مثل الرمز <code translate="no">11</code> (<code translate="no">time tick long delay</code>) أو <code translate="no">505</code> (<code translate="no">channel tsafe stalled</code>) إلى أن <code translate="no">streamingNode</code> لا يمكنه الإضافة إلى WAL أو تقدم طوابع الوقت للقناة:</p>
 <ol>
 <li>تحقق من سجلات حاويات <code translate="no">streamingNode</code> وتأكد من إمكانية الوصول إلى المنفذ <code translate="no">22222</code> (<code translate="no">streamingNode.port</code>) من حاويات Proxy و QueryNode.</li>
-<li>تحقق من أن حدود رسائل gRPC (<code translate="no">streamingNode.grpc.serverMaxRecvSize</code> و <code translate="no">streamingNode.grpc.serverMaxSendSize</code> ، وكلاهما افتراضيًا يبلغ <code translate="no">268435456</code> بايت / 256 MiB) تتوافق مع حمل العمل وإعدادات الوكيل.</li>
+<li>تحقق من أن حدود رسائل gRPC (<code translate="no">streamingNode.grpc.serverMaxRecvSize</code> و <code translate="no">streamingNode.grpc.serverMaxSendSize</code> ، وكلاهما افتراضيًا <code translate="no">268435456</code> بايت / 256 MiB) تتوافق مع حمل العمل وإعدادات الوكيل.</li>
 <li>تحقق من حالة موازن WAL في السجلات وراجع معلمات <code translate="no">streaming.walBalancer.*</code> (انظر <a href="/docs/ar/configure_streaming.md">التكوينات المتعلقة بالبث</a>).</li>
 </ol>
 <h2 id="Memory-OOM-and-mmap-tuning" class="common-anchor-header">ضبط الذاكرة و OOM و mmap<button data-href="#Memory-OOM-and-mmap-tuning" class="anchor-icon" translate="no">
@@ -201,7 +201,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>تحدث حالات الإنهاء بسبب نفاد الذاكرة (<code translate="no">OOMKilled</code> في Kubernetes)، أو رمز الخطأ <code translate="no">3</code> (<code translate="no">memory limit exceeded</code>)، أو رمز الخطأ <code translate="no">605</code> (<code translate="no">segment request resource failed</code>) عندما تتجاوز المجموعات المحملة ذاكرة الوصول العشوائي (RAM) المتاحة في QueryNode أو DataNode.</p>
+    </button></h2><p>تحدث حالات الإنهاء بسبب نفاد الذاكرة (<code translate="no">OOMKilled</code> في Kubernetes)، أو رمز الخطأ <code translate="no">3</code> (<code translate="no">memory limit exceeded</code>)، أو رمز الخطأ <code translate="no">605</code> (<code translate="no">segment request resource failed</code>) عندما تتجاوز المجموعات المحملة ذاكرة الوصول العشوائي (RAM) المتاحة لـ QueryNode أو DataNode.</p>
 <h3 id="Enable-memory-mapping-mmap" class="common-anchor-header">تمكين تعيين الذاكرة (mmap)<button data-href="#Enable-memory-mapping-mmap" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -229,7 +229,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 </ul></li>
 <li>راقب سعة القرص المحلي على عقد الاستعلام عند تمكين mmap: القيمة الافتراضية لـ <code translate="no">queryNode.maxDiskUsagePercentage</code> هي <code translate="no">95</code> ، والقيمة الافتراضية لـ <code translate="no">queryNode.mmap.maxDiskUsagePercentageForMmapAlloc</code> هي <code translate="no">50</code>.</li>
 </ul>
-<h3 id="Quota-and-memory-protection-rejections" class="common-anchor-header">حالات الرفض المتعلقة بالحصة وحماية الذاكرة<button data-href="#Quota-and-memory-protection-rejections" class="anchor-icon" translate="no">
+<h3 id="Quota-and-memory-protection-rejections" class="common-anchor-header">رفض الحصص وحماية الذاكرة<button data-href="#Quota-and-memory-protection-rejections" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -289,7 +289,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <ol>
 <li>تحقق من توافق الإصدارات بين خادم Milvus وعميل SDK الخاص بك.</li>
 <li>تحقق من حالة المجموعة والمكونات باستخدام <a href="/docs/ar/milvus-webui.md">واجهة المستخدم على الويب لـ Milvus</a> أو <a href="/docs/ar/birdwatcher_overview.md">Birdwatcher</a>.</li>
-<li>افحص سجلات المنسق والعامل بحثًا عن أخطاء مثل انقطاع اتصال العقدة (<code translate="no">902</code>)، أو عدم توفر القناة (<code translate="no">503</code>)، أو تجاوز سعة القرص (<code translate="no">7</code>).</li>
+<li>افحص سجلات المنسق والعامل بحثًا عن أخطاء انقطاع اتصال العقدة (<code translate="no">902</code>)، أو عدم توفر القناة (<code translate="no">503</code>)، أو حد سعة القرص (<code translate="no">7</code>).</li>
 </ol>
 <h2 id="API-issues" class="common-anchor-header">مشكلات واجهة برمجة التطبيقات (API)<button data-href="#API-issues" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -310,7 +310,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>في <code translate="no">pymilvus</code> ، يعرض <code translate="no">MilvusException</code> ثلاثة حقول مباشرةً من الخادم <code translate="no">Status</code>:</p>
 <ul>
 <li><code translate="no">e.code</code>: رمز خطأ Milvus رقمي (انظر <a href="#common-error-codes">رموز الأخطاء الشائعة</a>).</li>
-<li><code translate="no">e.is_input_error</code>: <code translate="no">True</code> عندما يصنف الخادم الفشل على أنه إدخال غير صالح من المتصل (قم بإصلاح الطلب بدلاً من إعادة المحاولة).</li>
+<li><code translate="no">e.is_input_error</code>: <code translate="no">True</code> عندما يصنف الخادم الفشل على أنه إدخال غير صالح من المتصل (قم بتصحيح الطلب بدلاً من إعادة المحاولة).</li>
 <li><code translate="no">e.retriable</code>: <code translate="no">True</code> حيث قد تنجح إعادة محاولة نفس الطلب مع التراجع.</li>
 </ul>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusException
@@ -366,7 +366,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>عندما يتعطل بود etcd مع ظهور الخطأ <code translate="no">Error: bad member ID arg (strconv.ParseUint: parsing &quot;&quot;: invalid syntax), expecting ID in Hex</code> ، قم بتسجيل الدخول إلى البود وحذف الملف <code translate="no">/bitnami/etcd/data/member_id</code>.</p>
+    </button></h3><p>عندما يتعطل بود etcd مع ظهور الخطأ « <code translate="no">Error: bad member ID arg (strconv.ParseUint: parsing &quot;&quot;: invalid syntax), expecting ID in Hex</code> »، قم بتسجيل الدخول إلى البود وحذف الملف <code translate="no">/bitnami/etcd/data/member_id</code>.</p>
 <h3 id="3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="common-anchor-header">3. استمرار تعطل عدة وحدات pod بينما لا يزال <code translate="no">etcd-0</code> قيد التشغيل<button data-href="#3-Multiple-pods-keep-crashing-while-etcd-0-is-still-running" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -409,7 +409,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=3
 kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <span class="hljs-comment"># Restore the backed-up key bucket data before scaling back up</span>
 <button class="copy-code-btn"></button></code></pre>
-<h2 id="MinIO-and-object-storage-connectivity" class="common-anchor-header">اتصال MinIO وتخزين الكائنات<button data-href="#MinIO-and-object-storage-connectivity" class="anchor-icon" translate="no">
+<h2 id="MinIO-and-object-storage-connectivity" class="common-anchor-header">MinIO واتصال تخزين الكائنات<button data-href="#MinIO-and-object-storage-connectivity" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -428,7 +428,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <ul>
 <li><strong><code translate="no">minio.address</code> و <code translate="no">minio.port</code>:</strong> <code translate="no">minio.address</code> يُعيَّن افتراضيًّا على <code translate="no">localhost:9000</code> (يتم تجاوزه بواسطة متغير البيئة <code translate="no">MINIO_ADDRESS</code> ). تحقق من تحليل DNS وإمكانية الوصول إلى المنفذ من كل بود من DataNode وQueryNode وStreamingNode.</li>
 <li><strong>بيانات الاعتماد وIAM:</strong> تحقق من <code translate="no">minio.accessKeyID</code> / <code translate="no">minio.secretAccessKey</code> (أو <code translate="no">MINIO_ACCESS_KEY_ID</code> / <code translate="no">MINIO_SECRET_ACCESS_KEY</code>)، أو قم بتعيين <code translate="no">minio.useIAM: true</code> باستخدام <code translate="no">minio.cloudProvider</code> المطابق (<code translate="no">aws</code> ، <code translate="no">gcp</code> ، أو <code translate="no">aliyun</code>).</li>
-<li><strong>TLS والمخزن:</strong> تأكد من أن <code translate="no">minio.useSSL</code> (الافتراضي <code translate="no">false</code>) و <code translate="no">minio.ssl.tlsCACert</code> يتطابقان مع نقطة نهاية مخزن الكائنات لديك، وتحقق من وجود <code translate="no">minio.bucketName</code> (الافتراضي <code translate="no">a-bucket</code>) ومن إمكانية الكتابة إليه باستخدام بيانات الاعتماد المُعدة.</li>
+<li><strong>TLS والمخزن:</strong> تأكد من أن <code translate="no">minio.useSSL</code> (الافتراضي <code translate="no">false</code>) و <code translate="no">minio.ssl.tlsCACert</code> يتطابقان مع نقطة نهاية مخزن الكائنات الخاصة بك، وتحقق من وجود <code translate="no">minio.bucketName</code> (الافتراضي <code translate="no">a-bucket</code>) وإمكانية الكتابة إليه بواسطة بيانات الاعتماد المُعدة.</li>
 <li><strong>فترات الانتظار:</strong> إذا انتهت فترة الانتظار لعمليات تحميل المقاطع الكبيرة أو استدعاءات <code translate="no">ListObjects</code> في ظل زمن انتقال مرتفع، فافحص <code translate="no">minio.requestTimeoutMs</code> (الافتراضي <code translate="no">10000</code> ms).</li>
 </ul>
 <h2 id="Common-error-codes" class="common-anchor-header">رموز الأخطاء الشائعة<button data-href="#Common-error-codes" class="anchor-icon" translate="no">
@@ -446,7 +446,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>يسرد الجدول أدناه رموز أخطاء خادم Milvus 3.0 الشائعة التي تم التحقق منها من <code translate="no">pkg/util/merr/errors.go</code>. استخدم <code translate="no">retriable</code> و <code translate="no">is_input_error</code> لتحديد ما إذا كنت ستعيد المحاولة مع التراجع (backoff) أو إصلاح الطلب/التكوين:</p>
+    </button></h2><p>يسرد الجدول أدناه رموز أخطاء خادم Milvus 3.0 الشائعة التي تم التحقق منها من <code translate="no">pkg/util/merr/errors.go</code>. استخدم <code translate="no">retriable</code> و <code translate="no">is_input_error</code> لتحديد ما إذا كان يجب إعادة المحاولة مع التراجع (backoff) أو إصلاح الطلب/التكوين:</p>
 <table>
 <thead>
 <tr><th style="text-align:right">الرمز</th><th>اسم الخطأ</th><th style="text-align:center">قابل لإعادة المحاولة</th><th>السبب والإجراء الموصى به</th></tr>
@@ -466,7 +466,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">101</code></td><td><code translate="no">ErrCollectionNotLoaded</code></td><td style="text-align:center">لا</td><td>لم يتم تحميل المجموعة في الذاكرة؛ استدعِ <code translate="no">load_collection()</code> قبل البحث أو الاستعلام.</td></tr>
 <tr><td style="text-align:right"><code translate="no">102</code></td><td><code translate="no">ErrCollectionNumLimitExceeded</code></td><td style="text-align:center">لا</td><td>تم تجاوز الحد الأقصى لعدد المجموعات؛ قم بحذف المجموعات غير المستخدمة أو تعديل الحدود.</td></tr>
 <tr><td style="text-align:right"><code translate="no">103</code></td><td><code translate="no">ErrCollectionNotFullyLoaded</code></td><td style="text-align:center">نعم</td><td>لا يزال تحميل المجموعة جاريًا أو متدهورًا جزئيًا؛ انتظر حتى يكتمل التحميل ثم أعد المحاولة.</td></tr>
-<tr><td style="text-align:right"><code translate="no">105</code></td><td><code translate="no">ErrCollectionIllegalSchema</code></td><td style="text-align:center">لا</td><td>تعريف مخطط غير صالح (على سبيل المثال، تجاوز <code translate="no">proxy.maxFieldNum</code> الافتراضي <code translate="no">256</code> أو <code translate="no">proxy.maxVectorFieldNum</code> الافتراضي <code translate="no">10</code>).</td></tr>
+<tr><td style="text-align:right"><code translate="no">105</code></td><td><code translate="no">ErrCollectionIllegalSchema</code></td><td style="text-align:center">لا</td><td>تعريف مخطط غير صالح (على سبيل المثال، تجاوز <code translate="no">proxy.maxFieldNum</code> default <code translate="no">256</code> أو <code translate="no">proxy.maxVectorFieldNum</code> default <code translate="no">10</code>).</td></tr>
 <tr><td style="text-align:right"><code translate="no">109</code></td><td><code translate="no">ErrCollectionSchemaMismatch</code></td><td style="text-align:center">لا</td><td>لا تتطابق بيانات الإدخال مع مخطط المجموعة؛ قم بمواءمة أسماء الحقول وأنواعها وأبعادها.</td></tr>
 <tr><td style="text-align:right"><code translate="no">200</code></td><td><code translate="no">ErrPartitionNotFound</code></td><td style="text-align:center">لا</td><td>القسم غير موجود في المجموعة؛ تحقق من اسم القسم.</td></tr>
 <tr><td style="text-align:right"><code translate="no">300</code></td><td><code translate="no">ErrResourceGroupNotFound</code></td><td style="text-align:center">لا</td><td>مجموعة الموارد المحددة غير موجودة؛ قم بإنشائها أو تحقق من الاسم.</td></tr>
@@ -476,22 +476,22 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">605</code></td><td><code translate="no">ErrSegmentRequestResourceFailed</code></td><td style="text-align:center">لا</td><td>كان QueryNode يفتقر إلى موارد الذاكرة أو القرص أو وحدة معالجة الرسومات (GPU) لتحميل مقطع؛ قم بتمكين mmap أو أضف سعة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">700</code></td><td><code translate="no">ErrIndexNotFound</code></td><td style="text-align:center">لا</td><td>الفهرس المطلوب غير موجود؛ قم بإنشاء الفهرس قبل تحميله أو وصفه.</td></tr>
 <tr><td style="text-align:right"><code translate="no">800</code></td><td><code translate="no">ErrDatabaseNotFound</code></td><td style="text-align:center">لا</td><td>قاعدة البيانات المستهدفة غير موجودة؛ تحقق من <code translate="no">db_name</code>.</td></tr>
-<tr><td style="text-align:right"><code translate="no">902</code></td><td><code translate="no">ErrNodeOffline</code></td><td style="text-align:center">لا</td><td>عُقدة العامل أصبحت غير متصلة بالإنترنت؛ تحقق من عمليات إعادة تشغيل البودات، وأحداث OOM، وصحة جلسة etcd.</td></tr>
+<tr><td style="text-align:right"><code translate="no">902</code></td><td><code translate="no">ErrNodeOffline</code></td><td style="text-align:center">لا</td><td>انقطعت اتصال عقدة العامل؛ تحقق من عمليات إعادة تشغيل البودات وأحداث OOM وصحة جلسة etcd.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1001</code></td><td><code translate="no">ErrIoFailed</code></td><td style="text-align:center">لا</td><td>فشل إدخال/إخراج تخزين الكائنات؛ تحقق من اتصال MinIO/S3 وتكوين <code translate="no">minio.*</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1005</code></td><td><code translate="no">ErrIoPermissionDenied</code></td><td style="text-align:center">لا</td><td>تم رفض الوصول إلى تخزين الكائنات؛ تحقق من سياسة الباكيت، ودور IAM، أو بيانات الاعتماد.</td></tr>
-<tr><td style="text-align:right"><code translate="no">1006</code></td><td><code translate="no">ErrIoBucketNotFound</code></td><td style="text-align:center">لا</td><td><code translate="no">minio.bucketName</code> المُهيأ غير موجود؛ قم بإنشاء bucket أو أصلح <code translate="no">minio.bucketName</code>.</td></tr>
+<tr><td style="text-align:right"><code translate="no">1006</code></td><td><code translate="no">ErrIoBucketNotFound</code></td><td style="text-align:center">لا</td><td><code translate="no">minio.bucketName</code> المُهيأ غير موجود؛ قم بإنشاء الباكيت أو أصلح <code translate="no">minio.bucketName</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1007</code></td><td><code translate="no">ErrIoInvalidCredentials</code></td><td style="text-align:center">لا</td><td>رفض تخزين الكائنات بيانات الاعتماد؛ تحقق من <code translate="no">minio.accessKeyID</code> و <code translate="no">minio.secretAccessKey</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1012</code></td><td><code translate="no">ErrIoEntityTooLarge</code></td><td style="text-align:center">لا</td><td>تتجاوز الحمولة الفردية حدود التخزين/الطلب؛ قم بتقليل حجم الدفعة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1100</code></td><td><code translate="no">ErrParameterInvalid</code></td><td style="text-align:center">لا</td><td>معلمة طلب واحدة أو أكثر غير صالحة؛ تحقق من رسالة الخطأ لمعرفة الحقل الذي يسبب المشكلة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1101</code></td><td><code translate="no">ErrParameterMissing</code></td><td style="text-align:center">لا</td><td>معلمة طلب مطلوبة مفقودة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1102</code></td><td><code translate="no">ErrParameterTooLarge</code></td><td style="text-align:center">لا</td><td>يتجاوز الطلب أو الدفعة حد الحجم (مثل <code translate="no">quotaAndLimits.limits.maxInsertSize</code> ، القيمة الافتراضية <code translate="no">-1</code> لعدم وجود حد، أو <code translate="no">proxy.grpc.serverMaxRecvSize</code> ، القيمة الافتراضية 128 MiB)؛ قم بتقسيم الطلب إلى دفعات أصغر.</td></tr>
-<tr><td style="text-align:right"><code translate="no">1400</code></td><td><code translate="no">ErrPrivilegeNotAuthenticated</code></td><td style="text-align:center">لا</td><td>لم تتم مصادقة العميل؛ أدخل بيانات اعتماد صالحة لـ <code translate="no">token</code>.</td></tr>
+<tr><td style="text-align:right"><code translate="no">1400</code></td><td><code translate="no">ErrPrivilegeNotAuthenticated</code></td><td style="text-align:center">لا</td><td>لم تتم مصادقة العميل؛ يرجى تقديم بيانات اعتماد صالحة لـ <code translate="no">token</code>.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1401</code></td><td><code translate="no">ErrPrivilegeNotPermitted</code></td><td style="text-align:center">لا</td><td>يفتقر المستخدم المصادق عليه إلى امتياز RBAC المطلوب لهذه العملية.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1700</code></td><td><code translate="no">ErrFieldNotFound</code></td><td style="text-align:center">لا</td><td>الحقل المشار إليه غير موجود في مخطط المجموعة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1800</code></td><td><code translate="no">ErrNeedAuthenticate</code></td><td style="text-align:center">لا</td><td>يفتقد طلب واجهة برمجة التطبيقات RESTful إلى بيانات اعتماد مصادقة صالحة.</td></tr>
 <tr><td style="text-align:right"><code translate="no">2100</code></td><td><code translate="no">ErrImportFailed</code></td><td style="text-align:center">لا</td><td>فشل الاستيراد المجمع بسبب ملفات إدخال غير صحيحة أو عدم تطابق المخطط؛ راجع تفاصيل مهمة الاستيراد.</td></tr>
 <tr><td style="text-align:right"><code translate="no">2101</code></td><td><code translate="no">ErrImportSysFailed</code></td><td style="text-align:center">لا</td><td>فشل في تنسيق الاستيراد المجمّع من جانب الخادم أو فشل في التخزين؛ تحقق من سجلات DataCoord/DataNode وحالة تخزين الكائنات.</td></tr>
-<tr><td style="text-align:right"><code translate="no">2400</code></td><td><code translate="no">ErrFunctionFailed</code></td><td style="text-align:center">لا</td><td>فشل مشغل الوظائف المدمج أو الخارجي (BM25، أو التضمين، أو إعادة الترتيب، أو المحلل، أو PyUDF)؛ تحقق من بيانات اعتماد مزود الوظائف والسجلات.</td></tr>
+<tr><td style="text-align:right"><code translate="no">2400</code></td><td><code translate="no">ErrFunctionFailed</code></td><td style="text-align:center">لا</td><td>فشل مشغل الوظائف المدمج أو الخارجي (BM25، أو التضمين، أو إعادة الترتيب، أو المحلل، أو PyUDF)؛ تحقق من بيانات اعتماد مزود الوظائف وسجلاته.</td></tr>
 <tr><td style="text-align:right"><code translate="no">10000</code></td><td><code translate="no">CanceledCode</code></td><td style="text-align:center">لا</td><td>تم إلغاء سياق الطلب من قبل العميل أو الوكيل الأعلى.</td></tr>
 <tr><td style="text-align:right"><code translate="no">10001</code></td><td><code translate="no">TimeoutCode</code></td><td style="text-align:center">لا</td><td>تجاوز الطلب المهلة المحددة (<code translate="no">context.DeadlineExceeded</code>)؛ قم بزيادة مهلة انتظار العميل أو تحقق من زمن انتقال الخادم قبل إعادة المحاولة.</td></tr>
 </tbody>

@@ -304,7 +304,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
    </tr>
    <tr>
      <td><p><code translate="no">dict</code></p></td>
-     <td><p>분석기가 어휘 소스로 로드할 사전 목록입니다. 내장 옵션:</p><ul><li><p><code translate="no">"_default_"</code>: 엔진의 내장 간체 중국어 사전을 불러옵니다. 자세한 내용은 <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt를</a> 참조하십시오.</p></li><li><p><code translate="no">"_extend_default_"</code>: <code translate="no">"_default_"</code> 에 포함된 모든 항목과 추가된 전통 중국어 보충 사전을 함께 불러옵니다. 자세한 내용은 <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">dict.txt.big을</a> 참조하십시오.</p><p>내장 사전을 원하는 수의 사용자 정의 사전과 혼합하여 사용할 수도 있습니다. 예: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
+     <td><p>분석기가 어휘 소스로 로드할 사전 목록입니다. 내장 옵션:</p><ul><li><p><code translate="no">"_default_"</code>: 엔진의 내장 간체 중국어 사전을 불러옵니다. 자세한 내용은 <a href="https://github.com/messense/jieba-rs/blob/v0.6.8/src/data/dict.txt">dict.txt를</a> 참조하십시오.</p></li><li><p><code translate="no">"_extend_default_"</code>: <code translate="no">"_default_"</code> 의 모든 항목과 추가된 전통 중국어 보충 사전을 함께 불러옵니다. 자세한 내용은 <a href="https://github.com/milvus-io/milvus/blob/v2.5.11/internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/data/jieba/dict.txt.big">dict.txt.big을</a> 참조하십시오.</p><p>내장 사전을 사용자 정의 사전과 원하는 수만큼 혼합하여 사용할 수도 있습니다. 예: <code translate="no">["_default_", "结巴分词器"]</code>.</p></li></ul></td>
      <td><p><code translate="no">["_default_"]</code></p></td>
    </tr>
    <tr>
@@ -317,13 +317,19 @@ analyzerParams=<span class="hljs-string">&#x27;{
      <td><p>사전에 없는 단어의 확률적 분할을 위해 숨겨진 마르코프 모델(HMM)을 활성화할지 여부를 나타내는 부울 플래그입니다.</p></td>
      <td><p><code translate="no">true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code translate="no">position_mode</code></p></td>
+     <td><p>Milvus 3.0.8부터 사용할 수 있습니다. 토큰 위치가 계산되는 방식이며, 이는 구문 및 근접 매칭에 영향을 미칩니다. 가능한 값:</p><ul><li><p><code translate="no">"char"</code>: 위치 수는 유니코드 문자를 기준으로 계산되며, 각 토큰은 포함된 문자 수만큼의 위치를 차지합니다.</p></li><li><p><code translate="no">"token"</code>: 위치는 출력된 토큰을 기준으로 계산하며, 각 토큰은 하나의 위치를 차지합니다. 이 옵션을 사용하려면 ` <code translate="no">mode</code> `가 ` <code translate="no">"exact"</code>`로 설정되어 있어야 합니다. : 검색 모드는 중복되는 토큰을 출력하며 토큰 기반 위치를 표현할 수 없으므로, ` <code translate="no">"token"</code> `와 ` <code translate="no">"search"</code> `를 함께 사용하면 스키마 유효성 검사에서 오류가 발생합니다.</p></li></ul></td>
+     <td><p><code translate="no">"char"</code></p></td>
+   </tr>
 </table>
-<p><code translate="no">dict</code> 를 통해 사용자 정의 어휘를 인라인으로 포함하는 대신 외부 파일에서 대용량 사용자 정의 어휘를 불러오려면, 아래의 <a href="/docs/ko/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">‘사전 파일을 사용한 사용자 정의 구성’을</a> 참조하십시오.</p>
-<p><code translate="no">analyzer_params</code> 를 정의한 후에는 컬렉션 스키마를 정의할 때 ‘ <code translate="no">VARCHAR</code> ’ 필드에 이를 적용할 수 있습니다. 이를 통해 Milvus는 지정된 분석기를 사용하여 해당 필드의 텍스트를 처리함으로써 효율적인 토큰화 및 필터링을 수행할 수 있습니다. 자세한 내용은 <a href="/docs/ko/analyzer-overview.md#Example-use">‘사용 예’를</a> 참조하십시오.</p>
+<p><code translate="no">&quot;char&quot;</code> 모드(기본값)에서는 각 토큰의 위치가 입력 데이터 내의 문자 오프셋이며, <code translate="no">&quot;token&quot;</code> 모드에서는 위치가 연속적인 토큰 인덱스입니다. 분석기 설정은 필드 생성 시 고정되므로, 데이터를 수집하기 전에 모드를 선택해야 합니다.</p>
+<p><code translate="no">dict</code> 를 통해 직접 포함하는 대신 외부 파일에서 대용량 사용자 정의 어휘를 불러오려면, 아래의 <a href="/docs/ko/jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file">‘사전 파일을 사용한 사용자 정의 구성’을</a> 참조하십시오.</p>
+<p><code translate="no">analyzer_params</code> 를 정의한 후에는 컬렉션 스키마를 정의할 때 이를 <code translate="no">VARCHAR</code> 필드에 적용할 수 있습니다. 이를 통해 Milvus는 지정된 분석기를 사용하여 해당 필드의 텍스트를 처리함으로써 효율적인 토큰화 및 필터링을 수행할 수 있습니다. 자세한 내용은 <a href="/docs/ko/analyzer-overview.md#Example-use">‘사용 예’를</a> 참조하십시오.</p>
 <!-- This section is published to both Cloud manuals, so the heading stays product-neutral. -->
 ### 사전 파일을 사용한 사용자 정의 구성
-<p>대규모 사용자 정의 어휘(도메인 용어집, 제품 용어, 고유명사 목록 등)의 경우, 단어를 파일에 저장하고 해당 파일을 원격 파일 리소스로 등록한 다음, <code translate="no">extra_dict_file</code> 매개변수를 통해 토큰화기에서 이를 참조하십시오. 분석기는 내장 사전 위에 이러한 단어를 어휘에 로드합니다.</p>
-<p>파일은 한 줄에 하나의 용어가 포함된 일반 UTF‑8 텍스트 형식이어야 합니다. 예:</p>
+<p>대규모 사용자 정의 어휘(도메인 용어집, 제품 용어집 또는 고유명사 목록 등)의 경우, 단어를 파일에 저장하고 해당 파일을 원격 파일 리소스로 등록한 다음, <code translate="no">extra_dict_file</code> 매개변수를 통해 토큰화기에서 이를 참조하십시오. 분석기는 내장 사전 위에 이러한 단어를 어휘에 추가로 로드합니다.</p>
+<p>파일은 한 줄에 하나의 용어가 포함된 일반 UTF‑8 텍스트 형식이어야 합니다. 예를 들면 다음과 같습니다.</p>
 <pre><code translate="no" class="language-plaintext">结巴分词器
 向量数据库
 <button class="copy-code-btn"></button></code></pre>
@@ -348,7 +354,7 @@ client = MilvusClient(
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;zh_terms&quot;</span>,
-    path=<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-keyword">import</span> io.milvus.v2.client.ConnectConfig;
@@ -363,7 +369,7 @@ client.add_file_resource(
 
 client.addFileResource(AddFileResourceReq.builder()
         .name(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-        .path(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+        .path(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
         .build());
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
@@ -384,7 +390,7 @@ client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
     <span class="hljs-comment">// handle error</span>
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span class="hljs-string">&quot;zh_terms&quot;</span>, <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>))
 <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     fmt.Println(err.Error())
     <span class="hljs-comment">// handle error</span>
@@ -397,7 +403,7 @@ err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption(<span cl
 
 client.<span class="hljs-title function_ invoke__">add_file_resource</span>(AddFileResourceRequest::<span class="hljs-title function_ invoke__">builder</span>()
     .<span class="hljs-title function_ invoke__">name</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>)
-    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>)
+    .<span class="hljs-title function_ invoke__">path</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>)
     .<span class="hljs-title function_ invoke__">build</span>()?).<span class="hljs-keyword">await</span>?;
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;milvus/MilvusClientV2.h&quot;</span></span>
@@ -413,7 +419,7 @@ milvus::ConnectParam connect_param{<span class="hljs-string">&quot;http://localh
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.<span class="hljs-built_in">WithName</span>(<span class="hljs-string">&quot;zh_terms&quot;</span>);
-add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>);
+add_file_request.<span class="hljs-built_in">WithPath</span>(<span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>);
 status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_request);
 <span class="hljs-keyword">if</span> (!status.<span class="hljs-built_in">IsOk</span>()) {
     std::cout &lt;&lt; status.<span class="hljs-built_in">Message</span>() &lt;&lt; std::endl;
@@ -428,7 +434,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 
 <span class="hljs-keyword">await</span> client.<span class="hljs-title function_">addFileResource</span>({
   <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;zh_terms&quot;</span>,
-  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span>,
+  <span class="hljs-attr">path</span>: <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span>,
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-csharp"><span class="hljs-keyword">using</span> Milvus.Client.V2;
@@ -445,7 +451,7 @@ status = client-&gt;<span class="hljs-built_in">AddFileResource</span>(add_file_
 <span class="hljs-keyword">await</span> client.AddFileResourceAsync(<span class="hljs-keyword">new</span> AddFileResourceReq
 {
     Name = <span class="hljs-string">&quot;zh_terms&quot;</span>,
-    Path = <span class="hljs-string">&quot;file/zh_terms.txt&quot;</span> <span class="hljs-comment">// full S3 object key, including the rootPath prefix</span>
+    Path = <span class="hljs-string">&quot;file/file_resource/zh_terms.txt&quot;</span> <span class="hljs-comment">// complete object key: rootPath prefix + default file_resource directory</span>
 });
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
@@ -455,10 +461,11 @@ curl --request POST \
   --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   --data-raw <span class="hljs-string">&#x27;{
     &quot;name&quot;: &quot;zh_terms&quot;,
-    &quot;path&quot;: &quot;file/zh_terms.txt&quot;
+    &quot;path&quot;: &quot;file/file_resource/zh_terms.txt&quot;
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">extra_dict_file</code> 를 통해 토큰화기에서 등록된 리소스를 참조합니다:</p>
+<p>등록 경로는 구성된 <code translate="no">rootPath</code> 의 기본 <code translate="no">file_resource</code> 하위 디렉터리 아래에 있는 완전한 객체 키여야 하며, 파일 크기는 64 MiB 등록 제한(<code translate="no">common.fileResource.maxFileSize</code>)을 초과해서는 안 됩니다. 전체 접두사 규칙, 크기 제한 및 대체 <code translate="no">&quot;type&quot;: &quot;local&quot;</code> 형식에 대해서는 <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’를</a> 참조하십시오.</p>
+<p><code translate="no">extra_dict_file</code> 를 통해 토큰화기에서 등록된 리소스를 참조하십시오:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -660,10 +667,10 @@ status = client-&gt;<span class="hljs-built_in">RunAnalyzer</span>(request, resp
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>등록된 리소스의 오브젝트 스토어 경로 중 파일 이름 부분(예: 리소스가 <code translate="no">path="file/zh_terms.txt"</code> 에 등록된 경우 <code translate="no">"zh_terms.txt"</code> ).</p></td>
+     <td><p>등록된 리소스의 오브젝트 스토어 경로 중 파일 이름 부분입니다(예를 들어, 리소스가 <code translate="no">path="file/file_resource/zh_terms.txt"</code> 에 등록된 경우 <code translate="no">"zh_terms.txt"</code> ).</p></td>
    </tr>
 </table>
-<p><code translate="no">extra_dict_file</code> 를 통해 추가된 단어는 내장 사전에 병합되므로, jieba의 분절 알고리즘은 이를 기존 항목과 함께 인식합니다. 특정 용어가 독립된 토큰으로 나타나는지는 jieba의 확률 가중 DAG 선택에 따라 달라집니다. <code translate="no">向量数据库</code> 와 같은 긴 사용자 정의 용어도, <code translate="no">向量</code> 와 <code translate="no">数据库</code> 와 같은 더 짧은 항목이 내장 사전에서 더 높은 빈도를 보인다면 여전히 이 두 단어로 분할될 수 있습니다.</p>
+<p><code translate="no">extra_dict_file</code> 를 통해 추가된 단어는 내장 사전에 병합되므로, jieba의 분절 알고리즘은 이를 기존 항목과 함께 인식합니다. 특정 용어가 독립된 토큰으로 나타나는지는 jieba의 확률 가중 DAG 선택에 따라 달라집니다. <code translate="no">向量数据库</code> 와 같은 긴 사용자 정의 용어도, <code translate="no">向量</code> 및 <code translate="no">数据库</code> 와 같은 더 짧은 항목이 내장 사전에서 더 높은 빈도를 보인다면 여전히 이 두 단어로 분할될 수 있습니다.</p>
 <h2 id="Examples" class="common-anchor-header">예시<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1001,6 +1008,6 @@ RunAnalyzerResp result = <span class="hljs-keyword">await</span> client.RunAnaly
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>샘플 텍스트에 대해 분석기는 다음과 같은 토큰을 순서대로 생성합니다. SDK 응답 객체와 출력 형식은 언어에 따라 다르며, REST 응답에는 <code translate="no">data.results[].tokens[].token</code> 에서 이러한 토큰이 포함되어 있습니다.</p>
+    </button></h3><p>예제 텍스트에 대해 분석기는 다음 토큰들을 순서대로 생성합니다. SDK 응답 객체와 출력 형식은 언어에 따라 다르며, REST 응답에는 <code translate="no">data.results[].tokens[].token</code> 에서 이러한 토큰들이 포함되어 있습니다.</p>
 <pre><code translate="no" class="language-plaintext">[&#x27;milvus&#x27;, &#x27;结巴分词器&#x27;, &#x27;中&#x27;, &#x27;文&#x27;, &#x27;测&#x27;, &#x27;试&#x27;]
 <button class="copy-code-btn"></button></code></pre>

@@ -1,7 +1,7 @@
 ---
 id: decompounder-filter.md
 title: 복합어 분해기
-summary: decompounder 필터를 사용하여 인라인 사전이나 등록된 파일 리소스를 통해 복합어를 분할하세요.
+summary: decompounder 필터를 사용하여 인라인 사전이나 등록된 파일 리소스를 통해 복합어를 분할할 수 있습니다.
 ---
 <h1 id="Decompounder" class="common-anchor-header">복합어 분해기<button data-href="#Decompounder" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -162,7 +162,7 @@ analyzerParams=<span class="hljs-string">&#x27;{
      <td><p>복합어를 분할하는 데 사용되는 단어 구성 요소 목록입니다. 이 사전은 복합어가 개별 용어로 어떻게 분해되는지를 결정합니다.</p></td>
    </tr>
 </table>
-<p><code translate="no">decompounder</code> 필터는 토큰화기가 생성한 용어를 대상으로 작동하므로, 반드시 토큰화기와 함께 사용해야 합니다. Milvus에서 사용할 수 있는 토큰화기 목록은 <a href="/docs/ko/standard-tokenizer.md">표준 토큰화기</a> 및 관련 페이지를 참조하십시오.</p>
+<p><code translate="no">decompounder</code> 필터는 토큰화기가 생성한 용어를 대상으로 작동하므로, 반드시 토큰화기와 함께 사용해야 합니다. Milvus에서 사용할 수 있는 토큰화기 목록은 <a href="/docs/ko/standard-tokenizer.md">‘표준 토큰화기(Standard</a> Tokenizer)’ 및 관련 페이지를 참조하십시오.</p>
 <p><code translate="no">analyzer_params</code> 를 정의한 후에는 컬렉션 스키마를 정의할 때 ‘ <code translate="no">VARCHAR</code> ’ 필드에 이를 적용할 수 있습니다. 이를 통해 Milvus는 해당 필드의 텍스트를 지정된 분석기를 사용하여 처리함으로써 효율적인 토큰화 및 필터링을 수행할 수 있습니다. 자세한 내용은 <a href="/docs/ko/analyzer-overview.md#Example-use">‘사용 예’를</a> 참조하십시오.</p>
 <h3 id="Load-word-components-from-a-file-resource" class="common-anchor-header">파일 리소스에서 단어 구성 요소 불러오기<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 3.0.x</span><button data-href="#Load-word-components-from-a-file-resource" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -179,8 +179,8 @@ analyzerParams=<span class="hljs-string">&#x27;{
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>대규모 구성 요소 사전(특히 전체 언어 단어 목록)의 경우, 구성 요소를 파일에 저장하고 해당 파일을 원격 파일 리소스로 등록한 다음, 필터에서 ` <code translate="no">word_list_file</code> ` 매개변수를 통해 이를 참조하십시오. ` <code translate="no">word_list_file</code> `을 단독으로 사용하거나 인라인 ` <code translate="no">word_list</code>`과 함께 사용할 수 있습니다. 두 가지가 모두 설정된 경우, 필터는 두 소스를 단일 구성 요소 목록으로 병합합니다.</p>
-<p>파일은 <strong>한 줄에 하나의 구성 요소 단어가</strong> 포함된 일반 UTF‑8 텍스트 형식이어야 합니다. 예:</p>
+    </button></h3><p>대규모 구성 요소 사전(특히 전체 언어 단어 목록)의 경우, 구성 요소를 파일에 저장하고 해당 파일을 원격 파일 리소스로 등록한 다음, 필터에서 ` <code translate="no">word_list_file</code> ` 매개변수를 통해 이를 참조하십시오. ` <code translate="no">word_list_file</code> `을 단독으로 사용하거나 인라인 ` <code translate="no">word_list</code>`과 함께 사용할 수 있습니다. 두 가지가 모두 설정된 경우, 필터는 두 소스를 하나의 구성 요소 목록으로 병합합니다.</p>
+<p>파일은 <strong>한 줄에 하나의 구성 요소 단어가</strong> 포함된 일반 UTF‑8 텍스트 형식이어야 합니다. 예를 들면 다음과 같습니다.</p>
 <pre><code translate="no" class="language-plaintext">dampf
 schiff
 fahrt
@@ -196,10 +196,11 @@ client = MilvusClient(uri=<span class="hljs-string">&quot;http://localhost:19530
 <span class="hljs-comment"># Register the uploaded file under a name you&#x27;ll reference from analyzer configs.</span>
 client.add_file_resource(
     name=<span class="hljs-string">&quot;de_components&quot;</span>,
-    path=<span class="hljs-string">&quot;file/decompounder.txt&quot;</span>,    <span class="hljs-comment"># full S3 object key, including the rootPath prefix</span>
+    path=<span class="hljs-string">&quot;file/file_resource/decompounder.txt&quot;</span>,    <span class="hljs-comment"># complete object key: rootPath prefix + default file_resource directory</span>
 )
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">word_list_file</code> 를 통해 필터에서 등록된 리소스를 참조하십시오:</p>
+<p>등록 경로는 구성된 <code translate="no">rootPath</code> 의 기본 <code translate="no">file_resource</code> 하위 디렉터리 아래에 있는 완전한 객체 키여야 하며, 파일 크기는 64 MiB 등록 제한(<code translate="no">common.fileResource.maxFileSize</code>)을 초과해서는 안 됩니다. 전체 접두사 규칙 및 대체 형식( <code translate="no">&quot;type&quot;: &quot;local&quot;</code> )에 대해서는 <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’를</a> 참조하십시오.</p>
+<p><code translate="no">word_list_file</code> 를 사용하여 필터에서 등록된 리소스를 참조하십시오:</p>
 <pre><code translate="no" class="language-python">analyzer_params = {
     <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-string">&quot;standard&quot;</span>,
     <span class="hljs-string">&quot;filter&quot;</span>: [{
@@ -220,7 +221,7 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">type</code></p></td>
-     <td><p>리소스 유형입니다. <code translate="no">add_file_resource</code> 를 통해 등록된 파일의 경우 <code translate="no">"remote"</code> 를 사용하십시오. 자체 호스팅 배포에서 사용되는 <code translate="no">"local"</code> 변형의 경우, <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’를</a> 참조하십시오.</p></td>
+     <td><p>리소스 유형입니다. <code translate="no">add_file_resource</code> 를 통해 등록된 파일의 경우 <code translate="no">"remote"</code> 를 사용하십시오. 자체 호스팅 배포에서 사용되는 <code translate="no">"local"</code> 변형에 대해서는 <a href="/docs/ko/manage-file-resources.md">‘파일 리소스 관리’를</a> 참조하십시오.</p></td>
    </tr>
    <tr>
      <td><p><code translate="no">resource_name</code></p></td>
@@ -228,10 +229,10 @@ client.add_file_resource(
    </tr>
    <tr>
      <td><p><code translate="no">file_name</code></p></td>
-     <td><p>등록된 리소스의 오브젝트 스토어 경로 중 파일 이름 부분(예: 리소스가 <code translate="no">path="file/decompounder.txt"</code> 에 등록된 경우 <code translate="no">"decompounder.txt"</code> ).</p></td>
+     <td><p>등록된 리소스의 오브젝트 스토어 경로 중 파일 이름 부분(예: 리소스가 <code translate="no">path="file/file_resource/decompounder.txt"</code> 에 등록된 경우 <code translate="no">"decompounder.txt"</code> ).</p></td>
    </tr>
 </table>
-<h2 id="Examples" class="common-anchor-header">예<button data-href="#Examples" class="anchor-icon" translate="no">
+<h2 id="Examples" class="common-anchor-header">예시<button data-href="#Examples" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"

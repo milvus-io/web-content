@@ -41,7 +41,7 @@ title: متطلبات تشغيل Milvus على Kubernetes
 <tr><th>المكون</th><th>المتطلب</th><th>التوصية</th><th>ملاحظة</th></tr>
 </thead>
 <tbody>
-<tr><td>وحدة المعالجة المركزية</td><td><ul><li>معالج Intel Core من الجيل الثاني أو أحدث</li><li>Apple Silicon</li></ul></td><td><ul><li>جهاز مستقل: 4 نوى أو أكثر</li><li>مجموعة: 8 نوى أو أكثر</li></ul></td><td></td></tr>
+<tr><td>وحدة المعالجة المركزية</td><td><ul><li>معالج Intel Core من الجيل الثاني أو أعلى</li><li>Apple Silicon</li></ul></td><td><ul><li>جهاز مستقل: 4 نوى أو أكثر</li><li>مجموعة: 8 نوى أو أكثر</li></ul></td><td></td></tr>
 <tr><td>مجموعة تعليمات وحدة المعالجة المركزية</td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td><ul><li>SSE4.2</li><li>AVX</li><li>AVX2</li><li>AVX-512</li></ul></td><td>يتطلب البحث عن التشابه بين المتجهات وبناء الفهرس داخل Milvus دعم وحدة المعالجة المركزية (CPU) لمجموعات امتدادات التعليمات الفردية والبيانات المتعددة (SIMD). تأكد من أن وحدة المعالجة المركزية تدعم واحدًا على الأقل من امتدادات SIMD المذكورة. راجع <a href="https://en.wikipedia.org/wiki/Advanced_Vector_Extensions#CPUs_with_AVX">وحدات المعالجة المركزية المزودة بـ AVX</a> لمزيد من المعلومات.</td></tr>
 <tr><td>ذاكرة الوصول العشوائي (RAM)</td><td><ul><li>جهاز مستقل: 8G</li><li>المجموعة: 32G</li></ul></td><td><ul><li>جهاز مستقل: 16G</li><li>المجموعة: 128G</li></ul></td><td>يعتمد حجم ذاكرة الوصول العشوائي (RAM) على حجم البيانات.</td></tr>
 <tr><td>محرك الأقراص الثابتة</td><td>محرك أقراص SSD SATA 3.0 أو CloudStorage</td><td>محرك أقراص SSD من نوع NVMe أو أعلى</td><td>يعتمد حجم القرص الصلب على حجم البيانات.</td></tr>
@@ -63,7 +63,7 @@ title: متطلبات تشغيل Milvus على Kubernetes
         ></path>
       </svg>
     </button></h2><p>يُنصح بتشغيل مجموعة Kubernetes على أنظمة تشغيل Linux.</p>
-<p>kubectl هي أداة سطر الأوامر الخاصة بـ Kubernetes. استخدم إصدارًا من kubectl لا يختلف عن إصدار الكتلة إلا في إصدار فرعي واحد. يساعد استخدام أحدث إصدار من kubectl على تجنب المشكلات غير المتوقعة.</p>
+<p>kubectl هي أداة سطر الأوامر الخاصة بـ Kubernetes. استخدم إصدار kubectl لا يختلف عن إصدار الكتلة إلا في إصدار فرعي واحد. يساعد استخدام أحدث إصدار من kubectl على تجنب المشكلات غير المتوقعة.</p>
 <p>minikube مطلوب عند تشغيل مجموعة Kubernetes محليًا. يتطلب minikube Docker كمتطلب. تأكد من تثبيت Docker قبل تثبيت Milvus باستخدام Helm. راجع <a href="https://docs.docker.com/get-docker">الحصول على Docker</a> لمزيد من المعلومات.</p>
 <table>
 <thead>
@@ -80,7 +80,7 @@ title: متطلبات تشغيل Milvus على Kubernetes
 <tbody>
 <tr><td>etcd</td><td>3.5.0</td><td>انظر <a href="#Additional-disk-requirements">متطلبات القرص الإضافية</a>.</td></tr>
 <tr><td>MinIO</td><td>الإصدار 2024-12-18T13-15-44Z</td><td></td></tr>
-<tr><td>Woodpecker</td><td>مُدمج مع Milvus في الوضع المدمج. استخدم صورة الخادم <code translate="no">v0.1.50</code> مع Milvus v3.0.7 في وضع الخدمة.</td><td>قائمة انتظار الرسائل الافتراضية. للحصول على خدمة Woodpecker مخصصة، قم بتعيين <code translate="no">woodpecker.image.tag</code> إلى <a href="/docs/ar/woodpecker.md#Milvus-and-Woodpecker-versions">الصورة الموصى بها لإصدار Milvus الخاص بك</a>.</td></tr>
+<tr><td>Woodpecker</td><td>مُضمّن مع Milvus في الوضع المدمج. استخدم صورة الخادم <code translate="no">v0.1.50</code> مع Milvus v3.0.8 في وضع الخدمة.</td><td>قائمة انتظار الرسائل الافتراضية. للحصول على خدمة Woodpecker مخصصة، قم بتعيين <code translate="no">woodpecker.image.tag</code> إلى <a href="/docs/ar/woodpecker.md#Milvus-and-Woodpecker-versions">الصورة الموصى بها لإصدار Milvus الخاص بك</a>.</td></tr>
 <tr><td>Pulsar</td><td>2.8.2</td><td>اختياري — فقط إذا قمت بتحويل قائمة انتظار الرسائل إلى Pulsar؛ غير مثبت بشكل افتراضي.</td></tr>
 </tbody>
 </table>

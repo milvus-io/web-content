@@ -22,7 +22,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>Pipa kerja rekomendasi dan pembelajaran peringkat sering kali memilih kandidat berdasarkan kemiripan vektor, lalu memberi skor pada kandidat tersebut menggunakan model pohon keputusan tabular yang diperkuat gradien atas fitur bisnis skalar seperti harga, rasio klik-tayang, atau popularitas. Dengan Function Chain, Milvus mengevaluasi model XGBoost yang telah dilatih secara langsung di dalam QueryNode selama proses pencarian, sehingga menghindari proses kueri ulang dan pengurutan ulang eksternal yang memakan waktu.</p>
+    </button></h1><p>Pipa kerja rekomendasi dan pembelajaran peringkat sering kali memilih kandidat berdasarkan kesamaan vektor, lalu memberi skor pada kandidat tersebut menggunakan model pohon keputusan tabular yang ditingkatkan dengan gradien (gradient-boosted) berdasarkan fitur bisnis skalar seperti harga, rasio klik-tayang, atau popularitas. Dengan Function Chain, Milvus mengevaluasi model XGBoost yang telah dilatih secara langsung di dalam QueryNode selama proses pencarian, sehingga menghindari proses kueri ulang dan pengurutan ulang eksternal yang memakan waktu.</p>
 <p>Panduan ini menunjukkan cara mengekspor model XGBoost dalam format UBJ, mendaftarkannya sebagai <a href="/docs/id/manage-file-resources.md">sumber daya berkas</a>, dan menggunakannya untuk melakukan pengurutan ulang kandidat pencarian.</p>
 <h2 id="Limits" class="common-anchor-header">Batasan<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,7 +39,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Sebelum menerapkan model XGBoost untuk penataan ulang peringkat Function Chain, pastikan model dan skema Anda memenuhi batasan berikut:</p>
+    </button></h2><p>Sebelum menerapkan model XGBoost untuk penentuan peringkat ulang Function Chain, pastikan model dan skema Anda memenuhi batasan berikut:</p>
 <ul>
 <li><strong>Format model</strong>: Hanya Universal Binary JSON (<strong>UBJ</strong>, <code translate="no">.ubj</code>). Format JSON dan biner XGBoost lama tidak didukung.</li>
 <li><strong>Booster dan pohon</strong>: Hanya mendukung <code translate="no">gbtree</code> dengan <code translate="no">num_parallel_tree=1</code> dan pemisahan fitur numerik. Pemisahan kategorikal, <code translate="no">gblinear</code>, dan <code translate="no">dart</code> ditolak.</li>
@@ -84,7 +84,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Latih model XGBoost kecil <code translate="no">binary:logistic</code> dengan dua fitur numerik (<code translate="no">price_score</code> dan <code translate="no">popularity</code>) dan simpan dalam format <code translate="no">.ubj</code>. Urutan fitur yang digunakan selama pelatihan (<code translate="no">[price_score, popularity]</code>) menentukan urutan posisi yang tepat yang Anda berikan ke <code translate="no">fn.xgboost(...)</code> saat pencarian:</p>
+    </button></h2><p>Latih model XGBoost kecil <code translate="no">binary:logistic</code> berdasarkan dua fitur numerik (<code translate="no">price_score</code> dan <code translate="no">popularity</code>) dan simpan dalam format <code translate="no">.ubj</code>. Urutan fitur yang digunakan selama pelatihan (<code translate="no">[price_score, popularity]</code>) menentukan urutan posisi yang tepat yang Anda berikan ke <code translate="no">fn.xgboost(...)</code> saat pencarian:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> xgboost <span class="hljs-keyword">as</span> xgb
 
@@ -135,7 +135,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p>Unggah <code translate="no">product_ranker.ubj</code> ke bucket penyimpanan objek yang digunakan oleh Milvus, lalu daftarkan kunci objek tersebut ke <code translate="no">add_file_resource()</code>.</p>
-<p>Ganti titik akhir MinIO, kredensial, nama bucket, dan awalan <code translate="no">remote_path</code> (<code translate="no">file/...</code>) agar sesuai dengan konfigurasi penyimpanan objek di lingkungan Anda (lihat <a href="/docs/id/manage-file-resources.md">Kelola Sumber Daya File</a> untuk aturan awalan kunci objek):</p>
+<p>Ganti titik akhir MinIO, kredensial, nama bucket, dan awalan <code translate="no">remote_path</code> agar sesuai dengan konfigurasi penyimpanan objek pada deployment Anda. Kunci objek harus berupa kunci lengkap yang dimulai dengan subdirektori <code translate="no">file_resource</code> dari <code translate="no">rootPath</code> yang telah Anda konfigurasi — untuk deployment dengan <code translate="no">rootPath: file</code>, artinya <code translate="no">file/file_resource/...</code> — dan ukuran berkas model tidak boleh melebihi batas pendaftaran 64 MiB (<code translate="no">common.fileResource.maxFileSize</code>). Lihat <a href="/docs/id/manage-file-resources.md">Kelola Sumber Daya Berkas</a> untuk aturan awalan kunci objek selengkapnya:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -148,7 +148,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -164,7 +164,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
 <span class="highlighted-comment-line">    path=remote_path,</span>
 <span class="highlighted-comment-line">)</span>
 <button class="copy-code-btn"></button></code></pre>
-<p><code translate="no">add_file_resource()</code> memverifikasi secara sinkron bahwa objek tersebut ada di <code translate="no">remote_path</code> dalam bucket yang dikonfigurasi. QueryNodes memuat model UBJ secara lambat ke dalam cache dalam memori pada permintaan pencarian pertama yang merujuk ke <code translate="no">product_xgb_ranker</code>.</p>
+<p><code translate="no">add_file_resource()</code> memverifikasi secara sinkron bahwa objek tersebut ada di <code translate="no">remote_path</code> di bucket yang dikonfigurasi. QueryNodes memuat model UBJ secara malas ke dalam cache dalam memori pada permintaan pencarian pertama yang merujuk ke <code translate="no">product_xgb_ranker</code>.</p>
 <h2 id="Run-L0-reranking-with-fnxgboost" class="common-anchor-header">Jalankan L0 reranking dengan <code translate="no">fn.xgboost</code><button data-href="#Run-L0-reranking-with-fnxgboost" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -245,8 +245,8 @@ results = client.search(
 3 0.4066 Travel adapter
 1 0.1912 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>Produk <code translate="no">1</code> turun dari peringkat pertama (berdasarkan kesamaan vektor murni) ke peringkat keempat, sementara produk <code translate="no">2</code> dan <code translate="no">4</code> naik ke dua peringkat teratas berdasarkan probabilitas yang diprediksi di <code translate="no">binary:logistic</code>.</p>
-<p>Karena <code translate="no">xgb_chain</code> dijalankan di <code translate="no">L0_RERANK</code>, Milvus secara otomatis mengurutkan kandidat setiap segmen berdasarkan probabilitas <code translate="no">$score</code> yang diprediksi oleh XGBoost secara menurun (dengan <code translate="no">$id</code> secara meningkat sebagai penentu jika terjadi seri) sebelum pengurangan segmen. Anda tidak perlu menambahkan operator <code translate="no">sort</code> di L0.</p>
+<p>Produk <code translate="no">1</code> turun dari peringkat pertama (berdasarkan kemiripan vektor murni) ke peringkat keempat, sementara produk <code translate="no">2</code> dan <code translate="no">4</code> naik ke dua peringkat teratas berdasarkan probabilitas yang diprediksi di <code translate="no">binary:logistic</code>.</p>
+<p>Karena <code translate="no">xgb_chain</code> dijalankan di <code translate="no">L0_RERANK</code>, Milvus secara otomatis mengurutkan kandidat setiap segmen berdasarkan nilai <code translate="no">$score</code> yang diprediksi oleh XGBoost secara menurun (dengan <code translate="no">$id</code> secara meningkat sebagai penentu jika terjadi seri) sebelum pengurangan segmen. Anda tidak perlu menambahkan operator <code translate="no">sort</code> di L0.</p>
 <div class="alert note">
 <blockquote>
 <p>Anda juga dapat memasukkan <code translate="no">col(&quot;$score&quot;)</code> sebagai salah satu fitur posisional ke <code translate="no">fn.xgboost(...)</code> jika model Anda dilatih dengan skor kesamaan vektor sebagai fitur masukan. Pertahankan posisi fitur yang persis sama seperti yang digunakan selama pelatihan.</p>
@@ -267,7 +267,7 @@ results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Atur parameter ` <code translate="no">output</code> ` berdasarkan apakah penilaian hilir mengharapkan probabilitas yang telah ditransformasi atau margin pohon mentah:</p>
+    </button></h2><p>Tentukan parameter ` <code translate="no">output</code> ` berdasarkan apakah penilaian hilir mengharapkan probabilitas yang telah ditransformasi atau margin pohon mentah:</p>
 <table>
 <thead>
 <tr><th style="text-align:left"><code translate="no">output</code></th><th style="text-align:left"><code translate="no">binary:logistic</code></th><th style="text-align:left"><code translate="no">reg:squarederror</code></th></tr>
@@ -323,7 +323,7 @@ raw_results = client.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Untuk meluncurkan model UBJ yang telah dilatih ulang tanpa memulai ulang QueryNodes, unggah objek ` <code translate="no">.ubj</code> ` baru ke kunci objek baru dan daftarkan di bawah nama ` <code translate="no">model_resource</code> ` baru (atau hapus dan tambahkan kembali nama sumber daya tersebut). QueryNodes secara otomatis menghapus pegangan model yang tersimpan dalam cache yang sudah kadaluwarsa saat sumber daya berkas disinkronkan.</p>
+    </button></h2><p>Untuk meluncurkan model UBJ yang telah dilatih ulang tanpa memulai ulang QueryNodes, unggah objek ` <code translate="no">.ubj</code> ` baru ke kunci objek baru dan daftarkan di bawah nama ` <code translate="no">model_resource</code> ` baru (atau hapus dan tambahkan kembali nama sumber daya tersebut). QueryNodes secara otomatis menghapus handle model yang tersimpan dalam cache yang sudah kadaluwarsa saat sumber daya file disinkronkan.</p>
 <p>Hapus sumber daya model setelah tidak ada pencarian aktif yang merujuk padanya:</p>
 <pre><code translate="no" class="language-python">client.remove_file_resource(name=resource_name)
 <button class="copy-code-btn"></button></code></pre>

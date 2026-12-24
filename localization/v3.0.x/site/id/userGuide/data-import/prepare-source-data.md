@@ -240,12 +240,11 @@ schema.verify()
 <li><p>Gunakan nama subbidang di dalam setiap elemen Struct, bukan jalur seperti <code translate="no">chunks[text]</code>. Kolom datar atau kunci bernama <code translate="no">chunks[text]</code> akan ditolak.</p></li>
 <li><p>Elemen Struct itu sendiri tidak boleh bernilai null, seperti <code translate="no">[null, {...}]</code>. Nilai StructArray secara keseluruhan hanya dapat bernilai null jika bidang StructArray tersebut dapat bernilai null. Sebelum Milvus 3.0.6, setiap elemen Struct harus menyediakan setiap subbidang.</p></li>
 <li><p>Kunci atau anak Parquet yang bukan subbidang dari koleksi, termasuk subbidang yang dihilangkan, akan diabaikan.</p></li>
-<li><p>Mulai Milvus 3.0.6, kunci yang hilang atau nilai ` <code translate="no">null</code> ` untuk subfield yang dapat bernilai `null` akan diimpor sebagai nilai `null` untuk elemen Struct tersebut, sehingga file yang ditulis sebelum subfield ditambahkan akan diimpor tanpa subfield tersebut. Sebuah ` <code translate="no">null</code> ` di mana pun akan menyebabkan kegagalan impor. Untuk subfield array, ` <code translate="no">null</code> ` adalah array dalam yang bernilai null, dan ` <code translate="no">null</code> ` di dalam array tersebut adalah nilai dalam yang bernilai null jika subfield tersebut mengizinkannya.</p></li>
-<li><p>Mulai dari Milvus 3.0.6, impor binlog, seperti pemulihan cadangan, dan impor dari sumber snapshot akan ditolak untuk koleksi yang memiliki subfield dengan elemen nullable atau subfield array skalar.</p></li>
+<li><p>Mulai Milvus 3.0.6, kunci yang hilang atau nilai ` <code translate="no">null</code> ` untuk subfield yang dapat bernilai `null` akan diimpor sebagai nilai `null` untuk elemen Struct tersebut, sehingga file yang ditulis sebelum subfield ditambahkan akan diimpor tanpa subfield tersebut. Sebuah ` <code translate="no">null</code> ` di tempat lain akan menyebabkan kegagalan impor. Untuk subfield array, ` <code translate="no">null</code> ` merupakan array dalam yang bernilai null, dan ` <code translate="no">null</code> ` di dalam array tersebut merupakan nilai dalam yang bernilai null jika subfield tersebut mengizinkannya.</p></li>
+<li><p>Mulai dari Milvus 3.0.8, impor binlog (pemulihan dari cadangan) menerima koleksi yang memiliki subbidang dengan elemen yang dapat bernilai null, subbidang array skalar, serta subbidang yang ditambahkan atau dihapus. Lihat <a href="#Backup-restore-sources">Sumber pemulihan cadangan</a>.</p></li>
 </ul>
-<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> mendukung bentuk StructArray di atas dalam setiap format yang didukung, termasuk subfield dengan elemen yang dapat bernilai null dan nilai StructArray yang dapat bernilai null. Gunakan bentuk baris yang sama dalam panggilan ` <code translate="no">add_row()</code> ` pada writer.</p>
-<p>Untuk batasan di sisi skema, lihat <a href="/docs/id/structarray-limits.md#Import-and-storage-limits">Batasan StructArray</a>.</p>
-<h2 id="Set-up-BulkWriter" class="common-anchor-header">Menyiapkan BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
+<p>pymilvus <a href="#Set-up-BulkWriter">BulkWriter</a> mendukung bentuk StructArray di atas dalam setiap format yang didukung, termasuk subfield yang elemennya dapat bernilai null dan nilai StructArray yang dapat bernilai null. Gunakan bentuk baris yang sama dalam panggilan ` <code translate="no">add_row()</code> ` pada writer.</p>
+<h3 id="Backup-restore-sources" class="common-anchor-header">Sumber pemulihan cadangan<button data-href="#Backup-restore-sources" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -260,9 +259,43 @@ schema.verify()
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p><strong>BulkWriter</strong> adalah alat yang dirancang untuk mengonversi kumpulan data mentah ke dalam format yang sesuai untuk diimpor melalui RESTful Import API. Alat ini menawarkan dua jenis penulis:</p>
+    </button></h3><p>Impor binlog menyalin data dari segmen yang disimpan alih-alih membaca file baris, sehingga mengikuti aturan yang berbeda dari format file di atas. Mulai dari Milvus 3.0.8, impor binlog menerima koleksi yang memiliki subbidang dengan elemen yang dapat bernilai null, subbidang array skalar, serta subbidang yang ditambahkan atau dihapus.</p>
+<table>
+<thead>
+<tr><th>Sumber</th><th>Subbidang elemen-nullable dan subbidang array skalar</th><th>Subbidang yang ditambahkan atau dihapus</th><th>Penghapusan dalam data sumber</th></tr>
+</thead>
+<tbody>
+<tr><td>Pemulihan segmen Storage V1 melalui binlog</td><td>Didukung sejak versi 3.0.8. Segmen V1 tidak dapat menyimpan subfield ini, tetapi cadangan V1 lama dapat dipulihkan ke koleksi tujuan yang memiliki subfield tersebut.</td><td>Didukung sejak versi 3.0.8, dengan syarat-syarat berikut</td><td>Catatan penghapusan yang disimpan bersama cadangan akan dipulihkan; penghapusan terbaru (yang belum digabungkan ke dalam berkas data cadangan) tidak akan dipulihkan, sehingga beberapa entitas yang dihapus dapat muncul kembali</td></tr>
+<tr><td>Pemulihan binlog segmen Storage V2</td><td>Didukung sejak versi 3.0.8</td><td>Didukung sejak versi 3.0.8, dengan ketentuan berikut</td><td>Catatan penghapusan yang disimpan bersama cadangan akan dipulihkan; penghapusan terbaru (yang belum digabungkan ke dalam berkas data cadangan) tidak akan dipulihkan, sehingga beberapa entitas yang dihapus dapat muncul kembali</td></tr>
+</tbody>
+</table>
+<p>Syarat-syarat berikut berlaku saat Anda memulihkan koleksi semacam itu:</p>
 <ul>
-<li><strong>LocalBulkWriter</strong>: Membaca dataset yang ditentukan dan mengubahnya menjadi format yang mudah digunakan.</li>
+<li><p><strong>Buat ulang target dengan ID bidang sumber.</strong> Kedua sumber mengidentifikasi kolom berdasarkan ID bidang fisik yang disimpan bersama data, bukan berdasarkan nama bidang. Alat cadangan mempertahankan ID bidang asli saat membuat ulang koleksi; jika tidak, jalankan kembali urutan perubahan skema yang sama pada skema awal yang identik.</p></li>
+<li><p><strong>Ketahui apa yang diperiksa sebelum pembacaan.</strong> Pemulihan binlog tidak membandingkan skema dengan target: untuk cadangan Storage V1, pemeriksaan kolom yang hilang dilakukan di awal, sedangkan untuk segmen Storage V2, pemeriksaan di awal hanya mencakup bidang vektor, dan kolom skalar wajib yang hilang akan muncul sebagai kegagalan pembacaan.</p></li>
+<li><p><strong>Harapkan pengisian nilai null untuk subbidang yang ditambahkan.</strong> Segmen yang ditulis sebelum subbidang ditambahkan tidak menyimpan kolomnya. Jika subbidang yang hilang bersifat nullable, proses impor akan membangun ulang setiap elemen Struct dengan jumlah elemen dari subbidang saudara yang tersimpan dan mengisi sejumlah nilai null tersebut — untuk subbidang array bersarang, sejumlah array dalam yang bernilai null. Bidang StructArray yang dapat bernilai null, di mana semua subbidangnya tidak ada dalam segmen, akan dipulihkan sebagai nilai null.</p></li>
+<li><p><strong>Ketahui kapan proses impor ditolak.</strong> Proses impor gagal jika kolom yang diwajibkan tidak memiliki data sumber: bidang tujuan yang tidak dapat bernilai null, tidak memiliki nilai default, dan bukan bidang dinamis — termasuk bidang keluaran fungsi, karena fungsi tidak dijalankan ulang selama pemulihan; kolom vektor yang tidak dapat bernilai null maupun elemennya tidak dapat bernilai null; atau bidang StructArray yang data yang disimpannya tidak memiliki subbidang yang elemennya tidak dapat bernilai null. Bidang StructArray yang tidak memiliki subbidang yang tersimpan akan ditolak jika bidang tersebut tidak dapat bernilai null.</p></li>
+<li><p><strong>Perhatikan penghapusan.</strong> Pemulihan cadangan memutar ulang catatan penghapusan yang termasuk dalam cadangan, tetapi tidak termasuk penghapusan terbaru yang belum digabungkan ke dalam berkas data cadangan, sehingga baris yang dihapus di sumber mungkin muncul kembali setelah pemulihan. Untuk mengurangi rentang waktu ini, padatkan sumber sebelum membuat cadangan.</p></li>
+</ul>
+<p>Untuk batasan di sisi skema, lihat <a href="/docs/id/structarray-limits.md#Import-and-storage-limits">Batasan StructArray</a>.</p>
+<h2 id="Set-up-BulkWriter" class="common-anchor-header">Siapkan BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h2><p><strong>BulkWriter</strong> adalah alat yang dirancang untuk mengubah kumpulan data mentah menjadi format yang sesuai untuk diimpor melalui RESTful Import API. Alat ini menawarkan dua jenis penulis:</p>
+<ul>
+<li><strong>LocalBulkWriter</strong>: Membaca kumpulan data yang ditentukan dan mengubahnya menjadi format yang mudah digunakan.</li>
 <li><strong>RemoteBulkWriter</strong>: Melakukan tugas yang sama seperti LocalBulkWriter, tetapi juga mentransfer file data yang telah dikonversi ke bucket penyimpanan objek jarak jauh yang ditentukan.</li>
 </ul>
 <p><strong>RemoteBulkWriter</strong> berbeda dari <strong>LocalBulkWriter</strong> karena <strong>RemoteBulkWriter</strong> mentransfer file data yang telah dikonversi ke bucket penyimpanan objek tujuan.</p>
@@ -313,7 +346,7 @@ writer = LocalBulkWriter(
 <p>Saat membuat <strong>LocalBulkWriter</strong>, konfigurasikan parameter berikut:</p>
 <ul>
 <li><strong>Python</strong>: Rujuk skema yang telah dibuat di <code translate="no">schema</code>, tetapkan <code translate="no">local_path</code> ke direktori keluaran, tetapkan <code translate="no">file_type</code> ke jenis berkas keluaran, dan secara opsional tetapkan <code translate="no">segment_size</code> untuk memecah dataset besar menjadi segmen. Untuk detailnya, lihat <a href="https://milvus.io/api-reference/pymilvus/v2.4.x/DataImport/LocalBulkWriter/LocalBulkWriter.md">LocalBulkWriter</a> dalam referensi SDK.</li>
-<li><strong>Java</strong>: Rujuk skema yang telah dibuat di <code translate="no">CollectionSchema()</code>, atur direktori keluaran di <code translate="no">withLocalPath()</code>, atur jenis berkas keluaran di <code translate="no">withFileType()</code>, dan secara opsional atur <code translate="no">withChunkSize()</code> untuk memecah dataset besar menjadi segmen.</li>
+<li><strong>Java</strong>: Rujuk skema yang telah dibuat di <code translate="no">CollectionSchema()</code>, atur direktori keluaran di <code translate="no">withLocalPath()</code>, atur jenis berkas keluaran di <code translate="no">withFileType()</code>, dan secara opsional atur <code translate="no">withChunkSize()</code> untuk membagi dataset besar menjadi segmen.</li>
 </ul>
 <h3 id="Set-up-RemoteBulkWriter" class="common-anchor-header">Siapkan RemoteBulkWriter<button data-href="#Set-up-RemoteBulkWriter" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -679,7 +712,7 @@ remoteBulkWriter.getBatchFiles();
     e.printStackTrace();
 }
 <button class="copy-code-btn"></button></code></pre>
-<p><strong>BulkWriter</strong> menghasilkan sebuah UUID, membuat sub-folder menggunakan UUID tersebut di direktori keluaran yang ditentukan, dan menempatkan semua file yang dihasilkan ke dalam sub-folder tersebut. <a href="https://assets.zilliz.com/bulk_writer.zip">Klik di sini</a> untuk mengunduh data contoh yang telah disiapkan.</p>
+<p><strong>BulkWriter</strong> menghasilkan sebuah UUID, membuat subfolder menggunakan UUID tersebut di direktori keluaran yang ditentukan, dan menempatkan semua file yang dihasilkan ke dalam subfolder tersebut. <a href="https://assets.zilliz.com/bulk_writer.zip">Klik di sini</a> untuk mengunduh data contoh yang telah disiapkan.</p>
 <p>Struktur folder yang mungkin adalah sebagai berikut:</p>
 <pre><code translate="no"><span class="hljs-comment"># JSON</span>
 ├── folder

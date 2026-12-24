@@ -69,15 +69,15 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>Milvus 3.0 컨테이너 이미지는 비루트 <code translate="no">milvus:milvus</code> 사용자로 실행되며, 로컬 상태를 <code translate="no">/var/lib/milvus</code> (기본값이 <code translate="no">/var/lib/milvus/data/</code> 인 <code translate="no">localStorage.path</code> 포함) 아래에 기록합니다. 바인드 마운트된 호스트 디렉터리나 PersistentVolume의 소유자가 <code translate="no">root</code> 이며 컨테이너 사용자에게 쓰기 권한이 없는 경우, <code translate="no">permission denied</code> 오류로 인해 시작이 실패합니다.</p>
+    </button></h3><p>Milvus 3.0 컨테이너 이미지는 비루트 <code translate="no">milvus:milvus</code> 사용자로 실행되며, 로컬 상태를 <code translate="no">/var/lib/milvus</code> ( <code translate="no">localStorage.path</code> 포함, 기본값은 <code translate="no">/var/lib/milvus/data/</code>)에 기록합니다. 바인드 마운트된 호스트 디렉터리나 PersistentVol의 소유자가 <code translate="no">root</code> 이며 컨테이너 사용자에게 쓰기 권한이 없는 경우, <code translate="no">permission denied</code> 오류로 인해 시작이 실패합니다.</p>
 <p>볼륨 권한 오류를 해결하려면:</p>
 <ol>
 <li><p>Docker 바인드 마운트의 경우, Milvus를 시작하기 전에 호스트 데이터 디렉터리에 대한 소유권 또는 쓰기 권한을 부여하십시오:</p>
-<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.7
+<pre><code translate="no" class="language-bash">docker run --<span class="hljs-built_in">rm</span> --entrypoint <span class="hljs-built_in">id</span> milvusdb/milvus:v3.0.8
 <span class="hljs-comment"># Update host volume ownership to match the container UID:GID (for example, 1000:1000)</span>
 <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> -R &lt;uid&gt;:&lt;gid&gt; /path/to/volumes/milvus
 <button class="copy-code-btn"></button></code></pre></li>
-<li><p>Kubernetes Helm 배포의 경우, <code translate="no">values.yaml</code> 파일에서 <code translate="no">securityContext.fsGroup</code> (클러스터 정책에 따라 필요한 경우 <code translate="no">runAsUser</code> / <code translate="no">runAsGroup</code> 도 포함)을 설정하여 마운트된 PersistentVolume에 <code translate="no">milvus</code> 프로세스가 쓰기 권한을 가질 수 있도록 하십시오.</p></li>
+<li><p>Kubernetes Helm 배포의 경우, <code translate="no">values.yaml</code> 에서 <code translate="no">securityContext.fsGroup</code> (클러스터 정책에 따라 필요한 경우 <code translate="no">runAsUser</code> / <code translate="no">runAsGroup</code> 도 포함)을 설정하여 마운트된 PersistentVolume에 <code translate="no">milvus</code> 프로세스가 쓰기 권한을 가질 수 있도록 하십시오.</p></li>
 <li><p><code translate="no">localStorage.path</code> 가 <strong>절대</strong> 파일 시스템 경로인지 확인하십시오( <a href="/docs/ko/configure_localstorage.md">localStorage 관련 구성</a> 참조). <code translate="no">localStorage.path</code> 가 비어 있거나 상대 경로인 경우 Milvus는 시작을 거부합니다.</p></li>
 </ol>
 <h3 id="etcd-authentication-mismatch-at-startup" class="common-anchor-header">시작 시 etcd 인증 불일치<button data-href="#etcd-authentication-mismatch-at-startup" class="anchor-icon" translate="no">
@@ -101,7 +101,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <p>이 문제를 해결하려면:</p>
 <ul>
 <li>외부 etcd 클러스터에서 인증을 강제하지 않는 경우, <code translate="no">user.yaml</code> 또는 <code translate="no">milvus.yaml</code> 에서 <code translate="no">etcd.auth.enabled: false</code> 를 설정하십시오.</li>
-<li>외부 etcd 클러스터가 인증을 적용하는 경우, <code translate="no">etcd.auth.userName</code> 및 <code translate="no">etcd.auth.password</code> 값(또는 환경 변수 <code translate="no">etcd_auth_userName</code> 및 <code translate="no">etcd_auth_password</code>)을 일치하도록 구성하십시오.</li>
+<li>외부 etcd 클러스터에서 인증을 적용하는 경우, <code translate="no">etcd.auth.userName</code> 및 <code translate="no">etcd.auth.password</code> 값(또는 환경 변수 <code translate="no">etcd_auth_userName</code> 및 <code translate="no">etcd_auth_password</code>)을 일치하도록 구성하십시오.</li>
 <li>내장형 etcd(<code translate="no">etcd.use.embed: true</code>)는 인증을 지원하지 않습니다. 내장형 etcd가 활성화된 경우 Milvus는 경고 로그를 기록하며 <code translate="no">etcd.auth.enabled</code> 를 자동으로 비활성화합니다.</li>
 </ul>
 <h2 id="Woodpecker-WAL-and-StreamingNode-issues" class="common-anchor-header">Woodpecker WAL 및 StreamingNode 관련 문제<button data-href="#Woodpecker-WAL-and-StreamingNode-issues" class="anchor-icon" translate="no">
@@ -162,7 +162,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
 <ul>
 <li>클라이언트 측 그룹 커밋 제한을 확인하십시오: <code translate="no">woodpecker.client.segmentAppend.maxBatchBytes</code> (기본값 <code translate="no">2000000</code> 바이트 / 2 MB)는 병합된 단일 WAL 추가 배치의 총 페이로드 크기를 제한하며, <code translate="no">woodpecker.client.segmentAppend.maxBatchEntries</code> (기본값 <code translate="no">1000</code>)는 해당 배치에 포함될 수 있는 추가 횟수를 제한합니다. 두 제한 중 하나에 도달하면 배치는 하나의 요청으로 플러시됩니다.</li>
 <li>서비스 모드에서는 Woodpecker 로그스토어 포드의 상태, etcd 연결 가능성(<code translate="no">woodpecker.meta.type: etcd</code>), 클라이언트 타임아웃 설정(<code translate="no">woodpecker.client.segmentAppend.sendTimeout</code>, 기본값 <code translate="no">2s</code>; <code translate="no">woodpecker.client.quorum.selectNodesTimeout</code>, 기본값 <code translate="no">2s</code>; <code translate="no">woodpecker.client.quorum.quorumSelectStrategy.replicas</code>, 기본값 <code translate="no">3</code>)을 확인하십시오.</li>
-<li>저장소 용량이 증가하거나 압축이 실패할 경우 로그 스토어 압축 부하를 확인하십시오(<code translate="no">woodpecker.logstore.segmentCompactionPolicy.timeout</code>, 기본값 <code translate="no">300s</code>; <code translate="no">woodpecker.logstore.segmentCompactionPolicy.memoryHighWatermark</code>, 기본값 <code translate="no">0.7</code>).</li>
+<li>저장소 용량이 증가하거나 압축이 실패할 경우 로그스토어 압축 부하를 확인하십시오(<code translate="no">woodpecker.logstore.segmentCompactionPolicy.timeout</code>, 기본값 <code translate="no">300s</code>; <code translate="no">woodpecker.logstore.segmentCompactionPolicy.memoryHighWatermark</code>, 기본값 <code translate="no">0.7</code>).</li>
 </ul>
 <h3 id="StreamingNode-connectivity-and-time-tick-stalls" class="common-anchor-header">StreamingNode 연결 및 타임틱 정지<button data-href="#StreamingNode-connectivity-and-time-tick-stalls" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -219,12 +219,12 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
     </button></h3><p>Milvus 3.0에서 <code translate="no">queryNode.mmap.vectorField</code> 및 <code translate="no">queryNode.mmap.jsonShredding</code> 의 기본값은 <code translate="no">true</code> 이며, <code translate="no">queryNode.mmap.vectorIndex</code>, <code translate="no">queryNode.mmap.scalarField</code>, <code translate="no">queryNode.mmap.scalarIndex</code> 및 <code translate="no">queryNode.mmap.growingMmapEnabled</code> 의 기본값은 <code translate="no">false</code> 입니다( <a href="/docs/ko/configure_querynode.md">queryNode 관련 구성</a> 및 <a href="/docs/ko/mmap.md">mmap 사용</a> 참조).</p>
 <p>QueryNode의 RAM 사용량을 줄이려면:</p>
 <ul>
-<li><code translate="no">milvus.yaml</code> 에서 추가 데이터 유형에 대해 mmap을 활성화하십시오(또는 컬렉션 속성을 통해 컬렉션/필드별로 설정):
+<li><code translate="no">milvus.yaml</code> 에서 추가 데이터 유형에 대해 mmap을 활성화하거나(또는 컬렉션 속성을 통해 컬렉션/필드별로 활성화):
 <ul>
 <li><code translate="no">queryNode.mmap.vectorIndex: true</code></li>
 <li><code translate="no">queryNode.mmap.scalarField: true</code></li>
 <li><code translate="no">queryNode.mmap.scalarIndex: true</code></li>
-<li><code translate="no">queryNode.mmap.growingMmapEnabled: true</code> (미봉인된 데이터에 대한 쿼리 지연 시간이 증가하는 대가로, 성장 세그먼트의 RAM 사용량을 줄입니다)</li>
+<li><code translate="no">queryNode.mmap.growingMmapEnabled: true</code> (미봉인된 데이터에 대한 쿼리 지연 시간이 증가하는 대가로 성장 세그먼트의 RAM 사용량을 줄입니다)</li>
 </ul></li>
 <li>mmap이 활성화된 경우 쿼리 노드의 로컬 디스크 용량을 모니터링하십시오: <code translate="no">queryNode.maxDiskUsagePercentage</code> 의 기본값은 <code translate="no">95</code> 이며, <code translate="no">queryNode.mmap.maxDiskUsagePercentageForMmapAlloc</code> 의 기본값은 <code translate="no">50</code> 입니다.</li>
 </ul>
@@ -246,7 +246,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
     </button></h3><p>Milvus 3.0에서 <code translate="no">quotaAndLimits.enabled</code> 및 <code translate="no">quotaAndLimits.limitWriting.memProtection.enabled</code> 의 기본값은 <code translate="no">true</code> 입니다( <a href="/docs/ko/configure_quotaandlimits.md">quotaAndLimits 관련 구성</a> 참조):</p>
 <ul>
 <li>DataNode 또는 QueryNode의 메모리 사용량이 <code translate="no">0.85</code> (<code translate="no">dataNodeMemoryLowWaterLevel</code> / <code translate="no">queryNodeMemoryLowWaterLevel</code>)을 초과하면 쓰기 작업이 제한되며, <code translate="no">0.95</code> (<code translate="no">dataNodeMemoryHighWaterLevel</code> / <code translate="no">queryNodeMemoryHighWaterLevel</code>)을 초과할 경우 <code translate="no">3</code> 또는 <code translate="no">9</code> 오류 코드와 함께 거부됩니다.</li>
-<li><code translate="no">quotaAndLimits.limits.maxInsertSize</code> (기본값 <code translate="no">-1</code>, 즉 크기 제한 없음; <a href="/docs/ko/configure_quotaandlimits.md">quotaAndLimits 관련 구성</a> 참조) 또는 <code translate="no">proxy.grpc.serverMaxRecvSize</code> (기본값 <code translate="no">134217728</code> 바이트 / 128 MiB; <a href="/docs/ko/configure_proxy.md">프록시 관련 구성</a> 참조)보다 큰 단일 삽입 또는 업삽(upsert) 요청은 거부됩니다. 기본 Milvus 3.0 배포 환경에서는 <code translate="no">proxy.grpc.serverMaxRecvSize</code> 가 요청당 유효한 상한값입니다. 대용량 업로드는 더 작은 배치로 분할하거나 대량 가져오기 기능을 사용하십시오.</li>
+<li><code translate="no">quotaAndLimits.limits.maxInsertSize</code> (기본값 <code translate="no">-1</code>, 즉 크기 제한 없음; <a href="/docs/ko/configure_quotaandlimits.md">quotaAndLimits 관련 구성</a> 참조) 또는 <code translate="no">proxy.grpc.serverMaxRecvSize</code> (기본값 <code translate="no">134217728</code> 바이트 / 128 MiB; <a href="/docs/ko/configure_proxy.md">프록시 관련 구성</a> 참조)보다 큰 단일 삽입 또는 업서트 요청은 거부됩니다. 기본 Milvus 3.0 배포 환경에서는 <code translate="no">proxy.grpc.serverMaxRecvSize</code> 가 요청당 유효한 상한값입니다. 대용량 업로드는 더 작은 배치로 나누거나 대량 가져오기 기능을 사용하십시오.</li>
 </ul>
 <h2 id="Authentication-and-RBAC-issues" class="common-anchor-header">인증 및 RBAC 문제<button data-href="#Authentication-and-RBAC-issues" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -265,7 +265,7 @@ kubectl logs -n &lt;namespace&gt; &lt;milvus-pod-name&gt; --previous
       </svg>
     </button></h2><p>설정 세부 정보는 <a href="/docs/ko/authenticate.md">‘사용자 액세스 인증’</a> 및 <a href="/docs/ko/rbac.md">‘RBAC 활성화</a> ’를 참조하십시오.</p>
 <ul>
-<li><strong>클라이언트 요청이 코드 <code translate="no">1400</code> (<code translate="no">not authenticated</code>) 또는 <code translate="no">1800</code> (<code translate="no">user hasn't authenticated</code>)로 실패하는 경우:</strong> <code translate="no">common.security.authorizationEnabled</code> 가 <code translate="no">true</code> (기본값 <code translate="no">false</code>; <a href="/docs/ko/configure_common.md">‘common’ 관련 구성</a> 참조)인 경우, <code translate="no">MilvusClient</code> 를 초기화할 때 유효한 <code translate="no">token</code> (<code translate="no">&quot;&lt;user&gt;:&lt;password&gt;&quot;</code>)를 지정하십시오. 내장된 루트 비밀번호는 변경될 때까지 기본적으로 <code translate="no">common.security.defaultRootPassword</code> (<code translate="no">Milvus</code>)로 설정되어 있습니다.</li>
+<li><strong>클라이언트 요청이 코드 <code translate="no">1400</code> (<code translate="no">not authenticated</code>) 또는 <code translate="no">1800</code> (<code translate="no">user hasn't authenticated</code>)로 실패하는 경우:</strong> <code translate="no">common.security.authorizationEnabled</code> 가 <code translate="no">true</code> (기본값 <code translate="no">false</code>; <a href="/docs/ko/configure_common.md">‘common’ 관련 구성</a> 참조)인 경우, <code translate="no">MilvusClient</code> 를 초기화할 때 유효한 <code translate="no">token</code> (<code translate="no">&quot;&lt;user&gt;:&lt;password&gt;&quot;</code>)를 제공하십시오. 내장된 루트 비밀번호는 변경될 때까지 기본적으로 <code translate="no">common.security.defaultRootPassword</code> (<code translate="no">Milvus</code>)로 설정되어 있습니다.</li>
 <li><strong>클라이언트 요청이 코드 <code translate="no">1401</code> (<code translate="no">privilege not permitted</code>)로 실패합니다:</strong> 사용자에게 필요한 클러스터, 데이터베이스 또는 컬렉션 권한이 부여된 역할이 할당되어 있는지 확인하십시오. 공개 역할 부여 권한에 의존하는 경우 <code translate="no">common.security.enablePublicPrivilege</code> (기본값 <code translate="no">true</code>)를 확인하십시오.</li>
 <li><strong> <code translate="no">9091</code> 포트의 관리 엔드포인트에서 <code translate="no">401</code> 또는 <code translate="no">403</code> 를 반환하는 경우:</strong> <code translate="no">common.security.adminAuthEnabled</code> 가 <code translate="no">true</code> (기본값 <code translate="no">false</code>)인 경우, <code translate="no">/management/*</code>, <code translate="no">/log/level</code>, <code translate="no">/eventlog</code>, <code translate="no">/debug/pprof/*</code> 및 웹 콘솔은 <code translate="no">root</code> 형식의 HTTP 기본 인증을 요구하며, <code translate="no">Origin</code> 또는 Fetch Metadata 헤더가 포함되지 않은 요청에는 <code translate="no">X-Milvus-Admin-Request: true</code> 가 포함되어야 합니다.</li>
 </ul>
@@ -475,7 +475,7 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">605</code></td><td><code translate="no">ErrSegmentRequestResourceFailed</code></td><td style="text-align:center">아니요</td><td>QueryNode에 세그먼트를 로드할 메모리, 디스크 또는 GPU 리소스가 부족합니다. mmap을 활성화하거나 용량을 추가하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">700</code></td><td><code translate="no">ErrIndexNotFound</code></td><td style="text-align:center">아니요</td><td>요청된 인덱스가 존재하지 않습니다. 인덱스를 로드하거나 설명하기 전에 인덱스를 생성하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">800</code></td><td><code translate="no">ErrDatabaseNotFound</code></td><td style="text-align:center">아니요</td><td>대상 데이터베이스가 존재하지 않습니다. <code translate="no">db_name</code> 를 확인하십시오.</td></tr>
-<tr><td style="text-align:right"><code translate="no">902</code></td><td><code translate="no">ErrNodeOffline</code></td><td style="text-align:center">아니요</td><td>워커 노드가 오프라인 상태가 되었습니다. 포드 재시작, OOM 이벤트 및 etcd 세션 상태를 확인하십시오.</td></tr>
+<tr><td style="text-align:right"><code translate="no">902</code></td><td><code translate="no">ErrNodeOffline</code></td><td style="text-align:center">아니요요청된 인덱스가 존재하지 않습니다. 인덱스를 로드하거나 설명하기 전에</td><td>워커 노드가 오프라인 상태가 되었습니다. 포드 재시작, OOM 이벤트 및 etcd 세션 상태를 확인하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1001</code></td><td><code translate="no">ErrIoFailed</code></td><td style="text-align:center">아니요</td><td>오브젝트 스토리지 I/O 오류가 발생했습니다. MinIO/S3 연결 상태와 <code translate="no">minio.*</code> 구성을 확인하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1005</code></td><td><code translate="no">ErrIoPermissionDenied</code></td><td style="text-align:center">아니요</td><td>오브젝트 스토리지에서 액세스가 거부되었습니다. 버킷 정책, IAM 역할 또는 자격 증명을 확인하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1006</code></td><td><code translate="no">ErrIoBucketNotFound</code></td><td style="text-align:center">아니요</td><td>구성된 <code translate="no">minio.bucketName</code> 가 존재하지 않습니다. 버킷을 생성하거나 <code translate="no">minio.bucketName</code> 를 수정하십시오.</td></tr>
@@ -488,9 +488,9 @@ kubectl scale sts &lt;etcd-sts&gt; --replicas=1
 <tr><td style="text-align:right"><code translate="no">1401</code></td><td><code translate="no">ErrPrivilegeNotPermitted</code></td><td style="text-align:center">아니요클라이언트가 인증되지 않았습니다. 유효한 xml-ph-0000@deepl.internal 자격 증명을 제공하십시오.</td><td>인증된 사용자에게 이 작업에 필요한 RBAC 권한이 없습니다.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1700</code></td><td><code translate="no">ErrFieldNotFound</code></td><td style="text-align:center">아니요클라이언트가 인증되지 않았습니다. 유효한 xml-ph-0000@deepl.internal 자격 증명을 제공하십시오.</td><td>참조된 필드가 컬렉션 스키마에 존재하지 않습니다.</td></tr>
 <tr><td style="text-align:right"><code translate="no">1800</code></td><td><code translate="no">ErrNeedAuthenticate</code></td><td style="text-align:center">아니요</td><td>RESTful API 요청에 유효한 인증 정보가 누락되었습니다.</td></tr>
-<tr><td style="text-align:right"><code translate="no">2100</code></td><td><code translate="no">ErrImportFailed</code></td><td style="text-align:center">아니요</td><td>입력 파일 형식이 잘못되었거나 스키마가 일치하지 않아 대량 가져오기가 실패했습니다. 가져오기 작업 세부 정보를 확인하십시오.</td></tr>
+<tr><td style="text-align:right"><code translate="no">2100</code></td><td><code translate="no">ErrImportFailed</code></td><td style="text-align:center">아니요</td><td>입력 파일 형식이 잘못되었거나 스키마가 일치하지 않아 대량 가져오기에 실패했습니다. 가져오기 작업 세부 정보를 확인하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">2101</code></td><td><code translate="no">ErrImportSysFailed</code></td><td style="text-align:center">아니요</td><td>서버 측 대량 가져오기 오케스트레이션 또는 스토리지 오류가 발생했습니다. DataCoord/DataNode 로그와 오브젝트 스토리지 상태를 확인하십시오.</td></tr>
-<tr><td style="text-align:right"><code translate="no">2400</code></td><td><code translate="no">ErrFunctionFailed</code></td><td style="text-align:center">아니요</td><td>내장 또는 외부 함수 실행기(BM25, 임베딩, 재순위 지정, 분석기 또는 PyUDF)에서 오류가 발생했습니다. 함수 제공자의 자격 증명 및 로그를 확인하십시오.</td></tr>
+<tr><td style="text-align:right"><code translate="no">2400</code></td><td><code translate="no">ErrFunctionFailed</code></td><td style="text-align:center">아니요</td><td>내장 또는 외부 함수 실행기(BM25, 임베딩, 재순위 지정, 분석기 또는 PyUDF)에서 오류가 발생했습니다. 함수 제공자의 인증 정보와 로그를 확인하십시오.</td></tr>
 <tr><td style="text-align:right"><code translate="no">10000</code></td><td><code translate="no">CanceledCode</code></td><td style="text-align:center">아니요</td><td>클라이언트 또는 업스트림 프록시에 의해 요청 컨텍스트가 취소되었습니다.</td></tr>
 <tr><td style="text-align:right"><code translate="no">10001</code></td><td><code translate="no">TimeoutCode</code></td><td style="text-align:center">아니요</td><td>요청이 마감 시간(<code translate="no">context.DeadlineExceeded</code>)을 초과했습니다. 재시도하기 전에 클라이언트 타임아웃을 늘리거나 서버 지연 시간을 확인하십시오.</td></tr>
 </tbody>

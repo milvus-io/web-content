@@ -2,7 +2,7 @@
 id: rerank-with-xgboost.md
 title: إعادة الترتيب باستخدام XGBoostCompatible with Milvus 3.0.0+
 summary: >-
-  قم بتسجيل نموذج UBJ XGBoost المدرب كمورد ملف واستخدمه في سلسلة الدوال لإعادة
+  قم بتسجيل نموذج UBJ XGBoost المدرب كمورد ملف واستخدمه في سلسلة وظائف لإعادة
   ترتيب المرشحين للبحث في QueryNode.
 beta: Milvus 3.0.0+
 ---
@@ -21,7 +21,7 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h1><p>غالبًا ما تستدعي مسارات التوصية والتعلم من أجل الترتيب المرشحين بناءً على تشابه المتجهات، ثم تُقيّمهم باستخدام نموذج شجرة القرار المعززة بالتدرج الجدولي استنادًا إلى سمات الأعمال القياسية مثل السعر أو معدل النقر أو الشعبية. باستخدام Function Chain، يقوم Milvus بتقييم نموذج XGBoost المدرب الخاص بك مباشرةً داخل QueryNode أثناء البحث، مما يتجنب الحاجة إلى إعادة الاستعلام الخارجي وعملية إعادة الترتيب ذهابًا وإيابًا.</p>
+    </button></h1><p>غالبًا ما تستدعي مسارات التوصيات والتعلم من أجل الترتيب المرشحين بناءً على تشابه المتجهات، ثم تُقيّمهم باستخدام نموذج شجرة قرار معززة بالتدرج الجدولي استنادًا إلى سمات الأعمال القياسية مثل السعر أو معدل النقرات أو الشعبية. باستخدام Function Chain، يقوم Milvus بتقييم نموذج XGBoost المدرب الخاص بك مباشرةً داخل QueryNode أثناء البحث، مما يتجنب الحاجة إلى إعادة الاستعلام الخارجي وعملية إعادة الترتيب ذهابًا وإيابًا.</p>
 <p>يوضح هذا الدليل كيفية تصدير نموذج XGBoost بتنسيق UBJ، وتسجيله <a href="/docs/ar/manage-file-resources.md">كمورد ملف</a>، واستخدامه لإعادة ترتيب نتائج البحث المرشحة.</p>
 <h2 id="Limits" class="common-anchor-header">القيود<button data-href="#Limits" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -38,10 +38,10 @@ beta: Milvus 3.0.0+
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>قبل نشر نموذج XGBoost لإعادة ترتيب Function Chain، تأكد من أن نموذجك ومخططك يستوفيان القيود التالية:</p>
+    </button></h2><p>قبل نشر نموذج XGBoost لإعادة الترتيب باستخدام Function Chain، تأكد من أن النموذج والمخطط الخاصين بك يستوفيان القيود التالية:</p>
 <ul>
 <li><strong>تنسيق النموذج</strong>: Universal Binary JSON (<strong>UBJ</strong>، <code translate="no">.ubj</code>) فقط. لا يتم دعم تنسيقات JSON وتنسيقات XGBoost الثنائية القديمة.</li>
-<li><strong>المعززات والأشجار</strong>: يدعم <code translate="no">gbtree</code> مع <code translate="no">num_parallel_tree=1</code> وتقسيمات السمات الرقمية فقط. يتم رفض التقسيمات التصنيفية و <code translate="no">gblinear</code> و <code translate="no">dart</code>.</li>
+<li><strong>المعزز والأشجار</strong>: يدعم <code translate="no">gbtree</code> مع <code translate="no">num_parallel_tree=1</code> وتقسيمات السمات الرقمية فقط. يتم رفض التقسيمات التصنيفية و <code translate="no">gblinear</code> و <code translate="no">dart</code>.</li>
 <li><strong>الأهداف المدعومة</strong>: يدعم <code translate="no">reg:squarederror</code> و <code translate="no">binary:logistic</code> فقط.</li>
 <li><strong>حقول السمات</strong>: حقول عددية موضعية فقط (<code translate="no">INT8</code> ، <code translate="no">INT16</code> ، <code translate="no">INT32</code> ، <code translate="no">INT64</code> ، <code translate="no">FLOAT</code> ، <code translate="no">DOUBLE</code>). يجب أن يتطابق عدد الحجج وترتيبها مع النموذج المدرب. لا يتم دعم الحجج الحرفية. يتم تقييم قيم السمات <code translate="no">NULL</code> على أنها مفقودة (<code translate="no">NaN</code>) وتتبع اتجاه التقسيم الافتراضي المدرب لكل عقدة.</li>
 <li><strong>توافر المرحلة</strong>: يتم تشغيل « <code translate="no">fn.xgboost(...)</code> » على « <code translate="no">L0_RERANK</code> » (تقييم كل مقطع على «QueryNode») ولا تتوفر على « <code translate="no">L2_RERANK</code> » لأن «Proxy» لا يقوم بمزامنة موارد الملفات. إذا كنت جديدًا على مراحل L0 وL1 وL2، فراجع <a href="/docs/ar/function-chain-overview.md">«نظرة عامة على سلسلة الوظائف</a>».</li>
@@ -134,7 +134,7 @@ booster = xgb.train(
         ></path>
       </svg>
     </button></h2><p>قم بتحميل <code translate="no">product_ranker.ubj</code> إلى دلو تخزين الكائنات الذي يستخدمه Milvus، ثم قم بتسجيل مفتاح الكائن باستخدام <code translate="no">add_file_resource()</code>.</p>
-<p>استبدل نقطة نهاية MinIO وبيانات الاعتماد واسم الحاوية وبادئة <code translate="no">remote_path</code> (<code translate="no">file/...</code>) لتتوافق مع تكوين تخزين الكائنات في النشر الخاص بك (انظر <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a> لمعرفة قواعد بادئة مفتاح الكائن):</p>
+<p>استبدل نقطة نهاية MinIO وبيانات الاعتماد واسم سلة التخزين وبادئة <code translate="no">remote_path</code> لتتوافق مع تكوين تخزين الكائنات في عملية النشر الخاصة بك. يجب أن يكون مفتاح الكائن مفتاحًا كاملاً يبدأ بالدليل الفرعي <code translate="no">file_resource</code> الخاص بـ <code translate="no">rootPath</code> الذي قمت بتكوينه — بالنسبة لعملية نشر باستخدام <code translate="no">rootPath: file</code> ، فهذا يعني <code translate="no">file/file_resource/...</code> — ويجب ألا يتجاوز ملف النموذج الحد الأقصى للتسجيل البالغ 64 ميغابايت (<code translate="no">common.fileResource.maxFileSize</code>). انظر <a href="/docs/ar/manage-file-resources.md">«إدارة موارد الملفات</a> » للاطلاع على القواعد الكاملة لبادئة مفتاح الكائن:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
 <span class="hljs-keyword">from</span> minio <span class="hljs-keyword">import</span> Minio
 <span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
@@ -147,7 +147,7 @@ minio_client = Minio(
     secure=<span class="hljs-literal">False</span>,
 )
 bucket_name = <span class="hljs-string">&quot;milvus-bucket&quot;</span>
-remote_path = <span class="hljs-string">&quot;file/xgboost/product_ranker.ubj&quot;</span>
+remote_path = <span class="hljs-string">&quot;file/file_resource/xgboost/product_ranker.ubj&quot;</span>
 
 minio_client.fput_object(bucket_name, remote_path, <span class="hljs-built_in">str</span>(Path(<span class="hljs-string">&quot;product_ranker.ubj&quot;</span>)))
 
@@ -179,7 +179,7 @@ resource_name = <span class="hljs-string">&quot;product_xgb_ranker&quot;</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>لنفترض وجود كتالوج مكون من أربعة منتجات، حيث يتطابق المنتج <code translate="no">1</code> (<code translate="no">Budget cable</code>) تمامًا مع متجه الاستعلام <code translate="no">[1.0, 0.0]</code> ، ولكنه يتمتع بدرجات منخفضة في كل من « <code translate="no">price_score</code> » (<code translate="no">0.15</code>) و« <code translate="no">popularity</code> » (<code translate="no">0.20</code>)، في حين أن المنتجين <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) و <code translate="no">4</code> (<code translate="no">Studio microphone</code>) يتمتعان بدرجات ميزات أعلى بكثير، ويقع المنتج <code translate="no">3</code> (<code translate="no">Travel adapter</code>) في الوسط.</p>
+    </button></h2><p>لنفترض وجود كتالوج مكون من أربعة منتجات، حيث يتطابق المنتج <code translate="no">1</code> (<code translate="no">Budget cable</code>) تمامًا مع متجه الاستعلام <code translate="no">[1.0, 0.0]</code> ، ولكنه يتمتع بدرجات منخفضة في مقياس « <code translate="no">price_score</code> » (<code translate="no">0.15</code>) و« <code translate="no">popularity</code> » (<code translate="no">0.20</code>)، في حين أن المنتجين <code translate="no">2</code> (<code translate="no">Flagship headphones</code>) و <code translate="no">4</code> (<code translate="no">Studio microphone</code>) يتمتعان بدرجات ميزات أعلى بكثير، ويقع المنتج <code translate="no">3</code> (<code translate="no">Travel adapter</code>) في الوسط.</p>
 <p>قم بإنشاء المجموعة، وأدخل المنتجات الأربعة، وأعد ترتيب المرشحين المسترجعين على الرابط <code translate="no">L0_RERANK</code>:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, FunctionChain, FunctionChainStage
 <span class="hljs-keyword">from</span> pymilvus.function_chain <span class="hljs-keyword">import</span> col, fn
@@ -251,7 +251,7 @@ results = client.search(
 <p>يمكنك أيضًا تمرير <code translate="no">col(&quot;$score&quot;)</code> كإحدى السمات الموضعية إلى <code translate="no">fn.xgboost(...)</code> إذا تم تدريب نموذجك باستخدام درجة تشابه المتجهات كسمة إدخال. حافظ على الموضع الدقيق للسمة المستخدم أثناء التدريب.</p>
 </blockquote>
 </div>
-<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">اختر بين مخرجات « <code translate="no">default</code> » و« <code translate="no">raw</code> »<button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
+<h2 id="Choose-between-default-and-raw-output" class="common-anchor-header">اختر بين مخرجات <code translate="no">default</code> و <code translate="no">raw</code> <button data-href="#Choose-between-default-and-raw-output" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -273,7 +273,7 @@ results = client.search(
 </thead>
 <tbody>
 <tr><td style="text-align:left"><code translate="no">&quot;default&quot;</code> (الافتراضي)</td><td style="text-align:left">يطبق التحويل السيغمويدي ويعيد احتمالية في <code translate="no">(0, 1)</code>.</td><td style="text-align:left">يعيد التنبؤ الأولي بالانحدار.</td></tr>
-<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">يعيد هامش الاحتمالات اللوغاريتمي الخام قبل التحويل السيغمويدي.</td><td style="text-align:left">يعيد التنبؤ الأولي بالانحدار.</td></tr>
+<tr><td style="text-align:left"><code translate="no">&quot;raw&quot;</code></td><td style="text-align:left">يعيد هامش لوغاريتم الاحتمالات الخام قبل التحويل السيغمويدي.</td><td style="text-align:left">يعيد التنبؤ الأولي بالانحدار.</td></tr>
 </tbody>
 </table>
 <p>لفحص هوامش الشجرة الأولية بدلاً من احتمالات سيغمويد، قم بتعيين <code translate="no">output=&quot;raw&quot;</code>:</p>
@@ -306,7 +306,7 @@ raw_results = client.search(
 3 -0.3780 Travel adapter
 1 -1.4422 Budget cable
 <button class="copy-code-btn"></button></code></pre>
-<p>يظل ترتيب التصنيف كما هو لأن دالة سيغمويد أحادية الاتجاه، بينما تعكس الدرجات المُرجعة هامش اللوغاريتمي الأولي (موجب للمنتجات ذات الترتيب الأعلى، وسالب للمنتجات ذات الترتيب الأدنى).</p>
+<p>يظل ترتيب التصنيف كما هو لأن دالة سيغمويد أحادية الاتجاه، بينما تعكس الدرجات المُرجعة هوامش لوغ الأرجحية الأولية (موجبة للمنتجات ذات الترتيب الأعلى، وسالبة للمنتجات ذات الترتيب الأدنى).</p>
 <h2 id="Update-or-remove-a-model-resource" class="common-anchor-header">تحديث أو إزالة مورد نموذج<button data-href="#Update-or-remove-a-model-resource" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -363,5 +363,5 @@ client.remove_file_resource(name=resource_name)
     </button></h2><ul>
 <li>راجع جميع معلمات <code translate="no">fn.xgboost</code> وقواعد المراحل في <a href="/docs/ar/function-chain-reference.md">مرجع سلسلة الوظائف</a>.</li>
 <li>دمج تقييم L0 XGBoost مع الدمج عالي المستوى في " <a href="/docs/ar/rerank-hybrid-search-with-function-chain.md">إعادة ترتيب البحث الهجين باستخدام سلسلة الوظائف</a>".</li>
-<li>قم بإدارة موارد الملفات عن بُعد عبر عمليات النشر في <a href="/docs/ar/manage-file-resources.md">"إدارة موارد الملفات</a>".</li>
+<li>قم بإدارة موارد الملفات البعيدة عبر عمليات النشر في " <a href="/docs/ar/manage-file-resources.md">إدارة موارد الملفات</a>".</li>
 </ul>

@@ -57,7 +57,7 @@ beta: Milvus 3.0.x
    <span>سير عمل "جلب الحوسبة إلى البيانات</span> </span>" <span class="img-wrapper">
   
  </span></p>
-<p>بمجرد إنشاء المجموعة الخارجية، يمكنها الوصول إلى بياناتك مباشرةً والاحتفاظ بها في نفس المكان الذي تخزنها فيه. في الخلفية، يقوم Milvus بإنشاء ملفات بيان لتسجيل التعيينات بين بيانات Milvus الوصفية والصفوف في ملفات البيانات الخارجية. بعد أن تصبح ملفات البيان جاهزة، يمكنك إنشاء فهارس في المجموعة الخارجية كما تفعل في أي مجموعة مُدارة.</p>
+<p>بمجرد إنشاء المجموعة الخارجية، يمكنها الوصول إلى بياناتك مباشرةً والاحتفاظ بها في نفس المكان الذي تخزنها فيه. في الخلفية، يقوم Milvus بإنشاء ملفات بيان لتسجيل التعيينات بين بيانات Milvus الوصفية والصفوف الموجودة في ملفات البيانات الخارجية. بعد أن تصبح ملفات البيان جاهزة، يمكنك إنشاء فهارس في المجموعة الخارجية كما تفعل في أي مجموعة مُدارة.</p>
 <p>عندما تتغير بياناتك، يؤدي تشغيل التحديث يدويًا في أقل من ثانية إلى تحديث البيانات الوصفية، مما يحافظ على تحديث Milvus دائمًا.</p>
 <h2 id="Step-1-Create-schema" class="common-anchor-header">الخطوة 1: إنشاء مخطط<button data-href="#Step-1-Create-schema" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -158,22 +158,22 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">format</code></p></td>
-     <td><p>تنسيق بيانات المصدر المستهدفة. استخدم <code translate="no">parquet</code> لملفات Parquet أو <code translate="no">iceberg-table</code> لجدول Iceberg. بالنسبة لـ Iceberg، يجب أن يشير <code translate="no">external_source</code> إلى ملف JSON الخاص ببيانات تعريف الجدول.</p></td>
+     <td><p>تنسيق بيانات المصدر المستهدفة. استخدم <code translate="no">parquet</code> لملفات Parquet، و <code translate="no">lance-table</code> لدليل مجموعة بيانات Lance، و <code translate="no">vortex</code> لملفات Vortex، أو <code translate="no">iceberg-table</code> لجدول Iceberg. بالنسبة لـ Iceberg، يجب أن يشير <code translate="no">external_source</code> إلى ملف JSON الخاص ببيانات تعريف الجدول.</p></td>
      <td><p><code translate="no">parquet</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">snapshot_id</code></p></td>
-     <td><p>معرف لقطة صالح من بيانات تعريف جدول Iceberg. لا ينطبق هذا المعامل إلا عند تعيين <code translate="no">format</code> إلى <code translate="no">iceberg-table</code>.</p></td>
+     <td><p>معرف لقطة صالح من بيانات تعريف الجدول المصدر. بالنسبة لـ Iceberg (<code translate="no">iceberg-table</code>)، فإنه يحدد لقطة Iceberg المراد قراءتها. بالنسبة لـ Lance (<code translate="no">lance-table</code>)، فإنه يحدد إصدارًا معينًا من مجموعة بيانات Lance، بحيث تستمر عمليات التحديث في قراءة هذا الإصدار حتى بعد الكتابة فوق مجموعة البيانات. تجاهله لقراءة أحدث إصدار دائمًا. لا ينطبق هذا المعامل إلا عند تعيين <code translate="no">format</code> إلى <code translate="no">iceberg-table</code> أو <code translate="no">lance-table</code>.</p></td>
      <td><p><code translate="no">473984310232959286</code></p></td>
    </tr>
    <tr>
      <td><p><code translate="no">extfs</code></p></td>
-     <td><p>إعدادات نظام الملفات الخارجي في بنية JSON محولة إلى سلسلة نصية.</p></td>
+     <td><p>إعدادات نظام الملفات الخارجية في بنية JSON محولة إلى سلسلة نصية.</p></td>
      <td><p>--</p></td>
    </tr>
 </table>
 <p><details summary="Iceberg table example"></p>
-<p>بالنسبة لجدول Iceberg على AWS S3، يستخدم <code translate="no">external_spec</code> التالي مصادقة IAM. يجب أن يكون لنشر Milvus بالفعل حق الوصول إلى ملف JSON الخاص بالبيانات الوصفية وملفات البيان والبيانات التي يشير إليها.</p>
+<p>بالنسبة لجدول Iceberg على AWS S3، يستخدم الرابط التالي <code translate="no">external_spec</code> مصادقة IAM. يجب أن يكون لنشر Milvus بالفعل حق الوصول إلى ملف JSON الخاص بالبيانات الوصفية وملفات البيان والبيانات التي يشير إليها.</p>
 <p>اضبط <code translate="no">external_source</code> على ملف البيانات الوصفية الخاص بك، مثل <code translate="no">s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json</code>. استبدل <code translate="no">snapshot_id</code> بمعرف لقطة موجود في ذلك الملف وقم بتعديل <code translate="no">extfs</code> وفقًا لبيئة التخزين الخاصة بك.</p>
 <pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;iceberg-table&quot;</span><span class="hljs-punctuation">,</span>
@@ -186,6 +186,20 @@ schema := entity.NewSchema().
 <span class="hljs-punctuation">}</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>للاطلاع على مزودي التخزين المدعومين وقيود Iceberg، راجع <a href="/docs/ar/storage-v3.md">التخزين V3</a>.</p>
+<p></details></p>
+<p><details summary="Lance dataset example"></p>
+<p>بالنسبة لدليل مجموعة بيانات Lance على AWS S3، قم بتعيين <code translate="no">external_source</code> إلى عنوان URI لدليل مجموعة البيانات و <code translate="no">format</code> إلى <code translate="no">lance-table</code>. لتثبيت إصدار ثابت من مجموعة البيانات بدلاً من قراءة أحدث إصدار دائمًا، أضف <code translate="no">snapshot_id</code> مع رقم إصدار Lance المستهدف.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;lance-table&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;snapshot_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p><code translate="no">snapshot_id</code> يقبل رقم الإصدار كرقم JSON أو سلسلة رقمية، مثل <code translate="no">&quot;1&quot;</code>. بعد تحديث المجموعة، تأكد من قراءة الإصدار المثبت من خلال مقارنة عدد الصفوف — على سبيل المثال، <code translate="no">count(*)</code> من خلال استعلام أو إحصائية <code translate="no">row_count</code> الخاصة بالمجموعة — بعدد الصفوف في ذلك الإصدار من مجموعة البيانات. يتم رفض أي قيمة لا يمكن تحليلها كعدد صحيح، مثل <code translate="no">&quot;v2&quot;</code>: حيث يفشل إنشاء المجموعة أو تحديثها مع ظهور خطأ «مواصفات غير صالحة»، بدلاً من الرجوع صامتًا إلى أحدث إصدار. ولا يؤدي إلا حذف <code translate="no">snapshot_id</code> إلى اختيار أحدث إصدار عند التحديث.</p>
 <p></details></p>
 <p><details summary="Authentication Options"></p>
 <p>تتوفر لك الخيارات التالية لتعيين إعدادات المصادقة:</p>
@@ -355,7 +369,7 @@ schema := entity.NewSchema().
 <p>في هذه الحالة، يجب على مالك الحاوية إنشاء دور IAM يقوم بما يلي</p>
 <ul>
 <li><p>يربط <code translate="no">AmazonS3FullAccess</code> أو سياسة أكثر دقة للوصول إلى الحاوية.</p></li>
-<li><p>يتضمن سياسة " <code translate="no">sts:ExternalId</code> " محددة ذاتيًا في حقل "Condition" الخاص بسياسة الثقة (Trust Policy) للدور.</p></li>
+<li><p>يتضمن سياسة " <code translate="no">sts:ExternalId</code> " محددة ذاتيًا في حقل "Condition" (الشرط) في سياسة الثقة الخاصة بالدور.</p></li>
 </ul>
 <p>بعد ذلك، يجب على مالك الحاوية تزويدك بـ ARN لدور IAM والمعرف الخارجي (External ID) حتى تتمكن من استدعاء <code translate="no">sts:AssumeRole</code> باستخدام تلك القيم لتولي دور IAM.</p>
 <p>فيما يلي مثال على سياسة أذونات تُرفق بدور IAM مع الأذونات المسموح بها. يمكنك تعديلها لتلبية متطلباتك.</p>
@@ -454,10 +468,66 @@ schema := entity.NewSchema().
    </tr>
    <tr>
      <td><p><code translate="no">extfs.load_frequency</code></p></td>
-     <td><p>الفاصل الزمني الذي يسترد فيه Milvus بيانات اعتماد المصادقة المؤقتة بالثواني.</p></td>
+     <td><p>مدة الصلاحية المطلوبة (TTL) لبيانات الاعتماد المؤقتة، بالثواني.</p></td>
      <td><p><code translate="no">900</code></p></td>
    </tr>
 </table>
+<h3 id="Use-a-credential-broker" class="common-anchor-header">استخدم وسيط بيانات الاعتماد<button data-href="#Use-a-credential-broker" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>بدلاً من تضمين بيانات الاعتماد الثابتة في <code translate="no">external_spec</code> ، يمكنك جعل Milvus يجلب بيانات اعتماد التخزين المحددة المدة من خدمة وسيط بيانات الاعتماد. اضبط <code translate="no">extfs.credential_endpoint</code> على عنوان URL لنقطة نهاية HTTP(S) للوسيط؛ تُستخدم بيانات الاعتماد التي يعيدها للوصول إلى البيانات الخارجية، ويجب أن تكون نقطة نهاية الوسيط نفسها مدرجة في قائمة المسموح بها من قبل مشغل المجموعة. يقوم Milvus بإعادة التحقق من صحة المصدر الخارجي والمواصفات عند كل تحديث، لذا إذا تمت إزالة نقطة النهاية لاحقًا من <code translate="no">common.security.credentialBrokerAllowedEndpoints</code> ، فستفشل مهام التحديث اللاحقة مع ظهور خطأ <code translate="no">external source/spec failed revalidation</code>.</p>
+<pre><code translate="no" class="language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;format&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;extfs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;cloud_provider&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;aws&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;region&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;us-west-2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;use_iam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;true&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;credential_endpoint&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://broker.example.com/token?scope=s3&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>تختلف الإعدادات المطلوبة باختلاف مزود التخزين:</p>
+<table>
+   <tr>
+      <th><p>مزود الخدمة</p></th>
+      <th><p>الإعدادات المطلوبة إلى جانب <code translate="no">credential_endpoint</code></p></th>
+      <th><p>الإعدادات المرفوضة</p></th>
+   </tr>
+   <tr>
+      <td><p>متوافق مع S3 (<code translate="no">cloud_provider</code> من <code translate="no">aws</code> أو <code translate="no">aliyun</code> أو <code translate="no">tencent</code>)</p></td>
+      <td><p><code translate="no">region</code>، بالإضافة إلى <code translate="no">role_arn</code> (أو <code translate="no">use_iam: "true"</code> لجعل الوسيط يستخدم هوية IAM الخاصة به بدلاً من تولي الدور)</p></td>
+      <td><p><code translate="no">access_key_id</code>، <code translate="no">access_key_value</code> ، <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>GCP (<code translate="no">cloud_provider</code> أو <code translate="no">gcp</code>)</p></td>
+      <td><p><code translate="no">use_iam: "true"</code> لاستخدام هوية الوسيط الخاصة، أو <code translate="no">gcp_target_service_account</code> للانتحال باسم حساب خدمة مستهدف</p></td>
+      <td><p><code translate="no">role_arn</code>، <code translate="no">access_key_id</code> ، <code translate="no">access_key_value</code> ، <code translate="no">external_id</code> ، <code translate="no">session_name</code> ، <code translate="no">anonymous</code></p></td>
+   </tr>
+   <tr>
+      <td><p>Azure (<code translate="no">cloud_provider</code> لـ <code translate="no">azure</code> ، مع عنوان URI المصدر <code translate="no">azure://</code> )</p></td>
+      <td><p><code translate="no">access_key_id</code> الذي يحمل اسم حساب التخزين، بالإضافة إلى <code translate="no">azure_client_id</code> و <code translate="no">azure_tenant_id</code> و <code translate="no">region</code> ؛ مع <code translate="no">use_iam: "true"</code> ، لا يُطلب سوى اسم حساب التخزين عندما يشير عنوان URI المصدر إلى سلطة Azure Storage (<code translate="no">azure://&lt;authority&gt;/&lt;container&gt;/&lt;path&gt;</code>). مع النموذج <code translate="no">azure://&lt;container&gt;/&lt;path&gt;</code> ، لا يزال <code translate="no">region</code> مطلوبًا حتى يمكن تحديد السلطة.</p></td>
+      <td><p><code translate="no">access_key_value</code>، <code translate="no">role_arn</code> ، <code translate="no">gcp_target_service_account</code> ، <code translate="no">anonymous</code> ؛ كما يرفض وسيط IAM أيضًا <code translate="no">external_id</code> و <code translate="no">session_name</code></p></td>
+   </tr>
+</table>
+<div class="alert note">
+<ul>
+<li>وسيط بيانات الاعتماد ليس وضعًا مستقلًا لبيانات الاعتماد: إلى جانب <code translate="no">credential_endpoint</code> ، يجب أن تتضمن المواصفات إعدادات الهوية السحابية لمزود الخدمة — <code translate="no">role_arn</code> أو <code translate="no">use_iam: &quot;true&quot;</code> للمزودين المتوافقين مع S3، و <code translate="no">use_iam: &quot;true&quot;</code> أو <code translate="no">gcp_target_service_account</code> لـ GCP، وإعدادات Azure المذكورة أعلاه. تظل إعدادات الهوية هذه متنافية فيما بينها ومع AK/SK الثابت و <code translate="no">anonymous=true</code>: يمكن لـ <code translate="no">external_spec</code> استخدام واحد منها فقط.</li>
+<li>الإعداد الاختياري <code translate="no">load_frequency</code> هو مدة الصلاحية المطلوبة (TTL) لبيانات الاعتماد المؤقتة، بالثواني. يجب أن يكون عددًا صحيحًا يتراوح بين 900 و3600 بالنسبة لوسطاء بيانات الاعتماد المتوافقين مع S3 وGCP ولوسيط Azure IAM؛ ولا يفرض وضع وسيط Azure غير IAM هذا النطاق.</li>
+<li>يجب على مشغل المجموعة إدراج نقطة نهاية الوسيط في قائمة المسموح بها في <code translate="no">common.security.credentialBrokerAllowedEndpoints</code>. يكون الإعداد الافتراضي لهذه التهيئة هو قائمة فارغة، مما يعني رفض جميع طلبات وسطاء بيانات الاعتماد. للحصول على التفاصيل، راجع <a href="/docs/ar/configure_common.md#commonsecuritycredentialBrokerAllowedEndpoints">common.security.credentialBrokerAllowedEndpoints</a>.</li>
+</ul>
+</div>
 <p></details></p>
 <h2 id="Step-2-Add-fields" class="common-anchor-header">الخطوة 2: إضافة الحقول<button data-href="#Step-2-Add-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -585,8 +655,55 @@ schema.<span class="hljs-built_in">AddField</span>(milvus::<span class="hljs-bui
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
 <ul>
-<li>بالإضافة إلى الحقول ذات المستوى الأعلى، يمكن أن تتضمن المجموعة الخارجية حقول StructArray التي تُقرأ عناصرها من عمود Struct أو قائمة Structs في مصدر البيانات الخارجي. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل StructArray في مجموعة خارجية</a>.</li>
-<li>الحقل الديناميكي متاح فقط في المجموعات الخارجية التي تستخدم تنسيق « <code translate="no">milvus-table</code> »، حيث يتم توفير العمود المخفي « <code translate="no">$meta</code> » من خلال لقطة المصدر. يفشل تمكين الحقل الديناميكي في مجموعة خارجية بأي تنسيق آخر. لمزيد من التفاصيل، راجع <a href="/docs/ar/enable-dynamic-field.md">«تمكين الحقل الديناميكي</a>».</li>
+<li>بالإضافة إلى الحقول ذات المستوى الأعلى، يمكن أن تتضمن المجموعة الخارجية حقول StructArray التي تُقرأ عناصرها من عمود Struct أو قائمة من Structs في مصدر البيانات الخارجي. لمزيد من التفاصيل، راجع <a href="/docs/ar/create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307">استخدام حقل StructArray في مجموعة خارجية</a>.</li>
+<li>الحقل الديناميكي متاح فقط في المجموعات الخارجية التي تستخدم تنسيق « <code translate="no">milvus-table</code> »، حيث يتم توفير العمود المخفي « <code translate="no">$meta</code> » بواسطة لقطة المصدر. يفشل تمكين الحقل الديناميكي في مجموعة خارجية بأي تنسيق آخر. لمزيد من التفاصيل، راجع <a href="/docs/ar/enable-dynamic-field.md">«تمكين الحقل الديناميكي</a>».</li>
+</ul>
+</div>
+<h3 id="Map-precomputed-sparse-vectors" class="common-anchor-header">تعيين المتجهات المتفرقة المحسوبة مسبقًا<button data-href="#Map-precomputed-sparse-vectors" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>يمكن للمجموعة الخارجية أن تكشف عن حقل متجه متفرق يتم حساب قيمه مسبقًا في البيانات المصدر. قم بإعلان الحقل على أنه <code translate="no">SPARSE_FLOAT_VECTOR</code> وقم بتعيينه إلى العمود المصدر باستخدام <code translate="no">external_field</code> كما تفعل مع أي حقل آخر:</p>
+<pre><code translate="no" class="language-python">schema.add_field(
+    field_name=<span class="hljs-string">&quot;sparse_vec&quot;</span>,
+    datatype=DataType.SPARSE_FLOAT_VECTOR,
+    external_field=<span class="hljs-string">&quot;sparse_vec&quot;</span> <span class="hljs-comment"># column name in the external data file</span>
+)
+<button class="copy-code-btn"></button></code></pre>
+<p>يمكن للعمود المصدر تخزين المتجهات المتفرقة بأي من التمثيلات التالية، شريطة أن يدعم تنسيق ملف المصدر ذلك:</p>
+<table>
+<thead>
+<tr><th>الصيغة</th><th>الوصف</th></tr>
+</thead>
+<tbody>
+<tr><td>Arrow <code translate="no">map&lt;index, weight&gt;</code></td><td>عمود خريطة السهم (Arrow Map) ذو مؤشرات صحيحة وأوزان ذات نقاط عائمة.</td></tr>
+<tr><td>Arrow <code translate="no">struct&lt;indices: list&lt;I&gt;, values: list&lt;V&gt;&gt;</code></td><td>عمود Struct يحتوي على قوائم متوازية للفهرس والوزن. قد تكون القوائم الفرعية من نوع <code translate="no">list</code> أو <code translate="no">large_list</code>.</td></tr>
+<tr><td>ثنائي</td><td>بايتات خام تشفر أزواجًا متتالية من الفهرس والوزن ( <code translate="no">(uint32, float32)</code> ). لا يلزم وجود قائمة منفصلة من الأوزان ( <code translate="no">dim</code> ).</td></tr>
+</tbody>
+</table>
+<p>قد تكون أنواع الفهارس (<code translate="no">I</code>) من النوع <code translate="no">int32</code> أو <code translate="no">uint32</code> أو <code translate="no">int64</code> أو <code translate="no">uint64</code> ، وقد تكون أنواع الأوزان (<code translate="no">V</code>) من النوع <code translate="no">float32</code> أو <code translate="no">float64</code>.</p>
+<p>عند قراءة البيانات الخارجية، يتم توحيد الصفوف حسب الفهارس التصاعدية دون تعديل الملفات المصدرية. يتم رفض الصفوف المصدرية التالية:</p>
+<ul>
+<li>الصفوف التي تحتوي على مؤشرات مكررة.</li>
+<li>الصفوف التي تحتوي على مؤشر خارج النطاق <code translate="no">[0, UINT32_MAX)</code>.</li>
+<li>الصفوف التي تحتوي على وزن سالب أو غير محدود، أو وزن لا يتناسب مع float32.</li>
+<li>الصفوف الثنائية التي لا تحتوي على أزواج كاملة من <code translate="no">(uint32, float32)</code>.</li>
+</ul>
+<p>يكون التعامل مع القيم الفارغة متساهلًا على مستوى الصفوف بأكملها ولكنه صارم داخلها: تقبل الحقول القابلة للقيمة الفارغة الصفوف الفارغة، وتظل الصفوف الفارغة متجهات متفرقة فارغة، كما أن البنية (Struct) غير الفارغة التي تكون قائمتاها الفرعيتان فارغتين تمثل أيضًا متجهًا فارغًا. ومع ذلك، يتم رفض البنية التي تحتوي على قائمة فرعية فارغة واحدة فقط، أو مؤشرات أو أوزان فارغة داخل قائمة.</p>
+<div class="alert note">
+<ul>
+<li>تتبع إضافة حقل متجه متفرق إلى مجموعة خارجية تم إنشاؤها مسبقًا نفس قواعد تطور المخطط مثل الحقول الأخرى: قم بتعيينها باستخدام <code translate="no">external_field</code> وقم بتحديث المجموعة. لمعرفة حدود التطور، راجع <a href="/docs/ar/alter-external-collection-schema.md">«تعديل مخطط المجموعة الخارجية</a>».</li>
 </ul>
 </div>
 <h2 id="Step-3-Create-a-collection" class="common-anchor-header">الخطوة 3: إنشاء مجموعة<button data-href="#Step-3-Create-a-collection" class="anchor-icon" translate="no">
@@ -1071,7 +1188,7 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
 <p>عملية التحديث غير متزامنة، لذا تحتاج إلى إعداد تكرار لمراقبة تقدمها.</p>
 <div class="alert note">
 <ul>
-<li><p>تقوم عملية التحديث بمسح البيانات الوصفية لملفات البيانات وإنشاء ملفات البيان وفقًا لذلك. وعادةً ما تستغرق هذه العملية ما بين 150 و250 مللي ثانية.</p></li>
+<li><p>تقوم عملية التحديث بمسح البيانات الوصفية لملفات البيانات وإنشاء ملفات البيان وفقًا لذلك. وعادةً ما تستغرق هذه العملية من 150 إلى 250 مللي ثانية.</p></li>
 <li><p>تسجل ملفات البيان التعيين بين البيانات الوصفية في Milvus والصفوف في الملفات الخارجية.</p></li>
 <li><p>إذا كان هناك تحديث لبياناتك المصدرية، فستحتاج إلى استدعاء عملية التحديث يدويًا مرة أخرى للحفاظ على تحديث Milvus.</p></li>
 <li><p>يؤدي التحديث الذي يتطلب إزالة جميع البيانات الوصفية النشطة دون أي إدخالات إلى الرفض.</p></li>
@@ -1092,6 +1209,6 @@ status = client-&gt;<span class="hljs-built_in">RefreshExternalCollection</span>
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>بمجرد تحديث المجموعة الخارجية، يمكنك تحميل المجموعة وإطلاقها وإجراء عمليات بحث واستعلامات عن التشابه في المجموعة الخارجية كما تفعل في أي مجموعة مُدارة، باستثناء أن المجموعات الموجودة في قاعدة بيانات للحوسبة عند الطلب يجب أن تكون مرفقة بمجموعة عند الطلب لإجراء عمليات البحث والاستعلامات.</p>
+    </button></h2><p>بمجرد تحديث المجموعة الخارجية، يمكنك تحميل المجموعة وإطلاقها وإجراء عمليات البحث عن التشابه والاستعلامات في المجموعة الخارجية كما تفعل في أي مجموعة مُدارة، باستثناء أن المجموعات الموجودة في قاعدة بيانات للحوسبة عند الطلب يجب أن تكون مرفقة بمجموعة عند الطلب لإجراء عمليات البحث والاستعلامات.</p>
 <p>قبل إجراء عمليات DQL، مثل البحث والاستعلام والحصول والبحث المختلط، تحتاج إلى إنشاء جلسة عمل لربط موارد الحوسبة الخاصة بمجموعة حسب الطلب.</p>
 <p>إذا احتوى مصدر البيانات الخارجي لاحقًا على حقل آخر تريد عرضه في Milvus، فقم بإضافة حقل إلى مخطط المجموعة الخارجية وقم بتحديث المجموعة الخارجية مرة أخرى. للحصول على التفاصيل، راجع <a href="/docs/ar/alter-external-collection-schema.md">«تعديل مخطط المجموعة الخارجية</a>».</p>

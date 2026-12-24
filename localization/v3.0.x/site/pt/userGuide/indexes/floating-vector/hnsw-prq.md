@@ -3,7 +3,7 @@ id: hnsw-prq.md
 title: HNSW_PRQ
 summary: >-
   O HNSW_PRQ combina grafos Hierarchical Navigable Small World (HNSW) com a
-  Quantização Residual de Produto (PRQ), oferecendo um método avançado de
+  Quantização Residual de Produtos (PRQ), oferecendo um método avançado de
   indexação vetorial que permite ajustar com precisão o equilíbrio entre o
   tamanho do índice e a precisão. A PRQ vai além da Quantização de Produto (PQ)
   tradicional, introduzindo uma etapa de quantização residual (RQ) para capturar
@@ -136,7 +136,7 @@ summary: >-
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Para criar um índice « <code translate="no">HNSW_PRQ</code> » num campo vetorial no Milvus, utilize o método « <code translate="no">add_index()</code> », especificando « <code translate="no">index_type</code> », « <code translate="no">metric_type</code> » e parâmetros adicionais para o índice.</p>
+    </button></h2><p>Para criar um índice de « <code translate="no">HNSW_PRQ</code> » num campo vetorial no Milvus, utilize o método « <code translate="no">add_index()</code> », especificando « <code translate="no">index_type</code> », « <code translate="no">metric_type</code> » e parâmetros adicionais para o índice.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> MilvusClient
 
 <span class="hljs-comment"># Prepare index building params</span>
@@ -160,7 +160,7 @@ index_params.add_index(
 <button class="copy-code-btn"></button></code></pre>
 <p>Nesta configuração:</p>
 <ul>
-<li><p><code translate="no">index_type</code>: O tipo de índice a ser criado. Neste exemplo, defina o valor como « <code translate="no">HNSW_PQ</code> ».</p></li>
+<li><p><code translate="no">index_type</code>: O tipo de índice a ser criado. Neste exemplo, defina o valor como « <code translate="no">HNSW_PRQ</code> ».</p></li>
 <li><p><code translate="no">metric_type</code>: O método utilizado para calcular a distância entre vetores. Os valores suportados incluem <code translate="no">COSINE</code>, <code translate="no">L2</code> e <code translate="no">IP</code>. Para mais detalhes, consulte <a href="/docs/pt/metric.md">Tipos</a> de <a href="/docs/pt/metric.md">métricas</a>.</p></li>
 <li><p><code translate="no">params</code>: Opções de configuração adicionais para a criação do índice. Para mais detalhes, consulte <a href="/docs/pt/hnsw-prq.md#Index-building-params">Parâmetros de criação de índices</a>.</p></li>
 </ul>
@@ -198,7 +198,7 @@ res = MilvusClient.search(
 <button class="copy-code-btn"></button></code></pre>
 <p>Nesta configuração:</p>
 <ul>
-<li><code translate="no">params</code>: Opções de configuração adicionais para a pesquisa no índice. Para mais detalhes, consulte <a href="/docs/pt/hnsw-prq.md#Index-specific-search-params">«Parâmetros de pesquisa específicos do índice</a>».</li>
+<li><code translate="no">params</code>: Opções de configuração adicionais para a pesquisa no índice. Para mais detalhes, consulte <a href="/docs/pt/hnsw-prq.md#Index-specific-search-params">Parâmetros de pesquisa específicos do índice</a>.</li>
 </ul>
 <h2 id="Index-params" class="common-anchor-header">Parâmetros do índice<button data-href="#Index-params" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -215,7 +215,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Esta secção apresenta uma visão geral dos parâmetros utilizados para criar um índice e efetuar pesquisas no índice.</p>
+    </button></h2><p>Esta secção apresenta uma visão geral dos parâmetros utilizados para criar um índice e realizar pesquisas no índice.</p>
 <h3 id="Index-building-params" class="common-anchor-header">Parâmetros de criação do índice<button data-href="#Index-building-params" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -231,7 +231,7 @@ res = MilvusClient.search(
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>A tabela seguinte enumera os parâmetros que podem ser configurados no « <code translate="no">params</code> » ao <a href="/docs/pt/hnsw-prq.md#Build-index">criar um índice</a>.</p>
+    </button></h3><p>A tabela seguinte lista os parâmetros que podem ser configurados no « <code translate="no">params</code> » ao <a href="/docs/pt/hnsw-prq.md#Build-index">criar um índice</a>.</p>
 <table>
    <tr>
      <th></th>
@@ -250,14 +250,14 @@ Este parâmetro afeta diretamente tanto a construção do índice como a pesquis
 <p><strong>Valor predefinido</strong>: <code translate="no">30</code> (até 30 arestas de saída e 30 arestas de entrada por nó)</p></td>
      <td><p>Um valor maior de « <code translate="no">M</code> » geralmente conduz a <strong>uma maior precisão</strong>, mas <strong>aumenta a sobrecarga de memória</strong> e <strong>torna mais lentas tanto a construção do índice como a pesquisa</strong>.
 Considere aumentar « <code translate="no">M</code> » para conjuntos de dados com elevada dimensionalidade ou quando for crucial obter uma elevada taxa de recuperação.</p>
-<p>Considere diminuir o parâmetro ` <code translate="no">M</code> ` quando a utilização de memória e a velocidade de pesquisa forem as principais preocupações.</p>
+<p>Considere diminuir o valor de ` <code translate="no">M</code> ` quando a utilização de memória e a velocidade de pesquisa forem as principais preocupações.</p>
 <p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [5, 100].</p></td>
    </tr>
    <tr>
      <td></td>
      <td><p><code translate="no">efConstruction</code></p></td>
      <td><p>Número de vizinhos candidatos considerados para ligação durante a construção do índice.
-Para cada novo elemento, é avaliado um conjunto maior de candidatos, mas o número máximo de ligações efetivamente estabelecidas continua a ser limitado por <code translate="no">M</code>.</p></td>
+É avaliado um conjunto maior de candidatos para cada novo elemento, mas o número máximo de ligações efetivamente estabelecidas continua a ser limitado por <code translate="no">M</code>.</p></td>
      <td><p><strong>Tipo</strong>: Inteiro
  <strong>Intervalo</strong>: [1, <em>int_max</em>]</p>
 <p><strong>Valor predefinido</strong>: <code translate="no">360</code></p></td>
@@ -273,7 +273,7 @@ Considere aumentar « <code translate="no">efConstruction</code> » para melhora
      <td><p><strong>Tipo</strong>: Inteiro
  <strong>Intervalo</strong>: [1, 65536]</p>
 <p><strong>Valor predefinido</strong>: Nenhum</p></td>
-     <td><p>Um valor mais elevado de <code translate="no">m</code> pode melhorar a precisão, mas também aumenta a complexidade computacional e o consumo de memória.
+     <td><p>Um valor mais elevado para <code translate="no">m</code> pode melhorar a precisão, mas também aumenta a complexidade computacional e o consumo de memória.
  <code translate="no">m</code> deve ser um divisor da dimensão do vetor (<em>D</em>) para garantir uma decomposição adequada. Um valor frequentemente recomendado é <em>m = D/2</em>.</p>
 <p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [D/8, D].</p></td>
    </tr>
@@ -281,7 +281,7 @@ Considere aumentar « <code translate="no">efConstruction</code> » para melhora
      <td></td>
      <td><p><code translate="no">nbits</code></p></td>
      <td><p>O número de bits utilizados para representar o índice do centroide de cada subvetor na forma comprimida. Determina diretamente o tamanho de cada livro de códigos.
- Cada livro de códigos conterá<sup>2nbits</sup> de centróides. Por exemplo, se <code translate="no">nbits</code> for definido como 8, cada subvetor será representado por um índice de centróide de 8 bits. Isto permite<sup>2⁸</sup> (256) centróides possíveis no livro de códigos para esse subvetor.</p></td>
+ Cada livro de códigos conterá<sup>2n bits de índices</sup> de centroides. Por exemplo, se « <code translate="no">nbits</code> » for definido como 8, cada subvetor será representado por um índice de centroide de 8 bits. Isto permite<sup>2⁸</sup> (256) centroides possíveis no livro de códigos para esse subvetor.</p></td>
      <td><p><strong>Tipo</strong>: Inteiro
  <strong>Intervalo</strong>: [1, 24]</p>
 <p><strong>Valor predefinido</strong>: <code translate="no">8</code></p></td>
@@ -292,7 +292,7 @@ Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [
      <td></td>
      <td><p><code translate="no">nrq</code></p></td>
      <td><p>Controla o número de subquantizadores residuais utilizados na fase RQ. Um maior número de subquantizadores permite, potencialmente, uma maior compressão, mas pode introduzir uma maior perda de informação.</p></td>
-     <td><p><strong>Tipo</strong>: Número inteiro
+     <td><p><strong>Tipo</strong>: Inteiro
  <strong>Intervalo</strong>: [1, 16]</p>
 <p><strong>Valor predefinido</strong>: <code translate="no">2</code></p></td>
      <td><p>Um valor mais elevado de « <code translate="no">nrq</code> » permite etapas adicionais de subquantização residual, o que pode levar a uma reconstrução mais precisa dos vetores originais. No entanto, isso também implica armazenar e calcular mais subquantizadores, resultando num tamanho de índice maior e numa maior sobrecarga computacional.</p></td>
@@ -351,13 +351,13 @@ Esta precisão deve ser superior à dos vetores comprimidos (conforme definido p
 <p><strong>Valor predefinido</strong>: <em>limit</em> (TopK vizinhos mais próximos a devolver)</p></td>
      <td><p>Um valor maior de « <code translate="no">ef</code> » geralmente conduz a <strong>uma maior precisão de pesquisa</strong>, uma vez que são considerados mais vizinhos potenciais. No entanto, isto também <strong>aumenta o tempo de pesquisa</strong>.
 Considere aumentar « <code translate="no">ef</code> » quando for essencial alcançar uma elevada taxa de recuperação e a velocidade de pesquisa for menos importante.</p>
-<p>Considere diminuir o ` <code translate="no">ef</code> ` para dar prioridade a pesquisas mais rápidas, especialmente em cenários em que uma ligeira redução na precisão é aceitável.</p>
+<p>Considere diminuir o « <code translate="no">ef</code> » para dar prioridade a pesquisas mais rápidas, especialmente em cenários em que uma ligeira redução na precisão é aceitável.</p>
 <p>Na maioria dos casos, recomendamos que defina um valor dentro deste intervalo: [K, 10K].</p></td>
    </tr>
    <tr>
      <td><p>PRQ</p></td>
      <td><p><code translate="no">refine_k</code></p></td>
-     <td><p>O fator de ampliação que controla quantos candidatos adicionais são analisados durante a fase de refinamento (reclassificação), em relação aos primeiros K resultados solicitados.</p></td>
+     <td><p>O fator de ampliação que controla quantos candidatos adicionais são analisados durante a fase de refinamento (reclassificação), em relação aos K primeiros resultados solicitados.</p></td>
      <td><p><strong>Tipo</strong>: Float
  <strong>Intervalo</strong>: [1, <em>float_max</em>)</p>
 <p><strong>Valor predefinido</strong>: 1</p></td>

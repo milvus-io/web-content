@@ -49,11 +49,11 @@ summary: >-
 <tr><td>Filtrar por um campo escalar de nível superior, como <code translate="no">category</code>.</td><td>Expressão de filtro regular.</td><td>Seleciona entidades pai antes ou durante a pesquisa.</td></tr>
 <tr><td>Restringe a pesquisa vetorial ao nível do elemento aos elementos Struct que correspondam às condições escalares.</td><td><code translate="no">element_filter</code>.</td><td>Pesquisa apenas os elementos Struct correspondentes e pode devolver os deslocamentos dos elementos correspondentes.</td></tr>
 <tr><td>Seleciona entidades consoante se algum, todos ou um número específico de elementos Struct correspondam a um predicado.</td><td><code translate="no">MATCH_ANY</code>, <code translate="no">MATCH_ALL</code>, <code translate="no">MATCH_LEAST</code>, <code translate="no">MATCH_MOST</code> ou <code translate="no">MATCH_EXACT</code>.</td><td>Filtragem ao nível da linha. Estes operadores não devolvem deslocamentos por si próprios.</td></tr>
-<tr><td>Testar a posição de um elemento, contar elementos da Struct ou verificar valores de subcampos em todos os elementos sem <code translate="no">$[...]</code>.</td><td>Caminhos StructArray ao nível da linha, tais como <code translate="no">chunks[0][section]</code>, <code translate="no">array_length(chunks)</code> ou <code translate="no">array_contains(chunks[section], ...)</code>.</td><td>Filtragem ao nível da linha. Para a sintaxe, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>.</td></tr>
+<tr><td>Teste a posição de um elemento, conte elementos da Struct ou verifique valores de subcampos em todos os elementos sem <code translate="no">$[...]</code>.</td><td>Caminhos StructArray ao nível da linha, tais como <code translate="no">chunks[0][section]</code>, <code translate="no">array_length(chunks)</code> ou <code translate="no">array_contains(chunks[section], ...)</code>.</td><td>Filtragem ao nível da linha. Para a sintaxe, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>.</td></tr>
 </tbody>
 </table>
 <div class="alert note">
-<p>Esta página explica como utilizar filtros StructArray em fluxos de trabalho de pesquisa. Para conhecer as regras sintáticas completas, os tipos de predicados suportados e a matriz de predicados não suportados, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>.</p>
+<p>Esta página explica como utilizar filtros StructArray em fluxos de trabalho de pesquisa. Para conhecer as regras completas de sintaxe, os tipos de predicados suportados e a matriz de predicados não suportados, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>.</p>
 </div>
 <h2 id="Filter-by-top-level-fields" class="common-anchor-header">Filtrar por campos de nível superior<button data-href="#Filter-by-top-level-fields" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -542,7 +542,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Utilize os operadores « <code translate="no">MATCH_*</code> » quando o filtro tiver de determinar se uma entidade pai se qualifica com base nos seus elementos «Struct». Estes operadores são filtros ao nível da linha: selecionam entidades, mas não devolvem, por si só, os deslocamentos dos elementos.</p>
+    </button></h2><p>Utilize os operadores « <code translate="no">MATCH_*</code> » quando o filtro tiver de decidir se uma entidade pai se qualifica com base nos seus elementos «Struct». Estes operadores são filtros ao nível da linha: selecionam entidades, mas não devolvem, por si só, os deslocamentos dos elementos.</p>
 <table>
 <thead>
 <tr><th>Operador</th><th>Utilize-o quando</th><th>Exemplo</th></tr>
@@ -1060,7 +1060,7 @@ curl --request POST \
     &quot;outputFields&quot;: [&quot;doc_id&quot;, &quot;title&quot;, &quot;category&quot;, &quot;chunks[text]&quot;, &quot;chunks[section]&quot;, &quot;chunks[quality_score]&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Ambas as sub-solicitações aplicam o ` <code translate="no">category == &quot;search&quot;</code>`. A expressão ` <code translate="no">chunk_req</code> ` também restringe os elementos `Struct` que participam na sua pesquisa vetorial. Para combinações de pesquisa híbrida suportadas e limites específicos da versão, consulte <a href="/docs/pt/hybrid-search-with-structarray.md">Pesquisa híbrida com StructArray</a> e <a href="/docs/pt/structarray-limits.md">Limites do StructArray</a>.</p>
+<p>Ambas as sub-solicitações aplicam o ` <code translate="no">category == &quot;search&quot;</code>`. A expressão ` <code translate="no">chunk_req</code> ` também restringe os elementos Struct que participam na sua pesquisa vetorial. Para combinações de pesquisa híbrida suportadas e limites específicos de cada versão, consulte <a href="/docs/pt/hybrid-search-with-structarray.md">Pesquisa híbrida com StructArray</a> e <a href="/docs/pt/structarray-limits.md">Limites do StructArray</a>.</p>
 <h2 id="Predicate-support-summary" class="common-anchor-header">Resumo do suporte a predicados<button data-href="#Predicate-support-summary" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1089,7 +1089,7 @@ curl --request POST \
 <tr><td>Subcampos vetoriais</td><td>Não são suportados como entradas de predicados escalares d <code translate="no">$[...]</code>. Em vez disso, utilize subcampos vetoriais através da pesquisa vetorial.</td></tr>
 </tbody>
 </table>
-<p>Para casos não suportados, tais como percursos JSON, funções de correspondência de texto, funções de geometria, expressões Timestamptz e chamadas de funções genéricas, bem como para as funções de contentores de matrizes e predicados nulos que o ` <code translate="no">$[...]</code> ` suporta a partir do Milvus 3.0.6, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>.</p>
+<p>Para casos não suportados, tais como percursos JSON, funções de geometria, expressões Timestamptz e chamadas a funções genéricas, bem como para as funções de contentores de matrizes e predicados nulos que o ` <code translate="no">$[...]</code> ` suporta a partir do Milvus 3.0.6, consulte <a href="/docs/pt/struct-array-operators.md">Operadores StructArray</a>. No Milvus 3.0.8 e versões posteriores, as funções de correspondência de texto são suportadas num subcampo escalar <code translate="no">VARCHAR</code> com os sinalizadores do analisador definidos; consulte <a href="/docs/pt/struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308">Correspondência de texto em subcampos VARCHAR</a>.</p>
 <h2 id="Common-mistakes" class="common-anchor-header">Erros comuns<button data-href="#Common-mistakes" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -1106,9 +1106,9 @@ curl --request POST \
         ></path>
       </svg>
     </button></h2><ul>
-<li><p>Utilizar ` <code translate="no">$[subfield]</code> ` fora de ` <code translate="no">element_filter</code> ` ou ` <code translate="no">MATCH_*</code>`.</p></li>
-<li><p>Utilizar ` <code translate="no">chunks.section</code> ` em vez da sintaxe do operador `StructArray`, como ` <code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code>`.</p></li>
-<li><p>Utilizar <code translate="no">element_filter</code> quando apenas é necessária uma filtragem ao nível da linha. Utilize <code translate="no">MATCH_ANY</code> em vez disso, se apenas precisar de selecionar entidades.</p></li>
+<li><p>Utilizar « <code translate="no">$[subfield]</code> » fora de « <code translate="no">element_filter</code> » ou « <code translate="no">MATCH_*</code> ».</p></li>
+<li><p>Utilizar « <code translate="no">chunks.section</code> » em vez da sintaxe do operador «StructArray», como « <code translate="no">element_filter(chunks, $[section] == &quot;index&quot;)</code> ».</p></li>
+<li><p>Utilizar ` <code translate="no">element_filter</code> ` quando apenas é necessária uma filtragem ao nível da linha. Utilize ` <code translate="no">MATCH_ANY</code> ` em vez disso, se apenas precisar de selecionar entidades.</p></li>
 <li><p>Esperar que ` <code translate="no">MATCH_*</code> ` devolva deslocamentos de elementos. Estes operadores selecionam entidades e não identificam, por si só, um elemento correspondente.</p></li>
 <li><p>Escrever predicados booleanos simples, como <code translate="no">$[has_code]</code>. Utilize comparações explícitas, como <code translate="no">$[has_code] == true</code>.</p></li>
 <li><p>Colocar « <code translate="no">element_filter</code> » antes de um predicado de nível superior na mesma expressão de filtro.</p></li>

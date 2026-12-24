@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: Aprenda a configurar el registro para Milvus.
+summary: Aprende a configurar el registro de Milvus.
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con el registro<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">Configuraciones relacionadas con los registros<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,8 +45,8 @@ summary: Aprenda a configurar el registro para Milvus.
   <tbody>
     <tr>
       <td>
-        <li>Nivel de registro de Milvus. Opción: debug, info, warn, error, panic y fatal. </li>      
-        <li>Se recomienda utilizar el nivel debug en entornos de prueba y desarrollo, y el nivel info en entornos de producción.</li>      </td>
+        <li>Nivel de registro de Milvus. Opciones: trace, debug, info, warn, error, panic y fatal.</li>      
+        <li>Se recomienda utilizar el nivel «debug» en entornos de prueba y desarrollo, y el nivel «info» en entornos de producción.</li>      </td>
       <td>info</td>
     </tr>
   </tbody>
@@ -77,9 +77,9 @@ summary: Aprenda a configurar el registro para Milvus.
     <tr>
       <td>
         <li>Ruta raíz a los archivos de registro.</li>      
-        <li>El valor por defecto está vacío, lo que indica que los archivos de registro se envían a la salida estándar (stdout) y al error estándar (stderr).</li>      
-        <li>Si este parámetro se establece en una ruta local válida, Milvus escribe y almacena los archivos de registro en esta ruta.</li>      
-        <li>Establezca este parámetro como la ruta en la que tiene permiso para escribir.</li>      </td>
+        <li>El valor por defecto está vacío, lo que indica que los archivos de registro se envían a la salida estándar (stdout) y a la salida de error estándar (stderr).</li>      
+        <li>Si este parámetro se establece en una ruta local válida, Milvus escribe y almacena los archivos de registro en dicha ruta.</li>      
+        <li>Establece este parámetro como la ruta en la que tengas permiso para escribir.</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -108,7 +108,7 @@ summary: Aprenda a configurar el registro para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tamaño máximo de un archivo de registro, unidad: MB.      </td>
+      <td>        El tamaño máximo de un archivo de registro, en MB.      </td>
       <td>300</td>
     </tr>
   </tbody>
@@ -137,7 +137,7 @@ summary: Aprenda a configurar el registro para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        El tiempo máximo de retención antes de que un archivo de registro se borre automáticamente, unidad: día. El valor mínimo es 1.  </td>
+      <td>        El tiempo máximo de retención antes de que un archivo de registro se borre automáticamente; unidad: días. El valor mínimo es 1.      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -161,12 +161,12 @@ summary: Aprenda a configurar el registro para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        El número máximo de archivos de registro de los que hacer copia de seguridad, unidad: día. El valor mínimo es 1.  </td>
+      <td>        Número máximo de archivos de registro de los que se debe realizar una copia de seguridad, unidad: día. El valor mínimo es 1.      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -195,7 +195,7 @@ summary: Aprenda a configurar el registro para Milvus.
   </thead>
   <tbody>
     <tr>
-      <td>        Formato de registro de Milvus. Opción: text y JSON    </td>
+      <td>        Formato de registro de Milvus. Opciones: texto y JSON      </td>
       <td>texto</td>
     </tr>
   </tbody>
@@ -219,12 +219,12 @@ summary: Aprenda a configurar el registro para Milvus.
   <thead>
     <tr>
       <th class="width80">Descripción</th>
-      <th class="width20">Valor por defecto</th> 
+      <th class="width20">Valor predeterminado</th> 
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>        Stdout habilitado o no  </td>
+      <td>        Habilitar o no la salida estándar (stdout)      </td>
       <td>true</td>
     </tr>
   </tbody>

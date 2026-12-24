@@ -2,9 +2,9 @@
 id: configure_log.md
 related_key: configure
 group: system_configuration.md
-summary: 了解如何為 Milvus 設定日誌。
+summary: 瞭解如何為 Milvus 設定日誌。
 ---
-<h1 id="log-related-Configurations" class="common-anchor-header">日誌相關組態<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
+<h1 id="log-related-Configurations" class="common-anchor-header">與日誌相關的設定<button data-href="#log-related-Configurations" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -45,9 +45,9 @@ summary: 了解如何為 Milvus 設定日誌。
   <tbody>
     <tr>
       <td>
-        <li>Milvus 日誌層級。選項：debug、info、warn、error、panic 及 fatal。 </li>      
-        <li>建議在測試和開發環境中使用 debug 層級，在生產環境中使用 info 層級。</li>      </td>
-      <td>資訊</td>
+        <li>Milvus 日誌等級。選項：trace、debug、info、warn、error、panic 及 fatal。</li>      
+        <li>建議在測試與開發環境中使用「除錯」級別，而在生產環境中則使用「資訊」級別。</li>      </td>
+      <td>info</td>
     </tr>
   </tbody>
 </table>
@@ -76,10 +76,10 @@ summary: 了解如何為 Milvus 設定日誌。
   <tbody>
     <tr>
       <td>
-        <li>日誌檔案的根目錄。</li>      
-        <li>預設值為空，表示將日誌檔案輸出到標準輸出 (stdout) 和標準錯誤 (stderr)。</li>      
-        <li>如果此參數設定為有效的本機路徑，Milvus 會在此路徑寫入並儲存日誌檔案。</li>      
-        <li>將此參數設定為您有權限寫入的路徑。</li>      </td>
+        <li>日誌檔案的根目錄路徑。</li>      
+        <li>預設值為空，表示將日誌檔案輸出至標準輸出 (stdout) 和標準錯誤 (stderr)。</li>      
+        <li>若將此參數設定為有效的本機路徑，Milvus 會將日誌檔案寫入並儲存至此路徑。</li>      
+        <li>請將此參數設定為您具有寫入權限的路徑。</li>      </td>
       <td></td>
     </tr>
   </tbody>
@@ -137,7 +137,7 @@ summary: 了解如何為 Milvus 設定日誌。
   </thead>
   <tbody>
     <tr>
-      <td>        日誌檔案自動清除前的最長保留時間，單位：天。最小值為 1。    </td>
+      <td>        日誌檔案在自動清除前的最長保留時間，單位：天。最小值為 1。      </td>
       <td>10</td>
     </tr>
   </tbody>
@@ -166,7 +166,7 @@ summary: 了解如何為 Milvus 設定日誌。
   </thead>
   <tbody>
     <tr>
-      <td>        要備份的日誌檔案最大數量，單位：日。最小值為 1。    </td>
+      <td>        要備份的日誌檔案最大數量，單位：天。最小值為 1。      </td>
       <td>20</td>
     </tr>
   </tbody>
@@ -195,8 +195,8 @@ summary: 了解如何為 Milvus 設定日誌。
   </thead>
   <tbody>
     <tr>
-      <td>        Milvus 日誌格式。選項：文字和 JSON    </td>
-      <td>文字</td>
+      <td>        Milvus 日誌格式。選項：text 和 JSON      </td>
+      <td>text</td>
     </tr>
   </tbody>
 </table>
@@ -224,8 +224,8 @@ summary: 了解如何為 Milvus 設定日誌。
   </thead>
   <tbody>
     <tr>
-      <td>        是否啟用 Stdout      </td>
-      <td>真</td>
+      <td>        是否啟用標準輸出      </td>
+      <td>true</td>
     </tr>
   </tbody>
 </table>

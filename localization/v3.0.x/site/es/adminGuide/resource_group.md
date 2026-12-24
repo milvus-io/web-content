@@ -90,12 +90,12 @@ title: Gestionar grupos de recursos
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Para configurar « <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> » a través de <a href="/docs/es/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">grupos de despliegue</a> de Helm, se requiere el Helm Chart de Milvus <code translate="no">5.0.36</code> o una versión posterior. Las versiones anteriores del chart ignoran de forma silenciosa el campo « <code translate="no">groups</code> ». En otras configuraciones de Kubernetes, establezca la variable de entorno directamente en la especificación del pod.</p>
+<p>Para configurar « <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> » a través de <a href="/docs/es/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">grupos de despliegue</a> de Helm, se requiere el Helm Chart de Milvus <code translate="no">5.0.36</code> o una versión posterior. Las versiones anteriores del chart ignoran de forma implícita el campo « <code translate="no">groups</code> ». En otras configuraciones de Kubernetes, establezca la variable de entorno directamente en la especificación del pod.</p>
 </div>
 <p>En las implementaciones de Kubernetes, la forma recomendada de mantener estable la ubicación de los QueryNode y StreamingNode es asignar una etiqueta de grupo de recursos estática mediante una variable de entorno. Establezca ` <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> ` en el pod, y Milvus registrará la sesión del nodo con la etiqueta del servidor ` <code translate="no">RESOURCE_GROUP</code> `.</p>
 <p>En el caso de los QueryNodes, Milvus utiliza esta etiqueta de servidor como grupo de recursos del nodo. Si el grupo de recursos con ese nombre no existe cuando el QueryNode etiquetado se une al clúster, Milvus lo crea automáticamente con <code translate="no">requests.nodeNum</code> establecido en <code translate="no">0</code> y un valor alto de <code translate="no">limits.nodeNum</code>. Aún así, puedes utilizar la API declarativa de grupos de recursos para ajustar la configuración del grupo de recursos más adelante.</p>
 <p>En el caso de los StreamingNodes, la misma etiqueta identifica el grupo de recursos del StreamingNode. Esto se utiliza para el aislamiento de grupos de recursos relacionados con el streaming, incluyendo <code translate="no">streaming.primaryResourceGroup</code> y <code translate="no">streaming.strictResourceGroupIsolation.enabled</code>.</p>
-<p>Este modelo es el preferido para implementaciones nativas de la nube y multi-AZ, ya que la pertenencia a un grupo de recursos sigue la identidad del pod y las reglas de programación. Por ejemplo, si todos los pods de un Deployment específico de una AZ llevan la misma variable de entorno del grupo de recursos, los pods de sustitución se reincorporan al mismo grupo de recursos de Milvus sin necesidad de una operación manual de transferencia de nodos.</p>
+<p>Este modelo es el preferido para implementaciones nativas de la nube y con múltiples zonas de disponibilidad (AZ), ya que la pertenencia a un grupo de recursos sigue la identidad del pod y las reglas de programación. Por ejemplo, si todos los pods de un Deployment específico de una zona de disponibilidad (AZ) tienen la misma variable de entorno del grupo de recursos, los pods de sustitución se reincorporan al mismo grupo de recursos de Milvus sin necesidad de una operación manual de transferencia de nodos.</p>
 <p>Los siguientes valores de Helm dividen QueryNode y StreamingNode en dos grupos de recursos estáticos. Las etiquetas de Kubernetes y los valores de <code translate="no">nodeSelector</code> controlan la ubicación, mientras que <code translate="no">MILVUS_SERVER_LABEL_RESOURCE_GROUP</code> controla la pertenencia al grupo de recursos de Milvus.</p>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">queryNode:</span>
   <span class="hljs-attr">groups:</span>
@@ -157,7 +157,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
 <button class="copy-code-btn"></button></code></pre>
 <p>En este ejemplo, Milvus carga dos réplicas de consulta y las coloca en <code translate="no">rg-a</code> y <code translate="no">rg-b</code>. La asignación de StreamingNode también se aísla por grupo de recursos. Si <code translate="no">streaming.strictResourceGroupIsolation.enabled</code> se establece en <code translate="no">true</code>, las réplicas cuyo grupo de recursos no tenga un grupo de recursos StreamingNode coincidente no recibirán una asignación de StreamingNode hasta que haya StreamingNodes coincidentes disponibles.</p>
 <p>Para ver más ejemplos de Helm, incluidos múltiples Deployments y la conmutación azul-verde de grupos de recursos, consulta <a href="/docs/es/configure-helm.md#Configure-multiple-Deployments-and-strict-resource-group-isolation">«Configurar múltiples Deployments y aislamiento estricto de grupos de recursos</a>».</p>
-<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilizar la API declarativa para gestionar grupos de recursos<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
+<h2 id="Use-declarative-api-to-manage-resource-group" class="common-anchor-header">Utilice la API declarativa para gestionar grupos de recursos<button data-href="#Use-declarative-api-to-manage-resource-group" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -173,7 +173,7 @@ ETCDCTL_API=3 etcdctl --endpoints=http://&lt;etcd-endpoint&gt;:2379 put \
         ></path>
       </svg>
     </button></h2><div class="alert note">
-<p>Todos los ejemplos de código de esta página corresponden a PyMilvus 3.0.4. Actualiza tu instalación de PyMilvus antes de ejecutarlos.</p>
+<p>Todos los ejemplos de código de esta página corresponden a PyMilvus 3.0.5. Actualiza tu instalación de PyMilvus antes de ejecutarlos.</p>
 </div>
 <ol>
 <li><p>Crea un grupo de recursos.</p>
@@ -220,7 +220,7 @@ node_num = <span class="hljs-number">0</span>
 <button class="copy-code-btn"></button></code></pre></li>
 <li><p>Trasladar nodos entre grupos de recursos.</p>
 <p>Es posible que observes que el grupo de recursos descrito aún no tiene ningún nodo de consulta. Mueve algunos nodos del grupo de recursos predeterminado al que has creado de la siguiente manera:
-Supongamos que actualmente hay 1 QueryNode en el <strong>__default_resource_group</strong> del clúster y que queremos transferir un nodo al <strong>grupo de recursos</strong> creado.<code translate="no">update_resource_groups</code> garantiza la atomicidad de los cambios de configuración múltiples, por lo que Milvus no detectará ningún estado intermedio.</p>
+Supongamos que actualmente hay 1 QueryNode en el <strong>__default_resource_group</strong> del clúster y que queremos transferir un nodo al <strong>grupo de recursos</strong> creado.<code translate="no">update_resource_groups</code> garantiza la atomicidad de los cambios de configuración múltiples, por lo que Milvus no verá ningún estado intermedio.</p>
 <pre><code translate="no" class="language-python">source = <span class="hljs-string">&#x27;__default_resource_group&#x27;</span>
 target = <span class="hljs-string">&#x27;rg&#x27;</span>
 expected_num_nodes_in_default = <span class="hljs-number">0</span>
@@ -311,11 +311,14 @@ except Exception:
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Actualmente, Milvus no puede escalar de forma independiente (aumentar o reducir) en entornos nativos de la nube. Sin embargo, al utilizar la <strong>API de grupos de recursos declarativos</strong> junto con la orquestación de contenedores, Milvus puede lograr fácilmente el aislamiento y la gestión de recursos para los QueryNodes.
+    </button></h2><p>Actualmente, Milvus no puede escalar de forma independiente (aumentar o reducir) en entornos nativos de la nube. Sin embargo, al utilizar la <strong>API de grupos de recursos declarativos</strong> junto con la orquestación de contenedores, Milvus puede lograr fácilmente el aislamiento y la gestión de los recursos para los QueryNodes.
 A continuación se presenta una buena práctica para gestionar los QueryNodes en un entorno de nube:</p>
+<div class="alert note">
+<p>Si una colección cargada necesita un número de réplicas diferente o grupos de recursos de host distintos, llame a ` <code translate="no">alter_collection_properties()</code> ` con ` <code translate="no">collection.replica.number</code> ` y ` <code translate="no">collection.resource_groups</code> `: Milvus redimensiona y redistribuye las réplicas in situ mientras la colección sigue atendiendo consultas. Volver a llamar a ` <code translate="no">load_collection()</code> ` para aplicar la nueva configuración reejecuta todo el proceso de carga, lo que devuelve la colección al estado <strong>«Loading»</strong> e interrumpe las consultas en curso. Para más detalles, consulta <a href="https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md">alter_collection_properties()</a>.</p>
+</div>
 <ol>
-<li><p>Por defecto, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y, además, sirve como grupo de recursos de carga predeterminado para todas las colecciones, por lo que siempre se le asignan QueryNodes redundantes. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo <strong> de recursos __default_resource_group</strong> ocupe dichos recursos.</p>
-<p>Además, si aplicamos estrictamente la restricción <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>, podemos controlar con precisión la asignación de QueryNodes en el clúster. Supongamos que actualmente solo hay un QueryNode en el clúster e inicialicemos el clúster.
+<li><p>De forma predeterminada, Milvus crea un <strong>__default_resource_group</strong>. Este grupo de recursos no se puede eliminar y también actúa como grupo de recursos de carga predeterminado para todas las colecciones; además, siempre se le asignan QueryNodes redundantes. Por lo tanto, podemos crear un grupo de recursos «pendiente» para albergar los recursos de QueryNode que no se estén utilizando, evitando así que el grupo <strong> de recursos __default_resource_group</strong> ocupe dichos recursos.</p>
+<p>Además, si aplicamos estrictamente la restricción ` <code translate="no">sum(.requests.nodeNum) &lt;= queryNodeNum</code>`, podemos controlar con precisión la asignación de QueryNodes en el clúster. Supongamos que actualmente solo hay un QueryNode en el clúster e inicialicemos el clúster.
 A continuación se muestra un ejemplo de configuración:</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus.client.types <span class="hljs-keyword">import</span> ResourceGroupConfig
 

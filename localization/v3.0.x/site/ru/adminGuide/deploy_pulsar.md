@@ -22,7 +22,7 @@ summary: 'Узнайте, как настроить хранилище сооб�
     </button></h1><p>Milvus использует очередь сообщений для управления журналами последних изменений, вывода потоковых журналов и предоставления подписок на журналы. Начиная с версии Milvus 3.0.x, Woodpecker является рекомендуемой по умолчанию очередью сообщений; в этой статье рассказывается, как настроить Pulsar или Kafka с помощью Docker Compose или Helm.</p>
 <p>Вы можете настроить Pulsar с помощью <a href="https://docs.docker.com/get-started/overview/">Docker Compose</a> или в K8s, а Kafka — в K8s.</p>
 <div class="alert note">
-<p><strong>Ограничения</strong>, связанные с<strong>очередью сообщений</strong>: при обновлении до Milvus v3.0.7 необходимо сохранить текущий выбор системы очереди сообщений. Переключение между различными системами очередей сообщений во время обновления не поддерживается. Поддержка смены систем очередей сообщений будет доступна в будущих версиях.</p>
+<p><strong>Ограничения</strong>, связанные с<strong>очередью сообщений</strong>: при обновлении до Milvus v3.0.8 необходимо сохранить текущий выбор системы очереди сообщений. Переключение между различными системами очередей сообщений во время обновления не поддерживается. Поддержка смены систем очередей сообщений будет доступна в будущих версиях.</p>
 </div>
 <h2 id="Configure-Pulsar-with-Docker-Compose" class="common-anchor-header">Настройка Pulsar с помощью Docker Compose<button data-href="#Configure-Pulsar-with-Docker-Compose" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -39,7 +39,7 @@ summary: 'Узнайте, как настроить хранилище сооб�
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><h3 id="1-Configure-Pulsar" class="common-anchor-header">1. Настройка Pulsar<button data-href="#1-Configure-Pulsar" class="anchor-icon" translate="no">
+    </button></h2><h3 id="1-Configure-Pulsar" class="common-anchor-header">1. Настройте Pulsar<button data-href="#1-Configure-Pulsar" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -111,7 +111,7 @@ summary: 'Узнайте, как настроить хранилище сооб�
       </svg>
     </button></h2><p>Для кластеров Milvus на K8s вы можете настроить Pulsar в той же команде, которая запускает Milvus. В качестве альтернативы вы можете настроить Pulsar с помощью файла « <code translate="no">values.yaml</code> », расположенного по пути /charts/milvus в репозитории <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a>, перед запуском Milvus.</p>
 <p>Подробности о настройке Milvus с помощью Helm см. в разделе <a href="/docs/ru/configure-helm.md">«Настройка Milvus с помощью диаграмм Helm</a>». Подробности о параметрах конфигурации, связанных с Pulsar, см. в разделе <a href="/docs/ru/configure_pulsar.md">«Настройки, связанные с Pulsar</a>».</p>
-<p>Добавьте репозиторий диаграмм Helm для Milvus и обновите локальный индекс диаграмм, прежде чем устанавливать Milvus с помощью любой из команд Helm, приведённых на этой странице:</p>
+<p>Добавьте репозиторий диаграмм Helm для Milvus и обновите локальный индекс диаграмм перед установкой Milvus с помощью любой из команд Helm, приведённых на этой странице:</p>
 <pre><code translate="no" class="language-shell">helm repo add zilliztech https://zilliztech.github.io/milvus-helm/
 helm repo update
 <button class="copy-code-btn"></button></code></pre>
@@ -131,7 +131,7 @@ helm repo update
         ></path>
       </svg>
     </button></h3><ol>
-<li>Настройте раздел ` <code translate="no">extraConfigFiles</code> ` в файле ` <code translate="no">values.yaml</code> `.</li>
+<li>Настройте раздел « <code translate="no">extraConfigFiles</code> » в файле « <code translate="no">values.yaml</code> ».</li>
 </ol>
 <pre><code translate="no" class="language-yaml"><span class="hljs-attr">extraConfigFiles:</span>
   <span class="hljs-attr">user.yaml:</span> <span class="hljs-string">|+
@@ -163,8 +163,8 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Для кластеров Milvus на K8s вы можете настроить Woodpecker в той же команде, которая запускает Milvus. В качестве альтернативы вы можете настроить Woodpecker с помощью файла <code translate="no">values.yaml</code>, расположенного по пути /charts/milvus в репозитории <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a>, перед запуском Milvus.</p>
-<p>Подробнее о том, как настроить Milvus с помощью Helm, см. в разделе <a href="/docs/ru/configure-helm.md">«Настройка Milvus с помощью диаграмм Helm</a>». Подробнее о параметрах конфигурации, связанных с Woodpecker, см. в разделе <a href="/docs/ru/woodpecker.md">«Настройки, связанные с Woodpecker</a>».</p>
+    </button></h2><p>Для кластеров Milvus на K8s вы можете настроить Woodpecker с помощью той же команды, что и запускает Milvus. В качестве альтернативы вы можете настроить Woodpecker с помощью файла <code translate="no">values.yaml</code>, расположенного по пути /charts/milvus в репозитории <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a>, перед запуском Milvus.</p>
+<p>Подробнее о том, как настроить Milvus с помощью Helm, см. в разделе <a href="/docs/ru/configure-helm.md">«Настройка Milvus с помощью Helm-чартов</a>». Подробнее о параметрах конфигурации, связанных с Woodpecker, см. в разделе <a href="/docs/ru/woodpecker.md">«Настройки, связанные с Woodpecker</a>».</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">Использование файла YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -221,7 +221,7 @@ helm repo update
         rootPath: /var/lib/milvus/woodpecker # The root path of the storage provider.    
 </span><button class="copy-code-btn"></button></code></pre>
 <ol start="2">
-<li>После настройки вышеуказанных разделов и сохранения файла ` <code translate="no">values.yaml</code> ` выполните следующую команду для установки Milvus с использованием настроек Woodpecker.</li>
+<li>После настройки предыдущих разделов и сохранения файла ` <code translate="no">values.yaml</code> ` выполните следующую команду для установки Milvus с использованием конфигураций Woodpecker.</li>
 </ol>
 <pre><code translate="no" class="language-shell">helm install &lt;your_release_name&gt; zilliztech/milvus -f values.yaml
 <button class="copy-code-btn"></button></code></pre>
@@ -240,7 +240,7 @@ helm repo update
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h2><p>Для кластеров Milvus на K8s вы можете настроить Kafka в той же команде, которая запускает Milvus. В качестве альтернативы вы можете настроить Kafka с помощью файла <code translate="no">values.yaml</code>, расположенного по пути /charts/milvus в репозитории <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">milvus-helm</a>, перед запуском Milvus.</p>
+    </button></h2><p>Для кластеров Milvus на K8s вы можете настроить Kafka в той же команде, которая запускает Milvus. В качестве альтернативы вы можете настроить Kafka с помощью файла ` <code translate="no">values.yaml</code> `, расположенного по пути `/charts/milvus` в репозитории <a href="https://github.com/zilliztech/milvus-helm/tree/master/charts/milvus">`milvus-helm</a> `, перед запуском Milvus.</p>
 <p>Подробнее о том, как настроить Milvus с помощью Helm, см. в разделе <a href="/docs/ru/configure-helm.md">«Настройка Milvus с помощью диаграмм Helm</a>». Подробнее о параметрах конфигурации, связанных с Pulsar, см. в разделе <a href="/docs/ru/configure_pulsar.md">«Настройки, связанные с Pulsar</a>».</p>
 <h3 id="Using-the-YAML-file" class="common-anchor-header">Использование файла YAML<button data-href="#Using-the-YAML-file" class="anchor-icon" translate="no">
       <svg translate="no"

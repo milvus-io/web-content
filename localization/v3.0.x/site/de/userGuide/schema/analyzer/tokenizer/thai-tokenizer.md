@@ -83,8 +83,81 @@ analyzerParams=<span class="hljs-string">&#x27;{
   &quot;tokenizer&quot;: &quot;thai&quot;
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Der Tokenizer „ <code translate="no">thai</code> “ verfügt über keine konfigurierbaren Parameter.</p>
-<p>Der Tokenizer „ <code translate="no">thai</code> “ kann mit einem oder mehreren Filtern verwendet werden. Die folgende Konfiguration verwendet beispielsweise den Tokenizer „ “ mit dem <a href="/docs/de/lowercase-filter.md"><code translate="no">lowercase</code></a> und <a href="/docs/de/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> Filtern:</p>
+<p>Ab Milvus 3.0.8 akzeptiert der „ <code translate="no">thai</code> “-Tokenizer einen optionalen Parameter „ <code translate="no">position_mode</code> “ in der Objektform „ <code translate="no">tokenizer</code> “. Mögliche Werte:</p>
+<ul>
+<li><code translate="no">&quot;char&quot;</code> (Standard): Bei der Zählung der Token-Positionen werden Unicode-Zeichen berücksichtigt, einschließlich der Leerzeichen- und Interpunktionssegmente, die der Tokenizer in seiner Ausgabe überspringt. Der Phrasen- und Proximity-Abgleich verhält sich daher so, als ob die übersprungenen Zeichen ihre Positionen im Text einnehmen würden.</li>
+<li><code translate="no">&quot;token&quot;</code>: Bei der Zählung der Token-Positionen werden nur ausgegebene Wort-Token berücksichtigt. Übersprungene Leerzeichen und Satzzeichen erzeugen weder Token noch nehmen sie Positionen ein.</li>
+</ul>
+<p>Jeder andere Wert führt zum Schema-Validierungsfehler.</p>
+<div class="multipleCode">
+   <a href="#python">Python</a>
+ <a href="#java">   Java</a>
+ <a href="#go">   Go</a>
+ <a href="#rust">   Rust</a>
+ <a href="#cpp">   C++</a>
+ <a href="#javascript">   NodeJS</a>
+ <a href="#csharp">   C#</a>
+ <a href="#bash">   cURL</a>
+</div>
+<pre><code translate="no" class="language-python">analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    }
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-java">Map&lt;String, Object&gt; analyzerParams = <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;();
+analyzerParams.put(<span class="hljs-string">&quot;tokenizer&quot;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;String, Object&gt;() {{
+    put(<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>);
+    put(<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>);
+}});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go">analyzerParams := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]any{
+        <span class="hljs-string">&quot;type&quot;</span>:          <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">analyzer_params</span> = serde_json::json!({
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>
+    }
+});
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-cpp">nlohmann::json analyzer_params = {
+    {<span class="hljs-string">&quot;tokenizer&quot;</span>, {
+        {<span class="hljs-string">&quot;type&quot;</span>, <span class="hljs-string">&quot;thai&quot;</span>},
+        {<span class="hljs-string">&quot;position_mode&quot;</span>, <span class="hljs-string">&quot;token&quot;</span>},
+    }}
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-keyword">const</span> analyzer_params = {
+    <span class="hljs-string">&quot;tokenizer&quot;</span>: {
+        <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;thai&quot;</span>,
+        <span class="hljs-string">&quot;position_mode&quot;</span>: <span class="hljs-string">&quot;token&quot;</span>,
+    },
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-csharp">Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; analyzerParams = <span class="hljs-keyword">new</span>()
+{
+    [<span class="hljs-string">&quot;tokenizer&quot;</span>] = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+    {
+        [<span class="hljs-string">&quot;type&quot;</span>] = <span class="hljs-string">&quot;thai&quot;</span>,
+        [<span class="hljs-string">&quot;position_mode&quot;</span>] = <span class="hljs-string">&quot;token&quot;</span>
+    }
+};
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># restful</span>
+analyzerParams=<span class="hljs-string">&#x27;{
+  &quot;tokenizer&quot;: {
+    &quot;type&quot;: &quot;thai&quot;,
+    &quot;position_mode&quot;: &quot;token&quot;
+  }
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<p>Der Tokenizer kann mit einem oder mehreren Filtern arbeiten. Die folgende Konfiguration verwendet beispielsweise den Tokenizer „ <code translate="no">thai</code> “ mit dem <a href="/docs/de/lowercase-filter.md"><code translate="no">lowercase</code></a> und <a href="/docs/de/decimaldigit-filter.md"><code translate="no">decimaldigit</code></a> Filtern:</p>
 <div class="multipleCode">
    <a href="#python">Python</a>
  <a href="#java">   Java</a>
@@ -139,14 +212,14 @@ analyzerParams=<span class="hljs-string">&#x27;{
   ]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Diese benutzerdefinierte Pipeline entspricht nicht dem integrierten „ <code translate="no">thai</code> “-Analysator, da sie das integrierte Stoppwort-Wörterbuch „ <code translate="no">_thai_</code> “ nicht enthält. Für die vollständige vordefinierte Pipeline verwenden Sie <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code>.</p>
+<p>Diese benutzerdefinierte Pipeline entspricht nicht dem integrierten „ <code translate="no">thai</code> “-Analysator, da sie nicht das integrierte Stoppwort-Wörterbuch „ <code translate="no">_thai_</code> “ enthält. Für die vollständige vordefinierte Pipeline verwenden Sie „ <code translate="no">{&quot;type&quot;: &quot;thai&quot;}</code> “.</p>
 <p>Der Tokenizer wendet das folgende Verhalten an:</p>
 <ul>
 <li><strong>Thailändische Segmentierung</strong>: Segmentiert thailändischen Text in Wort-Token, ohne sich auf Leerzeichen zu stützen.</li>
 <li><strong>Filterung von Leerzeichen und Satzzeichen</strong>: Filtert Segmente heraus, die ausschließlich aus Leerzeichen und Satzzeichen bestehen. Dies unterscheidet sich vom <a href="/docs/de/icu-tokenizer.md"><code translate="no">icu</code></a> Tokenizer, der Satzzeichen und Leerzeichen als Token beibehalten kann.</li>
-<li><strong>Text mit gemischten Schriftzeichen</strong>: Gibt lateinische Wort-Token in gemischtem Thai/Englisch-Text aus.</li>
+<li><strong>Text mit gemischten Schriftzeichen</strong>: Gibt lateinische Wort-Token in gemischtem thailändisch-englischem Text aus.</li>
 <li><strong>Nur Tokenizer</strong>: Wandelt Token nicht in Kleinbuchstaben um, normalisiert keine Unicode-Ziffern und entfernt keine Stoppwörter. Fügen Sie Filter hinzu oder verwenden Sie den integrierten <a href="/docs/de/thai-analyzer.md"><code translate="no">thai</code></a> Analysator für diese Schritte.</li>
-<li><strong>Positionssemantik</strong>: Verwendet zeichenbasierte Token-Positionen, die übersprungene Leerzeichen und Satzzeichen einbeziehen, wodurch das Verhalten beim Phrasen- und Proximity-Abgleich mit anderen nicht-lateinischen Tokenizern konsistent bleibt.</li>
+<li><strong>Positionssemantik</strong>: Verwendet zeichenbasierte Token-Positionen, die standardmäßig übersprungene Leerzeichen und Satzzeichen einschließen, wodurch das Verhalten beim Phrasen- und Proximity-Matching mit anderen nicht-lateinischen Tokenizern konsistent bleibt. Setzen Sie „ <code translate="no">position_mode</code> “ auf „ <code translate="no">&quot;token&quot;</code> “, um stattdessen Wort-Token zu zählen; siehe <a href="#Configuration">Konfiguration</a>.</li>
 </ul>
 <p>Nachdem Sie „ <code translate="no">analyzer_params</code> “ definiert haben, können Sie den Analysator bei der Definition eines Sammlungsschemas auf ein „ <code translate="no">VARCHAR</code> “-Feld anwenden. Weitere Informationen finden Sie unter <a href="/docs/de/analyzer-overview.md#Example-use">„Anwendungsbeispiel</a>“.</p>
 <h2 id="Examples" class="common-anchor-header">Beispiele<button data-href="#Examples" class="anchor-icon" translate="no">

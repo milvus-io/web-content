@@ -32,7 +32,7 @@ beta: Milvus 2.6.4+
 <div class="alert note">
 <p>GEOMETRY 필드를 사용하려면 SDK를 최신 버전으로 업그레이드하십시오.</p>
 </div>
-<h2 id="What-is-a-GEOMETRY-field" class="common-anchor-header">GEOMETRY 필드란 무엇입니까?<button data-href="#What-is-a-GEOMETRY-field" class="anchor-icon" translate="no">
+<h2 id="What-is-a-GEOMETRY-field" class="common-anchor-header">GEOMETRY 필드란 무엇인가요?<button data-href="#What-is-a-GEOMETRY-field" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
         focusable="false"
@@ -360,7 +360,7 @@ curl --request POST \
   }&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <div class="alert note">
-<p>이 예제에서 컬렉션 스키마에 정의된 ` <code translate="no">GEOMETRY</code> ` 필드는 ` <code translate="no">nullable=True</code>`에 대해 null 값을 허용합니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">'Nullable 및 기본값'을</a> 참조하십시오.</p>
+<p>이 예제에서 컬렉션 스키마에 정의된 ` <code translate="no">GEOMETRY</code> ` 필드는 ` <code translate="no">nullable=True</code>` 유형의 null 값을 허용합니다. 자세한 내용은 <a href="/docs/ko/nullable-and-default.md">'Nullable 및 기본값'을</a> 참조하십시오.</p>
 </div>
 <h3 id="Step-2-Insert-data" class="common-anchor-header">2단계: 데이터 삽입<button data-href="#Step-2-Insert-data" class="anchor-icon" translate="no">
       <svg translate="no"
@@ -1364,7 +1364,7 @@ curl --request POST \
           d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
         ></path>
       </svg>
-    </button></h3><p>예, <code translate="no">GEOMETRY</code> 필드는 mmap을 지원합니다. 자세한 내용은 <a href="https://zilliverse.feishu.cn/wiki/P3wrwSMNNihy8Vkf9p6cTsWYnTb">mmap 사용을</a> 참조하십시오.</p>
+    </button></h3><p>예, <code translate="no">GEOMETRY</code> 필드는 mmap을 지원합니다. 자세한 내용은 <a href="/docs/ko/mmap.md">mmap 사용을</a> 참조하십시오.</p>
 <h3 id="Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="common-anchor-header">GEOMETRY 필드를 null 허용으로 정의하거나 기본값을 설정할 수 있나요?<button data-href="#Can-I-define-the-GEOMETRY-field-as-nullable-or-set-a-default-value" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
