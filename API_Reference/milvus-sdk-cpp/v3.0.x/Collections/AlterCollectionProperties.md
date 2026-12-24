@@ -78,4 +78,17 @@ status = client->AlterCollectionProperties(request);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
 }
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it. The keys are also available
+// as the constants milvus::COLLECTION_REPLICA_NUMBER and
+// milvus::COLLECTION_RESOURCE_GROUPS.
+auto scale_request = milvus::AlterCollectionPropertiesRequest()
+    .WithCollectionName(collection_name)
+    .AddProperty("collection.replica.number", "2")
+    .AddProperty("collection.resource_groups", "rg1,rg2");
+status = client->AlterCollectionProperties(scale_request);
+if (!status.IsOk()) {
+    std::cout << status.Message() << std::endl;
+}
 ```

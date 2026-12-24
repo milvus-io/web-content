@@ -29,7 +29,7 @@ alterCollectionProperties(AlterCollectionPropertiesReq.builder()
 
 - `properties(Map<String, String> properties)`
 
-    The properties to modify and their expected values. Note that the property values should be strings. Available database properties are as follows:
+    The properties to modify and their expected values. Note that the property values should be strings. Available collection properties are as follows:
 
     - **collection.ttl.seconds**
 
@@ -38,6 +38,14 @@ alterCollectionProperties(AlterCollectionPropertiesReq.builder()
     - **mmap.enabled**
 
         Whether to enable mmap for the raw data and indexes of all fields in the collection.
+
+    - **collection.replica.number**
+
+        The number of replicas of the collection. Milvus uses this value as the default replica count when you load the collection, and altering it on a loaded collection resizes the replicas in place, without releasing and reloading the collection. The SDK also provides this key as the constant `Constant.COLLECTION_REPLICA_NUMBER`.
+
+    - **collection.resource_groups**
+
+        The resource groups that host the replicas of the collection, formatted as a comma-separated string without spaces (for example, **rg1,rg2**). Milvus loads the replicas into these resource groups, and altering this property on a loaded collection redistributes the replicas across the specified resource groups in place. For details, refer to [Manage Resource Groups](https://milvus.io/docs/resource_group.md). The SDK also provides this key as the constant `Constant.COLLECTION_RESOURCE_GROUPS`.
 
 - `property(String key, String value)`
 
@@ -98,4 +106,15 @@ AlterCollectionPropertiesReq alterCollectionFieldReq = AlterCollectionProperties
         .properties(properties)
         .build();
 client.alterCollectionProperties(alterCollectionFieldReq);
+
+// 4. Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it
+Map<String, String> loadProperties = new HashMap<>();
+loadProperties.put("collection.replica.number", "2");
+loadProperties.put("collection.resource_groups", "rg1,rg2");
+
+client.alterCollectionProperties(AlterCollectionPropertiesReq.builder()
+        .collectionName("test")
+        .properties(loadProperties)
+        .build());
 ```
