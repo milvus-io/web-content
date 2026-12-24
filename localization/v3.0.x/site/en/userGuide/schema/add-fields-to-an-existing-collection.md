@@ -42,6 +42,7 @@ summary: >-
     </button></h2><p><strong>Add user-defined fields</strong></p>
 <ul>
 <li><p>Added user-defined fields must be nullable. Set <code translate="no">nullable=True</code> when calling <code translate="no">add_collection_field()</code>. For existing entities, the added field is <code translate="no">NULL</code> unless you add a scalar field with a <code translate="no">default_value</code>.</p></li>
+<li><p>When adding a top-level single-level scalar <code translate="no">ARRAY</code> field with <code translate="no">add_collection_field()</code>, you can also set <code translate="no">element_nullable=True</code> alongside <code translate="no">nullable=True</code> so new entities can store null elements inside the array. Existing entities still return <code translate="no">NULL</code> for the added array field. Adding a top-level nested array (<code translate="no">ARRAY&lt;ARRAY&lt;T&gt;&gt;</code>) is not supported, and adding an element-nullable <code translate="no">ARRAY</code> field is rejected when growing-source flush (<code translate="no">common.storage.enableGrowingSourceFlush</code>) is enabled with Storage V3 (<code translate="no">common.storage.useLoonFFI</code>).</p></li>
 <li><p>Adding user-defined scalar fields is supported in Milvus 2.6.x and later. Adding user-defined vector fields is supported in Milvus 2.6.18 and later.</p></li>
 <li><p>Adding StructArray fields is supported in Milvus 3.0.0 and later. Added StructArray fields must be nullable.</p></li>
 <li><p>Field names must be unique among fields in the collection.</p></li>
@@ -116,6 +117,7 @@ summary: >-
 <li><p>If you add a scalar field with <code translate="no">nullable=True</code> and <code translate="no">default_value</code>, existing entities return the default value instead of <code translate="no">NULL</code>.</p></li>
 </ul>
 <p>Scalar filter expressions do not match <code translate="no">NULL</code> scalar values. For details, refer to <a href="/docs/nullable-and-default.md">Nullable Fields</a>.</p>
+<p>You can also add a top-level scalar <code translate="no">ARRAY</code> field with <code translate="no">nullable=True</code> and <code translate="no">element_nullable=True</code> so that existing entities read as <code translate="no">NULL</code> while new entities can store null elements inside the array. For details and limits, refer to <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
 <p><strong>Example: Add a nullable scalar field</strong></p>
 <p>The following example adds a nullable <code translate="no">source</code> field to an existing collection named <code translate="no">product_catalog</code>.</p>
 <pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> DataType, MilvusClient
