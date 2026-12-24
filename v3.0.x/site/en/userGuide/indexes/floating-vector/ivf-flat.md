@@ -122,6 +122,8 @@ The following table lists the parameters that can be configured in `params` when
    </tr>
 </table>
 
+By default, IVF_FLAT trains the k-means clustering that creates the `nlist` partitions using **SuperKMeans**, an optimized k-means implementation (`use_super_kmeans` defaults to `true`). When the vector dimension is below 32, index building automatically falls back to standard k-means clustering. To disable SuperKMeans, set `use_super_kmeans` to `false` in the index-building `params`.
+
 ### Index-specific search params
 
 The following table lists the parameters that can be configured in `search_params.params` when [searching on the index](ivf-flat.md#Search-on-index).

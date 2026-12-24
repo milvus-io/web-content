@@ -89,7 +89,7 @@ index_params.add_index(
 
 In this configuration:
 
-- `index_type`: The type of index to be built. In this example, set the value to `HNSW_PQ`.
+- `index_type`: The type of index to be built. In this example, set the value to `HNSW_PRQ`.
 
 - `metric_type`: The method used to calculate the distance between vectors. Supported values include `COSINE`, `L2`, and `IP`. For details, refer to [Metric Types](metric.md).
 

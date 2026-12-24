@@ -171,9 +171,11 @@ client = MilvusClient(uri="http://localhost:19530")
 # Register the uploaded file under a name you'll reference from analyzer configs.
 client.add_file_resource(
     name="en_stop_words",
-    path="file/stop_words.txt",    # full S3 object key, including the rootPath prefix
+    path="file/file_resource/stop_words.txt",    # complete object key: rootPath prefix + default file_resource directory
 )
 ```
+
+The registration path must be a complete object key under the default `file_resource` subdirectory of your configured `rootPath`, and the file must not exceed the 64 MiB registration cap (`common.fileResource.maxFileSize`). For the full prefix rules and the alternative `"type": "local"` form, see [Manage File Resources](manage-file-resources.md).
 
 Reference the registered resource in the filter via `stop_words_file`:
 
@@ -208,7 +210,7 @@ The `stop_words_file` parameter accepts an object with the following fields:
    </tr>
    <tr>
      <td><p><code>file_name</code></p></td>
-     <td><p>The filename portion of the registered resource's object-store path (for example, <code>"stop_words.txt"</code> if the resource was registered with <code>path="file/stop_words.txt"</code>).</p></td>
+     <td><p>The filename portion of the registered resource's object-store path (for example, <code>"stop_words.txt"</code> if the resource was registered with <code>path="file/file_resource/stop_words.txt"</code>).</p></td>
    </tr>
 </table>
 

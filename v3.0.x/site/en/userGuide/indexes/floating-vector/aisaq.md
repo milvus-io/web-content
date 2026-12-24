@@ -87,10 +87,11 @@ knowhere:
       pq_code_budget_gb_ratio: 0.125 # Controls the size of the PQ codes (compressed representations of data points) compared to the size of the uncompressed data
       disk_pq_code_budget_gb_ratio: 0.25 # Controls the size of the PQ codes of the high precision vectors stored in the index (used for re-ranking), compared to the size of the uncompressed data
       pq_cache_size: 0 # PQ vectors cache size in DRAM (bytes). The PQ vectors cache is loaded during Index load and used during search to reduce IOs (ignored in performance mode)
+      pq_read_io_engine: aio # IO engine used to read PQ vectors from disk; one of {aio, uring} (only the default aio engine is currently active)
       search_cache_budget_gb_ratio: 0 # Controls the amount of DRAM to be used for caching frequently accessed index nodes. This cache is loaded during index load and used during search to reduce IOs
     search:
       search_list: 16 # During a search operation, this parameter determines the size of the candidate pool that the algorithm maintains as it traverses the graph. A larger value increases the chances of finding the true nearest neighbors (higher recall) but also increases search latency
-      beamwidth: 8 # Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes
+      beamwidth: 2 # Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes
       vectors_beamwidth: 1 # Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read groups of neighboring PQ vectors (ignored in performance mode)
       pq_read_page_cache_size: 5242880 (5MiB) # PQ read cache size in DRAM per search thread (bytes). It caches frequently accessed data pages containing PQ vectors (ignored in performance mode and applicable only when rearrange is true). The PQ read cache memory is reused across all AISAQ segments
 ```
@@ -98,6 +99,8 @@ knowhere:
 ## AISAQ parameters
 
 AISAQ inherits some parameters from DISKANN - `max_degree`, `search_list_size`, and `pq_code_budget_gb_ratio`.
+
+Unlike DiskANN, AISAQ supports only PQ navigation and does not support the RABITQ navigation codec that DiskANN offers.
 
 ### Index-building params
 
@@ -159,6 +162,12 @@ These parameters influence how the AISAQ index is constructed. Adjusting them ca
      <td><p>Larger cache improves query performance but increases DRAM usage.</p></td>
    </tr>
    <tr>
+     <td><p><code>pq_read_io_engine</code></p></td>
+     <td><p>The I/O engine used to read PQ vectors from disk. The setting is applied when the index is loaded.</p></td>
+     <td><p><strong>Type</strong>: String</p><p><strong>Options</strong>: <code>aio</code>, <code>uring</code></p><p><strong>Default value</strong>: <code>aio</code></p></td>
+     <td><p>Keep the default value (<code>aio</code>). Only the default <code>aio</code> engine is currently active; <code>uring</code> is reserved for future use.</p></td>
+   </tr>
+   <tr>
      <td><p><code>search_cache_budget_gb_ratio</code></p></td>
      <td><p>Controls the amount of DRAM to be used for caching frequently accessed index nodes</p><p>This cache is loaded during index load and used during search to reduce IOs.</p></td>
      <td><p><strong>Type</strong>: Float</p><p><strong>Range</strong>: [0.0, 0.3)</p><p><strong>Default value</strong>: <code>0</code></p></td>
@@ -186,7 +195,7 @@ These parameters influence how AISAQ performs searches. Adjusting them can impac
    <tr>
      <td><p><code>beamwidth</code></p></td>
      <td><p>Controls the degree of parallelism during search by determining the maximum number of parallel disk I/O requests to read the index nodes.</p></td>
-     <td><p><strong>Type</strong>: Integer</p><p><strong>Range</strong>: [1, 16]</p><p><strong>Default value</strong>: <code>8</code></p></td>
+     <td><p><strong>Type</strong>: Integer</p><p><strong>Range</strong>: [1, 16]</p><p><strong>Default value</strong>: <code>2</code></p></td>
      <td><p>Higher values increase parallelism, which can speed up search on systems with powerful CPUs and SSDs. However, setting it too high might lead to excessive resource contention.</p><p>In most cases, we recommend you set a value of 2.</p></td>
    </tr>
    <tr>

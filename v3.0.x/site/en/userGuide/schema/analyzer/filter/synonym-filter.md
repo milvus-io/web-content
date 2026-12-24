@@ -110,9 +110,13 @@ client = MilvusClient(uri="http://localhost:19530")
 # Register the file once, then reference it from any analyzer that needs it.
 client.add_file_resource(
     name="en_synonyms",
-    path="file/synonyms.txt",     # full S3 object key, including rootPath
+    path="file/file_resource/synonyms.txt",     # complete object key: rootPath prefix + default file_resource directory
 )
+```
 
+The registration path must be a complete object key under the default `file_resource` subdirectory of your configured `rootPath`, and the file must not exceed the 64 MiB registration cap (`common.fileResource.maxFileSize`). Reference the registered resource from `synonyms_file`:
+
+```python
 analyzer_params = {
     "tokenizer": "standard",
     "filter": [{

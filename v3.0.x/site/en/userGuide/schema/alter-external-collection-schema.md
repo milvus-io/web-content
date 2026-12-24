@@ -9,15 +9,15 @@ beta: Milvus 3.0.x
 
 External data sources often evolve after you create an external collection. For example, a lakehouse table that already stores embeddings might later include a new scalar field, such as a score, category, or timestamp, that you want to return in query results or use in filters.
 
-Instead of recreating the external collection or copying the source data into Milvus, add a Milvus field that maps to the existing field in the external data source. After adding the field, refresh the external collection so the new field can be used in queries and searches.
+Instead of recreating the external collection or copying the source data into Milvus, add a Milvus field that maps to the existing field in the external data source. After adding the field, refresh the external collection so the new field can be used in queries and searches. You can also add a subfield to an existing StructArray field to expose a child column that the source data provides.
 
 ## Limits
 
 - External collections currently support adding fields after creation. Other schema changes, such as dropping fields, renaming fields, changing field data types, changing vector dimensions, or remapping `external_field`, are not supported.
-- You can only add a field that already exists in the external data source. This operation maps an existing external field to a Milvus field. It does not create a new field in the external data source or backfill source data.
-- Adding `SPARSE_FLOAT_VECTOR` fields to an existing external collection is not supported.
-- Adding StructArray fields to an existing external collection is supported only in collections that use the `milvus-table` format, starting in Milvus 3.0.7. You can add a whole StructArray field or add a subfield to an existing StructArray field. The field must already exist in the source snapshot schema. External collections in other formats do not support adding StructArray fields: define them in the collection schema when you create the collection. For details, see [Add a StructArray field](#Add-a-StructArray-field).
-- For existing StructArray fields, adding a subfield follows the same rules as in managed collections: use the `structArray[subfield]` path as the field name, declare the subfield nullable, and map it to the source child with the same name. Subfield renaming is not supported.
+- You can only add a field that is backed by a column in the external data source. This operation maps an existing external field to a Milvus field. It does not create a new field in the external data source or backfill source data. You may declare the field before the source data provides the column: the refresh publishes the mapping only after it validates that the source files contain a compatible column, and fails otherwise.
+- You can add a `SPARSE_FLOAT_VECTOR` field like any other field: declare it nullable, map it to the source column with `external_field`, and refresh the collection. A sparse field that serves as a BM25 function output cannot be added, because external collections do not support function output fields.
+- Adding a whole StructArray field to an existing external collection is supported only in collections that use the `milvus-table` format, starting in Milvus 3.0.7. The field does not need to exist in the source snapshot yet: you can declare it ahead of the source data, and the refresh binds it to the source column and validates the source files. External collections in other formats do not support adding a whole StructArray field: define it in the collection schema when you create the collection. For details, see [Add a whole StructArray field](#Add-a-whole-StructArray-field).
+- Starting in Milvus 3.0.8, external collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format also support adding a subfield to an existing StructArray field (`milvus-table` has supported this since Milvus 3.0.7). Adding a subfield follows the same rules as in managed collections: use the `structArray[subfield]` path as the field name, declare the subfield nullable, and map it to the source child with the same name. Subfield renaming is not supported. For details, see [Add a subfield to an existing StructArray field](#Add-a-subfield-to-an-existing-StructArray-field).
 
 ## Add a field
 
@@ -373,12 +373,14 @@ If the external collection is loaded, release and reload it after the refresh co
 
 ## Add a StructArray field
 
-In a `milvus-table` external collection, you can add StructArray fields after creation, starting in Milvus 3.0.7. Two operations are available:
+You can extend the StructArray schema of an external collection after creation in two ways, depending on the source format:
 
-- **Add a whole StructArray field** by mapping it to a StructArray field in the source snapshot schema through `external_field`.
-- **Add a subfield to an existing StructArray field** by using the `structArray[subfield]` path as the field name. The subfield maps to the source child with the same name and must be nullable.
+- **Add a whole StructArray field** by mapping it to a StructArray field in the source snapshot schema through `external_field`. This is supported only in `milvus-table` external collections, starting in Milvus 3.0.7.
+- **Add a subfield to an existing StructArray field** by using the `structArray[subfield]` path as the field name. The subfield maps to the source child with the same name and must be nullable. Starting in Milvus 3.0.8, this is supported in external collections that use the `parquet`, `lance-table`, `vortex`, or `iceberg-table` format, in addition to `milvus-table`.
 
-The field you add must already exist in the source snapshot schema. After the field is added, refresh the external collection and release and reload it, as described above.
+### Add a whole StructArray field
+
+In a `milvus-table` external collection, you can add a whole StructArray field after creation, starting in Milvus 3.0.7, by mapping it to a StructArray field in the source snapshot schema through `external_field`. The field does not need to exist in the source snapshot yet: you can declare it ahead of the source data. At refresh time, the refresh binds the field to the source column and validates the source files; if the source snapshot still does not provide the column, the refresh job fails and the previous revision stays live. After the field is added, refresh the external collection and release and reload it, as described above.
 
 The following example adds a whole StructArray field named `extra` that maps to the `extra` field in the source snapshot.
 
@@ -406,7 +408,13 @@ curl --request POST \
 }'
 ```
 
-The following example adds a `tag` subfield to the existing `metadata` StructArray field.
+### Add a subfield to an existing StructArray field
+
+Starting in Milvus 3.0.8, external collections backed by Parquet, Lance, Vortex, and Iceberg sources support adding a subfield to a StructArray field that already exists in the collection schema. The `milvus-table` format has supported this since Milvus 3.0.7.
+
+As in managed collections, call `add_collection_field()` with the `structArray[subfield]` path as the field name and declare the subfield nullable. The subfield reads the source child with the same name under the mapped source column of the parent StructArray field. In external collections that use a format other than `milvus-table`, set `external_field` on the new subfield to either the child column name or its full path `parent_external_field[child]`. Omitting `external_field` also resolves the mapping to the same-named child of the parent's source column. Subfield renaming is not supported. On the RESTful API, use `POST /v2/vectordb/collections/fields/add` with the same bracket path as the field name (e.g. `metadata[tag]`) and set `externalField` to the source child column. The RESTful request has no SDK conveniences, so declare the subfield type explicitly: set `dataType` to `Array` with `elementDataType` set to the child data type (e.g. `VarChar`), and set `elementNullable` to `true` in addition to `nullable` — the server rejects the subfield unless both nullability flags are set.
+
+In a `milvus-table` external collection, the subfield does not need to exist in the source snapshot yet either: you can declare it ahead of the source data, and the refresh binds it to the source child and validates the source files, failing if the source does not provide the child column. The following example adds a `tag` subfield to the existing `metadata` StructArray field.
 
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -422,4 +430,37 @@ client.add_collection_field(
 )
 ```
 
-For `external_source` formats other than `milvus-table`, adding StructArray fields or subfields to an existing external collection is not supported. Define StructArray fields in the collection schema when you create the collection. For details, see [Use a StructArray field in an external collection](create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307).
+After the subfield is added, refresh the external collection and release and reload it, as described above.
+
+In external collections that use other formats, the child column can arrive later with a source refresh: the schema change succeeds even if the source does not provide the column yet. The following example adds a nullable `tag` subfield of type `VARCHAR` to the existing `metadata` StructArray field of an external collection backed by a Parquet source.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+</div>
+
+```python
+client.add_collection_field(
+    collection_name="product_embeddings",
+    field_name="metadata[tag]",
+    data_type=DataType.VARCHAR,
+    max_length=64,
+    nullable=True,
+    # highlight-next-line
+    external_field="tag",
+)
+```
+
+Here, `metadata[tag]` is the Milvus subfield path and `external_field="tag"` maps it to the child column `tag` under the source column that the `metadata` StructArray field maps to. If the parent is mapped to a renamed source column, such as `doc_meta`, the mapping resolves to `doc_meta[tag]`, and the source must provide `tag` under `doc_meta`. Until a successful refresh publishes the new mapping, queries and searches that reference `metadata[tag]` fail with an error asking you to refresh the external collection and reload it, while the existing subfields of `metadata` keep working.
+
+Make the new subfield queryable as follows:
+
+1. Refresh the external collection as described above. Before publishing a new revision, the refresh validates every source file against the StructArray schema. If a source file does not contain the child column, or its data type is incompatible with the declared subfield, the refresh job fails and reports the reason, and the previous revision stays live: existing subfields keep working, and you can fix the source data and refresh again. When the source files of a retained segment already contain the child column, the refresh only updates the field bindings of that segment.
+2. Release and reload the collection if it is loaded, as described above, so the updated revision becomes visible.
+
+<div class="alert note">
+
+If you plan to run vector search on a vector subfield, such as an `ArrayOfVector` subfield, create an index for it after the refresh succeeds and before reloading the collection.
+
+</div>
+
+For `parquet`, `lance-table`, `vortex`, and `iceberg-table` external collections, adding a whole StructArray field is still not supported: define the StructArray field in the collection schema when you create the collection. For details, see [Use a StructArray field in an external collection](create-structarray-field.md#Use-a-StructArray-field-in-an-external-collection--Milvus-307).

@@ -10,6 +10,25 @@ JSON path indexes accelerate filters on selected keys in a [JSON field](json-fie
 
 For documents with diverse query paths, consider [JSON Shredding](json-shredding.md).
 
+## Legacy JSON flat index definitions
+
+Milvus versions before 3.0.8 could build a single flat index over an entire JSON field by setting `json_cast_type` to `JSON` with no `json_path` (or with a subtree path). Milvus 3.0.8 no longer builds physical indexes of this kind, but it keeps old definitions working:
+
+- Existing `json_cast_type=JSON` definitions remain visible and are preserved as-is, including their names and parameters. Creating such an index succeeds with a deprecation hint, but no per-segment index is built and none is loaded at query time.
+- Index descriptions still report these definitions as `Finished` with `indexed_rows` equal to `total_rows` and `pending_index_rows` of `0`. For legacy flat definitions, completion only means the request required no build — it is **not** evidence that a loadable index artifact exists.
+- Filters on paths covered only by a legacy flat definition are answered by the next available mechanism: a typed JSON path index where one exists, then JSON key statistics or [JSON Shredding](json-shredding.md) where enabled, and otherwise a scan of the raw JSON.
+
+If your collection carries legacy `json_cast_type=JSON` definitions, migrate the paths you actually filter on:
+
+1. List the index definitions on the JSON field and identify entries whose `json_cast_type` is `JSON`.
+2. Collect the JSON paths your query filters use and the value type stored at each path.
+3. Create strongly typed path indexes for those paths, following [Before you create an index](#Before-you-create-an-index). Use the cast that matches the stored values, and a cast function such as `STRING_TO_DOUBLE` where values need conversion at index time.
+4. Verify each new index builds normally: `indexed_rows` increases until it reaches `total_rows`, and `pending_index_rows` returns to `0`.
+5. When filters touch many distinct or unpredictable paths, evaluate [JSON Shredding](json-shredding.md) instead of maintaining one index per path.
+6. Optionally drop legacy flat definitions that no path relies on. This removes the misleading `Finished` report and does not affect typed path indexes on the same field.
+
+Typed path indexes — everything documented on this page — continue to build physical indexes and are unaffected by this change. Note that fallback execution does not reproduce every legacy flat-index result on edge cases such as empty strings, duplicate keys, or unusual numeric values, so validate critical filters after migrating.
+
 <a id="Index-type-overview"></a>
 
 ## Before you create an index
@@ -1467,7 +1486,7 @@ Sample response:
 }
 ```
 
-Once `state` reports `Finished`, the index is available to queries with compatible filters.
+Once `state` reports `Finished`, the index is available to queries with compatible filters. For legacy `json_cast_type=JSON` definitions, a `Finished` report does not indicate a physical index; see [Legacy JSON flat index definitions](#Legacy-JSON-flat-index-definitions).
 
 For `AUTOINDEX` entries, the `index_type` field in this response is reported as `AUTOINDEX`. The response does not identify the underlying index layout. For the selection rules, see [AUTOINDEX behavior](scalar_index.md#AUTOINDEX-behavior); the [path and cast requirements](#Index-requirements) still apply.
 

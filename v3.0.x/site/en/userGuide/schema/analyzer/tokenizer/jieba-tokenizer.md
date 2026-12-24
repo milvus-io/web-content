@@ -326,7 +326,14 @@ analyzerParams='{
      <td><p>A boolean flag indicating whether to enable the Hidden Markov Model (HMM) for probabilistic segmentation of words not found in the dictionary.</p></td>
      <td><p><code>true</code></p></td>
    </tr>
+   <tr>
+     <td><p><code>position_mode</code></p></td>
+     <td><p>Available from Milvus 3.0.8. How token positions are counted, which affects phrase and proximity matching. Possible values:</p><ul><li><p><code>"char"</code>: Positions count Unicode characters; each token spans as many positions as it has characters.</p></li><li><p><code>"token"</code>: Positions count emitted tokens; each token occupies one position. Requires <code>mode</code> to be <code>"exact"</code>: search mode emits overlapping tokens and cannot express token-based positions, so combining <code>"token"</code> with <code>"search"</code> fails at schema validation.</p></li></ul></td>
+     <td><p><code>"char"</code></p></td>
+   </tr>
 </table>
+
+In `"char"` mode (the default), the position of each token is its character offset in the input; in `"token"` mode, positions are sequential token indexes. Analyzer settings are fixed when the field is created, so choose the mode before you ingest data.
 
 To load a large custom vocabulary from an external file instead of inlining it via `dict`, see [Custom configuration with a dictionary file](jieba-tokenizer.md#Custom-configuration-with-a-dictionary-file) below.
 
@@ -368,7 +375,7 @@ client = MilvusClient(
 # Register the uploaded file under a name you'll reference from analyzer configs.
 client.add_file_resource(
     name="zh_terms",
-    path="file/zh_terms.txt",    # full S3 object key, including the rootPath prefix
+    path="file/file_resource/zh_terms.txt",    # complete object key: rootPath prefix + default file_resource directory
 )
 ```
 
@@ -385,7 +392,7 @@ MilvusClientV2 client = new MilvusClientV2(config);
 
 client.addFileResource(AddFileResourceReq.builder()
         .name("zh_terms")
-        .path("file/zh_terms.txt")
+        .path("file/file_resource/zh_terms.txt")
         .build());
 ```
 
@@ -408,7 +415,7 @@ if err != nil {
     // handle error
 }
 
-err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption("zh_terms", "file/zh_terms.txt"))
+err = client.AddFileResource(ctx, milvusclient.NewAddFileResourceOption("zh_terms", "file/file_resource/zh_terms.txt"))
 if err != nil {
     fmt.Println(err.Error())
     // handle error
@@ -423,7 +430,7 @@ let client = ClientV2::new(&config).await?;
 
 client.add_file_resource(AddFileResourceRequest::builder()
     .name("zh_terms")
-    .path("file/zh_terms.txt")
+    .path("file/file_resource/zh_terms.txt")
     .build()?).await?;
 ```
 
@@ -441,7 +448,7 @@ if (!status.IsOk()) {
 
 milvus::AddFileResourceRequest add_file_request;
 add_file_request.WithName("zh_terms");
-add_file_request.WithPath("file/zh_terms.txt");
+add_file_request.WithPath("file/file_resource/zh_terms.txt");
 status = client->AddFileResource(add_file_request);
 if (!status.IsOk()) {
     std::cout << status.Message() << std::endl;
@@ -458,7 +465,7 @@ const client = new MilvusClient({
 
 await client.addFileResource({
   name: "zh_terms",
-  path: "file/zh_terms.txt",
+  path: "file/file_resource/zh_terms.txt",
 });
 ```
 
@@ -477,7 +484,7 @@ await client.ConnectAsync();
 await client.AddFileResourceAsync(new AddFileResourceReq
 {
     Name = "zh_terms",
-    Path = "file/zh_terms.txt" // full S3 object key, including the rootPath prefix
+    Path = "file/file_resource/zh_terms.txt" // complete object key: rootPath prefix + default file_resource directory
 });
 ```
 
@@ -489,9 +496,11 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data-raw '{
     "name": "zh_terms",
-    "path": "file/zh_terms.txt"
+    "path": "file/file_resource/zh_terms.txt"
   }'
 ```
+
+The registration path must be a complete object key under the default `file_resource` subdirectory of your configured `rootPath`, and the file must not exceed the 64 MiB registration cap (`common.fileResource.maxFileSize`). For the full prefix rules, size limit, and the alternative `"type": "local"` form, see [Manage File Resources](manage-file-resources.md).
 
 Reference the registered resource in the tokenizer via `extra_dict_file`:
 
@@ -714,7 +723,7 @@ The `extra_dict_file` parameter accepts an object with the following fields:
    </tr>
    <tr>
      <td><p><code>file_name</code></p></td>
-     <td><p>The filename portion of the registered resource's object-store path (for example, <code>"zh_terms.txt"</code> if the resource was registered with <code>path="file/zh_terms.txt"</code>).</p></td>
+     <td><p>The filename portion of the registered resource's object-store path (for example, <code>"zh_terms.txt"</code> if the resource was registered with <code>path="file/file_resource/zh_terms.txt"</code>).</p></td>
    </tr>
 </table>
 
