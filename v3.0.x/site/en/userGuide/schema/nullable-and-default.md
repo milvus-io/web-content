@@ -19,7 +19,7 @@ Use nullable fields when:
 
 - Starting in Milvus 3.0.0, the parent [StructArray](array-of-structs.md) field can be nullable. Set `nullable=True` on the parent StructArray field, not on individual subfields. NULL applies to the whole StructArray field, not to an individual Struct element, and Milvus propagates the parent's nullability to its subfields internally. A StructArray field added to an existing collection must be nullable so existing entities can return NULL for the new field. Starting in Milvus 3.0.6, a subfield can additionally allow a NULL value in an individual Struct element: `nullable=True` on a scalar or vector subfield, `element_nullable=True` on an array subfield; a Struct element itself still cannot be NULL. For details, refer to [StructArray Limits](structarray-limits.md#Nullable-and-dynamic-schema-limits).
 
-- The nullable attribute is defined when a field is created and cannot be modified afterward. You cannot enable or disable nullability for an existing field.
+- The `nullable` and `element_nullable` attributes are defined when a field is created and cannot be modified afterward. You cannot enable or disable row-level or element-level nullability for an existing field.
 
 - Fields marked as nullable cannot be used as partition keys. Partition key fields must always contain valid, non-null values. For more information, refer to [Use Partition Key](use-partition-key.md).
 
@@ -1064,7 +1064,6 @@ string filter = "status == \"active\"";
 Entities where `status` is NULL are excluded from the results.
 
 ## Element-level nullability for ARRAY fields
-
 Starting in Milvus v3.0.8, in addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field can set `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2) to allow individual elements inside a non-null array to be `NULL`.
 
 `nullable` and `element_nullable` are configured independently:
