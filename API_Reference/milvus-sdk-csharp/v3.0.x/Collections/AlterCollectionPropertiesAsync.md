@@ -70,4 +70,12 @@ await client.AlterCollectionPropertiesAsync(new AlterCollectionPropertiesReq
     CollectionName = "my_collection",
     Properties = { { "ttl.seconds", "3600" } }
 });
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it.
+await client.AlterCollectionPropertiesAsync(new AlterCollectionPropertiesReq
+{
+    CollectionName = "my_collection",
+    Properties = { { "collection.replica.number", "2" }, { "collection.resource_groups", "rg1,rg2" } }
+});
 ```

@@ -48,6 +48,14 @@ await milvusClient.alterCollectionProperties({
 
         Whether to enable mmap for the raw data and indexes of all fields in the collection.
 
+    - **collection.replica.number** (*number*)
+
+        The number of replicas of the collection. Milvus uses this value as the default replica count when you load the collection, and altering it on a loaded collection resizes the replicas in place, without releasing and reloading the collection.
+
+    - **collection.resource_groups** (*string*)
+
+        The resource groups that host the replicas of the collection, formatted as a comma-separated string without spaces (for example, **rg1,rg2**). Milvus loads the replicas into these resource groups, and altering this property on a loaded collection redistributes the replicas across the specified resource groups in place. For details, refer to [Manage Resource Groups](https://milvus.io/docs/resource_group.md).
+
 - **timeout** (*number*)  
 
     The timeout duration for this operation. 
@@ -99,6 +107,13 @@ const milvusClient = new MilvusClient({
 const resStatus = await milvusClient.alterCollectionProperties({
     collection_name: 'my-collection',
     properties: {"collection.ttl.seconds": 18000}
+});
+
+// Scale a loaded collection to two replicas across rg1 and rg2
+// without releasing and reloading it
+const scaleStatus = await milvusClient.alterCollectionProperties({
+    collection_name: 'my-collection',
+    properties: {"collection.replica.number": 2, "collection.resource_groups": "rg1,rg2"}
 });
 ```
 
