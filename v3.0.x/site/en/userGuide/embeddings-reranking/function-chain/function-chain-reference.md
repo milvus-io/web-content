@@ -20,6 +20,7 @@ Minimum server version by capability:
 | Ordinary search `L0_RERANK` and `L2_RERANK`, including `fn.xgboost(...)` | Milvus v3.0.0 |
 | `L1_RERANK` stage | Milvus v3.0.1 |
 | Hybrid search `merge` at top-level `L2_RERANK` and per-sub-search `L0_RERANK` / `L1_RERANK` | Milvus v3.0.3 |
+| Dynamic-field (`$meta[...]`) paths as expression inputs | Milvus v3.0.3 |
 
 ## Anatomy of a function chain
 
@@ -185,6 +186,39 @@ Place `sort` before `limit` when selecting top-ranked candidates. `limit` is an 
 ## Built-in expressions
 
 Pass expressions to `map(output, expr)` and reference collection input fields, system fields (`$id`, `$score`), or earlier intermediate variables through `col(...)`.
+
+### JSON and dynamic-field inputs
+
+An expression input can also be a bracketed path that reads a value nested inside a JSON field or the [dynamic field](enable-dynamic-field.md), using the same identifier syntax as filter expressions:
+
+```python
+col('metadata["price"]')             # Path inside a JSON field named metadata
+col('$meta["ctr"]')                  # Path inside the dynamic field
+col('metadata["product"]["price"]')  # Multi-level path
+```
+
+Milvus resolves an input name in this order: an exact schema-field name resolves to that field; a bracketed reference whose prefix is a JSON field resolves as a path inside that field; and a `$meta[...]` reference resolves as a path inside the dynamic field. Everything else is rejected.
+
+| Input reference | Resolution |
+| :--- | :--- |
+| `col("ts")` — plain name matching a schema field | The collection field. |
+| `col('metadata["price"]')` — prefix is a JSON field | Path inside that JSON field. |
+| `col('$meta["ctr"]')` | Path inside the dynamic field. |
+| `col("ctr")` — bare name that matches no schema field | **Rejected.** Dynamic-field inputs must use explicit `$meta[...]` syntax. |
+| `col("metadata")` or `col("$meta")` — whole JSON root | **Rejected.** Specify a path instead. |
+
+Additional rules:
+
+- JSON roots and JSON paths cannot be used as `map` outputs; only named outputs and `$score` are writable.
+- A JSON-path input requires an explicit input data type. Supported hints are `BOOL`, `INT64`, `DOUBLE`, and `VARCHAR`, and the hint must match the stored JSON value type (`JSON` itself is rejected). Plain-field inputs take an optional hint, which must be compatible with the field's data type.
+
+The data type hints are supplied per `map` operator through the operator's `$input_data_types` parameter: an array of data type enum values, one per expression input in input order, whose length must equal the operator's input count.
+
+<div class="alert note">
+
+**SDK support**: as of the SDK releases paired with Milvus v3.0.8 (pymilvus 3.0.5, Java SDK 3.0.15, Node.js SDK 3.0.12), no SDK exposes a dedicated type-hint parameter — pymilvus `map()` and the `fn.*` builders do not pass `$input_data_types`, so JSON-path and dynamic-path inputs are not yet usable through pymilvus public APIs. Until your SDK exposes the hint parameter, reference plain schema fields in expressions instead.
+
+</div>
 
 Summary of built-in expressions:
 

@@ -582,6 +582,89 @@ In the example above:
 
 For additional parameter details, refer to [search](https://docs.zilliz.com/reference/python/python/Vector-search).
 
+## Group by multiple fields or JSON paths
+
+Besides a single scalar field, you can group search results by a combination of scalar fields or by a path into a JSON field. Use `group_by_fields` (a list of field names) to group by composite keys, and use a bracketed path as the grouping field to group by a JSON value.
+
+To group by multiple scalar fields, pass the field names together. The following example groups results by the combined values of `category` and `brand`, so that each group represents a unique category-brand pair:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_fields=["category", "brand"],
+    # highlight-end
+    output_fields=["category", "brand"]
+)
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_fields": "category,brand"},
+    "outputFields": ["category", "brand"]
+}'
+```
+
+To group by a value nested inside a JSON field, pass the path instead of a plain field name. The path can reference a JSON field, such as `metadata["category"]` (including multi-level paths such as `metadata["product"]["category"]`), or a key stored in the [dynamic field](enable-dynamic-field.md), such as `$meta["label"]`. Milvus resolves a grouping field by exact schema-field name first; a bracketed reference whose prefix is a JSON field is treated as a JSON path, and any other unmatched name is resolved against the dynamic field.
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+# Group by a path inside a JSON field
+res = client.search(
+    collection_name="product_catalog",
+    data=query_vectors,
+    anns_field="embedding",
+    limit=10,
+    # highlight-start
+    group_by_field='metadata["category"]',
+    # highlight-end
+    output_fields=['metadata["category"]']
+)
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/search" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "product_catalog",
+    "data": [[0.14529211512077012, 0.9147257273453546, 0.7965055218724449, 0.7009258593102812, 0.5605206522382088]],
+    "annsField": "embedding",
+    "limit": 10,
+    "searchParams": {"group_by_field": "metadata[\"category\"]"},
+    "outputFields": ["metadata[\"category\"]"]
+}'
+```
+
+Note the following constraints:
+
+- **JSON paths are single-field only.** A JSON or dynamic-field path cannot be combined with other grouping fields in the same request. Among the grouping fields, at most one can be a JSON field (with or without a path).
+- **Path resolution.** The path prefix must be a JSON field in the schema or the dynamic field. A name that matches neither errors when the collection has no dynamic field.
+- **Groupable data types.** ANN search can group by `BOOL`, `INT8`–`INT64`, `VARCHAR`, `TIMESTAMPTZ`, and `JSON` fields (whole field or path). Grouping by floating-point, array, or binary-vector fields returns an error.
+- **Singular and plural spellings.** If both `group_by_field` (singular) and `group_by_fields` (plural) are supplied, Milvus uses the singular value and ignores the plural list. In the RESTful API, do not mix the top-level `groupingField` with `group_by_field`/`group_by_fields` in `searchParams`; such requests are rejected as ambiguous.
+- **Scalar-query aggregation differs.** Grouping in [aggregate queries](get-and-scalar-query.md#Aggregate-Query-Results) (`query()` with `group_by_fields` and aggregation expressions) supports multiple fields but only `INT8`–`INT64`, `VARCHAR`, and `TIMESTAMPTZ`, and does not accept JSON fields or JSON paths.
+
 ## Order groups by a scalar field
 
 You can combine Grouping Search with `order_by_fields` to order groups by a scalar field. This is useful when you want diverse results across groups, but still want the groups to follow a business-relevant order such as price or rating.

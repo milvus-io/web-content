@@ -276,7 +276,131 @@ curl --request POST \
      <td><p><code>filter</code></p></td>
      <td><p>A list of tokenizer-level filters to apply after segmentation. Each filter is an object with:</p><ul><li><p><code>kind</code>: The filter type. Supported values:</p><ul><li><p><code>korean_stop_tags</code>: Remove tokens matching specified Korean POS tags.</p></li><li><p><code>japanese_stop_tags</code>: Remove tokens matching specified Japanese POS tags.</p></li></ul></li><li><p><code>tags</code>: A list of POS tags to filter out. The available tags depend on the <code>kind</code>:</p><ul><li><p>For <code>korean_stop_tags</code>: Use exact tag codes (e.g., <code>JKS</code>, <code>JKO</code>, <code>SF</code>). Korean tags require exact matching. For the complete list based on the Sejong tagset, see the <a href="https://docs.rs/lindera/latest/src/lindera/token_filter/korean_stop_tags.rs.html">Lindera Korean stop tags source</a>.</p></li><li><p>For <code>japanese_stop_tags</code>: Use exact tag codes (e.g., <code>助詞,格助詞</code>, <code>助詞,係助詞</code>, <code>助動詞</code>). Japanese tags require exact matching. For the complete list (IPADIC), see <a href="https://github.com/taku910/mecab/blob/master/mecab-ipadic/pos-id.def">Japanese POS tags reference</a>.</p></li></ul></li></ul></td>
    </tr>
+   <tr>
+     <td><p><code>sentence_split_chars</code></p></td>
+     <td><p>An optional list of single characters used to split input text into sentences before morphological analysis. Each entry is a one-character string, for example <code>["。", "！"]</code>. Delimiters are retained, so token offsets stay aligned with the input. If omitted, the default set <code>["。", "、", "\n", "\t"]</code> applies. Removing a character from this list lets dictionary entries that contain it be matched as a single token instead of being split. Values must be an array of one-character strings; a multi-character string is rejected.</p></td>
+   </tr>
 </table>
+
+By default, the `lindera` tokenizer splits input text into sentences at `。`, `、`, newline (`\n`), and tab (`\t`) characters, then analyzes each sentence separately. Use `sentence_split_chars` when the default boundaries do not suit your data—for example, to keep punctuation inside dictionary entries. The following configuration changes the Japanese sentence boundaries to full stops and exclamations only:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        # highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        # highlight-end
+    }
+}
+```
+
+```java
+Map<String, Object> analyzerParams = new HashMap<>();
+  analyzerParams.put("tokenizer", new HashMap<String, Object>() {{
+      put("type", "lindera");
+      put("dict_kind", "ipadic");
+      // highlight-start
+      put("sentence_split_chars", Arrays.asList("。", "！", "？", "\n"));
+      // highlight-end
+  }});
+```
+
+```go
+analyzerParams := map[string]interface{}{
+      "tokenizer": map[string]interface{}{
+          "type":      "lindera",
+          "dict_kind": "ipadic",
+          // highlight-start
+          "sentence_split_chars": []string{"。", "！", "？", "\n"},
+          // highlight-end
+      },
+  }
+```
+
+```rust
+use serde_json::json;
+
+let analyzer_params = json!({
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+});
+```
+
+```cpp
+nlohmann::json analyzer_params = {
+    {"tokenizer", {
+        {"type", "lindera"},
+        {"dict_kind", "ipadic"},
+        // highlight-start
+        {"sentence_split_chars", {"。", "！", "？", "\n"}},
+        // highlight-end
+    }}
+};
+```
+
+```javascript
+const analyzer_params = {
+    "tokenizer": {
+        "type": "lindera",
+        "dict_kind": "ipadic",
+        // highlight-start
+        "sentence_split_chars": ["。", "！", "？", "\n"],
+        // highlight-end
+    }
+};
+```
+
+```csharp
+using System.Collections.Generic;
+
+Dictionary<string, object> analyzerParams = new()
+{
+    ["tokenizer"] = new Dictionary<string, object>
+    {
+        ["type"] = "lindera",
+        ["dict_kind"] = "ipadic",
+        ["sentence_split_chars"] = new List<object> { "。", "！", "？", "\n" }
+    }
+};
+```
+
+```bash
+export CLUSTER_ENDPOINT="http://localhost:19530"
+export TOKEN="root:Milvus"
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/common/run_analyzer" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "analyzerParams": "{\"tokenizer\":{\"type\":\"lindera\",\"dict_kind\":\"ipadic\",\"sentence_split_chars\":[\"。\",\"！\",\"？\",\"\\n\"]}}",
+    "text": ["東京スカイツリーの最寄り駅はとうきょうスカイツリー駅です。"]
+}'
+```
+
+<div class="alert note">
+
+Each entry in `sentence_split_chars` must be a string containing exactly one character. A non-array value, a non-string entry, or a multi-character string is rejected with a validation error when the analyzer is created.
+
+</div>
 
 After defining `analyzer_params`, you can apply them to a `VARCHAR` field when defining a collection schema. This allows Milvus to process the text in that field using the specified analyzer for efficient tokenization and filtering. For details, refer to [Example use](analyzer-overview.md#Example-use).
 
