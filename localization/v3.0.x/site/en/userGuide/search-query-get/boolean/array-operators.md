@@ -217,34 +217,35 @@ client.upsert(
     field_ops={<span class="hljs-string">&quot;tags&quot;</span>: FieldOp.array_append()},
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Attaching <code translate="no">ARRAY_APPEND</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_APPEND</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.
-JsonObject row = new JsonObject();
-row.addProperty("pk", 1);
-JsonArray tags = new JsonArray();
-tags.add(“premium”);
-row.add("tags", tags);</p>
-<p>List<UpsertReq.FieldPartialUpdateOp> fieldOps = new ArrayList<>();
+<pre><code translate="no" class="language-java"><span class="hljs-type">JsonObject</span> <span class="hljs-variable">row</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonObject</span>();
+row.addProperty(<span class="hljs-string">&quot;pk&quot;</span>, <span class="hljs-number">1</span>);
+<span class="hljs-type">JsonArray</span> <span class="hljs-variable">tags</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">JsonArray</span>();
+tags.add(<span class="hljs-string">&quot;premium&quot;</span>);
+row.add(<span class="hljs-string">&quot;tags&quot;</span>, tags);
+
+List&lt;UpsertReq.FieldPartialUpdateOp&gt; fieldOps = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;();
 fieldOps.add(UpsertReq.FieldPartialUpdateOp.builder()
-.fieldName(“tags”)
-.opType(UpsertReq.FieldPartialUpdateOp.OpType.ARRAY_APPEND)
-.build());</p>
-<p>UpsertReq upsertReq = UpsertReq.builder()
-.collectionName(“users”)
-.data(Collections.singletonList(row))
-.fieldOps(fieldOps)
-.build();</p>
-<p>client.upsert(upsertReq);</p>
-<pre><code translate="no">
-```<span class="hljs-selector-tag">go</span>
-<span class="hljs-selector-tag">import</span> (
+        .fieldName(<span class="hljs-string">&quot;tags&quot;</span>)
+        .opType(UpsertReq.FieldPartialUpdateOp.OpType.ARRAY_APPEND)
+        .build());
+
+<span class="hljs-type">UpsertReq</span> <span class="hljs-variable">upsertReq</span> <span class="hljs-operator">=</span> UpsertReq.builder()
+        .collectionName(<span class="hljs-string">&quot;users&quot;</span>)
+        .data(Collections.singletonList(row))
+        .fieldOps(fieldOps)
+        .build();
+
+client.upsert(upsertReq);
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
     <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
 
-<span class="hljs-selector-tag">client</span><span class="hljs-selector-class">.Upsert</span>(ctx, milvusclient.<span class="hljs-built_in">NewColumnBasedInsertOption</span>(<span class="hljs-string">&quot;users&quot;</span>).
-    <span class="hljs-built_in">WithInt64Column</span>(<span class="hljs-string">&quot;pk&quot;</span>, []int64{<span class="hljs-number">1</span>}).
-    <span class="hljs-built_in">WithColumns</span>(column.<span class="hljs-built_in">NewColumnVarCharArray</span>(<span class="hljs-string">&quot;tags&quot;</span>, [][]string{{<span class="hljs-string">&quot;premium&quot;</span>}})).
-    <span class="hljs-built_in">WithArrayAppend</span>(<span class="hljs-string">&quot;tags&quot;</span>))
+client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;users&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
+    WithColumns(column.NewColumnVarCharArray(<span class="hljs-string">&quot;tags&quot;</span>, [][]<span class="hljs-type">string</span>{{<span class="hljs-string">&quot;premium&quot;</span>}})).
+    WithArrayAppend(<span class="hljs-string">&quot;tags&quot;</span>))
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-rust"><span class="hljs-keyword">use</span> milvus::v2::prelude::*;
 <span class="hljs-keyword">use</span> serde_json::json;
@@ -311,7 +312,7 @@ client-&gt;<span class="hljs-built_in">Upsert</span>(upsertRequest, upsertRespon
       &quot;fieldOps&quot;: [{&quot;fieldName&quot;: &quot;tags&quot;, &quot;op&quot;: &quot;array_append&quot;}]
   }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Attaching <code translate="no">ARRAY_APPEND</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a>.</p>
+<p>Attaching <code translate="no">ARRAY_APPEND</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_APPEND</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
 <h2 id="ARRAYREMOVE" class="common-anchor-header">ARRAY_REMOVE<span class="beta-tag" style="background-color:rgb(0, 179, 255);color:white" translate="no">Compatible with Milvus 2.6.17+</span><button data-href="#ARRAYREMOVE" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
@@ -347,4 +348,4 @@ client.upsert(
     field_ops={<span class="hljs-string">&quot;tags&quot;</span>: FieldOp.array_remove()},
 )
 <button class="copy-code-btn"></button></code></pre>
-<p>Attaching <code translate="no">ARRAY_REMOVE</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_REMOVE</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>
+<p>Attaching <code translate="no">ARRAY_REMOVE</code> to a field through <code translate="no">field_ops</code> enables partial-update semantics for that field. <code translate="no">ARRAY_REMOVE</code> is not supported on <code translate="no">ARRAY</code> fields with <code translate="no">element_nullable=True</code>. For the full workflow, supported element types, and limits, refer to <a href="/docs/upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617">Upsert ARRAY fields in merge mode</a> and <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a>.</p>

@@ -1404,138 +1404,159 @@ client.insert(collection_name=<span class="hljs-string">&quot;nullable_array_dem
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>import (
-“context”
-“fmt”</p>
-<pre><code translate="no">&quot;github.com/milvus-io/milvus/client/v3/column&quot;
-&quot;github.com/milvus-io/milvus/client/v3/entity&quot;
-&quot;github.com/milvus-io/milvus/client/v3/index&quot;
-&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;
-</code></pre>
-<p>)</p>
-<p>ctx, cancel := context.WithCancel(context.Background())
-defer cancel()</p>
-<p>milvusAddr := “localhost:19530”</p>
-<p>client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
-Address: milvusAddr,
-})
-if err != nil {
-fmt.Println(err.Error())
-// handle error
-defer client.Close(ctx)</p>
-<p>schema := entity.NewSchema().
-WithField(entity.NewField().
-WithName(“pk”).
-WithDataType(entity.FieldTypeInt64).
-WithIsPrimaryKey(true)).
-WithField(entity.NewField().
-WithName(“embedding”).
-WithDataType(entity.FieldTypeFloatVector).
-WithDim(3)).
-WithField(entity.NewField().
-WithName(“ratings”).
-WithDataType(entity.FieldTypeArray).
-WithElementType(entity.FieldTypeInt64).
-WithMaxCapacity(5).
-WithNullable(true).
-// highlight-next-line
-WithElementNullable(true))</p>
-<p>indexOpt := milvusclient.NewCreateIndexOption("nullable_array_demo", "embedding", index.NewAutoIndex(entity.COSINE))
-err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("nullable_array_demo", schema).
-WithIndexOptions(indexOpt))
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<p>// Compact mode: values hold non-null elements for non-null rows only;
-// elementValidData has one boolean per logical slot of each non-null row.
-ratingsCol, err := column.NewElementNullableColumnInt64Array(
-"ratings",
-[][]int64{{5, 3}, {}, {}},
-[][]bool{{false, true, true}, {}, {false}},
-column.WithRowValidData([]bool{true, true, true, false}),
+<pre><code translate="no" class="language-go"><span class="hljs-keyword">import</span> (
+    <span class="hljs-string">&quot;context&quot;</span>
+    <span class="hljs-string">&quot;fmt&quot;</span>
+
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/column&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/entity&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/index&quot;</span>
+    <span class="hljs-string">&quot;github.com/milvus-io/milvus/client/v3/milvusclient&quot;</span>
 )
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<p>_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption(“nullable_array_demo”).
-WithInt64Column("pk", []int64{1, 2, 3, 4}).
-WithFloatVectorColumn("embedding", 3, [][]float32{
-{0.12, 0.34, 0.56},
-{0.78, 0.91, 0.23},
-{0.18, 0.11, 0.23},
-{0.45, 0.22, 0.88},
-}).
-WithColumns(ratingsCol))
-if err != nil {
-fmt.Println(err.Error())
-// handle error
-}</p>
-<pre><code translate="no">
-```javascript
-<span class="hljs-comment">// nodejs</span>
-<button class="copy-code-btn"></button></code></pre>
-<p>curl --request POST <br>
-–url "<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>C</mi><mi>L</mi><mi>U</mi><mi>S</mi><mi>T</mi><mi>E</mi><msub><mi>R</mi><mi>E</mi></msub><mi>N</mi><mi>D</mi><mi>P</mi><mi>O</mi><mi>I</mi><mi>N</mi><mi>T</mi></mrow><mi mathvariant="normal">/</mi><mi>v</mi><mn>2</mn><mi mathvariant="normal">/</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>b</mi><mi mathvariant="normal">/</mi><mi>c</mi><mi>o</mi><mi>l</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mi mathvariant="normal">/</mi><mi>c</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi mathvariant="normal">&quot;</mi><mtext> </mtext><mo>−</mo><mo>−</mo><mi>h</mi><mi>e</mi><mi>a</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi mathvariant="normal">&quot;</mi><mi>A</mi><mi>u</mi><mi>t</mi><mi>h</mi><mi>o</mi><mi>r</mi><mi>i</mi><mi>z</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>:</mo><mi>B</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">{CLUSTER_ENDPOINT}/v2/vectordb/collections/create&quot; \ --header &quot;Authorization: Bearer</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.109em;">LU</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">2/</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">or</span><span class="mord mathnormal">d</span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal">co</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord mathnormal">s</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0278em;">cr</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">e</span><span class="mord">&quot;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">h</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord">&quot;</span><span class="mord mathnormal">A</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal" style="margin-right:0.0278em;">or</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span>{TOKEN}" <br>
-–header “Content-Type: application/json” <br>
--d ‘{
-"collectionName": "nullable_array_demo",
-"schema": {
-"autoID": false,
-"fields": [
-{"fieldName": "pk", "dataType": "Int64", "isPrimary": true},
-{"fieldName": "embedding", "dataType": "FloatVector", "elementTypeParams": {"dim": 3}},
-{
-"fieldName": "ratings",
-"dataType": "Array",
-"elementDataType": "Int64",
-"nullable": true,
-"elementNullable": true,
-"elementTypeParams": {"max_capacity": 5}
+
+ctx, cancel := context.WithCancel(context.Background())
+<span class="hljs-keyword">defer</span> cancel()
+
+milvusAddr := <span class="hljs-string">&quot;localhost:19530&quot;</span>
+
+client, err := milvusclient.New(ctx, &amp;milvusclient.ClientConfig{
+    Address: milvusAddr,
+})
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
 }
-]
-},
-"indexParams": [
-{"fieldName": "embedding", "metricType": "COSINE", "indexType": "AUTOINDEX"}
-]
-}’</p>
-<p>curl --request POST <br>
-–url "<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi>C</mi><mi>L</mi><mi>U</mi><mi>S</mi><mi>T</mi><mi>E</mi><msub><mi>R</mi><mi>E</mi></msub><mi>N</mi><mi>D</mi><mi>P</mi><mi>O</mi><mi>I</mi><mi>N</mi><mi>T</mi></mrow><mi mathvariant="normal">/</mi><mi>v</mi><mn>2</mn><mi mathvariant="normal">/</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mi>d</mi><mi>b</mi><mi mathvariant="normal">/</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>i</mi><mi>t</mi><mi>i</mi><mi>e</mi><mi>s</mi><mi mathvariant="normal">/</mi><mi>i</mi><mi>n</mi><mi>s</mi><mi>e</mi><mi>r</mi><mi>t</mi><mi mathvariant="normal">&quot;</mi><mtext> </mtext><mo>−</mo><mo>−</mo><mi>h</mi><mi>e</mi><mi>a</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi mathvariant="normal">&quot;</mi><mi>A</mi><mi>u</mi><mi>t</mi><mi>h</mi><mi>o</mi><mi>r</mi><mi>i</mi><mi>z</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>:</mo><mi>B</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">{CLUSTER_ENDPOINT}/v2/vectordb/entities/insert&quot; \ --header &quot;Authorization: Bearer</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.109em;">LU</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord">2/</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal">ec</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.0278em;">or</span><span class="mord mathnormal">d</span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">es</span><span class="mord">/</span><span class="mord mathnormal">in</span><span class="mord mathnormal" style="margin-right:0.0278em;">ser</span><span class="mord mathnormal">t</span><span class="mord">&quot;</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord mathnormal">h</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord">&quot;</span><span class="mord mathnormal">A</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal" style="margin-right:0.0278em;">or</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">e</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span>{TOKEN}" <br>
-–header “Content-Type: application/json” <br>
--d ‘{
-"collectionName": "nullable_array_demo",
-"data": [
-{"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [null, 5, 3]},
-{"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
-{"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [null]},
-{"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": null}
-]
-}’</p>
-<pre><code translate="no">
-<span class="hljs-comment">### Partial upsert and PATH_REPLACE</span>
+<span class="hljs-keyword">defer</span> client.Close(ctx)
 
-Partial upsert (<span class="hljs-string">`partial_update=True`</span>) supports element-nullable <span class="hljs-keyword">scalar</span> <span class="hljs-string">`ARRAY`</span> fields with the following rules:
+schema := entity.NewSchema().
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;pk&quot;</span>).
+        WithDataType(entity.FieldTypeInt64).
+        WithIsPrimaryKey(<span class="hljs-literal">true</span>)).
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;embedding&quot;</span>).
+        WithDataType(entity.FieldTypeFloatVector).
+        WithDim(<span class="hljs-number">3</span>)).
+    WithField(entity.NewField().
+        WithName(<span class="hljs-string">&quot;ratings&quot;</span>).
+        WithDataType(entity.FieldTypeArray).
+        WithElementType(entity.FieldTypeInt64).
+        WithMaxCapacity(<span class="hljs-number">5</span>).
+        WithNullable(<span class="hljs-literal">true</span>).
+<span class="highlighted-wrapper-line">        WithElementNullable(<span class="hljs-literal">true</span>))</span>
 
-- **Omitted array <span class="hljs-keyword">field</span>**: Updating another <span class="hljs-keyword">field</span> <span class="hljs-keyword">while</span> omitting an <span class="hljs-string">`element_nullable=True`</span> array <span class="hljs-keyword">field</span> preserves the stored array, including all of its null element slots.
-- **Whole-<span class="hljs-keyword">field</span> replacement**: Providing a full array value in the upsert payload replaces the entire array <span class="hljs-keyword">and</span> accepts null elements.
-- **Single-slot replacement (<span class="hljs-string">`PATH_REPLACE`</span>)**: Replaces a single logical slot at zero-based path <span class="hljs-string">`[index]`</span> with a one-slot operand, including changing a non-null element to <span class="hljs-string">`[None]`</span> / <span class="hljs-string">`[null]`</span> <span class="hljs-keyword">or</span> changing a null slot to a non-null value. Targeting a null array row (<span class="hljs-string">`null parent`</span>), an <span class="hljs-keyword">index</span> outside the array <span class="hljs-keyword">length</span> (<span class="hljs-string">`out of range`</span>), <span class="hljs-keyword">or</span> an operand that does <span class="hljs-keyword">not</span> contain exactly one slot returns an input error.
-- **Unsupported operators**: <span class="hljs-string">`ARRAY_APPEND`</span> <span class="hljs-keyword">and</span> <span class="hljs-string">`ARRAY_REMOVE`</span> are <span class="hljs-keyword">not</span> supported on <span class="hljs-string">`element_nullable=True`</span> array fields.
+indexOpt := milvusclient.NewCreateIndexOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>, <span class="hljs-string">&quot;embedding&quot;</span>, index.NewAutoIndex(entity.COSINE))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>, schema).
+    WithIndexOptions(indexOpt))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
 
-The following example replaces <span class="hljs-string">`ratings[1]`</span> with <span class="hljs-string">`null`</span> <span class="hljs-keyword">and</span> then replaces <span class="hljs-string">`ratings[0]`</span> with <span class="hljs-string">`4`</span> <span class="hljs-keyword">for</span> entity <span class="hljs-string">`pk = 1`</span> (changing <span class="hljs-string">`[None, 5, 3]`</span> to <span class="hljs-string">`[None, None, 3]`</span> <span class="hljs-keyword">and</span> then <span class="hljs-string">`[4, None, 3]`</span>):
+<span class="hljs-comment">// Compact mode: values hold non-null elements for non-null rows only;</span>
+<span class="hljs-comment">// elementValidData has one boolean per logical slot of each non-null row.</span>
+ratingsCol, err := column.NewElementNullableColumnInt64Array(
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{<span class="hljs-number">5</span>, <span class="hljs-number">3</span>}, {}, {}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">false</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>}, {}, {<span class="hljs-literal">false</span>}},
+    column.WithRowValidData([]<span class="hljs-type">bool</span>{<span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>}),
+)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
 
-&lt;div <span class="hljs-class"><span class="hljs-keyword">class</span>=&quot;<span class="hljs-title">multipleCode</span>&quot;&gt;
-    &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;#<span class="hljs-title">python</span>&quot;&gt;<span class="hljs-title">Python</span>&lt;/<span class="hljs-title">a</span>&gt;
-    &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;#<span class="hljs-title">java</span>&quot;&gt;<span class="hljs-title">Java</span>&lt;/<span class="hljs-title">a</span>&gt;
-    &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;#<span class="hljs-title">go</span>&quot;&gt;<span class="hljs-title">Go</span>&lt;/<span class="hljs-title">a</span>&gt;
-    &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;#<span class="hljs-title">javascript</span>&quot;&gt;<span class="hljs-title">NodeJS</span>&lt;/<span class="hljs-title">a</span>&gt;
-&lt;/<span class="hljs-title">div</span>&gt;
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>}).
+    WithFloatVectorColumn(<span class="hljs-string">&quot;embedding&quot;</span>, <span class="hljs-number">3</span>, [][]<span class="hljs-type">float32</span>{
+        {<span class="hljs-number">0.12</span>, <span class="hljs-number">0.34</span>, <span class="hljs-number">0.56</span>},
+        {<span class="hljs-number">0.78</span>, <span class="hljs-number">0.91</span>, <span class="hljs-number">0.23</span>},
+        {<span class="hljs-number">0.18</span>, <span class="hljs-number">0.11</span>, <span class="hljs-number">0.23</span>},
+        {<span class="hljs-number">0.45</span>, <span class="hljs-number">0.22</span>, <span class="hljs-number">0.88</span>},
+    }).
+    WithColumns(ratingsCol))
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// nodejs</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash">curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/collections/create&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;schema&quot;: {
+        &quot;autoID&quot;: false,
+        &quot;fields&quot;: [
+            {&quot;fieldName&quot;: &quot;pk&quot;, &quot;dataType&quot;: &quot;Int64&quot;, &quot;isPrimary&quot;: true},
+            {&quot;fieldName&quot;: &quot;embedding&quot;, &quot;dataType&quot;: &quot;FloatVector&quot;, &quot;elementTypeParams&quot;: {&quot;dim&quot;: 3}},
+            {
+                &quot;fieldName&quot;: &quot;ratings&quot;,
+                &quot;dataType&quot;: &quot;Array&quot;,
+                &quot;elementDataType&quot;: &quot;Int64&quot;,
+                &quot;nullable&quot;: true,
+                &quot;elementNullable&quot;: true,
+                &quot;elementTypeParams&quot;: {&quot;max_capacity&quot;: 5}
+            }
+        ]
+    },
+    &quot;indexParams&quot;: [
+        {&quot;fieldName&quot;: &quot;embedding&quot;, &quot;metricType&quot;: &quot;COSINE&quot;, &quot;indexType&quot;: &quot;AUTOINDEX&quot;}
+    ]
+}&#x27;</span>
 
-```<span class="hljs-title">python</span>
-<span class="hljs-title">from</span> <span class="hljs-title">pymilvus</span> <span class="hljs-title">import</span> <span class="hljs-title">FieldOp</span>
+curl --request POST \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/insert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
+--header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;embedding&quot;: [0.12, 0.34, 0.56], &quot;ratings&quot;: [null, 5, 3]},
+        {&quot;pk&quot;: 2, &quot;embedding&quot;: [0.78, 0.91, 0.23], &quot;ratings&quot;: []},
+        {&quot;pk&quot;: 3, &quot;embedding&quot;: [0.18, 0.11, 0.23], &quot;ratings&quot;: [null]},
+        {&quot;pk&quot;: 4, &quot;embedding&quot;: [0.45, 0.22, 0.88], &quot;ratings&quot;: null}
+    ]
+}&#x27;</span>
+<button class="copy-code-btn"></button></code></pre>
+<h3 id="Partial-upsert-and-PATHREPLACE" class="common-anchor-header">Partial upsert and PATH_REPLACE<button data-href="#Partial-upsert-and-PATHREPLACE" class="anchor-icon" translate="no">
+      <svg translate="no"
+        aria-hidden="true"
+        focusable="false"
+        height="20"
+        version="1.1"
+        viewBox="0 0 16 16"
+        width="16"
+      >
+        <path
+          fill="#0092E4"
+          fill-rule="evenodd"
+          d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"
+        ></path>
+      </svg>
+    </button></h3><p>Partial upsert (<code translate="no">partial_update=True</code>) supports element-nullable scalar <code translate="no">ARRAY</code> fields with the following rules:</p>
+<ul>
+<li><strong>Omitted array field</strong>: Updating another field while omitting an <code translate="no">element_nullable=True</code> array field preserves the stored array, including all of its null element slots.</li>
+<li><strong>Whole-field replacement</strong>: Providing a full array value in the upsert payload replaces the entire array and accepts null elements.</li>
+<li><strong>Single-slot replacement (<code translate="no">PATH_REPLACE</code>)</strong>: Replaces a single logical slot at zero-based path <code translate="no">[index]</code> with a one-slot operand, including changing a non-null element to <code translate="no">[None]</code> / <code translate="no">[null]</code> or changing a null slot to a non-null value. Targeting a null array row (<code translate="no">null parent</code>), an index outside the array length (<code translate="no">out of range</code>), or an operand that does not contain exactly one slot returns an input error.</li>
+<li><strong>Unsupported operators</strong>: <code translate="no">ARRAY_APPEND</code> and <code translate="no">ARRAY_REMOVE</code> are not supported on <code translate="no">element_nullable=True</code> array fields.</li>
+</ul>
+<p>The following example replaces <code translate="no">ratings[1]</code> with <code translate="no">null</code> and then replaces <code translate="no">ratings[0]</code> with <code translate="no">4</code> for entity <code translate="no">pk = 1</code> (changing <code translate="no">[None, 5, 3]</code> to <code translate="no">[None, None, 3]</code> and then <code translate="no">[4, None, 3]</code>):</p>
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+</div>
+<pre><code translate="no" class="language-python"><span class="hljs-keyword">from</span> pymilvus <span class="hljs-keyword">import</span> FieldOp
 
-# <span class="hljs-title">Set</span> <span class="hljs-title">logical</span> <span class="hljs-title">slot</span> <span class="hljs-number">1</span> <span class="hljs-title">to</span> <span class="hljs-title">None</span>: [<span class="hljs-title">None</span>, <span class="hljs-number">5</span>, <span class="hljs-number">3</span>] -&gt; [<span class="hljs-title">None</span>, <span class="hljs-title">None</span>, <span class="hljs-number">3</span>]
-<span class="hljs-title">client</span>.<span class="hljs-title">upsert</span>(
-    <span class="hljs-title">collection_name</span>=&quot;<span class="hljs-title">nullable_array_demo</span>&quot;,
-    <span class="hljs-title">data</span>=[</span>{<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;ratings&quot;</span>: [None]}],
+<span class="hljs-comment"># Set logical slot 1 to None: [None, 5, 3] -&gt; [None, None, 3]</span>
+client.upsert(
+    collection_name=<span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
+    data=[{<span class="hljs-string">&quot;pk&quot;</span>: <span class="hljs-number">1</span>, <span class="hljs-string">&quot;ratings&quot;</span>: [<span class="hljs-literal">None</span>]}],
 <span class="highlighted-wrapper-line">    field_ops={<span class="hljs-string">&quot;ratings&quot;</span>: FieldOp.path_replace(<span class="hljs-string">&quot;[1]&quot;</span>)},</span>
 )
 
@@ -1548,73 +1569,77 @@ client.upsert(
 <button class="copy-code-btn"></button></code></pre>
 <pre><code translate="no" class="language-java"><span class="hljs-comment">// java</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>// Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+<pre><code translate="no" class="language-go"><span class="hljs-comment">// Set logical slot 1 to null: [null, 5, 3] -&gt; [null, null, 3]</span>
 nullSlot, err := column.NewElementNullableColumnInt64Array(
-"ratings",
-[][]int64{{}},
-[][]bool{{false}},
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">false</span>}},
 )
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<p>_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(“nullable_array_demo”).
-WithInt64Column("pk", []int64{1}).
-WithColumns(nullSlot).
-// highlight-next-line
-WithPathReplace("ratings", "[1]"))
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<p>// Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
+    WithColumns(nullSlot).
+<span class="highlighted-wrapper-line">    WithPathReplace(<span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;[1]&quot;</span>))</span>
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+<span class="hljs-comment">// Set logical slot 0 to 4: [null, null, 3] -&gt; [4, null, 3]</span>
 valueSlot, err := column.NewElementNullableColumnInt64Array(
-"ratings",
-[][]int64{{4}},
-[][]bool{{true}},
+    <span class="hljs-string">&quot;ratings&quot;</span>,
+    [][]<span class="hljs-type">int64</span>{{<span class="hljs-number">4</span>}},
+    [][]<span class="hljs-type">bool</span>{{<span class="hljs-literal">true</span>}},
 )
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<p>_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(“nullable_array_demo”).
-WithInt64Column("pk", []int64{1}).
-WithColumns(valueSlot).
-// highlight-next-line
-WithPathReplace("ratings", "[0]"))
-if err != nil {
-fmt.Println(err.Error())
-// handle error</p>
-<pre><code translate="no">
-```bash
-<span class="hljs-comment"># Set logical slot 1 to null: [null, 5, 3] -&gt; [null, null, 3]</span>
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption(<span class="hljs-string">&quot;nullable_array_demo&quot;</span>).
+    WithInt64Column(<span class="hljs-string">&quot;pk&quot;</span>, []<span class="hljs-type">int64</span>{<span class="hljs-number">1</span>}).
+    WithColumns(valueSlot).
+<span class="highlighted-wrapper-line">    WithPathReplace(<span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;[0]&quot;</span>))</span>
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    fmt.Println(err.Error())
+    <span class="hljs-comment">// handle error</span>
+}
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// nodejs</span>
+<button class="copy-code-btn"></button></code></pre>
+<pre><code translate="no" class="language-bash"><span class="hljs-comment"># Set logical slot 1 to null: [null, 5, 3] -&gt; [null, null, 3]</span>
 curl --request POST \
---url <span class="hljs-string">&quot;${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer ${TOKEN}&quot;</span> \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
 --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
--d &#x27;{
-    <span class="hljs-string">&quot;collectionName&quot;</span>: <span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
-    <span class="hljs-string">&quot;data&quot;</span>: [
-        {<span class="hljs-string">&quot;pk&quot;</span>: 1, <span class="hljs-string">&quot;ratings&quot;</span>: [null]}
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;ratings&quot;: [null]}
     ],
-    <span class="hljs-string">&quot;fieldOps&quot;</span>: [
-        {<span class="hljs-string">&quot;fieldName&quot;</span>: <span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;op&quot;</span>: <span class="hljs-string">&quot;PATH_REPLACE&quot;</span>, <span class="hljs-string">&quot;path&quot;</span>: <span class="hljs-string">&quot;[1]&quot;</span>}
+    &quot;fieldOps&quot;: [
+        {&quot;fieldName&quot;: &quot;ratings&quot;, &quot;op&quot;: &quot;PATH_REPLACE&quot;, &quot;path&quot;: &quot;[1]&quot;}
     ]
-}&#x27;
+}&#x27;</span>
 
 <span class="hljs-comment"># Set logical slot 0 to 4: [null, null, 3] -&gt; [4, null, 3]</span>
 curl --request POST \
---url <span class="hljs-string">&quot;${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert&quot;</span> \
---header <span class="hljs-string">&quot;Authorization: Bearer ${TOKEN}&quot;</span> \
+--url <span class="hljs-string">&quot;<span class="hljs-variable">${CLUSTER_ENDPOINT}</span>/v2/vectordb/entities/upsert&quot;</span> \
+--header <span class="hljs-string">&quot;Authorization: Bearer <span class="hljs-variable">${TOKEN}</span>&quot;</span> \
 --header <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
--d &#x27;{
-    <span class="hljs-string">&quot;collectionName&quot;</span>: <span class="hljs-string">&quot;nullable_array_demo&quot;</span>,
-    <span class="hljs-string">&quot;data&quot;</span>: [
-        {<span class="hljs-string">&quot;pk&quot;</span>: 1, <span class="hljs-string">&quot;ratings&quot;</span>: [4]}
+-d <span class="hljs-string">&#x27;{
+    &quot;collectionName&quot;: &quot;nullable_array_demo&quot;,
+    &quot;data&quot;: [
+        {&quot;pk&quot;: 1, &quot;ratings&quot;: [4]}
     ],
-    <span class="hljs-string">&quot;fieldOps&quot;</span>: [
-        {<span class="hljs-string">&quot;fieldName&quot;</span>: <span class="hljs-string">&quot;ratings&quot;</span>, <span class="hljs-string">&quot;op&quot;</span>: <span class="hljs-string">&quot;PATH_REPLACE&quot;</span>, <span class="hljs-string">&quot;path&quot;</span>: <span class="hljs-string">&quot;[0]&quot;</span>}
+    &quot;fieldOps&quot;: [
+        {&quot;fieldName&quot;: &quot;ratings&quot;, &quot;op&quot;: &quot;PATH_REPLACE&quot;, &quot;path&quot;: &quot;[0]&quot;}
     ]
-}&#x27;
-<button class="copy-code-btn"></button></code></pre>
-<pre><code translate="no" class="language-javascript"><span class="hljs-comment">// nodejs</span>
+}&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Filter expressions on <code translate="no">element_nullable=True</code> scalar <code translate="no">ARRAY</code> fields follow three-valued logic:</p>
 <ul>
