@@ -297,6 +297,12 @@ For more details, please refer to the [relevant examples in pymilvus](https://gi
 Currently, Milvus cannot independently scale in and out in cloud-native environments. However, by using the **Declarative Resource Group API** in conjunction with container orchestration, Milvus can easily achieve resource isolation and management for QueryNodes.
 Here is a good practice for managing QueryNodes in a cloud environment:
 
+<div class="alert note">
+
+If a loaded collection needs a different replica count or different host resource groups, call `alter_collection_properties()` with `collection.replica.number` and `collection.resource_groups` — Milvus resizes and redistributes the replicas in place while the collection keeps serving queries. Re-calling `load_collection()` to apply the new settings re-runs the entire load process, putting the collection back into the **Loading** state and interrupting the queries in progress. For details, refer to [alter_collection_properties()](https://milvus.io/api-reference/pymilvus/v3.0.x/MilvusClient/Collections/alter_collection_properties.md).
+
+</div>
+
 1. By default, Milvus creates a **__default_resource_group**. This resource group cannot be deleted and also serves as the default loading resource group for all collections and redundant QueryNodes are always assigned to it. Therefore, we can create a pending resource group to hold unusing QueryNode resources, preventing QueryNode resources from being occupied by the **__default_resource_group**.
 
     Additionally, if we strictly enforce the constraint `sum(.requests.nodeNum) <= queryNodeNum`, we can precisely control the assignment of QueryNodes in the cluster. Let's assume there is currently only one QueryNode in the cluster and initialize the cluster.
