@@ -1348,13 +1348,13 @@ The following table lists the parameters that can be configured in `params` when
    <tr>
      <td><p><code>mh_lsh_shared_bloom_filter</code></p></td>
      <td><p>Whether all LSH bands share a single Bloom filter (<code>true</code>) instead of one Bloom filter per band (<code>false</code>). Sharing one filter reduces the memory used by Bloom filters in proportion to the band count. Takes effect when the index is loaded.</p></td>
-     <td><p>true, false<p><strong>Default value</strong>: <code>false</code></p></td>
+     <td><p>true, false</p><p><strong>Default value</strong>: <code>false</code></p></td>
      <td><p>Set to <code>true</code> for large datasets with many bands to cut the memory used by Bloom filters. Keep the default <code>false</code> for lower lookup overhead on smaller datasets.</p></td>
    </tr>
    <tr>
      <td><p><code>mh_lsh_aligned_block_size</code></p></td>
      <td><p>Block size (in bytes) used to organize LSH band data when writing index files. Determines the on-disk data format of the index.</p></td>
-     <td><p>[4096, <em>int_max</em>]<p><strong>Default value</strong>: <code>4096</code></p></td>
+     <td><p>[4096, <em>int_max</em>]</p><p><strong>Default value</strong>: <code>4096</code></p></td>
      <td><p>Keep the default <code>4096</code>, which aligns index files to the 4-KB storage page size. Larger values may reduce partial-page reads at the cost of larger index files.</p></td>
    </tr>
    <tr>
@@ -1366,7 +1366,7 @@ The following table lists the parameters that can be configured in `params` when
    <tr>
      <td><p><code>mh_lsh_bloom_false_positive_prob</code></p></td>
      <td><p>False positive probability for Bloom filter used in LSH bucket optimization.</p></td>
-     <td><p>[0.0, 1.0]<p><strong>Default value</strong>: <code>0.01</code></p></td>
+     <td><p>[0.0, 1.0]</p><p><strong>Default value</strong>: <code>0.01</code></p></td>
      <td><p>Use <code>0.01</code> for balanced memory usage and accuracy. Lower values (<code>0.001</code>) reduce false positives but increase memory. Higher values (<code>0.05</code>) save memory but may reduce precision.</p></td>
    </tr>
 </table>
@@ -1391,7 +1391,7 @@ The following table lists the parameters that can be configured in `search_param
    <tr>
      <td><p><code>refine_k</code></p></td>
      <td><p>Number of candidates to retrieve before Jaccard refinement. Only effective when <code>mh_search_with_jaccard</code> is <code>true</code>.</p></td>
-     <td><p>[1, <em>int_max</em>]<p><strong>Default value</strong>: <code>1</code></p></td>
+     <td><p>[1, <em>int_max</em>]</p><p><strong>Default value</strong>: <code>1</code></p></td>
      <td><p>Set to 2-5x the desired <em>top_k</em> for good recall-performance balance. Higher values improve recall but increase computation cost.</p></td>
    </tr>
    <tr>
