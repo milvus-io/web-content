@@ -45,7 +45,7 @@ Suppose you have an array field `history_temperatures`, which contains the recor
 filter = 'ARRAY_CONTAINS(history_temperatures, 23)'
 ```
 
-This will return all entities where the `history_temperatures` array contains the value `23`.
+This will return all entities where the `history_temperatures` array contains the value `23`. On `ARRAY` fields with `element_nullable=True`, null elements never match any target value, and `ARRAY_CONTAINS` evaluates to `UNKNOWN` on a null array row.
 
 ## ARRAY_CONTAINS_ALL
 
@@ -59,7 +59,7 @@ If you want to find all entities where the `history_temperatures` array contains
 filter = 'ARRAY_CONTAINS_ALL(history_temperatures, [23, 24])'
 ```
 
-This will return all entities where the `history_temperatures` array contains both of the specified values.
+This will return all entities where the `history_temperatures` array contains both of the specified values. On `ARRAY` fields with `element_nullable=True`, null elements never match any target value, and `ARRAY_CONTAINS_ALL` evaluates to `UNKNOWN` on a null array row.
 
 ## ARRAY_CONTAINS_ANY
 
@@ -73,7 +73,7 @@ To find all entities where the `history_temperatures` array contains either `23`
 filter = 'ARRAY_CONTAINS_ANY(history_temperatures, [23, 24])'
 ```
 
-This will return all entities where the `history_temperatures` array contains at least one of the values `23` or `24`.
+This will return all entities where the `history_temperatures` array contains at least one of the values `23` or `24`. On `ARRAY` fields with `element_nullable=True`, null elements never match any target value, and `ARRAY_CONTAINS_ANY` evaluates to `UNKNOWN` on a null array row.
 
 ## ARRAY_LENGTH
 
@@ -87,7 +87,7 @@ To find all entities where the `history_temperatures` array has fewer than 10 el
 filter = 'ARRAY_LENGTH(history_temperatures) < 10'
 ```
 
-This will return all entities where the `history_temperatures` array has fewer than 10 elements.
+This will return all entities where the `history_temperatures` array has fewer than 10 elements. On `ARRAY` fields with `element_nullable=True`, `ARRAY_LENGTH` counts all logical slots, including null elements.
 
 ## ARRAY_APPEND | Milvus 2.6.17+
 
@@ -111,7 +111,7 @@ client.upsert(
 )
 ```
 
-Attaching `ARRAY_APPEND` to a field through `field_ops` enables partial-update semantics for that field. For the full workflow, supported element types, and limits, refer to [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode).
+Attaching `ARRAY_APPEND` to a field through `field_ops` enables partial-update semantics for that field. `ARRAY_APPEND` is not supported on `ARRAY` fields with `element_nullable=True`. For the full workflow, supported element types, and limits, refer to [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode) and [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
 
 ## ARRAY_REMOVE | Milvus 2.6.17+
 
@@ -135,4 +135,4 @@ client.upsert(
 )
 ```
 
-Attaching `ARRAY_REMOVE` to a field through `field_ops` enables partial-update semantics for that field. For the full workflow, supported element types, and limits, refer to [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode).
+Attaching `ARRAY_REMOVE` to a field through `field_ops` enables partial-update semantics for that field. `ARRAY_REMOVE` is not supported on `ARRAY` fields with `element_nullable=True`. For the full workflow, supported element types, and limits, refer to [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode) and [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).

@@ -20,6 +20,8 @@ This guide covers schema changes for user-defined fields and for Functions with 
 
 - Added user-defined fields must be nullable. Set `nullable=True` when calling `add_collection_field()`. For existing entities, the added field is `NULL` unless you add a scalar field with a `default_value`.
 
+- When adding a top-level single-level scalar `ARRAY` field with `add_collection_field()`, you can also set `element_nullable=True` alongside `nullable=True` so new entities can store null elements inside the array. Existing entities still return `NULL` for the added array field. Adding a top-level nested array (`ARRAY<ARRAY<T>>`) is not supported, and adding an element-nullable `ARRAY` field is rejected when growing-source flush (`common.storage.enableGrowingSourceFlush`) is enabled with Storage V3 (`common.storage.useLoonFFI`).
+
 - Adding user-defined scalar fields is supported in Milvus 2.6.x and later. Adding user-defined vector fields is supported in Milvus 2.6.18 and later.
 
 - Adding StructArray fields is supported in Milvus 3.0.0 and later. Added StructArray fields must be nullable.
@@ -89,6 +91,8 @@ Because existing entities were inserted before the new field existed, every adde
 - If you add a scalar field with `nullable=True` and `default_value`, existing entities return the default value instead of `NULL`.
 
 Scalar filter expressions do not match `NULL` scalar values. For details, refer to [Nullable Fields](nullable-and-default.md).
+
+You can also add a top-level scalar `ARRAY` field with `nullable=True` and `element_nullable=True` so that existing entities read as `NULL` while new entities can store null elements inside the array. For details and limits, refer to [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
 
 **Example: Add a nullable scalar field**
 

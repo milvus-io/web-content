@@ -17,11 +17,17 @@ An ARRAY field stores an ordered set of elements of the same data type. Here's a
 
 ## Limits
 
-- **Default Values**: ARRAY fields do not support default values. However, you can set the `nullable` attribute to `True` to allow null values. For details, refer to [Nullable & Default](nullable-and-default.md).
+- **Default Values**: ARRAY fields do not support default values. However, you can set `nullable=True` to allow the entire array field to be `NULL`, or set `element_nullable=True` to allow individual elements inside a non-null array to be `NULL`. For details, refer to [Nullable Fields](nullable-and-default.md) and [Nullable elements in ARRAY fields](#Nullable-elements-in-ARRAY-fields).
 
-- **Data Type:** All elements in an ARRAY field must share the same data type, which is defined by the `element_type` parameter. When `element_type` is set to `VARCHAR`, you must also specify `max_length`, which defines the maximum number of bytes allowed for each array element. The `element_type` accepts any scalar data type supported by Milvus, with the exception of `JSON`.
+- **Data Type:** All elements in an ARRAY field must share the same data type, which is defined by the `element_type` parameter. When `element_type` is set to `VARCHAR`, you must also specify `max_length`, which defines the maximum number of bytes allowed for each array element. The `element_type` accepts `BOOL`, `INT8`, `INT16`, `INT32`, `INT64`, `FLOAT`, `DOUBLE`, and `VARCHAR`. Nested arrays (`ARRAY<ARRAY<T>>`) and vector arrays (`ARRAY_OF_VECTOR`) are supported only as sub-fields of an [Array of Structs](array-of-structs.md) field, not as top-level fields.
 
-- **Array Capacity**: The number of elements in an ARRAY field must be less than or equal to the maximum capacity defined when the Array was created, as specified by `max_capacity`. The value should be an integer within the range from **1** to **4096**.
+- **Array Capacity**: The number of elements in an ARRAY field must be less than or equal to the maximum capacity defined when the Array was created, as specified by `max_capacity`. The value should be an integer within the range from **1** to **4096**. When `element_nullable=True`, `max_capacity` counts all logical slots, including null elements.
+
+- **Nullable Elements (`element_nullable`)**:
+  - `element_nullable` applies to single-level scalar `ARRAY` fields and is configured independently of field-level `nullable`. Once set at field creation time, `element_nullable` cannot be changed afterward. Requires Milvus v3.0.8 or later.
+  - Do not create scalar indexes on `ARRAY` fields with `element_nullable=True`; Milvus does not support them. Filters on these fields are evaluated against raw data (subscript predicates such as `ratings[0]` never use a scalar index), and an index on such a field does not track null elements.
+  - The `ARRAY_APPEND` and `ARRAY_REMOVE` partial-update operators are not supported on `ARRAY` fields with `element_nullable=True`. Milvus rejects such requests. Use `PATH_REPLACE` or full-field replacement instead.
+  - Element-nullable `ARRAY` fields require Storage V2 or V3 (not Storage V1), are not supported when growing-source flush (`common.storage.enableGrowingSourceFlush`) is enabled with Storage V3 (`common.storage.useLoonFFI`), and are not supported in external collections.
 
 - **String Handling**: String values in Array fields are stored as-is, without semantic escaping or conversion. For example, `'a"b'`, `"a'b"`, `'a\'b'`, and `"a\"b"` are stored as entered, while `'a'b'` and `"a"b"` are considered invalid values.
 
@@ -526,7 +532,7 @@ curl --request POST \
 
 <div class="alert note">
 
-Beyond inserting full arrays, `ARRAY` fields also support the `ARRAY_APPEND` and `ARRAY_REMOVE` partial-update operators on the `upsert` API in Milvus v2.6.17 and later. These let you append elements to or remove matching elements from an existing array without first retrieving its current value, which avoids the client-side read-modify-write pattern. For details, see [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode).
+Beyond inserting full arrays, non-element-nullable `ARRAY` fields support the `ARRAY_APPEND` and `ARRAY_REMOVE` partial-update operators on the `upsert` API in Milvus v2.6.17 and later. These let you append elements to or remove matching elements from an existing array without first retrieving its current value, which avoids the client-side read-modify-write pattern. For `ARRAY` fields with `element_nullable=True`, use `PATH_REPLACE` for single-slot updates or replace the entire array field instead. For details, see [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode) and [Nullable elements in ARRAY fields](#Nullable-elements-in-ARRAY-fields).
 
 </div>
 
@@ -821,3 +827,339 @@ curl --request POST \
 ```
 
 Additionally, Milvus supports advanced Array filtering operators like `ARRAY_CONTAINS`, `ARRAY_CONTAINS_ALL`, `ARRAY_CONTAINS_ANY`, and `ARRAY_LENGTH` to further enhance query capabilities. For more details, refer to [ARRAY Operators](array-operators.md).
+
+## Nullable elements in ARRAY fields
+
+Starting in Milvus v3.0.8, a single-level scalar `ARRAY` field can allow null elements by setting `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2). Element nullability is independent of field-level `nullable`:
+
+| `nullable` | `element_nullable` | Null array row (`None` / `null`) | Null elements inside an array (e.g., `[10, None, 30]`) |
+| --- | --- | --- | --- |
+| `False` | `False` | Not allowed | Not allowed |
+| `True` | `False` | Allowed | Not allowed |
+| `False` | `True` | Not allowed | Allowed |
+| `True` | `True` | Allowed | Allowed |
+
+When `element_nullable=True`:
+
+- **Distinct states**: A null array row (`None` / `null` when `nullable=True`), an empty array (`[]`), and an array containing null elements (such as `[None]` / `[null]`) are distinct values.
+- **Capacity counting**: `max_capacity` counts all logical slots, including null elements. For example, `[None, 5, 3]` consumes 3 slots toward `max_capacity`.
+- **Immutable setting**: Neither `nullable` nor `element_nullable` can be changed after the field is created.
+
+### Define and insert nullable array elements
+
+The following example creates a collection with a scalar `ARRAY<INT64>` field `ratings` that enables both `nullable=True` and `element_nullable=True`, indexes only the vector field (scalar indexes are not supported on element-nullable `ARRAY` fields), and inserts four rows demonstrating a null element (`[null, 5, 3]`), an empty array (`[]`), a single-null array (`[null]`), and a null array row (`null`):
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+from pymilvus import DataType, MilvusClient
+
+client = MilvusClient(uri="http://localhost:19530")
+
+schema = client.create_schema(auto_id=False)
+schema.add_field(field_name="pk", datatype=DataType.INT64, is_primary=True)
+schema.add_field(field_name="embedding", datatype=DataType.FLOAT_VECTOR, dim=3)
+schema.add_field(
+    field_name="ratings",
+    datatype=DataType.ARRAY,
+    element_type=DataType.INT64,
+    max_capacity=5,
+    nullable=True,
+    # highlight-next-line
+    element_nullable=True,
+)
+
+index_params = client.prepare_index_params()
+index_params.add_index(
+    field_name="embedding",
+    index_type="AUTOINDEX",
+    metric_type="COSINE",
+)
+
+client.create_collection(
+    collection_name="nullable_array_demo",
+    schema=schema,
+    index_params=index_params,
+)
+
+data = [
+    {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [None, 5, 3]},
+    {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+    {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [None]},
+    {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": None},
+]
+
+client.insert(collection_name="nullable_array_demo", data=data)
+```
+
+```java
+// java
+```
+
+```go
+import (
+    "context"
+    "fmt"
+
+    "github.com/milvus-io/milvus/client/v3/column"
+    "github.com/milvus-io/milvus/client/v3/entity"
+    "github.com/milvus-io/milvus/client/v3/index"
+    "github.com/milvus-io/milvus/client/v3/milvusclient"
+)
+
+ctx, cancel := context.WithCancel(context.Background())
+defer cancel()
+
+milvusAddr := "localhost:19530"
+
+client, err := milvusclient.New(ctx, &milvusclient.ClientConfig{
+    Address: milvusAddr,
+})
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+defer client.Close(ctx)
+
+schema := entity.NewSchema().
+    WithField(entity.NewField().
+        WithName("pk").
+        WithDataType(entity.FieldTypeInt64).
+        WithIsPrimaryKey(true)).
+    WithField(entity.NewField().
+        WithName("embedding").
+        WithDataType(entity.FieldTypeFloatVector).
+        WithDim(3)).
+    WithField(entity.NewField().
+        WithName("ratings").
+        WithDataType(entity.FieldTypeArray).
+        WithElementType(entity.FieldTypeInt64).
+        WithMaxCapacity(5).
+        WithNullable(true).
+        // highlight-next-line
+        WithElementNullable(true))
+
+indexOpt := milvusclient.NewCreateIndexOption("nullable_array_demo", "embedding", index.NewAutoIndex(entity.COSINE))
+err = client.CreateCollection(ctx, milvusclient.NewCreateCollectionOption("nullable_array_demo", schema).
+    WithIndexOptions(indexOpt))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Compact mode: values hold non-null elements for non-null rows only;
+// elementValidData has one boolean per logical slot of each non-null row.
+ratingsCol, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{5, 3}, {}, {}},
+    [][]bool{{false, true, true}, {}, {false}},
+    column.WithRowValidData([]bool{true, true, true, false}),
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Insert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1, 2, 3, 4}).
+    WithFloatVectorColumn("embedding", 3, [][]float32{
+        {0.12, 0.34, 0.56},
+        {0.78, 0.91, 0.23},
+        {0.18, 0.11, 0.23},
+        {0.45, 0.22, 0.88},
+    }).
+    WithColumns(ratingsCol))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+```javascript
+// nodejs
+```
+
+```bash
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/collections/create" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "schema": {
+        "autoID": false,
+        "fields": [
+            {"fieldName": "pk", "dataType": "Int64", "isPrimary": true},
+            {"fieldName": "embedding", "dataType": "FloatVector", "elementTypeParams": {"dim": 3}},
+            {
+                "fieldName": "ratings",
+                "dataType": "Array",
+                "elementDataType": "Int64",
+                "nullable": true,
+                "elementNullable": true,
+                "elementTypeParams": {"max_capacity": 5}
+            }
+        ]
+    },
+    "indexParams": [
+        {"fieldName": "embedding", "metricType": "COSINE", "indexType": "AUTOINDEX"}
+    ]
+}'
+
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/insert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "embedding": [0.12, 0.34, 0.56], "ratings": [null, 5, 3]},
+        {"pk": 2, "embedding": [0.78, 0.91, 0.23], "ratings": []},
+        {"pk": 3, "embedding": [0.18, 0.11, 0.23], "ratings": [null]},
+        {"pk": 4, "embedding": [0.45, 0.22, 0.88], "ratings": null}
+    ]
+}'
+```
+
+### Partial upsert and PATH_REPLACE
+
+Partial upsert (`partial_update=True`) supports element-nullable scalar `ARRAY` fields with the following rules:
+
+- **Omitted array field**: Updating another field while omitting an `element_nullable=True` array field preserves the stored array, including all of its null element slots.
+- **Whole-field replacement**: Providing a full array value in the upsert payload replaces the entire array and accepts null elements.
+- **Single-slot replacement (`PATH_REPLACE`)**: Replaces a single logical slot at zero-based path `[index]` with a one-slot operand, including changing a non-null element to `[None]` / `[null]` or changing a null slot to a non-null value. Targeting a null array row (`null parent`), an index outside the array length (`out of range`), or an operand that does not contain exactly one slot returns an input error.
+- **Unsupported operators**: `ARRAY_APPEND` and `ARRAY_REMOVE` are not supported on `element_nullable=True` array fields.
+
+The following example replaces `ratings[1]` with `null` and then replaces `ratings[0]` with `4` for entity `pk = 1` (changing `[None, 5, 3]` to `[None, None, 3]` and then `[4, None, 3]`):
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+from pymilvus import FieldOp
+
+# Set logical slot 1 to None: [None, 5, 3] -> [None, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [None]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[1]")},
+)
+
+# Set logical slot 0 to 4: [None, None, 3] -> [4, None, 3]
+client.upsert(
+    collection_name="nullable_array_demo",
+    data=[{"pk": 1, "ratings": [4]}],
+    # highlight-next-line
+    field_ops={"ratings": FieldOp.path_replace("[0]")},
+)
+```
+
+```java
+// java
+```
+
+```go
+// Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+nullSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{}},
+    [][]bool{{false}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(nullSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[1]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+// Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+valueSlot, err := column.NewElementNullableColumnInt64Array(
+    "ratings",
+    [][]int64{{4}},
+    [][]bool{{true}},
+)
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+
+_, err = client.Upsert(ctx, milvusclient.NewColumnBasedInsertOption("nullable_array_demo").
+    WithInt64Column("pk", []int64{1}).
+    WithColumns(valueSlot).
+    // highlight-next-line
+    WithPathReplace("ratings", "[0]"))
+if err != nil {
+    fmt.Println(err.Error())
+    // handle error
+}
+```
+
+```bash
+# Set logical slot 1 to null: [null, 5, 3] -> [null, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [null]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[1]"}
+    ]
+}'
+
+# Set logical slot 0 to 4: [null, null, 3] -> [4, null, 3]
+curl --request POST \
+--url "${CLUSTER_ENDPOINT}/v2/vectordb/entities/upsert" \
+--header "Authorization: Bearer ${TOKEN}" \
+--header "Content-Type: application/json" \
+-d '{
+    "collectionName": "nullable_array_demo",
+    "data": [
+        {"pk": 1, "ratings": [4]}
+    ],
+    "fieldOps": [
+        {"fieldName": "ratings", "op": "PATH_REPLACE", "path": "[0]"}
+    ]
+}'
+```
+
+```javascript
+// nodejs
+```
+
+### Filter expression behavior
+
+Filter expressions on `element_nullable=True` scalar `ARRAY` fields follow three-valued logic:
+
+- **Row-level null checks**: `ratings IS NULL` and `ratings IS NOT NULL` evaluate the whole array field. An empty array (`[]`) and an array containing only nulls (`[null]`) are non-null rows.
+- **Subscript predicates**: Predicates such as `ratings[0] > 4` evaluate to `UNKNOWN` when the array row is null, the index is out of range, or the element at that index is null. Under three-valued logic, `not (ratings[0] > 4)` also evaluates to `UNKNOWN` and does not match that row. The only exception is membership against an empty set: `ratings[0] in []` is always `false`, and `not (ratings[0] in [])` is always `true`.
+- **Array membership operators**: `ARRAY_CONTAINS`, `ARRAY_CONTAINS_ALL`, and `ARRAY_CONTAINS_ANY` never match null elements. On a non-null array row they return `true` or `false`; on a null array row they evaluate to `UNKNOWN`.
+- **Array length**: `ARRAY_LENGTH(ratings)` counts all logical slots, including null elements. For example, `ARRAY_LENGTH([null, 5, 3])` is `3` and `ARRAY_LENGTH([null])` is `1`.
+
+### Bulk import and schema evolution
+
+- **Bulk import**: JSON, JSONL, CSV, and Parquet imports support top-level scalar `ARRAY` fields with `element_nullable=True`, including Parquet `List` and `FixedSizeList` columns (and all-null child columns). Null elements are accepted only when `element_nullable=True` and are rejected on non-element-nullable array fields rather than converted to zero values. Because row-level nullability is independent of `element_nullable`, a Parquet file may omit the column only when `nullable=True`.
+- **Schema evolution**: You can add a new top-level scalar `ARRAY` field with both `nullable=True` and `element_nullable=True` to an existing collection using `add_collection_field()`. Existing entities return `NULL` for the added field, while new entities can store null elements inside non-null arrays. For details, refer to [Alter Collection Schema](add-fields-to-an-existing-collection.md).

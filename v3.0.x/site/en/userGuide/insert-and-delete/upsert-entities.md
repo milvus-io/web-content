@@ -79,13 +79,15 @@ There are several special notes you should consider before using the merge featu
 
 - **Upsert an** `ARRAY` **field.**
 
-    By default, an `ARRAY` field in merge mode follows **REPLACE** semantics: the value carried in the request overwrites the existing array. For finer-grained updates, Milvus v2.6.17 and later also supports two operators:
+    By default, an `ARRAY` field in merge mode follows **REPLACE** semantics: the value carried in the request overwrites the existing array, while omitting the field preserves its existing value (including null element slots on `element_nullable=True` arrays). For finer-grained updates:
 
-    - `ARRAY_APPEND` appends the elements in the request payload to the existing array.
+    - `ARRAY_APPEND` (Milvus v2.6.17 and later) appends the elements in the request payload to the existing array. Not supported on `element_nullable=True` arrays.
 
-    - `ARRAY_REMOVE` removes every element from the existing array that matches a value in the request payload.
+    - `ARRAY_REMOVE` (Milvus v2.6.17 and later) removes every element from the existing array that matches a value in the request payload. Not supported on `element_nullable=True` arrays.
 
-    For operator syntax, supported element types, and other constraints, see [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode).
+    - `PATH_REPLACE` replaces a single logical element slot at path `[index]` with a one-slot operand. On `element_nullable=True` scalar arrays, `PATH_REPLACE` can change a slot from a value to `null` (`[None]` / `[null]`) and back.
+
+    For operator syntax, supported element types, and other constraints, see [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode) and [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
 
 - **Upsert a StructArray field.**
 
@@ -753,7 +755,9 @@ Attaching either operator to a field via `field_ops` implicitly enables partial-
 
 - The payload values must match the `element_type` of the target `ARRAY` field. For example, if the target field is `ARRAY<VARCHAR>`, the payload must contain string values.
 
-- In Milvus v2.6.17 and later, `ARRAY_APPEND` and `ARRAY_REMOVE` support `ARRAY` fields whose `element_type` is `BOOL`, `INT8`, `INT16`, `INT32`, `INT64`, `FLOAT`, `DOUBLE`, or `VARCHAR`.
+- In Milvus v2.6.17 and later, `ARRAY_APPEND` and `ARRAY_REMOVE` support non-element-nullable `ARRAY` fields whose `element_type` is `BOOL`, `INT8`, `INT16`, `INT32`, `INT64`, `FLOAT`, `DOUBLE`, or `VARCHAR`.
+
+- `ARRAY_APPEND` and `ARRAY_REMOVE` are not supported on `ARRAY` fields with `element_nullable=True`. For element-nullable scalar `ARRAY` fields, use `PATH_REPLACE` (with path `[index]` and a single-slot operand such as `[None]` / `[null]` or `[value]`) to replace one logical element, or replace the entire array field. `PATH_REPLACE` returns an error if the target array row is `NULL`, if `[index]` is out of range, or if the operand does not contain exactly one slot. See [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields).
 
 - After an `ARRAY_APPEND` operation, the resulting array length must not exceed the field's `max_capacity`.
 
