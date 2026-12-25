@@ -1307,8 +1307,8 @@ SearchResp searchResp = <span class="hljs-keyword">await</span> client.SearchAsy
     &quot;outputFields&quot;: [&quot;tags&quot;, &quot;ratings&quot;, &quot;embedding&quot;]
 }&#x27;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>For containment and length filters, see <a href="/docs/array-operators.md">ARRAY Operators</a>.
-Additionally, Milvus supports advanced Array filtering operators like <code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, and <code translate="no">ARRAY_LENGTH</code> to further enhance query capabilities. For more details, refer to <a href="/docs/array-operators.md">ARRAY Operators</a>.</p>
+<p>For containment and length filters, see <a href="/docs/array-operators.md">ARRAY Operators</a>.</p>
+<p>Additionally, Milvus supports advanced Array filtering operators like <code translate="no">ARRAY_CONTAINS</code>, <code translate="no">ARRAY_CONTAINS_ALL</code>, <code translate="no">ARRAY_CONTAINS_ANY</code>, and <code translate="no">ARRAY_LENGTH</code> to further enhance query capabilities. For more details, refer to <a href="/docs/array-operators.md">ARRAY Operators</a>.</p>
 <h2 id="Nullable-elements-in-ARRAY-fields" class="common-anchor-header">Nullable elements in ARRAY fields<button data-href="#Nullable-elements-in-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
