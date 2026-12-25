@@ -363,6 +363,55 @@ string filter = "color in [\"red\", \"green\", \"blue\"]";
 filter='color in ["red", "green", "blue"]'
 ```
 
+If the left-hand side is a JSON key that is missing from an entity, both `in` and `not in` evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](nullable-and-default.md).
+
+To match entities that lack the key as well as entities whose key value is outside the list, combine a key-existence check with `not in`:
+
+<div class="multipleCode">
+    <a href="#python">Python</a>
+    <a href="#java">Java</a>
+    <a href="#go">Go</a>
+    <a href="#rust">Rust</a>
+    <a href="#cpp">C++</a>
+    <a href="#javascript">NodeJS</a>
+    <a href="#csharp">C#</a>
+    <a href="#bash">cURL</a>
+</div>
+
+```python
+filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+```java
+String filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+```go
+filter := "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])"
+```
+
+```rust
+let filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+```cpp
+std::string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+```javascript
+const filter = '(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])';
+```
+
+```csharp
+string filter = "(not exists metadata[\"k\"]) or (metadata[\"k\"] not in [\"a\", \"b\"])";
+```
+
+```bash
+filter='(not exists metadata["k"]) or (metadata["k"] not in ["a", "b"])'
+```
+
+The `exists` operator tests whether a JSON key is present in an entity, so this filter matches entities whose `metadata` field lacks the key `k`, plus entities whose `k` value is not in the list.
+
 ## Pattern matching operators
 
 Pattern matching operators help filter string values based on wildcard patterns or regular expressions.

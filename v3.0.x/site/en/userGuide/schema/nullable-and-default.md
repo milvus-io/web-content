@@ -952,7 +952,7 @@ For supported types, syntax, and examples, see [IS NULL and IS NOT NULL operator
 </div>
 
 
-For scalar fields defined with `nullable=True`, comparison conditions such as `age > 18` or `status == "active"` do not match entities where the compared field is NULL.
+For scalar fields defined with `nullable=True`, comparison conditions such as `age > 18` or `status == "active"` do not match entities where the compared field is NULL. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.
 
 For example, given a nullable scalar field `age`, the following filter selects entities whose age is greater than 18:
 
@@ -1007,7 +1007,7 @@ string filter = "age > 18";
 # "filter": "age > 18"
 ```
 
-Entities where `age` is NULL are excluded from the results because a NULL value does not satisfy the filter condition.
+Entities where `age` is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.
 
 Similarly, equality checks do not match NULL values. For example:
 
@@ -1062,6 +1062,10 @@ string filter = "status == \"active\"";
 ```
 
 Entities where `status` is NULL are excluded from the results.
+
+Negating a predicate does not make NULL values match. `NOT UNKNOWN` still evaluates to UNKNOWN, so negated predicates such as `!=` and `not in` do not return entities whose value is NULL or whose JSON key is missing. For example, the filter `metadata["k"] not in ["a", "b"]` does not match an entity whose `metadata` field lacks the key `k`: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.
+
+UNKNOWN applies beyond nullable scalar fields: [Nullable elements in ARRAY fields](array_data_type.md#Nullable-elements-in-ARRAY-fields) and [Null values in element-level predicates](struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306) describe how null ARRAY elements and null StructArray subfield values are evaluated.
 
 ## Element-level nullability for ARRAY fields
 Starting in Milvus v3.0.8, in addition to row-level `nullable`, a top-level single-level scalar `ARRAY` field can set `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2) to allow individual elements inside a non-null array to be `NULL`.
