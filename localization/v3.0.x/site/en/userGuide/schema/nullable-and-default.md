@@ -938,7 +938,7 @@ Console.WriteLine(res);
 <p>To find entities whose <code translate="no">embedding</code> field is NULL, use <code translate="no">query()</code> with the filter <code translate="no">embedding IS NULL</code>. This filter is also valid in <code translate="no">search()</code>. However, searching on <code translate="no">embedding</code> with this filter returns no hits: entities without an <code translate="no">embedding</code> value have no vector to compare with the query vector.</p>
 <p>For supported types, syntax, and examples, see <a href="/docs/basic-operators.md#IS-NULL-and-IS-NOT-NULL-operators">IS NULL and IS NOT NULL operators</a>.</p>
 </div>
-<p>For scalar fields defined with <code translate="no">nullable=True</code>, comparison conditions such as <code translate="no">age &gt; 18</code> or <code translate="no">status == &quot;active&quot;</code> do not match entities where the compared field is NULL.</p>
+<p>For scalar fields defined with <code translate="no">nullable=True</code>, comparison conditions such as <code translate="no">age &gt; 18</code> or <code translate="no">status == &quot;active&quot;</code> do not match entities where the compared field is NULL. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.</p>
 <p>For example, given a nullable scalar field <code translate="no">age</code>, the following filter selects entities whose age is greater than 18:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -974,7 +974,7 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because a NULL value does not satisfy the filter condition.</p>
+<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.</p>
 <p>Similarly, equality checks do not match NULL values. For example:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -1010,6 +1010,8 @@ Console.WriteLine(res);
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Entities where <code translate="no">status</code> is NULL are excluded from the results.</p>
+<p>Negating a predicate does not make NULL values match. <code translate="no">NOT UNKNOWN</code> still evaluates to UNKNOWN, so negated predicates such as <code translate="no">!=</code> and <code translate="no">not in</code> do not return entities whose value is NULL or whose JSON key is missing. For example, the filter <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> does not match an entity whose <code translate="no">metadata</code> field lacks the key <code translate="no">k</code>: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.</p>
+<p>UNKNOWN applies beyond nullable scalar fields: <a href="/docs/array_data_type.md#Nullable-elements-in-ARRAY-fields">Nullable elements in ARRAY fields</a> and <a href="/docs/struct-array-operators.md#Null-values-in-element-level-predicates--Milvus-306">Null values in element-level predicates</a> describe how null ARRAY elements and null StructArray subfield values are evaluated.</p>
 <h2 id="Element-level-nullability-for-ARRAY-fields" class="common-anchor-header">Element-level nullability for ARRAY fields<button data-href="#Element-level-nullability-for-ARRAY-fields" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"

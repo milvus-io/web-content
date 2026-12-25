@@ -671,7 +671,7 @@ fmt.Println(resultSets)
         ></path>
       </svg>
     </button></h2><p>The previous examples focus on vector fields. This section describes how NULL values behave in <strong>scalar filter expressions</strong>.</p>
-<p>Scalar fields can be defined with <code translate="no">nullable=True</code> and follow the same ingestion rules as vector fields. However, <strong>NULL scalar values always evaluate to false in filter expressions</strong>.</p>
+<p>Scalar fields can be defined with <code translate="no">nullable=True</code> and follow the same ingestion rules as vector fields. However, <strong>NULL scalar values evaluate to UNKNOWN in filter expressions</strong>. Milvus filter expressions follow SQL three-valued logic: a predicate evaluates to TRUE, FALSE, or UNKNOWN, and a comparison against a NULL value — or against a JSON key that is missing — evaluates to UNKNOWN. In the final filtering stage, only entities whose predicate evaluates to TRUE are returned; both FALSE and UNKNOWN are excluded.</p>
 <p>For example, given a nullable scalar field <code translate="no">age</code>, the following filter selects entities whose age is greater than 18:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -691,7 +691,7 @@ fmt.Println(resultSets)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># Use in query/search filter parameter, for example:</span>
 <span class="hljs-comment"># &quot;filter&quot;: &quot;age &gt; 18&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
-<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because a NULL value does not satisfy the filter condition.</p>
+<p>Entities where <code translate="no">age</code> is NULL are excluded from the results because the comparison evaluates to UNKNOWN rather than TRUE.</p>
 <p>Similarly, equality checks do not match NULL values. For example:</p>
 <div class="multipleCode">
     <a href="#python">Python</a>
@@ -711,6 +711,10 @@ fmt.Println(resultSets)
 <pre><code translate="no" class="language-bash"><span class="hljs-comment"># &quot;filter&quot;: &quot;status == \&quot;active\&quot;&quot;</span>
 <button class="copy-code-btn"></button></code></pre>
 <p>Entities where <code translate="no">status</code> is NULL are excluded from the results.</p>
+<p>Negating a predicate does not make NULL values match. <code translate="no">NOT UNKNOWN</code> still evaluates to UNKNOWN, so negated predicates such as <code translate="no">!=</code> and <code translate="no">not in</code> do not return entities whose value is NULL or whose JSON key is missing. For example, the filter <code translate="no">metadata[&quot;k&quot;] not in [&quot;a&quot;, &quot;b&quot;]</code> does not match an entity whose <code translate="no">metadata</code> field lacks the key <code translate="no">k</code>: the membership check evaluates to UNKNOWN, and negating UNKNOWN leaves UNKNOWN.</p>
+<div class="alert note">
+<p>Filter expressions follow SQL three-valued logic since Milvus v2.6.20, which aligned NULL and missing JSON path handling with UNKNOWN semantics (<a href="https://github.com/milvus-io/milvus/pull/50702">milvus-io/milvus#50702</a>, backported to the 2.6 line in <a href="https://github.com/milvus-io/milvus/pull/50723">#50723</a>). In 2.6 releases earlier than v2.6.20, a negated predicate such as <code translate="no">!=</code> or <code translate="no">not in</code> matched entities whose value was NULL or whose JSON key was missing.</p>
+</div>
 <h2 id="Nullable-fields-and-default-values" class="common-anchor-header">Nullable fields and default values<button data-href="#Nullable-fields-and-default-values" class="anchor-icon" translate="no">
       <svg translate="no"
         aria-hidden="true"
