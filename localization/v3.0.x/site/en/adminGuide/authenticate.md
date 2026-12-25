@@ -292,13 +292,14 @@ client.list_users()
 <tr><td>Web console diagnostics routes on the metrics port, under <code translate="no">/api/v1</code>: <code translate="no">/api/v1/_cluster/info</code>, <code translate="no">/api/v1/_qc/*</code>, <code translate="no">/api/v1/_qn/*</code>, <code translate="no">/api/v1/_dc/*</code>, <code translate="no">/api/v1/_dn/*</code>, <code translate="no">/api/v1/_index/list</code></td><td>QueryCoord, QueryNode, DataCoord, and DataNode distributions, targets, replicas, resource groups, segments, tasks, and indexes</td></tr>
 </tbody>
 </table>
-<p>When <code translate="no">common.security.authorizationEnabled</code> is <code translate="no">true</code>, all of the above require cluster-admin privileges. A caller passes with any of the following:</p>
+<p>Starting in Milvus v3.0.8, when <code translate="no">common.security.authorizationEnabled</code> is <code translate="no">true</code>, all of the above require cluster-admin privileges. A caller passes in any of the following cases:</p>
 <ul>
-<li>The <code translate="no">root</code> user.</li>
-<li>Membership in the built-in <code translate="no">ClusterAdmin</code> privilege group, which carries the <code translate="no">ManageOwnership</code> privilege.</li>
-<li>Any role granted <code translate="no">ManageOwnership</code> globally.</li>
+<li>The caller is <code translate="no">root</code> (with the default <code translate="no">common.security.rootShouldBindRole: false</code>).</li>
+<li>The caller has the built-in <code translate="no">admin</code> role.</li>
+<li>The caller has a role that was granted the <code translate="no">ClusterAdmin</code> privilege group or the <code translate="no">ManageOwnership</code> privilege, with both <code translate="no">db_name</code> and <code translate="no">collection_name</code> set to <code translate="no">*</code>.</li>
 </ul>
-<p>This check runs even when <code translate="no">adminAuthEnabled</code> is <code translate="no">false</code>. With the management gate off, the metrics port authenticates any configured user: a request that carries no valid user credentials is refused with HTTP 401 at the port’s authentication layer, and a request that authenticates but does not hold the cluster-admin grant is refused with HTTP 403 by this check. With <code translate="no">adminAuthEnabled</code> on, only <code translate="no">root</code> passes the management gate in the first place, and such requests then pass this check. When authorization is disabled, nothing changes.</p>
+<p>This check covers only the endpoints listed above.</p>
+<p>This check runs even when <code translate="no">adminAuthEnabled</code> is <code translate="no">false</code>. With the management gate off, the web console API (<code translate="no">/api/v1/_*</code>) on the metrics port authenticates any configured user: a request that carries no valid user credentials is refused with HTTP 401 at the port’s authentication layer, and a request that authenticates but does not hold the cluster-admin grant is refused with HTTP 403 by this check. With <code translate="no">adminAuthEnabled</code> on, only <code translate="no">root</code> passes the management gate in the first place, and such requests then pass this check. When authorization is disabled, nothing changes.</p>
 <p>The web console diagnostics are separate from Prometheus scraping: health probes and metrics scrapes of the metrics port remain open regardless of this setting.</p>
 <h2 id="Limitations" class="common-anchor-header">Limitations<button data-href="#Limitations" class="anchor-icon" translate="no">
       <svg translate="no"
