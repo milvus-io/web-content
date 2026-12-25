@@ -1340,11 +1340,13 @@ curl --request POST \
 ```
 
 For containment and length filters, see [ARRAY Operators](array-operators.md).
+
 Additionally, Milvus supports advanced Array filtering operators like `ARRAY_CONTAINS`, `ARRAY_CONTAINS_ALL`, `ARRAY_CONTAINS_ANY`, and `ARRAY_LENGTH` to further enhance query capabilities. For more details, refer to [ARRAY Operators](array-operators.md).
 
 ## Nullable elements in ARRAY fields
 
 Starting in Milvus v3.0.8, a single-level scalar `ARRAY` field can allow null elements by setting `element_nullable=True` (`element_nullable=True` in PyMilvus v3.0.3 and later, `WithElementNullable(true)` in the Go SDK, `"elementNullable": true` in RESTful API v2). Element nullability is independent of field-level `nullable`:
+
 | `nullable` | `element_nullable` | Null array row (`None` / `null`) | Null elements inside an array (e.g., `[10, None, 30]`) |
 | --- | --- | --- | --- |
 | `False` | `False` | Not allowed | Not allowed |

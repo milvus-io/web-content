@@ -797,10 +797,6 @@ curl -X POST "http://localhost:19530/v2/vectordb/entities/upsert" \
 
 ## Conditional upserts | Milvus 3.0.7+
 
-<!-- Conditional upserts: milvus-io/milvus#55589 (shipped in Milvus v3.0.7, commit 8cc69fe18).
-     PyMilvus support: milvus-io/pymilvus#3952 (shipped in PyMilvus v3.0.4).
-     Go SDK support: milvus-io/milvus#56109 (on 3.0 branch; add Go tab once client/v3.0.2+ is tagged). -->
-
 A conditional upsert is a partial update that writes each row only when the version value carried in the request passes a comparison against the stored version of that row. Use it to apply updates that can arrive out of order: a row carrying a stale business version is skipped instead of overwriting newer data.
 
 Adding a write condition to an upsert request turns it into a partial update: fields omitted from the request retain their stored values, so you do not need to set `partial_update` (REST: `partialUpdate`).
