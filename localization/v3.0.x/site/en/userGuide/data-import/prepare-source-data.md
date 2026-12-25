@@ -265,17 +265,14 @@ schema.verify()
 <tr><th>Source</th><th>Element-nullable and scalar array subfields</th><th>Added or dropped subfields</th><th>Deletes in source data</th></tr>
 </thead>
 <tbody>
-<tr><td>Binlog restore of Storage V1 segments</td><td>Supported since 3.0.8. V1 segments cannot store these subfields, but a legacy V1 backup can be restored into a target collection that has them.</td><td>Supported since 3.0.8, under the conditions below</td><td>Delete records stored with the backup are replayed; the most recent deletes (not yet merged into the backed-up data files) are not, so some deleted entities can reappear</td></tr>
-<tr><td>Binlog restore of Storage V2 segments</td><td>Supported since 3.0.8</td><td>Supported since 3.0.8, under the conditions below</td><td>Delete records stored with the backup are replayed; the most recent deletes (not yet merged into the backed-up data files) are not, so some deleted entities can reappear</td></tr>
+<tr><td>Binlog restore of Storage V1 segments</td><td>Supported since 3.0.8. V1 segments cannot store these subfields, but a legacy V1 backup can be restored into a target collection that has them.</td><td>Supported since 3.0.8, under the conditions below</td><td>Deletes recorded at backup time are honored after the restore</td></tr>
+<tr><td>Binlog restore of Storage V2 segments</td><td>Supported since 3.0.8</td><td>Supported since 3.0.8, under the conditions below</td><td>Deletes recorded at backup time are honored after the restore</td></tr>
 </tbody>
 </table>
 <p>The following conditions apply when you restore such a collection:</p>
 <ul>
-<li><p><strong>Recreate the target with the source’s field IDs.</strong> Both sources identify columns by the physical field ID stored with the data, never by field name. Backup tools preserve the original field IDs when they recreate the collection; otherwise, replay the same sequence of schema changes on an identical initial schema.</p></li>
-<li><p><strong>Know what is checked before the read.</strong> Binlog restore does not compare schemas against the target: for Storage V1 backups the missing-column check runs up front, while for Storage V2 segments the up-front check covers vector fields only, and a missing required scalar column surfaces as a read failure.</p></li>
 <li><p><strong>Expect null fills for added subfields.</strong> Segments written before a subfield was added do not store its column. When the missing subfield is element-nullable, the import rebuilds each Struct element with the element count of a stored sibling subfield and fills that many null values — for a nested array subfield, that many null inner arrays. A nullable StructArray field whose subfields are all absent from a segment restores as null values.</p></li>
 <li><p><strong>Know when the import is rejected.</strong> The import fails when a required column has no source data: a target field that is not nullable, has no default value, and is not the dynamic field — function-output fields included, because functions do not re-run during a restore; a vector column that is neither nullable nor element-nullable; or a StructArray field whose stored data lacks a subfield that is not element-nullable. A StructArray field with none of its subfields stored is rejected when the field is not nullable.</p></li>
-<li><p><strong>Account for deletes.</strong> A backup restore replays the delete records included in the backup, but not the most recent deletes that had not yet been merged into the backed-up data files, so rows deleted at the source may reappear after the restore. To reduce this window, compact the source before taking the backup.</p></li>
 </ul>
 <p>For the schema-side limits, see <a href="/docs/structarray-limits.md#Import-and-storage-limits">StructArray Limits</a>.</p>
 <h2 id="Set-up-BulkWriter" class="common-anchor-header">Set up BulkWriter<button data-href="#Set-up-BulkWriter" class="anchor-icon" translate="no">
