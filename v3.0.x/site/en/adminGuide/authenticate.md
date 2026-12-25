@@ -215,13 +215,15 @@ Some endpoints on the metrics port, the `GetMetrics` gRPC operation, and a RESTf
 | `POST /v2/vectordb/quotacenter/describe` (RESTful; the server backs it with an internal `GetQuotaMetrics` RPC) | Cluster quota and rate-limiting metrics |
 | Web console diagnostics routes on the metrics port, under `/api/v1`: `/api/v1/_cluster/info`, `/api/v1/_qc/*`, `/api/v1/_qn/*`, `/api/v1/_dc/*`, `/api/v1/_dn/*`, `/api/v1/_index/list` | QueryCoord, QueryNode, DataCoord, and DataNode distributions, targets, replicas, resource groups, segments, tasks, and indexes |
 
-When `common.security.authorizationEnabled` is `true`, all of the above require cluster-admin privileges. A caller passes with any of the following:
+Starting in Milvus v3.0.8, when `common.security.authorizationEnabled` is `true`, all of the above require cluster-admin privileges. A caller passes in any of the following cases:
 
-- The `root` user.
-- Membership in the built-in `ClusterAdmin` privilege group, which carries the `ManageOwnership` privilege.
-- Any role granted `ManageOwnership` globally.
+- The caller is `root` (with the default `common.security.rootShouldBindRole: false`).
+- The caller has the built-in `admin` role.
+- The caller has a role that was granted the `ClusterAdmin` privilege group or the `ManageOwnership` privilege, with both `db_name` and `collection_name` set to `*`.
 
-This check runs even when `adminAuthEnabled` is `false`. With the management gate off, the metrics port authenticates any configured user: a request that carries no valid user credentials is refused with HTTP 401 at the port's authentication layer, and a request that authenticates but does not hold the cluster-admin grant is refused with HTTP 403 by this check. With `adminAuthEnabled` on, only `root` passes the management gate in the first place, and such requests then pass this check. When authorization is disabled, nothing changes.
+This check covers only the endpoints listed above.
+
+This check runs even when `adminAuthEnabled` is `false`. With the management gate off, the web console API (`/api/v1/_*`) on the metrics port authenticates any configured user: a request that carries no valid user credentials is refused with HTTP 401 at the port's authentication layer, and a request that authenticates but does not hold the cluster-admin grant is refused with HTTP 403 by this check. With `adminAuthEnabled` on, only `root` passes the management gate in the first place, and such requests then pass this check. When authorization is disabled, nothing changes.
 
 The web console diagnostics are separate from Prometheus scraping: health probes and metrics scrapes of the metrics port remain open regardless of this setting.
 
