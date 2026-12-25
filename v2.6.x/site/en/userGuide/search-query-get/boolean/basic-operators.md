@@ -94,6 +94,8 @@ filter = 'color in ["red", "green", "blue"]'
 
 This is useful when you want to check for membership in a list of values.
 
+If the left-hand side is a JSON key that is missing from an entity, both `in` and `not in` evaluate to UNKNOWN under SQL three-valued logic, and the entity is not returned — `metadata["k"] not in ["a", "b"]` does not match entities whose `metadata` field lacks the key `k`. For details, refer to [Nullable Fields](nullable-and-default.md).
+
 ### Example 2: Using `LIKE` for Pattern Matching
 
 The `LIKE` operator is used for pattern matching in string fields. It can match substrings in different positions within the text: as a **prefix**, **infix**, or **suffix**. The `LIKE` operator uses the `%` symbol as a wildcard, which can match any number of characters (including zero).
