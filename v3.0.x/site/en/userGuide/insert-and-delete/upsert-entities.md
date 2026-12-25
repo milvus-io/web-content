@@ -826,8 +826,8 @@ Additional rules:
 - The version column must be replaced as a whole: you cannot apply the `ARRAY_APPEND` or `ARRAY_REMOVE` operators to it. With `gte`, every field in the request must use `REPLACE`; with `gt`, the other fields may also use the operators described in [Upsert ARRAY fields in merge mode](upsert-entities.md#Upsert-ARRAY-fields-in-merge-mode--Milvus-2617).
 - All rows in the request must carry the same set of fields, as in merge mode.
 - Each request must contain unique primary keys.
-- The comparison covers the partition that the request targets. Rows with the same primary key in other partitions are not protected.
-- Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default `insert` policy, such a request recreates the deleted row; set `on_missing` to `skip` if deleted rows should stay deleted.
+- On a collection without a partition key, the comparison covers only the partition that the request targets: rows with the same primary key in other partitions are not protected. On a collection with a partition key, the version lookup spans all partitions, and the delete issued for a qualifying update also spans all partitions: `gt` skips an incoming version of 5 when the same primary key already carries version 10 in another partition.
+- Deleted rows lose their version history: a later insert of the same primary key accepts any version. Under the default `insert` policy, such a request recreates the deleted row. Recreating requires the request to include every field required for insertion, and on a collection with `autoID` enabled, Milvus allocates a new primary key for the recreated row instead of reusing the primary key in the request. Set `on_missing` to `skip` if deleted rows should stay deleted.
 
 The following example updates `my_collection`, which stores an integer `version` column. Before running it, the collection contains `id=1` with `version=3` and `id=2` with `version=9`. The row with `id=1` carries a newer version and is written; the row with `id=2` carries a stale version and is skipped.
 
@@ -904,7 +904,7 @@ The response reports only the written rows: `upsert_count` and `ids` (REST: `ups
 ### Failure handling
 
 - Invalid conditions fail before any write (client-side validation error in PyMilvus, or server code `1100` invalid parameter): unknown field, excluded or non-integer field, an incoming version of `NULL` without a default, a request without the version column, duplicate primary keys, or `on_missing` (REST: `onMissing`) set to `error` on a nonexistent primary key.
-- Code `112` (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome.
+- Code `112` (conditional upsert execution failed) reports a failure that may have partially committed. Do not automatically replay such a request: query the affected rows to determine the outcome. If the response is lost while `on_missing` is `insert`, a lookup by the original primary key can return no row even after a successful insert, because a collection with `autoID` enabled stores the missing row under a newly allocated primary key. Replaying the request in this state inserts a duplicate under another new primary key.
 
 <div class="alert warning">
 

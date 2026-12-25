@@ -179,6 +179,7 @@ At a high level:
 - JSON path syntax, JSON functions, Geometry / GIS functions, and Timestamptz expressions are not supported for StructArray element-level predicates. Starting in Milvus 3.0.6, `array_contains`, `array_contains_any`, `array_contains_all`, and `array_length` are supported on `$[subfield]` for scalar `ARRAY` subfields, and `$[subfield] is null` / `is not null` is supported for every subfield type.
 
 
+
 - In Milvus 3.0.8 and later, `TEXT_MATCH`, `PHRASE_MATCH`, and `TEXT_MATCH_FUZZY` are supported on scalar `VARCHAR` subfields with `enable_analyzer=True` and `enable_match=True`. They are not supported on nested array subfields, and analyzer flags stored on `VARCHAR` subfields by versions that predate StructArray text-match support remain inactive after upgrade. For syntax and per-element matching semantics, see [Text matching on VARCHAR subfields](struct-array-operators.md#Text-matching-on-VARCHAR-subfields--Milvus-308).
 
 
@@ -197,10 +198,10 @@ At a high level:
 | Source file formats | JSON, JSONL, CSV, and Parquet files can carry StructArray fields. NumPy files hold one file per top-level field and cannot provide StructArray data; use JSON, CSV, or Parquet files for collections that have a StructArray field. For file shapes, see [Prepare Source Data](prepare-source-data.md#StructArray-fields-in-source-files). |
 | Storage format | Element-nullable subfields and scalar `ARRAY` subfields require Storage V2. Storage V1 cannot be reached for collections that use these subfields: creating the collection and inserting data can appear to succeed, but the data fails at flush, which is not a supported state. Storage V3 with `common.storage.enableGrowingSourceFlush` set to `true` rejects requests that use element-nullable subfields or scalar `ARRAY` subfields. |
 | External collections | Starting in Milvus 3.0.7, external collections support StructArray fields mapped to a source column through `external_field`. Element-nullable subfields and scalar `ARRAY` subfields are supported as Struct subfields in external collections, but remain unsupported as top-level fields in external collections. |
-| Backup restore | Starting in Milvus 3.0.8, a restore from a backup accepts collections that have element-nullable subfields, scalar `ARRAY` subfields, and added or dropped subfields. The restore target must match the source on physical field IDs and types, and missing element-nullable columns are filled with nulls. The restore replays the delete records stored together with the backed-up data, but not the most recent deletes that had not yet been merged into the backed-up data files, so entities deleted shortly before the backup can reappear after the restore. |
+| Backup restore | Starting in Milvus 3.0.8, a restore from a backup accepts collections that have element-nullable subfields, scalar `ARRAY` subfields, and added or dropped subfields. Struct elements written before an element-nullable subfield was added restore with null for that subfield, and deletes recorded at backup time are honored after the restore. |
 | Downgrade | Collections that have element-nullable subfields or scalar `ARRAY` subfields cannot run on a release earlier than Milvus 3.0.6. Replaying the write-ahead log on the older release panics. Re-upgrading to Milvus 3.0.6 or later recovers the data. |
 
-Before a restore, recreate the target collection with the source's field IDs: backup tools preserve them when recreating the collection, or replay the same sequence of schema changes on an identical initial schema. Segments written before a subfield was added need no repair when the missing subfield is element-nullable: the import fills nulls for it using the element count of a stored sibling. Segments that lack a non-nullable subfield's data, or a required vector column, are rejected. For the per-source details, see [Prepare Source Data](prepare-source-data.md#Backup-restore-sources).
+For the backup and restore procedure, see [Milvus Backup](milvus_backup_overview.md).
 
 
 ## Related pages

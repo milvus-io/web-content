@@ -137,7 +137,7 @@ To create the schema for an external collection, you need to specify the source 
    </tr>
    <tr>
      <td><p><code>snapshot_id</code></p></td>
-     <td><p>A valid snapshot ID from the source table's metadata. For Iceberg (<code>iceberg-table</code>), it pins the Iceberg snapshot to read. For Lance (<code>lance-table</code>), it pins a specific Lance dataset version, so refreshes keep reading that version even after the dataset is overwritten. Omit it to always read the latest version. This parameter applies only when you set <code>format</code> to <code>iceberg-table</code> or <code>lance-table</code>.</p></td>
+     <td><p>A valid snapshot ID from the source table's metadata. For Iceberg (<code>iceberg-table</code>), it pins the Iceberg snapshot to read: omitting it reads the current snapshot of the metadata JSON file that <code>external_source</code> points to, and snapshots written after that file are not discovered automatically. For Lance (<code>lance-table</code>), it pins a specific Lance dataset version, so refreshes keep reading that version even after the dataset is overwritten: omit it to always read the latest Lance version. This parameter applies only when you set <code>format</code> to <code>iceberg-table</code> or <code>lance-table</code>.</p></td>
      <td><p><code>473984310232959286</code></p></td>
    </tr>
    <tr>
@@ -151,7 +151,7 @@ To create the schema for an external collection, you need to specify the source 
 
 For an Iceberg table on AWS S3, the following `external_spec` uses IAM authentication. The Milvus deployment must already have access to the metadata JSON and the manifest and data files it references.
 
-Set `external_source` to your metadata file, such as `s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json`. Replace `snapshot_id` with an existing snapshot ID from that file and adjust `extfs` for your storage environment.
+Set `external_source` to your metadata file, such as `s3://s3.us-west-2.amazonaws.com/my-bucket/my-table/metadata/v1.metadata.json`. Replace `snapshot_id` with an existing snapshot ID from that file and adjust `extfs` for your storage environment. Omitting `snapshot_id` reads the current snapshot of that metadata file: refreshing with `v1.metadata.json` does not discover a new `v2.metadata.json` automatically. To move to a newer snapshot, point `external_source` at the newer metadata file and refresh again.
 
 ```json
 {
@@ -185,7 +185,7 @@ For a Lance dataset directory on AWS S3, set `external_source` to the dataset di
 }
 ```
 
-`snapshot_id` accepts the version number as a JSON number or a numeric string, such as `"1"`. After refreshing the collection, confirm that the pinned version is being read by comparing the row count — for example, `count(*)` through a query or the collection's `row_count` statistic — against the number of rows in that version of the dataset. A value that cannot be parsed as an integer, such as `"v2"`, is rejected: creating the collection or refreshing it fails with an invalid-spec error, rather than silently falling back to the latest version. Only omitting `snapshot_id` selects the latest version at refresh.
+`snapshot_id` accepts the version number as a JSON number or a numeric string, such as `"1"`. After refreshing the collection, confirm that the pinned version is being read by comparing the row count — for example, `count(*)` through a query or the collection's `row_count` statistic — against the number of rows in that version of the dataset. A value that cannot be parsed as an integer, such as `"v2"`, is rejected: creating the collection or refreshing it fails with an invalid-spec error, rather than silently falling back to the latest version. Omit `snapshot_id` to read the latest Lance version: `0` and `-1` are also treated as the latest version.
 
 </details>
 
@@ -436,7 +436,7 @@ Once you have obtained the IAM Role ARN and the External ID, you can set up the 
 
 ### Use a credential broker
 
-Instead of embedding static credentials in `external_spec`, you can have Milvus fetch time-limited storage credentials from a credential broker service. Set `extfs.credential_endpoint` to the broker's HTTP(S) endpoint URL; the credentials it returns are used to access the external data, and the broker endpoint itself must be allow-listed by the cluster operator. Milvus re-validates the external source and spec on every refresh, so if the endpoint is later removed from `common.security.credentialBrokerAllowedEndpoints`, subsequent refresh jobs fail with an `external source/spec failed revalidation` error.
+Instead of embedding static credentials in `external_spec`, you can have Milvus fetch time-limited storage credentials from a credential broker service. Set `extfs.credential_endpoint` to the broker's HTTP(S) endpoint URL; the credentials it returns are used to access the external data, and the broker endpoint itself must be allow-listed by the cluster operator. Milvus re-validates the external source and spec on every refresh. After the operator removes the endpoint from `common.security.credentialBrokerAllowedEndpoints` and restarts all Milvus components, refresh jobs that reuse the saved endpoint fail revalidation with an `external source/spec failed revalidation` error.
 
 ```json
 {
